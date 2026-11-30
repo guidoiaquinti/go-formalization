@@ -8,6 +8,7 @@ import (
 	"log"
 	"os"
 	"os/exec"
+	"path"
 	"path/filepath"
 	"runtime"
 	"strconv"
@@ -58,13 +59,33 @@ func main() {
 	if len(rows) != len(cases) {
 		log.Fatalf("got %d Lean rows, want %d", len(rows), len(cases))
 	}
+	var cleanLiteral, skipDirectoryPatterns, allocatedEmpty int
 	for i, c := range cases {
-		if want := c.expected(); rows[i] != want {
+		want := c.expected()
+		if rows[i] != want {
 			log.Fatalf("fixture %d: Lean=%q want %q", i, rows[i], want)
 		}
+		if !strings.ContainsAny(c.pattern, "*?[\\") && len(c.paths) == 1 {
+			cleaned := fixture{paths: []string{path.Clean(c.pattern)}}
+			if cleaned.expected() != want {
+				cleanLiteral++
+			}
+		}
+		dir := path.Dir(c.pattern)
+		if strings.ContainsAny(dir, "*?[\\") && c.status == "" && want != "nil" {
+			skipDirectoryPatterns++
+		}
+		if c.status == "nil" && (fixture{paths: []string{}}).expected() != want {
+			allocatedEmpty++
+		}
+	}
+	if cleanLiteral != 2 || skipDirectoryPatterns != 2 || allocatedEmpty != 3 {
+		log.Fatalf("mutant failures: clean literal=%d skip directory patterns=%d allocate empty=%d, want 2, 2 and 3",
+			cleanLiteral, skipDirectoryPatterns, allocatedEmpty)
 	}
 	checkNative(native.Bytes())
-	fmt.Printf("globWithLimit reviewer control: %d literal private native and Lean cases passed.\n", len(cases))
+	fmt.Printf("globWithLimit passed %d native and model fixtures; mutants failed %d, %d and %d\n",
+		len(cases), cleanLiteral, skipDirectoryPatterns, allocatedEmpty)
 }
 
 func (c fixture) expected() string {

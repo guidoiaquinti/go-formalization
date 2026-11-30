@@ -3,12 +3,15 @@ package main
 import (
 	"bytes"
 	"fmt"
+	"iter"
 	"os/exec"
 	"slices"
 	"strings"
 )
 
 func main() {
+	checkMutants()
+
 	type named []string
 	empty := func(func(string) bool) {}
 	if slices.Collect(empty) != nil || slices.AppendSeq(named(nil), empty) != nil || slices.AppendSeq(named{}, empty) == nil {
@@ -82,4 +85,50 @@ func main() {
 		}
 	}
 	fmt.Println("AppendSeq and Collect passed five model rows and native nilness, growth, acknowledgment and panic checks")
+}
+
+func checkMutants() {
+	marker := new(int)
+	firstThenPanic := func(yield func(int) bool) {
+		if !yield(4) {
+			panic("first value was rejected")
+		}
+		panic(marker)
+	}
+	observeAppend := func(appendSeq func([]int, iter.Seq[int]) []int) (cell int, fault any) {
+		backing := []int{10, 90}
+		defer func() { cell, fault = backing[1], recover() }()
+		appendSeq(backing[:1], firstThenPanic)
+		return
+	}
+	buffered := func(dst []int, seq iter.Seq[int]) []int {
+		return append(dst, slices.Collect(seq)...)
+	}
+	if cell, fault := observeAppend(slices.AppendSeq[[]int, int]); cell != 4 || fault != marker {
+		panic("AppendSeq lost the first backing write or the producer panic")
+	}
+	if cell, fault := observeAppend(buffered); cell != 90 || fault != marker {
+		panic("buffered AppendSeq mutant did not isolate the lost write")
+	}
+
+	empty := iter.Seq[int](func(func(int) bool) {})
+	collectFromEmpty := func(seq iter.Seq[int]) []int {
+		return slices.AppendSeq([]int{}, seq)
+	}
+	dropPanic := func(seq iter.Seq[int]) (result []int) {
+		defer func() { _ = recover() }()
+		return slices.Collect(seq)
+	}
+	observeCollect := func(collect func(iter.Seq[int]) []int) (fault any) {
+		defer func() { fault = recover() }()
+		collect(firstThenPanic)
+		return
+	}
+	if slices.Collect(empty) != nil || collectFromEmpty(empty) == nil {
+		panic("non-nil Collect mutant did not isolate empty-result nilness")
+	}
+	if observeCollect(slices.Collect[int]) != marker || observeCollect(dropPanic) != nil {
+		panic("swallow-panic Collect mutant did not isolate the lost producer panic")
+	}
+	fmt.Println("Rejected buffered AppendSeq and non-nil/ignore-panic Collect mutants.")
 }

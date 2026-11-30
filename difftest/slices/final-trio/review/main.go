@@ -136,13 +136,18 @@ func stableControl() {
 		{"1 2 1 -1 0 513 256", "ok/slice:256,513/0/256,513|producer:7/nil/2/"},
 		{"1 1 0 -1 0", "ok/slice:/0/|ok/nil/0/"},
 	})
-	tiesExchange := slices.Clone(before)
-	slices.SortStableFunc(tiesExchange, func(x, y int64) int {
+	unstable := func(x, y int64) int {
 		if order(x, y) <= 0 {
 			return -1
 		}
 		return 1
-	})
+	}
+	tiesExchange := slices.Clone(before)
+	slices.SortStableFunc(tiesExchange, unstable)
+	collectedExchange := slices.SortedStableFunc(slices.Values(before), unstable)
+	if slices.Equal(want, collectedExchange) {
+		panic("tie exchange mutation survived collection")
+	}
 	if slices.Equal(want, tiesExchange) || slices.Equal(want, before) {
 		panic("tie exchange or rollback mutation survived")
 	}

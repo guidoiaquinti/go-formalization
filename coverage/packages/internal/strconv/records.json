@@ -186,5 +186,1114 @@
     "check": "difftest/internal/strconv/bool/check.go",
     "control": "difftest/internal/strconv/bool/review/main.go",
     "review": "coverage/packages/internal/strconv/Error.Error.md"
+  },
+  "float64frombits": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatDeps.lean",
+    "model_symbol": "GoLean.Internal.Strconv.float64frombits",
+    "claim": "Reinterprets the input as a binary64 carrier without changing any bit.",
+    "limits": "Full raw IEEE binary32 and binary64 words and signed native int sign inputs. The model views floating values as word carriers. Native inputs and outputs cross noinline bridge boundaries for casts and preserve quiet and signaling NaN payloads. No floating arithmetic beyond the source NaN self-comparison.",
+    "configurations": "Pinned internal Go entry points through an import-free test bridge, compiled Lean, and separate raw-bit IEEE oracle. 2,880 fixed cases and 60,000 samples at seeds 17, 2718 and 65537, including dense NaN payload sampling.",
+    "theorems": [
+      "GoLean.Internal.Strconv.float64frombits_roundTrip"
+    ],
+    "check": "difftest/internal/strconv/float-deps/check.go",
+    "control": "difftest/internal/strconv/float-deps/review/main.go",
+    "review": "coverage/packages/internal/strconv/float64frombits.md"
+  },
+  "float32frombits": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatDeps.lean",
+    "model_symbol": "GoLean.Internal.Strconv.float32frombits",
+    "claim": "Reinterprets the input as a binary32 carrier without changing any bit.",
+    "limits": "Full raw IEEE binary32 and binary64 words and signed native int sign inputs. The model views floating values as word carriers. Native inputs and outputs cross noinline bridge boundaries for casts and preserve quiet and signaling NaN payloads. No floating arithmetic beyond the source NaN self-comparison.",
+    "configurations": "Pinned internal Go entry points through an import-free test bridge, compiled Lean, and separate raw-bit IEEE oracle. 2,880 fixed cases and 60,000 samples at seeds 17, 2718 and 65537, including dense NaN payload sampling.",
+    "theorems": [
+      "GoLean.Internal.Strconv.float32frombits_roundTrip"
+    ],
+    "check": "difftest/internal/strconv/float-deps/check.go",
+    "control": "difftest/internal/strconv/float-deps/review/main.go",
+    "review": "coverage/packages/internal/strconv/float32frombits.md"
+  },
+  "float64bits": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatDeps.lean",
+    "model_symbol": "GoLean.Internal.Strconv.float64bits",
+    "claim": "Returns all bits of the binary64 carrier unchanged.",
+    "limits": "Full raw IEEE binary32 and binary64 words and signed native int sign inputs. The model views floating values as word carriers. Native inputs and outputs cross noinline bridge boundaries for casts and preserve quiet and signaling NaN payloads. No floating arithmetic beyond the source NaN self-comparison.",
+    "configurations": "Pinned internal Go entry points through an import-free test bridge, compiled Lean, and separate raw-bit IEEE oracle. 2,880 fixed cases and 60,000 samples at seeds 17, 2718 and 65537, including dense NaN payload sampling.",
+    "theorems": [
+      "GoLean.Internal.Strconv.float64bits_roundTrip"
+    ],
+    "check": "difftest/internal/strconv/float-deps/check.go",
+    "control": "difftest/internal/strconv/float-deps/review/main.go",
+    "review": "coverage/packages/internal/strconv/float64bits.md"
+  },
+  "float32bits": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatDeps.lean",
+    "model_symbol": "GoLean.Internal.Strconv.float32bits",
+    "claim": "Returns all bits of the binary32 carrier unchanged.",
+    "limits": "Full raw IEEE binary32 and binary64 words and signed native int sign inputs. The model views floating values as word carriers. Native inputs and outputs cross noinline bridge boundaries for casts and preserve quiet and signaling NaN payloads. No floating arithmetic beyond the source NaN self-comparison.",
+    "configurations": "Pinned internal Go entry points through an import-free test bridge, compiled Lean, and separate raw-bit IEEE oracle. 2,880 fixed cases and 60,000 samples at seeds 17, 2718 and 65537, including dense NaN payload sampling.",
+    "theorems": [
+      "GoLean.Internal.Strconv.float32bits_roundTrip"
+    ],
+    "check": "difftest/internal/strconv/float-deps/check.go",
+    "control": "difftest/internal/strconv/float-deps/review/main.go",
+    "review": "coverage/packages/internal/strconv/float32bits.md"
+  },
+  "isNaN": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatDeps.lean",
+    "model_symbol": "GoLean.Internal.Strconv.isNaN",
+    "claim": "Reports whether the binary64 word has an all-ones exponent and nonzero fraction, independent of sign.",
+    "limits": "Full raw IEEE binary32 and binary64 words and signed native int sign inputs. The model views floating values as word carriers. Native inputs and outputs cross noinline bridge boundaries for casts and preserve quiet and signaling NaN payloads. No floating arithmetic beyond the source NaN self-comparison.",
+    "configurations": "Pinned internal Go entry points through an import-free test bridge, compiled Lean, and separate raw-bit IEEE oracle. 2,880 fixed cases and 60,000 samples at seeds 17, 2718 and 65537, including dense NaN payload sampling.",
+    "theorems": [
+      "GoLean.Internal.Strconv.isNaN_distinguishesInfinity"
+    ],
+    "check": "difftest/internal/strconv/float-deps/check.go",
+    "control": "difftest/internal/strconv/float-deps/review/main.go",
+    "review": "coverage/packages/internal/strconv/isNaN.md"
+  },
+  "inf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatDeps.lean",
+    "model_symbol": "GoLean.Internal.Strconv.inf",
+    "claim": "Returns the exact signed infinity word, treating zero and positive arguments alike.",
+    "limits": "Full raw IEEE binary32 and binary64 words and signed native int sign inputs. The model views floating values as word carriers. Native inputs and outputs cross noinline bridge boundaries for casts and preserve quiet and signaling NaN payloads. No floating arithmetic beyond the source NaN self-comparison.",
+    "configurations": "Pinned internal Go entry points through an import-free test bridge, compiled Lean, and separate raw-bit IEEE oracle. 2,880 fixed cases and 60,000 samples at seeds 17, 2718 and 65537, including dense NaN payload sampling.",
+    "theorems": [
+      "GoLean.Internal.Strconv.inf_sign"
+    ],
+    "check": "difftest/internal/strconv/float-deps/check.go",
+    "control": "difftest/internal/strconv/float-deps/review/main.go",
+    "review": "coverage/packages/internal/strconv/inf.md"
+  },
+  "nan": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatDeps.lean",
+    "model_symbol": "GoLean.Internal.Strconv.nan",
+    "claim": "Returns the fixed positive quiet NaN payload 0x7ff8000000000001.",
+    "limits": "Full raw IEEE binary32 and binary64 words and signed native int sign inputs. The model views floating values as word carriers. Native inputs and outputs cross noinline bridge boundaries for casts and preserve quiet and signaling NaN payloads. No floating arithmetic beyond the source NaN self-comparison.",
+    "configurations": "Pinned internal Go entry points through an import-free test bridge, compiled Lean, and separate raw-bit IEEE oracle. 2,880 fixed cases and 60,000 samples at seeds 17, 2718 and 65537, including dense NaN payload sampling.",
+    "theorems": [
+      "GoLean.Internal.Strconv.nan_word"
+    ],
+    "check": "difftest/internal/strconv/float-deps/check.go",
+    "control": "difftest/internal/strconv/float-deps/review/main.go",
+    "review": "coverage/packages/internal/strconv/nan.md"
+  },
+  "bool2": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/Bool2.lean",
+    "model_symbol": "GoLean.Internal.Strconv.bool2",
+    "claim": "Returns zero exactly for false and one exactly for true.",
+    "limits": "Models numeric values shared by every type admitted by the generic constraint. Exhaustive on Booleans. Covers representative built-in and defined result types.",
+    "configurations": "Private Go generic declaration via a test-only same-package bridge and external test, with int, uint32, uint64 and defined types of each underlying type. Twelve Go observations and two compiled Lean rows.",
+    "theorems": [
+      "GoLean.Internal.Strconv.bool2_zero_iff",
+      "GoLean.Internal.Strconv.bool2_one_iff"
+    ],
+    "check": "difftest/internal/strconv/bool2/check.go"
+  },
+  "commonPrefixLenIgnoreCase": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatPrefix.lean",
+    "model_symbol": "GoLean.Internal.Strconv.commonPrefixLenIgnoreCase",
+    "claim": "Returns the matching byte prefix length after folding ASCII capitals in the first input only.",
+    "limits": "Uses raw input bytes and raw binary64 results. Separately distinguishes failure from positive-zero bits. Ordinary numeric parsing is outside scope.",
+    "configurations": "Pinned private Go declarations via test-only bridge, compiled Lean, and table-driven prefix oracles. 82,048 rows including 22,048 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Internal.Strconv.commonPrefixLenIgnoreCase_zip"
+    ],
+    "check": "difftest/internal/strconv/float-prefix/check.go"
+  },
+  "special": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatPrefix.lean",
+    "model_symbol": "GoLean.Internal.Strconv.special",
+    "claim": "Recognizes unsigned NaN and signed or unsigned infinity prefixes, reporting raw IEEE bits and consumed bytes. An incomplete infinity after inf consumes only inf.",
+    "limits": "Uses raw input bytes and raw binary64 results. Separately distinguishes failure from positive-zero bits. Ordinary numeric parsing is outside scope.",
+    "configurations": "Pinned private Go declarations via test-only bridge, compiled Lean, and table-driven prefix oracles. 82,048 rows including 22,048 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Internal.Strconv.special_partialInfinity",
+      "GoLean.Internal.Strconv.special_signedNaN"
+    ],
+    "check": "difftest/internal/strconv/float-prefix/check.go"
+  },
+  "digitZero": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/DecimalText.lean",
+    "model_symbol": "GoLean.Internal.Strconv.DecimalText.digitZero",
+    "claim": "Writes ASCII zero to every byte of the destination window and returns its length. Bytes outside the window remain unchanged.",
+    "limits": "Covers initialized decimal state with at most 800 visible digits and bounded points from -1000 to 1000. Models bytes and writable slice windows. Nil decimal receivers and allocation overflow are outside scope.",
+    "configurations": "Pinned private Go calls through a same-package bridge and external test, compiled Lean, and independent text-layout and buffer oracles. 61,296 rows including 1,296 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Internal.Strconv.DecimalText.digitZero_window"
+    ],
+    "check": "difftest/internal/strconv/decimal-text/check.go"
+  },
+  "decimal.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/DecimalText.lean",
+    "model_symbol": "GoLean.Internal.Strconv.DecimalText.decimalString",
+    "claim": "Formats the stored decimal digits with a decimal point or zero-padding as needed. Zero used digits format as 0, independently of the point and flags.",
+    "limits": "Covers initialized decimal state with at most 800 visible digits and bounded points from -1000 to 1000. Models bytes and writable slice windows. Nil decimal receivers and allocation overflow are outside scope.",
+    "configurations": "Pinned private Go calls through a same-package bridge and external test, compiled Lean, and independent text-layout and buffer oracles. 61,296 rows including 1,296 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Internal.Strconv.DecimalText.decimalString_empty"
+    ],
+    "check": "difftest/internal/strconv/decimal-text/check.go"
+  },
+  "trim": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/DecimalText.lean",
+    "model_symbol": "GoLean.Internal.Strconv.DecimalText.trim",
+    "claim": "Drops trailing ASCII zero digits from the visible count, setting the point to zero when no digits remain. Preserves backing bytes and flags.",
+    "limits": "Covers initialized decimal state with at most 800 visible digits and bounded points from -1000 to 1000. Models bytes and writable slice windows. Nil decimal receivers and allocation overflow are outside scope.",
+    "configurations": "Pinned private Go calls through a same-package bridge and external test, compiled Lean, and independent text-layout and buffer oracles. 61,296 rows including 1,296 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Internal.Strconv.DecimalText.trim_preservesStorage",
+      "GoLean.Internal.Strconv.DecimalText.trim_zero"
+    ],
+    "check": "difftest/internal/strconv/decimal-text/check.go"
+  },
+  "decimal.Assign": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/DecimalRound.lean",
+    "model_symbol": "GoLean.Internal.Strconv.DecimalRound.assign",
+    "claim": "Stores the unsigned integer decimal digits and trims trailing zeros. Assigning zero preserves backing bytes and resets count and point.",
+    "limits": "Uses initialized decimal state with ASCII digits and points between -1000 and 1000. Models the active digit region and initialized flags. Go verifies untouched backing bytes separately. Nil receivers and malformed digit bytes are outside scope.",
+    "configurations": "Direct pinned Go calls via a same-package test-only bridge, compiled Lean, and independent string and big-integer oracles. 61,512 rows including 1,512 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Internal.Strconv.DecimalRound.assign_zero"
+    ],
+    "check": "difftest/internal/strconv/decimal-round/check.go"
+  },
+  "shouldRoundUp": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/DecimalRound.lean",
+    "model_symbol": "GoLean.Internal.Strconv.DecimalRound.shouldRoundUp",
+    "claim": "Chooses the half-even rounding direction, treating a truncated exact-looking midpoint as above halfway.",
+    "limits": "Uses initialized decimal state with ASCII digits and points between -1000 and 1000. Models the active digit region and initialized flags. Go verifies untouched backing bytes separately. Nil receivers and malformed digit bytes are outside scope.",
+    "configurations": "Direct pinned Go calls via a same-package test-only bridge, compiled Lean, and independent string and big-integer oracles. 61,512 rows including 1,512 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Internal.Strconv.DecimalRound.shouldRoundUp_midpoint"
+    ],
+    "check": "difftest/internal/strconv/decimal-round/check.go"
+  },
+  "decimal.RoundDown": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/DecimalRound.lean",
+    "model_symbol": "GoLean.Internal.Strconv.DecimalRound.roundDown",
+    "claim": "Preserves storage, trims the retained prefix, and canonicalizes zero when no digits remain. Out-of-range cuts preserve state.",
+    "limits": "Uses initialized decimal state with ASCII digits and points between -1000 and 1000. Models the active digit region and initialized flags. Go verifies untouched backing bytes separately. Nil receivers and malformed digit bytes are outside scope.",
+    "configurations": "Direct pinned Go calls via a same-package test-only bridge, compiled Lean, and independent string and big-integer oracles. 61,512 rows including 1,512 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Internal.Strconv.DecimalRound.roundDown_cutZero"
+    ],
+    "check": "difftest/internal/strconv/decimal-round/check.go"
+  },
+  "decimal.RoundUp": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/DecimalRound.lean",
+    "model_symbol": "GoLean.Internal.Strconv.DecimalRound.roundUp",
+    "claim": "Increments the last retained non-nine digit or carries into a new leading one and advances the point. Out-of-range cuts preserve state.",
+    "limits": "Uses initialized decimal state with ASCII digits and points between -1000 and 1000. Models the active digit region and initialized flags. Go verifies untouched backing bytes separately. Nil receivers and malformed digit bytes are outside scope.",
+    "configurations": "Direct pinned Go calls via a same-package test-only bridge, compiled Lean, and independent string and big-integer oracles. 61,512 rows including 1,512 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Internal.Strconv.DecimalRound.roundUp_carry"
+    ],
+    "check": "difftest/internal/strconv/decimal-round/check.go"
+  },
+  "decimal.Round": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/DecimalRound.lean",
+    "model_symbol": "GoLean.Internal.Strconv.DecimalRound.round",
+    "claim": "Chooses the appropriate rounding direction and updates the decimal state. An odd retained digit rounds up at a true midpoint.",
+    "limits": "Uses initialized decimal state with ASCII digits and points between -1000 and 1000. Models the active digit region and initialized flags. Go verifies untouched backing bytes separately. Nil receivers and malformed digit bytes are outside scope.",
+    "configurations": "Direct pinned Go calls via a same-package test-only bridge, compiled Lean, and independent string and big-integer oracles. 61,512 rows including 1,512 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Internal.Strconv.DecimalRound.round_oddMidpoint"
+    ],
+    "check": "difftest/internal/strconv/decimal-round/check.go"
+  },
+  "decimal.RoundedInteger": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/DecimalRound.lean",
+    "model_symbol": "GoLean.Internal.Strconv.DecimalRound.roundedInteger",
+    "claim": "Rounds the decimal integer part using the recorded tie state. Points above 20 return max uint64, and in-range arithmetic wraps at 64 bits.",
+    "limits": "Uses initialized decimal state with ASCII digits and points between -1000 and 1000. Models the active digit region and initialized flags. Go verifies untouched backing bytes separately. Nil receivers and malformed digit bytes are outside scope.",
+    "configurations": "Direct pinned Go calls via a same-package test-only bridge, compiled Lean, and independent string and big-integer oracles. 61,512 rows including 1,512 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Internal.Strconv.DecimalRound.roundedInteger_sentinel"
+    ],
+    "check": "difftest/internal/strconv/decimal-round/check.go"
+  },
+  "underscoreOK": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ParseIntegers.lean",
+    "model_symbol": "GoLean.Strconv.ParseIntegers.underscoreOK",
+    "claim": "Accepts underscores only between digits or just after a recognized prefix, using hex digit rules after a hexadecimal prefix.",
+    "limits": "Bounded byte strings and selected valid and invalid base and width parameters. Native int is parameterized in the model and tested at 64 bits on this host. Public errors are compared by fields, sentinel and diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 on the public entry points and an internal/strconv test overlay, compiled Lean and an arbitrary-precision arithmetic and adjacency oracle agree on 154,666 cases, including 94,666 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ParseIntegers.underscoreOK_initial"
+    ],
+    "check": "difftest/strconv/parse-integers/check.go",
+    "review_sources": [
+      "difftest/strconv/parse-integers/testdata/export_test.go",
+      "difftest/strconv/parse-integers/testdata/parse_integers_test.go"
+    ]
+  },
+  "ParseUint": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ParseIntegers.lean",
+    "model_symbol": "GoLean.Strconv.ParseIntegers.parseUint",
+    "claim": "Validates radix and bit size, interprets unsigned integer prefixes and separators, and returns the saturated value and error category at the first overflow.",
+    "limits": "Bounded byte strings and selected valid and invalid base and width parameters. Native int is parameterized in the model and tested at 64 bits on this host. Public errors are compared by fields, sentinel and diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 on the public entry points and an internal/strconv test overlay, compiled Lean and an arbitrary-precision arithmetic and adjacency oracle agree on 154,666 cases, including 94,666 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ParseIntegers.parseUint_empty"
+    ],
+    "check": "difftest/strconv/parse-integers/check.go",
+    "review_sources": [
+      "difftest/strconv/parse-integers/testdata/export_test.go",
+      "difftest/strconv/parse-integers/testdata/parse_integers_test.go"
+    ]
+  },
+  "ParseInt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ParseIntegers.lean",
+    "model_symbol": "GoLean.Strconv.ParseIntegers.parseInt",
+    "claim": "Handles optional signs and returns the value or signed saturation with the pinned status, including the one-bit limits.",
+    "limits": "Bounded byte strings and selected valid and invalid base and width parameters. Native int is parameterized in the model and tested at 64 bits on this host. Public errors are compared by fields, sentinel and diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 on the public entry points and an internal/strconv test overlay, compiled Lean and an arbitrary-precision arithmetic and adjacency oracle agree on 154,666 cases, including 94,666 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ParseIntegers.parseInt_oneBit"
+    ],
+    "check": "difftest/strconv/parse-integers/check.go",
+    "review_sources": [
+      "difftest/strconv/parse-integers/testdata/export_test.go",
+      "difftest/strconv/parse-integers/testdata/parse_integers_test.go"
+    ]
+  },
+  "Atoi": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ParseIntegers.lean",
+    "model_symbol": "GoLean.Strconv.ParseIntegers.atoi",
+    "claim": "Parses signed decimal into a native-width integer through the small-input and general paths.",
+    "limits": "Bounded byte strings and selected valid and invalid base and width parameters. Native int is parameterized in the model and tested at 64 bits on this host. Public errors are compared by fields, sentinel and diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 on the public entry points and an internal/strconv test overlay, compiled Lean and an arbitrary-precision arithmetic and adjacency oracle agree on 154,666 cases, including 94,666 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ParseIntegers.atoi_signOnly"
+    ],
+    "check": "difftest/strconv/parse-integers/check.go",
+    "review_sources": [
+      "difftest/strconv/parse-integers/testdata/export_test.go",
+      "difftest/strconv/parse-integers/testdata/parse_integers_test.go"
+    ]
+  },
+  "log10Pow2": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FormatHelpers.lean",
+    "model_symbol": "GoLean.Strconv.FormatHelpers.log10Pow2",
+    "claim": "Computes the floor of the base-ten logarithm of 2 raised to the given exponent.",
+    "limits": "All integer exponents from -1280 through 1280.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean and arbitrary-precision decimal, radix and logarithm references agree on 138,429 rows, including 78,429 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FormatHelpers.log10Pow2_zero"
+    ],
+    "check": "difftest/internal/strconv/format-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/format-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/format-helpers/testdata/format_helpers_test.go"
+    ]
+  },
+  "log2Pow10": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FormatHelpers.lean",
+    "model_symbol": "GoLean.Strconv.FormatHelpers.log2Pow10",
+    "claim": "Computes the floor of the base-two logarithm of 10 raised to the given exponent.",
+    "limits": "All integer exponents from -350 through 350.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean and arbitrary-precision decimal, radix and logarithm references agree on 138,429 rows, including 78,429 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FormatHelpers.log2Pow10_negativeOne"
+    ],
+    "check": "difftest/internal/strconv/format-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/format-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/format-helpers/testdata/format_helpers_test.go"
+    ]
+  },
+  "numDigits": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FormatHelpers.lean",
+    "model_symbol": "GoLean.Strconv.FormatHelpers.numDigits",
+    "claim": "Returns the decimal digit count of positive unsigned words and the pinned zero result for an input of zero.",
+    "limits": "Unsigned 64-bit words with exhaustive 16-bit inputs and sampled large values.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean and arbitrary-precision decimal, radix and logarithm references agree on 138,429 rows, including 78,429 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FormatHelpers.numDigits_zero"
+    ],
+    "check": "difftest/internal/strconv/format-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/format-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/format-helpers/testdata/format_helpers_test.go"
+    ]
+  },
+  "small": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FormatHelpers.lean",
+    "model_symbol": "GoLean.Strconv.FormatHelpers.small",
+    "claim": "Formats the decimal values from 0 to 99 using their pinned short table representation.",
+    "limits": "Exhausts the supported domain and checks nearby bounds panics.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean and arbitrary-precision decimal, radix and logarithm references agree on 138,429 rows, including 78,429 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FormatHelpers.small_ninetyNine"
+    ],
+    "check": "difftest/internal/strconv/format-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/format-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/format-helpers/testdata/format_helpers_test.go"
+    ]
+  },
+  "formatBase10": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FormatHelpers.lean",
+    "model_symbol": "GoLean.Strconv.FormatHelpers.formatBase10",
+    "claim": "Fills the destination with decimal digits, with zero padding on the left.",
+    "limits": "Destination widths large enough for the selected unsigned word, plus zero width with zero input.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean and arbitrary-precision decimal, radix and logarithm references agree on 138,429 rows, including 78,429 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FormatHelpers.formatBase10_zeroWidth"
+    ],
+    "check": "difftest/internal/strconv/format-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/format-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/format-helpers/testdata/format_helpers_test.go"
+    ]
+  },
+  "RuntimeFormatBase10": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FormatHelpers.lean",
+    "model_symbol": "GoLean.Strconv.FormatHelpers.runtimeFormatBase10",
+    "claim": "Writes the decimal digits into the buffer tail and returns the offset of the first written byte.",
+    "limits": "Bounded destination lengths, including insufficient buffers with slice-bounds panics.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean and arbitrary-precision decimal, radix and logarithm references agree on 138,429 rows, including 78,429 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FormatHelpers.runtimeFormatBase10_zero"
+    ],
+    "check": "difftest/internal/strconv/format-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/format-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/format-helpers/testdata/format_helpers_test.go"
+    ]
+  },
+  "setDigits": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FormatHelpers.lean",
+    "model_symbol": "GoLean.Strconv.FormatHelpers.setDigits",
+    "claim": "Writes a decimal digit window and returns the adjusted scale and count after trimming trailing zeros.",
+    "limits": "Requested widths either fit the value and buffer or exceed the buffer. Compares exact retained buffer contents.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean and arbitrary-precision decimal, radix and logarithm references agree on 138,429 rows, including 78,429 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FormatHelpers.setDigits_tooWide"
+    ],
+    "check": "difftest/internal/strconv/format-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/format-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/format-helpers/testdata/format_helpers_test.go"
+    ]
+  },
+  "formatBits": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FormatHelpers.lean",
+    "model_symbol": "GoLean.Strconv.FormatHelpers.formatBits",
+    "claim": "Formats a nondecimal base through the string or append path, with the requested sign and backing reuse.",
+    "limits": "Tests radices 2–36 except 10 and nearby illegal radices, varying signed interpretation, length, capacity and nil buffers.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean and arbitrary-precision decimal, radix and logarithm references agree on 138,429 rows, including 78,429 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FormatHelpers.formatBits_decimal"
+    ],
+    "check": "difftest/internal/strconv/format-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/format-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/format-helpers/testdata/format_helpers_test.go"
+    ]
+  },
+  "unrounded.floor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ScaleHelpers.lean",
+    "model_symbol": "GoLean.Strconv.ScaleHelpers.floor",
+    "claim": "Discards the two low fraction bits.",
+    "limits": "All low fraction patterns and bounded seeded uint64 inputs.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean, arbitrary-precision arithmetic and IEEE packing references agree on 127,808 rows, including 67,808 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ScaleHelpers.floor_fraction"
+    ],
+    "check": "difftest/internal/strconv/scale-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/scale-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/scale-helpers/testdata/scale_helpers_test.go"
+    ]
+  },
+  "unrounded.roundHalfDown": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ScaleHelpers.lean",
+    "model_symbol": "GoLean.Strconv.ScaleHelpers.roundHalfDown",
+    "claim": "Rounds to the nearest integer with ties downward.",
+    "limits": "Includes modular addition at the unsigned carry boundary.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean, arbitrary-precision arithmetic and IEEE packing references agree on 127,808 rows, including 67,808 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ScaleHelpers.roundHalfDown_tie"
+    ],
+    "check": "difftest/internal/strconv/scale-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/scale-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/scale-helpers/testdata/scale_helpers_test.go"
+    ]
+  },
+  "unrounded.round": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ScaleHelpers.lean",
+    "model_symbol": "GoLean.Strconv.ScaleHelpers.round",
+    "claim": "Rounds to the nearest even integer at a tie.",
+    "limits": "Includes both tie parities and modular addition at the unsigned carry boundary.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean, arbitrary-precision arithmetic and IEEE packing references agree on 127,808 rows, including 67,808 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ScaleHelpers.round_tieEven"
+    ],
+    "check": "difftest/internal/strconv/scale-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/scale-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/scale-helpers/testdata/scale_helpers_test.go"
+    ]
+  },
+  "unrounded.roundHalfUp": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ScaleHelpers.lean",
+    "model_symbol": "GoLean.Strconv.ScaleHelpers.roundHalfUp",
+    "claim": "Rounds to the nearest integer with ties upward.",
+    "limits": "Includes modular addition at the unsigned carry boundary.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean, arbitrary-precision arithmetic and IEEE packing references agree on 127,808 rows, including 67,808 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ScaleHelpers.roundHalfUp_tie"
+    ],
+    "check": "difftest/internal/strconv/scale-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/scale-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/scale-helpers/testdata/scale_helpers_test.go"
+    ]
+  },
+  "unrounded.ceil": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ScaleHelpers.lean",
+    "model_symbol": "GoLean.Strconv.ScaleHelpers.ceil",
+    "claim": "Rounds any nonzero fraction upward.",
+    "limits": "Includes modular addition at the unsigned carry boundary.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean, arbitrary-precision arithmetic and IEEE packing references agree on 127,808 rows, including 67,808 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ScaleHelpers.ceil_fraction"
+    ],
+    "check": "difftest/internal/strconv/scale-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/scale-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/scale-helpers/testdata/scale_helpers_test.go"
+    ]
+  },
+  "unrounded.nudge": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ScaleHelpers.lean",
+    "model_symbol": "GoLean.Strconv.ScaleHelpers.nudge",
+    "claim": "Adds a signed delta modulo the unsigned word width.",
+    "limits": "Bounded signed deltas and varied uint64 inputs, including wraparound.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean, arbitrary-precision arithmetic and IEEE packing references agree on 127,808 rows, including 67,808 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ScaleHelpers.nudge_zero"
+    ],
+    "check": "difftest/internal/strconv/scale-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/scale-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/scale-helpers/testdata/scale_helpers_test.go"
+    ]
+  },
+  "unmin": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ScaleHelpers.lean",
+    "model_symbol": "GoLean.Strconv.ScaleHelpers.unmin",
+    "claim": "Computes the minimum encoded unrounded value for the given rounded value.",
+    "limits": "Includes modular arithmetic near zero and the unsigned carry boundary.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean, arbitrary-precision arithmetic and IEEE packing references agree on 127,808 rows, including 67,808 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ScaleHelpers.unmin_one"
+    ],
+    "check": "difftest/internal/strconv/scale-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/scale-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/scale-helpers/testdata/scale_helpers_test.go"
+    ]
+  },
+  "unrounded.div": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ScaleHelpers.lean",
+    "model_symbol": "GoLean.Strconv.ScaleHelpers.div",
+    "claim": "Divides the encoding and preserves a sticky low bit when required, with a zero-divisor panic.",
+    "limits": "Bounded sampled uint64 operands, including zero and the maximum word.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean, arbitrary-precision arithmetic and IEEE packing references agree on 127,808 rows, including 67,808 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ScaleHelpers.div_zero"
+    ],
+    "check": "difftest/internal/strconv/scale-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/scale-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/scale-helpers/testdata/scale_helpers_test.go"
+    ]
+  },
+  "unrounded.rsh": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ScaleHelpers.lean",
+    "model_symbol": "GoLean.Strconv.ScaleHelpers.rsh",
+    "claim": "Right-shifts the encoding while preserving a sticky low bit for discarded information.",
+    "limits": "Includes negative-shift panics and shifts at and beyond 64.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean, arbitrary-precision arithmetic and IEEE packing references agree on 127,808 rows, including 67,808 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ScaleHelpers.rsh_negative"
+    ],
+    "check": "difftest/internal/strconv/scale-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/scale-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/scale-helpers/testdata/scale_helpers_test.go"
+    ]
+  },
+  "skewed": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ScaleHelpers.lean",
+    "model_symbol": "GoLean.Strconv.ScaleHelpers.skewed",
+    "claim": "Computes the pinned base-ten footprint of three quarters times a binary power.",
+    "limits": "Every exponent in [-1280,1280], checked against exact arithmetic.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean, arbitrary-precision arithmetic and IEEE packing references agree on 127,808 rows, including 67,808 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ScaleHelpers.skewed_zero"
+    ],
+    "check": "difftest/internal/strconv/scale-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/scale-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/scale-helpers/testdata/scale_helpers_test.go"
+    ]
+  },
+  "pack64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ScaleHelpers.lean",
+    "model_symbol": "GoLean.Strconv.ScaleHelpers.pack64",
+    "claim": "Packs a signed double mantissa and exponent and returns signed infinity with the range sentinel on overflow.",
+    "limits": "Normalized or subnormal 53-bit mantissa input with sign, and valid native-format exponents plus the overflow boundary.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean, arbitrary-precision arithmetic and IEEE packing references agree on 127,808 rows, including 67,808 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ScaleHelpers.pack64_overflow"
+    ],
+    "check": "difftest/internal/strconv/scale-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/scale-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/scale-helpers/testdata/scale_helpers_test.go"
+    ]
+  },
+  "pack32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ScaleHelpers.lean",
+    "model_symbol": "GoLean.Strconv.ScaleHelpers.pack32",
+    "claim": "Packs a signed single-precision mantissa and exponent and returns signed infinity with the range sentinel on overflow.",
+    "limits": "Normalized or subnormal 24-bit mantissa input with sign, and valid native-format exponents plus the overflow boundary.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean, arbitrary-precision arithmetic and IEEE packing references agree on 127,808 rows, including 67,808 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ScaleHelpers.pack32_overflow"
+    ],
+    "check": "difftest/internal/strconv/scale-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/scale-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/scale-helpers/testdata/scale_helpers_test.go"
+    ]
+  },
+  "prescale": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ScaleHelpers.lean",
+    "model_symbol": "GoLean.Strconv.ScaleHelpers.prescale",
+    "claim": "Loads the two pinned power-of-ten mantissa words and calculates the shift.",
+    "limits": "Every table exponent, adjacent out-of-range cases, and bounded exponent and log arguments.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean, arbitrary-precision arithmetic and IEEE packing references agree on 127,808 rows, including 67,808 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ScaleHelpers.prescale_belowTable"
+    ],
+    "check": "difftest/internal/strconv/scale-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/scale-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/scale-helpers/testdata/scale_helpers_test.go"
+    ]
+  },
+  "uscale": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ScaleHelpers.lean",
+    "model_symbol": "GoLean.Strconv.ScaleHelpers.uscale",
+    "claim": "Returns a scaled word with its sticky bit using the two-word multiplier and the pinned borrow and remainder rules.",
+    "limits": "Bounded shifts with low-six-bit masking, pinned mantissa pairs and sampled synthetic mantissa pairs.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean, arbitrary-precision arithmetic and IEEE packing references agree on 127,808 rows, including 67,808 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ScaleHelpers.uscale_zero"
+    ],
+    "check": "difftest/internal/strconv/scale-helpers/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/scale-helpers/testdata/export_test.go",
+      "difftest/internal/strconv/scale-helpers/testdata/scale_helpers_test.go"
+    ]
+  },
+  "prefixIsLessThan": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/DecimalScale.lean",
+    "model_symbol": "GoLean.Internal.Strconv.DecimalScale.prefixIsLessThan",
+    "claim": "Reports whether the candidate prefix is bytewise less than the comparison string.",
+    "limits": "Bounded arbitrary byte pairs. Compares significant digits, point, sign and truncation. Inactive digit cells are outside the projection.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean and rational-arithmetic and byte-grammar references agree on 67,564 cases, including 7,564 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Internal.Strconv.DecimalScale.prefixIsLessThan_emptySuffix"
+    ],
+    "check": "difftest/internal/strconv/decimal-scale/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/decimal-scale/testdata/export_test.go",
+      "difftest/internal/strconv/decimal-scale/testdata/decimal_scale_test.go"
+    ]
+  },
+  "leftShift": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/DecimalScale.lean",
+    "model_symbol": "GoLean.Internal.Strconv.DecimalScale.leftShift",
+    "claim": "Multiplies the decimal by a binary power in a single pass.",
+    "limits": "Normalized nonzero decimal inputs, native single-pass shift bounds and at most 800 significant digits. Compares significant digits, point, sign and truncation. Inactive digit cells are outside the projection.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean and rational-arithmetic and byte-grammar references agree on 67,564 cases, including 7,564 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Internal.Strconv.DecimalScale.leftShift_one"
+    ],
+    "check": "difftest/internal/strconv/decimal-scale/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/decimal-scale/testdata/export_test.go",
+      "difftest/internal/strconv/decimal-scale/testdata/decimal_scale_test.go"
+    ]
+  },
+  "rightShift": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/DecimalScale.lean",
+    "model_symbol": "GoLean.Internal.Strconv.DecimalScale.rightShift",
+    "claim": "Divides the decimal by a binary power in a single pass.",
+    "limits": "Normalized decimals or zero, native single-pass shift bounds and at most 800 significant digits. Compares significant digits, point, sign and truncation. Inactive digit cells are outside the projection.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean and rational-arithmetic and byte-grammar references agree on 67,564 cases, including 7,564 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Internal.Strconv.DecimalScale.rightShift_zero"
+    ],
+    "check": "difftest/internal/strconv/decimal-scale/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/decimal-scale/testdata/export_test.go",
+      "difftest/internal/strconv/decimal-scale/testdata/decimal_scale_test.go"
+    ]
+  },
+  "decimal.Shift": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/DecimalScale.lean",
+    "model_symbol": "GoLean.Internal.Strconv.DecimalScale.shift",
+    "claim": "Applies a signed binary shift in native-safe chunks and preserves zero input or zero shift.",
+    "limits": "Bounded normalized inputs and signed shift distances from -150 through 150. Compares significant digits, point, sign and truncation. Inactive digit cells are outside the projection.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean and rational-arithmetic and byte-grammar references agree on 67,564 cases, including 7,564 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Internal.Strconv.DecimalScale.shift_zero"
+    ],
+    "check": "difftest/internal/strconv/decimal-scale/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/decimal-scale/testdata/export_test.go",
+      "difftest/internal/strconv/decimal-scale/testdata/decimal_scale_test.go"
+    ]
+  },
+  "decimal.set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/DecimalScale.lean",
+    "model_symbol": "GoLean.Internal.Strconv.DecimalScale.set",
+    "claim": "Parses decimal input and exponent into the existing decimal, preserving partially written visible state on failure.",
+    "limits": "Bounded raw strings including digit-buffer saturation, failed exponents and underscores delegated to the caller. Compares significant digits, point, sign and truncation. Inactive digit cells are outside the projection.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean and rational-arithmetic and byte-grammar references agree on 67,564 cases, including 7,564 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Internal.Strconv.DecimalScale.set_empty"
+    ],
+    "check": "difftest/internal/strconv/decimal-scale/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/decimal-scale/testdata/export_test.go",
+      "difftest/internal/strconv/decimal-scale/testdata/decimal_scale_test.go"
+    ]
+  },
+  "fmtEFG": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FloatText.lean",
+    "model_symbol": "GoLean.Strconv.FloatText.fmtEFG",
+    "claim": "Formats the supplied decimal digit window in fixed, scientific or general notation, with the pinned unknown-format output.",
+    "limits": "Bounded digit windows, exponents, binary32 and binary64 mantissa widths, and precisions. Compares complete bytes and append prefixes. Allocation behavior is outside the model.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean and big-integer scaling and rounding references agree on 127,882 rows, including 67,882 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FloatText.fmtEFG_unknown"
+    ],
+    "check": "difftest/internal/strconv/float-text/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-text/testdata/export_test.go",
+      "difftest/internal/strconv/float-text/testdata/float_text_test.go"
+    ]
+  },
+  "fmtB": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FloatText.lean",
+    "model_symbol": "GoLean.Strconv.FloatText.fmtB",
+    "claim": "Appends the signed decimal mantissa and binary exponent notation.",
+    "limits": "Bounded digit windows, exponents, binary32 and binary64 mantissa widths, and precisions. Compares complete bytes and append prefixes. Allocation behavior is outside the model.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean and big-integer scaling and rounding references agree on 127,882 rows, including 67,882 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FloatText.fmtB_zero"
+    ],
+    "check": "difftest/internal/strconv/float-text/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-text/testdata/export_test.go",
+      "difftest/internal/strconv/float-text/testdata/float_text_test.go"
+    ]
+  },
+  "fmtX": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FloatText.lean",
+    "model_symbol": "GoLean.Strconv.FloatText.fmtX",
+    "claim": "Appends hexadecimal floating-point notation with normalization, case, precision, zero padding and ties-to-even rounding.",
+    "limits": "Bounded digit windows, exponents, binary32 and binary64 mantissa widths, and precisions. Compares complete bytes and append prefixes. Allocation behavior is outside the model.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv test overlay, compiled Lean and big-integer scaling and rounding references agree on 127,882 rows, including 67,882 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FloatText.fmtX_prefix"
+    ],
+    "check": "difftest/internal/strconv/float-text/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-text/testdata/export_test.go",
+      "difftest/internal/strconv/float-text/testdata/float_text_test.go"
+    ]
+  },
+  "readFloat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatRead.lean",
+    "model_symbol": "GoLean.Internal.Strconv.FloatRead.readFloat",
+    "claim": "Scans the decimal or hexadecimal mantissa and exponent, reporting the exact cursor, sign, truncation and validity.",
+    "limits": "Bounded decimal and hexadecimal input strings, IEEE32 and IEEE64 boundaries, representative invalid widths, normalized decimal fallback values and up to 19-digit direct coefficients. Compares bit patterns, cursors and error categories. The floatBits mutation of its internal scratch decimal is outside the projection.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry point, compiled Lean and arbitrary-precision rational and independent lexical references agree on 132,962 cases, including 72,962 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Repeats every 97th atof row with optimization disabled.",
+    "theorems": [
+      "GoLean.Internal.Strconv.FloatRead.readFloat_empty"
+    ],
+    "check": "difftest/internal/strconv/float-read/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-read/testdata/export_test.go",
+      "difftest/internal/strconv/float-read/testdata/float_read_test.go"
+    ]
+  },
+  "decimal.floatBits": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatRead.lean",
+    "model_symbol": "GoLean.Internal.Strconv.FloatRead.decimalFloatBits",
+    "claim": "Rounds the decimal fallback magnitude into binary32 or binary64 and reports overflow.",
+    "limits": "Bounded decimal and hexadecimal input strings, IEEE32 and IEEE64 boundaries, representative invalid widths, normalized decimal fallback values and up to 19-digit direct coefficients. Compares bit patterns, cursors and error categories. The floatBits mutation of its internal scratch decimal is outside the projection.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry point, compiled Lean and arbitrary-precision rational and independent lexical references agree on 132,962 cases, including 72,962 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Repeats every 97th atof row with optimization disabled.",
+    "theorems": [
+      "GoLean.Internal.Strconv.FloatRead.decimalFloatBits_zero"
+    ],
+    "check": "difftest/internal/strconv/float-read/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-read/testdata/export_test.go",
+      "difftest/internal/strconv/float-read/testdata/float_read_test.go"
+    ]
+  },
+  "atof32exact": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatRead.lean",
+    "model_symbol": "GoLean.Internal.Strconv.FloatRead.atof32exact",
+    "claim": "Produces the binary32 exact fast-path result and reports whether its precision preconditions held.",
+    "limits": "Bounded decimal and hexadecimal input strings, IEEE32 and IEEE64 boundaries, representative invalid widths, normalized decimal fallback values and up to 19-digit direct coefficients. Compares bit patterns, cursors and error categories. The floatBits mutation of its internal scratch decimal is outside the projection.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry point, compiled Lean and arbitrary-precision rational and independent lexical references agree on 132,962 cases, including 72,962 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Repeats every 97th atof row with optimization disabled.",
+    "theorems": [
+      "GoLean.Internal.Strconv.FloatRead.atof32exact_wide"
+    ],
+    "check": "difftest/internal/strconv/float-read/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-read/testdata/export_test.go",
+      "difftest/internal/strconv/float-read/testdata/float_read_test.go"
+    ]
+  },
+  "atof64exact": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatRead.lean",
+    "model_symbol": "GoLean.Internal.Strconv.FloatRead.atof64exact",
+    "claim": "Produces the binary64 exact fast-path result and reports whether its precision preconditions held.",
+    "limits": "Bounded decimal and hexadecimal input strings, IEEE32 and IEEE64 boundaries, representative invalid widths, normalized decimal fallback values and up to 19-digit direct coefficients. Compares bit patterns, cursors and error categories. The floatBits mutation of its internal scratch decimal is outside the projection.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry point, compiled Lean and arbitrary-precision rational and independent lexical references agree on 132,962 cases, including 72,962 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Repeats every 97th atof row with optimization disabled.",
+    "theorems": [
+      "GoLean.Internal.Strconv.FloatRead.atof64exact_wide"
+    ],
+    "check": "difftest/internal/strconv/float-read/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-read/testdata/export_test.go",
+      "difftest/internal/strconv/float-read/testdata/float_read_test.go"
+    ]
+  },
+  "atofHex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatRead.lean",
+    "model_symbol": "GoLean.Internal.Strconv.FloatRead.atofHex",
+    "claim": "Rounds a hexadecimal mantissa, signed exponent and sticky tail to native-width IEEE bits.",
+    "limits": "Bounded decimal and hexadecimal input strings, IEEE32 and IEEE64 boundaries, representative invalid widths, normalized decimal fallback values and up to 19-digit direct coefficients. Compares bit patterns, cursors and error categories. The floatBits mutation of its internal scratch decimal is outside the projection.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry point, compiled Lean and arbitrary-precision rational and independent lexical references agree on 132,962 cases, including 72,962 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Repeats every 97th atof row with optimization disabled.",
+    "theorems": [
+      "GoLean.Internal.Strconv.FloatRead.atofHex_zero"
+    ],
+    "check": "difftest/internal/strconv/float-read/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-read/testdata/export_test.go",
+      "difftest/internal/strconv/float-read/testdata/float_read_test.go"
+    ]
+  },
+  "parseFloat32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatRead.lean",
+    "model_symbol": "GoLean.Internal.Strconv.FloatRead.parseFloat32",
+    "claim": "Uses unrounded scaling to convert an unsigned decimal coefficient and sign to binary32.",
+    "limits": "Bounded decimal and hexadecimal input strings, IEEE32 and IEEE64 boundaries, representative invalid widths, normalized decimal fallback values and up to 19-digit direct coefficients. Compares bit patterns, cursors and error categories. The floatBits mutation of its internal scratch decimal is outside the projection.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry point, compiled Lean and arbitrary-precision rational and independent lexical references agree on 132,962 cases, including 72,962 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Repeats every 97th atof row with optimization disabled.",
+    "theorems": [
+      "GoLean.Internal.Strconv.FloatRead.parseFloat32_underflow"
+    ],
+    "check": "difftest/internal/strconv/float-read/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-read/testdata/export_test.go",
+      "difftest/internal/strconv/float-read/testdata/float_read_test.go"
+    ]
+  },
+  "parseFloat64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatRead.lean",
+    "model_symbol": "GoLean.Internal.Strconv.FloatRead.parseFloat64",
+    "claim": "Uses unrounded scaling to convert an unsigned decimal coefficient and sign to binary64.",
+    "limits": "Bounded decimal and hexadecimal input strings, IEEE32 and IEEE64 boundaries, representative invalid widths, normalized decimal fallback values and up to 19-digit direct coefficients. Compares bit patterns, cursors and error categories. The floatBits mutation of its internal scratch decimal is outside the projection.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry point, compiled Lean and arbitrary-precision rational and independent lexical references agree on 132,962 cases, including 72,962 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Repeats every 97th atof row with optimization disabled.",
+    "theorems": [
+      "GoLean.Internal.Strconv.FloatRead.parseFloat64_underflow"
+    ],
+    "check": "difftest/internal/strconv/float-read/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-read/testdata/export_test.go",
+      "difftest/internal/strconv/float-read/testdata/float_read_test.go"
+    ]
+  },
+  "atof32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatRead.lean",
+    "model_symbol": "GoLean.Internal.Strconv.FloatRead.atof32",
+    "claim": "Parses a float prefix to binary32 and reports bytes consumed, syntax status and overflow.",
+    "limits": "Bounded decimal and hexadecimal input strings, IEEE32 and IEEE64 boundaries, representative invalid widths, normalized decimal fallback values and up to 19-digit direct coefficients. Compares bit patterns, cursors and error categories. The floatBits mutation of its internal scratch decimal is outside the projection.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry point, compiled Lean and arbitrary-precision rational and independent lexical references agree on 132,962 cases, including 72,962 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Repeats every 97th atof row with optimization disabled.",
+    "theorems": [
+      "GoLean.Internal.Strconv.FloatRead.atof32_empty"
+    ],
+    "check": "difftest/internal/strconv/float-read/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-read/testdata/export_test.go",
+      "difftest/internal/strconv/float-read/testdata/float_read_test.go"
+    ]
+  },
+  "atof64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatRead.lean",
+    "model_symbol": "GoLean.Internal.Strconv.FloatRead.atof64",
+    "claim": "Parses a float prefix to binary64 and reports bytes consumed, syntax status and overflow.",
+    "limits": "Bounded decimal and hexadecimal input strings, IEEE32 and IEEE64 boundaries, representative invalid widths, normalized decimal fallback values and up to 19-digit direct coefficients. Compares bit patterns, cursors and error categories. The floatBits mutation of its internal scratch decimal is outside the projection.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry point, compiled Lean and arbitrary-precision rational and independent lexical references agree on 132,962 cases, including 72,962 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Repeats every 97th atof row with optimization disabled.",
+    "theorems": [
+      "GoLean.Internal.Strconv.FloatRead.atof64_empty"
+    ],
+    "check": "difftest/internal/strconv/float-read/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-read/testdata/export_test.go",
+      "difftest/internal/strconv/float-read/testdata/float_read_test.go"
+    ]
+  },
+  "parseFloatPrefix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatRead.lean",
+    "model_symbol": "GoLean.Internal.Strconv.FloatRead.parseFloatPrefix",
+    "claim": "Parses a float prefix in the selected width and widens binary32 results to the public carrier.",
+    "limits": "Bounded decimal and hexadecimal input strings, IEEE32 and IEEE64 boundaries, representative invalid widths, normalized decimal fallback values and up to 19-digit direct coefficients. Compares bit patterns, cursors and error categories. The floatBits mutation of its internal scratch decimal is outside the projection.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry point, compiled Lean and arbitrary-precision rational and independent lexical references agree on 132,962 cases, including 72,962 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Repeats every 97th atof row with optimization disabled.",
+    "theorems": [
+      "GoLean.Internal.Strconv.FloatRead.parseFloatPrefix_empty"
+    ],
+    "check": "difftest/internal/strconv/float-read/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-read/testdata/export_test.go",
+      "difftest/internal/strconv/float-read/testdata/float_read_test.go"
+    ]
+  },
+  "ParseFloat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatRead.lean",
+    "model_symbol": "GoLean.Internal.Strconv.FloatRead.parseFloat",
+    "claim": "Requires the complete input to be a float and returns the corresponding IEEE value and internal error sentinel.",
+    "limits": "Bounded decimal and hexadecimal input strings, IEEE32 and IEEE64 boundaries, representative invalid widths, normalized decimal fallback values and up to 19-digit direct coefficients. Compares bit patterns, cursors and error categories. The floatBits mutation of its internal scratch decimal is outside the projection.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry point, compiled Lean and arbitrary-precision rational and independent lexical references agree on 132,962 cases, including 72,962 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Repeats every 97th atof row with optimization disabled.",
+    "theorems": [
+      "GoLean.Internal.Strconv.FloatRead.parseFloat_empty"
+    ],
+    "check": "difftest/internal/strconv/float-read/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-read/testdata/export_test.go",
+      "difftest/internal/strconv/float-read/testdata/float_read_test.go"
+    ]
+  },
+  "fixedWidthFloat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FloatFormat.lean",
+    "model_symbol": "GoLean.Strconv.FloatFormat.fixedWidthFloat",
+    "claim": "Rounds a normalized binary value to the requested decimal digit width, clipping fraction precision only in fixed mode.",
+    "limits": "Sampled binary32 and binary64 words across all exponent fields and representative mantissas, supported and unsupported formats, bounded precisions and width panics. Decimal helper results are compared as coefficient/exponent values after removing redundant zero digits.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry points, compiled Lean, and exact rational rounding and shortest-roundtrip references agree on 72,816 rows, including 12,816 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FloatFormat.fixedWidthFloat_generalPrecision"
+    ],
+    "check": "difftest/internal/strconv/float-format/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-format/testdata/export_test.go",
+      "difftest/internal/strconv/float-format/testdata/float_format_test.go"
+    ]
+  },
+  "shortFloat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FloatFormat.lean",
+    "model_symbol": "GoLean.Strconv.FloatFormat.shortFloat",
+    "claim": "Finds a shortest-roundtripping decimal value for the normalized binary32 or binary64 input.",
+    "limits": "Sampled binary32 and binary64 words across all exponent fields and representative mantissas, supported and unsupported formats, bounded precisions and width panics. Decimal helper results are compared as coefficient/exponent values after removing redundant zero digits.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry points, compiled Lean, and exact rational rounding and shortest-roundtrip references agree on 72,816 rows, including 12,816 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FloatFormat.shortFloat_coarser"
+    ],
+    "check": "difftest/internal/strconv/float-format/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-format/testdata/export_test.go",
+      "difftest/internal/strconv/float-format/testdata/float_format_test.go"
+    ]
+  },
+  "ftoa32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FloatFormat.lean",
+    "model_symbol": "GoLean.Strconv.FloatFormat.ftoa32",
+    "claim": "Formats the native binary32 carrier in decimal, binary or hexadecimal, including signs and nonfinite cases.",
+    "limits": "Sampled binary32 and binary64 words across all exponent fields and representative mantissas, supported and unsupported formats, bounded precisions and width panics. Decimal helper results are compared as coefficient/exponent values after removing redundant zero digits.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry points, compiled Lean, and exact rational rounding and shortest-roundtrip references agree on 72,816 rows, including 12,816 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FloatFormat.ftoa32_nan"
+    ],
+    "check": "difftest/internal/strconv/float-format/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-format/testdata/export_test.go",
+      "difftest/internal/strconv/float-format/testdata/float_format_test.go"
+    ]
+  },
+  "ftoa64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FloatFormat.lean",
+    "model_symbol": "GoLean.Strconv.FloatFormat.ftoa64",
+    "claim": "Formats the native binary64 carrier in decimal, binary or hexadecimal, including signs and nonfinite cases.",
+    "limits": "Sampled binary32 and binary64 words across all exponent fields and representative mantissas, supported and unsupported formats, bounded precisions and width panics. Decimal helper results are compared as coefficient/exponent values after removing redundant zero digits.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry points, compiled Lean, and exact rational rounding and shortest-roundtrip references agree on 72,816 rows, including 12,816 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FloatFormat.ftoa64_nan"
+    ],
+    "check": "difftest/internal/strconv/float-format/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-format/testdata/export_test.go",
+      "difftest/internal/strconv/float-format/testdata/float_format_test.go"
+    ]
+  },
+  "AppendFloat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FloatFormat.lean",
+    "model_symbol": "GoLean.Strconv.FloatFormat.appendFloat",
+    "claim": "Appends the selected floating representation, preserving the destination prefix and rejecting unsupported widths.",
+    "limits": "Sampled binary32 and binary64 words across all exponent fields and representative mantissas, supported and unsupported formats, bounded precisions and width panics. Decimal helper results are compared as coefficient/exponent values after removing redundant zero digits.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry points, compiled Lean, and exact rational rounding and shortest-roundtrip references agree on 72,816 rows, including 12,816 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FloatFormat.appendFloat_badWidth"
+    ],
+    "check": "difftest/internal/strconv/float-format/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-format/testdata/export_test.go",
+      "difftest/internal/strconv/float-format/testdata/float_format_test.go"
+    ]
+  },
+  "FormatFloat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FloatFormat.lean",
+    "model_symbol": "GoLean.Strconv.FloatFormat.formatFloat",
+    "claim": "Formats the selected floating representation and reports the width-specific panic for unsupported widths.",
+    "limits": "Sampled binary32 and binary64 words across all exponent fields and representative mantissas, supported and unsupported formats, bounded precisions and width panics. Decimal helper results are compared as coefficient/exponent values after removing redundant zero digits.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry points, compiled Lean, and exact rational rounding and shortest-roundtrip references agree on 72,816 rows, including 12,816 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FloatFormat.formatFloat_badWidth"
+    ],
+    "check": "difftest/internal/strconv/float-format/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-format/testdata/export_test.go",
+      "difftest/internal/strconv/float-format/testdata/float_format_test.go"
+    ]
+  },
+  "AppendComplex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FloatFormat.lean",
+    "model_symbol": "GoLean.Strconv.FloatFormat.appendComplex",
+    "claim": "Appends a parenthesized complex value with a sign for the imaginary component.",
+    "limits": "Sampled binary32 and binary64 words across all exponent fields and representative mantissas, supported and unsupported formats, bounded precisions and width panics. Decimal helper results are compared as coefficient/exponent values after removing redundant zero digits.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry points, compiled Lean, and exact rational rounding and shortest-roundtrip references agree on 72,816 rows, including 12,816 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FloatFormat.appendComplex_badWidth"
+    ],
+    "check": "difftest/internal/strconv/float-format/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-format/testdata/export_test.go",
+      "difftest/internal/strconv/float-format/testdata/float_format_test.go"
+    ]
+  },
+  "FormatComplex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FloatFormat.lean",
+    "model_symbol": "GoLean.Strconv.FloatFormat.formatComplex",
+    "claim": "Formats a parenthesized complex value in the requested component width.",
+    "limits": "Sampled binary32 and binary64 words across all exponent fields and representative mantissas, supported and unsupported formats, bounded precisions and width panics. Decimal helper results are compared as coefficient/exponent values after removing redundant zero digits.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry points, compiled Lean, and exact rational rounding and shortest-roundtrip references agree on 72,816 rows, including 12,816 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FloatFormat.formatComplex_badWidth"
+    ],
+    "check": "difftest/internal/strconv/float-format/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-format/testdata/export_test.go",
+      "difftest/internal/strconv/float-format/testdata/float_format_test.go"
+    ]
+  },
+  "ParseComplex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/ComplexRead.lean",
+    "model_symbol": "GoLean.Internal.Strconv.ComplexRead.parseComplex",
+    "claim": "Parses real-only, imaginary-only and paired float components with optional parentheses and pinned syntax and range precedence.",
+    "limits": "Bounded raw floating and complex byte strings, binary32 and binary64 component widths, sampled adjacent invalid input and width values, and exact bit patterns, status and public wrapper fields.",
+    "configurations": "Pinned Go darwin/arm64 internal and public entry points, compiled Lean and the complex syntax and rational-number reference agree on 132,962 rows, including 72,962 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Internal.Strconv.ComplexRead.parseComplex_empty"
+    ],
+    "check": "difftest/internal/strconv/float-read/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-read/testdata/export_test.go",
+      "difftest/internal/strconv/float-read/testdata/float_read_test.go"
+    ]
   }
 }

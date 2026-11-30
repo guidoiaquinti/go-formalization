@@ -7,6 +7,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strconv"
 	"strings"
 )
 
@@ -42,11 +43,31 @@ func main() {
 	if len(rows) != len(cases) {
 		panic("unexpected model row count")
 	}
+	var cleanUnix, skipWindowsNormalize, foldPlan9Error int
 	for i, c := range cases {
 		if rows[i] != c.want {
 			panic(fmt.Sprintf("row %d got %s want %s", i, rows[i], c.want))
 		}
+		switch c.header {
+		case "0 0 0 0":
+			if encodeSuccess(filepath.Clean(c.fields[1])) != c.want {
+				cleanUnix++
+			}
+		case "1 0 0 0":
+			if encodeSuccess(c.fields[1]) != c.want {
+				skipWindowsNormalize++
+			}
+		case "2 0 0 7":
+			if strings.Contains(strings.ToLower(c.fields[3]), "not a directory") && c.want != "notDirectory" {
+				foldPlan9Error++
+			}
+		}
 	}
+	if cleanUnix != 1 || skipWindowsNormalize != 1 || foldPlan9Error != 1 {
+		panic(fmt.Sprintf("mutant failures: clean Unix=%d skip Windows normalization=%d fold Plan 9 error=%d, want one each",
+			cleanUnix, skipWindowsNormalize, foldPlan9Error))
+	}
+	fmt.Printf("EvalSymlinks passed %d model rows; all three mutants failed one fixture\n", len(cases))
 	if runtime.GOOS == "windows" || runtime.GOOS == "plan9" {
 		return
 	}
@@ -81,8 +102,17 @@ func main() {
 	if got, err := filepath.EvalSymlinks("broken"); got != "" || !os.IsNotExist(err) {
 		panic(fmt.Sprintf("broken got %q %v", got, err))
 	}
-	fmt.Printf("EvalSymlinks passed %d independent model rows and five native symlink fixtures\n", len(cases))
+	fmt.Println("EvalSymlinks passed five native symlink fixtures")
 }
+
+func encodeSuccess(path string) string {
+	fields := make([]string, len(path))
+	for i := range len(path) {
+		fields[i] = strconv.Itoa(int(path[i]))
+	}
+	return "ok:" + strings.Join(fields, ",")
+}
+
 func must(err error) {
 	if err != nil {
 		panic(err)

@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"slices"
+	"strings"
 
 	"github.com/guidoiaquinti/go-formalization/difftest/internal/check"
 )
@@ -44,6 +46,21 @@ func main() {
 	}
 	rejected := 0
 	for i, got := range check.LeanRows("godiff-slices-stable", len(cases), &input) {
+		ordered, _, _ := strings.Cut(got, "|")
+		switch i {
+		case 0:
+			// Returning after the singleton cases skips the merge of these
+			// two interleaved runs.
+			if ordered == orderedCells(cases[i].Words) {
+				log.Fatal("ordered merge accepted skipping the recursive merge")
+			}
+		case 2:
+			all := slices.Clone(cases[i].Words)
+			slices.Sort(all)
+			if ordered == orderedCells(all) {
+				log.Fatal("ordered stable sort accepted sorting beyond the prefix")
+			}
+		}
 		if got != cases[i].Want {
 			log.Fatalf("row %d: Lean %q, want %q", i, got, cases[i].Want)
 		}
@@ -65,8 +82,13 @@ func main() {
 	must(os.Setenv("GOLEAN_SLICES_STABLE_CASES", f.Name()))
 	const base = "difftest/slices/stable/testdata/"
 	must(check.TestInPackage("slices", "TestGoLeanStable", base+"bridge_test.go", base+"stable_test.go"))
+	fmt.Println("Rejected skipping the ordered recursive merge and sorting beyond the ordered prefix.")
 	fmt.Printf("Stable helper review: %d native and Lean fixtures, %d altered outputs rejected\n", len(cases), rejected)
 }
+func orderedCells(words []int64) string {
+	return "ok/" + strings.ReplaceAll(strings.Trim(fmt.Sprint(words), "[]"), " ", ",") + "/"
+}
+
 func must(err error) {
 	if err != nil {
 		log.Fatal(err)

@@ -66,6 +66,14 @@ theorem escapedPath_defaultStar : escapedPath (some ⟨[42], []⟩) = some [42] 
 theorem escapedFragment_mismatch :
     escapedFragment (some ⟨[32], [37, 50, 49]⟩) = some [37, 50, 48] := rfl
 
+theorem setPath_canonical (receiver : URLPart) (raw decoded : List (BitVec 8))
+    (hDecode : unescape raw encodePath = .ok decoded)
+    (hCanonical : raw = escape decoded encodePath) :
+    setPath (some receiver) raw = some (.ok (), some ⟨decoded, []⟩) := by
+  unfold setPath setPart
+  rw [hDecode]
+  simp [hCanonical]
+
 theorem setPath_errorPreserves (receiver : Option URLPart) :
     setPath receiver [37, 49] = some (.error (.escape [37, 49]), receiver) := rfl
 

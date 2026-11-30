@@ -77,8 +77,23 @@ func main() {
 			log.Fatalf("fixture %d Lean=%q want %q", i, got, cases[i].Want)
 		}
 	}
+	mutants := []struct {
+		name        string
+		row, column int
+		result      string
+	}{
+		{"urlParamsWithinMax rejects the inclusive boundary", 0, 0, "false:false"},
+		{"parseQuery discards successful entries after an error", 4, 1, "semicolon/map:"},
+		{"ParseQuery reports the second escape error", 5, 2, "escape:3:37,122,122/map:3:97,59,98=list:1:255"},
+		{"URL.Query discards successful entries when parsing fails", 4, 3, "map:"},
+	}
+	for _, m := range mutants {
+		if strings.Split(results[m.row], "|")[m.column] == m.result {
+			log.Fatalf("%s: altered result survived fixture %d", m.name, m.row)
+		}
+	}
 	checkNative(cases)
-	fmt.Printf("net/url query reviewer control: %d pinned private native and Lean fixtures passed.\n", len(cases))
+	fmt.Printf("net/url query reviewer control: %d pinned Go and Lean fixtures, %d mutations rejected\n", len(cases), len(mutants))
 }
 
 func checkNative(cases []fixture) {

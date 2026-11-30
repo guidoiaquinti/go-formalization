@@ -10,6 +10,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strconv"
 	"strings"
 )
 
@@ -52,15 +53,43 @@ func main() {
 	if len(results) != len(cases) {
 		log.Fatalf("got %d Lean fixtures, want %d", len(results), len(cases))
 	}
+	var normalizeFailedWalk, skipNormalize, foldPlan9Error int
 	for i, got := range results {
-		if got != cases[i].want {
-			log.Fatalf("fixture %d Lean=%q want %q", i, got, cases[i].want)
+		c := cases[i]
+		if got != c.want {
+			log.Fatalf("fixture %d Lean=%q want %q", i, got, c.want)
 		}
+		if c.p == 1 && c.w != 0 && encodeOutcome(c.n, c.fields[2]) != c.want {
+			normalizeFailedWalk++
+		}
+		if c.p == 1 && c.w == 0 && encodeOutcome(0, c.fields[1]) != c.want {
+			skipNormalize++
+		}
+		if c.p == 2 && c.s != 0 && strings.Contains(strings.ToLower(c.fields[3]), "not a directory") &&
+			c.fields[0] != "" && c.want != "notDirectory" {
+			foldPlan9Error++
+		}
+	}
+	if normalizeFailedWalk != 1 || skipNormalize != 2 || foldPlan9Error != 1 {
+		log.Fatalf("mutant failures: normalize failed walk=%d skip normalization=%d fold Plan 9 error=%d, want 1, 2 and 1",
+			normalizeFailedWalk, skipNormalize, foldPlan9Error)
 	}
 	if runtime.GOOS != "windows" && runtime.GOOS != "plan9" {
 		checkNative()
 	}
-	fmt.Printf("evalSymlinks reviewer control: %d literal modeled results and native Unix delegation fixtures passed.\n", len(cases))
+	fmt.Printf("evalSymlinks passed %d model rows and available native fixtures; mutants failed %d, %d and %d\n",
+		len(cases), normalizeFailedWalk, skipNormalize, foldPlan9Error)
+}
+
+func encodeOutcome(status int, value string) string {
+	fields := make([]string, len(value))
+	for i := range len(value) {
+		fields[i] = strconv.Itoa(int(value[i]))
+	}
+	if status == 0 {
+		return "ok:" + strings.Join(fields, ",")
+	}
+	return fmt.Sprintf("err:%d:%s", status, strings.Join(fields, ","))
 }
 
 func checkNative() {

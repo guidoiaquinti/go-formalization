@@ -10,6 +10,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -28,12 +29,22 @@ func main() {
 		{"\"\xc0\xaf;\xef\xbf\xbd\";\xff", []string{"\"\xc0\xaf;\xef\xbf\xbd\";\xff"}, []string{"\xc0\xaf;\xef\xbf\xbd", "\xff"}, []string{"\"\xc0\xaf;\xef\xbf\xbd\";\xff"}},
 	}
 	var input, native bytes.Buffer
+	var ignoredQuotes, wrongPlan9Separator int
 	for _, row := range fixtures {
 		fmt.Fprint(&input, "0")
 		for _, b := range []byte(row.input) {
 			fmt.Fprint(&input, " ", b)
 		}
 		fmt.Fprintln(&input)
+		if row.input != "" {
+			withoutQuotes := strings.ReplaceAll(row.input, `"`, "")
+			if !slices.Equal(strings.Split(withoutQuotes, ";"), row.windows) {
+				ignoredQuotes++
+			}
+			if !slices.Equal(strings.Split(row.input, ":"), row.plan9) {
+				wrongPlan9Separator++
+			}
+		}
 		values := row.unix
 		if filepath.ListSeparator == ';' {
 			values = row.windows
@@ -62,7 +73,12 @@ func main() {
 		}
 	}
 	testPrivate(native.Bytes())
-	fmt.Printf("private splitList passed %d literal direct native and three-profile Lean fixtures.\n", len(fixtures))
+	if ignoredQuotes != 4 || wrongPlan9Separator != 2 {
+		log.Fatalf("mutant failures: ignore quote state=%d, use colon for Plan 9=%d, want 4 and 2",
+			ignoredQuotes, wrongPlan9Separator)
+	}
+	fmt.Printf("private splitList passed %d native and three-profile Lean fixtures; ignoring quote state failed %d, and using colon for Plan 9 failed %d.\n",
+		len(fixtures), ignoredQuotes, wrongPlan9Separator)
 }
 
 func testPrivate(cases []byte) {

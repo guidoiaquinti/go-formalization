@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"strings"
 
@@ -23,11 +24,25 @@ func main() {
 	for _, c := range cases {
 		input.WriteString(c.input + "\n")
 	}
+	var skipErrorCallback, discardPartial int
 	for i, got := range check.LeanRows("godiff-path-filepath-walk-dir-private", len(cases), strings.NewReader(input.String())) {
-		if got != cases[i].want {
-			log.Fatalf("fixture %d: Lean=%s want=%s", i, got, cases[i].want)
+		want := cases[i].want
+		if got != want {
+			log.Fatalf("fixture %d: Lean=%s want=%s", i, got, want)
+		}
+		if strings.Replace(want, ",root:d:7", "", 1) != want {
+			skipErrorCallback++
+		}
+		if before, _, ok := strings.Cut(want, ":7,"); ok && before+":7" != want {
+			discardPartial++
 		}
 	}
+	if skipErrorCallback != 3 || discardPartial != 1 {
+		log.Fatalf("mutation failures: omit second callback=%d, discard partial children=%d, want 3 and 1",
+			skipErrorCallback, discardPartial)
+	}
+	fmt.Printf("private walkDir model passed %d rows; mutants failed %d and %d\n",
+		len(cases), skipErrorCallback, discardPartial)
 	const data = "difftest/path/filepath/walk-dir-private/"
 	if err := check.TestInPackage("path/filepath", "TestGoLeanWalkDirReview", data+"testdata/bridge_test.go", data+"review/testdata/review_test.go"); err != nil {
 		log.Fatal(err)

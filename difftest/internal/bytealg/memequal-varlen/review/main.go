@@ -31,7 +31,15 @@ func main() {
 	right[256] = 2
 	cases = append(cases, fixture{left, right, 257, 1, 17, false, false})
 	var input bytes.Buffer
+	var wholeView, shortWindow int
 	for _, c := range cases {
+		if bytes.Equal(c.Left, c.Right) != c.Want {
+			wholeView++
+		}
+		end := c.Size - 1
+		if bytes.Equal(c.Left[:end], c.Right[:end]) != c.Want {
+			shortWindow++
+		}
 		fmt.Fprintf(&input, "%d %d", c.Size, len(c.Left))
 		for _, window := range [][]byte{c.Left, c.Right} {
 			for _, b := range window {
@@ -39,6 +47,9 @@ func main() {
 			}
 		}
 		fmt.Fprintln(&input)
+	}
+	if wholeView != 2 || shortWindow != 2 {
+		log.Fatalf("mutant failures: entire view=%d, short window=%d, want two each", wholeView, shortWindow)
 	}
 	fmt.Fprintln(&input, "0 0")
 	for i, row := range check.LeanRows("godiff-internal-bytealg-memequal-varlen", len(cases)+1, &input) {
@@ -60,7 +71,8 @@ func main() {
 	must(os.Setenv("GOLEAN_BYTEALG_MEMEQUAL_VARLEN_CASES", out.Name()))
 	const data = "difftest/internal/bytealg/memequal-varlen/testdata/memequal_varlen_test.go"
 	must(check.TestInPackage("internal/bytealg", "TestGoLeanMemequalVarlen", data))
-	fmt.Printf("%d native closure fixtures and %d Lean observations passed.\n", len(cases), len(cases)+1)
+	fmt.Printf("%d native closure fixtures and %d Lean observations passed; mutants failed %d and %d\n",
+		len(cases), len(cases)+1, wholeView, shortWindow)
 }
 
 func must(err error) {

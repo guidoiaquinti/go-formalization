@@ -2,7 +2,83 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `baa78e3b9676d20234c7aed6a15ff60e1b383928743161d510c1139389a41926`
+Evidence SHA-256: `08633e4330b5252b90de6f88e2038af043dba88ee9eb4dab3a50a6158fd0199c`
+
+## Independent revalidation, 2026-11-28
+
+I checked the shared update against the prior review inputs. The evidence for this declaration is unchanged after the index/suffixarray.Index.Read evidence and other filepath controls entered the tree. I replayed 29 differential checks across 31 declarations and 17 controls with Go 1.27.0 on darwin/arm64 on the combined tree. All passed.
+
+The preceding evidence digest was `8c137f1080bca0284540ec6f2a1849a85bfe114bc455dbbef117f8444b0c08db`.
+
+## Independent revalidation, 2026-11-28
+
+I checked the shared update against the prior review inputs. The evidence for this declaration is unchanged after the ZIP and URL additions and the two other filepath control updates. I replayed 29 differential checks across 31 declarations and 17 controls with Go 1.27.0 on darwin/arm64 on the combined tree. All passed.
+
+The preceding evidence digest was `ebd782ed86acc0deed0e01a0776bf0701ee76faca433dc5587300dd514c893ee`.
+
+## Independent revalidation, 2026-11-28
+
+I checked the shared update against the prior review inputs. The evidence for this declaration is unchanged. I replayed 29 differential checks across 31 declarations and 17 controls with Go 1.27.0 on darwin/arm64 on the combined tree. All passed.
+
+The preceding evidence digest was `7ca65a7a25702ec7f25e42e7129c4aff17aad686484db4c4543265ba788e6dde`.
+
+## Independent review, 2026-11-28
+
+Go widens each component separately and repeats each byte in its original position. Lean's replicate helper proves each value times 257. The check compares 1,296 boundary tuples and 60,000 samples, including unrestricted field values. Rescaling a premultiplied channel failed two of three controls.
+
+The normalized replay on Go 1.27.0, darwin/arm64 passed 29 registered differential checks and 17 reviewer controls covering the package's 31 declarations. Sample cases used seeds 17, 2718 and 65537.
+
+The preceding evidence digest was `56f378b2a793feb5cd25ca0f3eb86c3148a331c8e3b8311b6f431f4d5c0bb99c`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `b22b740f6273857b3987875e730ee4d8fc046dc7e88b9295334adc01d7b994e8`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `9c5a2bfbcca4f9db5dbdd69c1df49b6adfeddedf0797f51077a5484ef24eb7d7`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `fa473d59eed7dfc0147ced5e5c9079c1ff1bc15b19f756bd49739daffdeae4bd`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `a018afe734740390a00e7d3ec1db11d297a918862b735ccbe20df6253ca7e2a7`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `f574f9f906c8169bce80a39b2efa0e02a5cafa7e75f692ab8f1757478eed916b`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `5e2b310bd9ab01ef7adfb053be7620e50ef8b8a3762c6ac57f24b9a1a35fb4ee`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `d73a8c8c2b3cac46b4d50850ae6d478894eecf5745303207894a8a7e15a0e00c`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `8451a9eca2ca2aacb1e1f9426b694e3dd4827cef3edd05bbd0aadfc553a63077`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `83af1a394ec6dcc3dc2d9a0b32399bc1d3d6da9d235591857d24a22da92bb876`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `48cb811c7600e6385101c4fc30aeb147c5306aaad0562b8581d5cdce7242b86f`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `fb9e142a2f3b867f248f8dbac776aac2f4935c52571b6079969ed8a2c977dd77`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `94a6f51ba4a259b454c412e646d4fd92221e8c36aeb7e5549f0dfdfb45fcc394`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `6db4716c79b0dc378092b7d266e3758e4f681808dc4851150238814909277ec8`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `f27bf187ba50d050b26db7664bcaa1558f50d3812502049a9b7e9808708776b6`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `5e58d685d07b893f825c4ab99243b43600932b85f5abb35f0094d012bfdb3da1`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `97c4fe592acf07471f36085756e06a924aabfa14e7171242cfc990990e08f028`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `c53d7f63e3487954f593ce3a819d75dfab7ff5cdceafc0842f53aae74e58b5f7`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `1c11182ce715b81458632c6f45eaadcd3f1415d817e9ebd429ff5933f7b1bf6f`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `d238545138031fc0fc239b32b151616806efd0e6f43ca6987326cba0c5f85da3`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `63654d4a6db4a2d6d131a66c1b634a44fe6bdd2f1d682002f79660aac125e719`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `cf19f390ed9f178955a68a9a5e06ad06dab0791af60774008fa8e6d1eede1e5a`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `0621db31c0661b1e24e96313207fe6a0f006237d1e5bca7d10e5492ac9c98685`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `cdcf9f42adf71c9498ab24ab8e5d30e757e95023ef6cb70e184ddf4a24898625`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `33226dec630be913c117a7a00415f3dc539a8277de706beb843fba108d929e52`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `baa78e3b9676d20234c7aed6a15ff60e1b383928743161d510c1139389a41926`.
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `38c40fb363f531c42efbf32b6c5457c403313063ad3e002c570c352602701968`.
 
@@ -199,3 +275,5 @@ Go widens each of the four input bytes and ORs it with its own eight-bit left sh
 The registered comparison passed the Cartesian product of six boundary bytes, 1,296 tuples, and 60,000 four-byte samples with seeds 17, 2718, and 65537. The sampled data mix premultiplied values with unrestricted fields. Verified on Go 1.27.0, darwin/arm64. Run `go run difftest/image/color/rgba-rgba/check.go` from the repository root after building the registered Lean driver.
 
 The control passed three fixtures. Premultiplying the RGB values again failed two. For example, the red input 2 with alpha 128 still returns red 0x0202. Run `go run coverage/packages/image/color/controls/RGBAConversions/main.go`. [Reviewer control](controls/RGBAConversions/main.go)
+
+Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.

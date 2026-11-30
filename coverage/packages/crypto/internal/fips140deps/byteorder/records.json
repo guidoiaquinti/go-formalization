@@ -1,0 +1,182 @@
+{
+  "LEUint16": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140Deps/ByteOrder.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.leUint16",
+    "claim": "Decodes a 16-bit little-endian prefix, panicking if the input is too short.",
+    "limits": "Bounded backing slices with varied offsets, lengths and spare capacity. Bounds panics are compared by category. Appends compare output, original storage and alias reuse. Newly allocated capacity is outside the model.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a byte-shift oracle agree on 126,186 cases, including 66,186 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.leUint16_prefix"
+    ],
+    "check": "difftest/crypto/internal/fips140deps/byteorder/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140deps/byteorder/testdata/byteorder_test.go"
+    ]
+  },
+  "BEUint32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140Deps/ByteOrder.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.beUint32",
+    "claim": "Decodes a 32-bit big-endian prefix, panicking if the input is too short.",
+    "limits": "Bounded backing slices with varied offsets, lengths and spare capacity. Bounds panics are compared by category. Appends compare output, original storage and alias reuse. Newly allocated capacity is outside the model.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a byte-shift oracle agree on 126,186 cases, including 66,186 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.beUint32_prefix"
+    ],
+    "check": "difftest/crypto/internal/fips140deps/byteorder/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140deps/byteorder/testdata/byteorder_test.go"
+    ]
+  },
+  "BEUint64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140Deps/ByteOrder.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.beUint64",
+    "claim": "Decodes a 64-bit big-endian prefix, panicking if the input is too short.",
+    "limits": "Bounded backing slices with varied offsets, lengths and spare capacity. Bounds panics are compared by category. Appends compare output, original storage and alias reuse. Newly allocated capacity is outside the model.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a byte-shift oracle agree on 126,186 cases, including 66,186 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.beUint64_prefix"
+    ],
+    "check": "difftest/crypto/internal/fips140deps/byteorder/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140deps/byteorder/testdata/byteorder_test.go"
+    ]
+  },
+  "LEUint64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140Deps/ByteOrder.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.leUint64",
+    "claim": "Decodes a 64-bit little-endian prefix, panicking if the input is too short.",
+    "limits": "Bounded backing slices with varied offsets, lengths and spare capacity. Bounds panics are compared by category. Appends compare output, original storage and alias reuse. Newly allocated capacity is outside the model.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a byte-shift oracle agree on 126,186 cases, including 66,186 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.leUint64_prefix"
+    ],
+    "check": "difftest/crypto/internal/fips140deps/byteorder/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140deps/byteorder/testdata/byteorder_test.go"
+    ]
+  },
+  "BEPutUint16": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140Deps/ByteOrder.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.bePutUint16",
+    "claim": "Writes a 16-bit big-endian word, preserving bytes outside the destination prefix and panicking before writing to a short slice.",
+    "limits": "Bounded backing slices with varied offsets, lengths and spare capacity. Bounds panics are compared by category. Appends compare output, original storage and alias reuse. Newly allocated capacity is outside the model.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a byte-shift oracle agree on 126,186 cases, including 66,186 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.bePutUint16_short"
+    ],
+    "check": "difftest/crypto/internal/fips140deps/byteorder/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140deps/byteorder/testdata/byteorder_test.go"
+    ]
+  },
+  "BEPutUint32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140Deps/ByteOrder.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.bePutUint32",
+    "claim": "Writes a 32-bit big-endian word, preserving bytes outside the destination prefix and panicking before writing to a short slice.",
+    "limits": "Bounded backing slices with varied offsets, lengths and spare capacity. Bounds panics are compared by category. Appends compare output, original storage and alias reuse. Newly allocated capacity is outside the model.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a byte-shift oracle agree on 126,186 cases, including 66,186 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.bePutUint32_short"
+    ],
+    "check": "difftest/crypto/internal/fips140deps/byteorder/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140deps/byteorder/testdata/byteorder_test.go"
+    ]
+  },
+  "BEPutUint64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140Deps/ByteOrder.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.bePutUint64",
+    "claim": "Writes a 64-bit big-endian word, preserving bytes outside the destination prefix and panicking before writing to a short slice.",
+    "limits": "Bounded backing slices with varied offsets, lengths and spare capacity. Bounds panics are compared by category. Appends compare output, original storage and alias reuse. Newly allocated capacity is outside the model.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a byte-shift oracle agree on 126,186 cases, including 66,186 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.bePutUint64_short"
+    ],
+    "check": "difftest/crypto/internal/fips140deps/byteorder/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140deps/byteorder/testdata/byteorder_test.go"
+    ]
+  },
+  "LEPutUint16": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140Deps/ByteOrder.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.lePutUint16",
+    "claim": "Writes a 16-bit little-endian word, preserving bytes outside the destination prefix and panicking before writing to a short slice.",
+    "limits": "Bounded backing slices with varied offsets, lengths and spare capacity. Bounds panics are compared by category. Appends compare output, original storage and alias reuse. Newly allocated capacity is outside the model.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a byte-shift oracle agree on 126,186 cases, including 66,186 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.lePutUint16_short"
+    ],
+    "check": "difftest/crypto/internal/fips140deps/byteorder/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140deps/byteorder/testdata/byteorder_test.go"
+    ]
+  },
+  "LEPutUint64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140Deps/ByteOrder.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.lePutUint64",
+    "claim": "Writes a 64-bit little-endian word, preserving bytes outside the destination prefix and panicking before writing to a short slice.",
+    "limits": "Bounded backing slices with varied offsets, lengths and spare capacity. Bounds panics are compared by category. Appends compare output, original storage and alias reuse. Newly allocated capacity is outside the model.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a byte-shift oracle agree on 126,186 cases, including 66,186 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.lePutUint64_short"
+    ],
+    "check": "difftest/crypto/internal/fips140deps/byteorder/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140deps/byteorder/testdata/byteorder_test.go"
+    ]
+  },
+  "BEAppendUint16": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140Deps/ByteOrder.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.beAppendUint16",
+    "claim": "Appends a 16-bit big-endian word and reuses the backing store exactly when it has enough spare capacity.",
+    "limits": "Bounded backing slices with varied offsets, lengths and spare capacity. Bounds panics are compared by category. Appends compare output, original storage and alias reuse. Newly allocated capacity is outside the model.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a byte-shift oracle agree on 126,186 cases, including 66,186 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.beAppendUint16_reused"
+    ],
+    "check": "difftest/crypto/internal/fips140deps/byteorder/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140deps/byteorder/testdata/byteorder_test.go"
+    ]
+  },
+  "BEAppendUint32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140Deps/ByteOrder.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.beAppendUint32",
+    "claim": "Appends a 32-bit big-endian word and reuses the backing store exactly when it has enough spare capacity.",
+    "limits": "Bounded backing slices with varied offsets, lengths and spare capacity. Bounds panics are compared by category. Appends compare output, original storage and alias reuse. Newly allocated capacity is outside the model.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a byte-shift oracle agree on 126,186 cases, including 66,186 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.beAppendUint32_reused"
+    ],
+    "check": "difftest/crypto/internal/fips140deps/byteorder/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140deps/byteorder/testdata/byteorder_test.go"
+    ]
+  },
+  "BEAppendUint64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140Deps/ByteOrder.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.beAppendUint64",
+    "claim": "Appends a 64-bit big-endian word and reuses the backing store exactly when it has enough spare capacity.",
+    "limits": "Bounded backing slices with varied offsets, lengths and spare capacity. Bounds panics are compared by category. Appends compare output, original storage and alias reuse. Newly allocated capacity is outside the model.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a byte-shift oracle agree on 126,186 cases, including 66,186 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140Deps.ByteOrder.beAppendUint64_reused"
+    ],
+    "check": "difftest/crypto/internal/fips140deps/byteorder/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140deps/byteorder/testdata/byteorder_test.go"
+    ]
+  }
+}

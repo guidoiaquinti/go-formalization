@@ -24,6 +24,31 @@ func hashes(raw []byte) [4]uint32 {
 	power := uint32(new(big.Int).Exp(p, big.NewInt(int64(len(raw))), modulus).Uint64())
 	return [4]uint32{uint32(f.Mod(f, modulus).Uint64()), power, uint32(r.Mod(r, modulus).Uint64()), power}
 }
+
+// hashOnly models a search that accepts the first matching hash in its scan
+// direction without confirming the candidate bytes.
+func hashOnly(input, separator []byte, reverse bool) string {
+	last := len(input) - len(separator)
+	if last < 0 {
+		return "panic"
+	}
+	hashIndex := 0
+	if reverse {
+		hashIndex = 2
+	}
+	needleHash := hashes(separator)[hashIndex]
+	for attempt := 0; attempt <= last; attempt++ {
+		i := attempt
+		if reverse {
+			i = last - attempt
+		}
+		if hashes(input[i : i+len(separator)])[hashIndex] == needleHash {
+			return fmt.Sprint(i)
+		}
+	}
+	return "-1"
+}
+
 func main() {
 	a := []byte{0x28, 0x9e, 0x1a, 0x30, 0xb8, 0xe4, 0x2a}
 	b := []byte{0x20, 0x0c, 0xf2, 0x59, 0x3d, 0x9d, 0x05}
@@ -54,8 +79,21 @@ func main() {
 	enc := json.NewEncoder(f)
 	var model bytes.Buffer
 	var wants []string
+	var reversedHash, shorterPower, hashOnlyFirst, hashOnlyLast int
 	for _, c := range cases {
 		h := hashes(c.Separator)
+		if h[0] != h[2] {
+			reversedHash++
+		}
+		if size := len(c.Separator); size > 0 && hashes(c.Separator[:size-1])[1] != h[1] {
+			shorterPower++
+		}
+		if hashOnly(c.Input, c.Separator, false) != c.First {
+			hashOnlyFirst++
+		}
+		if hashOnly(c.Input, c.Separator, true) != c.Last {
+			hashOnlyLast++
+		}
 		must(enc.Encode(struct {
 			Input, Separator []byte
 			Hashes           [4]uint32
@@ -70,6 +108,10 @@ func main() {
 		fmt.Fprintln(&model)
 		wants = append(wants, fmt.Sprintf("%d,%d,%d,%d,%s,%s", h[0], h[1], h[2], h[3], c.First, c.Last))
 	}
+	if reversedHash != 6 || shorterPower != 8 || hashOnlyFirst != 2 || hashOnlyLast != 2 {
+		log.Fatalf("mutant failures: reversed hash=%d shorter power=%d hash-only first=%d hash-only last=%d, want 6, 8, 2 and 2",
+			reversedHash, shorterPower, hashOnlyFirst, hashOnlyLast)
+	}
 	must(f.Close())
 	must(os.Setenv("GOLEAN_RABIN_KARP_CASES", f.Name()))
 	const dir = "difftest/internal/bytealg/rabin-karp/testdata/"
@@ -79,7 +121,8 @@ func main() {
 			log.Fatalf("row %d got %q want %q", i, got, wants[i])
 		}
 	}
-	fmt.Printf("Rabin-Karp passed %d independent native and model cases for all four declarations\n", len(cases))
+	fmt.Printf("Rabin-Karp passed %d native and model cases; mutants failed %d, %d, %d and %d\n",
+		len(cases), reversedHash, shorterPower, hashOnlyFirst, hashOnlyLast)
 }
 func must(err error) {
 	if err != nil {

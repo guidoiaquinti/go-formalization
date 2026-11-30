@@ -73,6 +73,9 @@ func main() {
 	withoutCarry := strconv.FormatUint(nextHi-1, 10) + "," + lowText
 	payload := binary.BigEndian.AppendUint64([]byte("pcg:"), hi)
 	payload = binary.BigEndian.AppendUint64(payload, lo)
+	littleEndian := binary.LittleEndian.AppendUint64([]byte("pcg:"), hi)
+	littleEndian = binary.LittleEndian.AppendUint64(littleEndian, lo)
+	firstOutput, _, _ := strings.Cut(output, ",")
 	valid := binary.BigEndian.AppendUint64([]byte("pcg:"), 7)
 	valid = binary.BigEndian.AppendUint64(valid, 9)
 	cases := []struct {
@@ -90,7 +93,7 @@ func main() {
 	}
 	var fixtures []fixture
 	var wire bytes.Buffer
-	var rejects [3]int
+	var rejects [7]int
 	for _, c := range cases {
 		backing := bytes.Repeat([]byte{91}, 2+c.spare)
 		original := bytes.Clone(backing)
@@ -115,8 +118,21 @@ func main() {
 		if once != withoutCarry {
 			rejects[2]++
 		}
+		fields := strings.Split(want, "|")
+		if pair(lo, hi) != fields[0] {
+			rejects[3]++
+		}
+		if pair(hi, lo) != fields[1] {
+			rejects[4]++
+		}
+		if csv(littleEndian) != fields[4] {
+			rejects[5]++
+		}
+		if highText != firstOutput {
+			rejects[6]++
+		}
 	}
-	if rejects != [3]int{4, 4, 7} {
+	if rejects != [7]int{4, 4, 7, 7, 7, 7, 7} {
 		log.Fatalf("unexpected control counts: %v", rejects)
 	}
 	for i, got := range check.LeanRows("godiff-rand-v2-pcg", len(cases), &wire) {

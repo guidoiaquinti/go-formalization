@@ -1,4 +1,162 @@
 {
+  "Unmarshal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Unmarshal.lean",
+    "model_symbol": "GoLean.Encoding.Json.unmarshal",
+    "claim": "Passes the original bytes and destination with the legacy defaults and preserves the delegated mutation and error outcome.",
+    "limits": "Decoding is a callback. Go checks both fields of a prepopulated struct and Lean checks the numeric field and error category. General reflection, arbitrary destinations and custom unmarshalers are outside scope.",
+    "configurations": "60,006 direct pinned Go and compiled Lean cases, including case-insensitive field lookup, duplicates, type errors, invalid UTF-8 and surrogates, and unknown fields. Seeds 17, 2718, and 65537 generate 20,000 cases each.",
+    "theorems": [
+      "GoLean.Encoding.Json.unmarshal_legacy"
+    ],
+    "check": "difftest/encoding/json/unmarshal/check.go"
+  },
+  "Marshal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Marshal.lean",
+    "model_symbol": "GoLean.Encoding.Json.marshal",
+    "claim": "Passes the original value and default legacy options to the v2 marshaler, returning the resulting bytes or error.",
+    "limits": "The v2 encoder is a callback. Go checks selected legacy outputs and error behavior against both direct delegation and independently specified results. General reflection and arbitrary user marshalers are outside the model.",
+    "configurations": "60,008 pinned Go and compiled Lean cases. Seeds 17, 2718, and 65537 generate 20,000 cases each.",
+    "theorems": [
+      "GoLean.Encoding.Json.marshal_legacy"
+    ],
+    "check": "difftest/encoding/json/marshal/check.go"
+  },
+  "Decoder.Token": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/DecoderToken.lean",
+    "model_symbol": "GoLean.Encoding.Json.decoderToken",
+    "claim": "Returns cached errors, distinguishes truncation between tokens from truncation inside a token, and maps token kinds to legacy values including raw numbers with UseNumber.",
+    "limits": "The model takes stream reads and float conversion as inputs and projects returned token values and errors to text. Go checks cached error identity and float overflow error metadata. Arbitrary token payloads, offset arithmetic, and other reader failures are outside the fixtures.",
+    "configurations": "Thirteen direct pinned Go and compiled Lean fixtures covering null, booleans, strings, delimiters, float and preserved numbers, overflow, both truncation outcomes, EOF, and a cached syntax error.",
+    "theorems": [
+      "GoLean.Encoding.Json.decoderToken_cached",
+      "GoLean.Encoding.Json.decoderToken_betweenTokens",
+      "GoLean.Encoding.Json.decoderToken_useNumber"
+    ],
+    "check": "difftest/encoding/json/decoder-token/check.go"
+  },
+  "Decoder.Decode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/DecoderDecode.lean",
+    "model_symbol": "GoLean.Encoding.Json.decoderDecode",
+    "claim": "Returns existing cached errors, normalizes and caches read failures, and clears peek state after consuming a value. Unmarshal failures are returned without becoming sticky.",
+    "limits": "The decoder read, error conversion, and unmarshal operation are inputs. Go checks error identity, the unexpected EOF sentinel, and successful continuation after a type mismatch. Arbitrary readers, destination types, and internal peek flags are outside direct observation.",
+    "configurations": "Seven direct pinned Go and compiled Lean two-call sequences covering EOF, malformed and truncated input, a type error, cached errors from More, and successful decoding after More.",
+    "theorems": [
+      "GoLean.Encoding.Json.decoderDecode_cached",
+      "GoLean.Encoding.Json.decoderDecode_readError",
+      "GoLean.Encoding.Json.decoderDecode_consumed"
+    ],
+    "check": "difftest/encoding/json/decoder-decode/check.go"
+  },
+  "Encoder.Encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/EncoderEncode.lean",
+    "model_symbol": "GoLean.Encoding.Json.encoderEncode",
+    "claim": "Appends a newline to successfully prepared bytes and retains a writer error for later calls. A marshaling error skips the writer and does not poison the encoder.",
+    "limits": "Marshaling, indentation, and writing are callbacks. The fixture observes write calls and sticky error identity. Arbitrary marshaler types, formatter failures, and encoder pooling are outside the differential domain.",
+    "configurations": "Five pinned Go and compiled Lean two-call sequences covering ordinary output, marshaler recovery, fresh and preexisting writer errors, indentation toggling, and short writes without errors.",
+    "theorems": [
+      "GoLean.Encoding.Json.encoderEncode_cached",
+      "GoLean.Encoding.Json.encoderEncode_marshalError",
+      "GoLean.Encoding.Json.encoderEncode_newline"
+    ],
+    "check": "difftest/encoding/json/encoder-encode/check.go"
+  },
+  "MarshalIndent": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MarshalIndent.lean",
+    "model_symbol": "GoLean.Encoding.Json.marshalIndent",
+    "claim": "Returns the encoding error without publishing bytes, or forwards the encoded bytes, prefix, and indent to the formatter and returns its outcome.",
+    "limits": "Marshaling and indentation are supplied outcomes. Go checks explicit successful outputs, compares the Marshal and Indent stages, and observes nil output on encoding failures. A formatter failure after successful encoding is scripted in Lean only.",
+    "configurations": "60,005 direct pinned Go cases with one extra Lean formatter-error case. Seeds 17, 2718, and 65537 generate 20,000 cases each.",
+    "theorems": [
+      "GoLean.Encoding.Json.marshalIndent_encodeError",
+      "GoLean.Encoding.Json.marshalIndent_encoded"
+    ],
+    "check": "difftest/encoding/json/marshal-indent/check.go"
+  },
+  "checkValid": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/CheckValid.lean",
+    "model_symbol": "GoLean.Encoding.Json.checkValid",
+    "claim": "Transforms an initial EOF into an unexpected-end diagnostic at the input offset plus unread bytes, propagates a transformed read error, and checks for trailing input after a successful value.",
+    "limits": "Models decoder and error-conversion outcomes as inputs. The Go fixture checks legacy diagnostic types, offsets, and message categories for selected inputs. Decoder pooling and arbitrary parser behavior are outside the model.",
+    "configurations": "1,364 direct private Go and compiled Lean cases: every JSON whitespace string through length four crossed with EOF, malformed initial value, a complete value, and trailing data.",
+    "theorems": [
+      "GoLean.Encoding.Json.checkValid_eof",
+      "GoLean.Encoding.Json.checkValid_readError",
+      "GoLean.Encoding.Json.checkValid_value"
+    ],
+    "check": "difftest/encoding/json/check-valid/check.go"
+  },
+  "appendIndent": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/AppendIndent.lean",
+    "model_symbol": "GoLean.Encoding.Json.appendIndent",
+    "claim": "Preserves the destination on formatter error. On success appends the formatted body and source whitespace and restores legacy prefix and indentation bytes in the appended content only.",
+    "limits": "Normalized formatting is delegated to AppendFormat. Restoration is modeled on terminating runs that can be filled completely. The comparison tests nonempty indentation units, syntax error type, and logical destination bytes, with capacity changes outside scope.",
+    "configurations": "60,004 direct private Go and compiled Lean cases, including nested arrays, arbitrary legacy strings, trailing whitespace, partial placeholder fills, and errors. Seeds 17, 2718, and 65537 generate 20,000 cases each.",
+    "theorems": [
+      "GoLean.Encoding.Json.appendIndent_failure",
+      "GoLean.Encoding.Json.appendIndent_partialPlaceholder"
+    ],
+    "check": "difftest/encoding/json/append-indent/check.go"
+  },
+  "Indent": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Indent.lean",
+    "model_symbol": "GoLean.Encoding.Json.indent",
+    "claim": "Appends the indented body and original trailing JSON whitespace on success, and preserves the destination bytes on a syntax error.",
+    "limits": "The model takes formatting and legacy prefix substitution as inputs. Go checks authored expected bodies for arbitrary prefix and indent bytes, and separately checks AppendFormat on whitespace-only options. Buffer capacity and exact syntax diagnostics are outside the model.",
+    "configurations": "60,006 pinned Go and compiled Lean cases, with nonempty destinations, trailing whitespace, malformed inputs, and whitespace and non-whitespace indentation options. Seeds 17, 2718, and 65537 each generate 20,000 cases.",
+    "theorems": [
+      "GoLean.Encoding.Json.indent_preservesOnError",
+      "GoLean.Encoding.Json.indent_legacyTrailing"
+    ],
+    "check": "difftest/encoding/json/indent/check.go"
+  },
+  "Compact": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Compact.lean",
+    "model_symbol": "GoLean.Encoding.Json.compact",
+    "claim": "Appends formatted bytes to the original destination on success and preserves its logical bytes on a syntax error.",
+    "limits": "Formatting bytes are supplied by AppendFormat with the pinned legacy options. Go also checks independently constructed output, including duplicate keys and raw strings. Capacity changes, backing-array writes beyond the logical length, and error details beyond the syntax error type are outside the model.",
+    "configurations": "60,006 direct pinned Go and compiled Lean cases on buffers with existing data and varied spare capacity. Seeds 17, 2718, and 65537 each generate 20,000 cases.",
+    "theorems": [
+      "GoLean.Encoding.Json.compact_success",
+      "GoLean.Encoding.Json.compact_failure"
+    ],
+    "check": "difftest/encoding/json/compact/check.go"
+  },
+  "Valid": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Valid.lean",
+    "model_symbol": "GoLean.Encoding.Json.valid",
+    "claim": "Accepts exactly when one JSON value was read successfully and the following input check reaches EOF, under the legacy duplicate-name and invalid-UTF-8 allowances.",
+    "limits": "The model takes read outcomes instead of parsing bytes. The driver derives those outcomes using a separately configured jsontext decoder and checks both against independently classified fixtures. Error details and decoder pooling are outside the model.",
+    "configurations": "60,012 direct pinned Go and compiled Lean cases, including duplicate names, invalid UTF-8, malformed syntax and trailing data. Seeds 17, 2718, and 65537 each generate 20,000 cases.",
+    "theorems": [
+      "GoLean.Encoding.Json.valid_exactlyOne"
+    ],
+    "check": "difftest/encoding/json/valid/check.go"
+  },
+  "Decoder.More": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/DecoderMore.lean",
+    "model_symbol": "GoLean.Encoding.Json.decoderMore",
+    "claim": "Returns false at closing delimiters or EOF and true for a syntax failure. A failed peek preserves a cached error or records the fallback read outcome.",
+    "limits": "Peek and read outcomes are supplied inputs. Go exercises repeated More followed by Token. Arbitrary reader errors and the impossible successful fallback are outside the comparison.",
+    "configurations": "Eight pinned Go and compiled Lean sequences over array and object endings, valid tokens, empty input, whitespace, and malformed input.",
+    "theorems": [
+      "GoLean.Encoding.Json.decoderMore_closers",
+      "GoLean.Encoding.Json.decoderMore_eof",
+      "GoLean.Encoding.Json.decoderMore_syntax"
+    ],
+    "check": "difftest/encoding/json/decoder-more/check.go"
+  },
   "HTMLEscape": {
     "go_version": "1.27.0",
     "model": "lean/GoLean/Encoding/Json/HtmlEscape.lean",
@@ -163,5 +321,569 @@
     ],
     "review": "coverage/packages/encoding/json/UnmarshalTypeError.Unwrap.md",
     "control": "difftest/encoding/json/compat-errors/review/main.go"
+  },
+  "Number.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyString.lean",
+    "model_symbol": "GoLean.Encoding.Json.numberString",
+    "claim": "Returns the original raw Number string without validation or normalization.",
+    "limits": "Includes invalid number spellings, invalid UTF-8, NUL and empty input. This differential is sampled and checks the nil-dereference panic category where applicable.",
+    "configurations": "Direct pinned Go public calls under default JSON v2 and Lean on darwin/arm64. Checks 1,008 boundaries and 60,000 samples per declaration using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.numberString_preserves"
+    ],
+    "check": "difftest/encoding/json/legacy-string/check.go",
+    "review_sources": [
+      "lean/GoLean/Net/Url/ErrorMethods.lean",
+      "lean/GoLean/Unicode/Utf8/AppendRune.lean"
+    ],
+    "control": "difftest/encoding/json/legacy-string/review/main.go",
+    "review": "coverage/packages/encoding/json/Number.String.md"
+  },
+  "Delim.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyString.lean",
+    "model_symbol": "GoLean.Encoding.Json.delimString",
+    "claim": "Converts the stored signed rune to a UTF-8 string, replacing invalid scalar values with U+FFFD.",
+    "limits": "Covers the full signed 32-bit storage domain in the model, including values outside the token delimiters. This differential is sampled and checks the nil-dereference panic category where applicable.",
+    "configurations": "Direct pinned Go public calls under default JSON v2 and Lean on darwin/arm64. Checks 1,008 boundaries and 60,000 samples per declaration using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.delimString_invalid"
+    ],
+    "check": "difftest/encoding/json/legacy-string/check.go",
+    "review_sources": [
+      "lean/GoLean/Net/Url/ErrorMethods.lean",
+      "lean/GoLean/Unicode/Utf8/AppendRune.lean"
+    ],
+    "control": "difftest/encoding/json/legacy-string/review/main.go",
+    "review": "coverage/packages/encoding/json/Delim.String.md"
+  },
+  "InvalidUTF8Error.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyString.lean",
+    "model_symbol": "GoLean.Encoding.Json.invalidUTF8Error",
+    "claim": "Returns the pinned error prefix followed by the raw input quoted with Go strconv.Quote. A nil receiver panics.",
+    "limits": "Reuses the existing pinned Go string quoting model. This differential is sampled and checks the nil-dereference panic category where applicable.",
+    "configurations": "Direct pinned Go public calls under default JSON v2 and Lean on darwin/arm64. Checks 1,008 boundaries and 60,000 samples per declaration using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.invalidUTF8Error_nil"
+    ],
+    "check": "difftest/encoding/json/legacy-string/check.go",
+    "review_sources": [
+      "lean/GoLean/Net/Url/ErrorMethods.lean",
+      "lean/GoLean/Unicode/Utf8/AppendRune.lean"
+    ],
+    "control": "difftest/encoding/json/legacy-string/review/main.go",
+    "review": "coverage/packages/encoding/json/InvalidUTF8Error.Error.md"
+  },
+  "UnmarshalFieldError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyString.lean",
+    "model_symbol": "GoLean.Encoding.Json.unmarshalFieldError",
+    "claim": "Quotes the stored key, then concatenates the raw field name and the result of Type.String. A nil receiver or missing type panics.",
+    "limits": "The reflect.Type.String text is provided to the model. Native tests include int, *int and nil type, as well as arbitrary key and field bytes. This differential is sampled and checks the nil-dereference panic category where applicable.",
+    "configurations": "Direct pinned Go public calls under default JSON v2 and Lean on darwin/arm64. Checks 1,008 boundaries and 60,000 samples per declaration using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.unmarshalFieldError_missingType"
+    ],
+    "check": "difftest/encoding/json/legacy-string/check.go",
+    "review_sources": [
+      "lean/GoLean/Net/Url/ErrorMethods.lean",
+      "lean/GoLean/Unicode/Utf8/AppendRune.lean"
+    ],
+    "control": "difftest/encoding/json/legacy-string/review/main.go",
+    "review": "coverage/packages/encoding/json/UnmarshalFieldError.Error.md"
+  },
+  "CallMethodsWithLegacySemantics": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.callMethodsWithLegacySemantics",
+    "claim": "Returns a jsonflags.Bools option with flag bit 30 and bit zero equal to the supplied Boolean.",
+    "limits": "Checks the dynamic type and exact returned word for both Boolean values. Applying the option to encoders or decoders is outside scope.",
+    "configurations": "Direct pinned Go same-package overlay under the default JSON v2 build profile on darwin/arm64 and compiled Lean. Two exhaustive Boolean settings and one initialized default object profile.",
+    "theorems": [
+      "GoLean.Encoding.Json.callMethodsWithLegacySemantics_bits"
+    ],
+    "check": "difftest/encoding/json/legacy-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/legacy-options/testdata/options_test.go"
+    ],
+    "control": "difftest/encoding/json/legacy-options/review/main.go",
+    "review": "coverage/packages/encoding/json/CallMethodsWithLegacySemantics.md"
+  },
+  "FormatByteArrayAsArray": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.formatByteArrayAsArray",
+    "claim": "Returns a jsonflags.Bools option with flag bit 31 and bit zero equal to the supplied Boolean.",
+    "limits": "Checks the dynamic type and exact returned word for both Boolean values. Applying the option to encoders or decoders is outside scope.",
+    "configurations": "Direct pinned Go same-package overlay under the default JSON v2 build profile on darwin/arm64 and compiled Lean. Two exhaustive Boolean settings and one initialized default object profile.",
+    "theorems": [
+      "GoLean.Encoding.Json.formatByteArrayAsArray_bits"
+    ],
+    "check": "difftest/encoding/json/legacy-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/legacy-options/testdata/options_test.go"
+    ],
+    "control": "difftest/encoding/json/legacy-options/review/main.go",
+    "review": "coverage/packages/encoding/json/FormatByteArrayAsArray.md"
+  },
+  "FormatBytesWithLegacySemantics": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.formatBytesWithLegacySemantics",
+    "claim": "Returns a jsonflags.Bools option with flag bit 32 and bit zero equal to the supplied Boolean.",
+    "limits": "Checks the dynamic type and exact returned word for both Boolean values. Applying the option to encoders or decoders is outside scope.",
+    "configurations": "Direct pinned Go same-package overlay under the default JSON v2 build profile on darwin/arm64 and compiled Lean. Two exhaustive Boolean settings and one initialized default object profile.",
+    "theorems": [
+      "GoLean.Encoding.Json.formatBytesWithLegacySemantics_bits"
+    ],
+    "check": "difftest/encoding/json/legacy-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/legacy-options/testdata/options_test.go"
+    ],
+    "control": "difftest/encoding/json/legacy-options/review/main.go",
+    "review": "coverage/packages/encoding/json/FormatBytesWithLegacySemantics.md"
+  },
+  "FormatDurationAsNano": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.formatDurationAsNano",
+    "claim": "Returns a jsonflags.Bools option with flag bit 33 and bit zero equal to the supplied Boolean.",
+    "limits": "Checks the dynamic type and exact returned word for both Boolean values. Applying the option to encoders or decoders is outside scope.",
+    "configurations": "Direct pinned Go same-package overlay under the default JSON v2 build profile on darwin/arm64 and compiled Lean. Two exhaustive Boolean settings and one initialized default object profile.",
+    "theorems": [
+      "GoLean.Encoding.Json.formatDurationAsNano_bits"
+    ],
+    "check": "difftest/encoding/json/legacy-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/legacy-options/testdata/options_test.go"
+    ],
+    "control": "difftest/encoding/json/legacy-options/review/main.go",
+    "review": "coverage/packages/encoding/json/FormatDurationAsNano.md"
+  },
+  "MatchCaseSensitiveDelimiter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.matchCaseSensitiveDelimiter",
+    "claim": "Returns a jsonflags.Bools option with flag bit 34 and bit zero equal to the supplied Boolean.",
+    "limits": "Checks the dynamic type and exact returned word for both Boolean values. Applying the option to encoders or decoders is outside scope.",
+    "configurations": "Direct pinned Go same-package overlay under the default JSON v2 build profile on darwin/arm64 and compiled Lean. Two exhaustive Boolean settings and one initialized default object profile.",
+    "theorems": [
+      "GoLean.Encoding.Json.matchCaseSensitiveDelimiter_bits"
+    ],
+    "check": "difftest/encoding/json/legacy-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/legacy-options/testdata/options_test.go"
+    ],
+    "control": "difftest/encoding/json/legacy-options/review/main.go",
+    "review": "coverage/packages/encoding/json/MatchCaseSensitiveDelimiter.md"
+  },
+  "MergeWithLegacySemantics": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.mergeWithLegacySemantics",
+    "claim": "Returns a jsonflags.Bools option with flag bit 35 and bit zero equal to the supplied Boolean.",
+    "limits": "Checks the dynamic type and exact returned word for both Boolean values. Applying the option to encoders or decoders is outside scope.",
+    "configurations": "Direct pinned Go same-package overlay under the default JSON v2 build profile on darwin/arm64 and compiled Lean. Two exhaustive Boolean settings and one initialized default object profile.",
+    "theorems": [
+      "GoLean.Encoding.Json.mergeWithLegacySemantics_bits"
+    ],
+    "check": "difftest/encoding/json/legacy-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/legacy-options/testdata/options_test.go"
+    ],
+    "control": "difftest/encoding/json/legacy-options/review/main.go",
+    "review": "coverage/packages/encoding/json/MergeWithLegacySemantics.md"
+  },
+  "OmitEmptyWithLegacySemantics": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.omitEmptyWithLegacySemantics",
+    "claim": "Returns a jsonflags.Bools option with flag bit 36 and bit zero equal to the supplied Boolean.",
+    "limits": "Checks the dynamic type and exact returned word for both Boolean values. Applying the option to encoders or decoders is outside scope.",
+    "configurations": "Direct pinned Go same-package overlay under the default JSON v2 build profile on darwin/arm64 and compiled Lean. Two exhaustive Boolean settings and one initialized default object profile.",
+    "theorems": [
+      "GoLean.Encoding.Json.omitEmptyWithLegacySemantics_bits"
+    ],
+    "check": "difftest/encoding/json/legacy-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/legacy-options/testdata/options_test.go"
+    ],
+    "control": "difftest/encoding/json/legacy-options/review/main.go",
+    "review": "coverage/packages/encoding/json/OmitEmptyWithLegacySemantics.md"
+  },
+  "ParseBytesWithLooseRFC4648": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.parseBytesWithLooseRFC4648",
+    "claim": "Returns a jsonflags.Bools option with flag bit 37 and bit zero equal to the supplied Boolean.",
+    "limits": "Checks the dynamic type and exact returned word for both Boolean values. Applying the option to encoders or decoders is outside scope.",
+    "configurations": "Direct pinned Go same-package overlay under the default JSON v2 build profile on darwin/arm64 and compiled Lean. Two exhaustive Boolean settings and one initialized default object profile.",
+    "theorems": [
+      "GoLean.Encoding.Json.parseBytesWithLooseRFC4648_bits"
+    ],
+    "check": "difftest/encoding/json/legacy-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/legacy-options/testdata/options_test.go"
+    ],
+    "control": "difftest/encoding/json/legacy-options/review/main.go",
+    "review": "coverage/packages/encoding/json/ParseBytesWithLooseRFC4648.md"
+  },
+  "ParseTimeWithLooseRFC3339": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.parseTimeWithLooseRFC3339",
+    "claim": "Returns a jsonflags.Bools option with flag bit 38 and bit zero equal to the supplied Boolean.",
+    "limits": "Checks the dynamic type and exact returned word for both Boolean values. Applying the option to encoders or decoders is outside scope.",
+    "configurations": "Direct pinned Go same-package overlay under the default JSON v2 build profile on darwin/arm64 and compiled Lean. Two exhaustive Boolean settings and one initialized default object profile.",
+    "theorems": [
+      "GoLean.Encoding.Json.parseTimeWithLooseRFC3339_bits"
+    ],
+    "check": "difftest/encoding/json/legacy-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/legacy-options/testdata/options_test.go"
+    ],
+    "control": "difftest/encoding/json/legacy-options/review/main.go",
+    "review": "coverage/packages/encoding/json/ParseTimeWithLooseRFC3339.md"
+  },
+  "ReportErrorsWithLegacySemantics": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.reportErrorsWithLegacySemantics",
+    "claim": "Returns a jsonflags.Bools option with flag bit 39 and bit zero equal to the supplied Boolean.",
+    "limits": "Checks the dynamic type and exact returned word for both Boolean values. Applying the option to encoders or decoders is outside scope.",
+    "configurations": "Direct pinned Go same-package overlay under the default JSON v2 build profile on darwin/arm64 and compiled Lean. Two exhaustive Boolean settings and one initialized default object profile.",
+    "theorems": [
+      "GoLean.Encoding.Json.reportErrorsWithLegacySemantics_bits"
+    ],
+    "check": "difftest/encoding/json/legacy-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/legacy-options/testdata/options_test.go"
+    ],
+    "control": "difftest/encoding/json/legacy-options/review/main.go",
+    "review": "coverage/packages/encoding/json/ReportErrorsWithLegacySemantics.md"
+  },
+  "StringifyWithLegacySemantics": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.stringifyWithLegacySemantics",
+    "claim": "Returns a jsonflags.Bools option with flag bit 40 and bit zero equal to the supplied Boolean.",
+    "limits": "Checks the dynamic type and exact returned word for both Boolean values. Applying the option to encoders or decoders is outside scope.",
+    "configurations": "Direct pinned Go same-package overlay under the default JSON v2 build profile on darwin/arm64 and compiled Lean. Two exhaustive Boolean settings and one initialized default object profile.",
+    "theorems": [
+      "GoLean.Encoding.Json.stringifyWithLegacySemantics_bits"
+    ],
+    "check": "difftest/encoding/json/legacy-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/legacy-options/testdata/options_test.go"
+    ],
+    "control": "difftest/encoding/json/legacy-options/review/main.go",
+    "review": "coverage/packages/encoding/json/StringifyWithLegacySemantics.md"
+  },
+  "unmarshalAnyWithRawNumber": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.unmarshalAnyWithRawNumber",
+    "claim": "Returns a jsonflags.Bools option with flag bit 41 and bit zero equal to the supplied Boolean.",
+    "limits": "Checks the dynamic type and exact returned word for both Boolean values. Applying the option to encoders or decoders is outside scope.",
+    "configurations": "Direct pinned Go same-package overlay under the default JSON v2 build profile on darwin/arm64 and compiled Lean. Two exhaustive Boolean settings and one initialized default object profile.",
+    "theorems": [
+      "GoLean.Encoding.Json.unmarshalAnyWithRawNumber_bits"
+    ],
+    "check": "difftest/encoding/json/legacy-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/legacy-options/testdata/options_test.go"
+    ],
+    "control": "difftest/encoding/json/legacy-options/review/main.go",
+    "review": "coverage/packages/encoding/json/unmarshalAnyWithRawNumber.md"
+  },
+  "UnmarshalArrayFromAnyLength": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.unmarshalArrayFromAnyLength",
+    "claim": "Returns a jsonflags.Bools option with flag bit 42 and bit zero equal to the supplied Boolean.",
+    "limits": "Checks the dynamic type and exact returned word for both Boolean values. Applying the option to encoders or decoders is outside scope.",
+    "configurations": "Direct pinned Go same-package overlay under the default JSON v2 build profile on darwin/arm64 and compiled Lean. Two exhaustive Boolean settings and one initialized default object profile.",
+    "theorems": [
+      "GoLean.Encoding.Json.unmarshalArrayFromAnyLength_bits"
+    ],
+    "check": "difftest/encoding/json/legacy-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/legacy-options/testdata/options_test.go"
+    ],
+    "control": "difftest/encoding/json/legacy-options/review/main.go",
+    "review": "coverage/packages/encoding/json/UnmarshalArrayFromAnyLength.md"
+  },
+  "DefaultOptionsV1": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.defaultOptionsV1",
+    "claim": "Returns the initialized package-level v1 default option object with identical source-defined presence and value words.",
+    "limits": "Checks the exact initialized Boolean default words. Native additionally checks the shared pointer and empty non-Boolean settings. Subsequent internal mutation of the global object is outside scope.",
+    "configurations": "Direct pinned Go same-package overlay under the default JSON v2 build profile on darwin/arm64 and compiled Lean. Two exhaustive Boolean settings and one initialized default object profile.",
+    "theorems": [
+      "GoLean.Encoding.Json.defaultOptionsV1_words"
+    ],
+    "check": "difftest/encoding/json/legacy-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/legacy-options/testdata/options_test.go"
+    ],
+    "control": "difftest/encoding/json/legacy-options/review/main.go",
+    "review": "coverage/packages/encoding/json/DefaultOptionsV1.md"
+  },
+  "NewDecoder": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/StreamOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.StreamOptions.newDecoder",
+    "claim": "Determines whether the V1 constructor wraps the supplied reader before giving it to jsontext.",
+    "limits": "Non-nil *bytes.Buffer and *strings.Reader fixtures. The native bridge checks reader identity, default V1 options and initial V1 flags; lower-level decoding is delegated.",
+    "configurations": "Pinned darwin/arm64 same-package overlay, 1,408 boundary and 60,000 seeded cases (17, 2718 and 65537).",
+    "theorems": [
+      "GoLean.Encoding.Json.StreamOptions.newDecoder_bytesBuffer"
+    ],
+    "check": "difftest/encoding/json/stream-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/stream-options/testdata/stream_options_test.go",
+      "difftest/encoding/json/stream-options/review/testdata/public_test.go"
+    ],
+    "control": "difftest/encoding/json/stream-options/review/main.go",
+    "review": "coverage/packages/encoding/json/NewDecoder.md"
+  },
+  "NewEncoder": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/StreamOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.StreamOptions.newEncoder",
+    "claim": "Retains the supplied writer and installs the V1 defaults.",
+    "limits": "Native comparison uses a non-nil *bytes.Buffer writer and checks the initial error and indent fields. Encoding is outside the projection.",
+    "configurations": "Pinned darwin/arm64 same-package overlay, 1,408 boundary and 60,000 seeded cases (17, 2718 and 65537).",
+    "theorems": [
+      "GoLean.Encoding.Json.StreamOptions.newEncoder_keepsWriter"
+    ],
+    "check": "difftest/encoding/json/stream-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/stream-options/testdata/stream_options_test.go",
+      "difftest/encoding/json/stream-options/review/testdata/public_test.go"
+    ],
+    "control": "difftest/encoding/json/stream-options/review/main.go",
+    "review": "coverage/packages/encoding/json/NewEncoder.md"
+  },
+  "Decoder.UseNumber": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/StreamOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.StreamOptions.useNumber",
+    "claim": "Enables legacy numeric values and joins an option only when the prior effective option is false.",
+    "limits": "Initialized V1 decoder with both prior explicit flag values; compares effective values and option identity.",
+    "configurations": "Pinned darwin/arm64 same-package overlay, 1,408 boundary and 60,000 seeded cases (17, 2718 and 65537).",
+    "theorems": [
+      "GoLean.Encoding.Json.StreamOptions.useNumber_alreadySet"
+    ],
+    "check": "difftest/encoding/json/stream-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/stream-options/testdata/stream_options_test.go",
+      "difftest/encoding/json/stream-options/review/testdata/public_test.go"
+    ],
+    "control": "difftest/encoding/json/stream-options/review/main.go",
+    "review": "coverage/packages/encoding/json/Decoder.UseNumber.md"
+  },
+  "Decoder.DisallowUnknownFields": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/StreamOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.StreamOptions.disallowUnknownFields",
+    "claim": "Enables unknown-member rejection and joins an option only when the prior effective option is false.",
+    "limits": "Initialized V1 decoder with both prior explicit flag values; compares effective values and option identity.",
+    "configurations": "Pinned darwin/arm64 same-package overlay, 1,408 boundary and 60,000 seeded cases (17, 2718 and 65537).",
+    "theorems": [
+      "GoLean.Encoding.Json.StreamOptions.disallowUnknownFields_unset"
+    ],
+    "check": "difftest/encoding/json/stream-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/stream-options/testdata/stream_options_test.go",
+      "difftest/encoding/json/stream-options/review/testdata/public_test.go"
+    ],
+    "control": "difftest/encoding/json/stream-options/review/main.go",
+    "review": "coverage/packages/encoding/json/Decoder.DisallowUnknownFields.md"
+  },
+  "Encoder.SetEscapeHTML": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/StreamOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.StreamOptions.setEscapeHTML",
+    "claim": "Sets HTML escaping and joins an option only when the requested and prior effective values differ.",
+    "limits": "Initialized V1 encoder with both prior explicit flag values; compares effective values and option identity.",
+    "configurations": "Pinned darwin/arm64 same-package overlay, 1,408 boundary and 60,000 seeded cases (17, 2718 and 65537).",
+    "theorems": [
+      "GoLean.Encoding.Json.StreamOptions.setEscapeHTML_same"
+    ],
+    "check": "difftest/encoding/json/stream-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/stream-options/testdata/stream_options_test.go",
+      "difftest/encoding/json/stream-options/review/testdata/public_test.go"
+    ],
+    "control": "difftest/encoding/json/stream-options/review/main.go",
+    "review": "coverage/packages/encoding/json/Encoder.SetEscapeHTML.md"
+  },
+  "Encoder.SetIndent": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/StreamOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.StreamOptions.setIndent",
+    "claim": "Replaces stored indentation prefix and indent with the two exact supplied strings.",
+    "limits": "Initialized V1 encoder. Native tests cover arbitrary bytes; later formatting is delegated.",
+    "configurations": "Pinned darwin/arm64 same-package overlay, 1,408 boundary and 60,000 seeded cases (17, 2718 and 65537).",
+    "theorems": [
+      "GoLean.Encoding.Json.StreamOptions.setIndent_prefix"
+    ],
+    "check": "difftest/encoding/json/stream-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/stream-options/testdata/stream_options_test.go",
+      "difftest/encoding/json/stream-options/review/testdata/public_test.go"
+    ],
+    "control": "difftest/encoding/json/stream-options/review/main.go",
+    "review": "coverage/packages/encoding/json/Encoder.SetIndent.md"
+  },
+  "Decoder.Buffered": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/StreamOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.StreamOptions.buffered",
+    "claim": "Returns a new bytes reader over the exact unread byte sequence.",
+    "limits": "Initialized V1 decoder after accepting an opening bracket. The native overlay checks independent reader objects at their initial positions and unchanged decoder state.",
+    "configurations": "Pinned darwin/arm64 same-package overlay, 1,408 boundary and 60,000 seeded cases (17, 2718 and 65537).",
+    "theorems": [
+      "GoLean.Encoding.Json.StreamOptions.buffered_exact"
+    ],
+    "check": "difftest/encoding/json/stream-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/stream-options/testdata/stream_options_test.go",
+      "difftest/encoding/json/stream-options/review/testdata/public_test.go"
+    ],
+    "control": "difftest/encoding/json/stream-options/review/main.go",
+    "review": "coverage/packages/encoding/json/Decoder.Buffered.md"
+  },
+  "Decoder.InputOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/StreamOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.StreamOptions.inputOffset",
+    "claim": "Adds leading ASCII whitespace only if a next byte remains and peek or EOF was observed; EOF also counts a leading comma or colon.",
+    "limits": "Nonnegative offsets with additions in int64 range. Native same-package fixtures fix the underlying offset at 1 and plant each possible peek/EOF flag combination. Lower-level token parsing is delegated.",
+    "configurations": "Pinned darwin/arm64 same-package overlay, 1,408 boundary and 60,000 seeded cases (17, 2718 and 65537).",
+    "theorems": [
+      "GoLean.Encoding.Json.StreamOptions.inputOffset_whitespaceEOF",
+      "GoLean.Encoding.Json.StreamOptions.inputOffset_eofColon",
+      "GoLean.Encoding.Json.StreamOptions.inputOffset_peekColon"
+    ],
+    "check": "difftest/encoding/json/stream-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/stream-options/testdata/stream_options_test.go",
+      "difftest/encoding/json/stream-options/review/testdata/public_test.go"
+    ],
+    "control": "difftest/encoding/json/stream-options/review/main.go",
+    "review": "coverage/packages/encoding/json/Decoder.InputOffset.md"
+  },
+  "Number.Float64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyNumber.lean",
+    "model_symbol": "GoLean.Encoding.Json.LegacyNumber.float64",
+    "claim": "Parses the literal as a binary64 value and returns the public strconv numeric error when parsing fails.",
+    "limits": "Signed zeros, rounding and exponent boundaries, hexadecimal and special floats, plus arbitrary byte strings. Checks bits and error function, input and sentinel.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on 60,617 observations, including 617 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.LegacyNumber.float64_negativeZero"
+    ],
+    "check": "difftest/encoding/json/legacy-number/check.go"
+  },
+  "Number.Int64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyNumber.lean",
+    "model_symbol": "GoLean.Encoding.Json.LegacyNumber.int64",
+    "claim": "Parses a signed decimal integer with 64-bit range and the public strconv numeric error.",
+    "limits": "Decimal bounds and malformed byte strings, including nondecimal float spellings. Checks value and error function, input and sentinel.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on 60,617 observations, including 617 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.LegacyNumber.int64_negativeZero"
+    ],
+    "check": "difftest/encoding/json/legacy-number/check.go"
+  },
+  "Number.MarshalJSONTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyNumber.lean",
+    "model_symbol": "GoLean.Encoding.Json.LegacyNumber.marshalJSONTo",
+    "claim": "Defaults an empty Number to zero, selects raw or quoted encoding and rejects any spelling outside the full JSON number grammar.",
+    "limits": "Standalone values and object names or values under both stringify settings. Independent regex checks the grammar. Successful payload and unchanged stream on syntax failure are observed; downstream I/O errors are outside scope.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on 60,617 observations, including 617 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.LegacyNumber.marshalJSONTo_emptyObjectName"
+    ],
+    "check": "difftest/encoding/json/legacy-number/check.go"
+  },
+  "Number.UnmarshalJSONFrom": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyNumber.lean",
+    "model_symbol": "GoLean.Encoding.Json.LegacyNumber.unmarshalJSONFrom",
+    "claim": "Applies null merge semantics and numeric coercion to a decoder value, preserving the receiver on read or semantic failure.",
+    "limits": "Validated input values, quoted forms with Unicode escapes, semantic error kind and raw data, and decoder EOF. Checks root and object routes with stringify and legacy options. The model receives the delegated decoder result.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on 60,617 observations, including 617 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.LegacyNumber.unmarshalJSONFrom_null_legacy"
+    ],
+    "check": "difftest/encoding/json/legacy-number/check.go"
+  },
+  "transformSyntacticError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyTransforms.lean",
+    "model_symbol": "GoLean.Encoding.Json.LegacyTransforms.transformSyntacticError",
+    "claim": "Converts a v2 syntax error while preserving its byte offset, rewriting its message and unwrapping direct I/O errors.",
+    "limits": "Typed nil, plain sentinel and wrapped I/O errors, end-of-input cause mutation, nil causes and message replacement order.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 129,685 observations, including 69,685 boundaries and 60,000 samples at seeds 17, 2718 and 65537. The injection hooks use 1,078 finite rows within the same suite.",
+    "theorems": [
+      "GoLean.Encoding.Json.LegacyTransforms.transformSyntacticError_typedNil"
+    ],
+    "check": "difftest/encoding/json/legacy-transforms/check.go",
+    "review_sources": [
+      "difftest/encoding/json/legacy-transforms/testdata/transform_test.go"
+    ]
+  },
+  "transformMarshalError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyTransforms.lean",
+    "model_symbol": "GoLean.Encoding.Json.LegacyTransforms.transformMarshalError",
+    "claim": "Converts semantic error classes and updates a MarshalerError’s cause in place using the v1 syntax transform.",
+    "limits": "Reflected type catalog, cycle suffixes, unsupported values, typed nils and MarshalerError identity. Checks surviving error fields and receiver mutation.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 129,685 observations, including 69,685 boundaries and 60,000 samples at seeds 17, 2718 and 65537. The injection hooks use 1,078 finite rows within the same suite.",
+    "theorems": [
+      "GoLean.Encoding.Json.LegacyTransforms.transformMarshalError_nilSemantic"
+    ],
+    "check": "difftest/encoding/json/legacy-transforms/check.go",
+    "review_sources": [
+      "difftest/encoding/json/legacy-transforms/testdata/transform_test.go"
+    ]
+  },
+  "transformUnmarshalError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyTransforms.lean",
+    "model_symbol": "GoLean.Encoding.Json.LegacyTransforms.transformUnmarshalError",
+    "claim": "Converts semantic errors to legacy dynamic types, field paths and numeric value diagnostics while preserving or changing the original cause as required.",
+    "limits": "Representative reflect kinds and root shapes, JSON value kinds, escaped pointers and malformed or valid quoted numeric data. Compares modified raw value and cause.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 129,685 observations, including 69,685 boundaries and 60,000 samples at seeds 17, 2718 and 65537. The injection hooks use 1,078 finite rows within the same suite.",
+    "theorems": [
+      "GoLean.Encoding.Json.LegacyTransforms.transformUnmarshalError_nilSemantic"
+    ],
+    "check": "difftest/encoding/json/legacy-transforms/check.go",
+    "review_sources": [
+      "difftest/encoding/json/legacy-transforms/testdata/transform_test.go"
+    ]
+  },
+  "init@v2_inject.go:21": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LegacyTransforms.lean",
+    "model_symbol": "GoLean.Encoding.Json.LegacyTransforms.inject",
+    "claim": "Installs both legacy error transforms and constructors for MarshalerError and Number values.",
+    "limits": "Finite hook fixtures across the catalog of types, kinds and raw Number spellings. Native calls verify fresh distinct zero Number pointers and detached conversion from mutable bytes.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 129,685 observations, including 69,685 boundaries and 60,000 samples at seeds 17, 2718 and 65537. The injection hooks use 1,078 finite rows within the same suite.",
+    "theorems": [
+      "GoLean.Encoding.Json.LegacyTransforms.inject_numbers"
+    ],
+    "check": "difftest/encoding/json/legacy-transforms/check.go",
+    "review_sources": [
+      "difftest/encoding/json/legacy-transforms/testdata/transform_test.go"
+    ]
   }
 }

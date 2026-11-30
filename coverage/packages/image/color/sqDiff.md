@@ -2,7 +2,83 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `2c2a4b6a28241c9702b7044e5215e687a1745846258c93803cf5e3d5675bfbcf`
+Evidence SHA-256: `79df89250bc8f42fa5842a2621771a7122a6e820c8319138714d28b5517665ff`
+
+## Independent revalidation, 2026-11-28
+
+I checked the shared update against the prior review inputs. The evidence for this declaration is unchanged after the index/suffixarray.Index.Read evidence and other filepath controls entered the tree. I replayed 29 differential checks across 31 declarations and 17 controls with Go 1.27.0 on darwin/arm64 on the combined tree. All passed.
+
+The preceding evidence digest was `2744d2de26099358166d507af7f569a0e2517c00571fffa98d2f294bac408d0b`.
+
+## Independent revalidation, 2026-11-28
+
+I checked the shared update against the prior review inputs. The evidence for this declaration is unchanged after the ZIP and URL additions and the two other filepath control updates. I replayed 29 differential checks across 31 declarations and 17 controls with Go 1.27.0 on darwin/arm64 on the combined tree. All passed.
+
+The preceding evidence digest was `a49daeabc79f73de3e6ee4e85594a580c39a9888917e70a784ef868222c392e1`.
+
+## Independent revalidation, 2026-11-28
+
+I checked the shared update against the prior review inputs. The evidence for this declaration is unchanged. I replayed 29 differential checks across 31 declarations and 17 controls with Go 1.27.0 on darwin/arm64 on the combined tree. All passed.
+
+The preceding evidence digest was `5f72a1f8757f617f6e3c7eec410748fcd20ef36f510d7e78683f0af0137e5a4c`.
+
+## Independent review, 2026-11-28
+
+Go intentionally wraps subtraction and squaring before shifting by two. With both inputs at most 65535, Lean proves either subtraction order reduces to the same representable absolute-difference square. The check covers 100 boundary pairs, 131,072 directional difference sweeps and 60,000 samples. Early division and rounding up failed six and eight of eleven controls.
+
+The normalized replay on Go 1.27.0, darwin/arm64 passed 29 registered differential checks and 17 reviewer controls covering the package's 31 declarations. Sample cases used seeds 17, 2718 and 65537.
+
+The preceding evidence digest was `f2ab315d2309f0d6310c8d95c2e438b26c94b10e2d71c60b15fe17dbdb1ac581`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `56c8276f4b56e857e989b419b882f0ebf9bbfc4156c7fff90a2733ab594db75a`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `1f1fc099f9dc0173e948577db5c7244461bf596bac91192bd914ef9f521c8719`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `8d0e05072f8357ae2a26efdb9f8e9ea3e824cf55b3105396d4acfa34962a1d86`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `02117a9ca688f9c91dd5e4fd430511bded8d057d7a72797bb0e78e874d686e9c`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `b914ca892f4741dce1a1d9ec5ae953007fc843634db3a0bf70059843373766d3`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `6d91dec0132946e5921e4472554087a6ea787c3ba961b48bf1063a9fd649802c`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `6ab7442accbdac91ccf4846f66b246a1907ec6b0148875fbb303e000f1007044`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `b5ee4b39faf2fbdf0e1adf7d3c91ce1eedf717b90c7db1e1288f73bb62cff5e8`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `dd5334a5f6273e9ea9fa70632fed473a64d29341c8ed998c6fccde0256d9f170`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `b6203a267b83554d1779c704affebe6ee7d1b474a0040891dc57fc45f642157f`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `fcd25e6e0a9cff656d0c6b844f88047bf09571e3976cabb24aa715273eec9d1b`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `4a9058ef7968eee09f7a063b74225c0ead26bba248b4be7c433e15d3e5ed9cd7`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `41d12a13002ad4da89b2331e18d122051a1cb24f450cf6367564cba11017568d`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `46a8059dd74f328ac856eb6dcb01c5bad0745fa688344744d7ff02fdf09a7860`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `0f4b69c6840abd975f3b4e972d449b18b706c2c72ee63deb7ddcbd4d1a841a85`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `cab0d85c46b4e2e931bf7210edcd879f6998acbdfc9dbc51400ba8b455a4ec9b`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `0175708d6928695a8af07131b0b99e819a54b8f6f1b22f4f24532ff414c2dbfd`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `7d387b6bea3b1f3e74062b131fe2f2906ec1e7c4239077df793139452243d0ae`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `21bb937fbbcdc0a50c8448bd6a22c3d6eed6cd4a463cfe51dbe8903119a130c3`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `d49b784a82e1f70d57583cc40325757c58414499b1d695324b94637b4093f113`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `50fb7a5bdd650bfb67946425b9ee27254dafa0f53df35e814c9b609ad5c6ab7d`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `f56bc21c7c1ed6eae270bccc4939acab22a33017bd65ffebcc65543f89eee5b9`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `461e6cb1f671912f1a302bfe6226f407f1a4a5c1cecdf382312a5bec446afb6f`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `4fd0900f29109f65b0a845fded1c5e1c87ef69a9943cc2b93abbd4e727b3dea1`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `2c2a4b6a28241c9702b7044e5215e687a1745846258c93803cf5e3d5675bfbcf`.
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `8e91141491a0d7eda6bb4965f17069afb58229577311d296742237abfb78d652`.
 
@@ -214,3 +290,5 @@ The differential called the actual helper through a same-package overlay. Go and
 make diff TARGET=image/color
 GOWORK=off GOTOOLCHAIN=go1.27.0 go run ./difftest/image/color/sq-diff/control
 ```
+
+Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.

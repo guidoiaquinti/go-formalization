@@ -1,0 +1,32 @@
+{
+  "Enc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Boring/BigWords.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Boring.BigWords.enc",
+    "claim": "Converts a math/big.Int to borrowed unsigned magnitude words, preserving nil and distinguishing a non-nil zero.",
+    "limits": "Native 64-bit limbs, sampled positive and negative integers, zero and nil; compares backing identity and exposed capacity.",
+    "configurations": "Pinned Go darwin/arm64 overlay, compiled Lean and big-endian magnitude oracle agree on 60,007 cases, including seven boundaries and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Boring.BigWords.enc_nil"
+    ],
+    "check": "difftest/crypto/internal/boring/bbig/words/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/boring/bbig/words/testdata/words_test.go"
+    ]
+  },
+  "Dec": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Boring/BigWords.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Boring.BigWords.dec",
+    "claim": "Converts borrowed unsigned limbs to a new nonnegative integer, stripping high zero limbs while retaining the borrowed backing and capacity.",
+    "limits": "Native 64-bit limbs, signed preimages where applicable, zero-length and all-zero input, high-zero padding and nil.",
+    "configurations": "Pinned Go darwin/arm64 overlay, compiled Lean and big-endian magnitude oracle agree on 60,007 cases, including seven boundaries and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Boring.BigWords.dec_zeroWord"
+    ],
+    "check": "difftest/crypto/internal/boring/bbig/words/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/boring/bbig/words/testdata/words_test.go"
+    ]
+  }
+}

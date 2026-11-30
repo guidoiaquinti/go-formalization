@@ -1,0 +1,138 @@
+{
+  "rangesContains": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Dwarfgen/Metadata.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Dwarfgen.Metadata.rangesContains",
+    "claim": "Determines whether one parent range contains the entire query interval and otherwise reports the query and all parents in input order.",
+    "limits": "Well-formed intervals with nonnegative int64 offsets, including empty lists, zero-width intervals and endpoints at MaxInt64. DWARF emission and linker behavior are outside scope.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay and compiled Lean against an independent oracle. 3,390 fixed and 60,000 generated single and child-list cases using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Dwarfgen.Metadata.containsSelf"
+    ],
+    "check": "difftest/cmd/compile/internal/dwarfgen/metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/dwarfgen/metadata/testdata/metadata_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/dwarfgen/metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/dwarfgen/rangesContains.md"
+  },
+  "rangesContainsAll": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Dwarfgen/Metadata.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Dwarfgen.Metadata.rangesContainsAll",
+    "claim": "Checks every child against its own containing parent and reports the first failure with the same exact diagnostic as the single-range helper.",
+    "limits": "Well-formed intervals with nonnegative int64 offsets, including empty lists, zero-width intervals and endpoints at MaxInt64. DWARF emission and linker behavior are outside scope.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay and compiled Lean against an independent oracle. 3,390 fixed and 60,000 generated single and child-list cases using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Dwarfgen.Metadata.containsAllFirstFailure"
+    ],
+    "check": "difftest/cmd/compile/internal/dwarfgen/metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/dwarfgen/metadata/testdata/metadata_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/dwarfgen/metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/dwarfgen/rangesContainsAll.md"
+  },
+  "varsByScope.Len": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Dwarfgen/Metadata.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Dwarfgen.Metadata.scopeLen",
+    "claim": "Returns the number of variables.",
+    "limits": "Equal-length scope and nonnil variable arrays with valid indices, compiler scope IDs from 0 to MaxInt32, and signed int32 stack offsets. Tests include equal indices and tied keys. The model uses numbered identities and folds the parallel arrays into paired entries. Invalid states and memory allocation are outside scope.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay and compiled Lean against an independent oracle. 901 fixed and 60,000 generated sort-state cases, with Less and Swap called on all nonempty states using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Dwarfgen.Metadata.scopeLenCons"
+    ],
+    "check": "difftest/cmd/compile/internal/dwarfgen/metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/dwarfgen/metadata/testdata/metadata_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/dwarfgen/metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/dwarfgen/varsByScope.Len.md"
+  },
+  "varsByScope.Less": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Dwarfgen/Metadata.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Dwarfgen.Metadata.scopeLess",
+    "claim": "Orders the selected variables strictly by scope ID.",
+    "limits": "Equal-length scope and nonnil variable arrays with valid indices, compiler scope IDs from 0 to MaxInt32, and signed int32 stack offsets. Tests include equal indices and tied keys. The model uses numbered identities and folds the parallel arrays into paired entries. Invalid states and memory allocation are outside scope.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay and compiled Lean against an independent oracle. 901 fixed and 60,000 generated sort-state cases, with Less and Swap called on all nonempty states using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Dwarfgen.Metadata.scopeLessPair"
+    ],
+    "check": "difftest/cmd/compile/internal/dwarfgen/metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/dwarfgen/metadata/testdata/metadata_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/dwarfgen/metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/dwarfgen/varsByScope.Less.md"
+  },
+  "varsByScope.Swap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Dwarfgen/Metadata.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Dwarfgen.Metadata.scopeSwap",
+    "claim": "Exchanges the two selected variables and their associated scope IDs, preserving pointer identity and stack offset.",
+    "limits": "Equal-length scope and nonnil variable arrays with valid indices, compiler scope IDs from 0 to MaxInt32, and signed int32 stack offsets. Tests include equal indices and tied keys. The model uses numbered identities and folds the parallel arrays into paired entries. Invalid states and memory allocation are outside scope.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay and compiled Lean against an independent oracle. 901 fixed and 60,000 generated sort-state cases, with Less and Swap called on all nonempty states using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Dwarfgen.Metadata.scopeSwapPair"
+    ],
+    "check": "difftest/cmd/compile/internal/dwarfgen/metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/dwarfgen/metadata/testdata/metadata_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/dwarfgen/metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/dwarfgen/varsByScope.Swap.md"
+  },
+  "varsByScopeAndOffset.Len": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Dwarfgen/Metadata.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Dwarfgen.Metadata.offsetLen",
+    "claim": "Returns the number of variables.",
+    "limits": "Equal-length scope and nonnil variable arrays with valid indices, compiler scope IDs from 0 to MaxInt32, and signed int32 stack offsets. Tests include equal indices and tied keys. The model uses numbered identities and folds the parallel arrays into paired entries. Invalid states and memory allocation are outside scope.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay and compiled Lean against an independent oracle. 901 fixed and 60,000 generated sort-state cases, with Less and Swap called on all nonempty states using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Dwarfgen.Metadata.offsetLenCons"
+    ],
+    "check": "difftest/cmd/compile/internal/dwarfgen/metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/dwarfgen/metadata/testdata/metadata_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/dwarfgen/metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/dwarfgen/varsByScopeAndOffset.Len.md"
+  },
+  "varsByScopeAndOffset.Less": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Dwarfgen/Metadata.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Dwarfgen.Metadata.offsetLess",
+    "claim": "Orders the selected variables by scope ID and breaks ties with signed stack offset.",
+    "limits": "Equal-length scope and nonnil variable arrays with valid indices, compiler scope IDs from 0 to MaxInt32, and signed int32 stack offsets. Tests include equal indices and tied keys. The model uses numbered identities and folds the parallel arrays into paired entries. Invalid states and memory allocation are outside scope.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay and compiled Lean against an independent oracle. 901 fixed and 60,000 generated sort-state cases, with Less and Swap called on all nonempty states using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Dwarfgen.Metadata.offsetLessSameScope"
+    ],
+    "check": "difftest/cmd/compile/internal/dwarfgen/metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/dwarfgen/metadata/testdata/metadata_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/dwarfgen/metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/dwarfgen/varsByScopeAndOffset.Less.md"
+  },
+  "varsByScopeAndOffset.Swap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Dwarfgen/Metadata.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Dwarfgen.Metadata.offsetSwap",
+    "claim": "Exchanges the two selected variables and their associated scope IDs, preserving pointer identity and stack offset.",
+    "limits": "Equal-length scope and nonnil variable arrays with valid indices, compiler scope IDs from 0 to MaxInt32, and signed int32 stack offsets. Tests include equal indices and tied keys. The model uses numbered identities and folds the parallel arrays into paired entries. Invalid states and memory allocation are outside scope.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay and compiled Lean against an independent oracle. 901 fixed and 60,000 generated sort-state cases, with Less and Swap called on all nonempty states using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Dwarfgen.Metadata.offsetSwapPair"
+    ],
+    "check": "difftest/cmd/compile/internal/dwarfgen/metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/dwarfgen/metadata/testdata/metadata_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/dwarfgen/metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/dwarfgen/varsByScopeAndOffset.Swap.md"
+  }
+}

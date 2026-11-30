@@ -42,8 +42,11 @@ func main() {
 			log.Fatalf("method %d: Go=%q fmt=%q Lean=%q want %q/%q", i, direct[i], quoted[i], lean[i], name, formatted)
 		}
 	}
-	nameLoss, packageLoss := 0, 0
+	nameLoss, packageLoss, wrongCase := 0, 0, 0
 	for _, name := range want {
+		if name != strings.ToLower(name) {
+			wrongCase++
+		}
 		if name != strings.ReplaceAll(name, "NativeEndian", "LittleEndian") {
 			nameLoss++
 		}
@@ -51,8 +54,8 @@ func main() {
 			packageLoss++
 		}
 	}
-	if nameLoss != 2 || packageLoss != 3 {
-		log.Fatalf("mutation counts: native=%d prefix=%d", nameLoss, packageLoss)
+	if nameLoss != 2 || packageLoss != 3 || wrongCase != 6 {
+		log.Fatalf("mutation counts: native=%d prefix=%d case=%d", nameLoss, packageLoss, wrongCase)
 	}
 	fmt.Println("Six singleton Go and Lean method results passed, including quoted and Go-syntax formatting.")
 }

@@ -83,8 +83,24 @@ func main() {
 			log.Fatalf("fixture %d Lean=%q want %q", i, got, cases[i].Want)
 		}
 	}
+	mutants := []struct {
+		name        string
+		row, column int
+		result      string
+	}{
+		{"validEncoded accepts a literal question mark in a path", 2, 0, "true"},
+		{"EscapedPath ignores a valid noncanonical raw hint", 0, 1, ok("*")},
+		{"EscapedFragment applies the path escape rules", 2, 2, ok("/a%3Fb")},
+		{"setPath discards a noncanonical raw spelling", 3, 3, set("/", "")},
+		{"setFragment keeps a raw spelling equal to canonical encoding", 2, 4, set("/a?b", "/a?b")},
+	}
+	for _, m := range mutants {
+		if strings.Split(results[m.row], "|")[m.column] == m.result {
+			log.Fatalf("%s: altered result survived fixture %d", m.name, m.row)
+		}
+	}
 	checkNative(cases)
-	fmt.Printf("net/url path and fragment reviewer control: %d pinned private native and Lean fixtures passed.\n", len(cases))
+	fmt.Printf("net/url path and fragment reviewer control: %d pinned Go and Lean fixtures, %d mutations rejected\n", len(cases), len(mutants))
 }
 
 func checkNative(cases []fixture) {

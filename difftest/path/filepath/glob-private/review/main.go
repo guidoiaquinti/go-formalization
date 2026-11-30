@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"log"
+	"path"
 	"strconv"
 	"strings"
 
@@ -58,14 +59,37 @@ func main() {
 		}
 		fmt.Fprintln(&in)
 	}
+	var loseInitial, skipSort, eagerValidation int
 	for i, got := range check.LeanRows("godiff-path-filepath-glob-private", len(cases), &in) {
-		if got != cases[i].want {
-			log.Fatalf("row %d: got %q want %q", i, got, cases[i].want)
+		c := cases[i]
+		if got != c.want {
+			log.Fatalf("row %d: got %q want %q", i, got, c.want)
 		}
+		if c.state < 3 && result("ok") != c.want {
+			loseInitial++
+		}
+		if c.state == 3 && c.pattern == "*" {
+			unsorted := append([]string{}, c.initial...)
+			for _, name := range c.names {
+				unsorted = append(unsorted, path.Join(c.dir, name))
+			}
+			if result("ok", unsorted...) != c.want {
+				skipSort++
+			}
+		}
+		if _, err := path.Match(c.pattern, ""); c.pattern == "[" && err != nil &&
+			result("bad", c.initial...) != c.want {
+			eagerValidation++
+		}
+	}
+	if loseInitial != 2 || skipSort != 1 || eagerValidation != 4 {
+		log.Fatalf("mutant failures: lose initial=%d skip sort=%d eager validation=%d, want 2, 1 and 4",
+			loseInitial, skipSort, eagerValidation)
 	}
 	const data = "difftest/path/filepath/glob-private/testdata/"
 	if err := check.TestInPackage("path/filepath", "TestGoLeanPrivateGlob", data+"bridge_test.go", data+"glob_test.go"); err != nil {
 		log.Fatal(err)
 	}
-	fmt.Printf("private glob passed %d fixed model outcomes and seven pinned native fixtures\n", len(cases))
+	fmt.Printf("private glob passed %d model outcomes and seven native fixtures; mutants failed %d, %d and %d\n",
+		len(cases), loseInitial, skipSort, eagerValidation)
 }

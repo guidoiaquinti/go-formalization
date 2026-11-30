@@ -1,0 +1,32 @@
+{
+  "Cache.Get": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/FipsCache.lean",
+    "model_symbol": "GoLean.Crypto.Internal.FipsCache.get",
+    "claim": "Uses accepted cached values, otherwise calls the constructor and stores successful results. Preserves callback order, identity, error and panic effects.",
+    "limits": "Sequential calls with live keys plus a nil key, exact result and callback identities, explicit eviction and full cache snapshots. Garbage collector scheduling and concurrent linearization are outside the Lean model.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a map-based event oracle agree on 60,576 command sequences, including 576 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.FipsCache.get_accepted"
+    ],
+    "check": "difftest/crypto/internal/fips140cache/cache/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140cache/cache/testdata/cache_test.go"
+    ]
+  },
+  "Cache.evict": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/FipsCache.lean",
+    "model_symbol": "GoLean.Crypto.Internal.FipsCache.evict",
+    "claim": "Deletes the entry for the supplied weak pointer while preserving the other entries.",
+    "limits": "Sequential calls with live keys plus a nil key, exact result and callback identities, explicit eviction and full cache snapshots. Garbage collector scheduling and concurrent linearization are outside the Lean model.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a map-based event oracle agree on 60,576 command sequences, including 576 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.FipsCache.evict_preservesOther"
+    ],
+    "check": "difftest/crypto/internal/fips140cache/cache/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140cache/cache/testdata/cache_test.go"
+    ]
+  }
+}

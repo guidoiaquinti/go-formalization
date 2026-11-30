@@ -33,6 +33,7 @@
   "strings": {"focus": "String search and manipulation"},
   "container/heap": {"focus": "Heap ordering invariants"},
   "go/constant": {"focus": "Exact constant arithmetic"},
+  "go/build/constraint": {"focus": "Build constraint parsing, evaluation and conversion"},
   "image/color": {"focus": "Color model conversions"},
   "math/rand/v2": {"focus": "Random number generation and range reduction"},
   "compress/flate": {"focus": "DEFLATE compression and decompression"},
@@ -40,6 +41,11 @@
   "index/suffixarray": {"focus": "Suffix ordering and substring lookup"},
   "internal/bytealg": {"focus": "Byte search and comparison"},
   "internal/dag": {"focus": "Graph ordering and cycle detection"},
+  "crypto": {
+    "focus": "Cryptographic primitives, protocols and supporting implementations",
+    "packages": ["crypto/..."]
+  },
+  "html/template": {"focus": "Contextual escaping and template execution"},
   "cmd/compile": {
     "focus": "Compiler optimization equivalence",
     "packages": ["cmd/compile/..."]

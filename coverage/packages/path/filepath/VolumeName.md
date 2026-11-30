@@ -2,7 +2,83 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `2e4028e7d10861e4671b9dd1bd6d0854f51379a5213757c37baf386688044211`
+Evidence SHA-256: `02f24cfd3071e5fc9f5cdb068b1bb9fa264153711aa6e14d1a7fbf645820c61e`
+
+## Independent revalidation, 2026-11-28
+
+I checked the shared update against the prior review inputs. The evidence for this declaration is unchanged after the index/suffixarray.Index.Read evidence and other filepath controls entered the tree. I replayed the relevant path differential and reviewer control with Go 1.27.0 on darwin/arm64 on the combined tree. All passed.
+
+The preceding evidence digest was `ac557a4f15262999d09cf7730ab2cdd93607da19e58afdfd1bbd483fef18e68a`.
+
+## Independent revalidation, 2026-11-28
+
+I checked the shared update against the prior review inputs. The evidence for this declaration is unchanged after the ZIP and URL additions and the two other filepath control updates. I replayed the relevant path differential and reviewer control with Go 1.27.0 on darwin/arm64 on the combined tree. All passed.
+
+The preceding evidence digest was `bf75a360d819df4071b5809f7991a58f242d7284062ab905a4be40f54228dac9`.
+
+## Independent revalidation, 2026-11-28
+
+I checked the shared update against the prior review inputs. The evidence for this declaration is unchanged. I replayed the relevant path differential and reviewer control with Go 1.27.0 on darwin/arm64 on the combined tree. All passed.
+
+The preceding evidence digest was `b9860b5dd60509e7aefd5294783cfcb793c7735052e0e7728bfaf9336b4cecf6`.
+
+## Independent review, 2026-11-28
+
+The delegated Go routine yields no volume on Unix. On Windows it recognizes the byte-colon drive case first, then case-folded device and UNC branches and rejection of a parent component within the selected multi-component volume. Lean keeps that ordering and normalizes via FromSlash. The comparison checked 534 boundaries and 60,000 seeded paths. Restricting drive letters, accepting parent volumes and retaining slashes failed three, three and eleven modeled-profile controls.
+
+The registered differential and reviewer control passed on Go 1.27.0, darwin/arm64. Sampled cases used seeds 17, 2718 and 65537. The alternate platform cases use the recorded model or portable oracle profiles.
+
+The preceding evidence digest was `b0403abef231b1dd20b8de580723760e87486e4c69e02561aeb1102b0c393cee`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `9a8bb791f799c57bfb9e98ad48757ede67ce34895a87bce5ae3e16e874784b7f`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `5fd7977f4b9609ab2a2fead824dbd960ad26d50e8d625415b51d158cf70d415c`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `af385637216feeaf6b17f826755699e358cb9e040ed452aa04a7cf080bc29dc8`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `50ec56257a3ffa740ca5f7f1159971cbac6858499fdcfd08f57185a17537d533`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `51349fce814f752852ccd9bab4e7693def134016584ce9d297ecbafd01a42566`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `40a429fa058a87c32728bcefbe4ab44f8c43de853d41fbee466791e5e0576dd6`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `e5869527d2244e374318c810d24549d851b54865bacc9ef1986ea978db5e60de`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `c8a4ad19c7574a0f22bb9b15c9fc939043035dc3d3d15fbce694b564adb96ce0`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `ff6cad4c58448d9a7faeb7bbdbfcb335a6d60ac1e13af411d5c62a5899d44a60`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `ec181011e2d290ddd8e1a73c21365e372d83ae53e1b23f6778b08fed2dca70be`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `4810662e7956805662ed8a93873b9d57ca7c991961112142c835047cec593bdd`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `a4cad68dbf60b1fe1a00368960df3970c46751d8d27ac8bd9b6e71b5184d69fc`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `bc676bd19bf255ee6df31db50c0a6761bc2340f45b803a91dd487a87a937c563`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `14e4c842f98567009ef355eff50758a722b509829dd9d6e2519247e79b04ba34`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `0475973e43c5ac613869b3eabfd05118d86597c4f21905672fd1fd1eac2244d3`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `98f549937f0ff5d77f83fc59e9ad8ab8cc9f80f39889c6f7483971cb6ad548b3`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `5aebc7e399181854524e66a05eac9c3fe08a88886486df407529a583237c8011`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `5e7256ccbdb6b783fc73bc670907b1062e556850d994b227bdd162f644fb49b3`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `81badbf7c2d3d662112ef26e25d2cc0b8f7b909f643e4da6545db4d752f26d43`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `b708fa66bffa3a4dfabb75b0721ce1095bdae259f9410d26103d56758b81447b`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `754595cc787afb0c58cb9c0d4d679027d030164d669c5bcf758f005f2fae173c`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `3aa5a783d3ea3a9011c4fdf4bff70116989ac516885fa40c85674e8b518fe7e1`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `31cde990a27a172bbf0544879013a19ab04ac5babdce5e8fd54dffb5d4e066fd`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `9de832c1c7bcb214381e33e6db1e9f41b8cea8b39e541a6041c4604c32b50581`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `2e4028e7d10861e4671b9dd1bd6d0854f51379a5213757c37baf386688044211`.
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `1ed075e817e99415ab85df1986872579bb045b494783f569c10c95864a4a0ea1`.
 
@@ -74,3 +150,5 @@ expected volumes and Lean. Native Windows execution remains open.
 Run the installed control from the repository root with
 `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/path/filepath/volume-name/review`
 after building the model executable.
+
+Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.

@@ -1,0 +1,624 @@
+{
+  "T.IsEmpty": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTObservations.lean",
+    "model_symbol": "GoLean.Compiler.ABTObservations.treeEmpty",
+    "claim": "Reports whether the valid tree contains no keys.",
+    "limits": "Ordinary nonnil tree receivers built through valid insertions. Lean takes the normalized sorted unique observation view, abstracts payloads by identity tokens, and does not model tree shape or balancing. Native checks initialized trees of up to 15 insertions, including replacements and nil payloads. Visitor records calls and does not mutate the tree.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent map scan and signed ordering. 2,880 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTObservations.treeEmpty_empty"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/observations/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/observations/testdata/observations_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/observations/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/T.IsEmpty.md"
+  },
+  "T.IsSingle": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTObservations.lean",
+    "model_symbol": "GoLean.Compiler.ABTObservations.treeSingle",
+    "claim": "Reports whether the valid tree contains exactly one key.",
+    "limits": "Ordinary nonnil tree receivers built through valid insertions. Lean takes the normalized sorted unique observation view, abstracts payloads by identity tokens, and does not model tree shape or balancing. Native checks initialized trees of up to 15 insertions, including replacements and nil payloads. Visitor records calls and does not mutate the tree.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent map scan and signed ordering. 2,880 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTObservations.treeSingle_single"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/observations/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/observations/testdata/observations_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/observations/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/T.IsSingle.md"
+  },
+  "T.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTObservations.lean",
+    "model_symbol": "GoLean.Compiler.ABTObservations.treeSize",
+    "claim": "Returns the distinct stored key count.",
+    "limits": "Ordinary nonnil tree receivers built through valid insertions. Lean takes the normalized sorted unique observation view, abstracts payloads by identity tokens, and does not model tree shape or balancing. Native checks initialized trees of up to 15 insertions, including replacements and nil payloads. Visitor records calls and does not mutate the tree.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent map scan and signed ordering. 2,880 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTObservations.treeSize_cons"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/observations/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/observations/testdata/observations_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/observations/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/T.Size.md"
+  },
+  "T.VisitInOrder": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTObservations.lean",
+    "model_symbol": "GoLean.Compiler.ABTObservations.treeVisit",
+    "claim": "Invokes the callback once per entry in signed ascending key order, with the original payload identity.",
+    "limits": "Ordinary nonnil tree receivers built through valid insertions. Lean takes the normalized sorted unique observation view, abstracts payloads by identity tokens, and does not model tree shape or balancing. Native checks initialized trees of up to 15 insertions, including replacements and nil payloads. Visitor records calls and does not mutate the tree.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent map scan and signed ordering. 2,880 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTObservations.treeVisit_order"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/observations/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/observations/testdata/observations_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/observations/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/T.VisitInOrder.md"
+  },
+  "T.Find": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTObservations.lean",
+    "model_symbol": "GoLean.Compiler.ABTObservations.treeFind",
+    "claim": "Returns the data identity associated with an exact key, including stored nil, or nil for a missing key.",
+    "limits": "Ordinary nonnil tree receivers built through valid insertions. Lean takes the normalized sorted unique observation view, abstracts payloads by identity tokens, and does not model tree shape or balancing. Native checks initialized trees of up to 15 insertions, including replacements and nil payloads. Visitor records calls and does not mutate the tree.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent map scan and signed ordering. 2,880 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTObservations.treeFind_hit"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/observations/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/observations/testdata/observations_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/observations/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/T.Find.md"
+  },
+  "T.Min": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTObservations.lean",
+    "model_symbol": "GoLean.Compiler.ABTObservations.treeMin",
+    "claim": "Returns the smallest key and its data, or the missing-key sentinel and nil.",
+    "limits": "Ordinary nonnil tree receivers built through valid insertions. Lean takes the normalized sorted unique observation view, abstracts payloads by identity tokens, and does not model tree shape or balancing. Native checks initialized trees of up to 15 insertions, including replacements and nil payloads. Visitor records calls and does not mutate the tree.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent map scan and signed ordering. 2,880 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTObservations.treeMin_first"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/observations/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/observations/testdata/observations_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/observations/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/T.Min.md"
+  },
+  "T.Max": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTObservations.lean",
+    "model_symbol": "GoLean.Compiler.ABTObservations.treeMax",
+    "claim": "Returns the largest key and its data, or the missing-key sentinel and nil.",
+    "limits": "Ordinary nonnil tree receivers built through valid insertions. Lean takes the normalized sorted unique observation view, abstracts payloads by identity tokens, and does not model tree shape or balancing. Native checks initialized trees of up to 15 insertions, including replacements and nil payloads. Visitor records calls and does not mutate the tree.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent map scan and signed ordering. 2,880 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTObservations.treeMax_last"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/observations/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/observations/testdata/observations_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/observations/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/T.Max.md"
+  },
+  "T.Glb": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTObservations.lean",
+    "model_symbol": "GoLean.Compiler.ABTObservations.treeGlb",
+    "claim": "Returns the greatest key below the query and its exact payload, or the sentinel and nil.",
+    "limits": "Ordinary nonnil tree receivers built through valid insertions. Lean takes the normalized sorted unique observation view, abstracts payloads by identity tokens, and does not model tree shape or balancing. Native checks initialized trees of up to 15 insertions, including replacements and nil payloads. Visitor records calls and does not mutate the tree.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent map scan and signed ordering. 2,880 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTObservations.treeGlb_excludes"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/observations/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/observations/testdata/observations_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/observations/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/T.Glb.md"
+  },
+  "T.GlbEq": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTObservations.lean",
+    "model_symbol": "GoLean.Compiler.ABTObservations.treeGlbEq",
+    "claim": "Returns the greatest key at or below the query and its exact payload, or the sentinel and nil.",
+    "limits": "Ordinary nonnil tree receivers built through valid insertions. Lean takes the normalized sorted unique observation view, abstracts payloads by identity tokens, and does not model tree shape or balancing. Native checks initialized trees of up to 15 insertions, including replacements and nil payloads. Visitor records calls and does not mutate the tree.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent map scan and signed ordering. 2,880 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTObservations.treeGlbEq_includes"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/observations/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/observations/testdata/observations_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/observations/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/T.GlbEq.md"
+  },
+  "T.Lub": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTObservations.lean",
+    "model_symbol": "GoLean.Compiler.ABTObservations.treeLub",
+    "claim": "Returns the least key above the query and its exact payload, or the sentinel and nil.",
+    "limits": "Ordinary nonnil tree receivers built through valid insertions. Lean takes the normalized sorted unique observation view, abstracts payloads by identity tokens, and does not model tree shape or balancing. Native checks initialized trees of up to 15 insertions, including replacements and nil payloads. Visitor records calls and does not mutate the tree.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent map scan and signed ordering. 2,880 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTObservations.treeLub_excludes"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/observations/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/observations/testdata/observations_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/observations/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/T.Lub.md"
+  },
+  "T.LubEq": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTObservations.lean",
+    "model_symbol": "GoLean.Compiler.ABTObservations.treeLubEq",
+    "claim": "Returns the least key at or above the query and its exact payload, or the sentinel and nil.",
+    "limits": "Ordinary nonnil tree receivers built through valid insertions. Lean takes the normalized sorted unique observation view, abstracts payloads by identity tokens, and does not model tree shape or balancing. Native checks initialized trees of up to 15 insertions, including replacements and nil payloads. Visitor records calls and does not mutate the tree.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent map scan and signed ordering. 2,880 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTObservations.treeLubEq_includes"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/observations/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/observations/testdata/observations_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/observations/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/T.LubEq.md"
+  },
+  "T.Insert": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTState.lean",
+    "model_symbol": "GoLean.Compiler.ABTState.treeInsert",
+    "claim": "Adds or replaces a key and returns its prior payload identity or nil.",
+    "limits": "Initialized nonnil trees built through valid ordinary insertions with signed int32 keys excluding the reserved sentinel. Lean takes sorted unique entries and opaque payload identities, and abstracts private AVL geometry. Native checks up to 15 initial insertions, nil payloads, valid copy divergence and iteration on an unchanged tree. Iterator internals and concurrent use are outside scope.",
+    "configurations": "Pinned same-package Go, compiled Lean and an independent map-based oracle. 2,880 fixed plus 60,000 generated rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTState.treeInsert_replaces"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/state/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/ABTObservations.lean",
+      "difftest/cmd/compile/internal/abt/state/testdata/state_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/state/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/T.Insert.md"
+  },
+  "T.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTState.lean",
+    "model_symbol": "GoLean.Compiler.ABTState.treeCopy",
+    "claim": "Returns a copy with the same normalized contents as the original.",
+    "limits": "Initialized nonnil trees built through valid ordinary insertions with signed int32 keys excluding the reserved sentinel. Lean takes sorted unique entries and opaque payload identities, and abstracts private AVL geometry. Native checks up to 15 initial insertions, nil payloads, valid copy divergence and iteration on an unchanged tree. Native-only observations check distinct handles, shared initial root and insertion through the copy leaving the original unchanged. The Lean model and theorem cover normalized contents.",
+    "configurations": "Pinned same-package Go, compiled Lean and an independent map-based oracle. 2,880 fixed plus 60,000 generated rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTState.treeCopy_contents"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/state/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/ABTObservations.lean",
+      "difftest/cmd/compile/internal/abt/state/testdata/state_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/state/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/T.Copy.md"
+  },
+  "T.Delete": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTState.lean",
+    "model_symbol": "GoLean.Compiler.ABTState.treeDelete",
+    "claim": "Removes the requested key and returns its prior payload or nil, preserving contents when the key is absent.",
+    "limits": "Initialized nonnil trees built through valid ordinary insertions with signed int32 keys excluding the reserved sentinel. Lean takes sorted unique entries and opaque payload identities, and abstracts private AVL geometry. Native checks up to 15 initial insertions, nil payloads, valid copy divergence and iteration on an unchanged tree. Iterator internals and concurrent use are outside scope.",
+    "configurations": "Pinned same-package Go, compiled Lean and an independent map-based oracle. 2,880 fixed plus 60,000 generated rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTState.treeDelete_hit"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/state/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/ABTObservations.lean",
+      "difftest/cmd/compile/internal/abt/state/testdata/state_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/state/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/T.Delete.md"
+  },
+  "T.DeleteMin": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTState.lean",
+    "model_symbol": "GoLean.Compiler.ABTState.treeDeleteMin",
+    "claim": "Removes and returns the smallest entry, or the missing-key sentinel with nil if empty.",
+    "limits": "Initialized nonnil trees built through valid ordinary insertions with signed int32 keys excluding the reserved sentinel. Lean takes sorted unique entries and opaque payload identities, and abstracts private AVL geometry. Native checks up to 15 initial insertions, nil payloads, valid copy divergence and iteration on an unchanged tree. Iterator internals and concurrent use are outside scope.",
+    "configurations": "Pinned same-package Go, compiled Lean and an independent map-based oracle. 2,880 fixed plus 60,000 generated rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTState.treeDeleteMin_cons"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/state/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/ABTObservations.lean",
+      "difftest/cmd/compile/internal/abt/state/testdata/state_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/state/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/T.DeleteMin.md"
+  },
+  "T.DeleteMax": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTState.lean",
+    "model_symbol": "GoLean.Compiler.ABTState.treeDeleteMax",
+    "claim": "Removes and returns the largest entry, or the missing-key sentinel with nil if empty.",
+    "limits": "Initialized nonnil trees built through valid ordinary insertions with signed int32 keys excluding the reserved sentinel. Lean takes sorted unique entries and opaque payload identities, and abstracts private AVL geometry. Native checks up to 15 initial insertions, nil payloads, valid copy divergence and iteration on an unchanged tree. Iterator internals and concurrent use are outside scope.",
+    "configurations": "Pinned same-package Go, compiled Lean and an independent map-based oracle. 2,880 fixed plus 60,000 generated rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTState.treeDeleteMax_two"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/state/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/ABTObservations.lean",
+      "difftest/cmd/compile/internal/abt/state/testdata/state_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/state/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/T.DeleteMax.md"
+  },
+  "T.Iterator": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTState.lean",
+    "model_symbol": "GoLean.Compiler.ABTState.treeIterator",
+    "claim": "Creates a cursor that enumerates the current initialized tree contents in ascending signed-key order.",
+    "limits": "Initialized nonnil trees built through valid ordinary insertions with signed int32 keys excluding the reserved sentinel. Lean takes sorted unique entries and opaque payload identities, and abstracts private AVL geometry. Native checks up to 15 initial insertions, nil payloads, valid copy divergence and iteration on an unchanged tree. Iterator internals and concurrent use are outside scope.",
+    "configurations": "Pinned same-package Go, compiled Lean and an independent map-based oracle. 2,880 fixed plus 60,000 generated rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTState.treeIterator_contents"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/state/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/ABTObservations.lean",
+      "difftest/cmd/compile/internal/abt/state/testdata/state_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/state/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/T.Iterator.md"
+  },
+  "Iterator.Next": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTState.lean",
+    "model_symbol": "GoLean.Compiler.ABTState.treeIteratorNext",
+    "claim": "Returns the next sorted key and exact payload, advancing one step, or the missing-key sentinel and nil when exhausted.",
+    "limits": "Initialized nonnil trees built through valid ordinary insertions with signed int32 keys excluding the reserved sentinel. Lean takes sorted unique entries and opaque payload identities, and abstracts private AVL geometry. Native checks up to 15 initial insertions, nil payloads, valid copy divergence and iteration on an unchanged tree. Iterator internals and concurrent use are outside scope.",
+    "configurations": "Pinned same-package Go, compiled Lean and an independent map-based oracle. 2,880 fixed plus 60,000 generated rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTState.treeIteratorNext_first"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/state/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/ABTObservations.lean",
+      "difftest/cmd/compile/internal/abt/state/testdata/state_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/state/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/Iterator.Next.md"
+  },
+  "Iterator.Done": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTState.lean",
+    "model_symbol": "GoLean.Compiler.ABTState.treeIteratorDone",
+    "claim": "Reports whether the iterator has no remaining entries.",
+    "limits": "Initialized nonnil trees built through valid ordinary insertions with signed int32 keys excluding the reserved sentinel. Lean takes sorted unique entries and opaque payload identities, and abstracts private AVL geometry. Native checks up to 15 initial insertions, nil payloads, valid copy divergence and iteration on an unchanged tree. Iterator internals and concurrent use are outside scope.",
+    "configurations": "Pinned same-package Go, compiled Lean and an independent map-based oracle. 2,880 fixed plus 60,000 generated rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTState.treeIteratorDone_empty"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/state/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/ABTObservations.lean",
+      "difftest/cmd/compile/internal/abt/state/testdata/state_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/state/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/Iterator.Done.md"
+  },
+  "T.Equals": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTEquality.lean",
+    "model_symbol": "GoLean.Compiler.ABTEquality.treeEquals",
+    "claim": "Reports equality of ordered int32 key and payload values. Identical tree handles short-circuit and unequal sizes fail.",
+    "limits": "Valid signed keys excluding the reserved sentinel and int32 payloads, with nonnil initialized tree handles. Native full comparisons cover independent trees, identical handles, and copies sharing roots. Private balancing and partially shared trees are outside the tested domain. Callbacks are deterministic and non-mutating, including a callback panic.",
+    "configurations": "Pinned same-package Go, compiled Lean and an independent map and ordered-pair oracle. 588 fixed and 60,000 generated cases at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTEquality.treeEquals_same"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/equality/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/equality/testdata/equality_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/equality/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/T.Equals.md"
+  },
+  "T.Equiv": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTEquality.lean",
+    "model_symbol": "GoLean.Compiler.ABTEquality.treeEquiv",
+    "claim": "Checks ordered key and comparator equivalence. It records ordered comparisons and stops on a mismatch or a comparator panic.",
+    "limits": "Valid signed keys excluding the reserved sentinel and int32 payloads, with nonnil initialized tree handles. Native full comparisons cover independent trees, identical handles, and copies sharing roots. Private balancing and partially shared trees are outside the tested domain. Callbacks are deterministic and non-mutating, including a callback panic.",
+    "configurations": "Pinned same-package Go, compiled Lean and an independent map and ordered-pair oracle. 588 fixed and 60,000 generated cases at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTEquality.treeEquiv_different_size"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/equality/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/equality/testdata/equality_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/equality/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/T.Equiv.md"
+  },
+  "T.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTEquality.lean",
+    "model_symbol": "GoLean.Compiler.ABTEquality.treeString",
+    "claim": "Renders the in-order key and int32 payload pairs as decimal key:value entries separated by semicolon and space.",
+    "limits": "Valid signed keys excluding the reserved sentinel and int32 payloads, with nonnil initialized tree handles. Native full comparisons cover independent trees, identical handles, and copies sharing roots. Private balancing and partially shared trees are outside the tested domain. Callbacks are deterministic and non-mutating, including a callback panic.",
+    "configurations": "Pinned same-package Go, compiled Lean and an independent map and ordered-pair oracle. 588 fixed and 60,000 generated cases at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTEquality.treeString_pair"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/equality/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/equality/testdata/equality_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/equality/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/T.String.md"
+  },
+  "node32.equals": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTEquality.lean",
+    "model_symbol": "GoLean.Compiler.ABTEquality.nodeEquals",
+    "claim": "Tests equal in-order key and int32 payload pairs, short-circuiting identical roots and rejecting unequal lengths.",
+    "limits": "Valid signed keys excluding the reserved sentinel and int32 payloads, with nonnil initialized tree handles. Native full comparisons cover independent trees, identical handles, and copies sharing roots. Private balancing and partially shared trees are outside the tested domain. Callbacks are deterministic and non-mutating, including a callback panic.",
+    "configurations": "Pinned same-package Go, compiled Lean and an independent map and ordered-pair oracle. 588 fixed and 60,000 generated cases at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTEquality.nodeEquals_shared"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/equality/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/equality/testdata/equality_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/equality/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/node32.equals.md"
+  },
+  "node32.equiv": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTEquality.lean",
+    "model_symbol": "GoLean.Compiler.ABTEquality.nodeEquiv",
+    "claim": "Compares the keys and callback results in order, skipping identical nodes and reporting termination on mismatch, panic or exhaustion.",
+    "limits": "Valid signed keys excluding the reserved sentinel and int32 payloads, with nonnil initialized tree handles. Native full comparisons cover independent trees, identical handles, and copies sharing roots. Private balancing and partially shared trees are outside the tested domain. Callbacks are deterministic and non-mutating, including a callback panic.",
+    "configurations": "Pinned same-package Go, compiled Lean and an independent map and ordered-pair oracle. 588 fixed and 60,000 generated cases at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTEquality.nodeEquiv_shared"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/equality/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/equality/testdata/equality_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/equality/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/node32.equiv.md"
+  },
+  "makeNode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTNodeMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABTNodeMetadata.makeNode",
+    "claim": "Creates a single node with the requested key, height one and empty children and payload.",
+    "limits": "Ordinary valid resolved AVL nodes with signed unique keys, opaque pointer payloads and stored heights. Native uses up to 17 entries built from either median split. Lean models the resolved node shape and represents exact returned node identities by unique key and payload pairs. Mutating visitors and balancing are outside scope. Constructor inputs exclude the reserved key sentinel.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent ordered-entry oracle. 1,024 fixed and 60,000 sampled fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTNodeMetadata.makeNode_height"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/node-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/node-meta/testdata/meta_test.go",
+      "difftest/cmd/compile/internal/abt/node-meta/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/node-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/makeNode.md"
+  },
+  "node32.nilOrData": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTNodeMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABTNodeMetadata.dataOrNil",
+    "claim": "Returns the stored payload or nil for an absent node.",
+    "limits": "Ordinary valid resolved AVL nodes with signed unique keys, opaque pointer payloads and stored heights. Native uses up to 17 entries built from either median split. Lean models the resolved node shape and represents exact returned node identities by unique key and payload pairs. Mutating visitors and balancing are outside scope. Nil receiver included.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent ordered-entry oracle. 1,024 fixed and 60,000 sampled fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTNodeMetadata.dataOrNil_empty"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/node-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/node-meta/testdata/meta_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/node-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/node32.nilOrData.md"
+  },
+  "node32.nilOrKeyAndData": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTNodeMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABTNodeMetadata.keyAndData",
+    "claim": "Returns the exact key and payload, or sentinel key and nil for an absent node.",
+    "limits": "Ordinary valid resolved AVL nodes with signed unique keys, opaque pointer payloads and stored heights. Native uses up to 17 entries built from either median split. Lean models the resolved node shape and represents exact returned node identities by unique key and payload pairs. Mutating visitors and balancing are outside scope. Nil receiver included.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent ordered-entry oracle. 1,024 fixed and 60,000 sampled fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTNodeMetadata.keyAndData_empty"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/node-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/node-meta/testdata/meta_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/node-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/node32.nilOrKeyAndData.md"
+  },
+  "node32.height": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTNodeMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABTNodeMetadata.height",
+    "claim": "Returns the stored node height or zero for an absent node.",
+    "limits": "Ordinary valid resolved AVL nodes with signed unique keys, opaque pointer payloads and stored heights. Native uses up to 17 entries built from either median split. Lean models the resolved node shape and represents exact returned node identities by unique key and payload pairs. Mutating visitors and balancing are outside scope. Nil receiver included.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent ordered-entry oracle. 1,024 fixed and 60,000 sampled fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTNodeMetadata.height_empty"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/node-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/node-meta/testdata/meta_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/node-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/node32.height.md"
+  },
+  "node32.isLeaf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTNodeMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABTNodeMetadata.isLeaf",
+    "claim": "Reports the leaf metadata state of an initialized node.",
+    "limits": "Ordinary valid resolved AVL nodes with signed unique keys, opaque pointer payloads and stored heights. Native uses up to 17 entries built from either median split. Lean models the resolved node shape and represents exact returned node identities by unique key and payload pairs. Mutating visitors and balancing are outside scope. Nonnil receivers.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent ordered-entry oracle. 1,024 fixed and 60,000 sampled fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTNodeMetadata.isLeaf_single"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/node-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/node-meta/testdata/meta_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/node-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/node32.isLeaf.md"
+  },
+  "node32.visitInOrder": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTNodeMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABTNodeMetadata.visitInOrder",
+    "claim": "Visits entries in ascending key order with exact payload identities.",
+    "limits": "Ordinary valid resolved AVL nodes with signed unique keys, opaque pointer payloads and stored heights. Native uses up to 17 entries built from either median split. Lean models the resolved node shape and represents exact returned node identities by unique key and payload pairs. Mutating visitors and balancing are outside scope. Nonnil receivers; callbacks record a transcript.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent ordered-entry oracle. 1,024 fixed and 60,000 sampled fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTNodeMetadata.visitInOrder_single"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/node-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/node-meta/testdata/meta_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/node-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/node32.visitInOrder.md"
+  },
+  "node32.find": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTNodeMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABTNodeMetadata.find",
+    "claim": "Finds the exact matching node or returns nil.",
+    "limits": "Ordinary valid resolved AVL nodes with signed unique keys, opaque pointer payloads and stored heights. Native uses up to 17 entries built from either median split. Lean models the resolved node shape and represents exact returned node identities by unique key and payload pairs. Mutating visitors and balancing are outside scope. Nil receiver included.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent ordered-entry oracle. 1,024 fixed and 60,000 sampled fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTNodeMetadata.find_single"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/node-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/node-meta/testdata/meta_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/node-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/node32.find.md"
+  },
+  "node32.min": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTNodeMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABTNodeMetadata.minimum",
+    "claim": "Finds the leftmost node or returns nil.",
+    "limits": "Ordinary valid resolved AVL nodes with signed unique keys, opaque pointer payloads and stored heights. Native uses up to 17 entries built from either median split. Lean models the resolved node shape and represents exact returned node identities by unique key and payload pairs. Mutating visitors and balancing are outside scope. Nil receiver included.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent ordered-entry oracle. 1,024 fixed and 60,000 sampled fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTNodeMetadata.minimum_single"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/node-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/node-meta/testdata/meta_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/node-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/node32.min.md"
+  },
+  "node32.max": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTNodeMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABTNodeMetadata.maximum",
+    "claim": "Finds the rightmost node or returns nil.",
+    "limits": "Ordinary valid resolved AVL nodes with signed unique keys, opaque pointer payloads and stored heights. Native uses up to 17 entries built from either median split. Lean models the resolved node shape and represents exact returned node identities by unique key and payload pairs. Mutating visitors and balancing are outside scope. Nil receiver included.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent ordered-entry oracle. 1,024 fixed and 60,000 sampled fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTNodeMetadata.maximum_single"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/node-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/node-meta/testdata/meta_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/node-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/node32.max.md"
+  },
+  "node32.glb": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTNodeMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABTNodeMetadata.greatestLower",
+    "claim": "Finds the best lower bound and obeys the inclusive flag.",
+    "limits": "Ordinary valid resolved AVL nodes with signed unique keys, opaque pointer payloads and stored heights. Native uses up to 17 entries built from either median split. Lean models the resolved node shape and represents exact returned node identities by unique key and payload pairs. Mutating visitors and balancing are outside scope. Nil receiver included.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent ordered-entry oracle. 1,024 fixed and 60,000 sampled fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTNodeMetadata.greatestLower_strict"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/node-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/node-meta/testdata/meta_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/node-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/node32.glb.md"
+  },
+  "node32.lub": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTNodeMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABTNodeMetadata.leastUpper",
+    "claim": "Finds the best upper bound and obeys the inclusive flag.",
+    "limits": "Ordinary valid resolved AVL nodes with signed unique keys, opaque pointer payloads and stored heights. Native uses up to 17 entries built from either median split. Lean models the resolved node shape and represents exact returned node identities by unique key and payload pairs. Mutating visitors and balancing are outside scope. Nil receiver included.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent ordered-entry oracle. 1,024 fixed and 60,000 sampled fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTNodeMetadata.leastUpper_inclusive"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/node-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/node-meta/testdata/meta_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/node-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/node32.lub.md"
+  },
+  "node32.copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABTNodeMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABTNodeMetadata.nodeCopy",
+    "claim": "Returns a copy with the same resolved node metadata.",
+    "limits": "Ordinary valid resolved AVL nodes with signed unique keys, opaque pointer payloads and stored heights. Native uses up to 17 entries built from either median split. Lean models the resolved node shape and represents exact returned node identities by unique key and payload pairs. Mutating visitors and balancing are outside scope. Nonnil receivers. The native-only observer checks the allocation is distinct and both child pointers and payload identity are retained.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent ordered-entry oracle. 1,024 fixed and 60,000 sampled fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.ABTNodeMetadata.nodeCopy_contents"
+    ],
+    "check": "difftest/cmd/compile/internal/abt/node-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abt/node-meta/testdata/meta_test.go",
+      "difftest/cmd/compile/internal/abt/node-meta/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abt/node-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abt/node32.copy.md"
+  }
+}

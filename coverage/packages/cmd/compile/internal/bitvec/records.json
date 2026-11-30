@@ -1,0 +1,313 @@
+{
+  "BitVec.Eq": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Internal/BitVecOps.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Internal.vecEqual",
+    "claim": "Checks equality of every packed word for equal logical sizes.",
+    "limits": "Canonical packed vectors with exactly ceil(N/32) words, zero padding and equal sizes for equality. Indexed operations require N > 0 and 0 <= index < N. Differential sizes are 0 through 256; checks cover valid calls and word contents.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent unpacked logical oracle. 6,877 exhaustive small and boundary rows plus 60,000 samples at seeds 17, 2718 and 65537. Zero-size rows omit indexed calls.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Internal.vecEqual_same"
+    ],
+    "check": "difftest/cmd/compile/internal/bitvec/operations/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/bitvec/operations/testdata/ops_test.go",
+      "difftest/cmd/compile/internal/bitvec/operations/review/testdata/view_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/bitvec/operations/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/bitvec/BitVec.Eq.md"
+  },
+  "BitVec.Get": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Internal/BitVecOps.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Internal.vecGet",
+    "claim": "Reports the indexed bit using its packed 32-bit word and low-first offset.",
+    "limits": "Canonical packed vectors with exactly ceil(N/32) words, zero padding and equal sizes for equality. Indexed operations require N > 0 and 0 <= index < N. Differential sizes are 0 through 256; checks cover valid calls and word contents.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent unpacked logical oracle. 6,877 exhaustive small and boundary rows plus 60,000 samples at seeds 17, 2718 and 65537. Zero-size rows omit indexed calls.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Internal.vecGet_boundary"
+    ],
+    "check": "difftest/cmd/compile/internal/bitvec/operations/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/bitvec/operations/testdata/ops_test.go",
+      "difftest/cmd/compile/internal/bitvec/operations/review/testdata/view_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/bitvec/operations/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/bitvec/BitVec.Get.md"
+  },
+  "BitVec.Set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Internal/BitVecOps.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Internal.vecSet",
+    "claim": "Sets the indexed logical bit while preserving every other packed bit.",
+    "limits": "Canonical packed vectors with exactly ceil(N/32) words, zero padding and equal sizes for equality. Indexed operations require N > 0 and 0 <= index < N. Differential sizes are 0 through 256; checks cover valid calls and word contents.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent unpacked logical oracle. 6,877 exhaustive small and boundary rows plus 60,000 samples at seeds 17, 2718 and 65537. Zero-size rows omit indexed calls.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Internal.vecSet_boundary"
+    ],
+    "check": "difftest/cmd/compile/internal/bitvec/operations/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/bitvec/operations/testdata/ops_test.go",
+      "difftest/cmd/compile/internal/bitvec/operations/review/testdata/view_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/bitvec/operations/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/bitvec/BitVec.Set.md"
+  },
+  "BitVec.Unset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Internal/BitVecOps.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Internal.vecUnset",
+    "claim": "Clears the indexed logical bit while preserving every other packed bit.",
+    "limits": "Canonical packed vectors with exactly ceil(N/32) words, zero padding and equal sizes for equality. Indexed operations require N > 0 and 0 <= index < N. Differential sizes are 0 through 256; checks cover valid calls and word contents.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent unpacked logical oracle. 6,877 exhaustive small and boundary rows plus 60,000 samples at seeds 17, 2718 and 65537. Zero-size rows omit indexed calls.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Internal.vecUnset_preserves_neighbor"
+    ],
+    "check": "difftest/cmd/compile/internal/bitvec/operations/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/bitvec/operations/testdata/ops_test.go",
+      "difftest/cmd/compile/internal/bitvec/operations/review/testdata/view_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/bitvec/operations/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/bitvec/BitVec.Unset.md"
+  },
+  "BitVec.IsEmpty": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Internal/BitVecOps.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Internal.vecEmpty",
+    "claim": "Reports whether every packed word is zero, including the zero-length vector.",
+    "limits": "Canonical packed vectors with exactly ceil(N/32) words, zero padding and equal sizes for equality. Indexed operations require N > 0 and 0 <= index < N. Differential sizes are 0 through 256; checks cover valid calls and word contents.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent unpacked logical oracle. 6,877 exhaustive small and boundary rows plus 60,000 samples at seeds 17, 2718 and 65537. Zero-size rows omit indexed calls.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Internal.vecEmpty_nonzero"
+    ],
+    "check": "difftest/cmd/compile/internal/bitvec/operations/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/bitvec/operations/testdata/ops_test.go",
+      "difftest/cmd/compile/internal/bitvec/operations/review/testdata/view_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/bitvec/operations/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/bitvec/BitVec.IsEmpty.md"
+  },
+  "BitVec.Count": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Internal/BitVecOps.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Internal.vecCount",
+    "claim": "Counts set bits over all packed 32-bit words.",
+    "limits": "Canonical packed vectors with exactly ceil(N/32) words, zero padding and equal sizes for equality. Indexed operations require N > 0 and 0 <= index < N. Differential sizes are 0 through 256; checks cover valid calls and word contents.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent unpacked logical oracle. 6,877 exhaustive small and boundary rows plus 60,000 samples at seeds 17, 2718 and 65537. Zero-size rows omit indexed calls.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Internal.vecCount_two_words"
+    ],
+    "check": "difftest/cmd/compile/internal/bitvec/operations/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/bitvec/operations/testdata/ops_test.go",
+      "difftest/cmd/compile/internal/bitvec/operations/review/testdata/view_test.go"
+    ],
+    "source_fallback": true,
+    "control": "difftest/cmd/compile/internal/bitvec/operations/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/bitvec/BitVec.Count.md"
+  },
+  "BitVec.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Internal/BitVecOps.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Internal.vecString",
+    "claim": "Emits #* followed by exactly the logical bits in increasing index order.",
+    "limits": "Canonical packed vectors with exactly ceil(N/32) words, zero padding and equal sizes for equality. Indexed operations require N > 0 and 0 <= index < N. Differential sizes are 0 through 256; checks cover valid calls and word contents.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent unpacked logical oracle. 6,877 exhaustive small and boundary rows plus 60,000 samples at seeds 17, 2718 and 65537. Zero-size rows omit indexed calls.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Internal.vecString_low_first"
+    ],
+    "check": "difftest/cmd/compile/internal/bitvec/operations/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/bitvec/operations/testdata/ops_test.go",
+      "difftest/cmd/compile/internal/bitvec/operations/review/testdata/view_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/bitvec/operations/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/bitvec/BitVec.String.md"
+  },
+  "BitVec.Clear": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Internal/BitVecOps.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Internal.vecClear",
+    "claim": "Resets all packed words to zero while retaining the logical vector size.",
+    "limits": "Canonical packed vectors with exactly ceil(N/32) words, zero padding and equal sizes for equality. Indexed operations require N > 0 and 0 <= index < N. Differential sizes are 0 through 256; checks cover valid calls and word contents.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent unpacked logical oracle. 6,877 exhaustive small and boundary rows plus 60,000 samples at seeds 17, 2718 and 65537. Zero-size rows omit indexed calls.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Internal.vecClear_length"
+    ],
+    "check": "difftest/cmd/compile/internal/bitvec/operations/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/bitvec/operations/testdata/ops_test.go",
+      "difftest/cmd/compile/internal/bitvec/operations/review/testdata/view_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/bitvec/operations/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/bitvec/BitVec.Clear.md"
+  },
+  "BitVec.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Internal/BitVecLogical.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Internal.vecCopy",
+    "claim": "Copies the common prefix of packed words and preserves the remaining destination words.",
+    "limits": "Canonical vectors may have different logical sizes. Results are observed as packed words, including any copied bits past the destination logical size. Native source and destination are disjoint.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and an independent logical bit oracle. 4,096 fixed rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Internal.vecCopy_short"
+    ],
+    "check": "difftest/cmd/compile/internal/bitvec/logical/check.go",
+    "review_sources": [
+      "lean/GoLean/Cmd/Compile/Internal/BitVecOps.lean",
+      "difftest/cmd/compile/internal/bitvec/logical/testdata/logical_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/bitvec/logical/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/bitvec/BitVec.Copy.md"
+  },
+  "BitVec.Or": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Internal/BitVecLogical.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Internal.vecOr",
+    "claim": "Stores the bitwise union of the two source vectors in the destination words.",
+    "limits": "Canonical equal-sized vectors. Native checks a separate destination and exact aliases with each source. Partially overlapping views are outside scope.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and an independent logical bit oracle. 4,096 fixed rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Internal.vecOr_disjoint"
+    ],
+    "check": "difftest/cmd/compile/internal/bitvec/logical/check.go",
+    "review_sources": [
+      "lean/GoLean/Cmd/Compile/Internal/BitVecOps.lean",
+      "difftest/cmd/compile/internal/bitvec/logical/testdata/logical_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/bitvec/logical/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/bitvec/BitVec.Or.md"
+  },
+  "BitVec.And": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Internal/BitVecLogical.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Internal.vecAnd",
+    "claim": "Stores the bitwise intersection of the two source vectors in the destination words.",
+    "limits": "Canonical equal-sized vectors. Native checks a separate destination and exact aliases with each source. Partially overlapping views are outside scope.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and an independent logical bit oracle. 4,096 fixed rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Internal.vecAnd_overlap"
+    ],
+    "check": "difftest/cmd/compile/internal/bitvec/logical/check.go",
+    "review_sources": [
+      "lean/GoLean/Cmd/Compile/Internal/BitVecOps.lean",
+      "difftest/cmd/compile/internal/bitvec/logical/testdata/logical_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/bitvec/logical/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/bitvec/BitVec.And.md"
+  },
+  "BitVec.AndNot": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Internal/BitVecLogical.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Internal.vecAndNot",
+    "claim": "Stores the bitwise difference of the first source and second source in the destination words.",
+    "limits": "Canonical equal-sized vectors. Native checks a separate destination and exact aliases with each source. Partially overlapping views are outside scope.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and an independent logical bit oracle. 4,096 fixed rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Internal.vecAndNot_overlap"
+    ],
+    "check": "difftest/cmd/compile/internal/bitvec/logical/check.go",
+    "review_sources": [
+      "lean/GoLean/Cmd/Compile/Internal/BitVecOps.lean",
+      "difftest/cmd/compile/internal/bitvec/logical/testdata/logical_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/bitvec/logical/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/bitvec/BitVec.AndNot.md"
+  },
+  "BitVec.Not": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Internal/BitVecLogical.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Internal.vecNot",
+    "claim": "Inverts logical bits and clears padding bits of a partial final word.",
+    "limits": "Canonical packed vectors with exactly ceil(N/32) words. Native includes empty vectors and partial, full and multiple words.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and an independent logical bit oracle. 4,096 fixed rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Internal.vecNot_tails"
+    ],
+    "check": "difftest/cmd/compile/internal/bitvec/logical/check.go",
+    "review_sources": [
+      "lean/GoLean/Cmd/Compile/Internal/BitVecOps.lean",
+      "difftest/cmd/compile/internal/bitvec/logical/testdata/logical_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/bitvec/logical/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/bitvec/BitVec.Not.md"
+  },
+  "BitVec.Next": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Internal/BitVecLogical.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Internal.vecNext",
+    "claim": "Returns the next set bit at or after the supplied index or -1 if none exists.",
+    "limits": "Canonical zero-padded packed vectors and nonnegative indices, including indices at and beyond the logical size. Differential sizes through 256. Compiler error paths are outside scope.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and an independent logical bit oracle. 4,096 fixed rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Internal.vecNext_skip"
+    ],
+    "check": "difftest/cmd/compile/internal/bitvec/logical/check.go",
+    "review_sources": [
+      "lean/GoLean/Cmd/Compile/Internal/BitVecOps.lean",
+      "difftest/cmd/compile/internal/bitvec/logical/testdata/logical_test.go"
+    ],
+    "source_fallback": true,
+    "control": "difftest/cmd/compile/internal/bitvec/logical/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/bitvec/BitVec.Next.md"
+  },
+  "New": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Internal/BitVecConstruct.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Internal.newCompilerVector",
+    "claim": "Allocates a zeroed packed vector of the requested logical width with exact word length and capacity.",
+    "limits": "Nonnegative bit counts with representable int32 rounding and feasible storage. Native checks nonnil empty slices; Lean models logical size, words and capacity.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and independent word-interval oracle. 901 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Sampled dimensions use widths through 257 and counts through eight.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Internal.newCompilerVector_boundaries"
+    ],
+    "check": "difftest/cmd/compile/internal/bitvec/construct/check.go",
+    "review_sources": [
+      "lean/GoLean/Cmd/Compile/Internal/BitVecOps.lean",
+      "difftest/cmd/compile/internal/bitvec/construct/testdata/construct_test.go",
+      "difftest/cmd/compile/internal/bitvec/construct/review/testdata/backing_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/bitvec/construct/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/bitvec/New.md"
+  },
+  "NewBulk": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Internal/BitVecConstruct.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Internal.newCompilerBulk",
+    "claim": "Allocates zero-filled contiguous words for the requested number of vectors and preserves the bit size and stride.",
+    "limits": "Nonnegative bit counts with representable int32 rounding, nonnegative count and feasible storage. Native checks input metadata, exact allocation geometry and nonnil empty backing.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and independent word-interval oracle. 901 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Sampled dimensions use widths through 257 and counts through eight.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Internal.newCompilerBulk_zeroed"
+    ],
+    "check": "difftest/cmd/compile/internal/bitvec/construct/check.go",
+    "review_sources": [
+      "lean/GoLean/Cmd/Compile/Internal/BitVecOps.lean",
+      "difftest/cmd/compile/internal/bitvec/construct/testdata/construct_test.go",
+      "difftest/cmd/compile/internal/bitvec/construct/review/testdata/backing_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/bitvec/construct/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/bitvec/NewBulk.md"
+  },
+  "Bulk.Next": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Compile/Internal/BitVecConstruct.lean",
+    "model_symbol": "GoLean.Cmd.Compile.Internal.compilerBulkNext",
+    "claim": "Returns a prefix view of the configured word stride and advances the receiver to the remaining suffix view.",
+    "limits": "States produced by NewBulk and its valid suffix views with enough remaining words, including repeated zero-width views. Native observes exact un-clamped capacity, prefix and suffix pointer alias, and a write through each returned prefix. Lean models packed words and capacity. Nil receiver and exhausted nonzero stride calls are outside scope.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and independent word-interval oracle. 901 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Sampled dimensions use widths through 257 and counts through eight.",
+    "theorems": [
+      "GoLean.Cmd.Compile.Internal.compilerBulkNext_step"
+    ],
+    "check": "difftest/cmd/compile/internal/bitvec/construct/check.go",
+    "review_sources": [
+      "lean/GoLean/Cmd/Compile/Internal/BitVecOps.lean",
+      "difftest/cmd/compile/internal/bitvec/construct/testdata/construct_test.go",
+      "difftest/cmd/compile/internal/bitvec/construct/review/testdata/backing_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/bitvec/construct/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/bitvec/Bulk.Next.md"
+  }
+}

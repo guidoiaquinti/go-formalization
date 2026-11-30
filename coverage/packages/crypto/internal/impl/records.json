@@ -1,0 +1,92 @@
+{
+  "Register": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/ImplementationRegistry.lean",
+    "model_symbol": "GoLean.Crypto.Internal.ImplementationRegistry.register",
+    "claim": "Appends an implementation with a snapshot of the toggle and retains the toggle identity. Rejects package names containing slashes.",
+    "limits": "Sequential operations on a fresh registry. Bounded raw package and name strings, including empty, slash-containing and malformed UTF-8 strings. Three toggle cells cover independent and shared storage, external writes and nil registration. The native harness checks nil empty lists.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and an ordered registry and cell oracle agree on 62,048 command sequences, including 2,048 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.ImplementationRegistry.register_slash"
+    ],
+    "check": "difftest/crypto/internal/impl/registry/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/impl/registry/testdata/registry_test.go"
+    ]
+  },
+  "Packages": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/ImplementationRegistry.lean",
+    "model_symbol": "GoLean.Crypto.Internal.ImplementationRegistry.packages",
+    "claim": "Returns distinct package names in the order of first registration.",
+    "limits": "Sequential operations on a fresh registry. Bounded raw package and name strings, including empty, slash-containing and malformed UTF-8 strings. Three toggle cells cover independent and shared storage, external writes and nil registration. The native harness checks nil empty lists.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and an ordered registry and cell oracle agree on 62,048 command sequences, including 2,048 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.ImplementationRegistry.packages_empty"
+    ],
+    "check": "difftest/crypto/internal/impl/registry/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/impl/registry/testdata/registry_test.go"
+    ]
+  },
+  "List": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/ImplementationRegistry.lean",
+    "model_symbol": "GoLean.Crypto.Internal.ImplementationRegistry.names",
+    "claim": "Returns all names for the selected package in registration order, including duplicates and unavailable entries.",
+    "limits": "Sequential operations on a fresh registry. Bounded raw package and name strings, including empty, slash-containing and malformed UTF-8 strings. Three toggle cells cover independent and shared storage, external writes and nil registration. The native harness checks nil empty lists.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and an ordered registry and cell oracle agree on 62,048 command sequences, including 2,048 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.ImplementationRegistry.names_empty"
+    ],
+    "check": "difftest/crypto/internal/impl/registry/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/impl/registry/testdata/registry_test.go"
+    ]
+  },
+  "available": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/ImplementationRegistry.lean",
+    "model_symbol": "GoLean.Crypto.Internal.ImplementationRegistry.available",
+    "claim": "Returns the captured availability of the first matching entry or panics if no entry matches.",
+    "limits": "Sequential operations on a fresh registry. Bounded raw package and name strings, including empty, slash-containing and malformed UTF-8 strings. Three toggle cells cover independent and shared storage, external writes and nil registration. The native harness checks nil empty lists.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and an ordered registry and cell oracle agree on 62,048 command sequences, including 2,048 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.ImplementationRegistry.available_empty"
+    ],
+    "check": "difftest/crypto/internal/impl/registry/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/impl/registry/testdata/registry_test.go"
+    ]
+  },
+  "Select": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/ImplementationRegistry.lean",
+    "model_symbol": "GoLean.Crypto.Internal.ImplementationRegistry.select",
+    "claim": "Disables all selected-package alternatives for the base implementation, or enables the requested available implementation with ordered writes.",
+    "limits": "Sequential operations on a fresh registry. Bounded raw package and name strings, including empty, slash-containing and malformed UTF-8 strings. Three toggle cells cover independent and shared storage, external writes and nil registration. The native harness checks nil empty lists.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and an ordered registry and cell oracle agree on 62,048 command sequences, including 2,048 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.ImplementationRegistry.select_base"
+    ],
+    "check": "difftest/crypto/internal/impl/registry/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/impl/registry/testdata/registry_test.go"
+    ]
+  },
+  "Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/ImplementationRegistry.lean",
+    "model_symbol": "GoLean.Crypto.Internal.ImplementationRegistry.reset",
+    "claim": "Restores the toggle of the first matching registration to its captured availability.",
+    "limits": "Sequential operations on a fresh registry. Bounded raw package and name strings, including empty, slash-containing and malformed UTF-8 strings. Three toggle cells cover independent and shared storage, external writes and nil registration. The native harness checks nil empty lists.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and an ordered registry and cell oracle agree on 62,048 command sequences, including 2,048 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.ImplementationRegistry.reset_empty"
+    ],
+    "check": "difftest/crypto/internal/impl/registry/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/impl/registry/testdata/registry_test.go"
+    ]
+  }
+}

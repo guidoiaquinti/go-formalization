@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"log"
+	"maps"
 	"net/url"
 	"os"
 	"os/exec"
@@ -97,7 +98,9 @@ func main() {
 		}
 		expected = append(expected, want)
 	}
-	checkCloneIsolation()
+	if !cloneIsolated(url.Values.Clone) || cloneIsolated(maps.Clone[url.Values]) {
+		log.Fatal("clone isolation fixture did not distinguish the real Clone from a shallow copy")
+	}
 	if len(os.Args) == 2 && os.Args[1] == "rows" {
 		_, _ = os.Stdout.Write(protocol.Bytes())
 		return
@@ -117,7 +120,25 @@ func main() {
 			log.Fatalf("Lean row %d got %q want %q", i, row, expected[i])
 		}
 	}
-	fmt.Printf("net/url.Values review: %d fixed native/Lean rows and clone isolation passed\n", len(cases))
+	ordered := cases[4]
+	mutants := []struct {
+		name        string
+		row, column int
+		result      string
+	}{
+		{"Get returns the last value", 4, 0, wire("last")},
+		{"Has treats a nil list as absent", 2, 1, "false"},
+		{"Set appends rather than replacing", 4, 2, state(ordered.add)},
+		{"Add replaces rather than appending", 4, 3, state(ordered.set)},
+		{"Del retains the selected entry", 4, 4, strings.Split(expected[4], "|")[5]},
+		{"Encode reverses each value list", 4, 6, wire("X=other&x=last&x=first")},
+	}
+	for _, m := range mutants {
+		if strings.Split(got[m.row], "|")[m.column] == m.result {
+			log.Fatalf("%s: altered result survived fixture %d", m.name, m.row)
+		}
+	}
+	fmt.Printf("net/url.Values review: %d pinned Go and Lean fixtures, %d mutations rejected\n", len(cases), len(mutants)+1)
 }
 
 func writeWord(w *bytes.Buffer, s string) {
@@ -172,17 +193,15 @@ func mutation(values url.Values, op func(url.Values)) (result string) {
 	return state(values)
 }
 
-func checkCloneIsolation() {
+func cloneIsolated(clone func(url.Values) url.Values) bool {
 	shared := []string{"value", "spare"}
 	original := url.Values{"x": shared[:1], "y": shared[:1], "empty": {}, "nil": nil}
-	cloned := original.Clone()
+	cloned := clone(original)
 	cloned["x"][0] = "different"
 	if original["x"][0] != "value" || cloned["y"][0] != "value" {
-		log.Fatal("Clone aliases an original or cloned value list")
+		return false
 	}
 	delete(cloned, "x")
 	original["y"][0] = "later"
-	if !original.Has("x") || cloned["y"][0] != "value" || cloned["empty"] == nil || cloned["nil"] != nil {
-		log.Fatal("Clone failed map isolation or value nilness")
-	}
+	return original.Has("x") && cloned["y"][0] == "value" && cloned["empty"] != nil && cloned["nil"] == nil
 }

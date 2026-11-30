@@ -1,0 +1,47 @@
+{
+  "New": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140Deps/Godebug.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140Deps.Godebug.new",
+    "claim": "Allocates a fresh wrapper retaining the supplied setting name before its first lookup.",
+    "limits": "Eight representative documented and undocumented names, including empty and hash-prefixed names. Native allocation identity is compared.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 78,432 environment traces, including 18,432 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140Deps.Godebug.new_preservesName"
+    ],
+    "check": "difftest/crypto/internal/fips140deps/godebug/value/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140deps/godebug/value/testdata/godebug_value_test.go"
+    ]
+  },
+  "Setting.Value": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140Deps/Godebug.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140Deps.Godebug.settingValue",
+    "claim": "Reads the cached setting with current GODEBUG precedence, allowing hash-prefixed names and preserving the pinned initialization behavior after an unknown-name panic.",
+    "limits": "Sequential explicit environment updates, duplications, missing keys and invalid bisect suffixes. Valid bisect programs and implicit build defaults are outside scope.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 78,432 environment traces, including 18,432 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140Deps.Godebug.settingValue_starts"
+    ],
+    "check": "difftest/crypto/internal/fips140deps/godebug/value/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140deps/godebug/value/testdata/godebug_value_test.go"
+    ]
+  },
+  "Value": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140Deps/Godebug.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140Deps.Godebug.value",
+    "claim": "Reads a setting through a new wrapper, returning its current value or the initial undocumented-name panic.",
+    "limits": "Sequential explicit environment values and representative names with and without the undocumented prefix.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 78,432 environment traces, including 18,432 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140Deps.Godebug.value_wraps"
+    ],
+    "check": "difftest/crypto/internal/fips140deps/godebug/value/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140deps/godebug/value/testdata/godebug_value_test.go"
+    ]
+  }
+}

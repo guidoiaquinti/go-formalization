@@ -48,10 +48,29 @@ func main() {
 		}
 		fmt.Fprintln(&model)
 	}
+	var eagerGetwd, uncleanFullPath, bypassFullPath int
 	for i, got := range check.LeanRows("godiff-path-filepath-abs-private", len(cases), &model) {
-		if want := wire(cases[i].kind, cases[i].want); got != want {
+		c := cases[i]
+		want := wire(c.kind, c.want)
+		if got != want {
 			log.Fatalf("profile row %d: got %q want %q", i, got, want)
 		}
+
+		// Each mutation changes the result only on the branch it replaces.
+		if c.profile != 1 && c.failed != 0 && wire("err:", c.value) != want {
+			eagerGetwd++
+		}
+		if c.profile == 1 && c.failed == 0 && wire("ok:", c.value) != want {
+			uncleanFullPath++
+		}
+		driveAbsolute := len(c.path) >= 3 && c.path[1] == ':' && (c.path[2] == '/' || c.path[2] == '\\')
+		if c.profile == 1 && driveAbsolute && wire("ok:", c.path) != want {
+			bypassFullPath++
+		}
+	}
+	if eagerGetwd != 2 || uncleanFullPath != 2 || bypassFullPath != 1 {
+		log.Fatalf("mutant failures: eager Getwd=%d, unclean FullPath=%d, bypass FullPath=%d, want 2, 2, 1",
+			eagerGetwd, uncleanFullPath, bypassFullPath)
 	}
 	if runtime.GOOS != "windows" && runtime.GOOS != "plan9" {
 		cwd, err := os.MkdirTemp("", "golean-review-cwd-")
@@ -77,7 +96,8 @@ func main() {
 		must(check.TestInPackage("path/filepath", "TestGoLeanPrivateAbs", data+"bridge_test.go", data+"abs_test.go"))
 		fmt.Printf("private filepath.abs passed %d native fixed cases\n", len(native))
 	}
-	fmt.Printf("private filepath.abs passed %d independent Lean profile observations\n", len(cases))
+	fmt.Printf("private filepath.abs passed %d Lean profile observations; eager Getwd, skipping cleaning and bypassing FullPath failed %d, %d and %d\n",
+		len(cases), eagerGetwd, uncleanFullPath, bypassFullPath)
 }
 func must(err error) {
 	if err != nil {

@@ -1,3 +1,6 @@
+import GoLean.Compress.Flate.MatchCodes
+import GoLean.Compress.Flate.TokenFields
+
 namespace GoLean.Compress.Flate
 
 /-- The counter and array widths are those in Go 1.27.0 token.go:131–138.
@@ -58,6 +61,78 @@ def tokenViewRead (view : TokenView) (t : TokenState) (i : Nat) : Option UInt32 
 def tokenViewWrite (view : TokenView) (t : TokenState) (i : Nat) (value : UInt32) :
     TokenState :=
   if i < view.capacity then { t with backing := put t.backing i value } else t
+
+private def addMatch (t : TokenState) (length offset : UInt32) (code : Nat) : TokenState :=
+  let lengthCode := lengthCode (BitVec.ofNat 8 length.toNat) + 1
+  let written := (1 : UInt32) <<< 30 ||| (length <<< 22) ||| offset ||| (UInt32.ofNat code <<< 16)
+  { t with
+    backing := put t.backing t.n.toNat written
+    extraHist := put t.extraHist lengthCode (t.extraHist lengthCode + 1)
+    offsetHist := put t.offsetHist (code % 32) (t.offsetHist (code % 32) + 1)
+    n := t.n + 1 }
+
+/-- Go 1.27.0 compress/flate/token.go:242–250. -/
+def tokensAddMatch (t : TokenState) (length offset : UInt32) : TokenState :=
+  addMatch t length offset (offsetCode offset.toNat)
+
+private def longMatch (offset : UInt32) (code : Nat) : Nat → Int → TokenState → TokenState
+  | 0, _, t => t
+  | fuel + 1, remaining, t =>
+    if remaining ≤ 0 then t
+    else
+      let chunk := if remaining ≤ 258 then remaining else if remaining > 261 then 258 else 255
+      longMatch offset code fuel (remaining - chunk) (addMatch t (UInt32.ofNat ((chunk - 3) % 2^32).toNat) offset code)
+
+/-- Go 1.27.0 compress/flate/token.go:254–274. -/
+def tokensAddMatchLong (t : TokenState) (length : Int) (offset : UInt32) : TokenState :=
+  longMatch offset (offsetCode offset.toNat) (length.toNat / 255 + 1) length t
+
+/-- Go 1.27.0 compress/flate/token.go:160–169. -/
+def tokensIndexTokens (t : TokenState) (input : List (BitVec 32)) : TokenState :=
+  input.foldl (fun dst word =>
+    if word.toNat < 2^30 then tokensAddLiteral dst (UInt8.ofNat (tokenLiteral word))
+    else tokensAddMatch dst (UInt32.ofNat (tokenLength word)) (UInt32.ofNat (tokenOffset word % 65536)))
+    (tokensReset t)
+
+/-- Go 1.27.0 compress/flate/token.go:153–157. -/
+def indexTokens (input : List (BitVec 32)) : TokenState :=
+  tokensIndexTokens ⟨0, 0, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0⟩ input
+
+structure IndexedTables where
+  literals : List UInt16
+  offsets : List UInt16
+  literalCount : Nat
+  offsetCount : Nat
+  panic : Bool := false
+
+private def lastNonzero (table : List UInt16) : Nat :=
+  table.length - (table.reverse.takeWhile (· == 0)).length
+
+/-- Go 1.27.0 compress/flate/huffman_bit_writer.go:777–802. -/
+def writerIndexTokens (t : TokenState) (last : UInt16) : IndexedTables :=
+  let literals := (List.range 256).map t.literalHist ++ (List.range 32).map t.extraHist ++ [last]
+  let offsets := (List.range 32).map t.offsetHist
+  if t.n == 0 then ⟨literals, offsets, 0, 0, false⟩
+  else
+    let n := lastNonzero literals
+    let m := lastNonzero offsets
+    if n == 0 then ⟨literals, offsets, 0, 0, true⟩
+    else if m == 0 then ⟨literals, 1 :: offsets.drop 1, n, 1, false⟩
+    else ⟨literals, offsets, n, m, false⟩
+
+theorem tokensAddMatch_count (t : TokenState) (length offset : UInt32) :
+    (tokensAddMatch t length offset).n = t.n + 1 := rfl
+
+theorem tokensAddMatchLong_zero (t : TokenState) (offset : UInt32) :
+    tokensAddMatchLong t 0 offset = t := rfl
+
+theorem tokensIndexTokens_empty (t : TokenState) : tokensIndexTokens t [] = tokensReset t := rfl
+
+theorem indexTokens_empty : (indexTokens []).n = 0 := rfl
+
+theorem writerIndexTokens_zero (t : TokenState) (last : UInt16) (h : t.n = 0) :
+    (writerIndexTokens t last).literalCount = 0 ∧ (writerIndexTokens t last).offsetCount = 0 := by
+  simp [writerIndexTokens, h]
 
 theorem tokensReset_zero_count (t : TokenState) (zero : t.n = 0) :
     tokensReset t = t := by simp [tokensReset, zero]

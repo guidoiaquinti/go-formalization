@@ -1,4 +1,125 @@
 {
+  "Rand.ExpFloat64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/RandV2/Ziggurat.lean",
+    "model_symbol": "GoLean.Math.RandV2.randExpFloat64",
+    "claim": "Selects the exponential Ziggurat strip from one source word, applying the fast return, logarithmic tail or acceptance-rejection step. Observes returned binary64 bits and the number of scripted source calls.",
+    "limits": "Initialized Rand with scripted Source. Nil receivers and concurrency are outside scope. Finite word scripts report source-exhaustion panic via the failed callback count. This sampled comparison does not claim distribution quality.",
+    "configurations": "Pinned Go same-package overlay calls all four declarations directly and compares 5,121 boundary cases and 60,000 samples per declaration at seeds 17, 2718 and 65537. All 1,152 table words are checked against pinned Go. The darwin/arm64 replay uses fused interpolation and signed normal-tail arithmetic. The driver selects the modeled non-fused amd64 sampler and the matching Exp profile when applicable.",
+    "theorems": [
+      "GoLean.Math.RandV2.randExpFloat64_exhausted"
+    ],
+    "check": "difftest/math/rand/v2/ziggurat/check.go",
+    "control": "difftest/math/rand/v2/ziggurat/review/main.go",
+    "review_sources": [
+      "difftest/math/rand/v2/ziggurat/testdata/ziggurat_test.go",
+      "difftest/math/exp/testdata/profile_amd64_test.go",
+      "difftest/math/exp/testdata/observe_profile_amd64_test.go",
+      "lean/GoLean/Math/RandV2/ZigguratTables.lean",
+      "lean/GoLean/Math/RandV2/Word.lean",
+      "lean/GoLean/Math/RandV2/AbsInt32.lean",
+      "lean/GoLean/Math/Big/FloatIEEE.lean",
+      "lean/GoLean/Math/Exp.lean",
+      "lean/GoLean/Math/Log.lean"
+    ],
+    "review": "coverage/packages/math/rand/v2/Rand.ExpFloat64.md"
+  },
+  "Rand.NormFloat64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/RandV2/Ziggurat.lean",
+    "model_symbol": "GoLean.Math.RandV2.randNormFloat64",
+    "claim": "Selects the signed normal Ziggurat strip from one source word, applying the fast return, signed tail loop or acceptance-rejection step. Observes returned binary64 bits and the number of scripted source calls.",
+    "limits": "Initialized Rand with scripted Source. Nil receivers and concurrency are outside scope. Finite word scripts report source-exhaustion panic via the failed callback count. This sampled comparison does not claim distribution quality.",
+    "configurations": "Pinned Go same-package overlay calls all four declarations directly and compares 5,121 boundary cases and 60,000 samples per declaration at seeds 17, 2718 and 65537. All 1,152 table words are checked against pinned Go. The darwin/arm64 replay uses fused interpolation and signed normal-tail arithmetic. The driver selects the modeled non-fused amd64 sampler and the matching Exp profile when applicable.",
+    "theorems": [
+      "GoLean.Math.RandV2.randNormFloat64_exhausted"
+    ],
+    "check": "difftest/math/rand/v2/ziggurat/check.go",
+    "control": "difftest/math/rand/v2/ziggurat/review/main.go",
+    "review_sources": [
+      "difftest/math/rand/v2/ziggurat/testdata/ziggurat_test.go",
+      "difftest/math/exp/testdata/profile_amd64_test.go",
+      "difftest/math/exp/testdata/observe_profile_amd64_test.go",
+      "lean/GoLean/Math/RandV2/ZigguratTables.lean",
+      "lean/GoLean/Math/RandV2/Word.lean",
+      "lean/GoLean/Math/RandV2/AbsInt32.lean",
+      "lean/GoLean/Math/Big/FloatIEEE.lean",
+      "lean/GoLean/Math/Exp.lean",
+      "lean/GoLean/Math/Log.lean"
+    ],
+    "review": "coverage/packages/math/rand/v2/Rand.NormFloat64.md"
+  },
+  "ExpFloat64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/RandV2/Ziggurat.lean",
+    "model_symbol": "GoLean.Math.RandV2.globalExpFloat64",
+    "claim": "Delegates to Rand.ExpFloat64 on the active package-level source, preserving returned bits and source consumption.",
+    "limits": "The overlay substitutes a scripted Source for globalRand and restores it afterward. Runtime random generation and concurrent use are outside scope. Finite word scripts report source-exhaustion panic via the failed callback count. This sampled comparison does not claim distribution quality.",
+    "configurations": "Pinned Go same-package overlay calls all four declarations directly and compares 5,121 boundary cases and 60,000 samples per declaration at seeds 17, 2718 and 65537. All 1,152 table words are checked against pinned Go. The darwin/arm64 replay uses fused interpolation and signed normal-tail arithmetic. The driver selects the modeled non-fused amd64 sampler and the matching Exp profile when applicable.",
+    "theorems": [
+      "GoLean.Math.RandV2.globalExpFloat64_delegates"
+    ],
+    "check": "difftest/math/rand/v2/ziggurat/check.go",
+    "control": "difftest/math/rand/v2/ziggurat/review/main.go",
+    "review_sources": [
+      "difftest/math/rand/v2/ziggurat/testdata/ziggurat_test.go",
+      "difftest/math/exp/testdata/profile_amd64_test.go",
+      "difftest/math/exp/testdata/observe_profile_amd64_test.go",
+      "lean/GoLean/Math/RandV2/ZigguratTables.lean",
+      "lean/GoLean/Math/RandV2/Word.lean",
+      "lean/GoLean/Math/RandV2/AbsInt32.lean",
+      "lean/GoLean/Math/Big/FloatIEEE.lean",
+      "lean/GoLean/Math/Exp.lean",
+      "lean/GoLean/Math/Log.lean"
+    ],
+    "review": "coverage/packages/math/rand/v2/ExpFloat64.md"
+  },
+  "NormFloat64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/RandV2/Ziggurat.lean",
+    "model_symbol": "GoLean.Math.RandV2.globalNormFloat64",
+    "claim": "Delegates to Rand.NormFloat64 on the active package-level source, preserving returned bits and source consumption.",
+    "limits": "The overlay substitutes a scripted Source for globalRand and restores it afterward. Runtime random generation and concurrent use are outside scope. Finite word scripts report source-exhaustion panic via the failed callback count. This sampled comparison does not claim distribution quality.",
+    "configurations": "Pinned Go same-package overlay calls all four declarations directly and compares 5,121 boundary cases and 60,000 samples per declaration at seeds 17, 2718 and 65537. All 1,152 table words are checked against pinned Go. The darwin/arm64 replay uses fused interpolation and signed normal-tail arithmetic. The driver selects the modeled non-fused amd64 sampler and the matching Exp profile when applicable.",
+    "theorems": [
+      "GoLean.Math.RandV2.globalNormFloat64_delegates"
+    ],
+    "check": "difftest/math/rand/v2/ziggurat/check.go",
+    "control": "difftest/math/rand/v2/ziggurat/review/main.go",
+    "review_sources": [
+      "difftest/math/rand/v2/ziggurat/testdata/ziggurat_test.go",
+      "difftest/math/exp/testdata/profile_amd64_test.go",
+      "difftest/math/exp/testdata/observe_profile_amd64_test.go",
+      "lean/GoLean/Math/RandV2/ZigguratTables.lean",
+      "lean/GoLean/Math/RandV2/Word.lean",
+      "lean/GoLean/Math/RandV2/AbsInt32.lean",
+      "lean/GoLean/Math/Big/FloatIEEE.lean",
+      "lean/GoLean/Math/Exp.lean",
+      "lean/GoLean/Math/Log.lean"
+    ],
+    "review": "coverage/packages/math/rand/v2/NormFloat64.md"
+  },
+  "ChaCha8.UnmarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/RandV2/ChaChaUnmarshal.lean",
+    "model_symbol": "GoLean.Math.RandV2.chaCha8UnmarshalBinary",
+    "claim": "Restores the optional pending read bytes and the core stream from its encoded seed and position, distinguishing the two error outcomes and bounds panics. A successfully decoded pending buffer is committed before core-state validation.",
+    "limits": "Initialized seeded receivers and sequential use. Compares the status, serialized receiver after return or recovery, one subsequent Uint64 and eleven subsequent Read bytes. Unobservable unused backing bytes and nil receivers are outside scope. 720 boundaries and 60,000 generated cases use seeds 17, 2718 and 65537.",
+    "configurations": "Direct pinned native math/rand/v2.ChaCha8.UnmarshalBinary followed by the public stream observations.",
+    "theorems": [
+      "GoLean.Math.RandV2.chaCha8UnmarshalBinary_empty",
+      "GoLean.Math.RandV2.chaCha8UnmarshalBinary_bufferCommitted",
+      "GoLean.Math.RandV2.chaCha8UnmarshalBinary_missingBufferLength"
+    ],
+    "check": "difftest/math/rand/v2/chacha-unmarshal/check.go",
+    "review_sources": [
+      "lean/GoLean/Math/RandV2/ChaChaStream.lean",
+      "lean/GoLean/Encoding/Binary/EndianRead.lean",
+      "lean/GoLean/Strings/CutPrefix.lean"
+    ],
+    "control": "difftest/math/rand/v2/chacha-unmarshal/review/main.go",
+    "review": "coverage/packages/math/rand/v2/ChaCha8.UnmarshalBinary.md"
+  },
   "Float32": {
     "go_version": "1.27.0",
     "model": "lean/GoLean/Math/RandV2/GlobalWord.lean",
@@ -786,5 +907,178 @@
     "check": "difftest/math/rand/v2/abs-int32/check.go",
     "review": "coverage/packages/math/rand/v2/absInt32.md",
     "control": "difftest/math/rand/v2/abs-int32/review/main.go"
+  },
+  "cutPrefix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/RandV2/ChaChaFraming.lean",
+    "model_symbol": "GoLean.Math.RandV2.cutPrefix",
+    "claim": "Returns the original slice and false on a prefix mismatch. On a match it returns the suffix as a view of the original backing and true.",
+    "limits": "Valid byte-slice geometry. Lean describes contents, capacity, nilness and the bounds-panic category. Native Go observes backing identity for outputs with positive capacity. 1,028 boundary cases and 60,000 generated cases use seeds 17, 2718 and 65537.",
+    "configurations": "Calls the pinned private declaration in a same-package math/rand/v2 test overlay.",
+    "theorems": [
+      "GoLean.Math.RandV2.cutPrefix_spec"
+    ],
+    "check": "difftest/math/rand/v2/chacha-framing/check.go",
+    "review_sources": [
+      "difftest/math/rand/v2/chacha-framing/testdata/framing_test.go",
+      "difftest/math/rand/v2/chacha-framing/testdata/control_test.go",
+      "lean/GoLean/Bytes/Affix.lean"
+    ],
+    "control": "difftest/math/rand/v2/chacha-framing/review/main.go",
+    "review": "coverage/packages/math/rand/v2/cutPrefix.md"
+  },
+  "readUint8LengthPrefixed": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/RandV2/ChaChaFraming.lean",
+    "model_symbol": "GoLean.Math.RandV2.readUint8LengthPrefixed",
+    "claim": "Reads a one-byte length and returns payload and remainder views with success. Missing or short input is rejected. An 8-bit overflow in the end offset takes the pinned bounds-panic path.",
+    "limits": "Valid byte-slice geometry. Lean describes contents, capacity, nilness and the bounds-panic category. Native Go observes backing identity for outputs with positive capacity. 1,028 boundary cases and 60,000 generated cases use seeds 17, 2718 and 65537.",
+    "configurations": "Calls the pinned private declaration in a same-package math/rand/v2 test overlay.",
+    "theorems": [
+      "GoLean.Math.RandV2.readLength_wrap",
+      "GoLean.Math.RandV2.readLength_empty",
+      "GoLean.Math.RandV2.readLength_short",
+      "GoLean.Math.RandV2.readLength_success"
+    ],
+    "check": "difftest/math/rand/v2/chacha-framing/check.go",
+    "review_sources": [
+      "difftest/math/rand/v2/chacha-framing/testdata/framing_test.go",
+      "difftest/math/rand/v2/chacha-framing/testdata/control_test.go",
+      "lean/GoLean/Bytes/Affix.lean"
+    ],
+    "control": "difftest/math/rand/v2/chacha-framing/review/main.go",
+    "review": "coverage/packages/math/rand/v2/readUint8LengthPrefixed.md"
+  },
+  "Zipf.h": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/RandV2/Zipf.lean",
+    "model_symbol": "GoLean.Math.RandV2.zipfH",
+    "claim": "Uses the stored exponent difference and reciprocal to evaluate the forward transformation on binary64 inputs.",
+    "limits": "Compares the exact output bits for initialized Zipf states and nonnegative arguments with finite intermediate results. Initialized sequential use. Tests finite positive parameters with 1.125 \u2264 s \u2264 5, 1 \u2264 v \u2264 64 and imax below 2^20, plus selected finite inputs failing the parameter gates. Exceptional float arithmetic, nil Rand sources, concurrent use and integer conversions outside this domain are excluded. Inverse helper inputs are negative and bounded away from zero.",
+    "configurations": "Pinned Go same-package overlay on darwin/arm64 uses one direct call per declaration on the applicable inputs. The driver additionally selects the modeled amd64 Exp profile when applicable. Tests 600 boundary rows and 60,000 samples across seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Math.RandV2.zipfH_fields"
+    ],
+    "check": "difftest/math/rand/v2/zipf/check.go",
+    "control": "difftest/math/rand/v2/zipf/review/main.go",
+    "review_sources": [
+      "difftest/math/rand/v2/zipf/testdata/zipf_test.go",
+      "difftest/math/exp/testdata/profile_amd64_test.go",
+      "difftest/math/exp/testdata/observe_profile_amd64_test.go",
+      "lean/GoLean/Math/RandV2/Word.lean",
+      "lean/GoLean/Math/Exp.lean",
+      "lean/GoLean/Math/Log.lean",
+      "lean/GoLean/Math/FloorCeil.lean"
+    ],
+    "review": "coverage/packages/math/rand/v2/Zipf.h.md"
+  },
+  "Zipf.hinv": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/RandV2/Zipf.lean",
+    "model_symbol": "GoLean.Math.RandV2.zipfHinv",
+    "claim": "Uses the stored exponent difference and reciprocal to evaluate the inverse transformation and subtracts the stored offset.",
+    "limits": "Compares the exact output bits for initialized Zipf states and inverse inputs with positive logarithm arguments and finite intermediates. Initialized sequential use. Tests finite positive parameters with 1.125 \u2264 s \u2264 5, 1 \u2264 v \u2264 64 and imax below 2^20, plus selected finite inputs failing the parameter gates. Exceptional float arithmetic, nil Rand sources, concurrent use and integer conversions outside this domain are excluded. Inverse helper inputs are negative and bounded away from zero.",
+    "configurations": "Pinned Go same-package overlay on darwin/arm64 uses one direct call per declaration on the applicable inputs. The driver additionally selects the modeled amd64 Exp profile when applicable. Tests 600 boundary rows and 60,000 samples across seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Math.RandV2.zipfHinv_fields"
+    ],
+    "check": "difftest/math/rand/v2/zipf/check.go",
+    "control": "difftest/math/rand/v2/zipf/review/main.go",
+    "review_sources": [
+      "difftest/math/rand/v2/zipf/testdata/zipf_test.go",
+      "difftest/math/exp/testdata/profile_amd64_test.go",
+      "difftest/math/exp/testdata/observe_profile_amd64_test.go",
+      "lean/GoLean/Math/RandV2/Word.lean",
+      "lean/GoLean/Math/Exp.lean",
+      "lean/GoLean/Math/Log.lean",
+      "lean/GoLean/Math/FloorCeil.lean"
+    ],
+    "review": "coverage/packages/math/rand/v2/Zipf.hinv.md"
+  },
+  "NewZipf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/RandV2/Zipf.lean",
+    "model_symbol": "GoLean.Math.RandV2.newZipf",
+    "claim": "Rejects invalid finite s or v, or initializes all eight floating fields from the supplied parameters without drawing from the given Rand.",
+    "limits": "The Lean record models the numerical fields and represents the Rand source separately. Go observes the source pointer identity and absence of pulls. Initialized sequential use. Tests finite positive parameters with 1.125 \u2264 s \u2264 5, 1 \u2264 v \u2264 64 and imax below 2^20, plus selected finite inputs failing the parameter gates. Exceptional float arithmetic, nil Rand sources, concurrent use and integer conversions outside this domain are excluded. Inverse helper inputs are negative and bounded away from zero.",
+    "configurations": "Pinned Go same-package overlay on darwin/arm64 uses one direct call per declaration on the applicable inputs. The driver additionally selects the modeled amd64 Exp profile when applicable. Tests 600 boundary rows and 60,000 samples across seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Math.RandV2.newZipf_requiresS"
+    ],
+    "check": "difftest/math/rand/v2/zipf/check.go",
+    "control": "difftest/math/rand/v2/zipf/review/main.go",
+    "review_sources": [
+      "difftest/math/rand/v2/zipf/testdata/zipf_test.go",
+      "difftest/math/exp/testdata/profile_amd64_test.go",
+      "difftest/math/exp/testdata/observe_profile_amd64_test.go",
+      "lean/GoLean/Math/RandV2/Word.lean",
+      "lean/GoLean/Math/Exp.lean",
+      "lean/GoLean/Math/Log.lean",
+      "lean/GoLean/Math/FloorCeil.lean"
+    ],
+    "review": "coverage/packages/math/rand/v2/NewZipf.md"
+  },
+  "Zipf.Uint64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/RandV2/Zipf.lean",
+    "model_symbol": "GoLean.Math.RandV2.zipfUint64",
+    "claim": "Consumes the least-significant bits selected by Rand.Float64 and runs the shortcut and rejection-inversion acceptance tests in order, returning the accepted sample and exact pull count.",
+    "limits": "The callback stream is finite. Go and Lean distinguish source exhaustion and nil Zipf panic from a return. The proposal multiply-add uses the pinned fused arm64 instruction and separate amd64 rounding. Initialized sequential use. Tests finite positive parameters with 1.125 \u2264 s \u2264 5, 1 \u2264 v \u2264 64 and imax below 2^20, plus selected finite inputs failing the parameter gates. Exceptional float arithmetic, nil Rand sources, concurrent use and integer conversions outside this domain are excluded. Inverse helper inputs are negative and bounded away from zero.",
+    "configurations": "Pinned Go same-package overlay on darwin/arm64 uses one direct call per declaration on the applicable inputs. The driver additionally selects the modeled amd64 Exp profile when applicable. Tests 600 boundary rows and 60,000 samples across seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Math.RandV2.zipfUint64_nil"
+    ],
+    "check": "difftest/math/rand/v2/zipf/check.go",
+    "control": "difftest/math/rand/v2/zipf/review/main.go",
+    "review_sources": [
+      "difftest/math/rand/v2/zipf/testdata/zipf_test.go",
+      "difftest/math/exp/testdata/profile_amd64_test.go",
+      "difftest/math/exp/testdata/observe_profile_amd64_test.go",
+      "lean/GoLean/Math/RandV2/Word.lean",
+      "lean/GoLean/Math/Exp.lean",
+      "lean/GoLean/Math/Log.lean",
+      "lean/GoLean/Math/FloorCeil.lean"
+    ],
+    "review": "coverage/packages/math/rand/v2/Zipf.Uint64.md"
+  },
+  "runtime_rand": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/RandV2/RuntimeSource.lean",
+    "model_symbol": "GoLean.Math.RandV2.runtimeRand",
+    "claim": "The runtime linkname calls the current operating-system thread\u2019s ChaCha8 stream, consuming the next word and refilling or reseeding at its pinned boundaries.",
+    "limits": "Deterministically initialized per-thread stream in a dedicated test binary. Models serial draws, including refills and reseeding. Entropy acquisition, runtime bootstrap, scheduler interleavings and uninitialized runtime state are outside scope.",
+    "configurations": "Calls each pinned declaration directly under a disposable two-package Go overlay. A runtime test bridge holds the current thread during the scripted draws and restores its original stream before releasing it. Compares all returned words and the terminal serialized state in 75 boundary transcripts and 60,000 sampled transcripts using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Math.RandV2.runtimeRand_draw"
+    ],
+    "check": "difftest/math/rand/v2/runtime-source/check.go",
+    "review_sources": [
+      "difftest/math/rand/v2/runtime-source/overlay/overlay.go",
+      "difftest/math/rand/v2/runtime-source/testdata/replay_runtime.go",
+      "difftest/math/rand/v2/runtime-source/testdata/replay_test.go",
+      "lean/GoLean/Math/RandV2/ChaChaStream.lean"
+    ],
+    "control": "difftest/math/rand/v2/runtime-source/review/main.go",
+    "review": "coverage/packages/math/rand/v2/runtime_rand.md"
+  },
+  "runtimeSource.Uint64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/RandV2/RuntimeSource.lean",
+    "model_symbol": "GoLean.Math.RandV2.runtimeSourceUint64",
+    "claim": "The method delegates to runtime_rand, returning the same word and advancing the thread stream once.",
+    "limits": "Deterministically initialized per-thread stream in a dedicated test binary. Models serial draws, including refills and reseeding. Entropy acquisition, runtime bootstrap, scheduler interleavings and uninitialized runtime state are outside scope.",
+    "configurations": "Calls each pinned declaration directly under a disposable two-package Go overlay. A runtime test bridge holds the current thread during the scripted draws and restores its original stream before releasing it. Compares all returned words and the terminal serialized state in 75 boundary transcripts and 60,000 sampled transcripts using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Math.RandV2.runtimeSourceUint64_delegates"
+    ],
+    "check": "difftest/math/rand/v2/runtime-source/check.go",
+    "review_sources": [
+      "difftest/math/rand/v2/runtime-source/overlay/overlay.go",
+      "difftest/math/rand/v2/runtime-source/testdata/replay_runtime.go",
+      "difftest/math/rand/v2/runtime-source/testdata/replay_test.go",
+      "lean/GoLean/Math/RandV2/ChaChaStream.lean"
+    ],
+    "control": "difftest/math/rand/v2/runtime-source/review/main.go",
+    "review": "coverage/packages/math/rand/v2/runtimeSource.Uint64.md"
   }
 }

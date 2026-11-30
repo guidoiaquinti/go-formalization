@@ -1,0 +1,137 @@
+{
+  "ConstantTimeByteEq": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/ConstantTime.lean",
+    "model_symbol": "GoLean.Crypto.Subtle.constantTimeByteEq",
+    "claim": "Returns one exactly when the two unsigned bytes are equal.",
+    "limits": "Models functional results at the native signed width and compares defined selectors and domains. Also checks the pinned panic when intrinsics are disabled. Timing behavior and out-of-contract operands are outside scope.",
+    "configurations": "Direct public Go calls and same-package overlay for internal declarations, compiled Lean, and a selector and comparison oracle. 125,586 rows including 65,586 boundaries and 20,000 per seed 17, 2718, and 65537 in both compiler profiles.",
+    "theorems": [
+      "GoLean.Crypto.Subtle.constantTimeByteEq_one"
+    ],
+    "check": "difftest/crypto/subtle/scalars/check.go",
+    "source_fallback": true
+  },
+  "ConstantTimeEq": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/ConstantTime.lean",
+    "model_symbol": "GoLean.Crypto.Subtle.constantTimeEq",
+    "claim": "Returns one exactly when the two signed 32-bit integers are equal.",
+    "limits": "Models functional results at the native signed width and compares defined selectors and domains. Also checks the pinned panic when intrinsics are disabled. Timing behavior and out-of-contract operands are outside scope.",
+    "configurations": "Direct public Go calls and same-package overlay for internal declarations, compiled Lean, and a selector and comparison oracle. 125,586 rows including 65,586 boundaries and 20,000 per seed 17, 2718, and 65537 in both compiler profiles.",
+    "theorems": [
+      "GoLean.Crypto.Subtle.constantTimeEq_one"
+    ],
+    "check": "difftest/crypto/subtle/scalars/check.go",
+    "source_fallback": true
+  },
+  "ConstantTimeLessOrEq": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/ConstantTime.lean",
+    "model_symbol": "GoLean.Crypto.Subtle.constantTimeLessOrEq",
+    "claim": "Returns one exactly when the first supported nonnegative integer is at most the second.",
+    "limits": "Models functional results at the native signed width and compares defined selectors and domains. Also checks the pinned panic when intrinsics are disabled. Timing behavior and out-of-contract operands are outside scope.",
+    "configurations": "Direct public Go calls and same-package overlay for internal declarations, compiled Lean, and a selector and comparison oracle. 125,586 rows including 65,586 boundaries and 20,000 per seed 17, 2718, and 65537 in both compiler profiles.",
+    "theorems": [
+      "GoLean.Crypto.Subtle.constantTimeLessOrEq_one"
+    ],
+    "check": "difftest/crypto/subtle/scalars/check.go",
+    "source_fallback": true
+  },
+  "ConstantTimeSelect": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/ConstantTime.lean",
+    "model_symbol": "GoLean.Crypto.Subtle.constantTimeSelect",
+    "claim": "Returns y for selector zero and x for selector one.",
+    "limits": "Models functional results at the native signed width and compares defined selectors and domains. Also checks the pinned panic when intrinsics are disabled. Timing behavior and out-of-contract operands are outside scope.",
+    "configurations": "Direct public Go calls and same-package overlay for internal declarations, compiled Lean, and a selector and comparison oracle. 125,586 rows including 65,586 boundaries and 20,000 per seed 17, 2718, and 65537 in both compiler profiles.",
+    "theorems": [
+      "GoLean.Crypto.Subtle.constantTimeSelect_zero",
+      "GoLean.Crypto.Subtle.constantTimeSelect_one"
+    ],
+    "check": "difftest/crypto/subtle/scalars/check.go",
+    "source_fallback": true
+  },
+  "ConstantTimeCompare": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/SubtleSlices.lean",
+    "model_symbol": "GoLean.Crypto.Subtle.constantTimeCompare",
+    "claim": "Returns one exactly when the two slice byte sequences are equal. Different lengths return zero.",
+    "limits": "Models visible bytes including nil and empty inputs. Timing behavior is outside scope.",
+    "configurations": "Direct public Go calls and native same-package Go overlay, compiled Lean, and independent equality and forward-overlap oracles. 63,138 rows including 3,138 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Subtle.constantTimeCompare_equal"
+    ],
+    "check": "difftest/crypto/subtle/slices/check.go"
+  },
+  "ConstantTimeCopy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/SubtleSlices.lean",
+    "model_symbol": "GoLean.Crypto.Subtle.constantTimeCopy",
+    "claim": "Copies forward for selector one, preserves memory for selector zero, and panics on unequal lengths before mutating.",
+    "limits": "Covers selectors zero and one and overlapping or disjoint views. Timing behavior and undefined selectors are outside scope.",
+    "configurations": "Direct public Go calls and native same-package Go overlay, compiled Lean, and independent equality and forward-overlap oracles. 63,138 rows including 3,138 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Subtle.constantTimeCopy_forwardOverlap"
+    ],
+    "check": "difftest/crypto/subtle/slices/check.go"
+  },
+  "XORBytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/XorBytes.lean",
+    "model_symbol": "GoLean.Crypto.Subtle.xorBytes",
+    "claim": "Writes the XOR of the active input bytes, permits exact aliases, and preserves memory on a short destination or invalid overlap. The short-destination panic takes precedence.",
+    "limits": "Models the architecture-specific kernel as bytewise XOR. Tests public and internal wrappers with live Go slice views and checks the entire backing storage. Kernel instruction sequences and timing are outside scope.",
+    "configurations": "Direct native Go public call and in-package overlay, compiled Lean, and independent interval and byte-XOR checks. 87,110 rows including 27,110 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Subtle.xorBytes_short",
+      "GoLean.Crypto.Subtle.xorBytes_sameByte"
+    ],
+    "check": "difftest/crypto/subtle/xor-bytes/check.go"
+  },
+  "WithDataIndependentTiming": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Subtle/DataIndependentTiming.lean",
+    "model_symbol": "GoLean.Crypto.Subtle.DataIndependentTiming.withDataIndependentTiming",
+    "claim": "Runs the callback with DIT enabled where supported and restores its initial state across normal return, nested callbacks and panics.",
+    "limits": "Every bounded combination of depth one through six, initial state, fault location, callback panic and nil callback. One child goroutine checks inheritance at each entered depth. cgo is outside scope.",
+    "configurations": "Compiled Lean evaluates all 144 bounded fixtures. Pinned darwin/arm64 with FEAT_DIT compares the 96 supported fixtures directly. The 48 unsupported cases require a non-DIT host for direct replay. Three pinned stock DIT tests passed.",
+    "theorems": [
+      "GoLean.Crypto.Subtle.DataIndependentTiming.withDataIndependentTiming_restores"
+    ],
+    "check": "difftest/crypto/subtle/data-independent-timing/check.go",
+    "review_sources": [
+      "difftest/crypto/subtle/data-independent-timing/testdata/dit_control_test.go"
+    ]
+  },
+  "setDITEnabled": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Subtle/DataIndependentTiming.lean",
+    "model_symbol": "GoLean.Crypto.Subtle.DataIndependentTiming.setDITEnabled",
+    "claim": "Enables DIT and returns whether it was already enabled.",
+    "limits": "Direct runtime hook calls with both initial states on DIT-capable arm64 hardware, observing the hardware flag.",
+    "configurations": "Compiled Lean evaluates all 144 bounded fixtures. Pinned darwin/arm64 with FEAT_DIT compares the 96 supported fixtures directly. The 48 unsupported cases require a non-DIT host for direct replay. Three pinned stock DIT tests passed.",
+    "theorems": [
+      "GoLean.Crypto.Subtle.DataIndependentTiming.setDITEnabled_returnsPrevious"
+    ],
+    "check": "difftest/crypto/subtle/data-independent-timing/check.go",
+    "review_sources": [
+      "difftest/crypto/subtle/data-independent-timing/testdata/dit_control_test.go"
+    ]
+  },
+  "setDITDisabled": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Subtle/DataIndependentTiming.lean",
+    "model_symbol": "GoLean.Crypto.Subtle.DataIndependentTiming.setDITDisabled",
+    "claim": "Clears the active DIT state on supported hardware.",
+    "limits": "Direct runtime hook calls on DIT-capable arm64 hardware. Runtime bookkeeping is observed through behavior and child inheritance.",
+    "configurations": "Compiled Lean evaluates all 144 bounded fixtures. Pinned darwin/arm64 with FEAT_DIT compares the 96 supported fixtures directly. The 48 unsupported cases require a non-DIT host for direct replay. Three pinned stock DIT tests passed.",
+    "theorems": [
+      "GoLean.Crypto.Subtle.DataIndependentTiming.setDITDisabled_clears"
+    ],
+    "check": "difftest/crypto/subtle/data-independent-timing/check.go",
+    "review_sources": [
+      "difftest/crypto/subtle/data-independent-timing/testdata/dit_control_test.go"
+    ]
+  }
+}

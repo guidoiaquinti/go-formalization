@@ -3,12 +3,15 @@ package main
 import (
 	"bytes"
 	"fmt"
+	"iter"
 	"os/exec"
 	"slices"
 	"strings"
 )
 
 func main() {
+	checkMutants()
+
 	backing := []int{1, 2, 3, 99}
 	captured := backing[:3]
 	seq := slices.Values(captured)
@@ -69,4 +72,64 @@ func main() {
 		}
 	}
 	fmt.Println("slices.Values passed five independent model rows and native capture, stop, panic and replay checks")
+}
+
+func checkMutants() {
+	snapshot := func(s []int) iter.Seq[int] { return slices.Values(slices.Clone(s)) }
+	ignoreStop := func(s []int) iter.Seq[int] {
+		return func(yield func(int) bool) {
+			for _, v := range s {
+				yield(v)
+			}
+		}
+	}
+	swallowPanic := func(s []int) iter.Seq[int] {
+		return func(yield func(int) bool) {
+			defer func() { _ = recover() }()
+			slices.Values(s)(yield)
+		}
+	}
+	marker := new(int)
+	for _, candidate := range []struct {
+		name     string
+		run      func([]int) iter.Seq[int]
+		failures int
+	}{
+		{"native", slices.Values[[]int, int], 0},
+		{"snapshot", snapshot, 2},
+		{"ignore stop", ignoreStop, 1},
+		{"swallow panic", swallowPanic, 1},
+	} {
+		backing := []int{1, 2, 3}
+		seq := candidate.run(backing)
+		backing[1] = 20
+		failures := 0
+		if !slices.Equal(slices.Collect(seq), []int{1, 20, 3}) {
+			failures++
+		}
+		var seen []int
+		seq(func(v int) bool {
+			seen = append(seen, v)
+			backing[1] = 30
+			return false
+		})
+		if !slices.Equal(seen, []int{1}) {
+			failures++
+		}
+		if !slices.Equal(slices.Collect(seq), []int{1, 30, 3}) {
+			failures++
+		}
+		fault := func() (fault any) {
+			defer func() { fault = recover() }()
+			seq(func(int) bool { panic(marker) })
+			return
+		}()
+		if fault != marker {
+			failures++
+		}
+		if failures != candidate.failures {
+			panic(fmt.Sprintf("%s failed %d Values observations, want %d", candidate.name, failures, candidate.failures))
+		}
+	}
+	fmt.Println("Values snapshot, ignore-stop and swallow-panic mutants failed 2, 1 and 1 observations.")
 }

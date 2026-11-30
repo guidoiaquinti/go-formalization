@@ -43,16 +43,28 @@ func main() {
 	if len(results) != len(cases) {
 		log.Fatalf("unexpected row count %d", len(results))
 	}
+	var eagerCwd, ignoreCwdError, skipJoinCleaning int
 	for i, c := range cases {
-		parts := make([]string, len(c.result))
-		for j := range len(c.result) {
-			parts[j] = strconv.Itoa(int(c.result[j]))
-		}
-		if want := c.status + strings.Join(parts, ","); results[i] != want {
+		want := encodeResult(c.status, c.result)
+		if results[i] != want {
 			log.Fatalf("row %d: Lean=%q want %q", i, results[i], want)
 		}
+		if c.failed != 0 && encodeResult("err:", c.cwd) != want {
+			eagerCwd++
+		}
+		if c.failed != 0 && c.status == "err:" && encodeResult("ok:", c.path) != want {
+			ignoreCwdError++
+		}
+		if c.failed == 0 && encodeResult("ok:", c.cwd+"/"+c.path) != want {
+			skipJoinCleaning++
+		}
 	}
-	fmt.Printf("unixAbs reviewer control: %d literal Lean fixtures passed.\n", len(cases))
+	if eagerCwd != 3 || ignoreCwdError != 2 || skipJoinCleaning != 1 {
+		log.Fatalf("mutant failures: eager cwd=%d ignore cwd error=%d skip join cleaning=%d, want 3, 2 and 1",
+			eagerCwd, ignoreCwdError, skipJoinCleaning)
+	}
+	fmt.Printf("unixAbs passed %d model fixtures; mutants failed %d, %d and %d\n",
+		len(cases), eagerCwd, ignoreCwdError, skipJoinCleaning)
 	if runtime.GOOS == "darwin" {
 		testFile := "difftest/path/filepath/unix-abs/review/testdata/deep_cwd_test.go"
 		if len(os.Args) == 2 {
@@ -60,6 +72,14 @@ func main() {
 		}
 		checkDeepCwd(testFile)
 	}
+}
+
+func encodeResult(status, value string) string {
+	parts := make([]string, len(value))
+	for i := range len(value) {
+		parts[i] = strconv.Itoa(int(value[i]))
+	}
+	return status + strings.Join(parts, ",")
 }
 
 func checkDeepCwd(testFile string) {

@@ -1,4 +1,195 @@
 {
+  "floatVal.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/FloatString.lean",
+    "model_symbol": "GoLean.Go.Constant.floatString",
+    "claim": "Formats a stored float as the pinned Go decimal approximation. Preserves signed zero and infinity, chooses binary64 formatting with the nonintegral fallback, and scales values outside binary64 range.",
+    "limits": "The model uses integer arithmetic for binary64 selection and decimal rounding, including shortest formatting with adjacent-float rounding bounds. It delegates the scaling power to the pinned Go Pow model. Covers valid initialized finite dyadics, signed zero and infinities. Nil internal pointers and extreme big.Float exponent limits are excluded. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay directly calls the declaration and compares exact output text. Checks 224 boundary rows and 60,000 sampled rows across seeds 17, 2718 and 65537. Tested on darwin/arm64. The driver selects the modeled amd64 Pow profile when applicable.",
+    "theorems": [
+      "GoLean.Go.Constant.floatString_infinity"
+    ],
+    "check": "difftest/go/constant/float-string/check.go",
+    "control": "difftest/go/constant/float-string/review/main.go",
+    "review_sources": [
+      "difftest/go/constant/float-string/testdata/string_test.go",
+      "difftest/math/exp/testdata/profile_amd64_test.go",
+      "difftest/math/exp/testdata/observe_profile_amd64_test.go",
+      "lean/GoLean/Go/Constant/Make.lean",
+      "lean/GoLean/Math/Big/FloatIEEE.lean",
+      "lean/GoLean/Math/Big/FloatDecimalFormat.lean",
+      "lean/GoLean/Math/Big/RoundShortest.lean",
+      "lean/GoLean/Math/Pow.lean"
+    ],
+    "review": "coverage/packages/go/constant/floatVal.String.md"
+  },
+  "ratVal.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/FloatString.lean",
+    "model_symbol": "GoLean.Go.Constant.ratString",
+    "claim": "Rounds a rational to a 512-bit nearest-even float as rtof does, then uses the float decimal approximation.",
+    "limits": "Covers canonical rationals with positive denominator and bounded numerator and denominator lengths. ExactString and float promotion overflow at the big.Float exponent limit are excluded. Decimal output delegates to the model of floatVal.String. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay directly calls the declaration and compares exact output text. Checks 252 boundary rows and 60,000 sampled rows across seeds 17, 2718 and 65537. Tested on darwin/arm64. The driver selects the modeled amd64 Pow profile when applicable.",
+    "theorems": [
+      "GoLean.Go.Constant.ratString_zero"
+    ],
+    "check": "difftest/go/constant/float-string/check.go",
+    "control": "difftest/go/constant/float-string/review/main.go",
+    "review_sources": [
+      "difftest/go/constant/float-string/testdata/string_test.go",
+      "difftest/math/exp/testdata/profile_amd64_test.go",
+      "difftest/math/exp/testdata/observe_profile_amd64_test.go",
+      "lean/GoLean/Go/Constant/Make.lean",
+      "lean/GoLean/Math/Big/FloatIEEE.lean",
+      "lean/GoLean/Math/Big/FloatDecimalFormat.lean",
+      "lean/GoLean/Math/Big/RoundShortest.lean",
+      "lean/GoLean/Math/Pow.lean"
+    ],
+    "review": "coverage/packages/go/constant/ratVal.String.md"
+  },
+  "makeFloatFromLiteral": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/FloatLiteral.lean",
+    "model_symbol": "GoLean.Go.Constant.makeFloatFromLiteral",
+    "claim": "Distinguishes failed parsing, infinity, exact rational results for rounded small floats, and retained 512-bit floats outside the strict exponent threshold.",
+    "limits": "Covers finite literal exponents and mantissa lengths exercised by the check, within the parser scaling bounds. Arbitrary-precision Float overflow and underflow, huge exponents and Rat.SetString scaling-limit rejections are excluded. The model preserves zero normalization and delegates numeric grammar and 512-bit rounding to the existing math/big parser model.",
+    "configurations": "Pinned Go same-package overlay directly invokes the declaration. Checks 473 boundary rows and 60,000 samples across seeds 17, 2718, and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Go.Constant.makeFloatFromLiteral_invalid",
+      "GoLean.Go.Constant.makeFloatFromLiteral_signedZero"
+    ],
+    "check": "difftest/go/constant/float-literal/check.go",
+    "review_sources": [
+      "difftest/go/constant/float-literal/testdata/literal_test.go",
+      "lean/GoLean/Math/Big/FloatParse.lean",
+      "lean/GoLean/Math/Big/FloatBinaryFormat.lean",
+      "lean/GoLean/Math/Big/IntParse.lean"
+    ],
+    "control": "difftest/go/constant/float-literal/review/main.go",
+    "review": "coverage/packages/go/constant/makeFloatFromLiteral.md"
+  },
+  "MakeFromLiteral": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/FloatLiteral.lean",
+    "model_symbol": "GoLean.Go.Constant.makeFromLiteral",
+    "claim": "Dispatches literal tokens to their constructors and distinguishes nonzero final arguments and invalid tokens. Models integer representation, float representation, imaginary suffix and complex wrapping, and the character or string result after unquoting.",
+    "limits": "Character decoding and string unquoting are delegated to strconv.UnquoteChar and strconv.Unquote. The character projection captures the rune on the interior bytes, ignoring trailing bytes as the source does. Integer ParseInt success and big.Int fallback are represented by the parsed integer and signed 64-bit fit test. Floating literals share the bounded exponent and scaling scope of makeFloatFromLiteral. Invalid token formatting is supplied as a display string and sampled using IDENT.",
+    "configurations": "Pinned Go same-package overlay directly invokes the declaration. Checks 1,146 boundary rows and 60,000 samples across seeds 17, 2718, and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Go.Constant.makeFromLiteral_imaginaryEmpty",
+      "GoLean.Go.Constant.makeFromLiteral_nonzero"
+    ],
+    "check": "difftest/go/constant/float-literal/check.go",
+    "review_sources": [
+      "difftest/go/constant/float-literal/testdata/literal_test.go",
+      "lean/GoLean/Math/Big/FloatParse.lean",
+      "lean/GoLean/Math/Big/FloatBinaryFormat.lean",
+      "lean/GoLean/Math/Big/IntParse.lean"
+    ],
+    "control": "difftest/go/constant/float-literal/review/main.go",
+    "review": "coverage/packages/go/constant/MakeFromLiteral.md"
+  },
+  "Float32Val": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/FloatObservers.lean",
+    "model_symbol": "GoLean.Go.Constant.float32Val",
+    "claim": "Selects conversion by constant representation and returns binary32 bits and the pinned Go exactness flag.",
+    "limits": "The int64 branch uses the back-conversion equality on amd64 and arm64. On arm64 MaxInt64 rounds to positive 2^63 and back-conversion saturates, so exact is true. The intVal branch first rounds to 512 significant bits. The ratVal and floatVal branches delegate to the respective math/big IEEE models. Unsupported cases compare the panic message with boolean and nil inputs. This is a sampled check.",
+    "configurations": "Pinned Go same-package overlay directly invokes the declaration. The conversion observers check 561 boundaries and 120,000 samples across seeds 17, 2718, and 65537. The exact renderer checks the floating subset, including every dedicated floating sample. The arm64 profile was exercised on darwin.",
+    "theorems": [
+      "GoLean.Go.Constant.float32Val_unknown"
+    ],
+    "check": "difftest/go/constant/float-observers/check.go",
+    "control": "difftest/go/constant/float-observers/review/main.go",
+    "review": "coverage/packages/go/constant/Float32Val.md",
+    "review_sources": [
+      "difftest/go/constant/float-observers/testdata/observers_test.go",
+      "lean/GoLean/Go/Constant/Make.lean",
+      "lean/GoLean/Math/Big/FloatIEEE.lean",
+      "lean/GoLean/Math/Big/FloatBinaryFormat.lean",
+      "lean/GoLean/Math/Big/RatIEEE.lean"
+    ]
+  },
+  "Float64Val": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/FloatObservers.lean",
+    "model_symbol": "GoLean.Go.Constant.float64Val",
+    "claim": "Selects conversion by constant representation and returns binary64 bits and the pinned Go exactness flag.",
+    "limits": "The int64 branch uses the back-conversion equality on amd64 and arm64. On arm64 MaxInt64 rounds to positive 2^63 and back-conversion saturates, so exact is true. The intVal branch first rounds to 512 significant bits. The ratVal and floatVal branches delegate to the respective math/big IEEE models. Unsupported cases compare the panic message with boolean and nil inputs. This is a sampled check.",
+    "configurations": "Pinned Go same-package overlay directly invokes the declaration. The conversion observers check 561 boundaries and 120,000 samples across seeds 17, 2718, and 65537. The exact renderer checks the floating subset, including every dedicated floating sample. The arm64 profile was exercised on darwin.",
+    "theorems": [
+      "GoLean.Go.Constant.float64Val_unsupported"
+    ],
+    "check": "difftest/go/constant/float-observers/check.go",
+    "control": "difftest/go/constant/float-observers/review/main.go",
+    "review": "coverage/packages/go/constant/Float64Val.md",
+    "review_sources": [
+      "difftest/go/constant/float-observers/testdata/observers_test.go",
+      "lean/GoLean/Go/Constant/Make.lean",
+      "lean/GoLean/Math/Big/FloatIEEE.lean",
+      "lean/GoLean/Math/Big/FloatBinaryFormat.lean",
+      "lean/GoLean/Math/Big/RatIEEE.lean"
+    ]
+  },
+  "floatVal.ExactString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/FloatObservers.lean",
+    "model_symbol": "GoLean.Go.Constant.floatExactString",
+    "claim": "Returns the fractional hexadecimal representation of the exact stored float value, including the explicit exponent sign and signed zero and infinities.",
+    "limits": "Delegates to the existing big.Float.Text fractional-hex model. Inputs are initialized floats with exact dyadic stored values, signed zero or infinities. Nil internal pointers are excluded. Callers such as complex rendering are outside scope. This is a sampled check.",
+    "configurations": "Pinned Go same-package overlay directly invokes the declaration. The conversion observers check 561 boundaries and 120,000 samples across seeds 17, 2718, and 65537. The exact renderer checks the floating subset, including every dedicated floating sample. The arm64 profile was exercised on darwin.",
+    "theorems": [
+      "GoLean.Go.Constant.floatExactString_negativeZero"
+    ],
+    "check": "difftest/go/constant/float-observers/check.go",
+    "control": "difftest/go/constant/float-observers/review/main.go",
+    "review": "coverage/packages/go/constant/floatVal.ExactString.md",
+    "review_sources": [
+      "difftest/go/constant/float-observers/testdata/observers_test.go",
+      "lean/GoLean/Go/Constant/Make.lean",
+      "lean/GoLean/Math/Big/FloatIEEE.lean",
+      "lean/GoLean/Math/Big/FloatBinaryFormat.lean",
+      "lean/GoLean/Math/Big/RatIEEE.lean"
+    ]
+  },
+  "itof": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/FloatPromotion.lean",
+    "model_symbol": "GoLean.Go.Constant.promoteIntToFloat",
+    "claim": "itof converts signed integers to the exact rational value represented after nearest-even rounding at 512 significant binary bits.",
+    "limits": "Sampled valid non-nil inputs with magnitudes up to roughly 4097 bits. Models the mathematical result of big.Float SetInt or SetRat. Go checks also require the target precision, nearest-even mode, positive zero and unchanged input. Allocation identity and big.Float exponent overflow or underflow are outside scope.",
+    "configurations": "Pinned Go same-package overlay invokes the private declaration directly. Checks 986 boundary and 60,000 sampled input pairs across seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.promoteIntToFloat_zero"
+    ],
+    "check": "difftest/go/constant/float-promotion/check.go",
+    "control": "difftest/go/constant/float-promotion/review/main.go",
+    "review": "coverage/packages/go/constant/itof.md",
+    "review_sources": [
+      "difftest/go/constant/float-promotion/testdata/promotion_test.go",
+      "difftest/go/constant/float-promotion/testdata/control_test.go",
+      "lean/GoLean/Go/Constant/Make.lean"
+    ]
+  },
+  "rtof": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/FloatPromotion.lean",
+    "model_symbol": "GoLean.Go.Constant.promoteRatToFloat",
+    "claim": "rtof converts signed canonical rational terms with positive denominators to the exact rational value represented after nearest-even rounding at 512 significant binary bits.",
+    "limits": "Sampled valid non-nil inputs with magnitudes up to roughly 4097 bits. Models the mathematical result of big.Float SetInt or SetRat. Go checks also require the target precision, nearest-even mode, positive zero and unchanged input. Allocation identity and big.Float exponent overflow or underflow are outside scope.",
+    "configurations": "Pinned Go same-package overlay invokes the private declaration directly. Checks 986 boundary and 60,000 sampled input pairs across seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.promoteRatToFloat_zero"
+    ],
+    "check": "difftest/go/constant/float-promotion/check.go",
+    "control": "difftest/go/constant/float-promotion/review/main.go",
+    "review": "coverage/packages/go/constant/rtof.md",
+    "review_sources": [
+      "difftest/go/constant/float-promotion/testdata/promotion_test.go",
+      "difftest/go/constant/float-promotion/testdata/control_test.go",
+      "lean/GoLean/Go/Constant/Make.lean"
+    ]
+  },
   "MakeInt64": {
     "go_version": "1.27.0",
     "model": "lean/GoLean/Go/Constant/Integer.lean",
@@ -770,5 +961,803 @@
     ],
     "control": "difftest/go/constant/integer-render/review/main.go",
     "review": "coverage/packages/go/constant/smallInt.md"
+  },
+  "ord": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/ComplexComponents.lean",
+    "model_symbol": "GoLean.Go.Constant.componentOrder",
+    "claim": "Returns the pinned representation rank, including -1 for absent values.",
+    "limits": "Canonical scalar representations, finite acyclic complex values with canonical numeric components, Unknown, nil Value, and live or typed-nil *stringVal. Pointer forms of the value-receiver concrete types and other synthetic interface implementations are outside scope. Model abstracts scalar contents as identity tokens, and observes panic as a generic outcome. Native verifies comparable interface identities and nested component identities.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and an independent table oracle. 200 fixed rows and 60,000 sampled rows with seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.componentOrder_absent"
+    ],
+    "check": "difftest/go/constant/complex-components/check.go",
+    "review_sources": [
+      "difftest/go/constant/complex-components/testdata/components_test.go"
+    ],
+    "control": "difftest/go/constant/complex-components/review/main.go",
+    "review": "coverage/packages/go/constant/ord.md"
+  },
+  "makeComplex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/ComplexComponents.lean",
+    "model_symbol": "GoLean.Go.Constant.makeComplexValue",
+    "claim": "Retains both operands in a complex value, propagates Unknown in left-to-right order, and panics when an absent operand's Kind is evaluated.",
+    "limits": "Canonical scalar representations, finite acyclic complex values with canonical numeric components, Unknown, nil Value, and live or typed-nil *stringVal. Pointer forms of the value-receiver concrete types and other synthetic interface implementations are outside scope. Model abstracts scalar contents as identity tokens, and observes panic as a generic outcome. Native verifies comparable interface identities and nested component identities.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and an independent table oracle. 200 fixed rows and 60,000 sampled rows with seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.makeComplexValue_shortCircuit"
+    ],
+    "check": "difftest/go/constant/complex-components/check.go",
+    "review_sources": [
+      "difftest/go/constant/complex-components/testdata/components_test.go"
+    ],
+    "control": "difftest/go/constant/complex-components/review/main.go",
+    "review": "coverage/packages/go/constant/makeComplex.md"
+  },
+  "MakeImag": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/ComplexComponents.lean",
+    "model_symbol": "GoLean.Go.Constant.makeImagValue",
+    "claim": "Moves a real numeric scalar to the imaginary component with compact integer zero as the real part, passes Unknown through, and panics on other modeled representations.",
+    "limits": "Canonical scalar representations, finite acyclic complex values with canonical numeric components, Unknown, nil Value, and live or typed-nil *stringVal. Pointer forms of the value-receiver concrete types and other synthetic interface implementations are outside scope. Model abstracts scalar contents as identity tokens, and observes panic as a generic outcome. Native verifies comparable interface identities and nested component identities.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and an independent table oracle. 200 fixed rows and 60,000 sampled rows with seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.makeImagValue_preserves"
+    ],
+    "check": "difftest/go/constant/complex-components/check.go",
+    "review_sources": [
+      "difftest/go/constant/complex-components/testdata/components_test.go"
+    ],
+    "control": "difftest/go/constant/complex-components/review/main.go",
+    "review": "coverage/packages/go/constant/MakeImag.md"
+  },
+  "Real": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/ComplexComponents.lean",
+    "model_symbol": "GoLean.Go.Constant.realValue",
+    "claim": "Returns the stored real component, a real numeric scalar unchanged, or Unknown unchanged, and panics on other modeled representations.",
+    "limits": "Canonical scalar representations, finite acyclic complex values with canonical numeric components, Unknown, nil Value, and live or typed-nil *stringVal. Pointer forms of the value-receiver concrete types and other synthetic interface implementations are outside scope. Model abstracts scalar contents as identity tokens, and observes panic as a generic outcome. Native verifies comparable interface identities and nested component identities.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and an independent table oracle. 200 fixed rows and 60,000 sampled rows with seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.realValue_complex"
+    ],
+    "check": "difftest/go/constant/complex-components/check.go",
+    "review_sources": [
+      "difftest/go/constant/complex-components/testdata/components_test.go"
+    ],
+    "control": "difftest/go/constant/complex-components/review/main.go",
+    "review": "coverage/packages/go/constant/Real.md"
+  },
+  "Imag": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/ComplexComponents.lean",
+    "model_symbol": "GoLean.Go.Constant.imagValue",
+    "claim": "Returns the stored imaginary component, compact integer zero for a real numeric scalar, or Unknown unchanged, and panics on other modeled representations.",
+    "limits": "Canonical scalar representations, finite acyclic complex values with canonical numeric components, Unknown, nil Value, and live or typed-nil *stringVal. Pointer forms of the value-receiver concrete types and other synthetic interface implementations are outside scope. Model abstracts scalar contents as identity tokens, and observes panic as a generic outcome. Native verifies comparable interface identities and nested component identities.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and an independent table oracle. 200 fixed rows and 60,000 sampled rows with seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.imagValue_complex"
+    ],
+    "check": "difftest/go/constant/complex-components/check.go",
+    "review_sources": [
+      "difftest/go/constant/complex-components/testdata/components_test.go"
+    ],
+    "control": "difftest/go/constant/complex-components/review/main.go",
+    "review": "coverage/packages/go/constant/Imag.md"
+  },
+  "ToComplex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/ComplexComponents.lean",
+    "model_symbol": "GoLean.Go.Constant.toComplexValue",
+    "claim": "Preserves complex inputs, pairs a real numeric scalar with compact imaginary zero, and returns Unknown for other modeled representations.",
+    "limits": "Canonical scalar representations, finite acyclic complex values with canonical numeric components, Unknown, nil Value, and live or typed-nil *stringVal. Pointer forms of the value-receiver concrete types and other synthetic interface implementations are outside scope. Model abstracts scalar contents as identity tokens, and observes panic as a generic outcome. Native verifies comparable interface identities and nested component identities.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and an independent table oracle. 200 fixed rows and 60,000 sampled rows with seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.toComplexValue_preserves"
+    ],
+    "check": "difftest/go/constant/complex-components/check.go",
+    "review_sources": [
+      "difftest/go/constant/complex-components/testdata/components_test.go"
+    ],
+    "control": "difftest/go/constant/complex-components/review/main.go",
+    "review": "coverage/packages/go/constant/ToComplex.md"
+  },
+  "reverse": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/Display.lean",
+    "model_symbol": "GoLean.Go.Constant.reversePieces",
+    "claim": "Reverses the order of string elements in place and returns the same slice.",
+    "limits": "Lean models sequence order for arbitrary lengths. Native tests nil, nonnil empty, two- and three-element views, backing pointer, capacity, and unmodified elements beyond the view.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against indexed reversal, explicit leaf order, delegated Go quoting with an independent rune-slicing threshold and literal complex format oracle. 1,824 fixed rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.reversePieces_pair"
+    ],
+    "check": "difftest/go/constant/display/check.go",
+    "review_sources": [
+      "lean/GoLean/Go/Constant/StringValues.lean",
+      "difftest/go/constant/display/testdata/display_test.go"
+    ],
+    "control": "difftest/go/constant/display/review/main.go",
+    "review": "coverage/packages/go/constant/reverse.md"
+  },
+  "stringVal.appendReverse": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/Display.lean",
+    "model_symbol": "GoLean.Go.Constant.appendReversePieces",
+    "claim": "Keeps the incoming list prefix and appends leaf strings in right-to-left order.",
+    "limits": "Lean models finite acyclic string trees and the logical list. Native tests two- and three-leaf trees, exact raw leaf bytes, reuse of spare capacity and preserved tree shape. Concurrency, lock ordering and allocator behavior are outside scope.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against indexed reversal, explicit leaf order, delegated Go quoting with an independent rune-slicing threshold and literal complex format oracle. 1,824 fixed rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.appendReversePieces_pair"
+    ],
+    "check": "difftest/go/constant/display/check.go",
+    "review_sources": [
+      "lean/GoLean/Go/Constant/StringValues.lean",
+      "difftest/go/constant/display/testdata/display_test.go"
+    ],
+    "control": "difftest/go/constant/display/review/main.go",
+    "review": "coverage/packages/go/constant/stringVal.appendReverse.md"
+  },
+  "stringVal.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/Display.lean",
+    "model_symbol": "GoLean.Go.Constant.stringDisplay",
+    "claim": "Quotes the flattened string, keeping the result whole through 72 runes and otherwise emitting the first 69 quoted runes followed by three dots.",
+    "limits": "Lean takes the delegated strconv.Quote result as runes and models its truncation. Native checks malformed input, escaped bytes, multibyte runes, and lazy root flattening. Nil receivers, lock scheduling and the internal quoting algorithm are outside scope.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against indexed reversal, explicit leaf order, delegated Go quoting with an independent rune-slicing threshold and literal complex format oracle. 1,824 fixed rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.stringDisplay_long"
+    ],
+    "check": "difftest/go/constant/display/check.go",
+    "review_sources": [
+      "lean/GoLean/Go/Constant/StringValues.lean",
+      "difftest/go/constant/display/testdata/display_test.go"
+    ],
+    "control": "difftest/go/constant/display/review/main.go",
+    "review": "coverage/packages/go/constant/stringVal.String.md"
+  },
+  "stringVal.ExactString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/Display.lean",
+    "model_symbol": "GoLean.Go.Constant.stringExactDisplay",
+    "claim": "Returns the full delegated quote of the flattened string without shortening it.",
+    "limits": "Lean observes exact propagation of the quoted result. Native checks malformed input, escaped bytes, multibyte runes, and lazy root flattening. Nil receivers, lock scheduling and the internal quoting algorithm are outside scope.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against indexed reversal, explicit leaf order, delegated Go quoting with an independent rune-slicing threshold and literal complex format oracle. 1,824 fixed rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.stringExactDisplay_delegates"
+    ],
+    "check": "difftest/go/constant/display/check.go",
+    "review_sources": [
+      "lean/GoLean/Go/Constant/StringValues.lean",
+      "difftest/go/constant/display/testdata/display_test.go"
+    ],
+    "control": "difftest/go/constant/display/review/main.go",
+    "review": "coverage/packages/go/constant/stringVal.ExactString.md"
+  },
+  "complexVal.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/Display.lean",
+    "model_symbol": "GoLean.Go.Constant.complexDisplay",
+    "claim": "Places the ordinary String renderings of both components in parenthesized real-plus-imaginary form with the literal spaces and i suffix.",
+    "limits": "Lean takes successful component renderings as inputs and models punctuation and ordering. Native exercises synthetic string components with different full and shortened renderings. Component formatting algorithms, nil and panicking component formatters are outside scope.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against indexed reversal, explicit leaf order, delegated Go quoting with an independent rune-slicing threshold and literal complex format oracle. 1,824 fixed rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.complexDisplay_parts"
+    ],
+    "check": "difftest/go/constant/display/check.go",
+    "review_sources": [
+      "lean/GoLean/Go/Constant/StringValues.lean",
+      "difftest/go/constant/display/testdata/display_test.go"
+    ],
+    "control": "difftest/go/constant/display/review/main.go",
+    "review": "coverage/packages/go/constant/complexVal.String.md"
+  },
+  "complexVal.ExactString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/Display.lean",
+    "model_symbol": "GoLean.Go.Constant.complexExactDisplay",
+    "claim": "Places the ExactString renderings of both components in parenthesized real-plus-imaginary form with the literal spaces and i suffix.",
+    "limits": "Lean takes successful exact component renderings as inputs and models punctuation and ordering. Native exercises synthetic string components with different full and shortened renderings. Component formatting algorithms, nil and panicking component formatters are outside scope.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against indexed reversal, explicit leaf order, delegated Go quoting with an independent rune-slicing threshold and literal complex format oracle. 1,824 fixed rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.complexExactDisplay_parts"
+    ],
+    "check": "difftest/go/constant/display/check.go",
+    "review_sources": [
+      "lean/GoLean/Go/Constant/StringValues.lean",
+      "difftest/go/constant/display/testdata/display_test.go"
+    ],
+    "control": "difftest/go/constant/display/review/main.go",
+    "review": "coverage/packages/go/constant/complexVal.ExactString.md"
+  },
+  "smallFloat64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/FractionParts.lean",
+    "model_symbol": "GoLean.Go.Constant.smallFloat64Value",
+    "claim": "Checks the pinned fraction-size predicate for binary64, rejecting either infinity while accepting finite inputs and NaNs.",
+    "limits": "All binary64 words, sampled. The model derives the Frexp exponent and abstracts its mantissa.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against a binary64 class, exponent and independently constructed dyadic terms oracle. 2,688 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.smallFloat64Value_infinite"
+    ],
+    "check": "difftest/go/constant/fraction-parts/check.go",
+    "review_sources": [
+      "lean/GoLean/Go/Constant/Integer.lean",
+      "difftest/go/constant/fraction-parts/testdata/parts_test.go"
+    ],
+    "control": "difftest/go/constant/fraction-parts/review/main.go",
+    "review": "coverage/packages/go/constant/smallFloat64.md"
+  },
+  "smallFloat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/FractionParts.lean",
+    "model_symbol": "GoLean.Go.Constant.smallFloatValue",
+    "claim": "Rejects infinities and finite exponents outside the strict interval (-4096,4096), including both endpoints.",
+    "limits": "Initialized big.Float values abstracted by zero, infinity or supplied MantExp exponent. Native tests both zero signs, both infinity signs and dyadic finite powers.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against a binary64 class, exponent and independently constructed dyadic terms oracle. 2,688 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.smallFloatValue_boundaries"
+    ],
+    "check": "difftest/go/constant/fraction-parts/check.go",
+    "review_sources": [
+      "lean/GoLean/Go/Constant/Integer.lean",
+      "difftest/go/constant/fraction-parts/testdata/parts_test.go"
+    ],
+    "control": "difftest/go/constant/fraction-parts/review/main.go",
+    "review": "coverage/packages/go/constant/smallFloat.md"
+  },
+  "makeFloat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/FractionParts.lean",
+    "model_symbol": "GoLean.Go.Constant.makeFloatValue",
+    "claim": "Returns the shared positive zero for either signed zero, Unknown for infinity, and preserves the original big.Float pointer for finite nonzero inputs.",
+    "limits": "Initialized big.Float classes. Lean observes the identity outcome. Native tests both zero signs and verifies exact retained pointer and shared-zero identity.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against a binary64 class, exponent and independently constructed dyadic terms oracle. 2,688 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.makeFloatValue_zero"
+    ],
+    "check": "difftest/go/constant/fraction-parts/check.go",
+    "review_sources": [
+      "lean/GoLean/Go/Constant/Integer.lean",
+      "difftest/go/constant/fraction-parts/testdata/parts_test.go"
+    ],
+    "control": "difftest/go/constant/fraction-parts/review/main.go",
+    "review": "coverage/packages/go/constant/makeFloat.md"
+  },
+  "ratVal.ExactString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/FractionParts.lean",
+    "model_symbol": "GoLean.Go.Constant.ratExactDisplay",
+    "claim": "Renders a canonical rational exactly, using the numerator alone for denominator one and numerator slash denominator otherwise.",
+    "limits": "Initialized rational representations. Lean takes canonical numerator and positive denominator as inputs; native tests normalized int64 numerator and positive 16-bit denominator pairs.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against a binary64 class, exponent and independently constructed dyadic terms oracle. 2,688 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.ratExactDisplay_integral"
+    ],
+    "check": "difftest/go/constant/fraction-parts/check.go",
+    "review_sources": [
+      "lean/GoLean/Go/Constant/Integer.lean",
+      "difftest/go/constant/fraction-parts/testdata/parts_test.go"
+    ],
+    "control": "difftest/go/constant/fraction-parts/review/main.go",
+    "review": "coverage/packages/go/constant/ratVal.ExactString.md"
+  },
+  "Num": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/FractionParts.lean",
+    "model_symbol": "GoLean.Go.Constant.constantNum",
+    "claim": "Preserves integer representation, otherwise extracts the canonical numerator in compact or big form when permitted, returns Unknown for unavailable parts, and panics on invalid value kinds.",
+    "limits": "Canonical finite fractions and initialized numeric representations, nil Value and bool for generic panic comparisons. Lean receives canonical rational terms, including delegated big.Float.Rat terms; native tests normalized fractions, dyadic floats and exact existing big integer identity.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against a binary64 class, exponent and independently constructed dyadic terms oracle. 2,688 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.constantNum_integer"
+    ],
+    "check": "difftest/go/constant/fraction-parts/check.go",
+    "review_sources": [
+      "lean/GoLean/Go/Constant/Integer.lean",
+      "difftest/go/constant/fraction-parts/testdata/parts_test.go"
+    ],
+    "control": "difftest/go/constant/fraction-parts/review/main.go",
+    "review": "coverage/packages/go/constant/Num.md"
+  },
+  "Denom": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/FractionParts.lean",
+    "model_symbol": "GoLean.Go.Constant.constantDenom",
+    "claim": "Returns compact one for integers, otherwise extracts the canonical denominator in compact or big form when permitted, returns Unknown for unavailable parts, and panics on invalid value kinds.",
+    "limits": "Canonical finite fractions and initialized numeric representations, nil Value and bool for generic panic comparisons. Lean receives canonical rational terms, including delegated big.Float.Rat terms; native tests normalized fractions and dyadic floats.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against a binary64 class, exponent and independently constructed dyadic terms oracle. 2,688 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.constantDenom_integer"
+    ],
+    "check": "difftest/go/constant/fraction-parts/check.go",
+    "review_sources": [
+      "lean/GoLean/Go/Constant/Integer.lean",
+      "difftest/go/constant/fraction-parts/testdata/parts_test.go"
+    ],
+    "control": "difftest/go/constant/fraction-parts/review/main.go",
+    "review": "coverage/packages/go/constant/Denom.md"
+  },
+  "unknownVal.implementsValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/ValueMarkers.lean",
+    "model_symbol": "GoLean.Go.Constant.unknownValueMarker",
+    "claim": "The receiver implements the closed Value interface and direct invocation of its marker returns normally with the observed receiver state unchanged.",
+    "limits": "Lean models the observed receiver state. Go method-set membership is a native compile-time observation. The empty value has no mutable payload. Synthetic pointer wrappers for value receivers are outside scope.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent pre-invocation receiver state and fixture expectations. 300 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.unknownValueMarker_unchanged"
+    ],
+    "check": "difftest/go/constant/value-markers/check.go",
+    "review_sources": [
+      "difftest/go/constant/value-markers/testdata/markers_test.go",
+      "difftest/go/constant/value-markers/review/testdata/interface_test.go"
+    ],
+    "control": "difftest/go/constant/value-markers/review/main.go",
+    "review": "coverage/packages/go/constant/unknownVal.implementsValue.md"
+  },
+  "boolVal.implementsValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/ValueMarkers.lean",
+    "model_symbol": "GoLean.Go.Constant.boolValueMarker",
+    "claim": "The receiver implements the closed Value interface and direct invocation of its marker returns normally with the observed receiver state unchanged.",
+    "limits": "Lean models the observed receiver state. Go method-set membership is a native compile-time observation. Both boolean states are exercised. Synthetic pointer wrappers for value receivers are outside scope.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent pre-invocation receiver state and fixture expectations. 300 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.boolValueMarker_unchanged"
+    ],
+    "check": "difftest/go/constant/value-markers/check.go",
+    "review_sources": [
+      "difftest/go/constant/value-markers/testdata/markers_test.go",
+      "difftest/go/constant/value-markers/review/testdata/interface_test.go"
+    ],
+    "control": "difftest/go/constant/value-markers/review/main.go",
+    "review": "coverage/packages/go/constant/boolVal.implementsValue.md"
+  },
+  "stringVal.implementsValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/ValueMarkers.lean",
+    "model_symbol": "GoLean.Go.Constant.stringValueMarker",
+    "claim": "The receiver implements the closed Value interface and direct invocation of its marker returns normally with the observed receiver state unchanged.",
+    "limits": "Lean models the observed receiver state. Go method-set membership is a native compile-time observation. Native exercises flat raw byte strings and a typed-nil *stringVal receiver; arbitrary lazy tree structure is outside the differential domain. Synthetic pointer wrappers for value receivers are outside scope.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent pre-invocation receiver state and fixture expectations. 300 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.stringValueMarker_unchanged"
+    ],
+    "check": "difftest/go/constant/value-markers/check.go",
+    "review_sources": [
+      "difftest/go/constant/value-markers/testdata/markers_test.go",
+      "difftest/go/constant/value-markers/review/testdata/interface_test.go"
+    ],
+    "control": "difftest/go/constant/value-markers/review/main.go",
+    "review": "coverage/packages/go/constant/stringVal.implementsValue.md"
+  },
+  "int64Val.implementsValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/ValueMarkers.lean",
+    "model_symbol": "GoLean.Go.Constant.int64ValueMarker",
+    "claim": "The receiver implements the closed Value interface and direct invocation of its marker returns normally with the observed receiver state unchanged.",
+    "limits": "Lean models the observed receiver state. Go method-set membership is a native compile-time observation. The model takes a signed integer state and the native comparison uses the full int64 input word. Synthetic pointer wrappers for value receivers are outside scope.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent pre-invocation receiver state and fixture expectations. 300 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.int64ValueMarker_unchanged"
+    ],
+    "check": "difftest/go/constant/value-markers/check.go",
+    "review_sources": [
+      "difftest/go/constant/value-markers/testdata/markers_test.go",
+      "difftest/go/constant/value-markers/review/testdata/interface_test.go"
+    ],
+    "control": "difftest/go/constant/value-markers/review/main.go",
+    "review": "coverage/packages/go/constant/int64Val.implementsValue.md"
+  },
+  "ratVal.implementsValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/ValueMarkers.lean",
+    "model_symbol": "GoLean.Go.Constant.ratValueMarker",
+    "claim": "The receiver implements the closed Value interface and direct invocation of its marker returns normally with the observed receiver state unchanged.",
+    "limits": "Lean models the observed receiver state. Go method-set membership is a native compile-time observation. Native exercises initialized canonical rational components derived from signed words. Synthetic pointer wrappers for value receivers are outside scope.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent pre-invocation receiver state and fixture expectations. 300 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.ratValueMarker_unchanged"
+    ],
+    "check": "difftest/go/constant/value-markers/check.go",
+    "review_sources": [
+      "difftest/go/constant/value-markers/testdata/markers_test.go",
+      "difftest/go/constant/value-markers/review/testdata/interface_test.go"
+    ],
+    "control": "difftest/go/constant/value-markers/review/main.go",
+    "review": "coverage/packages/go/constant/ratVal.implementsValue.md"
+  },
+  "intVal.implementsValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/ValueMarkers.lean",
+    "model_symbol": "GoLean.Go.Constant.intValueMarker",
+    "claim": "The receiver implements the closed Value interface and direct invocation of its marker returns normally with the observed receiver state unchanged.",
+    "limits": "Lean models the observed receiver state. Go method-set membership is a native compile-time observation. Native exercises initialized big.Int payloads with magnitudes derived by left-shifting signed words. Synthetic pointer wrappers for value receivers are outside scope.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent pre-invocation receiver state and fixture expectations. 300 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.intValueMarker_unchanged"
+    ],
+    "check": "difftest/go/constant/value-markers/check.go",
+    "review_sources": [
+      "difftest/go/constant/value-markers/testdata/markers_test.go",
+      "difftest/go/constant/value-markers/review/testdata/interface_test.go"
+    ],
+    "control": "difftest/go/constant/value-markers/review/main.go",
+    "review": "coverage/packages/go/constant/intVal.implementsValue.md"
+  },
+  "floatVal.implementsValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/ValueMarkers.lean",
+    "model_symbol": "GoLean.Go.Constant.floatValueMarker",
+    "claim": "The receiver implements the closed Value interface and direct invocation of its marker returns normally with the observed receiver state unchanged.",
+    "limits": "Lean models the observed receiver state. Go method-set membership is a native compile-time observation. Native exercises initialized finite big.Float payloads with integer values and 79-bit precision. Synthetic pointer wrappers for value receivers are outside scope.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent pre-invocation receiver state and fixture expectations. 300 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.floatValueMarker_unchanged"
+    ],
+    "check": "difftest/go/constant/value-markers/check.go",
+    "review_sources": [
+      "difftest/go/constant/value-markers/testdata/markers_test.go",
+      "difftest/go/constant/value-markers/review/testdata/interface_test.go"
+    ],
+    "control": "difftest/go/constant/value-markers/review/main.go",
+    "review": "coverage/packages/go/constant/floatVal.implementsValue.md"
+  },
+  "complexVal.implementsValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/ValueMarkers.lean",
+    "model_symbol": "GoLean.Go.Constant.complexValueMarker",
+    "claim": "The receiver implements the closed Value interface and direct invocation of its marker returns normally with the observed receiver state unchanged.",
+    "limits": "Lean models the observed receiver state. Go method-set membership is a native compile-time observation. Native exercises two independently supplied int64 components. Other component shapes are outside the differential domain. Synthetic pointer wrappers for value receivers are outside scope.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent pre-invocation receiver state and fixture expectations. 300 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.complexValueMarker_unchanged"
+    ],
+    "check": "difftest/go/constant/value-markers/check.go",
+    "review_sources": [
+      "difftest/go/constant/value-markers/testdata/markers_test.go",
+      "difftest/go/constant/value-markers/review/testdata/interface_test.go"
+    ],
+    "control": "difftest/go/constant/value-markers/review/main.go",
+    "review": "coverage/packages/go/constant/complexVal.implementsValue.md"
+  },
+  "Shift": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/IntegerOrders.lean",
+    "model_symbol": "GoLean.Go.Constant.shift",
+    "claim": "Shifts exact integer constants, preserves the unknown value and zero-count results, and preserves the pinned small or large integer result representation.",
+    "limits": "Canonical integer constants or Unknown. Left and right operators plus ADD as an unsupported operator; observes the exact diagnostic in that case. Tested counts 0 through 191 and integer magnitudes up to 192 bits before the shift. Noninteger shifts are outside scope.",
+    "configurations": "Pinned same-package Go and compiled Lean against an exact integer and sign-table oracle. 5,292 fixed and 60,000 generated cases, using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.shift_small_zero",
+      "GoLean.Go.Constant.shift_negative_rounds_down"
+    ],
+    "check": "difftest/go/constant/integer-orders/check.go",
+    "review_sources": [
+      "difftest/go/constant/integer-orders/testdata/orders_test.go"
+    ],
+    "control": "difftest/go/constant/integer-orders/review/main.go",
+    "review": "coverage/packages/go/constant/Shift.md"
+  },
+  "cmpZero": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/IntegerOrders.lean",
+    "model_symbol": "GoLean.Go.Constant.cmpZero",
+    "claim": "Compares a signed int with zero under the six comparison operators and raises the pinned diagnostic for ADD.",
+    "limits": "Signed int comparison values representable on both 32- and 64-bit hosts, plus the specified unsupported-operator case.",
+    "configurations": "Pinned same-package Go and compiled Lean against an exact integer and sign-table oracle. 5,292 fixed and 60,000 generated cases, using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.cmpZero_lt"
+    ],
+    "check": "difftest/go/constant/integer-orders/check.go",
+    "review_sources": [
+      "difftest/go/constant/integer-orders/testdata/orders_test.go"
+    ],
+    "control": "difftest/go/constant/integer-orders/review/main.go",
+    "review": "coverage/packages/go/constant/cmpZero.md"
+  },
+  "add": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/ExactArithmetic.lean",
+    "model_symbol": "GoLean.Go.Constant.addExact",
+    "claim": "Adds exact operands and propagates Unknown. Integer pairs return the canonical small or large integer representation. Mixed and rational operands return the reduced rational.",
+    "limits": "Canonical integer and bounded rational operands, or Unknown. Tested input numerators through 192 bits and positive denominators through 22 bits. The resulting fractions stay within the pinned rational representation threshold. Other kinds and float promotion are outside scope.",
+    "configurations": "Pinned same-package Go, compiled Lean and cross-product/GCD oracle. 961 fixed and 60,000 generated rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.addExact_integers"
+    ],
+    "check": "difftest/go/constant/exact-arithmetic/check.go",
+    "review_sources": [
+      "difftest/go/constant/exact-arithmetic/testdata/arithmetic_test.go"
+    ],
+    "control": "difftest/go/constant/exact-arithmetic/review/main.go",
+    "review": "coverage/packages/go/constant/add.md"
+  },
+  "sub": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/ExactArithmetic.lean",
+    "model_symbol": "GoLean.Go.Constant.subExact",
+    "claim": "Subtracts exact operands and propagates Unknown. Integer pairs return the canonical small or large integer representation. Mixed and rational operands return the reduced rational.",
+    "limits": "Canonical integer and bounded rational operands, or Unknown. Tested input numerators through 192 bits and positive denominators through 22 bits. The resulting fractions stay within the pinned rational representation threshold. Other kinds and float promotion are outside scope.",
+    "configurations": "Pinned same-package Go, compiled Lean and cross-product/GCD oracle. 961 fixed and 60,000 generated rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.subExact_integers"
+    ],
+    "check": "difftest/go/constant/exact-arithmetic/check.go",
+    "review_sources": [
+      "difftest/go/constant/exact-arithmetic/testdata/arithmetic_test.go"
+    ],
+    "control": "difftest/go/constant/exact-arithmetic/review/main.go",
+    "review": "coverage/packages/go/constant/sub.md"
+  },
+  "mul": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/ExactArithmetic.lean",
+    "model_symbol": "GoLean.Go.Constant.mulExact",
+    "claim": "Multiplies exact operands and propagates Unknown. Integer pairs return the canonical small or large integer representation. Mixed and rational operands return the reduced rational.",
+    "limits": "Canonical integer and bounded rational operands, or Unknown. Tested input numerators through 192 bits and positive denominators through 22 bits. The resulting fractions stay within the pinned rational representation threshold. Other kinds and float promotion are outside scope.",
+    "configurations": "Pinned same-package Go, compiled Lean and cross-product/GCD oracle. 961 fixed and 60,000 generated rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.mulExact_integers"
+    ],
+    "check": "difftest/go/constant/exact-arithmetic/check.go",
+    "review_sources": [
+      "difftest/go/constant/exact-arithmetic/testdata/arithmetic_test.go"
+    ],
+    "control": "difftest/go/constant/exact-arithmetic/review/main.go",
+    "review": "coverage/packages/go/constant/mul.md"
+  },
+  "quo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/ExactArithmetic.lean",
+    "model_symbol": "GoLean.Go.Constant.quoExact",
+    "claim": "Divides exact operands and propagates Unknown. Returns a reduced rational even for an integral quotient and propagates the exact division-by-zero panic.",
+    "limits": "Canonical integer and bounded rational operands, or Unknown. Tested input numerators through 192 bits and positive denominators through 22 bits. The resulting fractions stay within the pinned rational representation threshold. Other kinds and float promotion are outside scope.",
+    "configurations": "Pinned same-package Go, compiled Lean and cross-product/GCD oracle. 961 fixed and 60,000 generated rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.quoExact_zero"
+    ],
+    "check": "difftest/go/constant/exact-arithmetic/check.go",
+    "review_sources": [
+      "difftest/go/constant/exact-arithmetic/testdata/arithmetic_test.go"
+    ],
+    "control": "difftest/go/constant/exact-arithmetic/review/main.go",
+    "review": "coverage/packages/go/constant/quo.md"
+  },
+  "MakeFloat64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/MakeFloat64.lean",
+    "model_symbol": "GoLean.Go.Constant.makeFloat64",
+    "claim": "Converts finite binary64 to exact canonical rational constants, normalizes both signed zeros to 0/1, and returns Unknown for infinities and NaNs.",
+    "limits": "All binary64 input bit patterns. The model observes the Float rational representation with reduced numerator and positive denominator, or Unknown. Pointer ownership is outside scope.",
+    "configurations": "Pinned direct public Go call, compiled Lean and independent big.Float-to-rational oracle. 24,576 fixed and 60,000 generated words using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.makeFloat64_infinity",
+      "GoLean.Go.Constant.makeFloat64_signed_zero",
+      "GoLean.Go.Constant.makeFloat64_three_halves"
+    ],
+    "check": "difftest/go/constant/make-float64/check.go",
+    "control": "difftest/go/constant/make-float64/review/main.go",
+    "review": "coverage/packages/go/constant/MakeFloat64.md"
+  },
+  "Val": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/Val.lean",
+    "model_symbol": "GoLean.Go.Constant.constantVal",
+    "claim": "Returns the underlying scalar or exact stored big-number pointer, flattens string trees, and returns a nil interface for complex, Unknown and nil inputs.",
+    "limits": "Pinned ordinary constant carriers, including typed nil big-number pointers and typed nil string input panic. Native string fixtures cover one concat of two leaves and arbitrary raw bytes. Concurrency, runtime panic wording and backing allocation are outside scope.",
+    "configurations": "Pinned same-package Go, compiled Lean and dispatch oracle. 352 fixed and 60,000 generated fixtures using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.constantVal_bigInt",
+      "GoLean.Go.Constant.constantVal_bigRat",
+      "GoLean.Go.Constant.constantVal_bigFloat",
+      "GoLean.Go.Constant.constantVal_complex",
+      "GoLean.Go.Constant.constantVal_string_nil"
+    ],
+    "check": "difftest/go/constant/val/check.go",
+    "review_sources": [
+      "lean/GoLean/Go/Constant/StringValues.lean",
+      "difftest/go/constant/val/testdata/val_test.go",
+      "difftest/go/constant/val/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/go/constant/val/review/main.go",
+    "review": "coverage/packages/go/constant/Val.md"
+  },
+  "Compare": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/Compare.lean",
+    "model_symbol": "GoLean.Go.Constant.compareConstant",
+    "claim": "Compares compatible constants under valid operators, including lexicographic string bytes, exact numeric ordering, complex equality and Unknown propagation.",
+    "limits": "Valid comparison operators and compatible pairs. Native integer payloads use signed 64-bit values in both integer carriers. Rational and floating fixtures use dyadic values where all mixed numeric promotions are exact. Invalid pair and operator diagnostics and promotions that round are outside scope.",
+    "configurations": "Pinned same-package Go, compiled Lean and byte-order/exact-rational oracle. 594 fixed plus 60,000 generated cases using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.compareConstant_unknown",
+      "GoLean.Go.Constant.compareConstant_complex_neq",
+      "GoLean.Go.Constant.compareConstant_raw_byte"
+    ],
+    "check": "difftest/go/constant/compare/check.go",
+    "review_sources": [
+      "lean/GoLean/Go/Constant/IntegerOrders.lean",
+      "lean/GoLean/Go/Constant/FractionParts.lean",
+      "difftest/go/constant/compare/testdata/compare_test.go"
+    ],
+    "control": "difftest/go/constant/compare/review/main.go",
+    "review": "coverage/packages/go/constant/Compare.md"
+  },
+  "match": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/Match.lean",
+    "model_symbol": "GoLean.Go.Constant.matchValues",
+    "claim": "Aligns representations by rank while preserving operand order and original carrier identity where possible.",
+    "limits": "Standard concrete carriers including nil, unknown, bool and string. The Lean model represents carrier, operand provenance and promotion decision. Native fixtures additionally test original identity and exact dyadic payload promotions, including complex real reuse with zero imaginary component. Inexact numeric promotions are outside the observed payload scope.",
+    "configurations": "Pinned same-package Go, compiled Lean and independent rank oracle. 405 fixed and 120,000 sampled rows with seeds 17, 2718 and 65537. At least 60,000 sampled rows invoke match0 with valid rank ordering.",
+    "theorems": [
+      "GoLean.Go.Constant.matchValues_same_carrier",
+      "GoLean.Go.Constant.matchValues_unknown_rational"
+    ],
+    "check": "difftest/go/constant/match/check.go",
+    "review_sources": [
+      "difftest/go/constant/match/testdata/match_test.go"
+    ],
+    "control": "difftest/go/constant/match/review/main.go",
+    "review": "coverage/packages/go/constant/match.md"
+  },
+  "match0": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/Match.lean",
+    "model_symbol": "GoLean.Go.Constant.matchLower",
+    "claim": "For a lower-ranked first operand, promotes it to the second carrier where defined, preserving the second operand, or returns both as the first operand.",
+    "limits": "Standard concrete carriers including nil, unknown, bool and string. The Lean model represents carrier, operand provenance and promotion decision. Native fixtures additionally test original identity and exact dyadic payload promotions, including complex real reuse with zero imaginary component. Inexact numeric promotions are outside the observed payload scope.",
+    "configurations": "Pinned same-package Go, compiled Lean and independent rank oracle. 405 fixed and 120,000 sampled rows with seeds 17, 2718 and 65537. At least 60,000 sampled rows invoke match0 with valid rank ordering.",
+    "theorems": [
+      "GoLean.Go.Constant.matchLower_small_complex"
+    ],
+    "check": "difftest/go/constant/match/check.go",
+    "review_sources": [
+      "difftest/go/constant/match/testdata/match_test.go"
+    ],
+    "control": "difftest/go/constant/match/review/main.go",
+    "review": "coverage/packages/go/constant/match0.md"
+  },
+  "UnaryOp": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/Unary.lean",
+    "model_symbol": "GoLean.Go.Constant.unaryOp",
+    "claim": "Evaluates unary plus, numeric negation, integer complement with optional precision, and boolean logical not. Observes Unknown propagation, value representation and invalid-operation panic.",
+    "limits": "Canonical integers, bounded rationals, exact dyadic finite floats, infinities, boolean, text, Unknown and one-level complex fixtures. The model tests panic class for incompatible operators and operands. Heap identity, signed zero for preserved inputs, payload promotions that round, and panic text are outside scope.",
+    "configurations": "Pinned same-package Go, compiled Lean and independent exact arithmetic oracle. 4,800 fixed plus 60,000 sampled rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.unaryOp_minInt",
+      "GoLean.Go.Constant.unaryOp_masked_zero",
+      "GoLean.Go.Constant.unaryOp_not_bool",
+      "GoLean.Go.Constant.unaryOp_negate_inf"
+    ],
+    "check": "difftest/go/constant/unary/check.go",
+    "review_sources": [
+      "lean/GoLean/Go/Constant/FractionParts.lean",
+      "difftest/go/constant/unary/testdata/unary_test.go"
+    ],
+    "control": "difftest/go/constant/unary/review/main.go",
+    "review": "coverage/packages/go/constant/UnaryOp.md"
+  },
+  "Make": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/Make.lean",
+    "model_symbol": "GoLean.Go.Constant.makeConstant",
+    "claim": "Constructs a constant for bool, string, int64 and supported big-number pointers. Canonicalizes numeric representations and signed zero, preserves supported backing identity, and returns Unknown for unsupported types and infinities.",
+    "limits": "Ordinary Go scalar inputs, raw strings, normalized nonnil rational inputs and bounded exact dyadic big.Float inputs. Direct Make also checks unsupported uint64, signed infinity, negative zero and runtime panic from typed nil big numbers. The fractional rounding model covers tested finite binary exponents around the 4096-bit component threshold within big.Float range.",
+    "configurations": "Pinned same-package Go, compiled Lean, dynamic representation and rational value oracle. 253 fixed, 120,000 generated ordinary rows and 768 additional seeded threshold rows at seeds 17, 2718 and 65537. More than 60,000 native direct makeRat calls.",
+    "theorems": [
+      "GoLean.Go.Constant.makeConstant_float_zero",
+      "GoLean.Go.Constant.makeConstant_int64",
+      "GoLean.Go.Constant.makeConstant_unsupported"
+    ],
+    "check": "difftest/go/constant/make/check.go",
+    "review_sources": [
+      "lean/GoLean/Go/Constant/FractionParts.lean",
+      "difftest/go/constant/make/testdata/make_test.go"
+    ],
+    "control": "difftest/go/constant/make/review/main.go",
+    "review": "coverage/packages/go/constant/Make.md"
+  },
+  "makeRat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/Make.lean",
+    "model_symbol": "GoLean.Go.Constant.makeRatConstant",
+    "claim": "Preserves a normalized rational and its pointer when both component bit lengths are below 4096. Otherwise returns a new 512-bit binary float rounded to nearest with ties to even.",
+    "limits": "Ordinary Go scalar inputs, raw strings, normalized nonnil rational inputs and bounded exact dyadic big.Float inputs. Direct Make also checks unsupported uint64, signed infinity, negative zero and runtime panic from typed nil big numbers. The fractional rounding model covers tested finite binary exponents around the 4096-bit component threshold within big.Float range.",
+    "configurations": "Pinned same-package Go, compiled Lean, dynamic representation and rational value oracle. 253 fixed, 120,000 generated ordinary rows and 768 additional seeded threshold rows at seeds 17, 2718 and 65537. More than 60,000 native direct makeRat calls.",
+    "theorems": [
+      "GoLean.Go.Constant.makeRatConstant_small"
+    ],
+    "check": "difftest/go/constant/make/check.go",
+    "review_sources": [
+      "lean/GoLean/Go/Constant/FractionParts.lean",
+      "difftest/go/constant/make/testdata/make_test.go"
+    ],
+    "control": "difftest/go/constant/make/review/main.go",
+    "review": "coverage/packages/go/constant/makeRat.md"
+  },
+  "ToFloat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/ToFloat.lean",
+    "model_symbol": "GoLean.Go.Constant.toFloatConstant",
+    "claim": "ToFloat converts compact and small-magnitude wide integers to exact rationals, and converts integers at or above the 4096-bit magnitude threshold to a 512-bit float with nearest-even rounding. It preserves existing rational and floating carriers. Complex values reduce to the real component only when the imaginary sign is zero. Unsupported inputs yield Unknown, and a failing imaginary sign check propagates its panic.",
+    "limits": "Initialized numeric carriers with representable exponents and finite acyclic complex values. Lean describes finite float payloads as canonical fraction terms and observes signed zero, infinities, precision, and whether the input backing pointer is retained. The model uses the shared exact nearest-even rounding helper and delegates complex sign to the sign model. Wrong-type panic formatting receives the rendered argument. Allocation layout, nil backing numeric pointers, and impractically large exponents are outside scope.",
+    "configurations": "Calls pinned go/constant.ToFloat directly in a same-package overlay. Independent Go oracle quantizes a wide integer to its nearest 512-significant-bit grid point using quotient and remainder. Cases include both signed boundaries, cutoff and midpoint neighbors, rounding with exponent carry, preserved rational and float objects, negative zero, infinities, nested complex values, Unknown, bool and nil. Checks 510 boundaries and 60,000 samples using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.toFloatConstant_small",
+      "GoLean.Go.Constant.toFloatConstant_wideSmall",
+      "GoLean.Go.Constant.toFloatConstant_preservesRat",
+      "GoLean.Go.Constant.toFloatConstant_preserves",
+      "GoLean.Go.Constant.toFloatConstant_complexZero",
+      "GoLean.Go.Constant.toFloatConstant_complexUnknown",
+      "GoLean.Go.Constant.toFloatConstant_wide"
+    ],
+    "check": "difftest/go/constant/to-float/check.go",
+    "control": "difftest/go/constant/to-float/review/main.go",
+    "review": "coverage/packages/go/constant/ToFloat.md",
+    "review_sources": [
+      "difftest/go/constant/to-float/testdata/float_test.go",
+      "difftest/go/constant/to-float/testdata/control_test.go",
+      "lean/GoLean/Go/Constant/Make.lean",
+      "lean/GoLean/Go/Constant/NumericSign.lean",
+      "lean/GoLean/Go/Constant/IntegerRender.lean"
+    ]
+  },
+  "ToInt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/ToInt.lean",
+    "model_symbol": "GoLean.Go.Constant.toIntConstant",
+    "claim": "ToInt preserves an integer carrier, converts an integral rational and accepts a float in the allowed binary exponent range if it is integral directly or becomes integral after rounding to 508 significant bits. It tries rounding toward zero before rounding away from zero. Complex inputs use the ToFloat result; unsupported inputs produce Unknown and a failing imaginary Sign check propagates its panic.",
+    "limits": "Initialized numeric carriers, canonical rational inputs, exact dyadic finite float terms and finite acyclic complex values. Models the float exponent test and directed rounding mathematically from exact fraction terms. The Go check observes exact integer contents, compact or wide carrier, and aliasing of the original wide integer or rational numerator. Wrong-type panic formatting receives the rendered argument. Allocation details, nil backing numeric pointers, and exponents outside representable big.Float ranges are outside scope.",
+    "configurations": "Invokes pinned go/constant.ToInt directly in a same-package overlay. An independent dyadic oracle checks the allowed exponent, discarded significant bits and integer divisibility using integer shifts and trailing zero counts. Exercises direct integers, signed zero, infinities, accepted/rejected exponent boundaries, exactly representable fractions, both directed rounding passes and their precedence, and nested complex inputs. Checks 558 boundaries and 60,000 samples with seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Go.Constant.toIntConstant_small",
+      "GoLean.Go.Constant.toIntConstant_wide",
+      "GoLean.Go.Constant.toIntConstant_nonintegerRat",
+      "GoLean.Go.Constant.toIntConstant_infinity",
+      "GoLean.Go.Constant.toIntConstant_complexUnknown",
+      "GoLean.Go.Constant.toIntConstant_roundsTowardZero",
+      "GoLean.Go.Constant.toIntConstant_roundsAwayFromZero",
+      "GoLean.Go.Constant.toIntConstant_exactFractionRemainsNonintegral",
+      "GoLean.Go.Constant.toIntConstant_prefersTowardZero"
+    ],
+    "check": "difftest/go/constant/to-int/check.go",
+    "control": "difftest/go/constant/to-int/review/main.go",
+    "review": "coverage/packages/go/constant/ToInt.md",
+    "review_sources": [
+      "difftest/go/constant/to-int/testdata/int_test.go",
+      "lean/GoLean/Go/Constant/ToFloat.lean",
+      "lean/GoLean/Go/Constant/FractionParts.lean"
+    ]
+  },
+  "BinaryOp": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Constant/BinaryOp.lean",
+    "model_symbol": "GoLean.Go.Constant.binaryOp",
+    "claim": "Matches compatible input carriers, evaluates the selected Boolean, string or numeric operation and returns the resulting carrier and value, or records a panic.",
+    "limits": "Initialized numeric carriers, positive canonical rational denominators, flat complex operands, bounded float exponents, and raw string bytes. Observes panic occurrence without its payload, and string contents without allocation or tree topology. NaN is not a big.Float carrier. Does not model arbitrary malformed or nested internal complex operands, pointer identity, or crossing big.Float exponent limits.",
+    "configurations": "Pinned Go same-package overlay calls BinaryOp directly. Checks 7,488 boundary combinations and 60,000 samples with seeds 17, 2718 and 65537. Compares result carrier and exact stored contents, including nested result components for flat complex inputs.",
+    "theorems": [
+      "GoLean.Go.Constant.binaryOp_forceQuo_min",
+      "GoLean.Go.Constant.binaryOp_unknown_integer",
+      "GoLean.Go.Constant.binaryOp_bool_and",
+      "GoLean.Go.Constant.binaryOp_text_add"
+    ],
+    "check": "difftest/go/constant/binary-op/check.go",
+    "review_sources": [
+      "difftest/go/constant/binary-op/testdata/binary_op_test.go",
+      "lean/GoLean/Go/Constant/ExactArithmetic.lean",
+      "lean/GoLean/Go/Constant/Match.lean",
+      "lean/GoLean/Math/Big/FloatArith.lean",
+      "lean/GoLean/Math/Big/FloatQuotient.lean",
+      "lean/GoLean/Math/Big/IntBitwise.lean"
+    ],
+    "control": "difftest/go/constant/binary-op/review/main.go",
+    "review": "coverage/packages/go/constant/BinaryOp.md"
   }
 }

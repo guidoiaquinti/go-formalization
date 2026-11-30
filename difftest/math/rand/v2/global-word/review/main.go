@@ -30,7 +30,7 @@ func main() {
 	}
 	cases = append(cases, fixture{Mode: 1}, fixture{Mode: 2})
 	var wire bytes.Buffer
-	var rejects [4]int
+	var rejects [8]int
 	for i := range cases {
 		c := &cases[i]
 		fmt.Fprintf(&wire, "%d %d %d\n", strconv.IntSize, c.Mode, c.Word)
@@ -51,14 +51,17 @@ func main() {
 				c.Want += fmt.Sprintf("|ok:%d:1", v)
 			}
 			c.Want = strings.TrimPrefix(c.Want, "|")
-			for j, alternative := range [4]uint64{extract(w, 0, 32), extract(w, 0, 31), extract(w, 11, 53), extract(w, 40, 24)} {
-				if vals[[4]int{1, 3, 6, 7}[j]] != alternative {
+			for j, alternative := range [8]uint64{
+				extract(w, 0, 32), extract(w, 0, 31), extract(w, 11, 53), extract(w, 40, 24),
+				w, extract(w, 0, 63), extract(w, 0, strconv.IntSize), extract(w, 0, 16),
+			} {
+				if vals[[8]int{1, 3, 6, 7, 0, 2, 4, 5}[j]] != alternative {
 					rejects[j]++
 				}
 			}
 		}
 	}
-	if rejects != [4]int{64, 62, 64, 32} {
+	if rejects != [8]int{64, 62, 64, 32, 2, 2, 2, strconv.IntSize - 15} {
 		log.Fatalf("unexpected interval mutant counts %v", rejects)
 	}
 	for i, got := range check.LeanRows("godiff-rand-v2-global-word", len(cases), &wire) {

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"slices"
 	"strings"
 
 	"github.com/guidoiaquinti/go-formalization/difftest/internal/check"
@@ -60,6 +61,16 @@ func main() {
 		panic("unexpected row count")
 	}
 	for i, c := range cases {
+		if i == 2 {
+			inclusive := slices.Clone(c.Backing)
+			slices.Reverse(inclusive[c.A : c.B+1])
+			mutant := "slice:" + strings.ReplaceAll(strings.Trim(fmt.Sprint(inclusive), "[]"), " ", ",")
+			ordered, comparator, _ := strings.Cut(rows[i], "|")
+			if mutant == ordered || mutant == comparator {
+				panic("inclusive-end reverse survived in an ordered or comparator result")
+			}
+			fmt.Printf("Rejected inclusive-end reversal with backing %v\n", inclusive)
+		}
 		if rows[i] != c.Want+"|"+c.Want {
 			panic(fmt.Sprintf("fixture %d got %q", i, rows[i]))
 		}

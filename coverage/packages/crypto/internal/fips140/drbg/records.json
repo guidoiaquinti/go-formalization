@@ -1,0 +1,17 @@
+{
+  "IsDefaultReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Fips140/Status.lean",
+    "model_symbol": "GoLean.Crypto.Fips140.Status.isDefaultReader",
+    "claim": "Reports whether a reader carries the module’s default-reader marker.",
+    "limits": "The standard randomness reader, an interface wrapper, typed-nil plain reader, plain reader and nil interface.",
+    "configurations": "Pinned Go darwin/arm64 isolated startup processes and compiled Lean agree on 600 cases spanning five settings, 12 hash types or identity variants, five reader variants and two integrity states. No random seed applies.",
+    "theorems": [
+      "GoLean.Crypto.Fips140.Status.isDefaultReader_marker"
+    ],
+    "check": "difftest/crypto/fips140/status/check.go",
+    "review_sources": [
+      "difftest/crypto/fips140/status/testdata/status_test.go"
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "ConstantTimeCompare": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/SubtleSlices.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.SubtleSlices.constantTimeCompare",
+    "claim": "Returns one exactly when the two slice byte sequences are equal. Different lengths return zero.",
+    "limits": "Models visible bytes including nil and empty inputs. Timing behavior is outside scope.",
+    "configurations": "Direct public Go calls and native same-package Go overlay, compiled Lean, and independent equality and forward-overlap oracles. 63,138 rows including 3,138 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.SubtleSlices.constantTimeCompare_equal"
+    ],
+    "check": "difftest/crypto/subtle/slices/check.go"
+  },
+  "ConstantTimeCopy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/SubtleSlices.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.SubtleSlices.constantTimeCopy",
+    "claim": "Copies forward for selector one, preserves memory for selector zero, and panics on unequal lengths before mutating.",
+    "limits": "Covers selectors zero and one and overlapping or disjoint views. Timing behavior and undefined selectors are outside scope.",
+    "configurations": "Direct public Go calls and native same-package Go overlay, compiled Lean, and independent equality and forward-overlap oracles. 63,138 rows including 3,138 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.SubtleSlices.constantTimeCopy_forwardOverlap",
+      "GoLean.Crypto.Internal.Fips140.SubtleSlices.constantTimeCopy_mismatch"
+    ],
+    "check": "difftest/crypto/subtle/slices/check.go"
+  },
+  "ConstantTimeLessOrEqBytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/LessOrEqBytes.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.constantTimeLessOrEqBytes",
+    "claim": "Returns one for lexicographic less-or-equal comparisons of equal-length byte slices, and zero for unequal lengths.",
+    "limits": "Uses a big-endian 64-bit borrow chain. The proof covers the one-byte case, while the comparison includes multiple chunks and short prefixes. Timing behavior is outside scope.",
+    "configurations": "Direct Go test overlay compiled both with and without intrinsics, compiled Lean, and bytes.Compare oracle. 127,825 rows including 67,825 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.constantTimeLessOrEqBytes_one"
+    ],
+    "check": "difftest/crypto/internal/fips140/subtle/less-or-eq-bytes/check.go",
+    "source_fallback": true
+  },
+  "XORBytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/XorBytes.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.XorBytes.xorBytes",
+    "claim": "Writes the XOR of the active input bytes, permits exact aliases, and preserves memory on a short destination or invalid overlap. The short-destination panic takes precedence.",
+    "limits": "Models the architecture-specific kernel as bytewise XOR. Tests public and internal wrappers with live Go slice views and checks the entire backing storage. Kernel instruction sequences and timing are outside scope.",
+    "configurations": "Direct native Go public call and in-package overlay, compiled Lean, and independent interval and byte-XOR checks. 87,110 rows including 27,110 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.XorBytes.xorBytes_empty",
+      "GoLean.Crypto.Internal.Fips140.XorBytes.xorBytes_short",
+      "GoLean.Crypto.Internal.Fips140.XorBytes.xorBytes_sameByte"
+    ],
+    "check": "difftest/crypto/subtle/xor-bytes/check.go"
+  },
+  "xorBytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/XorKernel.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.XorKernel.xorBytes",
+    "claim": "Writes the requested XOR bytes to the destination and preserves all other backing storage.",
+    "limits": "Valid active windows, including exact destination aliases, read-only source overlap, and disjoint destinations. Checks every count 0 through 272 in six overlap modes, with alignment variation. Timing, instruction-level equivalence and partial destination overlap are outside the model.",
+    "configurations": "Pinned Go darwin/arm64 direct assembly entry call, compiled Lean and independent byte XOR agree on 61,638 cases, including 1,638 boundaries and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.XorKernel.xorBytes_empty",
+      "GoLean.Crypto.Internal.Fips140.XorKernel.xorBytes_alias"
+    ],
+    "check": "difftest/crypto/internal/fips140/subtle/xor-kernel/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/subtle/xor-kernel/testdata/xor_kernel_test.go"
+    ]
+  }
+}

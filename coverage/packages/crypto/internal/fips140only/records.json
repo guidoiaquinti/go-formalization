@@ -1,0 +1,47 @@
+{
+  "Enforced": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Fips140/Status.lean",
+    "model_symbol": "GoLean.Crypto.Fips140.Status.onlyEnforced",
+    "claim": "Forwards the strict enforcement mode from the public module status.",
+    "limits": "All five startup values outside temporary exemptions.",
+    "configurations": "Pinned Go darwin/arm64 isolated startup processes and compiled Lean agree on 600 cases spanning five settings, 12 hash types or identity variants, five reader variants and two integrity states. No random seed applies.",
+    "theorems": [
+      "GoLean.Crypto.Fips140.Status.onlyEnforced_off"
+    ],
+    "check": "difftest/crypto/fips140/status/check.go",
+    "review_sources": [
+      "difftest/crypto/fips140/status/testdata/status_test.go"
+    ]
+  },
+  "ApprovedHash": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Fips140/Status.lean",
+    "model_symbol": "GoLean.Crypto.Fips140.Status.approvedHash",
+    "claim": "Recognizes the module’s SHA-256, SHA-512 and SHA-3 digest types.",
+    "limits": "Live and typed-nil instances of the approved classes, alternate algorithms, nil interface and digest wrappers.",
+    "configurations": "Pinned Go darwin/arm64 isolated startup processes and compiled Lean agree on 600 cases spanning five settings, 12 hash types or identity variants, five reader variants and two integrity states. No random seed applies.",
+    "theorems": [
+      "GoLean.Crypto.Fips140.Status.approvedHash_sha3"
+    ],
+    "check": "difftest/crypto/fips140/status/check.go",
+    "review_sources": [
+      "difftest/crypto/fips140/status/testdata/status_test.go"
+    ]
+  },
+  "ApprovedRandomReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Fips140/Status.lean",
+    "model_symbol": "GoLean.Crypto.Fips140.Status.approvedRandomReader",
+    "claim": "Recognizes the standard randomness reader through its module marker.",
+    "limits": "Pinned latest source and five representative reader classes. Observes classification without reading randomness.",
+    "configurations": "Pinned Go darwin/arm64 isolated startup processes and compiled Lean agree on 600 cases spanning five settings, 12 hash types or identity variants, five reader variants and two integrity states. No random seed applies.",
+    "theorems": [
+      "GoLean.Crypto.Fips140.Status.approvedRandomReader_marker"
+    ],
+    "check": "difftest/crypto/fips140/status/check.go",
+    "review_sources": [
+      "difftest/crypto/fips140/status/testdata/status_test.go"
+    ]
+  }
+}

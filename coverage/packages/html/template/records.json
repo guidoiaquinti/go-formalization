@@ -1,0 +1,2084 @@
+{
+  "Template.Name": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Name.lean",
+    "model_symbol": "GoLean.Html.Template.templateName",
+    "claim": "Returns the stored template name byte-for-byte, including the empty name. A nil receiver or missing underlying text template panics.",
+    "limits": "Projects receivers to the underlying template pointer and stored name. Models panic occurrence at nil dereferences. The differential check uses newly constructed receivers, a zero value, and nil. It exhausts single-byte names and samples longer names up to 64 bytes.",
+    "configurations": "Direct pinned html/template call, compiled Lean, and constructor-input or panic oracle. 60,265 rows including 20,000 names per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.templateName_preserves_bytes",
+      "GoLean.Html.Template.templateName_nil",
+      "GoLean.Html.Template.templateName_missing_text"
+    ],
+    "check": "difftest/html/template/name/check.go"
+  },
+  "HTMLEscape": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/HtmlEscape.lean",
+    "model_symbol": "GoLean.Html.Template.htmlEscapeWrites",
+    "claim": "Emits literal spans and entity replacements as ordered Write calls, including empty spans. Continues when Write returns an error.",
+    "limits": "Checks nonmutating writers returning success or errors. Panicking or input-mutating writers and slice alias identity are outside scope.",
+    "configurations": "Direct pinned Go calls, compiled Lean, and separate string-replacement and write-trace oracles. 125,548 inputs including all two-byte strings and 20,000 generated inputs per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.htmlEscapeWrites_empty",
+      "GoLean.Html.Template.htmlEscapeWrites_special"
+    ],
+    "check": "difftest/html/template/html-escape/check.go"
+  },
+  "HTMLEscapeString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/HtmlEscape.lean",
+    "model_symbol": "GoLean.Html.Template.htmlEscapeString",
+    "claim": "Replaces NUL, both quotes, ampersand and angle brackets with their pinned encodings. Preserves every other byte.",
+    "limits": "Checks bytes including malformed UTF-8. String allocation and backing storage identity are outside scope.",
+    "configurations": "Direct pinned Go calls, compiled Lean, and separate string-replacement and write-trace oracles. 125,548 inputs including all two-byte strings and 20,000 generated inputs per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.htmlEscapeString_bytes"
+    ],
+    "check": "difftest/html/template/html-escape/check.go"
+  },
+  "JSEscape": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/JSEscape.lean",
+    "model_symbol": "GoLean.Html.Template.jsEscapeWrites",
+    "claim": "Writes escaped JavaScript text in source order, including empty literal spans and the three writes used by an ASCII control escape. Writer errors do not stop later writes.",
+    "limits": "Tests nonmutating writers returning success or errors. Panicking writers, input mutation, and backing-array identity are outside scope.",
+    "configurations": "Direct native Go calls, compiled Lean, and a rune and write-trace oracle. 125,548 inputs including all two-byte strings and 20,000 cases per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.jsEscapeWrites_null"
+    ],
+    "check": "difftest/html/template/html-escape/check.go"
+  },
+  "JSEscapeString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/JSEscape.lean",
+    "model_symbol": "GoLean.Html.Template.jsEscapeString",
+    "claim": "Escapes JavaScript-special ASCII and nonprinting Unicode, and preserves the raw bytes of printable or malformed UTF-8 consumed by the pinned decoder.",
+    "limits": "Models returned bytes. String backing storage and allocation are outside scope.",
+    "configurations": "Direct native Go calls, compiled Lean, and a rune and write-trace oracle. 125,548 inputs including all two-byte strings and 20,000 cases per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.jsEscapeString_clean"
+    ],
+    "check": "difftest/html/template/html-escape/check.go"
+  },
+  "HTMLEscaper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Escapers.lean",
+    "model_symbol": "GoLean.Html.Template.Escapers.htmlEscaper",
+    "claim": "Formats the supported variadic argument types before HTML text escaping. The Go comparison checks caller-visible argument normalization and Stringer call order, including a formatting panic.",
+    "limits": "Covers string, int64, bool, nil interface, string pointers, and the recorded Stringer fixtures. Other reflect or formatter behaviors are outside scope. Escaping reuses the registered or shared text models.",
+    "configurations": "Public Go calls, compiled Lean, and an independent argument formatter feeding the established Go escaping functions. 61,111 cases including 1,111 exhaustive short argument combinations and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.Escapers.htmlEscaper_textPointer"
+    ],
+    "check": "difftest/html/template/variadic-escapers/check.go"
+  },
+  "JSEscaper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Escapers.lean",
+    "model_symbol": "GoLean.Html.Template.Escapers.jsEscaper",
+    "claim": "Formats the supported variadic argument types before JavaScript text escaping. The Go comparison checks caller-visible argument normalization and Stringer call order, including a formatting panic.",
+    "limits": "Covers string, int64, bool, nil interface, string pointers, and the recorded Stringer fixtures. Other reflect or formatter behaviors are outside scope. Escaping reuses the registered or shared text models.",
+    "configurations": "Public Go calls, compiled Lean, and an independent argument formatter feeding the established Go escaping functions. 61,111 cases including 1,111 exhaustive short argument combinations and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.Escapers.jsEscaper_adjacentText"
+    ],
+    "check": "difftest/html/template/variadic-escapers/check.go"
+  },
+  "URLQueryEscaper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Escapers.lean",
+    "model_symbol": "GoLean.Html.Template.Escapers.urlQueryEscaper",
+    "claim": "Formats the supported variadic argument types before URL query escaping. The Go comparison checks caller-visible argument normalization and Stringer call order, including a formatting panic.",
+    "limits": "Covers string, int64, bool, nil interface, string pointers, and the recorded Stringer fixtures. Other reflect or formatter behaviors are outside scope. Escaping reuses the registered or shared text models.",
+    "configurations": "Public Go calls, compiled Lean, and an independent argument formatter feeding the established Go escaping functions. 61,111 cases including 1,111 exhaustive short argument combinations and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.Escapers.urlQueryEscaper_missing"
+    ],
+    "check": "difftest/html/template/variadic-escapers/check.go"
+  },
+  "isJSIdentPart": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/JSContext.lean",
+    "model_symbol": "GoLean.Html.Template.JSContext.isJSIdentPart",
+    "claim": "Recognizes ASCII letters, digits, dollar, and underscore. Rejects non-ASCII runes.",
+    "limits": "Exercises the pinned lexical heuristics and byte-valued context tags. The MIME model retains Unicode case mappings that can affect ASCII name membership. The Go check verifies the full non-ASCII-to-ASCII lowercase mapping set.",
+    "configurations": "Private Go declarations through a same-package overlay and compiled Lean, checked with byte, regexp, and name-table oracles. 67,662 rows including 7,662 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.JSContext.isJSIdentPart_nonASCII"
+    ],
+    "check": "difftest/html/template/js-context/check.go"
+  },
+  "nextJSCtx": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/JSContext.lean",
+    "model_symbol": "GoLean.Html.Template.JSContext.nextJSCtx",
+    "claim": "Preserves the previous context for an empty trimmed suffix. Classifies the final punctuator or keyword using the pinned regexp-versus-division heuristic.",
+    "limits": "Exercises the pinned lexical heuristics and byte-valued context tags. The MIME model retains Unicode case mappings that can affect ASCII name membership. The Go check verifies the full non-ASCII-to-ASCII lowercase mapping set.",
+    "configurations": "Private Go declarations through a same-package overlay and compiled Lean, checked with byte, regexp, and name-table oracles. 67,662 rows including 7,662 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.JSContext.nextJSCtx_empty",
+      "GoLean.Html.Template.JSContext.nextJSCtx_plusPair"
+    ],
+    "check": "difftest/html/template/js-context/check.go"
+  },
+  "isJSType": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/JSContext.lean",
+    "model_symbol": "GoLean.Html.Template.JSContext.isJSType",
+    "claim": "Classifies the listed JavaScript and related MIME names after removing parameters, lowercasing, and trimming spaces.",
+    "limits": "Exercises the pinned lexical heuristics and byte-valued context tags. The MIME model retains Unicode case mappings that can affect ASCII name membership. The Go check verifies the full non-ASCII-to-ASCII lowercase mapping set.",
+    "configurations": "Private Go declarations through a same-package overlay and compiled Lean, checked with byte, regexp, and name-table oracles. 67,662 rows including 7,662 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.JSContext.isJSType_parameterOnly"
+    ],
+    "check": "difftest/html/template/js-context/check.go"
+  },
+  "jsCtx.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/JSContext.lean",
+    "model_symbol": "GoLean.Html.Template.JSContext.jsCtxString",
+    "claim": "Returns the generated spelling for the three named contexts and formats every other byte as jsCtx(n).",
+    "limits": "Exercises the pinned lexical heuristics and byte-valued context tags. The MIME model retains Unicode case mappings that can affect ASCII name membership. The Go check verifies the full non-ASCII-to-ASCII lowercase mapping set.",
+    "configurations": "Private Go declarations through a same-package overlay and compiled Lean, checked with byte, regexp, and name-table oracles. 67,662 rows including 7,662 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.JSContext.jsCtxString_unknown"
+    ],
+    "check": "difftest/html/template/js-context/check.go"
+  },
+  "isCSSNmchar": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/CSSLexical.lean",
+    "model_symbol": "GoLean.Html.Template.CSSLexical.isCSSNmchar",
+    "claim": "Classifies identifier-part runes by the pinned ASCII and Unicode ranges, excluding surrogate code points.",
+    "limits": "Uses raw UTF-8 bytes and the pinned CSS lexical rules. Keyword arguments are lowercase ASCII. Checks decodeCSS backing reuse through Go slice identity. CSS grammar and context-level filtering are outside scope.",
+    "configurations": "Private same-package overlay and compiled Lean with independent regexp, Unicode, and escape oracles. 62,784 rows including 2,784 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.CSSLexical.isCSSNmchar_surrogate"
+    ],
+    "check": "difftest/html/template/css-lexical/check.go"
+  },
+  "endsWithCSSKeyword": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/CSSLexical.lean",
+    "model_symbol": "GoLean.Html.Template.CSSLexical.endsWithCSSKeyword",
+    "claim": "Matches lowercase ASCII CSS keyword suffixes after ASCII case folding and rejects a preceding identifier rune.",
+    "limits": "Uses raw UTF-8 bytes and the pinned CSS lexical rules. Keyword arguments are lowercase ASCII. Checks decodeCSS backing reuse through Go slice identity. CSS grammar and context-level filtering are outside scope.",
+    "configurations": "Private same-package overlay and compiled Lean with independent regexp, Unicode, and escape oracles. 62,784 rows including 2,784 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.CSSLexical.endsWithCSSKeyword_tooShort"
+    ],
+    "check": "difftest/html/template/css-lexical/check.go"
+  },
+  "decodeCSS": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/CSSLexical.lean",
+    "model_symbol": "GoLean.Html.Template.CSSLexical.decodeCSS",
+    "claim": "Decodes hexadecimal and escaped-rune sequences, consumes one optional CSS whitespace sequence, drops a lone trailing backslash, and reuses storage only for unchanged input without escapes.",
+    "limits": "Uses raw UTF-8 bytes and the pinned CSS lexical rules. Keyword arguments are lowercase ASCII. Checks decodeCSS backing reuse through Go slice identity. CSS grammar and context-level filtering are outside scope.",
+    "configurations": "Private same-package overlay and compiled Lean with independent regexp, Unicode, and escape oracles. 62,784 rows including 2,784 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.CSSLexical.decodeCSS_unchanged"
+    ],
+    "check": "difftest/html/template/css-lexical/check.go"
+  },
+  "isHex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/CSSLexical.lean",
+    "model_symbol": "GoLean.Html.Template.CSSLexical.isHex",
+    "claim": "Recognizes exactly the ASCII hexadecimal digits.",
+    "limits": "Uses raw UTF-8 bytes and the pinned CSS lexical rules. Keyword arguments are lowercase ASCII. Checks decodeCSS backing reuse through Go slice identity. CSS grammar and context-level filtering are outside scope.",
+    "configurations": "Private same-package overlay and compiled Lean with independent regexp, Unicode, and escape oracles. 62,784 rows including 2,784 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.CSSLexical.isHex_byte"
+    ],
+    "check": "difftest/html/template/css-lexical/check.go"
+  },
+  "hexDecode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/CSSLexical.lean",
+    "model_symbol": "GoLean.Html.Template.CSSLexical.hexDecode",
+    "claim": "Decodes hexadecimal digits into a signed 32-bit rune, retaining the low word for long inputs. Invalid digits panic.",
+    "limits": "Uses raw UTF-8 bytes and the pinned CSS lexical rules. Keyword arguments are lowercase ASCII. Checks decodeCSS backing reuse through Go slice identity. CSS grammar and context-level filtering are outside scope.",
+    "configurations": "Private same-package overlay and compiled Lean with independent regexp, Unicode, and escape oracles. 62,784 rows including 2,784 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.CSSLexical.hexDecode_allOnes"
+    ],
+    "check": "difftest/html/template/css-lexical/check.go"
+  },
+  "skipCSSSpace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/CSSLexical.lean",
+    "model_symbol": "GoLean.Html.Template.CSSLexical.skipCSSSpace",
+    "claim": "Skips one CSS whitespace unit, treating a CRLF pair as one unit.",
+    "limits": "Uses raw UTF-8 bytes and the pinned CSS lexical rules. Keyword arguments are lowercase ASCII. Checks decodeCSS backing reuse through Go slice identity. CSS grammar and context-level filtering are outside scope.",
+    "configurations": "Private same-package overlay and compiled Lean with independent regexp, Unicode, and escape oracles. 62,784 rows including 2,784 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.CSSLexical.skipCSSSpace_crlf"
+    ],
+    "check": "difftest/html/template/css-lexical/check.go"
+  },
+  "isCSSSpace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/CSSLexical.lean",
+    "model_symbol": "GoLean.Html.Template.CSSLexical.isCSSSpace",
+    "claim": "Reports whether a byte is one of the five CSS whitespace bytes.",
+    "limits": "Uses raw UTF-8 bytes and the pinned CSS lexical rules. Keyword arguments are lowercase ASCII. Checks decodeCSS backing reuse through Go slice identity. CSS grammar and context-level filtering are outside scope.",
+    "configurations": "Private same-package overlay and compiled Lean with independent regexp, Unicode, and escape oracles. 62,784 rows including 2,784 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.CSSLexical.isCSSSpace_verticalTab"
+    ],
+    "check": "difftest/html/template/css-lexical/check.go"
+  },
+  "attr.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ContextMetadata.lean",
+    "model_symbol": "GoLean.Html.Template.ContextMetadata.attrString",
+    "claim": "Returns the pinned attribute label or the generated attr(n) fallback for unknown bytes.",
+    "limits": "Exhausts every byte-valued enum. Context fixtures project error display and node identities, use native signed depth entries, and test both nil and empty depth slices. Parsing transitions and arbitrary error formatting are outside scope.",
+    "configurations": "Private Go declarations through a same-package overlay, compiled Lean, and independent enum, name and field oracles. 63,073 rows including 3,073 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ContextMetadata.attrString_unknown"
+    ],
+    "check": "difftest/html/template/context-metadata/check.go"
+  },
+  "delim.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ContextMetadata.lean",
+    "model_symbol": "GoLean.Html.Template.ContextMetadata.delimString",
+    "claim": "Returns the pinned delimiter label or the generated delim(n) fallback for unknown bytes.",
+    "limits": "Exhausts every byte-valued enum. Context fixtures project error display and node identities, use native signed depth entries, and test both nil and empty depth slices. Parsing transitions and arbitrary error formatting are outside scope.",
+    "configurations": "Private Go declarations through a same-package overlay, compiled Lean, and independent enum, name and field oracles. 63,073 rows including 3,073 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ContextMetadata.delimString_unknown"
+    ],
+    "check": "difftest/html/template/context-metadata/check.go"
+  },
+  "element.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ContextMetadata.lean",
+    "model_symbol": "GoLean.Html.Template.ContextMetadata.elementString",
+    "claim": "Returns the pinned element label or the generated element(n) fallback for unknown bytes.",
+    "limits": "Exhausts every byte-valued enum. Context fixtures project error display and node identities, use native signed depth entries, and test both nil and empty depth slices. Parsing transitions and arbitrary error formatting are outside scope.",
+    "configurations": "Private Go declarations through a same-package overlay, compiled Lean, and independent enum, name and field oracles. 63,073 rows including 3,073 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ContextMetadata.elementString_unknown"
+    ],
+    "check": "difftest/html/template/context-metadata/check.go"
+  },
+  "urlPart.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ContextMetadata.lean",
+    "model_symbol": "GoLean.Html.Template.ContextMetadata.urlPartString",
+    "claim": "Returns the pinned URL part label or the generated urlPart(n) fallback for unknown bytes.",
+    "limits": "Exhausts every byte-valued enum. Context fixtures project error display and node identities, use native signed depth entries, and test both nil and empty depth slices. Parsing transitions and arbitrary error formatting are outside scope.",
+    "configurations": "Private Go declarations through a same-package overlay, compiled Lean, and independent enum, name and field oracles. 63,073 rows including 3,073 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ContextMetadata.urlPartString_unknown"
+    ],
+    "check": "difftest/html/template/context-metadata/check.go"
+  },
+  "state.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ContextMetadata.lean",
+    "model_symbol": "GoLean.Html.Template.ContextMetadata.stateString",
+    "claim": "Returns the pinned parser state label or the generated state(n) fallback for unknown bytes.",
+    "limits": "Exhausts every byte-valued enum. Context fixtures project error display and node identities, use native signed depth entries, and test both nil and empty depth slices. Parsing transitions and arbitrary error formatting are outside scope.",
+    "configurations": "Private Go declarations through a same-package overlay, compiled Lean, and independent enum, name and field oracles. 63,073 rows including 3,073 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ContextMetadata.stateString_unknown"
+    ],
+    "check": "difftest/html/template/context-metadata/check.go"
+  },
+  "context.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ContextMetadata.lean",
+    "model_symbol": "GoLean.Html.Template.ContextMetadata.contextString",
+    "claim": "Formats the parser state and metadata in field order, distinguishing a nil error from a present formatted error.",
+    "limits": "Exhausts every byte-valued enum. Context fixtures project error display and node identities, use native signed depth entries, and test both nil and empty depth slices. Parsing transitions and arbitrary error formatting are outside scope.",
+    "configurations": "Private Go declarations through a same-package overlay, compiled Lean, and independent enum, name and field oracles. 63,073 rows including 3,073 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ContextMetadata.contextString_zero"
+    ],
+    "check": "difftest/html/template/context-metadata/check.go"
+  },
+  "context.eq": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ContextMetadata.lean",
+    "model_symbol": "GoLean.Html.Template.ContextMetadata.contextEq",
+    "claim": "Compares lexical metadata, brace-depth contents and error identity. Treats nil and empty depth slices equally and ignores the parse node.",
+    "limits": "Exhausts every byte-valued enum. Context fixtures project error display and node identities, use native signed depth entries, and test both nil and empty depth slices. Parsing transitions and arbitrary error formatting are outside scope.",
+    "configurations": "Private Go declarations through a same-package overlay, compiled Lean, and independent enum, name and field oracles. 63,073 rows including 3,073 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ContextMetadata.contextEq_nilDepth"
+    ],
+    "check": "difftest/html/template/context-metadata/check.go"
+  },
+  "context.mangle": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ContextMetadata.lean",
+    "model_symbol": "GoLean.Html.Template.ContextMetadata.contextMangle",
+    "claim": "Leaves the name unchanged in text state. In other states it appends named nondefault lexical fields, including a nonnil brace-depth slice.",
+    "limits": "Exhausts every byte-valued enum. Context fixtures project error display and node identities, use native signed depth entries, and test both nil and empty depth slices. Parsing transitions and arbitrary error formatting are outside scope.",
+    "configurations": "Private Go declarations through a same-package overlay, compiled Lean, and independent enum, name and field oracles. 63,073 rows including 3,073 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ContextMetadata.contextMangle_text"
+    ],
+    "check": "difftest/html/template/context-metadata/check.go"
+  },
+  "context.clone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ContextMetadata.lean",
+    "model_symbol": "GoLean.Html.Template.ContextMetadata.contextClone",
+    "claim": "Preserves context field values and pointer identities, while giving nonempty brace depths independent storage.",
+    "limits": "Exhausts every byte-valued enum. Context fixtures project error display and node identities, use native signed depth entries, and test both nil and empty depth slices. Parsing transitions and arbitrary error formatting are outside scope.",
+    "configurations": "Private Go declarations through a same-package overlay, compiled Lean, and independent enum, name and field oracles. 63,073 rows including 3,073 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ContextMetadata.contextClone_preserves"
+    ],
+    "check": "difftest/html/template/context-metadata/check.go"
+  },
+  "isComment": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ContextMetadata.lean",
+    "model_symbol": "GoLean.Html.Template.ContextMetadata.isComment",
+    "claim": "Classifies the named HTML, JavaScript and CSS comment states.",
+    "limits": "Exhausts every byte-valued enum. Context fixtures project error display and node identities, use native signed depth entries, and test both nil and empty depth slices. Parsing transitions and arbitrary error formatting are outside scope.",
+    "configurations": "Private Go declarations through a same-package overlay, compiled Lean, and independent enum, name and field oracles. 63,073 rows including 3,073 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ContextMetadata.isComment_jsComment"
+    ],
+    "check": "difftest/html/template/context-metadata/check.go"
+  },
+  "isInTag": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ContextMetadata.lean",
+    "model_symbol": "GoLean.Html.Template.ContextMetadata.isInTag",
+    "claim": "Classifies the named states that occur wholly inside a tag.",
+    "limits": "Exhausts every byte-valued enum. Context fixtures project error display and node identities, use native signed depth entries, and test both nil and empty depth slices. Parsing transitions and arbitrary error formatting are outside scope.",
+    "configurations": "Private Go declarations through a same-package overlay, compiled Lean, and independent enum, name and field oracles. 63,073 rows including 3,073 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ContextMetadata.isInTag_attrOnly"
+    ],
+    "check": "difftest/html/template/context-metadata/check.go"
+  },
+  "isInScriptLiteral": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ContextMetadata.lean",
+    "model_symbol": "GoLean.Html.Template.ContextMetadata.isInScriptLiteral",
+    "claim": "Classifies the JavaScript string, template literal and regexp states.",
+    "limits": "Exhausts every byte-valued enum. Context fixtures project error display and node identities, use native signed depth entries, and test both nil and empty depth slices. Parsing transitions and arbitrary error formatting are outside scope.",
+    "configurations": "Private Go declarations through a same-package overlay, compiled Lean, and independent enum, name and field oracles. 63,073 rows including 3,073 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ContextMetadata.isInScriptLiteral_regex"
+    ],
+    "check": "difftest/html/template/context-metadata/check.go"
+  },
+  "isSafeURL": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/URLProcessing.lean",
+    "model_symbol": "GoLean.Html.Template.URLProcessing.isSafeURL",
+    "claim": "Checks the pinned scheme allowlist under Unicode simple case folding. A value without a scheme or with a slash before the first colon is treated as relative.",
+    "limits": "Exercises single plain strings and typed URL values, plus raw byte builder prefixes. Variadic formatting and builder allocation are outside scope. The Go harness checks every non-ASCII simple-fold orbit into ASCII.",
+    "configurations": "Private Go functions through a same-package overlay, compiled Lean, and independent byte and allowlist oracles. 63,176 rows including 3,176 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.URLProcessing.isSafeURL_https"
+    ],
+    "check": "difftest/html/template/url-processing/check.go"
+  },
+  "processURLOnto": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/URLProcessing.lean",
+    "model_symbol": "GoLean.Html.Template.URLProcessing.processURLOnto",
+    "claim": "Appends the normalization or escaping result to the builder prefix and reports whether bytes changed. A nil builder panics.",
+    "limits": "Exercises single plain strings and typed URL values, plus raw byte builder prefixes. Variadic formatting and builder allocation are outside scope. The Go harness checks every non-ASCII simple-fold orbit into ASCII.",
+    "configurations": "Private Go functions through a same-package overlay, compiled Lean, and independent byte and allowlist oracles. 63,176 rows including 3,176 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.URLProcessing.processURLOnto_nil",
+      "GoLean.Html.Template.URLProcessing.processURLOnto_prefix"
+    ],
+    "check": "difftest/html/template/url-processing/check.go"
+  },
+  "urlFilter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/URLProcessing.lean",
+    "model_symbol": "GoLean.Html.Template.URLProcessing.urlFilter",
+    "claim": "Preserves typed URL arguments and allowed plain inputs. Rejects other plain schemes with the pinned failsafe.",
+    "limits": "Exercises single plain strings and typed URL values, plus raw byte builder prefixes. Variadic formatting and builder allocation are outside scope. The Go harness checks every non-ASCII simple-fold orbit into ASCII.",
+    "configurations": "Private Go functions through a same-package overlay, compiled Lean, and independent byte and allowlist oracles. 63,176 rows including 3,176 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.URLProcessing.urlFilter_trusted"
+    ],
+    "check": "difftest/html/template/url-processing/check.go"
+  },
+  "urlEscaper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/URLProcessing.lean",
+    "model_symbol": "GoLean.Html.Template.URLProcessing.urlEscaper",
+    "claim": "Escapes plain URL arguments and normalizes typed URL arguments, including preserving valid percent escapes in the typed path.",
+    "limits": "Exercises single plain strings and typed URL values, plus raw byte builder prefixes. Variadic formatting and builder allocation are outside scope. The Go harness checks every non-ASCII simple-fold orbit into ASCII.",
+    "configurations": "Private Go functions through a same-package overlay, compiled Lean, and independent byte and allowlist oracles. 63,176 rows including 3,176 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.URLProcessing.urlEscaper_trusted"
+    ],
+    "check": "difftest/html/template/url-processing/check.go"
+  },
+  "urlNormalizer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/URLProcessing.lean",
+    "model_symbol": "GoLean.Html.Template.URLProcessing.urlNormalizer",
+    "claim": "Preserves valid percent escapes and allowed URL punctuation while percent-encoding the remaining bytes.",
+    "limits": "Exercises single plain strings and typed URL values, plus raw byte builder prefixes. Variadic formatting and builder allocation are outside scope. The Go harness checks every non-ASCII simple-fold orbit into ASCII.",
+    "configurations": "Private Go functions through a same-package overlay, compiled Lean, and independent byte and allowlist oracles. 63,176 rows including 3,176 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.URLProcessing.urlNormalizer_percent"
+    ],
+    "check": "difftest/html/template/url-processing/check.go"
+  },
+  "urlProcessor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/URLProcessing.lean",
+    "model_symbol": "GoLean.Html.Template.URLProcessing.urlProcessor",
+    "claim": "Selects the requested byte processing mode, forcing normalization for typed URL inputs.",
+    "limits": "Exercises single plain strings and typed URL values, plus raw byte builder prefixes. Variadic formatting and builder allocation are outside scope. The Go harness checks every non-ASCII simple-fold orbit into ASCII.",
+    "configurations": "Private Go functions through a same-package overlay, compiled Lean, and independent byte and allowlist oracles. 63,176 rows including 3,176 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.URLProcessing.urlProcessor_trusted"
+    ],
+    "check": "difftest/html/template/url-processing/check.go"
+  },
+  "asciiAlpha": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/HTMLLexical.lean",
+    "model_symbol": "GoLean.Html.Template.HTMLLexical.asciiAlpha",
+    "claim": "Recognizes ASCII letters.",
+    "limits": "Bounded byte inputs and starting offsets within the slice. The closing-tag search uses the five named special elements. Replacement bytes are compared without allocation identity.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and independent byte-class, grammar and marker references agree on 132,768 cases, including 72,768 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.HTMLLexical.asciiAlpha_digit"
+    ],
+    "check": "difftest/html/template/html-lexical/check.go",
+    "review_sources": [
+      "difftest/html/template/html-lexical/testdata/html_lexical_test.go"
+    ]
+  },
+  "asciiAlphaNum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/HTMLLexical.lean",
+    "model_symbol": "GoLean.Html.Template.HTMLLexical.asciiAlphaNum",
+    "claim": "Recognizes ASCII letters and decimal digits.",
+    "limits": "Bounded byte inputs and starting offsets within the slice. The closing-tag search uses the five named special elements. Replacement bytes are compared without allocation identity.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and independent byte-class, grammar and marker references agree on 132,768 cases, including 72,768 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.HTMLLexical.asciiAlphaNum_digit"
+    ],
+    "check": "difftest/html/template/html-lexical/check.go",
+    "review_sources": [
+      "difftest/html/template/html-lexical/testdata/html_lexical_test.go"
+    ]
+  },
+  "isHTMLSpace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/HTMLLexical.lean",
+    "model_symbol": "GoLean.Html.Template.HTMLLexical.isHTMLSpace",
+    "claim": "Recognizes the five ASCII HTML whitespace bytes.",
+    "limits": "Bounded byte inputs and starting offsets within the slice. The closing-tag search uses the five named special elements. Replacement bytes are compared without allocation identity.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and independent byte-class, grammar and marker references agree on 132,768 cases, including 72,768 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.HTMLLexical.isHTMLSpace_verticalTab"
+    ],
+    "check": "difftest/html/template/html-lexical/check.go",
+    "review_sources": [
+      "difftest/html/template/html-lexical/testdata/html_lexical_test.go"
+    ]
+  },
+  "isHTMLSpaceOrASCIIAlnum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/HTMLLexical.lean",
+    "model_symbol": "GoLean.Html.Template.HTMLLexical.isHTMLSpaceOrASCIIAlnum",
+    "claim": "Recognizes the union of ASCII HTML whitespace, letters and decimal digits.",
+    "limits": "Bounded byte inputs and starting offsets within the slice. The closing-tag search uses the five named special elements. Replacement bytes are compared without allocation identity.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and independent byte-class, grammar and marker references agree on 132,768 cases, including 72,768 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.HTMLLexical.isHTMLSpaceOrASCIIAlnum_verticalTab"
+    ],
+    "check": "difftest/html/template/html-lexical/check.go",
+    "review_sources": [
+      "difftest/html/template/html-lexical/testdata/html_lexical_test.go"
+    ]
+  },
+  "eatWhiteSpace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/HTMLLexical.lean",
+    "model_symbol": "GoLean.Html.Template.HTMLLexical.eatWhiteSpace",
+    "claim": "Advances from the starting offset over consecutive HTML whitespace.",
+    "limits": "Bounded byte inputs and starting offsets within the slice. The closing-tag search uses the five named special elements. Replacement bytes are compared without allocation identity.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and independent byte-class, grammar and marker references agree on 132,768 cases, including 72,768 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.HTMLLexical.eatWhiteSpace_atEnd"
+    ],
+    "check": "difftest/html/template/html-lexical/check.go",
+    "review_sources": [
+      "difftest/html/template/html-lexical/testdata/html_lexical_test.go"
+    ]
+  },
+  "eatTagName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/HTMLLexical.lean",
+    "model_symbol": "GoLean.Html.Template.HTMLLexical.eatTagName",
+    "claim": "Advances across an HTML tag name and classifies the five special elements.",
+    "limits": "Bounded byte inputs and starting offsets within the slice. The closing-tag search uses the five named special elements. Replacement bytes are compared without allocation identity.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and independent byte-class, grammar and marker references agree on 132,768 cases, including 72,768 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.HTMLLexical.eatTagName_atEnd"
+    ],
+    "check": "difftest/html/template/html-lexical/check.go",
+    "review_sources": [
+      "difftest/html/template/html-lexical/testdata/html_lexical_test.go"
+    ]
+  },
+  "eatAttrName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/HTMLLexical.lean",
+    "model_symbol": "GoLean.Html.Template.HTMLLexical.eatAttrName",
+    "claim": "Scans an attribute name and reports exact quote or angle-bracket diagnostics with pinned formatting.",
+    "limits": "Bounded byte inputs and starting offsets within the slice. The closing-tag search uses the five named special elements. Replacement bytes are compared without allocation identity.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and independent byte-class, grammar and marker references agree on 132,768 cases, including 72,768 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.HTMLLexical.eatAttrName_lessThan"
+    ],
+    "check": "difftest/html/template/html-lexical/check.go",
+    "review_sources": [
+      "difftest/html/template/html-lexical/testdata/html_lexical_test.go"
+    ]
+  },
+  "indexTagEnd": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/HTMLLexical.lean",
+    "model_symbol": "GoLean.Html.Template.HTMLLexical.indexTagEnd",
+    "claim": "Finds a case-folded special closing tag followed by a valid separator.",
+    "limits": "Bounded byte inputs and starting offsets within the slice. The closing-tag search uses the five named special elements. Replacement bytes are compared without allocation identity.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and independent byte-class, grammar and marker references agree on 132,768 cases, including 72,768 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.HTMLLexical.indexTagEnd_noSeparator"
+    ],
+    "check": "difftest/html/template/html-lexical/check.go",
+    "review_sources": [
+      "difftest/html/template/html-lexical/testdata/html_lexical_test.go"
+    ]
+  },
+  "containsSpecialScriptTag": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/HTMLLexical.lean",
+    "model_symbol": "GoLean.Html.Template.HTMLLexical.containsSpecialScriptTag",
+    "claim": "Recognizes the script opening, script closing or comment-opening marker using pinned Unicode case folding.",
+    "limits": "Bounded byte inputs and starting offsets within the slice. The closing-tag search uses the five named special elements. Replacement bytes are compared without allocation identity.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and independent byte-class, grammar and marker references agree on 132,768 cases, including 72,768 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.HTMLLexical.containsSpecialScriptTag_comment"
+    ],
+    "check": "difftest/html/template/html-lexical/check.go",
+    "review_sources": [
+      "difftest/html/template/html-lexical/testdata/html_lexical_test.go"
+    ]
+  },
+  "escapeSpecialScriptTags": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/HTMLLexical.lean",
+    "model_symbol": "GoLean.Html.Template.HTMLLexical.escapeSpecialScriptTags",
+    "claim": "Escapes the leading angle bracket of each recognized script or comment marker and preserves other byte content.",
+    "limits": "Bounded byte inputs and starting offsets within the slice. The closing-tag search uses the five named special elements. Replacement bytes are compared without allocation identity.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and independent byte-class, grammar and marker references agree on 132,768 cases, including 72,768 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.HTMLLexical.escapeSpecialScriptTags_comment"
+    ],
+    "check": "difftest/html/template/html-lexical/check.go",
+    "review_sources": [
+      "difftest/html/template/html-lexical/testdata/html_lexical_test.go"
+    ]
+  },
+  "attrType": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/HTMLLexical.lean",
+    "model_symbol": "GoLean.Html.Template.HTMLLexical.attrType",
+    "claim": "Classifies pinned attribute names, namespace prefixes and custom-name heuristics.",
+    "limits": "Bounded byte inputs and starting offsets within the slice. The closing-tag search uses the five named special elements. Replacement bytes are compared without allocation identity.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and independent byte-class, grammar and marker references agree on 132,768 cases, including 72,768 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.HTMLLexical.attrType_xmlns"
+    ],
+    "check": "difftest/html/template/html-lexical/check.go",
+    "review_sources": [
+      "difftest/html/template/html-lexical/testdata/html_lexical_test.go"
+    ]
+  },
+  "tText": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/MarkupTransitions.lean",
+    "model_symbol": "GoLean.Html.Template.MarkupTransitions.tText",
+    "claim": "Finds the first tag or comment opener in text and returns the new context and consumed cursor.",
+    "limits": "Bounded raw input bytes and initialized context values, including out-of-range enum values where the source panics. Compares consumption, all context fields, error and parse-node identities, brace storage and exact HTML diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and grammar and context references agree on 72,035 cases, including 12,035 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.MarkupTransitions.tText_comment"
+    ],
+    "check": "difftest/html/template/markup-transitions/check.go",
+    "review_sources": [
+      "difftest/html/template/markup-transitions/testdata/markup_transitions_test.go"
+    ]
+  },
+  "tTag": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/MarkupTransitions.lean",
+    "model_symbol": "GoLean.Html.Template.MarkupTransitions.tTag",
+    "claim": "Parses the next attribute name or tag close, classifies the attribute, and emits exact parse errors.",
+    "limits": "Bounded raw input bytes and initialized context values, including out-of-range enum values where the source panics. Compares consumption, all context fields, error and parse-node identities, brace storage and exact HTML diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and grammar and context references agree on 72,035 cases, including 12,035 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.MarkupTransitions.tTag_meta"
+    ],
+    "check": "difftest/html/template/markup-transitions/check.go",
+    "review_sources": [
+      "difftest/html/template/markup-transitions/testdata/markup_transitions_test.go"
+    ]
+  },
+  "tAttrName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/MarkupTransitions.lean",
+    "model_symbol": "GoLean.Html.Template.MarkupTransitions.tAttrName",
+    "claim": "Finishes a partial attribute name or returns its exact error context.",
+    "limits": "Bounded raw input bytes and initialized context values, including out-of-range enum values where the source panics. Compares consumption, all context fields, error and parse-node identities, brace storage and exact HTML diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and grammar and context references agree on 72,035 cases, including 12,035 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.MarkupTransitions.tAttrName_empty"
+    ],
+    "check": "difftest/html/template/markup-transitions/check.go",
+    "review_sources": [
+      "difftest/html/template/markup-transitions/testdata/markup_transitions_test.go"
+    ]
+  },
+  "tAfterName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/MarkupTransitions.lean",
+    "model_symbol": "GoLean.Html.Template.MarkupTransitions.tAfterName",
+    "claim": "Locates an equals sign after a name or returns to tag handling for a valueless attribute.",
+    "limits": "Bounded raw input bytes and initialized context values, including out-of-range enum values where the source panics. Compares consumption, all context fields, error and parse-node identities, brace storage and exact HTML diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and grammar and context references agree on 72,035 cases, including 12,035 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.MarkupTransitions.tAfterName_equals"
+    ],
+    "check": "difftest/html/template/markup-transitions/check.go",
+    "review_sources": [
+      "difftest/html/template/markup-transitions/testdata/markup_transitions_test.go"
+    ]
+  },
+  "tBeforeValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/MarkupTransitions.lean",
+    "model_symbol": "GoLean.Html.Template.MarkupTransitions.tBeforeValue",
+    "claim": "Chooses quotation or unquoted delimiters and the attribute-specific state.",
+    "limits": "Bounded raw input bytes and initialized context values, including out-of-range enum values where the source panics. Compares consumption, all context fields, error and parse-node identities, brace storage and exact HTML diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and grammar and context references agree on 72,035 cases, including 12,035 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.MarkupTransitions.tBeforeValue_empty"
+    ],
+    "check": "difftest/html/template/markup-transitions/check.go",
+    "review_sources": [
+      "difftest/html/template/markup-transitions/testdata/markup_transitions_test.go"
+    ]
+  },
+  "tHTMLCmt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/MarkupTransitions.lean",
+    "model_symbol": "GoLean.Html.Template.MarkupTransitions.tHTMLCmt",
+    "claim": "Consumes through the first HTML comment terminator and resets the context.",
+    "limits": "Bounded raw input bytes and initialized context values, including out-of-range enum values where the source panics. Compares consumption, all context fields, error and parse-node identities, brace storage and exact HTML diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and grammar and context references agree on 72,035 cases, including 12,035 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.MarkupTransitions.tHTMLCmt_end"
+    ],
+    "check": "difftest/html/template/markup-transitions/check.go",
+    "review_sources": [
+      "difftest/html/template/markup-transitions/testdata/markup_transitions_test.go"
+    ]
+  },
+  "tSpecialTagEnd": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/MarkupTransitions.lean",
+    "model_symbol": "GoLean.Html.Template.MarkupTransitions.tSpecialTagEnd",
+    "claim": "Finds a special closing tag, preserving script literal and comment contexts.",
+    "limits": "Bounded raw input bytes and initialized context values, including out-of-range enum values where the source panics. Compares consumption, all context fields, error and parse-node identities, brace storage and exact HTML diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and grammar and context references agree on 72,035 cases, including 12,035 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.MarkupTransitions.tSpecialTagEnd_plain"
+    ],
+    "check": "difftest/html/template/markup-transitions/check.go",
+    "review_sources": [
+      "difftest/html/template/markup-transitions/testdata/markup_transitions_test.go"
+    ]
+  },
+  "tAttr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/MarkupTransitions.lean",
+    "model_symbol": "GoLean.Html.Template.MarkupTransitions.tAttr",
+    "claim": "Consumes the complete input and retains the attribute context.",
+    "limits": "Bounded raw input bytes and initialized context values, including out-of-range enum values where the source panics. Compares consumption, all context fields, error and parse-node identities, brace storage and exact HTML diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and grammar and context references agree on 72,035 cases, including 12,035 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.MarkupTransitions.tAttr_retains"
+    ],
+    "check": "difftest/html/template/markup-transitions/check.go",
+    "review_sources": [
+      "difftest/html/template/markup-transitions/testdata/markup_transitions_test.go"
+    ]
+  },
+  "tURL": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/MarkupTransitions.lean",
+    "model_symbol": "GoLean.Html.Template.MarkupTransitions.tURL",
+    "claim": "Updates URL context when the input starts the path, query or fragment.",
+    "limits": "Bounded raw input bytes and initialized context values, including out-of-range enum values where the source panics. Compares consumption, all context fields, error and parse-node identities, brace storage and exact HTML diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and grammar and context references agree on 72,035 cases, including 12,035 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.MarkupTransitions.tURL_fragment"
+    ],
+    "check": "difftest/html/template/markup-transitions/check.go",
+    "review_sources": [
+      "difftest/html/template/markup-transitions/testdata/markup_transitions_test.go"
+    ]
+  },
+  "tBlockCmt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/MarkupTransitions.lean",
+    "model_symbol": "GoLean.Html.Template.MarkupTransitions.tBlockCmt",
+    "claim": "Consumes through a block comment terminator and switches to JS or CSS, or panics for an incompatible context.",
+    "limits": "Bounded raw input bytes and initialized context values, including out-of-range enum values where the source panics. Compares consumption, all context fields, error and parse-node identities, brace storage and exact HTML diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and grammar and context references agree on 72,035 cases, including 12,035 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.MarkupTransitions.tBlockCmt_empty"
+    ],
+    "check": "difftest/html/template/markup-transitions/check.go",
+    "review_sources": [
+      "difftest/html/template/markup-transitions/testdata/markup_transitions_test.go"
+    ]
+  },
+  "tLineCmt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/MarkupTransitions.lean",
+    "model_symbol": "GoLean.Html.Template.MarkupTransitions.tLineCmt",
+    "claim": "Stops before the JS or CSS line terminator, preserving that terminator for the next transition.",
+    "limits": "Bounded raw input bytes and initialized context values, including out-of-range enum values where the source panics. Compares consumption, all context fields, error and parse-node identities, brace storage and exact HTML diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and grammar and context references agree on 72,035 cases, including 12,035 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.MarkupTransitions.tLineCmt_jsEnd"
+    ],
+    "check": "difftest/html/template/markup-transitions/check.go",
+    "review_sources": [
+      "difftest/html/template/markup-transitions/testdata/markup_transitions_test.go"
+    ]
+  },
+  "tError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/MarkupTransitions.lean",
+    "model_symbol": "GoLean.Html.Template.MarkupTransitions.tError",
+    "claim": "Consumes the complete input and retains the error context.",
+    "limits": "Bounded raw input bytes and initialized context values, including out-of-range enum values where the source panics. Compares consumption, all context fields, error and parse-node identities, brace storage and exact HTML diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and grammar and context references agree on 72,035 cases, including 12,035 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.MarkupTransitions.tError_retains"
+    ],
+    "check": "difftest/html/template/markup-transitions/check.go",
+    "review_sources": [
+      "difftest/html/template/markup-transitions/testdata/markup_transitions_test.go"
+    ]
+  },
+  "tMetaContent": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/MarkupTransitions.lean",
+    "model_symbol": "GoLean.Html.Template.MarkupTransitions.tMetaContent",
+    "claim": "Detects a case-folded URL assignment in a meta content attribute.",
+    "limits": "Bounded raw input bytes and initialized context values, including out-of-range enum values where the source panics. Compares consumption, all context fields, error and parse-node identities, brace storage and exact HTML diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and grammar and context references agree on 72,035 cases, including 12,035 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.MarkupTransitions.tMetaContent_assignment"
+    ],
+    "check": "difftest/html/template/markup-transitions/check.go",
+    "review_sources": [
+      "difftest/html/template/markup-transitions/testdata/markup_transitions_test.go"
+    ]
+  },
+  "tMetaContentURL": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/MarkupTransitions.lean",
+    "model_symbol": "GoLean.Html.Template.MarkupTransitions.tMetaContentURL",
+    "claim": "Consumes through the first semicolon and resumes the meta content state.",
+    "limits": "Bounded raw input bytes and initialized context values, including out-of-range enum values where the source panics. Compares consumption, all context fields, error and parse-node identities, brace storage and exact HTML diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and grammar and context references agree on 72,035 cases, including 12,035 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.MarkupTransitions.tMetaContentURL_semicolon"
+    ],
+    "check": "difftest/html/template/markup-transitions/check.go",
+    "review_sources": [
+      "difftest/html/template/markup-transitions/testdata/markup_transitions_test.go"
+    ]
+  },
+  "New": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Association.lean",
+    "model_symbol": "GoLean.Html.Template.Association.new",
+    "claim": "Creates a fresh root associated only with itself in a new namespace.",
+    "limits": "Sequential association traces with six distinct names, including empty and non-UTF-8 names.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 60,003 bounded association traces, including three boundaries and seeds 17, 2718 and 65537. The Go harness independently checks pointer identity, snapshot isolation and panic identity.",
+    "theorems": [
+      "GoLean.Html.Template.Association.new_returnsFresh"
+    ],
+    "check": "difftest/html/template/association/check.go",
+    "review_sources": [
+      "difftest/html/template/association/testdata/association_test.go"
+    ]
+  },
+  "Template.New": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Association.lean",
+    "model_symbol": "GoLean.Html.Template.Association.templateNew",
+    "claim": "Creates a template in the caller’s namespace with inherited delimiters, replacing a same-name association and detaching the old handle.",
+    "limits": "Sequential calls with live receivers and name collisions, including replacement of the receiver.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 60,003 bounded association traces, including three boundaries and seeds 17, 2718 and 65537. The Go harness independently checks pointer identity, snapshot isolation and panic identity.",
+    "theorems": [
+      "GoLean.Html.Template.Association.templateNew_returnsFresh"
+    ],
+    "check": "difftest/html/template/association/check.go",
+    "review_sources": [
+      "difftest/html/template/association/testdata/association_test.go"
+    ]
+  },
+  "Template.new": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Association.lean",
+    "model_symbol": "GoLean.Html.Template.Association.newAssociated",
+    "claim": "Creates an associated template and resets a replaced handle into a detached namespace that shares text state with its new lookup entry.",
+    "limits": "Sequential package-local calls with valid receivers; mutex interleavings are outside the model.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 60,003 bounded association traces, including three boundaries and seeds 17, 2718 and 65537. The Go harness independently checks pointer identity, snapshot isolation and panic identity.",
+    "theorems": [
+      "GoLean.Html.Template.Association.newAssociated_returnsFresh"
+    ],
+    "check": "difftest/html/template/association/check.go",
+    "review_sources": [
+      "difftest/html/template/association/testdata/association_test.go"
+    ]
+  },
+  "Template.Templates": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Association.lean",
+    "model_symbol": "GoLean.Html.Template.Association.templates",
+    "claim": "Returns a fresh slice of associated template identities.",
+    "limits": "Sequential observations with order normalized. Mutating the snapshot is checked directly in Go.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 60,003 bounded association traces, including three boundaries and seeds 17, 2718 and 65537. The Go harness independently checks pointer identity, snapshot isolation and panic identity.",
+    "theorems": [
+      "GoLean.Html.Template.Association.templates_empty"
+    ],
+    "check": "difftest/html/template/association/check.go",
+    "review_sources": [
+      "difftest/html/template/association/testdata/association_test.go"
+    ]
+  },
+  "Template.Lookup": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Association.lean",
+    "model_symbol": "GoLean.Html.Template.Association.lookup",
+    "claim": "Finds the current associated template by name or returns nil for a miss.",
+    "limits": "Sequential lookups before and after replacement, including lookups on a detached handle.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 60,003 bounded association traces, including three boundaries and seeds 17, 2718 and 65537. The Go harness independently checks pointer identity, snapshot isolation and panic identity.",
+    "theorems": [
+      "GoLean.Html.Template.Association.lookup_empty"
+    ],
+    "check": "difftest/html/template/association/check.go",
+    "review_sources": [
+      "difftest/html/template/association/testdata/association_test.go"
+    ]
+  },
+  "Template.Delims": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Association.lean",
+    "model_symbol": "GoLean.Html.Template.Association.delims",
+    "claim": "Sets raw left and right action delimiters and returns the same template handle.",
+    "limits": "Empty and nonempty delimiters, inherited delimiters and shared text state. Parsing with those delimiters is outside this comparison.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 60,003 bounded association traces, including three boundaries and seeds 17, 2718 and 65537. The Go harness independently checks pointer identity, snapshot isolation and panic identity.",
+    "theorems": [
+      "GoLean.Html.Template.Association.delims_returnsOwner"
+    ],
+    "check": "difftest/html/template/association/check.go",
+    "review_sources": [
+      "difftest/html/template/association/testdata/association_test.go"
+    ]
+  },
+  "Template.checkCanParse": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Association.lean",
+    "model_symbol": "GoLean.Html.Template.Association.checkCanParse",
+    "claim": "Allows nil and unescaped receivers and returns the pinned error for an escaped namespace.",
+    "limits": "Escaped state is injected directly to isolate the predicate from execution and escaping.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 60,003 bounded association traces, including three boundaries and seeds 17, 2718 and 65537. The Go harness independently checks pointer identity, snapshot isolation and panic identity.",
+    "theorems": [
+      "GoLean.Html.Template.Association.checkCanParse_nil"
+    ],
+    "check": "difftest/html/template/association/check.go",
+    "review_sources": [
+      "difftest/html/template/association/testdata/association_test.go"
+    ]
+  },
+  "Must": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Association.lean",
+    "model_symbol": "GoLean.Html.Template.Association.must",
+    "claim": "Returns the exact template pointer for nil error and panics with the exact supplied error otherwise.",
+    "limits": "Nil and live template handles with nil error and non-nil synthetic sentinel errors.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 60,003 bounded association traces, including three boundaries and seeds 17, 2718 and 65537. The Go harness independently checks pointer identity, snapshot isolation and panic identity.",
+    "theorems": [
+      "GoLean.Html.Template.Association.must_success"
+    ],
+    "check": "difftest/html/template/association/check.go",
+    "review_sources": [
+      "difftest/html/template/association/testdata/association_test.go"
+    ]
+  },
+  "indirect": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ArgumentHandling.lean",
+    "model_symbol": "GoLean.Html.Template.ArgumentHandling.indirect",
+    "claim": "Dereferences an argument through pointer layers to the base or the first typed-nil pointer.",
+    "limits": "Pointer depths zero through three for representative Go scalars and trusted string types, including nested typed nils.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 74,080 cases, including 14,080 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ArgumentHandling.indirect_nonpointer"
+    ],
+    "check": "difftest/html/template/argument-handling/check.go",
+    "review_sources": [
+      "difftest/html/template/argument-handling/testdata/argument_handling_test.go"
+    ]
+  },
+  "indirectToStringerOrError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ArgumentHandling.lean",
+    "model_symbol": "GoLean.Html.Template.ArgumentHandling.indirectToStringerOrError",
+    "claim": "Dereferences pointers until the argument implements fmt.Stringer or error, or reaches a nonpointer or nil.",
+    "limits": "Bounded pointer depth, pointer Stringer methods and value error methods, exact resulting dynamic type.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 74,080 cases, including 14,080 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ArgumentHandling.indirectToStringerOrError_nonpointer"
+    ],
+    "check": "difftest/html/template/argument-handling/check.go",
+    "review_sources": [
+      "difftest/html/template/argument-handling/testdata/argument_handling_test.go"
+    ]
+  },
+  "indirectToJSONMarshaler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ArgumentHandling.lean",
+    "model_symbol": "GoLean.Html.Template.ArgumentHandling.indirectToJSONMarshaler",
+    "claim": "Dereferences pointers until a JSON marshaler, nonpointer or nil is reached.",
+    "limits": "Bounded pointer depth and a pointer MarshalJSON method, with both nil and non-nil chains.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 74,080 cases, including 14,080 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ArgumentHandling.indirectToJSONMarshaler_nonpointer"
+    ],
+    "check": "difftest/html/template/argument-handling/check.go",
+    "review_sources": [
+      "difftest/html/template/argument-handling/testdata/argument_handling_test.go"
+    ]
+  },
+  "evalArgs": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ArgumentHandling.lean",
+    "model_symbol": "GoLean.Html.Template.ArgumentHandling.evalArgs",
+    "claim": "Formats arguments with pointer normalization and Sprint spacing, updating the variadic buffer in the pinned order.",
+    "limits": "Lists of supported scalar, trusted string and formatter shapes with untyped and typed nils. Exact output bytes and argument replacements are compared.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 74,080 cases, including 14,080 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ArgumentHandling.evalArgs_empty"
+    ],
+    "check": "difftest/html/template/argument-handling/check.go",
+    "review_sources": [
+      "difftest/html/template/argument-handling/testdata/argument_handling_test.go"
+    ]
+  },
+  "stringify": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ArgumentHandling.lean",
+    "model_symbol": "GoLean.Html.Template.ArgumentHandling.stringify",
+    "claim": "Recognizes a single plain or trusted string, or normalizes and compacts other arguments before Sprint formatting.",
+    "limits": "All eight string content classifications, bounded pointer chains, nil handling and multi-argument spacing and buffer mutations.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 74,080 cases, including 14,080 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ArgumentHandling.stringify_empty"
+    ],
+    "check": "difftest/html/template/argument-handling/check.go",
+    "review_sources": [
+      "difftest/html/template/argument-handling/testdata/argument_handling_test.go"
+    ]
+  },
+  "commentEscaper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ArgumentHandling.lean",
+    "model_symbol": "GoLean.Html.Template.ArgumentHandling.commentEscaper",
+    "claim": "Drops interpolated comment content without calling argument formatters.",
+    "limits": "Bounded variadic argument lists and a throwing Stringer control.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 74,080 cases, including 14,080 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ArgumentHandling.commentEscaper_empty"
+    ],
+    "check": "difftest/html/template/argument-handling/check.go",
+    "review_sources": [
+      "difftest/html/template/argument-handling/testdata/argument_handling_test.go"
+    ]
+  },
+  "Error.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/DiagnosticsAndTruth.lean",
+    "model_symbol": "GoLean.Html.Template.DiagnosticsAndTruth.errorString",
+    "claim": "Formats the diagnostic with the parse node’s byte-based source location when present, falling back to explicit line, name or description.",
+    "limits": "Present error receiver, optional live action node and bounded arbitrary raw names and descriptions. Native signed line boundaries and UTF-8 byte columns are compared.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 68,320 cases, including 8,320 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.DiagnosticsAndTruth.errorString_plain"
+    ],
+    "check": "difftest/html/template/diagnostics-and-truth/check.go",
+    "review_sources": [
+      "difftest/html/template/diagnostics-and-truth/testdata/diagnostics_truth_test.go"
+    ]
+  },
+  "errorf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/DiagnosticsAndTruth.lean",
+    "model_symbol": "GoLean.Html.Template.DiagnosticsAndTruth.errorf",
+    "claim": "Creates a diagnostic with the supplied code, node, line and formatted description, leaving the template name empty.",
+    "limits": "Four fixed formatting patterns using literal bytes, %s, %d and percent escapes. Native node identity and all error fields are checked.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 68,320 cases, including 8,320 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.DiagnosticsAndTruth.errorf_emptyName"
+    ],
+    "check": "difftest/html/template/diagnostics-and-truth/check.go",
+    "review_sources": [
+      "difftest/html/template/diagnostics-and-truth/testdata/diagnostics_truth_test.go"
+    ]
+  },
+  "IsTrue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/DiagnosticsAndTruth.lean",
+    "model_symbol": "GoLean.Html.Template.DiagnosticsAndTruth.isTrue",
+    "claim": "Reports truth for concrete Go values based on collection length, zero value, pointer nilness or struct kind.",
+    "limits": "All 26 represented concrete and untyped-nil classes, including typed nils, signed zero, infinities and NaNs. Tests the returned truth and validity booleans.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 68,320 cases, including 8,320 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.DiagnosticsAndTruth.isTrue_emptyCollection"
+    ],
+    "check": "difftest/html/template/diagnostics-and-truth/check.go",
+    "review_sources": [
+      "difftest/html/template/diagnostics-and-truth/testdata/diagnostics_truth_test.go"
+    ]
+  },
+  "normalizeEscFn": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Pipeline.lean",
+    "model_symbol": "GoLean.Html.Template.Pipeline.normalizeEscFn",
+    "claim": "Maps contextual escaper names to their predefined equivalents and retains any other name.",
+    "limits": "Known aliases, unknown names, empty names and non-ASCII identifiers.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 64,498 observations, including 4,498 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.Pipeline.normalizeEscFn_attribute"
+    ],
+    "check": "difftest/html/template/pipeline/check.go",
+    "review_sources": [
+      "difftest/html/template/pipeline/testdata/pipeline_test.go"
+    ]
+  },
+  "escFnsEq": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Pipeline.lean",
+    "model_symbol": "GoLean.Html.Template.Pipeline.escFnsEq",
+    "claim": "Tests equality of the canonical escaper names.",
+    "limits": "Complete pairwise coverage of the fixture catalog, including both alias families and names without aliases.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 64,498 observations, including 4,498 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.Pipeline.escFnsEq_query"
+    ],
+    "check": "difftest/html/template/pipeline/check.go",
+    "review_sources": [
+      "difftest/html/template/pipeline/testdata/pipeline_test.go"
+    ]
+  },
+  "newIdentCmd": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Pipeline.lean",
+    "model_symbol": "GoLean.Html.Template.Pipeline.newIdentCmd",
+    "claim": "Creates a command with a single identifier at the supplied parse position and the command’s default position.",
+    "limits": "Signed positions, fixed and unknown names, and native command and identifier tags. Parse-tree pointer identity is outside scope.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 64,498 observations, including 4,498 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.Pipeline.newIdentCmd_positions"
+    ],
+    "check": "difftest/html/template/pipeline/check.go",
+    "review_sources": [
+      "difftest/html/template/pipeline/testdata/pipeline_test.go"
+    ]
+  },
+  "appendCmd": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Pipeline.lean",
+    "model_symbol": "GoLean.Html.Template.Pipeline.appendCmd",
+    "claim": "Appends a command unless its first identifier is redundant with the previous command’s first identifier.",
+    "limits": "Nonempty argument lists with both identifier and string leading nodes. Checks positions and all retained arguments.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 64,498 observations, including 4,498 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.Pipeline.appendCmd_commentAttribute"
+    ],
+    "check": "difftest/html/template/pipeline/check.go",
+    "review_sources": [
+      "difftest/html/template/pipeline/testdata/pipeline_test.go"
+    ]
+  },
+  "joinRange": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/JoinRange.lean",
+    "model_symbol": "GoLean.Html.Template.joinRange",
+    "claim": "Merges break contexts before continue contexts and stops at the first failed merge, attaching that jump's line and kind to its diagnostic.",
+    "limits": "Represents the join result as a callback and diagnostics as line and description. The driver instantiates the callback with the join model. Go also checks identity for preexisting errors. Malformed jump nodes, nil error pointers, and aliasing effects of diagnostic mutation are outside the model.",
+    "configurations": "100 cases over text, JavaScript, error, and dead contexts, with zero or one break and zero or one continue. Direct private pinned Go overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Html.Template.joinRange_empty",
+      "GoLean.Html.Template.joinRange_breakError",
+      "GoLean.Html.Template.joinRange_continueError"
+    ],
+    "check": "difftest/html/template/join-range/check.go"
+  },
+  "join": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Join.lean",
+    "model_symbol": "GoLean.Html.Template.join",
+    "claim": "Preserves existing errors in left-to-right order, discards dead branches, widens isolated URL or JavaScript ambiguity, and retries a mismatch after nudging both contexts.",
+    "limits": "Models context equality and nudging with the shared definitions. Branch diagnostics are projected to ErrBranchEnd. The differential matrix varies state, delimiter, URL part, and JavaScript context, with other fields fixed and a nil diagnostic node. Invalid attribute indexes and diagnostic text are outside replay scope.",
+    "configurations": "6,400 ordered pairs from 80 constructed contexts. Private pinned Go overlay and compiled Lean, with independent expected outcomes for six representative branches.",
+    "theorems": [
+      "GoLean.Html.Template.join_firstError",
+      "GoLean.Html.Template.join_leftDead",
+      "GoLean.Html.Template.join_urlAmbiguity",
+      "GoLean.Html.Template.join_jsAmbiguity",
+      "GoLean.Html.Template.join_nudgedValue"
+    ],
+    "check": "difftest/html/template/join/check.go"
+  },
+  "escaper.escapeText": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/EscapeText.lean",
+    "model_symbol": "GoLean.Html.Template.escapeText",
+    "claim": "Queues a replacement for stray less-than signs and comments, preserves the doctype, and returns the final traversal context without mutating the original text node.",
+    "limits": "Successive contextAfterText results are supplied to the model. The comparison covers selected text and comment transitions. Script marker rewriting, malformed supplied transitions, and duplicate edits are outside the differential fixtures.",
+    "configurations": "Six direct private pinned Go and compiled Lean cases, covering literal text, a doctype, HTML comment removal, CSS and JavaScript block comments, and an unfinished CSS comment.",
+    "theorems": [
+      "GoLean.Html.Template.escapeText_literalLessThan",
+      "GoLean.Html.Template.escapeText_jsCommentNewline",
+      "GoLean.Html.Template.escapeText_openCSSComment"
+    ],
+    "check": "difftest/html/template/escape-text/check.go"
+  },
+  "escaper.escapeAction": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/EscapeAction.lean",
+    "model_symbol": "GoLean.Html.Template.escapeAction",
+    "claim": "Preserves declarations, rejects disallowed predefined escapers and ambiguous URL contexts, and determines the queued escaper sequence and updated context for interpolation.",
+    "limits": "Projects command heads onto identifier strings and diagnostics onto categories. The comparison uses fixed attribute and JavaScript metadata, fresh edit maps, and enabled meta URL filtering. Duplicate edits and GODEBUG telemetry are outside the claim.",
+    "configurations": "1,924 direct private Go and compiled Lean cases crossing 30 context states, four delimiters, four URL parts, and four pipeline forms, plus four explicit outcome anchors.",
+    "theorems": [
+      "GoLean.Html.Template.escapeAction_declaration",
+      "GoLean.Html.Template.escapeAction_unquotedHTML",
+      "GoLean.Html.Template.escapeAction_ambiguousURL",
+      "GoLean.Html.Template.escapeAction_jsValue"
+    ],
+    "check": "difftest/html/template/escape-action/check.go"
+  },
+  "escaper.escapeBranch": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/EscapeBranch.lean",
+    "model_symbol": "GoLean.Html.Template.escapeBranch",
+    "claim": "Joins the two alternatives for ordinary branches. Range branches merge first-pass jumps, check the speculative second traversal with a re-entry diagnostic on failure, then merge second-pass jumps and the alternative.",
+    "limits": "Traversal, joins, jump merging, and diagnostic annotation are callback inputs. Go checks the outer range frame and selected diagnostics. The model does not track speculative map edits or arbitrary branch bodies.",
+    "configurations": "Five direct pinned Go and compiled Lean fixtures: mismatched if alternatives, matching with alternatives, range with break, range body failure, and contextual mismatch on range re-entry.",
+    "theorems": [
+      "GoLean.Html.Template.escapeBranch_singlePass",
+      "GoLean.Html.Template.escapeBranch_rangeBodyError",
+      "GoLean.Html.Template.escapeBranch_rangeReentryError"
+    ],
+    "check": "difftest/html/template/escape-branch/check.go"
+  },
+  "tJS": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/TJS.lean",
+    "model_symbol": "GoLean.Html.Template.tJS",
+    "claim": "Scans JavaScript text to the first special byte, classifies literal and comment openers and slash ambiguity, and tracks interpolation brace depth and consumed bytes.",
+    "limits": "Projects the Go context onto state, slash context, brace stack, and byte count. The comparison uses empty or singleton stacks and a fixed script element. Diagnostic text and integer overflow in synthetic depth stacks are outside the domain.",
+    "configurations": "21,423 direct pinned Go and compiled Lean cases, exhausting strings through length three over 13 bytes across three slash contexts and three starting stacks, plus three anchors.",
+    "theorems": [
+      "GoLean.Html.Template.tJS_ambiguousSlash",
+      "GoLean.Html.Template.tJS_htmlComment",
+      "GoLean.Html.Template.tJS_interpolationEnd"
+    ],
+    "check": "difftest/html/template/t-js/check.go"
+  },
+  "escaper.escape": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/EscapeDispatch.lean",
+    "model_symbol": "GoLean.Html.Template.escaperEscape",
+    "claim": "Dispatches by parse-node kind, preserves context for comments, records break and continue contexts before returning dead state, and rejects unsupported nodes.",
+    "limits": "Delegated handlers and jump recording are modeled as callbacks. Go checks selected handler effects and jump identities. Nil interfaces, malformed parse nodes, and the full delegated traversal are outside the fixture domain.",
+    "configurations": "Eleven direct private Go and compiled Lean fixtures, one for each supported node kind and one unsupported Boolean node.",
+    "theorems": [
+      "GoLean.Html.Template.escaperEscape_jumps",
+      "GoLean.Html.Template.escaperEscape_comment",
+      "GoLean.Html.Template.escaperEscape_unsupported"
+    ],
+    "check": "difftest/html/template/escape-dispatch/check.go"
+  },
+  "contextAfterText": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ContextAfterText.lean",
+    "model_symbol": "GoLean.Html.Template.contextAfterText",
+    "claim": "Selects the special-tag or attribute path, rejects forbidden unquoted bytes, delegates open attribute text to traversal, and resets the context at an attribute closing delimiter.",
+    "limits": "Entity decoding and repeated attribute transitions are callback inputs. The error projects ErrBadHTML to a category. The fixture set covers supported delimiters on selected contexts and does not exhaust the transition dispatch table or malformed internal context values.",
+    "configurations": "Eight direct private pinned Go and compiled Lean fixtures covering open URL text, an entity-decoded query marker, attribute closers, script MIME classification, invalid unquoted text, and a special end tag.",
+    "theorems": [
+      "GoLean.Html.Template.contextAfterText_unquotedEnd",
+      "GoLean.Html.Template.contextAfterText_badUnquoted",
+      "GoLean.Html.Template.contextAfterText_openURL"
+    ],
+    "check": "difftest/html/template/context-after-text/check.go"
+  },
+  "tCSSStr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/CSSStr.lean",
+    "model_symbol": "GoLean.Html.Template.tCSSStr",
+    "claim": "Scans CSS strings and URLs, closes on the state-specific delimiter, updates URL context from decoded text on the applicable paths, and reports unfinished escapes.",
+    "limits": "Uses the existing CSS decoder and URL transition. Error diagnostics are projected to their state and checked for ErrPartialEscape in Go. The differential matrix uses fixed starting metadata and supported states.",
+    "configurations": "14,010 direct pinned Go and compiled Lean cases: all byte strings through length four over seven representative bytes in five starting states, plus five explicit anchors.",
+    "theorems": [
+      "GoLean.Html.Template.tCSSStr_unfinishedEscape",
+      "GoLean.Html.Template.tCSSStr_queryAtExhaustion",
+      "GoLean.Html.Template.tCSSStr_closeBeforeURLUpdate",
+      "GoLean.Html.Template.tCSSStr_unquotedClose"
+    ],
+    "check": "difftest/html/template/css-str/check.go"
+  },
+  "tCSS": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/TCSS.lean",
+    "model_symbol": "GoLean.Html.Template.tCSS",
+    "claim": "Scans CSS for comment, string, and URL openers and returns the next state and consumed byte count. URL detection honors whitespace, case, and keyword boundaries.",
+    "limits": "The model projects a CSS starting context onto the next state and byte count. Go checks preservation of other fields for a fixed style context. Inputs exhaust short strings over a representative alphabet and include separate keyword and whitespace anchors.",
+    "configurations": "4,689 direct pinned Go and compiled Lean cases: all byte strings through length four over eight representative bytes and eight explicit boundary anchors.",
+    "theorems": [
+      "GoLean.Html.Template.tCSS_commentOpeners",
+      "GoLean.Html.Template.tCSS_quotedURL",
+      "GoLean.Html.Template.tCSS_keywordBoundary"
+    ],
+    "check": "difftest/html/template/t-css/check.go"
+  },
+  "tJSTmpl": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/JSTmpl.lean",
+    "model_symbol": "GoLean.Html.Template.tJSTmpl",
+    "claim": "Consumes escaped bytes together, stops at a closing backtick or interpolation opener, appends zero depth for interpolation, and reports a trailing escape.",
+    "limits": "The model projects the result to the transition kind, consumed bytes, and depth stack. The Go fixture additionally checks preservation of the input JavaScript context on normal transitions under the pinned toolchain. Diagnostic text and arbitrary initial metadata are outside the fixture domain.",
+    "configurations": "3,113 direct private Go and compiled Lean cases. Exhaustive byte strings through length four over six representative bytes, two starting depth stacks, and three explicit boundary anchors.",
+    "theorems": [
+      "GoLean.Html.Template.tJSTmpl_close",
+      "GoLean.Html.Template.tJSTmpl_interpolation",
+      "GoLean.Html.Template.tJSTmpl_unfinishedEscape"
+    ],
+    "check": "difftest/html/template/js-tmpl/check.go"
+  },
+  "tJSDelimited": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/JSDelimited.lean",
+    "model_symbol": "GoLean.Html.Template.tJSDelimited",
+    "claim": "Finds the closing JavaScript quote or regexp delimiter, skipping escapes and respecting regexp character classes. Reports the consumed byte count and distinguishes unfinished escapes from open classes.",
+    "limits": "The result model projects the Go context and diagnostic to an outcome code and byte count. Go checks the closing context and error categories. Diagnostic text and starting context metadata beyond the fixed script element are outside the differential matrix.",
+    "configurations": "14,049 direct private pinned Go and compiled Lean cases: all inputs through four bytes over eight representative byte values in three modes, plus six explicit anchors.",
+    "theorems": [
+      "GoLean.Html.Template.tJSDelimited_closingQuote",
+      "GoLean.Html.Template.tJSDelimited_unfinishedEscape",
+      "GoLean.Html.Template.tJSDelimited_openClass",
+      "GoLean.Html.Template.tJSDelimited_closeAfterClass"
+    ],
+    "check": "difftest/html/template/js-delimited/check.go"
+  },
+  "Template.Clone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/TemplateClone.lean",
+    "model_symbol": "GoLean.Html.Template.templateClone",
+    "claim": "Rejects cloning if the receiver or an associated template has executed. On success returns the selected name in a fresh namespace with copied trees.",
+    "limits": "Text cloning and deep tree copying are callbacks. Go checks separate wrapper, tree, and root node identities and verifies that edits to a clone leave the source namespace and rendering intact. Concurrency and synthetic missing associations are outside the fixtures.",
+    "configurations": "Six direct pinned Go and compiled Lean cases crossing the root or associated receiver with no execution, root execution, and associated-template execution.",
+    "theorems": [
+      "GoLean.Html.Template.templateClone_escaped",
+      "GoLean.Html.Template.templateClone_blockedAssociation",
+      "GoLean.Html.Template.templateClone_copiesPair"
+    ],
+    "check": "difftest/html/template/template-clone/check.go"
+  },
+  "escapeTemplate": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/TopLevelEscape.lean",
+    "model_symbol": "GoLean.Html.Template.topLevelEscapeTemplate",
+    "claim": "Names an existing diagnostic or reports a non-text end context, disabling the named template if present. A text result without an error commits edits before marking the template escaped.",
+    "limits": "The model takes the inferred context projection and represents namespace updates and commits as callbacks. Go observes error identity, both tree pointers, and pending edits. Arbitrary context inference and commit failures remain outside the fixtures.",
+    "configurations": "Four direct private Go and compiled Lean cases: successful commit, non-text end, preexisting diagnostic, and missing target.",
+    "theorems": [
+      "GoLean.Html.Template.topLevelEscapeTemplate_existing",
+      "GoLean.Html.Template.topLevelEscapeTemplate_nonText",
+      "GoLean.Html.Template.topLevelEscapeTemplate_success"
+    ],
+    "check": "difftest/html/template/top-level-escape/check.go"
+  },
+  "Template.escape": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/TemplateEscape.lean",
+    "model_symbol": "GoLean.Html.Template.templateEscape",
+    "claim": "Sets the namespace execution guard, reuses cached outcomes, rejects an incomplete uncached template, and records a fresh escape result when a tree is available.",
+    "limits": "Contextual escaping is a callback. Go tests repeated calls and error identity, but does not exercise arbitrary body escaping or concurrent locking.",
+    "configurations": "Five direct private pinned Go and compiled Lean fixtures: incomplete, fresh success and failure, and cached success and failure.",
+    "theorems": [
+      "GoLean.Html.Template.templateEscape_cached",
+      "GoLean.Html.Template.templateEscape_incomplete",
+      "GoLean.Html.Template.templateEscape_fresh"
+    ],
+    "check": "difftest/html/template/template-escape/check.go"
+  },
+  "Template.lookupAndEscapeTemplate": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/LookupAndEscape.lean",
+    "model_symbol": "GoLean.Html.Template.lookupAndEscapeTemplate",
+    "claim": "Sets the execution guard, prioritizes cached failures over completeness checks, returns the target alongside fresh escape errors, and reuses cached successful escapes.",
+    "limits": "The model receives lookup and completeness results and delegates fresh escaping. The out-of-sync panic is represented as a distinct outcome. Go checks exact lookup diagnostics, cached error identity, and the panic on a deliberately inconsistent namespace. Locking and arbitrary contextual escaping remain outside the claim.",
+    "configurations": "Seven direct private pinned Go and compiled Lean fixtures: undefined, incomplete, inconsistent, cached failure, fresh success, fresh failure, and cached success.",
+    "theorems": [
+      "GoLean.Html.Template.lookupAndEscapeTemplate_cachedError",
+      "GoLean.Html.Template.lookupAndEscapeTemplate_freshError",
+      "GoLean.Html.Template.lookupAndEscapeTemplate_cachedSuccess"
+    ],
+    "check": "difftest/html/template/lookup-and-escape/check.go"
+  },
+  "Template.ExecuteTemplate": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/TemplateExecute.lean",
+    "model_symbol": "GoLean.Html.Template.templateExecuteTemplate",
+    "claim": "Returns a named lookup or escape error before writing. On success executes the selected template with the supplied writer and data, preserving execution errors and partial output.",
+    "limits": "Lookup, contextual escaping, and execution are supplied as callbacks. Go fixtures cover a missing name, but do not exhaust namespace errors, runtime data types, or concurrent writers.",
+    "configurations": "24 direct pinned Go and compiled Lean cases crossing successful escaped output, runtime failure, contextual escape failure, and missing name with six writer capacities. The shared check also runs 18 Execute cases.",
+    "theorems": [
+      "GoLean.Html.Template.templateExecuteTemplate_lookupError",
+      "GoLean.Html.Template.templateExecuteTemplate_forwards"
+    ],
+    "check": "difftest/html/template/template-execute/check.go"
+  },
+  "Template.Execute": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/TemplateExecute.lean",
+    "model_symbol": "GoLean.Html.Template.templateExecute",
+    "claim": "Retains escape effects and returns an escape error before writing. After successful escaping, forwards the data and writer to execution and preserves its result and partial output.",
+    "limits": "Escaping and text execution are modeled as callbacks. The Go fixture observes the parse guard, writer output, and error category and identity. General escaping, runtime evaluation, and concurrent writers are outside the tested domain.",
+    "configurations": "Eighteen direct pinned Go and compiled Lean cases crossing escaped interpolation, execution failure, and contextual escape failure with six writer capacities.",
+    "theorems": [
+      "GoLean.Html.Template.templateExecute_escapeError",
+      "GoLean.Html.Template.templateExecute_forwards"
+    ],
+    "check": "difftest/html/template/template-execute/check.go"
+  },
+  "Template.Parse": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/TemplateParse.lean",
+    "model_symbol": "GoLean.Html.Template.templateParse",
+    "claim": "Leaves the HTML namespace unchanged on a parseability or syntax error. On success it publishes every association returned by the text parser.",
+    "limits": "Text parsing and per-name publication are modeled as callbacks. Go checks return identity, existing wrapper identity, tree content, and rendering. General parser grammar, concurrency, and custom delimiters are outside the fixture domain.",
+    "configurations": "Twelve direct pinned Go and compiled Lean cases crossing fresh and executed receivers with empty, replacement, new-definition, mixed, and malformed inputs.",
+    "theorems": [
+      "GoLean.Html.Template.templateParse_blocked",
+      "GoLean.Html.Template.templateParse_syntaxError",
+      "GoLean.Html.Template.templateParse_publishes"
+    ],
+    "check": "difftest/html/template/template-parse/check.go"
+  },
+  "Template.AddParseTree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/AddParseTree.lean",
+    "model_symbol": "GoLean.Html.Template.addParseTree",
+    "claim": "Rejects a parseability error before publishing an association. On success the HTML association uses the text-template handle and effective tree returned by the underlying operation.",
+    "limits": "The text-template operation and namespace update are modeled as callbacks. Go checks tree pointer identity, lookup identity, and rendering for nonempty trees. Concurrent association and invalid tree pointers are outside the tested domain.",
+    "configurations": "Twelve direct pinned Go and compiled Lean cases crossing fresh and executed templates, receiver name, associated name, and new name, with empty and nonempty trees.",
+    "theorems": [
+      "GoLean.Html.Template.addParseTree_blocked",
+      "GoLean.Html.Template.addParseTree_publishesEffectiveTree"
+    ],
+    "check": "difftest/html/template/add-parse-tree/check.go"
+  },
+  "escaper.commit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/EscaperCommit.lean",
+    "model_symbol": "GoLean.Html.Template.escaperCommit",
+    "claim": "Installs functions and derived trees, applies action, template-name, and text edits in phase order, then resets transient maps. A failed phase prevents subsequent phases.",
+    "limits": "Phase effects are callbacks. Go observes registration, edits, persistent and transient maps, and the empty-namespace panic. Multiple entries per map, invalid pipeline inputs, and AddParseTree failure are outside the fixture domain.",
+    "configurations": "Nine direct pinned Go and compiled Lean cases: eight combinations of function registration, a derived tree, and queued edits, plus an empty namespace with pending state.",
+    "theorems": [
+      "GoLean.Html.Template.escaperCommit_abortDerived",
+      "GoLean.Html.Template.escaperCommit_complete"
+    ],
+    "check": "difftest/html/template/escaper-commit/check.go"
+  },
+  "escaper.escapeListConditionally": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/EscapeListConditionally.lean",
+    "model_symbol": "GoLean.Html.Template.escapeListConditionally",
+    "claim": "Returns the traversal context, merges speculative changes only after filter acceptance, and preserves shared traversal effects even when speculative changes are discarded.",
+    "limits": "Preparation, traversal, filter invocation, and merge effects are represented by callbacks. Go checks namespace and range sharing, output-cache copying, and all six map merges. Duplicate edits, map iteration order, and arbitrary traversal are outside the tested domain.",
+    "configurations": "Six direct pinned Go and compiled Lean cases crossing nil, rejecting, and accepting filters with nil lists and single break nodes.",
+    "theorems": [
+      "GoLean.Html.Template.escapeListConditionally_noFilter",
+      "GoLean.Html.Template.escapeListConditionally_filter"
+    ],
+    "check": "difftest/html/template/escape-list-conditionally/check.go"
+  },
+  "escaper.escapeTemplateBody": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/EscapeTemplateBody.lean",
+    "model_symbol": "GoLean.Html.Template.escapeTemplateBody",
+    "claim": "Seeds the assumed context, rejects body errors, and accepts a nonerror traversal if it is nonrecursive or agrees with the assumption. Rejection preserves the seeded state without applying speculative changes.",
+    "limits": "Cache seeding, traversal, and commit are callback inputs. Go checks the seeded cache, acceptance, output state, and recursive-call marker. Arbitrary template traversal and edit-map contents are outside the fixture domain.",
+    "configurations": "Five direct pinned Go and compiled Lean fixtures covering empty and nonrecursive bodies, recursive agreement and mismatch, and a missing-template error.",
+    "theorems": [
+      "GoLean.Html.Template.escapeTemplateBody_error",
+      "GoLean.Html.Template.escapeTemplateBody_nonrecursive",
+      "GoLean.Html.Template.escapeTemplateBody_recursive"
+    ],
+    "check": "difftest/html/template/escape-template-body/check.go"
+  },
+  "escaper.computeOutCtx": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ComputeOutCtx.lean",
+    "model_symbol": "GoLean.Html.Template.computeOutCtx",
+    "claim": "Returns an accepted first pass or retries once using the first result as the assumption. After two rejections it keeps the first result if it was an error and otherwise reports ErrOutputContext.",
+    "limits": "Body passes and error construction are callback inputs, with pass state threaded through both attempts. Go uses concrete bodies and checks the ErrOutputContext diagnostic. The Lean matrix also includes callback combinations excluded by the Go body filter.",
+    "configurations": "36 exhaustive scripted Lean outcomes over two acceptance flags and three context codes, plus four direct pinned Go fixtures covering first acceptance, retry acceptance, an existing error, and two rejected nonfinal assumptions.",
+    "theorems": [
+      "GoLean.Html.Template.computeOutCtx_first",
+      "GoLean.Html.Template.computeOutCtx_retry",
+      "GoLean.Html.Template.computeOutCtx_failed"
+    ],
+    "check": "difftest/html/template/compute-out-ctx/check.go"
+  },
+  "escaper.escapeTree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/EscapeTree.lean",
+    "model_symbol": "GoLean.Html.Template.escapeTree",
+    "claim": "Returns cached output before lookup, distinguishes missing and incomplete templates, and selects an existing derived tree or records a fresh copy when the context mangles the name.",
+    "limits": "The model takes the mangled name, cache result, and namespace membership as inputs, and delegates lookup, copying, and context computation. Go also checks the called marker and diagnostic line and node. Recursive context inference and arbitrary template bodies are outside the fixture domain.",
+    "configurations": "Ten direct private Go and compiled Lean cases crossing text and JavaScript contexts with cached, missing, incomplete, present, and previously derived fixtures.",
+    "theorems": [
+      "GoLean.Html.Template.escapeTree_cached",
+      "GoLean.Html.Template.escapeTree_missing",
+      "GoLean.Html.Template.escapeTree_reuses",
+      "GoLean.Html.Template.escapeTree_derives"
+    ],
+    "check": "difftest/html/template/escape-tree/check.go"
+  },
+  "escaper.escapeTemplate": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/EscapeTemplate.lean",
+    "model_symbol": "GoLean.Html.Template.escapeTemplate",
+    "claim": "Returns the context selected by escapeTree and queues the resolved name only when it differs. A needed edit fails on an occupied slot or a nil edit map.",
+    "limits": "Treats escapeTree output and name as inputs and projects the map onto the node's slot. Go uses prepopulated output caches and also checks the called marker and unchanged parse node. Uncached escapeTree behavior and commit-time application are outside scope.",
+    "configurations": "Direct pinned private method and compiled Lean. Exhaustive 18 fixture combinations of unchanged and context-mangled names, three cached output states, and nil, empty, and occupied edit slots.",
+    "theorems": [
+      "GoLean.Html.Template.escapeTemplate_same",
+      "GoLean.Html.Template.escapeTemplate_newEdit",
+      "GoLean.Html.Template.escapeTemplate_shared",
+      "GoLean.Html.Template.escapeTemplate_nilMap"
+    ],
+    "check": "difftest/html/template/escape-template/check.go"
+  },
+  "escaper.escapeList": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/EscapeList.lean",
+    "model_symbol": "GoLean.Html.Template.escapeList",
+    "claim": "Returns the starting context for an empty list. For a nonempty list, dispatches the first node even if the initial context is dead, returns immediately if the resulting context is dead, and otherwise passes the updated context to the remaining nodes.",
+    "limits": "Node dispatch and its effects are supplied as a state transition. The Go fixture checks the returned context and captured range contexts for comments, breaks, and continues. Other node dispatch, panic behavior, and template edit maps are outside the differential domain.",
+    "configurations": "Pinned private method through a same-package Go overlay and compiled Lean. Exhaustive lists of length zero through six over comments, breaks, and continues, from text, JavaScript, and dead states. 3,279 Go and Lean cases, plus three Go nil-list cases with a nil receiver.",
+    "theorems": [
+      "GoLean.Html.Template.escapeList_empty",
+      "GoLean.Html.Template.escapeList_stops",
+      "GoLean.Html.Template.escapeList_continues"
+    ],
+    "check": "difftest/html/template/escape-list/check.go"
+  },
+  "ensurePipelineContains": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Pipeline.lean",
+    "model_symbol": "GoLean.Html.Template.Pipeline.ensurePipelineContains",
+    "claim": "Merges the requested context escapers with the original pipeline, rewrites a singleton predefined call with arguments, and suppresses duplicates already in the kept prefix.",
+    "limits": "Valid pipeline shapes, repeated requests, nonidentifiers, terminal predefined escapers and empty requests. Observes both the command sequence and mutations of requested names.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 64,498 observations, including 4,498 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.Pipeline.ensurePipelineContains_noEscapers"
+    ],
+    "check": "difftest/html/template/pipeline/check.go",
+    "review_sources": [
+      "difftest/html/template/pipeline/testdata/pipeline_test.go"
+    ]
+  },
+  "nudge": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Pipeline.lean",
+    "model_symbol": "GoLean.Html.Template.Pipeline.nudge",
+    "claim": "Applies the empty transition for tag, after-name and before-value contexts, preserving the remaining state and object identities.",
+    "limits": "All state byte values with valid and selected invalid attribute bytes, including the before-value bounds panic. Checks parse nodes, diagnostics and depth backing identity.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 64,498 observations, including 4,498 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.Pipeline.nudge_beforeURL"
+    ],
+    "check": "difftest/html/template/pipeline/check.go",
+    "review_sources": [
+      "difftest/html/template/pipeline/testdata/pipeline_test.go"
+    ]
+  },
+  "htmlReplacer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/LiteralMarkup.lean",
+    "model_symbol": "GoLean.Html.Template.LiteralMarkup.htmlReplacer",
+    "claim": "Applies the specified rune replacement table and the conditional numeric escapes while preserving exact source byte widths.",
+    "limits": "All ASCII and malformed single bytes, both noncharacter bands and narrow and wide replacement tables.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 103,015 observations, including 43,015 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Independent well-formed text-extraction fixtures also pass.",
+    "theorems": [
+      "GoLean.Html.Template.LiteralMarkup.htmlReplacer_malformed"
+    ],
+    "check": "difftest/html/template/literal-markup/check.go",
+    "review_sources": [
+      "difftest/html/template/literal-markup/testdata/literal_markup_test.go"
+    ]
+  },
+  "stripTags": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/LiteralMarkup.lean",
+    "model_symbol": "GoLean.Html.Template.LiteralMarkup.stripTags",
+    "claim": "Walks the pinned HTML contexts to extract text while skipping tags, comments and raw script and CSS bodies.",
+    "limits": "Well-formed and malformed bounded markup, quoted greater-than signs, RCDATA and unclosed tags. The model follows the pinned truncation behavior documented in the contract probe.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 103,015 observations, including 43,015 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Independent well-formed text-extraction fixtures also pass.",
+    "theorems": [
+      "GoLean.Html.Template.LiteralMarkup.stripTags_empty"
+    ],
+    "check": "difftest/html/template/literal-markup/check.go",
+    "review_sources": [
+      "difftest/html/template/literal-markup/testdata/literal_markup_test.go",
+      "difftest/html/template/literal-markup/contract/main.go"
+    ]
+  },
+  "htmlNospaceEscaper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/LiteralMarkup.lean",
+    "model_symbol": "GoLean.Html.Template.LiteralMarkup.htmlNospaceEscaper",
+    "claim": "Produces unquoted-attribute escapes, normalizes trusted HTML after tag removal and substitutes the empty-value failsafe.",
+    "limits": "Plain, HTML and other typed arguments, pointer forms and mixed calls.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 103,015 observations, including 43,015 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Independent well-formed text-extraction fixtures also pass.",
+    "theorems": [
+      "GoLean.Html.Template.LiteralMarkup.htmlNospaceEscaper_empty"
+    ],
+    "check": "difftest/html/template/literal-markup/check.go",
+    "review_sources": [
+      "difftest/html/template/literal-markup/testdata/literal_markup_test.go"
+    ]
+  },
+  "attrEscaper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/LiteralMarkup.lean",
+    "model_symbol": "GoLean.Html.Template.LiteralMarkup.attrEscaper",
+    "claim": "Escapes quoted-attribute text and normalizes trusted HTML after extracting its text.",
+    "limits": "Plain and typed arguments, literal entities, malformed UTF-8 and markup.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 103,015 observations, including 43,015 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Independent well-formed text-extraction fixtures also pass.",
+    "theorems": [
+      "GoLean.Html.Template.LiteralMarkup.attrEscaper_plainQuote"
+    ],
+    "check": "difftest/html/template/literal-markup/check.go",
+    "review_sources": [
+      "difftest/html/template/literal-markup/testdata/literal_markup_test.go",
+      "difftest/html/template/literal-markup/contract/main.go"
+    ]
+  },
+  "rcdataEscaper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/LiteralMarkup.lean",
+    "model_symbol": "GoLean.Html.Template.LiteralMarkup.rcdataEscaper",
+    "claim": "Escapes RCDATA text, retaining preexisting entities in trusted HTML.",
+    "limits": "Plain and typed arguments, punctuation, entities and malformed bytes.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 103,015 observations, including 43,015 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Independent well-formed text-extraction fixtures also pass.",
+    "theorems": [
+      "GoLean.Html.Template.LiteralMarkup.rcdataEscaper_entity"
+    ],
+    "check": "difftest/html/template/literal-markup/check.go",
+    "review_sources": [
+      "difftest/html/template/literal-markup/testdata/literal_markup_test.go"
+    ]
+  },
+  "htmlEscaper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/LiteralMarkup.lean",
+    "model_symbol": "GoLean.Html.Template.LiteralMarkup.htmlEscaper",
+    "claim": "Preserves a trusted HTML value and escapes ordinary values for HTML text.",
+    "limits": "Typed single arguments, pointers and mixed calls with loss of the trusted content type.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 103,015 observations, including 43,015 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Independent well-formed text-extraction fixtures also pass.",
+    "theorems": [
+      "GoLean.Html.Template.LiteralMarkup.htmlEscaper_trusted"
+    ],
+    "check": "difftest/html/template/literal-markup/check.go",
+    "review_sources": [
+      "difftest/html/template/literal-markup/testdata/literal_markup_test.go"
+    ]
+  },
+  "htmlNameFilter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/LiteralMarkup.lean",
+    "model_symbol": "GoLean.Html.Template.LiteralMarkup.htmlNameFilter",
+    "claim": "Preserves trusted attributes and accepts only lowercased plain ASCII alphanumeric names outside the special attribute classes.",
+    "limits": "Known attributes and prefixes, non-ASCII and malformed input, empty names and all argument content kinds.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 103,015 observations, including 43,015 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Independent well-formed text-extraction fixtures also pass.",
+    "theorems": [
+      "GoLean.Html.Template.LiteralMarkup.htmlNameFilter_trusted"
+    ],
+    "check": "difftest/html/template/literal-markup/check.go",
+    "review_sources": [
+      "difftest/html/template/literal-markup/testdata/literal_markup_test.go"
+    ]
+  },
+  "filterSrcsetElement": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ResourceEscaping.lean",
+    "model_symbol": "GoLean.Html.Template.ResourceEscaping.filterSrcsetElement",
+    "claim": "Normalizes a safe source URL and preserves valid HTML whitespace and descriptor bytes.",
+    "limits": "Builder prefixes and nil builders, bounded signed indices, validation order and bounds panics.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 101,958 observations, including 41,958 boundary rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ResourceEscaping.filterSrcsetElement_nil"
+    ],
+    "check": "difftest/html/template/resource-escaping/check.go",
+    "review_sources": [
+      "difftest/html/template/resource-escaping/testdata/resource_test.go",
+      "difftest/html/template/literal-markup/testdata/literal_markup_test.go"
+    ]
+  },
+  "srcsetFilterAndEscaper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ResourceEscaping.lean",
+    "model_symbol": "GoLean.Html.Template.ResourceEscaping.srcsetFilterAndEscaper",
+    "claim": "Filters comma-separated candidates and preserves trusted source sets or normalizes trusted single URLs.",
+    "limits": "Typed, plain and mixed arguments with bounded byte strings, malformed UTF-8 and source descriptors.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 101,958 observations, including 41,958 boundary rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ResourceEscaping.srcsetFilterAndEscaper_trusted"
+    ],
+    "check": "difftest/html/template/resource-escaping/check.go",
+    "review_sources": [
+      "difftest/html/template/resource-escaping/testdata/resource_test.go",
+      "difftest/html/template/literal-markup/testdata/literal_markup_test.go"
+    ]
+  },
+  "cssEscaper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ResourceEscaping.lean",
+    "model_symbol": "GoLean.Html.Template.ResourceEscaping.cssEscaper",
+    "claim": "Escapes CSS and HTML special bytes and terminates ambiguous hexadecimal escapes.",
+    "limits": "Single-byte boundaries, malformed UTF-8, escape separators and typed or mixed arguments.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 101,958 observations, including 41,958 boundary rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ResourceEscaping.cssEscaper_quote"
+    ],
+    "check": "difftest/html/template/resource-escaping/check.go",
+    "review_sources": [
+      "difftest/html/template/resource-escaping/testdata/resource_test.go",
+      "difftest/html/template/literal-markup/testdata/literal_markup_test.go"
+    ]
+  },
+  "cssValueFilter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ResourceEscaping.lean",
+    "model_symbol": "GoLean.Html.Template.ResourceEscaping.cssValueFilter",
+    "claim": "Decodes CSS escapes and checks punctuation and reduced identifiers for ordinary values.",
+    "limits": "Bounded byte strings with CSS escapes, accepted values, rejection cases and trusted CSS.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 101,958 observations, including 41,958 boundary rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ResourceEscaping.cssValueFilter_trusted"
+    ],
+    "check": "difftest/html/template/resource-escaping/check.go",
+    "review_sources": [
+      "difftest/html/template/resource-escaping/testdata/resource_test.go",
+      "difftest/html/template/literal-markup/testdata/literal_markup_test.go"
+    ]
+  },
+  "replace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ScriptStrings.lean",
+    "model_symbol": "GoLean.Html.Template.ScriptStrings.replace",
+    "claim": "Replaces control runes before consulting the supplied table, escapes Unicode separators and copies untouched source bytes.",
+    "limits": "ASCII, arbitrary byte strings, Unicode separators, custom replacement table precedence, and ordinary and typed arguments including pointer and mixed-argument paths.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 96,480 observations, including 36,480 boundary rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ScriptStrings.replace_controlPriority"
+    ],
+    "check": "difftest/html/template/script-strings/check.go",
+    "review_sources": [
+      "difftest/html/template/script-strings/testdata/script_strings_test.go",
+      "difftest/html/template/literal-markup/testdata/literal_markup_test.go"
+    ]
+  },
+  "jsStrEscaper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ScriptStrings.lean",
+    "model_symbol": "GoLean.Html.Template.ScriptStrings.jsStrEscaper",
+    "claim": "Escapes ordinary JavaScript string contents and preserves existing escapes in typed JSStr values.",
+    "limits": "ASCII, arbitrary byte strings, Unicode separators, custom replacement table precedence, and ordinary and typed arguments including pointer and mixed-argument paths.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 96,480 observations, including 36,480 boundary rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ScriptStrings.jsStrEscaper_existingEscape"
+    ],
+    "check": "difftest/html/template/script-strings/check.go",
+    "review_sources": [
+      "difftest/html/template/script-strings/testdata/script_strings_test.go",
+      "difftest/html/template/literal-markup/testdata/literal_markup_test.go"
+    ]
+  },
+  "jsTmplLitEscaper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ScriptStrings.lean",
+    "model_symbol": "GoLean.Html.Template.ScriptStrings.jsTmplLitEscaper",
+    "claim": "Escapes string contents including template literal punctuation.",
+    "limits": "ASCII, arbitrary byte strings, Unicode separators, custom replacement table precedence, and ordinary and typed arguments including pointer and mixed-argument paths.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 96,480 observations, including 36,480 boundary rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ScriptStrings.jsTmplLitEscaper_dollar"
+    ],
+    "check": "difftest/html/template/script-strings/check.go",
+    "review_sources": [
+      "difftest/html/template/script-strings/testdata/script_strings_test.go",
+      "difftest/html/template/literal-markup/testdata/literal_markup_test.go"
+    ]
+  },
+  "jsRegexpEscaper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ScriptStrings.lean",
+    "model_symbol": "GoLean.Html.Template.ScriptStrings.jsRegexpEscaper",
+    "claim": "Escapes regular-expression metacharacters and emits an empty noncapturing group for empty input.",
+    "limits": "ASCII, arbitrary byte strings, Unicode separators, custom replacement table precedence, and ordinary and typed arguments including pointer and mixed-argument paths.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 96,480 observations, including 36,480 boundary rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ScriptStrings.jsRegexpEscaper_empty"
+    ],
+    "check": "difftest/html/template/script-strings/check.go",
+    "review_sources": [
+      "difftest/html/template/script-strings/testdata/script_strings_test.go",
+      "difftest/html/template/literal-markup/testdata/literal_markup_test.go"
+    ]
+  },
+  "jsValEscaper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ScriptValue.lean",
+    "model_symbol": "GoLean.Html.Template.ScriptValue.jsValEscaper",
+    "claim": "Preserves trusted JavaScript, quotes trusted string fragments, and formats marshaled values with appropriate padding, separator escapes and error comments.",
+    "limits": "Direct checks include trusted types, plain and malformed byte strings, signed integers, booleans, nil, variadic input, Stringer and custom JSON marshaling. The model receives custom marshaling results or errors and projects variadic arguments to formatted strings.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 64,587 observations, including 4,587 boundary rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.ScriptValue.jsValEscaper_trusted"
+    ],
+    "check": "difftest/html/template/script-value/check.go",
+    "review_sources": [
+      "difftest/html/template/script-value/testdata/script_value_test.go",
+      "difftest/html/template/literal-markup/testdata/literal_markup_test.go"
+    ]
+  },
+  "ParseFiles": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ParseFiles.lean",
+    "model_symbol": "GoLean.Html.Template.packageParseFiles",
+    "claim": "Delegates to parseFiles with a nil receiver, the OS reader, and the supplied filenames in their original order.",
+    "limits": "The OS reader and parser are modeled as callbacks. Go fixtures cover root naming, output, and error propagation with real files. Parser grammar and concurrent filesystem changes are outside scope.",
+    "configurations": "Direct package function and compiled Lean. 86 cases: all lists of zero through three filenames over two same-base successes, a malformed template, and a missing file, plus a distinct-name case. The shared driver also checks the private helper and method.",
+    "theorems": [
+      "GoLean.Html.Template.packageParseFiles_delegates"
+    ],
+    "check": "difftest/html/template/parse-files/check.go"
+  },
+  "Template.ParseFiles": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ParseFiles.lean",
+    "model_symbol": "GoLean.Html.Template.templateParseFiles",
+    "claim": "Delegates to parseFiles with the same receiver, the OS reader, and the original ordered filename list.",
+    "limits": "The model takes the OS reader and template parser as callbacks. The Go fixture uses real files and observes root identity, replacement order, retained edits, and errors. Filesystem races and parser grammar are outside the claim.",
+    "configurations": "256 direct method cases on pinned Go and compiled Lean. Covers nil, fresh, and executed receivers with all zero-to-three filename lists over two same-base successes, a malformed template, and a missing file, plus one distinct-name case. The shared driver also checks 256 private helper cases.",
+    "theorems": [
+      "GoLean.Html.Template.templateParseFiles_delegates"
+    ],
+    "check": "difftest/html/template/parse-files/check.go"
+  },
+  "parseFiles": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ParseFiles.lean",
+    "model_symbol": "GoLean.Html.Template.parseFiles",
+    "claim": "Checks receiver parseability before reading files, selects the first successfully read name as the root when no receiver was supplied, and stops on a read or parse error while retaining prior parsing effects.",
+    "limits": "The model delegates file reading and template allocation, association, and parsing to callbacks. The Go fixture checks read order, root selection, duplicate-name replacement, and prior successful edits visible through an existing root. Parser grammar and concurrent mutation are outside scope.",
+    "configurations": "Direct private helper on pinned Go and compiled Lean. 255 cases crossing nil, fresh, and executed roots with all zero-to-three file lists over two successful same-name reads, a parse error, and a read error. One additional distinct-name case checks root and associated template selection.",
+    "theorems": [
+      "GoLean.Html.Template.parseFiles_checkError",
+      "GoLean.Html.Template.parseFiles_parseError",
+      "GoLean.Html.Template.parseFiles_firstName"
+    ],
+    "check": "difftest/html/template/parse-files/check.go"
+  },
+  "ParseFS": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ParseFS.lean",
+    "model_symbol": "GoLean.Html.Template.packageParseFS",
+    "claim": "Delegates to parseFS with a nil receiver, the supplied filesystem, and the original ordered variadic pattern list.",
+    "limits": "Shares the parseFS model and represents filesystem globbing and parsing as callbacks. The Go fixture checks the root name, glob and file-read order, and early errors. Path matching internals and parser or file-read failures are outside this differential domain.",
+    "configurations": "Direct pinned package function and compiled Lean. Exhaustive 85 lists of zero through three patterns over two successful match lists, an empty match, and a glob error. The shared driver also tests 255 cases for the helper and 255 for the method.",
+    "theorems": [
+      "GoLean.Html.Template.packageParseFS_delegates"
+    ],
+    "check": "difftest/html/template/parse-fs/check.go"
+  },
+  "Template.ParseFS": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ParseFS.lean",
+    "model_symbol": "GoLean.Html.Template.templateParseFS",
+    "claim": "Delegates to parseFS with the same receiver, filesystem, and ordered variadic pattern list.",
+    "limits": "Reuses the parseFS model with filesystem and parse callbacks. The Go test observes glob calls, file reads, receiver identity, and error precedence with a scripted filesystem. Path matching, parser internals, and filesystem read failures are outside the tested domain.",
+    "configurations": "Direct pinned method call and compiled Lean. 255 cases crossing nil, fresh, and executed receivers with all lists of zero through three patterns drawn from two match lists, an empty match, and a glob error. The shared driver reruns these cases for the helper.",
+    "theorems": [
+      "GoLean.Html.Template.templateParseFS_delegates"
+    ],
+    "check": "difftest/html/template/parse-fs/check.go"
+  },
+  "parseFS": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ParseFS.lean",
+    "model_symbol": "GoLean.Html.Template.parseFS",
+    "claim": "Processes glob patterns in order, stops at the first glob error or empty match, and passes the combined ordered matches to the file parser. An empty pattern list passes an empty file list to the parser.",
+    "limits": "Globbing, error formatting, and file parsing are callbacks. Go observes ordered glob and file-read traces and receiver outcomes through a scripted fs.GlobFS. Path syntax, parser internals, and file-read failures are outside this differential domain.",
+    "configurations": "Direct pinned private helper through a Go overlay and compiled Lean. Exhaustive 255 cases crossing nil, fresh, and executed receivers with lists of zero through three patterns from two successful lists, an empty match, and a sentinel error.",
+    "theorems": [
+      "GoLean.Html.Template.parseFS_empty",
+      "GoLean.Html.Template.parseFS_firstError",
+      "GoLean.Html.Template.parseFS_firstEmpty",
+      "GoLean.Html.Template.parseFS_twoPatterns"
+    ],
+    "check": "difftest/html/template/parse-fs/check.go"
+  },
+  "ParseGlob": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ParseGlob.lean",
+    "model_symbol": "GoLean.Html.Template.packageParseGlob",
+    "claim": "Propagates glob errors, reports the original pattern on empty matches, and returns the result of parsing nonempty ordered matches with a nil receiver.",
+    "limits": "Shares the private parseGlob model. Filesystem globbing, the no-match error formatter, and root allocation and parsing are represented by callbacks. The Go check tests root naming and rendered output on its fixture files.",
+    "configurations": "Six package-level cases on the pinned Go entry point and compiled Lean, covering a malformed pattern, no matches, one or multiple matching files, a read error, and a parse error. The shared check also exercises the helper and method.",
+    "theorems": [
+      "GoLean.Html.Template.packageParseGlob_globError",
+      "GoLean.Html.Template.packageParseGlob_noMatches",
+      "GoLean.Html.Template.packageParseGlob_passMatches"
+    ],
+    "check": "difftest/html/template/parse-glob/check.go"
+  },
+  "Template.ParseGlob": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ParseGlob.lean",
+    "model_symbol": "GoLean.Html.Template.templateParseGlob",
+    "claim": "Forwards the receiver and original pattern to the glob parser. Receiver validation has precedence, and a successful nonempty match is parsed with that same receiver and the names in match order.",
+    "limits": "Shares the parseGlob model. Receiver validation, filesystem matching, formatting no-match errors, and template parsing are callback inputs. Partial parse mutations and filesystem races are outside scope.",
+    "configurations": "Direct method expression in the pinned Go overlay and compiled Lean. 18 cases crossing nil, fresh, and executed receivers with malformed, empty, single-match, multiple-match, parse-failure, and read-failure patterns. The same driver also checks the private helper.",
+    "theorems": [
+      "GoLean.Html.Template.templateParseGlob_checkError",
+      "GoLean.Html.Template.templateParseGlob_passMatches"
+    ],
+    "check": "difftest/html/template/parse-glob/check.go"
+  },
+  "parseGlob": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ParseGlob.lean",
+    "model_symbol": "GoLean.Html.Template.parseGlob",
+    "claim": "Gives the receiver parseability check precedence over globbing, propagates a glob error, reports the original pattern on an empty match, and returns the result of parsing the matched files in order.",
+    "limits": "Receiver validation, glob matching, error construction, and file parsing are delegated callbacks. The comparison exercises the actual filesystem and parser on a finite branch matrix. Filesystem races and receiver mutations on partial parse failure are outside the claim.",
+    "configurations": "Same-package Go overlay and compiled Lean. 18 cases crossing nil, fresh, and executed receivers with malformed, empty, single-match, multiple-match, parse-failure, and read-failure patterns.",
+    "theorems": [
+      "GoLean.Html.Template.parseGlob_checkError",
+      "GoLean.Html.Template.parseGlob_globError",
+      "GoLean.Html.Template.parseGlob_noMatches",
+      "GoLean.Html.Template.parseGlob_passMatches"
+    ],
+    "check": "difftest/html/template/parse-glob/check.go"
+  },
+  "readFileFS": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ReadFileFS.lean",
+    "model_symbol": "GoLean.Html.Template.readFileFS",
+    "claim": "The returned reader supplies the slash-based base name and forwards the original path, returned bytes and error through the filesystem read.",
+    "limits": "Models the callback result as an abstract value and computes path.Base on its raw bytes. Go checks the callback count, path, backing bytes and error identity, plus delegated Open success and failure.",
+    "configurations": "Same-package Go overlay on darwin/arm64 and compiled Lean. 11 path boundaries and 20,000 byte-string cases each at seeds 17, 2718 and 65537, plus two Go Open fallback cases.",
+    "theorems": [
+      "GoLean.Html.Template.readFileFS_forwards",
+      "GoLean.Html.Template.readFileFS_empty"
+    ],
+    "check": "difftest/html/template/read-file-fs/check.go",
+    "review_sources": [
+      "difftest/html/template/read-file-fs/testdata/file_test.go"
+    ]
+  },
+  "readFileOS": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/ReadFileOS.lean",
+    "model_symbol": "GoLean.Html.Template.readFileOS",
+    "claim": "Returns the Unix base name and the result of reading the original pathname.",
+    "limits": "Unix pathname rules. The Lean model treats the OS read as a callback. Go runs isolated real filesystem cases for reads, missing files, directories, trailing slashes and invalid names. Windows and Plan 9 are outside scope.",
+    "configurations": "Same-package Go overlay on darwin/arm64 and compiled Lean against component and filesystem fixture oracles. 11 boundaries and 20,000 paths each at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.readFileOS_forwards",
+      "GoLean.Html.Template.readFileOS_empty"
+    ],
+    "check": "difftest/html/template/read-file-os/check.go",
+    "review_sources": [
+      "difftest/html/template/read-file-os/testdata/file_test.go"
+    ]
+  },
+  "escaper.editActionNode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/EscaperEdits.lean",
+    "model_symbol": "GoLean.Html.Template.editActionNode",
+    "claim": "Records a deferred edit by pointer identity. A duplicate panics before replacing the existing edit, and a nil edit map panics on assignment.",
+    "limits": "Projects only the targeted map slot and panic category. Go also checks panic text and uses distinct nodes with identical contents. Commit and nil receiver behavior are outside scope.",
+    "configurations": "Same-package Go overlay on darwin/arm64 and compiled Lean. Three slot boundaries and 20,000 generated edits each from seeds 17, 2718 and 65537 for each method.",
+    "theorems": [
+      "GoLean.Html.Template.editActionNode_duplicate"
+    ],
+    "check": "difftest/html/template/escaper-edits/check.go",
+    "review_sources": [
+      "difftest/html/template/escaper-edits/testdata/edits_test.go"
+    ]
+  },
+  "escaper.editTemplateNode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/EscaperEdits.lean",
+    "model_symbol": "GoLean.Html.Template.editTemplateNode",
+    "claim": "Records a deferred edit by pointer identity. A duplicate panics before replacing the existing edit, and a nil edit map panics on assignment.",
+    "limits": "Projects only the targeted map slot and panic category. Go also checks panic text and uses distinct nodes with identical contents. Commit and nil receiver behavior are outside scope.",
+    "configurations": "Same-package Go overlay on darwin/arm64 and compiled Lean. Three slot boundaries and 20,000 generated edits each from seeds 17, 2718 and 65537 for each method.",
+    "theorems": [
+      "GoLean.Html.Template.editTemplateNode_duplicate"
+    ],
+    "check": "difftest/html/template/escaper-edits/check.go",
+    "review_sources": [
+      "difftest/html/template/escaper-edits/testdata/edits_test.go"
+    ]
+  },
+  "escaper.editTextNode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/EscaperEdits.lean",
+    "model_symbol": "GoLean.Html.Template.editTextNode",
+    "claim": "Records a deferred edit by pointer identity. A duplicate panics before replacing the existing edit, and a nil edit map panics on assignment.",
+    "limits": "Projects only the targeted map slot and panic category. Go also checks panic text and uses distinct nodes with identical contents. Commit and nil receiver behavior are outside scope.",
+    "configurations": "Same-package Go overlay on darwin/arm64 and compiled Lean. Three slot boundaries and 20,000 generated edits each from seeds 17, 2718 and 65537 for each method.",
+    "theorems": [
+      "GoLean.Html.Template.editTextNode_duplicate"
+    ],
+    "check": "difftest/html/template/escaper-edits/check.go",
+    "review_sources": [
+      "difftest/html/template/escaper-edits/testdata/edits_test.go"
+    ]
+  },
+  "makeEscaper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/MakeEscaper.lean",
+    "model_symbol": "GoLean.Html.Template.makeEscaper",
+    "claim": "Preserves the supplied namespace, initializes six empty maps and leaves range context unset.",
+    "limits": "Models namespace identity and map allocation and emptiness. The Go check also mutates every map to verify isolation between returned escapers.",
+    "configurations": "Direct same-package Go overlay on darwin/arm64 and compiled Lean. The namespace domain is covered up to pointer identity by nil and two distinct nonnil namespaces; Go checks three constructions per namespace.",
+    "theorems": [
+      "GoLean.Html.Template.makeEscaper_namespace",
+      "GoLean.Html.Template.makeEscaper_blank"
+    ],
+    "check": "difftest/html/template/make-escaper/check.go",
+    "review_sources": [
+      "difftest/html/template/make-escaper/testdata/make_test.go"
+    ]
+  },
+  "escaper.arbitraryTemplate": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/EscaperLookup.lean",
+    "model_symbol": "GoLean.Html.Template.arbitraryTemplate",
+    "claim": "Returns a namespace member when one exists. A nil namespace and an empty namespace panic.",
+    "limits": "Models lookup results and panic categories. The model takes one map iteration order as input. Go asserts member identity and lookup precedence within properly associated text templates.",
+    "configurations": "Direct same-package Go overlay on darwin/arm64 and compiled Lean. 16 combinations of nil, empty, single-member and two-member namespaces crossed with text and derived lookup presence.",
+    "theorems": [
+      "GoLean.Html.Template.arbitraryTemplate_member"
+    ],
+    "check": "difftest/html/template/escaper-lookup/check.go",
+    "review_sources": [
+      "difftest/html/template/escaper-lookup/testdata/lookup_test.go"
+    ]
+  },
+  "escaper.template": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/EscaperLookup.lean",
+    "model_symbol": "GoLean.Html.Template.escaperTemplate",
+    "claim": "Prefers the associated text template and falls back to a derived template on a miss. Namespace panics happen before lookup.",
+    "limits": "Models lookup results and panic categories. The model takes one map iteration order as input. Go asserts member identity and lookup precedence within properly associated text templates.",
+    "configurations": "Direct same-package Go overlay on darwin/arm64 and compiled Lean. 16 combinations of nil, empty, single-member and two-member namespaces crossed with text and derived lookup presence.",
+    "theorems": [
+      "GoLean.Html.Template.escaperTemplate_priority",
+      "GoLean.Html.Template.escaperTemplate_fallback"
+    ],
+    "check": "difftest/html/template/escaper-lookup/check.go",
+    "review_sources": [
+      "difftest/html/template/escaper-lookup/testdata/lookup_test.go"
+    ]
+  },
+  "Template.DefinedTemplates": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/DefinedTemplates.lean",
+    "model_symbol": "GoLean.Html.Template.definedTemplates",
+    "claim": "Lists exactly the defined template names using canonical Go quoting and comma-space separators, with no heading when there are no definitions.",
+    "limits": "Models one Go map iteration order. Go checks the actual list as a multiset and checks exact quoting and delimiters. Covers initialized Template receivers.",
+    "configurations": "Direct public Go 1.27.0 on darwin/arm64 and compiled Lean. Four boundary cases and 20,000 name-list cases each at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Html.Template.definedTemplates_undefined",
+      "GoLean.Html.Template.definedTemplates_empty"
+    ],
+    "check": "difftest/html/template/defined-templates/check.go"
+  },
+  "Template.Option": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Option.lean",
+    "model_symbol": "GoLean.Html.Template.templateOption",
+    "claim": "Applies missing-key options in order and returns the same template on success. The first invalid option panics while retaining previous changes.",
+    "limits": "Models option state and panic text on initialized receivers. Go checks the resulting state through execution of an associated template.",
+    "configurations": "Pinned Go 1.27.0 on darwin/arm64 and compiled Lean. Exhausts 1,200 combinations of all three starting states and sequences of up to three options over four valid spellings and three invalid representatives.",
+    "theorems": [
+      "GoLean.Html.Template.templateOption_empty",
+      "GoLean.Html.Template.templateOption_stops",
+      "GoLean.Html.Template.templateOption_partial"
+    ],
+    "check": "difftest/html/template/template-option/check.go"
+  },
+  "Template.Funcs": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Html/Template/Funcs.lean",
+    "model_symbol": "GoLean.Html.Template.templateFuncs",
+    "claim": "Registers valid functions for parsing and execution and returns the same template on success. On validation panic the parse table stays unchanged, while earlier entries in iteration order may have updated the execution table.",
+    "limits": "Projects name classification, reflected signatures and function identity. Iteration order is an input. The Go comparison checks representative identifier and signature errors, replacement and mixed valid/invalid batches through execution and parsing.",
+    "configurations": "Pinned Go 1.27.0 on darwin/arm64 and compiled Lean. Nine public Go cases and ten Lean rows, including both orders of the mixed batch.",
+    "theorems": [
+      "GoLean.Html.Template.templateFuncs_parseUnchangedOnError"
+    ],
+    "check": "difftest/html/template/template-funcs/check.go"
+  }
+}

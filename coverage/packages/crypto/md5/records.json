@@ -1,0 +1,32 @@
+{
+  "digest.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Md5/DigestMetadata.lean",
+    "model_symbol": "GoLean.Crypto.Md5.digestSize",
+    "claim": "Returns the digest size of 16 bytes.",
+    "limits": "The source ignores the receiver. The model covers the constant query result.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64 same-package overlay compares nil, zero and reset receivers and receivers after writing 63, 64 and 65 bytes. Compiled Lean is compared to the same bit-width contract.",
+    "theorems": [
+      "GoLean.Crypto.Md5.digestSize_bytes"
+    ],
+    "check": "difftest/crypto/md5/digest-metadata/check.go",
+    "review_sources": [
+      "difftest/crypto/md5/digest-metadata/testdata/metadata_test.go"
+    ]
+  },
+  "digest.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Md5/DigestMetadata.lean",
+    "model_symbol": "GoLean.Crypto.Md5.digestBlockSize",
+    "claim": "Returns the block size of 64 bytes.",
+    "limits": "The source ignores the receiver. The model covers the constant query result.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64 same-package overlay compares nil, zero and reset receivers and receivers after writing 63, 64 and 65 bytes. Compiled Lean is compared to the same bit-width contract.",
+    "theorems": [
+      "GoLean.Crypto.Md5.digestBlockSize_bytes"
+    ],
+    "check": "difftest/crypto/md5/digest-metadata/check.go",
+    "review_sources": [
+      "difftest/crypto/md5/digest-metadata/testdata/metadata_test.go"
+    ]
+  }
+}

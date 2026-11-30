@@ -1,0 +1,320 @@
+{
+  "NewABIConfig": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABIMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABIMetadata.newABIConfig",
+    "claim": "Stores integer and float register counts, local frame offset, and the ABI identifier.",
+    "limits": "Bounded, nonoverflowing native metadata and nonnil receivers, with the complete uint8 ABI identifier range available. Register identifiers are ordinary indices. FrameOffset requires an assigned stack or spill offset, excluding the fatal unassigned sentinel. Alignment accepts zero or 1, 2, 4, or 8. Configuration identity is represented by an opaque token. ABI analysis and register or frame layout construction are outside scope.",
+    "configurations": "1,620 fixed and 60,000 seeded rows at seeds 17, 2718 and 65537. Pinned Go same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.ABIMetadata.newABIConfig_fields"
+    ],
+    "check": "difftest/cmd/compile/abi-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/abi-metadata/testdata/metadata_test.go",
+      "difftest/cmd/compile/abi-metadata/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/abi-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abi/NewABIConfig.md"
+  },
+  "ABIConfig.Which": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABIMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABIMetadata.configWhich",
+    "claim": "Returns the stored unsigned ABI identifier.",
+    "limits": "Bounded, nonoverflowing native metadata and nonnil receivers, with the complete uint8 ABI identifier range available. Register identifiers are ordinary indices. FrameOffset requires an assigned stack or spill offset, excluding the fatal unassigned sentinel. Alignment accepts zero or 1, 2, 4, or 8. Configuration identity is represented by an opaque token. ABI analysis and register or frame layout construction are outside scope.",
+    "configurations": "1,620 fixed and 60,000 seeded rows at seeds 17, 2718 and 65537. Pinned Go same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.ABIMetadata.configWhich_number"
+    ],
+    "check": "difftest/cmd/compile/abi-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/abi-metadata/testdata/metadata_test.go",
+      "difftest/cmd/compile/abi-metadata/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/abi-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abi/ABIConfig.Which.md"
+  },
+  "ABIConfig.LocalsOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABIMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABIMetadata.localsOffset",
+    "claim": "Returns the stored local frame offset.",
+    "limits": "Bounded, nonoverflowing native metadata and nonnil receivers, with the complete uint8 ABI identifier range available. Register identifiers are ordinary indices. FrameOffset requires an assigned stack or spill offset, excluding the fatal unassigned sentinel. Alignment accepts zero or 1, 2, 4, or 8. Configuration identity is represented by an opaque token. ABI analysis and register or frame layout construction are outside scope.",
+    "configurations": "1,620 fixed and 60,000 seeded rows at seeds 17, 2718 and 65537. Pinned Go same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.ABIMetadata.localsOffset_offset"
+    ],
+    "check": "difftest/cmd/compile/abi-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/abi-metadata/testdata/metadata_test.go",
+      "difftest/cmd/compile/abi-metadata/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/abi-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abi/ABIConfig.LocalsOffset.md"
+  },
+  "ABIConfig.FloatIndexFor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABIMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABIMetadata.floatIndexFor",
+    "claim": "Subtracts the integer register count from the unified register index.",
+    "limits": "Bounded, nonoverflowing native metadata and nonnil receivers, with the complete uint8 ABI identifier range available. Register identifiers are ordinary indices. FrameOffset requires an assigned stack or spill offset, excluding the fatal unassigned sentinel. Alignment accepts zero or 1, 2, 4, or 8. Configuration identity is represented by an opaque token. ABI analysis and register or frame layout construction are outside scope.",
+    "configurations": "1,620 fixed and 60,000 seeded rows at seeds 17, 2718 and 65537. Pinned Go same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.ABIMetadata.floatIndexFor_integer"
+    ],
+    "check": "difftest/cmd/compile/abi-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/abi-metadata/testdata/metadata_test.go",
+      "difftest/cmd/compile/abi-metadata/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/abi-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abi/ABIConfig.FloatIndexFor.md"
+  },
+  "ABIParamResultInfo.Config": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABIMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABIMetadata.resultConfig",
+    "claim": "Returns the exact stored configuration identity.",
+    "limits": "Bounded, nonoverflowing native metadata and nonnil receivers, with the complete uint8 ABI identifier range available. Register identifiers are ordinary indices. FrameOffset requires an assigned stack or spill offset, excluding the fatal unassigned sentinel. Alignment accepts zero or 1, 2, 4, or 8. Configuration identity is represented by an opaque token. ABI analysis and register or frame layout construction are outside scope.",
+    "configurations": "1,620 fixed and 60,000 seeded rows at seeds 17, 2718 and 65537. Pinned Go same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.ABIMetadata.resultConfig_identity"
+    ],
+    "check": "difftest/cmd/compile/abi-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/abi-metadata/testdata/metadata_test.go",
+      "difftest/cmd/compile/abi-metadata/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/abi-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abi/ABIParamResultInfo.Config.md"
+  },
+  "ABIParamResultInfo.InRegistersUsed": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABIMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABIMetadata.inRegistersUsed",
+    "claim": "Returns the recorded input register usage.",
+    "limits": "Bounded, nonoverflowing native metadata and nonnil receivers, with the complete uint8 ABI identifier range available. Register identifiers are ordinary indices. FrameOffset requires an assigned stack or spill offset, excluding the fatal unassigned sentinel. Alignment accepts zero or 1, 2, 4, or 8. Configuration identity is represented by an opaque token. ABI analysis and register or frame layout construction are outside scope.",
+    "configurations": "1,620 fixed and 60,000 seeded rows at seeds 17, 2718 and 65537. Pinned Go same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.ABIMetadata.inRegistersUsed_count"
+    ],
+    "check": "difftest/cmd/compile/abi-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/abi-metadata/testdata/metadata_test.go",
+      "difftest/cmd/compile/abi-metadata/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/abi-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abi/ABIParamResultInfo.InRegistersUsed.md"
+  },
+  "ABIParamResultInfo.OutRegistersUsed": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABIMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABIMetadata.outRegistersUsed",
+    "claim": "Returns the recorded output register usage.",
+    "limits": "Bounded, nonoverflowing native metadata and nonnil receivers, with the complete uint8 ABI identifier range available. Register identifiers are ordinary indices. FrameOffset requires an assigned stack or spill offset, excluding the fatal unassigned sentinel. Alignment accepts zero or 1, 2, 4, or 8. Configuration identity is represented by an opaque token. ABI analysis and register or frame layout construction are outside scope.",
+    "configurations": "1,620 fixed and 60,000 seeded rows at seeds 17, 2718 and 65537. Pinned Go same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.ABIMetadata.outRegistersUsed_count"
+    ],
+    "check": "difftest/cmd/compile/abi-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/abi-metadata/testdata/metadata_test.go",
+      "difftest/cmd/compile/abi-metadata/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/abi-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abi/ABIParamResultInfo.OutRegistersUsed.md"
+  },
+  "ABIParamResultInfo.SpillAreaOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABIMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABIMetadata.spillAreaOffset",
+    "claim": "Returns the recorded spill area offset.",
+    "limits": "Bounded, nonoverflowing native metadata and nonnil receivers, with the complete uint8 ABI identifier range available. Register identifiers are ordinary indices. FrameOffset requires an assigned stack or spill offset, excluding the fatal unassigned sentinel. Alignment accepts zero or 1, 2, 4, or 8. Configuration identity is represented by an opaque token. ABI analysis and register or frame layout construction are outside scope.",
+    "configurations": "1,620 fixed and 60,000 seeded rows at seeds 17, 2718 and 65537. Pinned Go same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.ABIMetadata.spillAreaOffset_offset"
+    ],
+    "check": "difftest/cmd/compile/abi-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/abi-metadata/testdata/metadata_test.go",
+      "difftest/cmd/compile/abi-metadata/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/abi-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abi/ABIParamResultInfo.SpillAreaOffset.md"
+  },
+  "ABIParamResultInfo.SpillAreaSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABIMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABIMetadata.spillAreaSize",
+    "claim": "Returns the recorded spill area size.",
+    "limits": "Bounded, nonoverflowing native metadata and nonnil receivers, with the complete uint8 ABI identifier range available. Register identifiers are ordinary indices. FrameOffset requires an assigned stack or spill offset, excluding the fatal unassigned sentinel. Alignment accepts zero or 1, 2, 4, or 8. Configuration identity is represented by an opaque token. ABI analysis and register or frame layout construction are outside scope.",
+    "configurations": "1,620 fixed and 60,000 seeded rows at seeds 17, 2718 and 65537. Pinned Go same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.ABIMetadata.spillAreaSize_size"
+    ],
+    "check": "difftest/cmd/compile/abi-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/abi-metadata/testdata/metadata_test.go",
+      "difftest/cmd/compile/abi-metadata/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/abi-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abi/ABIParamResultInfo.SpillAreaSize.md"
+  },
+  "ABIParamResultInfo.ArgWidth": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABIMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABIMetadata.argWidth",
+    "claim": "Adds the spill area size and offset, then subtracts the local frame offset.",
+    "limits": "Bounded, nonoverflowing native metadata and nonnil receivers, with the complete uint8 ABI identifier range available. Register identifiers are ordinary indices. FrameOffset requires an assigned stack or spill offset, excluding the fatal unassigned sentinel. Alignment accepts zero or 1, 2, 4, or 8. Configuration identity is represented by an opaque token. ABI analysis and register or frame layout construction are outside scope.",
+    "configurations": "1,620 fixed and 60,000 seeded rows at seeds 17, 2718 and 65537. Pinned Go same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.ABIMetadata.argWidth_adjusted"
+    ],
+    "check": "difftest/cmd/compile/abi-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/abi-metadata/testdata/metadata_test.go",
+      "difftest/cmd/compile/abi-metadata/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/abi-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abi/ABIParamResultInfo.ArgWidth.md"
+  },
+  "ABIParamAssignment.FrameOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABIMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABIMetadata.frameOffset",
+    "claim": "Subtracts the local frame offset and adds the spill area base only for register assignments.",
+    "limits": "Bounded, nonoverflowing native metadata and nonnil receivers, with the complete uint8 ABI identifier range available. Register identifiers are ordinary indices. FrameOffset requires an assigned stack or spill offset, excluding the fatal unassigned sentinel. Alignment accepts zero or 1, 2, 4, or 8. Configuration identity is represented by an opaque token. ABI analysis and register or frame layout construction are outside scope.",
+    "configurations": "1,620 fixed and 60,000 seeded rows at seeds 17, 2718 and 65537. Pinned Go same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.ABIMetadata.frameOffset_spilled"
+    ],
+    "check": "difftest/cmd/compile/abi-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/abi-metadata/testdata/metadata_test.go",
+      "difftest/cmd/compile/abi-metadata/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/abi-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abi/ABIParamAssignment.FrameOffset.md"
+  },
+  "alignTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABIMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABIMetadata.alignTo",
+    "claim": "Returns the unchanged offset for zero alignment and rounds up for supported power-of-two alignment.",
+    "limits": "Bounded, nonoverflowing native metadata and nonnil receivers, with the complete uint8 ABI identifier range available. Register identifiers are ordinary indices. FrameOffset requires an assigned stack or spill offset, excluding the fatal unassigned sentinel. Alignment accepts zero or 1, 2, 4, or 8. Configuration identity is represented by an opaque token. ABI analysis and register or frame layout construction are outside scope.",
+    "configurations": "1,620 fixed and 60,000 seeded rows at seeds 17, 2718 and 65537. Pinned Go same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.ABIMetadata.alignTo_roundUp"
+    ],
+    "check": "difftest/cmd/compile/abi-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/abi-metadata/testdata/metadata_test.go",
+      "difftest/cmd/compile/abi-metadata/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/abi-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abi/alignTo.md"
+  },
+  "ABIParamResultInfo.InParams": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABIAssignmentMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABIAssignmentMetadata.inParams",
+    "claim": "Returns the original incoming slice with its nilness, capacity, contents and backing preserved.",
+    "limits": "Initialized result information with stored assignment lists of length 0 through 8 and bounded capacities. Nonempty and positive-capacity backing identity is checked natively; Lean models lengths, capacity, nilness and representative stack offsets.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent fixture oracle. 600 fixed and 60,000 generated rows at seeds 17, 2718 and 65537. Empty lists omit indexed observations.",
+    "theorems": [
+      "GoLean.Compiler.ABIAssignmentMetadata.inParams_incoming"
+    ],
+    "check": "difftest/cmd/compile/internal/abi/assignment-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abi/assignment-metadata/testdata/assignment_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abi/assignment-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abi/ABIParamResultInfo.InParams.md"
+  },
+  "ABIParamResultInfo.OutParams": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABIAssignmentMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABIAssignmentMetadata.outParams",
+    "claim": "Returns the original outgoing slice with its nilness, capacity, contents and backing preserved.",
+    "limits": "Initialized result information with stored assignment lists of length 0 through 8 and bounded capacities. Nonempty and positive-capacity backing identity is checked natively; Lean models lengths, capacity, nilness and representative stack offsets.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent fixture oracle. 600 fixed and 60,000 generated rows at seeds 17, 2718 and 65537. Empty lists omit indexed observations.",
+    "theorems": [
+      "GoLean.Compiler.ABIAssignmentMetadata.outParams_outgoing"
+    ],
+    "check": "difftest/cmd/compile/internal/abi/assignment-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abi/assignment-metadata/testdata/assignment_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abi/assignment-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abi/ABIParamResultInfo.OutParams.md"
+  },
+  "ABIParamResultInfo.InParam": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABIAssignmentMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABIAssignmentMetadata.inParam",
+    "claim": "Returns a pointer to the exact incoming assignment at the valid index. Native checks pointer identity and Lean models the selected stack offset.",
+    "limits": "Initialized result information with stored assignment lists of length 0 through 8 and bounded capacities. Nonempty and positive-capacity backing identity is checked natively; Lean models lengths, capacity, nilness and representative stack offsets. Valid indices only.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent fixture oracle. 600 fixed and 60,000 generated rows at seeds 17, 2718 and 65537. Empty lists omit indexed observations.",
+    "theorems": [
+      "GoLean.Compiler.ABIAssignmentMetadata.inParam_second"
+    ],
+    "check": "difftest/cmd/compile/internal/abi/assignment-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abi/assignment-metadata/testdata/assignment_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abi/assignment-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abi/ABIParamResultInfo.InParam.md"
+  },
+  "ABIParamResultInfo.OutParam": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABIAssignmentMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABIAssignmentMetadata.outParam",
+    "claim": "Returns a pointer to the exact outgoing assignment at the valid index. Native checks pointer identity and Lean models the selected stack offset.",
+    "limits": "Initialized result information with stored assignment lists of length 0 through 8 and bounded capacities. Nonempty and positive-capacity backing identity is checked natively; Lean models lengths, capacity, nilness and representative stack offsets. Valid indices only.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent fixture oracle. 600 fixed and 60,000 generated rows at seeds 17, 2718 and 65537. Empty lists omit indexed observations.",
+    "theorems": [
+      "GoLean.Compiler.ABIAssignmentMetadata.outParam_first"
+    ],
+    "check": "difftest/cmd/compile/internal/abi/assignment-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abi/assignment-metadata/testdata/assignment_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abi/assignment-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abi/ABIParamResultInfo.OutParam.md"
+  },
+  "ABIParamAssignment.Offset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABIAssignmentMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABIAssignmentMetadata.assignmentOffset",
+    "claim": "Reads the stored signed 32-bit offset of a stack assignment.",
+    "limits": "Stack assignments with nonnegative int32 offsets. Fatal paths and register layout are outside scope.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent fixture oracle. 600 fixed and 60,000 generated rows at seeds 17, 2718 and 65537. Empty lists omit indexed observations.",
+    "theorems": [
+      "GoLean.Compiler.ABIAssignmentMetadata.assignmentOffset_value"
+    ],
+    "check": "difftest/cmd/compile/internal/abi/assignment-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abi/assignment-metadata/testdata/assignment_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abi/assignment-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abi/ABIParamAssignment.Offset.md"
+  },
+  "RegAmounts.regString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ABIAssignmentMetadata.lean",
+    "model_symbol": "GoLean.Compiler.ABIAssignmentMetadata.registerString",
+    "claim": "Labels integer and floating register IDs and emits the diagnostic placeholder for an unclassified byte identifier.",
+    "limits": "Nonnegative register counts through 32 in each class and byte-sized IDs. Register allocation is outside scope.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent fixture oracle. 600 fixed and 60,000 generated rows at seeds 17, 2718 and 65537. Empty lists omit indexed observations.",
+    "theorems": [
+      "GoLean.Compiler.ABIAssignmentMetadata.registerString_boundaries"
+    ],
+    "check": "difftest/cmd/compile/internal/abi/assignment-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/abi/assignment-metadata/testdata/assignment_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/abi/assignment-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/abi/RegAmounts.regString.md"
+  }
+}

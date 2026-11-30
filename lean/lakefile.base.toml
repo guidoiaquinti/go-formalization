@@ -8,4 +8,4 @@ name = "GoLean"
 
 [[lean_lib]]
 name = "GoDiffSupport"
-roots = ["GoDiff.Math.Bits.Unary", "GoDiff.Math.Bits.Tuple"]
+roots = ["GoDiff.Math.Bits.Unary", "GoDiff.Math.Bits.Tuple", "GoDiff.Regexp.Syntax.UnicodeCatalog", "GoDiff.Compress.Flate.BlockReport"]

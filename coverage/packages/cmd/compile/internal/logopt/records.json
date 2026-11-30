@@ -1,0 +1,218 @@
+{
+  "NewLoggedOpt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/LogoptMetadata.lean",
+    "model_symbol": "GoLean.Compiler.LogoptMetadata.newLoggedOpt",
+    "claim": "Creates a fresh diagnostic, preserving position tokens, message, function name and argument references while replacing each ASCII space in the compiler-pass string with an underscore.",
+    "limits": "Raw pass bytes and supplied position and target tokens. Native checks marker positions, fixed message and function fields, a shared variadic argument cell, and fresh object identity. Allocation exhaustion is outside scope.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and an independent packed position and field oracle. 4,096 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.LogoptMetadata.newLoggedOpt_spaces"
+    ],
+    "check": "difftest/cmd/compile/logopt-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/logopt-metadata/testdata/metadata_test.go"
+    ],
+    "control": "difftest/cmd/compile/logopt-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/logopt/NewLoggedOpt.md"
+  },
+  "Enabled": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/LogoptMetadata.lean",
+    "model_symbol": "GoLean.Compiler.LogoptMetadata.enabled",
+    "claim": "Returns false for None, true for Json0 and the pinned panic for any other format byte.",
+    "limits": "All uint8 format states. Native sets and restores the global sequentially and checks the literal panic. Concurrent changes to global format are outside scope.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and an independent packed position and field oracle. 4,096 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.LogoptMetadata.enabled_unknown"
+    ],
+    "check": "difftest/cmd/compile/logopt-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/logopt-metadata/testdata/metadata_test.go"
+    ],
+    "control": "difftest/cmd/compile/logopt-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/logopt/Enabled.md"
+  },
+  "byPos.Len": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/LogoptMetadata.lean",
+    "model_symbol": "GoLean.Compiler.LogoptMetadata.byPosLen",
+    "claim": "Returns the number of diagnostics in the slice.",
+    "limits": "Finite diagnostic slices. Native checks lengths zero through eight.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and an independent packed position and field oracle. 4,096 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.LogoptMetadata.byPosLen_empty"
+    ],
+    "check": "difftest/cmd/compile/logopt-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/logopt-metadata/testdata/metadata_test.go"
+    ],
+    "control": "difftest/cmd/compile/logopt-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/logopt/byPos.Len.md"
+  },
+  "byPos.Less": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/LogoptMetadata.lean",
+    "model_symbol": "GoLean.Compiler.LogoptMetadata.byPosLess",
+    "claim": "Orders diagnostics by outermost source filename and then stored line and column, with ties returning false.",
+    "limits": "Resolved ordinary source positions with default flags, modeled filenames by lexicographic rank. Native uses two non-inlined file bases and source coordinate saturation. Inline-call traversal and alternative packed flags are outside scope.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and an independent packed position and field oracle. 4,096 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.LogoptMetadata.byPosLess_tie"
+    ],
+    "check": "difftest/cmd/compile/logopt-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/logopt-metadata/testdata/metadata_test.go"
+    ],
+    "control": "difftest/cmd/compile/logopt-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/logopt/byPos.Less.md"
+  },
+  "byPos.Swap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/LogoptMetadata.lean",
+    "model_symbol": "GoLean.Compiler.LogoptMetadata.byPosSwap",
+    "claim": "Exchanges the diagnostic references at two valid indices and leaves other entries in order.",
+    "limits": "Valid indices and logical reference order. Native includes equal indices and verifies exact pointer identities. Invalid indices are outside scope.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and an independent packed position and field oracle. 4,096 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.LogoptMetadata.byPosSwap_pair"
+    ],
+    "check": "difftest/cmd/compile/logopt-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/logopt-metadata/testdata/metadata_test.go"
+    ],
+    "control": "difftest/cmd/compile/logopt-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/logopt/byPos.Swap.md"
+  },
+  "newRange": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/LogoptMetadata.lean",
+    "model_symbol": "GoLean.Compiler.LogoptMetadata.newRange",
+    "claim": "Returns the stored line and column of each endpoint in order, without adjusting the positions.",
+    "limits": "Ordinary source positions as produced by src.MakePos, including saturated line and column fields; no location URI generation.",
+    "configurations": "Pinned direct same-package Go, compiled Lean and an independent packed position and field oracle. 4,096 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.LogoptMetadata.newRange_exact"
+    ],
+    "check": "difftest/cmd/compile/logopt-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/logopt-metadata/testdata/metadata_test.go"
+    ],
+    "control": "difftest/cmd/compile/logopt-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/logopt/newRange.md"
+  },
+  "fixSlash": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/LogoptPaths.lean",
+    "model_symbol": "GoLean.Compiler.LogoptPaths.fixSlash",
+    "claim": "Converts native backslash path separators to slashes, preserving all other bytes.",
+    "limits": "Native Go comparison follows host separator; the Windows branch has a kernel-checked witness. Ordinary raw filename representations only.",
+    "configurations": "Pinned same-package Go and compiled Lean against independent assembly and pinned net/url serialization. 880 fixed and 60,000 seeded cases at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.LogoptPaths.fixSlash_backslash"
+    ],
+    "check": "difftest/cmd/compile/logopt-paths/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/LogoptMetadata.lean",
+      "lean/GoLean/Net/Url/Serialize.lean",
+      "difftest/cmd/compile/logopt-paths/testdata/paths_test.go"
+    ],
+    "control": "difftest/cmd/compile/logopt-paths/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/logopt/fixSlash.md"
+  },
+  "uprootedPath": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/LogoptPaths.lean",
+    "model_symbol": "GoLean.Compiler.LogoptPaths.uprootedPath",
+    "claim": "Returns the unnamed sentinel on empty input and expands the initial $GOROOT/ prefix when GOROOT is configured.",
+    "limits": "Sequential empty or controlled GOROOT setting and ordinary source filenames. No file access.",
+    "configurations": "Pinned same-package Go and compiled Lean against independent assembly and pinned net/url serialization. 880 fixed and 60,000 seeded cases at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.LogoptPaths.uprootedPath_empty"
+    ],
+    "check": "difftest/cmd/compile/logopt-paths/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/LogoptMetadata.lean",
+      "lean/GoLean/Net/Url/Serialize.lean",
+      "difftest/cmd/compile/logopt-paths/testdata/paths_test.go"
+    ],
+    "control": "difftest/cmd/compile/logopt-paths/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/logopt/uprootedPath.md"
+  },
+  "uriIfy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/LogoptPaths.lean",
+    "model_symbol": "GoLean.Compiler.LogoptPaths.uriIfy",
+    "claim": "Converts a native filename to the pinned file-scheme URI bytes using the URL serializer.",
+    "limits": "Ordinary filename text, empty and relative paths, and host slash behavior. Reuses the modeled net/url serializer; native oracle delegates to pinned net/url.",
+    "configurations": "Pinned same-package Go and compiled Lean against independent assembly and pinned net/url serialization. 880 fixed and 60,000 seeded cases at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.LogoptPaths.uriIfy_empty"
+    ],
+    "check": "difftest/cmd/compile/logopt-paths/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/LogoptMetadata.lean",
+      "lean/GoLean/Net/Url/Serialize.lean",
+      "difftest/cmd/compile/logopt-paths/testdata/paths_test.go"
+    ],
+    "control": "difftest/cmd/compile/logopt-paths/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/logopt/uriIfy.md"
+  },
+  "isWindowsDriveURIPath": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/LogoptPaths.lean",
+    "model_symbol": "GoLean.Compiler.LogoptPaths.isWindowsDriveURIPath",
+    "claim": "Recognizes a leading slash, a letter byte and a colon with at least one remaining byte.",
+    "limits": "Ordinary UTF-8 filename strings. The model retains the pinned byte rather than rune classification. No path interpretation or OS-specific file operation.",
+    "configurations": "Pinned same-package Go and compiled Lean against independent assembly and pinned net/url serialization. 880 fixed and 60,000 seeded cases at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.LogoptPaths.isWindowsDriveURIPath_short"
+    ],
+    "check": "difftest/cmd/compile/logopt-paths/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/LogoptMetadata.lean",
+      "lean/GoLean/Net/Url/Serialize.lean",
+      "difftest/cmd/compile/logopt-paths/testdata/paths_test.go"
+    ],
+    "control": "difftest/cmd/compile/logopt-paths/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/logopt/isWindowsDriveURIPath.md"
+  },
+  "newLocation": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/LogoptPaths.lean",
+    "model_symbol": "GoLean.Compiler.LogoptPaths.newLocation",
+    "claim": "Returns the URI derived from the first source filename and the stored endpoint coordinates.",
+    "limits": "Ordinary native source positions, including saturated coordinates, and the modeled URI serialization. No inline traversal.",
+    "configurations": "Pinned same-package Go and compiled Lean against independent assembly and pinned net/url serialization. 880 fixed and 60,000 seeded cases at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.LogoptPaths.newLocation_range"
+    ],
+    "check": "difftest/cmd/compile/logopt-paths/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/LogoptMetadata.lean",
+      "lean/GoLean/Net/Url/Serialize.lean",
+      "difftest/cmd/compile/logopt-paths/testdata/paths_test.go"
+    ],
+    "control": "difftest/cmd/compile/logopt-paths/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/logopt/newLocation.md"
+  },
+  "appendInlinedPos": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/LogoptPaths.lean",
+    "model_symbol": "GoLean.Compiler.LogoptPaths.appendInlinedPos",
+    "claim": "Appends locations of all supplied inlined positions after the outermost one, preserving existing diagnostics and labeling additions inlineLoc.",
+    "limits": "Aligned start and end slices with ordinary resolved source positions. Native tests up to three added locations. Inline traversal and backing allocation are outside scope.",
+    "configurations": "Pinned same-package Go and compiled Lean against independent assembly and pinned net/url serialization. 880 fixed and 60,000 seeded cases at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.LogoptPaths.appendInlinedPos_single"
+    ],
+    "check": "difftest/cmd/compile/logopt-paths/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/LogoptMetadata.lean",
+      "lean/GoLean/Net/Url/Serialize.lean",
+      "difftest/cmd/compile/logopt-paths/testdata/paths_test.go"
+    ],
+    "control": "difftest/cmd/compile/logopt-paths/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/logopt/appendInlinedPos.md"
+  }
+}

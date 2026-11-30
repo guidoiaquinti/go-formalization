@@ -619,7 +619,7 @@
     "model": "lean/GoLean/Compress/Flate/DictionaryState.lean",
     "model_symbol": "GoLean.Compress.Flate.histSize",
     "claim": "Returns the visible buffer length for a full window and the writer position otherwise.",
-    "limits": "Nonnil decoder with valid geometry and 0 \u2264 read \u2264 written \u2264 visible length; mark respects available space. WriteByte also checks failure at the end. Concurrent mutation, alias pointer representation and panic text outside scope.",
+    "limits": "Nonnil decoder with valid geometry and 0 ≤ read ≤ written ≤ visible length; mark respects available space. WriteByte also checks failure at the end. Concurrent mutation, alias pointer representation and panic text outside scope.",
     "configurations": "Pinned private Go overlay, Lean, and independent slice-and-position oracle. 991 fixed cases and 60,000 samples at seeds 17, 2718, 65537; native checks alias identity when capacity is nonzero, nilness and full backing.",
     "theorems": [
       "GoLean.Compress.Flate.histSize_full"
@@ -633,7 +633,7 @@
     "model": "lean/GoLean/Compress/Flate/DictionaryState.lean",
     "model_symbol": "GoLean.Compress.Flate.availRead",
     "claim": "Returns the count between the reader and writer positions.",
-    "limits": "Nonnil decoder with valid geometry and 0 \u2264 read \u2264 written \u2264 visible length; mark respects available space. WriteByte also checks failure at the end. Concurrent mutation, alias pointer representation and panic text outside scope.",
+    "limits": "Nonnil decoder with valid geometry and 0 ≤ read ≤ written ≤ visible length; mark respects available space. WriteByte also checks failure at the end. Concurrent mutation, alias pointer representation and panic text outside scope.",
     "configurations": "Pinned private Go overlay, Lean, and independent slice-and-position oracle. 991 fixed cases and 60,000 samples at seeds 17, 2718, 65537; native checks alias identity when capacity is nonzero, nilness and full backing.",
     "theorems": [
       "GoLean.Compress.Flate.availRead_ready"
@@ -647,7 +647,7 @@
     "model": "lean/GoLean/Compress/Flate/DictionaryState.lean",
     "model_symbol": "GoLean.Compress.Flate.availWrite",
     "claim": "Returns the remaining visible space after the writer position.",
-    "limits": "Nonnil decoder with valid geometry and 0 \u2264 read \u2264 written \u2264 visible length; mark respects available space. WriteByte also checks failure at the end. Concurrent mutation, alias pointer representation and panic text outside scope.",
+    "limits": "Nonnil decoder with valid geometry and 0 ≤ read ≤ written ≤ visible length; mark respects available space. WriteByte also checks failure at the end. Concurrent mutation, alias pointer representation and panic text outside scope.",
     "configurations": "Pinned private Go overlay, Lean, and independent slice-and-position oracle. 991 fixed cases and 60,000 samples at seeds 17, 2718, 65537; native checks alias identity when capacity is nonzero, nilness and full backing.",
     "theorems": [
       "GoLean.Compress.Flate.availWrite_ready"
@@ -661,7 +661,7 @@
     "model": "lean/GoLean/Compress/Flate/DictionaryState.lean",
     "model_symbol": "GoLean.Compress.Flate.writeSlice",
     "claim": "Returns an aliased view beginning at the writer position and retaining spare capacity.",
-    "limits": "Nonnil decoder with valid geometry and 0 \u2264 read \u2264 written \u2264 visible length; mark respects available space. WriteByte also checks failure at the end. Concurrent mutation, alias pointer representation and panic text outside scope.",
+    "limits": "Nonnil decoder with valid geometry and 0 ≤ read ≤ written ≤ visible length; mark respects available space. WriteByte also checks failure at the end. Concurrent mutation, alias pointer representation and panic text outside scope.",
     "configurations": "Pinned private Go overlay, Lean, and independent slice-and-position oracle. 991 fixed cases and 60,000 samples at seeds 17, 2718, 65537; native checks alias identity when capacity is nonzero, nilness and full backing.",
     "theorems": [
       "GoLean.Compress.Flate.writeSlice_origin"
@@ -675,7 +675,7 @@
     "model": "lean/GoLean/Compress/Flate/DictionaryState.lean",
     "model_symbol": "GoLean.Compress.Flate.writeMark",
     "claim": "Advances the writer position by the requested in-range count.",
-    "limits": "Nonnil decoder with valid geometry and 0 \u2264 read \u2264 written \u2264 visible length; mark respects available space. WriteByte also checks failure at the end. Concurrent mutation, alias pointer representation and panic text outside scope.",
+    "limits": "Nonnil decoder with valid geometry and 0 ≤ read ≤ written ≤ visible length; mark respects available space. WriteByte also checks failure at the end. Concurrent mutation, alias pointer representation and panic text outside scope.",
     "configurations": "Pinned private Go overlay, Lean, and independent slice-and-position oracle. 991 fixed cases and 60,000 samples at seeds 17, 2718, 65537; native checks alias identity when capacity is nonzero, nilness and full backing.",
     "theorems": [
       "GoLean.Compress.Flate.writeMark_value"
@@ -689,7 +689,7 @@
     "model": "lean/GoLean/Compress/Flate/DictionaryState.lean",
     "model_symbol": "GoLean.Compress.Flate.writeByte",
     "claim": "Writes one byte and advances the writer or fails on a full visible view without changing the state.",
-    "limits": "Nonnil decoder with valid geometry and 0 \u2264 read \u2264 written \u2264 visible length; mark respects available space. WriteByte also checks failure at the end. Concurrent mutation, alias pointer representation and panic text outside scope.",
+    "limits": "Nonnil decoder with valid geometry and 0 ≤ read ≤ written ≤ visible length; mark respects available space. WriteByte also checks failure at the end. Concurrent mutation, alias pointer representation and panic text outside scope.",
     "configurations": "Pinned private Go overlay, Lean, and independent slice-and-position oracle. 991 fixed cases and 60,000 samples at seeds 17, 2718, 65537; native checks alias identity when capacity is nonzero, nilness and full backing.",
     "theorems": [
       "GoLean.Compress.Flate.writeByte_full"
@@ -703,7 +703,7 @@
     "model": "lean/GoLean/Compress/Flate/DictionaryState.lean",
     "model_symbol": "GoLean.Compress.Flate.readFlush",
     "claim": "Returns an aliased unread view and advances the reader, or resets both cursors and sets full at the end of the visible buffer.",
-    "limits": "Nonnil decoder with valid geometry and 0 \u2264 read \u2264 written \u2264 visible length; mark respects available space. WriteByte also checks failure at the end. Concurrent mutation, alias pointer representation and panic text outside scope.",
+    "limits": "Nonnil decoder with valid geometry and 0 ≤ read ≤ written ≤ visible length; mark respects available space. WriteByte also checks failure at the end. Concurrent mutation, alias pointer representation and panic text outside scope.",
     "configurations": "Pinned private Go overlay, Lean, and independent slice-and-position oracle. 991 fixed cases and 60,000 samples at seeds 17, 2718, 65537; native checks alias identity when capacity is nonzero, nilness and full backing.",
     "theorems": [
       "GoLean.Compress.Flate.readFlush_full"
@@ -764,5 +764,1368 @@
     ],
     "control": "difftest/compress/flate/dictionary-copy/review/main.go",
     "review": "coverage/packages/compress/flate/dictDecoder.tryWriteCopy.md"
+  },
+  "huffmanBitWriter.storedSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/StoredSize.lean",
+    "model_symbol": "GoLean.Compress.Flate.storedSize",
+    "claim": "Rejects nil and lengths outside the unsigned 16-bit LEN field with (0, false). For every fitting non-nil slice, returns its payload bits plus the 40-bit stored-block header and true.",
+    "limits": "The model projects each slice to nil or its length. The function does not read payload bytes or receiver state. Verification exhausts fitting lengths and samples oversized lengths through 1 MiB. The proof covers all nonnegative lengths. Block emission is outside scope.",
+    "configurations": "Pinned private method via same-package Go overlay with nil and zero-valued receivers, compiled Lean, and an independent LEN-width and header-layout oracle. 125,538 rows: nil, lengths 0 through 65536, and 20,000 oversized inputs per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.storedSize_header",
+      "GoLean.Compress.Flate.storedSize_nil"
+    ],
+    "check": "difftest/compress/flate/stored-size/check.go"
+  },
+  "huffmanBitWriter.codegens": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CodegenHeader.lean",
+    "model_symbol": "GoLean.Compress.Flate.codegens",
+    "claim": "Counts the DEFLATE code-length entries through the last nonzero frequency in wire order, with a minimum of four entries.",
+    "limits": "Projects a nonnil writer with a complete 19-entry frequency and code table. The largest possible sum fits native 32- and 64-bit signed arithmetic. Encoding generation, emitted bits, and nil or incomplete writer configurations are outside scope.",
+    "configurations": "Pinned private methods through a same-package overlay, compiled Lean, and a position and header-layout oracle. 60,286 rows including 286 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.codegens_bounds",
+      "GoLean.Compress.Flate.codegens_emptyHistogram"
+    ],
+    "check": "difftest/compress/flate/codegen-header/check.go"
+  },
+  "huffmanBitWriter.headerSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CodegenHeader.lean",
+    "model_symbol": "GoLean.Compress.Flate.headerSize",
+    "claim": "Returns that count and the dynamic-header bit cost, including the fixed fields, three bits per code-length entry, frequency-weighted code lengths, and repeat-symbol extra bits.",
+    "limits": "Projects a nonnil writer with a complete 19-entry frequency and code table. The largest possible sum fits native 32- and 64-bit signed arithmetic. Encoding generation, emitted bits, and nil or incomplete writer configurations are outside scope.",
+    "configurations": "Pinned private methods through a same-package overlay, compiled Lean, and a position and header-layout oracle. 60,286 rows including 286 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.headerSize_emptyHistogram",
+      "GoLean.Compress.Flate.headerSize_count"
+    ],
+    "check": "difftest/compress/flate/codegen-header/check.go"
+  },
+  "huffmanBitWriter.dynamicReuseSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/BlockSize.lean",
+    "model_symbol": "GoLean.Compress.Flate.BlockSize.dynamicReuseSize",
+    "claim": "Computes the literal and offset frequency-weighted lengths without header or match extra bits.",
+    "limits": "Uses initialized writers, complete code arrays and zero frequency padding outside the usable alphabet. Samples sparse histograms. The model delegates header and weighted costs to registered components. Actual bit emission and incomplete tables are outside scope.",
+    "configurations": "Pinned private methods in same-package overlay, compiled Lean at native width, and independent DEFLATE layout and bit-cost oracles. 62,685 cases including 2,685 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.BlockSize.dynamicReuseSize_empty"
+    ],
+    "check": "difftest/compress/flate/block-size/check.go"
+  },
+  "huffmanBitWriter.dynamicSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/BlockSize.lean",
+    "model_symbol": "GoLean.Compress.Flate.BlockSize.dynamicSize",
+    "claim": "Adds dynamic-header and supplied extra bits to the encoded payload size with native signed wrap, and reports the code generation count.",
+    "limits": "Uses initialized writers, complete code arrays and zero frequency padding outside the usable alphabet. Samples sparse histograms. The model delegates header and weighted costs to registered components. Actual bit emission and incomplete tables are outside scope.",
+    "configurations": "Pinned private methods in same-package overlay, compiled Lean at native width, and independent DEFLATE layout and bit-cost oracles. 62,685 cases including 2,685 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.BlockSize.dynamicSize_empty"
+    ],
+    "check": "difftest/compress/flate/block-size/check.go"
+  },
+  "huffmanBitWriter.extraBitSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/BlockSize.lean",
+    "model_symbol": "GoLean.Compress.Flate.BlockSize.extraBitSize",
+    "claim": "Weights the DEFLATE length and distance extra-bit counts by their symbol frequencies.",
+    "limits": "Uses initialized writers, complete code arrays and zero frequency padding outside the usable alphabet. Samples sparse histograms. The model delegates header and weighted costs to registered components. Actual bit emission and incomplete tables are outside scope.",
+    "configurations": "Pinned private methods in same-package overlay, compiled Lean at native width, and independent DEFLATE layout and bit-cost oracles. 62,685 cases including 2,685 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.BlockSize.extraBitSize_lastDistance"
+    ],
+    "check": "difftest/compress/flate/block-size/check.go"
+  },
+  "huffmanBitWriter.fixedSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/BlockSize.lean",
+    "model_symbol": "GoLean.Compress.Flate.BlockSize.fixedSize",
+    "claim": "Adds the fixed header, fixed-code payload lengths, and supplied extra bits with native signed wrap.",
+    "limits": "Uses initialized writers, complete code arrays and zero frequency padding outside the usable alphabet. Samples sparse histograms. The model delegates header and weighted costs to registered components. Actual bit emission and incomplete tables are outside scope.",
+    "configurations": "Pinned private methods in same-package overlay, compiled Lean at native width, and independent DEFLATE layout and bit-cost oracles. 62,685 cases including 2,685 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.BlockSize.fixedSize_empty"
+    ],
+    "check": "difftest/compress/flate/block-size/check.go"
+  },
+  "huffmanBitWriter.write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/BitWriter.lean",
+    "model_symbol": "GoLean.Compress.Flate.BitWriter.write",
+    "claim": "Sends the provided bytes directly and retains a prior error without calling the sink.",
+    "limits": "Bounded initial bit and byte counts and a nonnegative previous-header marker. Compares the entire backing byte array and each sink call. Sink behaviors are success, short write with nil error, failure on the first call or failure on the second call. Other writer callbacks and invalid buffer bounds are outside the domain.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a little-endian byte oracle agree on 72,288 cases, including 12,288 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.BitWriter.write_sticky"
+    ],
+    "check": "difftest/compress/flate/bit-writer/check.go",
+    "review_sources": [
+      "difftest/compress/flate/bit-writer/testdata/bit_writer_test.go"
+    ]
+  },
+  "huffmanBitWriter.writeBits": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/BitWriter.lean",
+    "model_symbol": "GoLean.Compress.Flate.BitWriter.writeBits",
+    "claim": "Appends a signed 32-bit value to the bit accumulator and spills a chunk at the 48-bit threshold.",
+    "limits": "Bounded initial bit and byte counts and a nonnegative previous-header marker. Compares the entire backing byte array and each sink call. Sink behaviors are success, short write with nil error, failure on the first call or failure on the second call. Other writer callbacks and invalid buffer bounds are outside the domain.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a little-endian byte oracle agree on 72,288 cases, including 12,288 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.BitWriter.writeBits_unflushed"
+    ],
+    "check": "difftest/compress/flate/bit-writer/check.go",
+    "review_sources": [
+      "difftest/compress/flate/bit-writer/testdata/bit_writer_test.go"
+    ]
+  },
+  "huffmanBitWriter.writeCode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/BitWriter.lean",
+    "model_symbol": "GoLean.Compress.Flate.BitWriter.writeCode",
+    "claim": "Appends a packed Huffman code and advances by its stored width, spilling at the 48-bit threshold.",
+    "limits": "Bounded initial bit and byte counts and a nonnegative previous-header marker. Compares the entire backing byte array and each sink call. Sink behaviors are success, short write with nil error, failure on the first call or failure on the second call. Other writer callbacks and invalid buffer bounds are outside the domain.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a little-endian byte oracle agree on 72,288 cases, including 12,288 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.BitWriter.writeCode_unflushed"
+    ],
+    "check": "difftest/compress/flate/bit-writer/check.go",
+    "review_sources": [
+      "difftest/compress/flate/bit-writer/testdata/bit_writer_test.go"
+    ]
+  },
+  "huffmanBitWriter.flushBits": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/BitWriter.lean",
+    "model_symbol": "GoLean.Compress.Flate.BitWriter.flushBits",
+    "claim": "Spills six queued bytes, overwrites eight buffer bytes and shifts the bit accumulator by 48.",
+    "limits": "Bounded initial bit and byte counts and a nonnegative previous-header marker. Compares the entire backing byte array and each sink call. Sink behaviors are success, short write with nil error, failure on the first call or failure on the second call. Other writer callbacks and invalid buffer bounds are outside the domain.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a little-endian byte oracle agree on 72,288 cases, including 12,288 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.BitWriter.flushBits_shift"
+    ],
+    "check": "difftest/compress/flate/bit-writer/check.go",
+    "review_sources": [
+      "difftest/compress/flate/bit-writer/testdata/bit_writer_test.go"
+    ]
+  },
+  "huffmanBitWriter.writeBytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/BitWriter.lean",
+    "model_symbol": "GoLean.Compress.Flate.BitWriter.writeBytes",
+    "claim": "Sends queued whole bytes before the payload and records the pinned error for an unaligned accumulator.",
+    "limits": "Bounded initial bit and byte counts and a nonnegative previous-header marker. Compares the entire backing byte array and each sink call. Sink behaviors are success, short write with nil error, failure on the first call or failure on the second call. Other writer callbacks and invalid buffer bounds are outside the domain.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a little-endian byte oracle agree on 72,288 cases, including 12,288 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.BitWriter.writeBytes_unaligned"
+    ],
+    "check": "difftest/compress/flate/bit-writer/check.go",
+    "review_sources": [
+      "difftest/compress/flate/bit-writer/testdata/bit_writer_test.go"
+    ]
+  },
+  "huffmanBitWriter.flush": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/BitWriter.lean",
+    "model_symbol": "GoLean.Compress.Flate.BitWriter.flush",
+    "claim": "Ends a pending Huffman block and emits queued bytes, or clears only the bit count when an error is already sticky.",
+    "limits": "Bounded initial bit and byte counts and a nonnegative previous-header marker. Compares the entire backing byte array and each sink call. Sink behaviors are success, short write with nil error, failure on the first call or failure on the second call. Other writer callbacks and invalid buffer bounds are outside the domain.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a little-endian byte oracle agree on 72,288 cases, including 12,288 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.BitWriter.flush_sticky"
+    ],
+    "check": "difftest/compress/flate/bit-writer/check.go",
+    "review_sources": [
+      "difftest/compress/flate/bit-writer/testdata/bit_writer_test.go"
+    ]
+  },
+  "huffmanBitWriter.writeFixedHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/BitWriter.lean",
+    "model_symbol": "GoLean.Compress.Flate.BitWriter.writeFixedHeader",
+    "claim": "Emits the three fixed-Huffman header bits after completing a pending block.",
+    "limits": "Bounded initial bit and byte counts and a nonnegative previous-header marker. Compares the entire backing byte array and each sink call. Sink behaviors are success, short write with nil error, failure on the first call or failure on the second call. Other writer callbacks and invalid buffer bounds are outside the domain.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a little-endian byte oracle agree on 72,288 cases, including 12,288 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.BitWriter.writeFixedHeader_final"
+    ],
+    "check": "difftest/compress/flate/bit-writer/check.go",
+    "review_sources": [
+      "difftest/compress/flate/bit-writer/testdata/bit_writer_test.go"
+    ]
+  },
+  "huffmanBitWriter.writeStoredHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/BitWriter.lean",
+    "model_symbol": "GoLean.Compress.Flate.BitWriter.writeStoredHeader",
+    "claim": "Emits the stored-block header, alignment and length complement for 16-bit lengths, with the fixed-block special case for empty final blocks.",
+    "limits": "Bounded initial bit and byte counts and a nonnegative previous-header marker. Compares the entire backing byte array and each sink call. Sink behaviors are success, short write with nil error, failure on the first call or failure on the second call. Other writer callbacks and invalid buffer bounds are outside the domain.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a little-endian byte oracle agree on 72,288 cases, including 12,288 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.BitWriter.writeStoredHeader_sticky"
+    ],
+    "check": "difftest/compress/flate/bit-writer/check.go",
+    "review_sources": [
+      "difftest/compress/flate/bit-writer/testdata/bit_writer_test.go"
+    ]
+  },
+  "huffmanBitWriter.canReuse": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CodegenTables.lean",
+    "model_symbol": "GoLean.Compress.Flate.CodegenTables.canReuse",
+    "claim": "Reports whether every used literal, length or offset symbol has a nonzero packed code in the current tables.",
+    "limits": "Initialized code tables. Covers each histogram position and the unused length and offset padding bins, as well as combined sparse histograms.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and encoder/decoder and histogram references agree on 69,101 cases, including 9,101 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.CodegenTables.canReuse_missingLiteral"
+    ],
+    "check": "difftest/compress/flate/codegen-tables/check.go",
+    "review_sources": [
+      "difftest/compress/flate/codegen-tables/testdata/codegen_tables_test.go"
+    ]
+  },
+  "huffmanBitWriter.generateCodegen": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CodegenTables.lean",
+    "model_symbol": "GoLean.Compress.Flate.CodegenTables.generateCodegen",
+    "claim": "Builds the run-length code stream and symbol frequencies from concatenated literal and offset code lengths.",
+    "limits": "Bounded code lengths from 0 to 15 at valid table lengths. Compares the complete scratch buffer, both sentinels where present, and all nineteen frequency counters.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and encoder/decoder and histogram references agree on 69,101 cases, including 9,101 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.CodegenTables.generateCodegen_empty"
+    ],
+    "check": "difftest/compress/flate/codegen-tables/check.go",
+    "review_sources": [
+      "difftest/compress/flate/codegen-tables/testdata/codegen_tables_test.go"
+    ]
+  },
+  "tokens.AddMatch": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/TokenState.lean",
+    "model_symbol": "GoLean.Compress.Flate.tokensAddMatch",
+    "claim": "Adds an encoded match, updates its length and distance frequencies, and increments the token counter.",
+    "limits": "Bounded initialized token states, full 32-bit input operands, and wrapped 16-bit counts. Compares all histogram bins and touched and guard cells.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and independent bit-field and histogram references agree on 78,530 cases, including 18,530 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.tokensAddMatch_count"
+    ],
+    "check": "difftest/compress/flate/match-tokens/check.go",
+    "review_sources": [
+      "difftest/compress/flate/match-tokens/testdata/match_tokens_test.go"
+    ]
+  },
+  "tokens.AddMatchLong": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/TokenState.lean",
+    "model_symbol": "GoLean.Compress.Flate.tokensAddMatchLong",
+    "claim": "Splits a long match into encodable chunks and appends each packed match and its histograms.",
+    "limits": "Bounded signed lengths through 3000, including nonpositive and short lengths, arbitrary encoded offsets and wrapping counters.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and independent bit-field and histogram references agree on 78,530 cases, including 18,530 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.tokensAddMatchLong_zero"
+    ],
+    "check": "difftest/compress/flate/match-tokens/check.go",
+    "review_sources": [
+      "difftest/compress/flate/match-tokens/testdata/match_tokens_test.go"
+    ]
+  },
+  "tokens.indexTokens": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/TokenState.lean",
+    "model_symbol": "GoLean.Compress.Flate.tokensIndexTokens",
+    "claim": "Resets the receiver where required, canonicalizes the input token bytes and updates their histogram bins.",
+    "limits": "Bounded input lists of 32-bit words, including malformed encodings. Compares retained guard cells, counts and all histograms.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and independent bit-field and histogram references agree on 78,530 cases, including 18,530 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.tokensIndexTokens_empty"
+    ],
+    "check": "difftest/compress/flate/match-tokens/check.go",
+    "review_sources": [
+      "difftest/compress/flate/match-tokens/testdata/match_tokens_test.go"
+    ]
+  },
+  "indexTokens": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/TokenState.lean",
+    "model_symbol": "GoLean.Compress.Flate.indexTokens",
+    "claim": "Builds a freshly indexed token state from the input words.",
+    "limits": "Bounded input lists of 32-bit words. Compares touched and guard cells, counts and all histograms.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and independent bit-field and histogram references agree on 78,530 cases, including 18,530 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.indexTokens_empty"
+    ],
+    "check": "difftest/compress/flate/match-tokens/check.go",
+    "review_sources": [
+      "difftest/compress/flate/match-tokens/testdata/match_tokens_test.go"
+    ]
+  },
+  "huffmanBitWriter.indexTokens": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/TokenState.lean",
+    "model_symbol": "GoLean.Compress.Flate.writerIndexTokens",
+    "claim": "Copies token histograms, preserves the trailing preexisting writer cell, computes the significant table lengths and injects a nonempty distance table when needed.",
+    "limits": "Initialized histogram arrays with seeded and malformed empty-table states. Compares all copied cells, the retained final cell and the bounds panic category.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and independent bit-field and histogram references agree on 78,530 cases, including 18,530 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.writerIndexTokens_zero"
+    ],
+    "check": "difftest/compress/flate/match-tokens/check.go",
+    "review_sources": [
+      "difftest/compress/flate/match-tokens/testdata/match_tokens_test.go"
+    ]
+  },
+  "huffmanBitWriter.writeDynamicHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/DynamicHeader.lean",
+    "model_symbol": "GoLean.Compress.Flate.DynamicHeader.writeDynamicHeader",
+    "claim": "Writes dynamic-block header fields, ordered code lengths, and repeat codes and their payloads, preserving pinned queue and error behavior.",
+    "limits": "Valid header field counts and bounded sentinel-terminated codegen streams, with sampled buffer positions, sink failure and short write. Code tables are supplied rather than generated.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 60,448 cases, including 448 boundaries and 60,000 samples at seeds 17, 2718 and 65537. A separate bit tape verifies successful emission.",
+    "theorems": [
+      "GoLean.Compress.Flate.DynamicHeader.writeDynamicHeader_sticky"
+    ],
+    "check": "difftest/compress/flate/dynamic-header/check.go",
+    "review_sources": [
+      "difftest/compress/flate/dynamic-header/testdata/dynamic_header_test.go"
+    ]
+  },
+  "newHuffmanBitWriter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/DynamicHeader.lean",
+    "model_symbol": "GoLean.Compress.Flate.DynamicHeader.newHuffmanBitWriter",
+    "claim": "Creates zeroed writer state with the requested sink and four distinct encoder allocations sized for their alphabets.",
+    "limits": "Three synthetic sink behaviors; encoder identities and initial code storage are checked directly in Go.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 60,448 cases, including 448 boundaries and 60,000 samples at seeds 17, 2718 and 65537. A separate bit tape verifies successful emission.",
+    "theorems": [
+      "GoLean.Compress.Flate.DynamicHeader.newHuffmanBitWriter_sizes"
+    ],
+    "check": "difftest/compress/flate/dynamic-header/check.go",
+    "review_sources": [
+      "difftest/compress/flate/dynamic-header/testdata/dynamic_header_test.go"
+    ]
+  },
+  "huffmanBitWriter.reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/DynamicHeader.lean",
+    "model_symbol": "GoLean.Compress.Flate.DynamicHeader.reset",
+    "claim": "Replaces the sink and resets the bit accumulator, byte cursor, pending block state and sticky error while retaining encoders and scratch storage.",
+    "limits": "Bounded writer traces and sampled buffer, histogram and codegen contents. Retention of live encoder identities is checked directly in Go.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 60,448 cases, including 448 boundaries and 60,000 samples at seeds 17, 2718 and 65537. A separate bit tape verifies successful emission.",
+    "theorems": [
+      "GoLean.Compress.Flate.DynamicHeader.reset_preserves"
+    ],
+    "check": "difftest/compress/flate/dynamic-header/check.go",
+    "review_sources": [
+      "difftest/compress/flate/dynamic-header/testdata/dynamic_header_test.go"
+    ]
+  },
+  "huffmanBitWriter.writeTokens": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/TokenWriter.lean",
+    "model_symbol": "GoLean.Compress.Flate.TokenWriter.writeTokens",
+    "claim": "Writes literal and match codes, length and distance extras, and a final end-of-block marker in the pinned bit order and preserves the observed accumulator state on writer failure.",
+    "limits": "Valid bounded token sequences, all literal and length values, supported distance range, varied code tables, exact scratch-buffer observations and three sink behaviors. Malformed packed tokens and invalid Huffman table dimensions are outside scope.",
+    "configurations": "Pinned Go darwin/arm64 overlay, compiled Lean and an independent RFC 1951 bit tape agree on 64,600 cases, including 4,600 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.TokenWriter.writeTokens_empty",
+      "GoLean.Compress.Flate.TokenWriter.writeTokens_sticky"
+    ],
+    "check": "difftest/compress/flate/write-tokens/check.go",
+    "review_sources": [
+      "difftest/compress/flate/write-tokens/testdata/token_writer_test.go",
+      "difftest/compress/flate/dynamic-header/testdata/dynamic_header_test.go"
+    ]
+  },
+  "huffmanEncoder.bitCounts": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/HuffmanGeneration.lean",
+    "model_symbol": "GoLean.Compress.Flate.HuffmanGeneration.bitCounts",
+    "claim": "Computes the number of symbols at each permitted bit width using length-limited package merging and stores the cache sentinel.",
+    "limits": "Positive sorted alphabets of three or more symbols, feasible limits through 15, and the invalid-width panic at 16. The test skips this helper in smaller-alphabet rows.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 61,080 fixtures, including 1,080 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Checks exact stored codes and used cache entries, the Kraft sum and an exhaustive cost oracle for up to seven active symbols.",
+    "theorems": [
+      "GoLean.Compress.Flate.HuffmanGeneration.bitCounts_invalid"
+    ],
+    "check": "difftest/compress/flate/huffman-generation/check.go",
+    "review_sources": [
+      "difftest/compress/flate/huffman-generation/testdata/huffman_generation_test.go"
+    ]
+  },
+  "huffmanEncoder.assignEncodingAndSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/HuffmanGeneration.lean",
+    "model_symbol": "GoLean.Compress.Flate.HuffmanGeneration.assignEncodingAndSize",
+    "claim": "Assigns canonical reversed Huffman words in literal order by length and reorders frequency chunks in place.",
+    "limits": "Balanced explicit bit counts with valid symbol indices and active alphabet sizes through 286.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 61,080 fixtures, including 1,080 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Checks exact stored codes and used cache entries, the Kraft sum and an exhaustive cost oracle for up to seven active symbols.",
+    "theorems": [
+      "GoLean.Compress.Flate.HuffmanGeneration.assignEncodingAndSize_empty"
+    ],
+    "check": "difftest/compress/flate/huffman-generation/check.go",
+    "review_sources": [
+      "difftest/compress/flate/huffman-generation/testdata/huffman_generation_test.go"
+    ]
+  },
+  "huffmanEncoder.generate": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/HuffmanGeneration.lean",
+    "model_symbol": "GoLean.Compress.Flate.HuffmanGeneration.generate",
+    "claim": "Replaces active Huffman encodings and frequency cache entries from the supplied histogram, including zero and tiny-alphabet paths.",
+    "limits": "Histogram sizes zero through 286, sparse and dense counts, tied weights, feasible width limits and existing table contents. The comparison checks small alphabets against an exhaustive optimal-cost oracle.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 61,080 fixtures, including 1,080 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Checks exact stored codes and used cache entries, the Kraft sum and an exhaustive cost oracle for up to seven active symbols.",
+    "theorems": [
+      "GoLean.Compress.Flate.HuffmanGeneration.generate_none"
+    ],
+    "check": "difftest/compress/flate/huffman-generation/check.go",
+    "review_sources": [
+      "difftest/compress/flate/huffman-generation/testdata/huffman_generation_test.go"
+    ]
+  },
+  "huffmanBitWriter.generate": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/HuffmanGeneration.lean",
+    "model_symbol": "GoLean.Compress.Flate.HuffmanGeneration.writerGenerate",
+    "claim": "Generates literal/length and distance codes from the writer histograms with a 15-bit limit.",
+    "limits": "Native literal and distance alphabet dimensions, sampled histograms and existing encoder state.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 61,080 fixtures, including 1,080 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Checks exact stored codes and used cache entries, the Kraft sum and an exhaustive cost oracle for up to seven active symbols.",
+    "theorems": [
+      "GoLean.Compress.Flate.HuffmanGeneration.writerGenerate_wraps"
+    ],
+    "check": "difftest/compress/flate/huffman-generation/check.go",
+    "review_sources": [
+      "difftest/compress/flate/huffman-generation/testdata/huffman_generation_test.go"
+    ]
+  },
+  "huffmanDecoder.init": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/HuffmanDecoding.lean",
+    "model_symbol": "GoLean.Compress.Flate.HuffmanDecoding.init",
+    "claim": "Accepts empty, degenerate and complete length sets, rejects invalid totals, and builds canonical root and link tables.",
+    "limits": "Native lengths zero through 15, code alphabets up to the fixed table size, and initial cleared or populated states. All table entries and link widths are compared.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 65,184 seeded and boundary decoder fixtures. The shared check contains 5,184 nonfixed boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.HuffmanDecoding.init_empty"
+    ],
+    "check": "difftest/compress/flate/huffman-decoding/check.go",
+    "review_sources": [
+      "difftest/compress/flate/huffman-decoding/testdata/huffman_decoding_test.go"
+    ]
+  },
+  "fixedHuffmanDecoderInit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/HuffmanDecoding.lean",
+    "model_symbol": "GoLean.Compress.Flate.HuffmanDecoding.fixedHuffmanDecoderInit",
+    "claim": "Initializes the fixed DEFLATE literal/length decode table once and reuses it on later calls.",
+    "limits": "The full RFC fixed length table on two successive direct calls. No seed applies to the fixed table.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on one complete fixed-table fixture. The shared check contains 5,184 nonfixed boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.HuffmanDecoding.fixedHuffmanDecoderInit_cached"
+    ],
+    "check": "difftest/compress/flate/huffman-decoding/check.go",
+    "review_sources": [
+      "difftest/compress/flate/huffman-decoding/testdata/huffman_decoding_test.go"
+    ]
+  },
+  "decompressor.moreBits": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/HuffmanDecoding.lean",
+    "model_symbol": "GoLean.Compress.Flate.HuffmanDecoding.moreBits",
+    "claim": "Accumulates the next input byte and advances the offset, or returns the mapped reader error without consuming bits.",
+    "limits": "Bounded buffered bits, cursor offsets, reader EOF and a synthetic reader error. Checks read attempts and remaining bytes.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 65,184 seeded and boundary input fixtures. The shared check contains 5,184 nonfixed boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.HuffmanDecoding.moreBits_eof"
+    ],
+    "check": "difftest/compress/flate/huffman-decoding/check.go",
+    "review_sources": [
+      "difftest/compress/flate/huffman-decoding/testdata/huffman_decoding_test.go"
+    ]
+  },
+  "decompressor.huffSym": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/HuffmanDecoding.lean",
+    "model_symbol": "GoLean.Compress.Flate.HuffmanDecoding.huffSym",
+    "claim": "Decodes the next canonical symbol through root and link tables, preserving the correct buffer and input position on success or failure.",
+    "limits": "Complete, empty and degenerate tables with all link depths, varied buffered widths, partial reads and I/O failures. Successful symbols also agree with a prefix oracle.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 65,184 seeded and boundary decode fixtures. The shared check contains 5,184 nonfixed boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.HuffmanDecoding.huffSym_empty"
+    ],
+    "check": "difftest/compress/flate/huffman-decoding/check.go",
+    "review_sources": [
+      "difftest/compress/flate/huffman-decoding/testdata/huffman_decoding_test.go"
+    ]
+  },
+  "decompressor.makeReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/ReaderLifecycle.lean",
+    "model_symbol": "GoLean.Compress.Flate.ReaderLifecycle.makeReader",
+    "claim": "Installs a Reader directly or wraps and resets a read-only input with an owned buffer.",
+    "limits": "All transitions among Reader, read-only and nil sources. Buffer identity, pending data reset and preserved decompressor state are observed.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 61,089 lifecycle rows, including 1,089 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.ReaderLifecycle.makeReader_direct"
+    ],
+    "check": "difftest/compress/flate/reader-lifecycle/check.go",
+    "review_sources": [
+      "difftest/compress/flate/reader-lifecycle/testdata/reader_lifecycle_test.go"
+    ]
+  },
+  "NewReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/ReaderLifecycle.lean",
+    "model_symbol": "GoLean.Compress.Flate.ReaderLifecycle.newReader",
+    "claim": "Creates a decompressor ready for the first block with fixed Huffman initialization and empty history.",
+    "limits": "Three input forms and constructor state. Streaming decompression is outside this comparison.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 61,089 lifecycle rows, including 1,089 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.ReaderLifecycle.newReader_ready"
+    ],
+    "check": "difftest/compress/flate/reader-lifecycle/check.go",
+    "review_sources": [
+      "difftest/compress/flate/reader-lifecycle/testdata/reader_lifecycle_test.go"
+    ]
+  },
+  "NewReaderDict": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/ReaderLifecycle.lean",
+    "model_symbol": "GoLean.Compress.Flate.ReaderLifecycle.newReaderDict",
+    "claim": "Creates a decompressor with history initialized from the retained suffix of a preset dictionary.",
+    "limits": "Three input forms, empty and oversized presets, five observed history positions, exact cursors and full bit. Native Go independently checks all copied bytes and absence of aliasing.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 61,089 lifecycle rows, including 1,089 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.ReaderLifecycle.newReaderDict_empty"
+    ],
+    "check": "difftest/compress/flate/reader-lifecycle/check.go",
+    "review_sources": [
+      "difftest/compress/flate/reader-lifecycle/testdata/reader_lifecycle_test.go"
+    ]
+  },
+  "decompressor.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/ReaderLifecycle.lean",
+    "model_symbol": "GoLean.Compress.Flate.ReaderLifecycle.reset",
+    "claim": "Resets stream-specific state and installs a new reader and preset while retaining reusable scratch and history allocations.",
+    "limits": "All input source transitions and preset window boundaries. Native pointer identity and the complete copied suffix are checked.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 61,089 lifecycle rows, including 1,089 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.ReaderLifecycle.reset_clears"
+    ],
+    "check": "difftest/compress/flate/reader-lifecycle/check.go",
+    "review_sources": [
+      "difftest/compress/flate/reader-lifecycle/testdata/reader_lifecycle_test.go"
+    ]
+  },
+  "decompressor.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/ReaderLifecycle.lean",
+    "model_symbol": "GoLean.Compress.Flate.ReaderLifecycle.close",
+    "claim": "Suppresses the exact EOF sentinel while preserving other errors, without closing the input source.",
+    "limits": "Nil, EOF, unexpected EOF, wrapped EOF and a custom error. Native closers verify there is no delegated close.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 61,089 lifecycle rows, including 1,089 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.ReaderLifecycle.close_eof"
+    ],
+    "check": "difftest/compress/flate/reader-lifecycle/check.go",
+    "review_sources": [
+      "difftest/compress/flate/reader-lifecycle/testdata/reader_lifecycle_test.go"
+    ]
+  },
+  "decompressor.finishBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/StoredBlockRead.lean",
+    "model_symbol": "GoLean.Compress.Flate.StoredBlockRead.finishBlock",
+    "claim": "Moves to the next-block continuation and, on the final block, flushes pending history and stores EOF.",
+    "limits": "Final and nonfinal states with existing errors, output and bounded history cursors.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 61,536 fixtures, including 1,536 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.StoredBlockRead.finishBlock_nonfinal"
+    ],
+    "check": "difftest/compress/flate/stored-block-read/check.go",
+    "review_sources": [
+      "difftest/compress/flate/stored-block-read/testdata/stored_block_read_test.go"
+    ]
+  },
+  "decompressor.copyData": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/StoredBlockRead.lean",
+    "model_symbol": "GoLean.Compress.Flate.StoredBlockRead.copyData",
+    "claim": "Reads the available stored bytes into history, updates offset and copy count, and flushes or finishes with the correct continuation.",
+    "limits": "Bounded history and scripted chunked I/O, partial reads, zero-length requests, EOF and custom error identity.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 61,536 fixtures, including 1,536 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.StoredBlockRead.copyData_short"
+    ],
+    "check": "difftest/compress/flate/stored-block-read/check.go",
+    "review_sources": [
+      "difftest/compress/flate/stored-block-read/testdata/stored_block_read_test.go"
+    ]
+  },
+  "decompressor.dataBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/StoredBlockRead.lean",
+    "model_symbol": "GoLean.Compress.Flate.StoredBlockRead.dataBlock",
+    "claim": "Byte-aligns the stream, validates the stored-block header and copies or flushes the payload.",
+    "limits": "Complete, truncated and mismatched lengths with bounded history and scripted byte reads. Partial header and history writes are compared.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 61,536 fixtures, including 1,536 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.StoredBlockRead.dataBlock_emptyEOF"
+    ],
+    "check": "difftest/compress/flate/stored-block-read/check.go",
+    "review_sources": [
+      "difftest/compress/flate/stored-block-read/testdata/stored_block_read_test.go"
+    ]
+  },
+  "decompressor.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/StoredBlockRead.lean",
+    "model_symbol": "GoLean.Compress.Flate.StoredBlockRead.read",
+    "claim": "Drains available output before returning the stored error or invoking the next step, flushing pending history if a step fails.",
+    "limits": "Finite callback schedules with output generation, history mutation, terminal errors and sentinel panics; includes zero-length destinations.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 61,536 fixtures, including 1,536 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.StoredBlockRead.read_sticky"
+    ],
+    "check": "difftest/compress/flate/stored-block-read/check.go",
+    "review_sources": [
+      "difftest/compress/flate/stored-block-read/testdata/stored_block_read_test.go"
+    ]
+  },
+  "decompressor.readHuffman": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/HuffmanHeader.lean",
+    "model_symbol": "GoLean.Compress.Flate.HuffmanHeader.readHuffman",
+    "claim": "Reads dynamic Huffman length metadata, expands repeats and initializes canonical literal and distance tables while preserving partial state on errors.",
+    "limits": "Bounded input, buffered bits, existing tables, valid independently packed headers and truncated or invalid variants. Checks offsets, arrays and both tables.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 72,315 cases, including 12,315 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.HuffmanHeader.readHuffman_noPendingEOF"
+    ],
+    "check": "difftest/compress/flate/huffman-header/check.go",
+    "review_sources": [
+      "difftest/compress/flate/huffman-header/testdata/huffman_header_test.go",
+      "difftest/compress/flate/huffman-decoding/testdata/huffman_decoding_test.go",
+      "difftest/internal/deflatefixture/bitstream.go"
+    ]
+  },
+  "decompressor.huffmanBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressedBlockRead.lean",
+    "model_symbol": "GoLean.Compress.Flate.CompressedBlockRead.huffmanBlock",
+    "claim": "Decodes fixed or dynamic symbols and resumes pending history copies, preserving decoder state through output flushes, input errors and block completion.",
+    "limits": "Bounded history and single-block transitions. Includes valid literals and matches, copy resumptions, short inputs and active fixed or dynamic tables.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 68,712 cases, including 8,712 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Valid block payloads also agree with public Go decompression.",
+    "theorems": [
+      "GoLean.Compress.Flate.CompressedBlockRead.huffmanBlock_emptyTable"
+    ],
+    "check": "difftest/compress/flate/compressed-block-read/check.go",
+    "review_sources": [
+      "difftest/compress/flate/compressed-block-read/testdata/compressed_block_test.go",
+      "difftest/compress/flate/huffman-header/testdata/huffman_header_test.go",
+      "difftest/compress/flate/huffman-decoding/testdata/huffman_decoding_test.go",
+      "difftest/compress/flate/stored-block-read/testdata/stored_block_read_test.go",
+      "difftest/internal/deflatefixture/bitstream.go"
+    ]
+  },
+  "decompressor.nextBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressedBlockRead.lean",
+    "model_symbol": "GoLean.Compress.Flate.CompressedBlockRead.nextBlock",
+    "claim": "Reads the final flag and routes stored, fixed and dynamic blocks while retaining state and error changes from the selected decoder.",
+    "limits": "Bounded single-step inputs, independently packed valid blocks, truncations, reserved block type and preloaded header bits.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 68,712 cases, including 8,712 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Valid block payloads also agree with public Go decompression.",
+    "theorems": [
+      "GoLean.Compress.Flate.CompressedBlockRead.nextBlock_emptyEOF"
+    ],
+    "check": "difftest/compress/flate/compressed-block-read/check.go",
+    "review_sources": [
+      "difftest/compress/flate/compressed-block-read/testdata/compressed_block_test.go",
+      "difftest/compress/flate/huffman-header/testdata/huffman_header_test.go",
+      "difftest/compress/flate/huffman-decoding/testdata/huffman_decoding_test.go",
+      "difftest/compress/flate/stored-block-read/testdata/stored_block_read_test.go",
+      "difftest/internal/deflatefixture/bitstream.go"
+    ]
+  },
+  "newFastEnc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/FastHistory.lean",
+    "model_symbol": "GoLean.Compress.Flate.FastHistory.newFastEnc",
+    "claim": "Selects the concrete encoder for levels one through six with empty history and the initial block offset, or panics.",
+    "limits": "All supported levels, neighboring invalid levels and signed samples only where encoded as constructor cases.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 61,042 observations across all six operations, including 1,042 boundary rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.FastHistory.newFastEnc_zero"
+    ],
+    "check": "difftest/compress/flate/fast-history/check.go",
+    "review_sources": [
+      "difftest/compress/flate/fast-history/testdata/fast_history_test.go"
+    ]
+  },
+  "fastGen.addBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/FastHistory.lean",
+    "model_symbol": "GoLean.Compress.Flate.FastHistory.addBlock",
+    "claim": "Appends a block to history, allocating or retaining a trailing window and adjusting the signed base position when compaction is needed.",
+    "limits": "Reachable history capacity and bounded synthetic capacities including panic paths. Appended blocks fit after allocation or successful compaction. Native and Lean comparison observes start offset, capacity, signed position, length and content digest.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 61,042 observations across all six operations, including 1,042 boundary rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.FastHistory.addBlock_empty"
+    ],
+    "check": "difftest/compress/flate/fast-history/check.go",
+    "review_sources": [
+      "difftest/compress/flate/fast-history/testdata/fast_history_test.go"
+    ]
+  },
+  "fastGen.reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/FastHistory.lean",
+    "model_symbol": "GoLean.Compress.Flate.FastHistory.reset",
+    "claim": "Clears visible history, restoring minimum capacity and advancing the signed base position below or at the reset threshold.",
+    "limits": "History capacity, length and signed offset boundaries including one either side of the reset threshold.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 61,042 observations across all six operations, including 1,042 boundary rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.FastHistory.reset_atThreshold"
+    ],
+    "check": "difftest/compress/flate/fast-history/check.go",
+    "review_sources": [
+      "difftest/compress/flate/fast-history/testdata/fast_history_test.go"
+    ]
+  },
+  "fastGen.getFastGen": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/FastHistory.lean",
+    "model_symbol": "GoLean.Compress.Flate.FastHistory.getFastGen",
+    "claim": "Returns the original receiver pointer, including nil.",
+    "limits": "Nil and nonnil direct receivers with signed sentinel offsets.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 61,042 observations across all six operations, including 1,042 boundary rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.FastHistory.getFastGen_receiver"
+    ],
+    "check": "difftest/compress/flate/fast-history/check.go",
+    "review_sources": [
+      "difftest/compress/flate/fast-history/testdata/fast_history_test.go"
+    ]
+  },
+  "fastGen.matchLenLimited": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/FastHistory.lean",
+    "model_symbol": "GoLean.Compress.Flate.FastHistory.matchLenLimited",
+    "claim": "Counts the equal byte prefix from two offsets, stopping at the source end or 254 matches.",
+    "limits": "Ordered in-range offsets in bounded source arrays including equal offsets and empty suffixes. Independent bytewise scan checks the result.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 61,042 observations across all six operations, including 1,042 boundary rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.FastHistory.matchLenLimited_emptySuffix"
+    ],
+    "check": "difftest/compress/flate/fast-history/check.go",
+    "review_sources": [
+      "difftest/compress/flate/fast-history/testdata/fast_history_test.go"
+    ]
+  },
+  "fastGen.matchLenLong": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/FastHistory.lean",
+    "model_symbol": "GoLean.Compress.Flate.FastHistory.matchLenLong",
+    "claim": "Counts the equal byte prefix between the suffixes beginning at two offsets.",
+    "limits": "Ordered in-range offsets in bounded source arrays including equal offsets and empty suffixes. Independent bytewise scan checks the result.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 61,042 observations across all six operations, including 1,042 boundary rows and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.FastHistory.matchLenLong_emptySuffix"
+    ],
+    "check": "difftest/compress/flate/fast-history/check.go",
+    "review_sources": [
+      "difftest/compress/flate/fast-history/testdata/fast_history_test.go"
+    ]
+  },
+  "mFastLog2": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/TokenEstimate.lean",
+    "model_symbol": "GoLean.Compress.Flate.TokenEstimate.mFastLog2",
+    "claim": "Extracts the binary32 exponent and evaluates the signed-significand polynomial with the target compiler’s rounding stages.",
+    "limits": "Exact result bits on both signs, all exponent fields and boundary or seeded significands, including input encodings for nonfinite values. Supports arm64 fusion and baseline amd64 separate operations.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 63,664 observations, including 3,664 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Independent checks cover zero totals and single-symbol costs.",
+    "theorems": [
+      "GoLean.Compress.Flate.TokenEstimate.mFastLog2_one"
+    ],
+    "check": "difftest/compress/flate/token-estimate/check.go",
+    "review_sources": [
+      "difftest/compress/flate/token-estimate/testdata/token_estimate_test.go"
+    ]
+  },
+  "tokens.EstimatedBits": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/TokenEstimate.lean",
+    "model_symbol": "GoLean.Compress.Flate.TokenEstimate.estimatedBits",
+    "claim": "Accumulates clamped binary32 entropy costs and literal-length and distance extra bits, respecting the histogram boundaries and omission of unused distances.",
+    "limits": "Bounded synthetic counts and histograms including ignored cells, signed filled counts and positive or nonpositive totals. The model assumes input totals do not overflow native int.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 63,664 observations, including 3,664 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Independent checks cover zero totals and single-symbol costs.",
+    "theorems": [
+      "GoLean.Compress.Flate.TokenEstimate.estimatedBits_zeroTotal"
+    ],
+    "check": "difftest/compress/flate/token-estimate/check.go",
+    "review_sources": [
+      "difftest/compress/flate/token-estimate/testdata/token_estimate_test.go"
+    ]
+  },
+  "huffmanBitWriter.writeBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/BlockWriter.lean",
+    "model_symbol": "GoLean.Compress.Flate.BlockWriter.writeBlock",
+    "claim": "Compares fixed, dynamic and stored costs and emits the selected block, including any deferred prior end marker.",
+    "limits": "Valid literal and match tokens, nil and nonnil input, fixed/dynamic tie behavior, stored fallback, header continuation and sticky writer errors. The comparison checks writer counters, scratch data, emitted chunks, Huffman tables and token receipts.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 65,624 cases, including 5,624 boundaries and 60,000 samples at seeds 17, 2718 and 65537. The native round trip saw 1,490 stored, 5,436 fixed and 27,128 dynamic first blocks.",
+    "theorems": [
+      "GoLean.Compress.Flate.BlockWriter.writeBlock_sticky"
+    ],
+    "check": "difftest/compress/flate/block-writer/check.go",
+    "review_sources": [
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "huffmanBitWriter.writeBlockDynamic": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/BlockWriter.lean",
+    "model_symbol": "GoLean.Compress.Flate.BlockWriter.writeBlockDynamic",
+    "claim": "Regenerates or reuses a dynamic Huffman header based on compatibility and estimated cost, with fixed and stored alternatives and optional synchronization.",
+    "limits": "Nonempty token blocks or a synchronization marker, compatible and incompatible previous blocks, multiple literal distributions, sync and EOF, and scripted sink failures. The comparison checks writer counters, scratch data, emitted chunks, Huffman tables and token receipts.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 65,624 cases, including 5,624 boundaries and 60,000 samples at seeds 17, 2718 and 65537. The native round trip saw 1,490 stored, 5,436 fixed and 27,128 dynamic first blocks.",
+    "theorems": [
+      "GoLean.Compress.Flate.BlockWriter.writeBlockDynamic_sticky"
+    ],
+    "check": "difftest/compress/flate/block-writer/check.go",
+    "review_sources": [
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "huffmanBitWriter.writeBlockHuff": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/BlockWriter.lean",
+    "model_symbol": "GoLean.Compress.Flate.BlockWriter.writeBlockHuff",
+    "claim": "Chooses stored or literal-only Huffman encoding, using histogram cost, variance and previous header state to decide.",
+    "limits": "Repeated, spread and mixed byte patterns, at and around storage, histogram and buffer boundaries. Per-symbol counts fit the pinned 16-bit histograms. Synthetic EOF requests with an already-open block are checked as direct calls; the independent round trip uses a separate final marker for those cases. The comparison checks writer counters, scratch data, emitted chunks, Huffman tables and token receipts.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 65,624 cases, including 5,624 boundaries and 60,000 samples at seeds 17, 2718 and 65537. The native round trip saw 1,490 stored, 5,436 fixed and 27,128 dynamic first blocks.",
+    "theorems": [
+      "GoLean.Compress.Flate.BlockWriter.writeBlockHuff_sticky"
+    ],
+    "check": "difftest/compress/flate/block-writer/check.go",
+    "review_sources": [
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "compressor.writeStoredBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressorStream.lean",
+    "model_symbol": "GoLean.Compress.Flate.CompressorStream.writeStoredBlock",
+    "claim": "Emits an aligned stored block and returns the bit writer error without overwriting the compressor error.",
+    "limits": "Direct storage/fill operations and public or private stream traces on Go’s NoCompression and HuffmanOnly modes. Includes window boundaries, preexisting and underlying writer errors, repeated close and writes after close. Fast and lazy compression callback behavior is outside this comparison.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 70,512 cases, including 10,512 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Completed healthy streams independently decompress to the expected bytes.",
+    "theorems": [
+      "GoLean.Compress.Flate.CompressorStream.writeStoredBlock_report"
+    ],
+    "check": "difftest/compress/flate/compressor-stream/check.go",
+    "review_sources": [
+      "difftest/compress/flate/compressor-stream/testdata/stream_test.go",
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "compressor.store": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressorStream.lean",
+    "model_symbol": "GoLean.Compress.Flate.CompressorStream.store",
+    "claim": "Stores buffered data when the maximum block size is reached or synchronization is requested.",
+    "limits": "Direct storage/fill operations and public or private stream traces on Go’s NoCompression and HuffmanOnly modes. Includes window boundaries, preexisting and underlying writer errors, repeated close and writes after close. Fast and lazy compression callback behavior is outside this comparison.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 70,512 cases, including 10,512 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Completed healthy streams independently decompress to the expected bytes.",
+    "theorems": [
+      "GoLean.Compress.Flate.CompressorStream.store_empty"
+    ],
+    "check": "difftest/compress/flate/compressor-stream/check.go",
+    "review_sources": [
+      "difftest/compress/flate/compressor-stream/testdata/stream_test.go",
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "compressor.fillBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressorStream.lean",
+    "model_symbol": "GoLean.Compress.Flate.CompressorStream.fillBlock",
+    "claim": "Copies as much input as fits into the window and advances the fill cursor by the amount copied.",
+    "limits": "Direct storage/fill operations and public or private stream traces on Go’s NoCompression and HuffmanOnly modes. Includes window boundaries, preexisting and underlying writer errors, repeated close and writes after close. Fast and lazy compression callback behavior is outside this comparison.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 70,512 cases, including 10,512 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Completed healthy streams independently decompress to the expected bytes.",
+    "theorems": [
+      "GoLean.Compress.Flate.CompressorStream.fillBlock_empty"
+    ],
+    "check": "difftest/compress/flate/compressor-stream/check.go",
+    "review_sources": [
+      "difftest/compress/flate/compressor-stream/testdata/stream_test.go",
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "compressor.deflateHuff": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressorStream.lean",
+    "model_symbol": "GoLean.Compress.Flate.CompressorStream.deflateHuff",
+    "claim": "Compresses a full or synchronized nonempty window with literal-only encoding, advancing the error and clearing the cursor.",
+    "limits": "Direct storage/fill operations and public or private stream traces on Go’s NoCompression and HuffmanOnly modes. Includes window boundaries, preexisting and underlying writer errors, repeated close and writes after close. Fast and lazy compression callback behavior is outside this comparison.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 70,512 cases, including 10,512 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Completed healthy streams independently decompress to the expected bytes.",
+    "theorems": [
+      "GoLean.Compress.Flate.CompressorStream.deflateHuff_empty"
+    ],
+    "check": "difftest/compress/flate/compressor-stream/check.go",
+    "review_sources": [
+      "difftest/compress/flate/compressor-stream/testdata/stream_test.go",
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "compressor.write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressorStream.lean",
+    "model_symbol": "GoLean.Compress.Flate.CompressorStream.write",
+    "claim": "Steps a full or synchronized window, fills the remaining input, and reports zero bytes on sticky failure.",
+    "limits": "Direct storage/fill operations and public or private stream traces on Go’s NoCompression and HuffmanOnly modes. Includes window boundaries, preexisting and underlying writer errors, repeated close and writes after close. Fast and lazy compression callback behavior is outside this comparison.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 70,512 cases, including 10,512 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Completed healthy streams independently decompress to the expected bytes.",
+    "theorems": [
+      "GoLean.Compress.Flate.CompressorStream.write_sticky"
+    ],
+    "check": "difftest/compress/flate/compressor-stream/check.go",
+    "review_sources": [
+      "difftest/compress/flate/compressor-stream/testdata/stream_test.go",
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "compressor.syncFlush": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressorStream.lean",
+    "model_symbol": "GoLean.Compress.Flate.CompressorStream.syncFlush",
+    "claim": "Flushes pending input and a synchronization marker, restores the sync flag and propagates errors.",
+    "limits": "Direct storage/fill operations and public or private stream traces on Go’s NoCompression and HuffmanOnly modes. Includes window boundaries, preexisting and underlying writer errors, repeated close and writes after close. Fast and lazy compression callback behavior is outside this comparison.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 70,512 cases, including 10,512 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Completed healthy streams independently decompress to the expected bytes.",
+    "theorems": [
+      "GoLean.Compress.Flate.CompressorStream.syncFlush_sticky"
+    ],
+    "check": "difftest/compress/flate/compressor-stream/check.go",
+    "review_sources": [
+      "difftest/compress/flate/compressor-stream/testdata/stream_test.go",
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "compressor.close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressorStream.lean",
+    "model_symbol": "GoLean.Compress.Flate.CompressorStream.close",
+    "claim": "Flushes pending data, emits the final block and detaches the writer on success; closing again succeeds.",
+    "limits": "Direct storage/fill operations and public or private stream traces on Go’s NoCompression and HuffmanOnly modes. Includes window boundaries, preexisting and underlying writer errors, repeated close and writes after close. Fast and lazy compression callback behavior is outside this comparison.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 70,512 cases, including 10,512 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Completed healthy streams independently decompress to the expected bytes.",
+    "theorems": [
+      "GoLean.Compress.Flate.CompressorStream.close_closed"
+    ],
+    "check": "difftest/compress/flate/compressor-stream/check.go",
+    "review_sources": [
+      "difftest/compress/flate/compressor-stream/testdata/stream_test.go",
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "Writer.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressorStream.lean",
+    "model_symbol": "GoLean.Compress.Flate.CompressorStream.writerWrite",
+    "claim": "Feeds input to the compressor and returns its count and sticky error.",
+    "limits": "Direct storage/fill operations and public or private stream traces on Go’s NoCompression and HuffmanOnly modes. Includes window boundaries, preexisting and underlying writer errors, repeated close and writes after close. Fast and lazy compression callback behavior is outside this comparison.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 70,512 cases, including 10,512 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Completed healthy streams independently decompress to the expected bytes.",
+    "theorems": [
+      "GoLean.Compress.Flate.CompressorStream.writerWrite_sticky"
+    ],
+    "check": "difftest/compress/flate/compressor-stream/check.go",
+    "review_sources": [
+      "difftest/compress/flate/compressor-stream/testdata/stream_test.go",
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "Writer.Flush": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressorStream.lean",
+    "model_symbol": "GoLean.Compress.Flate.CompressorStream.writerFlush",
+    "claim": "Synchronizes the compressor and returns its error.",
+    "limits": "Direct storage/fill operations and public or private stream traces on Go’s NoCompression and HuffmanOnly modes. Includes window boundaries, preexisting and underlying writer errors, repeated close and writes after close. Fast and lazy compression callback behavior is outside this comparison.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 70,512 cases, including 10,512 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Completed healthy streams independently decompress to the expected bytes.",
+    "theorems": [
+      "GoLean.Compress.Flate.CompressorStream.writerFlush_sticky"
+    ],
+    "check": "difftest/compress/flate/compressor-stream/check.go",
+    "review_sources": [
+      "difftest/compress/flate/compressor-stream/testdata/stream_test.go",
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "Writer.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressorStream.lean",
+    "model_symbol": "GoLean.Compress.Flate.CompressorStream.writerClose",
+    "claim": "Finalizes the stream and preserves the compressor close semantics.",
+    "limits": "Direct storage/fill operations and public or private stream traces on Go’s NoCompression and HuffmanOnly modes. Includes window boundaries, preexisting and underlying writer errors, repeated close and writes after close. Fast and lazy compression callback behavior is outside this comparison.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 70,512 cases, including 10,512 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Completed healthy streams independently decompress to the expected bytes.",
+    "theorems": [
+      "GoLean.Compress.Flate.CompressorStream.writerClose_closed"
+    ],
+    "check": "difftest/compress/flate/compressor-stream/check.go",
+    "review_sources": [
+      "difftest/compress/flate/compressor-stream/testdata/stream_test.go",
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "compressor.initDeflate": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressorWindow.lean",
+    "model_symbol": "GoLean.Compress.Flate.CompressorWindow.initDeflate",
+    "claim": "Allocates the full lazy-matching window, clears the pending byte and error and initializes its primary match cursors.",
+    "limits": "Nil and initialized advanced states with other cursor, scratch and hash fields preserved.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 69,344 observations, including 9,344 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.CompressorWindow.initDeflate_window"
+    ],
+    "check": "difftest/compress/flate/compressor-window/check.go",
+    "review_sources": [
+      "difftest/compress/flate/compressor-window/testdata/window_test.go",
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "compressor.init": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressorWindow.lean",
+    "model_symbol": "GoLean.Compress.Flate.CompressorWindow.init",
+    "claim": "Installs the selected compression parameters, window, writer settings and fill/step callbacks, including the default level alias.",
+    "limits": "Fresh receivers, all valid and nearby invalid levels. Direct callback identity, window geometry and encoder state observed.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 69,344 observations, including 9,344 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.CompressorWindow.init_default"
+    ],
+    "check": "difftest/compress/flate/compressor-window/check.go",
+    "review_sources": [
+      "difftest/compress/flate/compressor-window/testdata/window_test.go",
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "NewWriter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressorWindow.lean",
+    "model_symbol": "GoLean.Compress.Flate.CompressorWindow.newWriter",
+    "claim": "Returns the initialized compressor writer for supported levels and a nil writer with the documented error otherwise.",
+    "limits": "Fresh public constructor calls over all supported and nearby invalid signed levels.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 69,344 observations, including 9,344 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.CompressorWindow.newWriter_invalidLevel"
+    ],
+    "check": "difftest/compress/flate/compressor-window/check.go",
+    "review_sources": [
+      "difftest/compress/flate/compressor-window/testdata/window_test.go",
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "compressor.reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressorWindow.lean",
+    "model_symbol": "GoLean.Compress.Flate.CompressorWindow.reset",
+    "claim": "Switches writer, clears stream status and resets the fast or lazy history according to the initialized mode.",
+    "limits": "All initialized modes, both empty and active token states, fast reset threshold and advanced hash reset.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 69,344 observations, including 9,344 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.CompressorWindow.reset_clearsWindowEnd"
+    ],
+    "check": "difftest/compress/flate/compressor-window/check.go",
+    "review_sources": [
+      "difftest/compress/flate/compressor-window/testdata/window_test.go",
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "compressor.fillDeflate": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressorWindow.lean",
+    "model_symbol": "GoLean.Compress.Flate.CompressorWindow.fillDeflate",
+    "claim": "Shifts the lazy window at the lookahead boundary, rebases history when required and copies as much incoming data as fits.",
+    "limits": "Window and history-rebase thresholds, bounded signed counters, nil advanced panic, sample window bytes and full hash-state digests.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 69,344 observations, including 9,344 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.CompressorWindow.fillDeflate_noAdvanced"
+    ],
+    "check": "difftest/compress/flate/compressor-window/check.go",
+    "review_sources": [
+      "difftest/compress/flate/compressor-window/testdata/window_test.go",
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "compressor.fillWindow": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressorWindow.lean",
+    "model_symbol": "GoLean.Compress.Flate.CompressorWindow.fillWindow",
+    "claim": "Fills the dictionary window and builds hash entries for lazy mode, invokes the fast algorithm on the trailing window and discards its tokens, or skips fill for nonpositive levels.",
+    "limits": "Lazy dictionaries up to and beyond a full history window. A direct fast callback probe verifies input truncation, call effects and clearing, while the real fast algorithms are separate.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 69,344 observations, including 9,344 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.CompressorWindow.fillWindow_disabled"
+    ],
+    "check": "difftest/compress/flate/compressor-window/check.go",
+    "review_sources": [
+      "difftest/compress/flate/compressor-window/testdata/window_test.go",
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "NewWriterDict": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressorWindow.lean",
+    "model_symbol": "GoLean.Compress.Flate.CompressorWindow.newWriterDict",
+    "claim": "Initializes a writer and preloads a preset dictionary while retaining a detached copy for reset.",
+    "limits": "All levels, nil and empty dictionaries, short dictionaries for fast levels, and large dictionaries for store, Huffman and lazy levels. The native test mutates the caller’s input to check copying.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 69,344 observations, including 9,344 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.CompressorWindow.newWriterDict_retainsBytes"
+    ],
+    "check": "difftest/compress/flate/compressor-window/check.go",
+    "review_sources": [
+      "difftest/compress/flate/compressor-window/testdata/window_test.go",
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "Writer.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressorWindow.lean",
+    "model_symbol": "GoLean.Compress.Flate.CompressorWindow.writerReset",
+    "claim": "Resets the compressor and reinstalls its retained dictionary on the new writer.",
+    "limits": "Same preset dictionary domain as NewWriterDict, with dirty state before reset and replacement writer identity checked.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 69,344 observations, including 9,344 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.CompressorWindow.writerReset_retainsBytes"
+    ],
+    "check": "difftest/compress/flate/compressor-window/check.go",
+    "review_sources": [
+      "difftest/compress/flate/compressor-window/testdata/window_test.go",
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "compressor.writeBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressorBlock.lean",
+    "model_symbol": "GoLean.Compress.Flate.compressorWriteBlock",
+    "claim": "Skips nonfinal writes at nonpositive indices, otherwise advances blockStart to index, delegates dynamic block writing and returns the writer error.",
+    "limits": "Models valid compressor window slices and token blocks. Invalid slice bounds and their panics are outside scope. The delegated model is the existing dynamic block writer.",
+    "configurations": "Same-package Go overlay and compiled Lean compare start, returned error, writer and token receipts, and round-trip successful streams. 1,813 boundary cases and 20,000 compressor wrapper cases each at seeds 17, 2718 and 65537. Direct checks exercise the skip and advance properties.",
+    "theorems": [
+      "GoLean.Compress.Flate.compressorWriteBlock_skips",
+      "GoLean.Compress.Flate.compressorWriteBlock_advances"
+    ],
+    "check": "difftest/compress/flate/block-writer/check.go",
+    "review_sources": [
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "compressor.writeBlockSkip": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/CompressorBlock.lean",
+    "model_symbol": "GoLean.Compress.Flate.compressorWriteBlockSkip",
+    "claim": "Skips nonfinal writes at nonpositive indices. Otherwise selects literal Huffman or dynamic writing by the token-count threshold, or ordinary block writing when the input window is unavailable. Advances blockStart and returns the writer error.",
+    "limits": "Valid token blocks and compressor window slices. Invalid bounds and their panics are outside scope. The three block encoders use the existing writer models.",
+    "configurations": "Direct Go overlay on darwin/arm64 and compiled Lean compare writer and token receipts, blockStart and error identity, with successful streams decoded. 2,436 boundary cases and 20,000 samples each at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.compressorWriteBlockSkip_skips",
+      "GoLean.Compress.Flate.compressorWriteBlockSkip_advances"
+    ],
+    "check": "difftest/compress/flate/block-writer/check.go",
+    "review_sources": [
+      "difftest/compress/flate/block-writer/testdata/block_writer_test.go",
+      "lean/GoDiff/Compress/Flate/BlockReport.lean"
+    ]
+  },
+  "compressor.skipLiterals": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/SkipLiterals.lean",
+    "model_symbol": "GoLean.Compress.Flate.skipLiterals",
+    "claim": "Skips a bounded run of literal positions, updates the cursor and hash insertion positions, and flushes a full token block. A failed block write stops at the point of failure.",
+    "limits": "Models valid window indices, the literal and hash-update positions and the block-write outcome. Go checks actual retained literals and hash fields with a fixed collision-free fixture. Encoded block bytes and general hash collisions are outside this check.",
+    "configurations": "Same-package Go overlay on darwin/arm64 and compiled Lean. 34 boundary cases and 20,000 generated cases each at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.skipLiterals_belowChain"
+    ],
+    "check": "difftest/compress/flate/skip-literals/check.go",
+    "review_sources": [
+      "difftest/compress/flate/skip-literals/testdata/skip_test.go"
+    ]
+  },
+  "compressor.tryBetterMatchAtEnd": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/MatchAtEnd.lean",
+    "model_symbol": "GoLean.Compress.Flate.tryBetterMatchAtEnd",
+    "claim": "Keeps the previous match unless past-end hash lookup yields a longer candidate. Extends accepted matches backward where possible, emits skipped literals and stops at a failed block write.",
+    "limits": "Models valid window indices and a supplied hash table lookup and write outcome. Go checks literal values, token and cursor state, and predecessor updates. Encoded block bytes and hash-table evolution outside this invocation are outside the model.",
+    "configurations": "Same-package Go overlay on darwin/arm64 and compiled Lean. 15 boundary profiles and 20,000 cases each at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.tryBetterMatchAtEnd_keepsLongMatch"
+    ],
+    "check": "difftest/compress/flate/match-at-end/check.go",
+    "review_sources": [
+      "difftest/compress/flate/match-at-end/testdata/match_test.go"
+    ]
+  },
+  "compressor.findMatch": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/FindMatch.lean",
+    "model_symbol": "GoLean.Compress.Flate.findMatch",
+    "claim": "Searches hash-chain candidates within the attempt budget and window bound, keeps strictly longer matches, applies the gain check on long chains and stops on a sufficiently long match.",
+    "limits": "Models valid window slices and supplies resolved hash links and literal Huffman cost. Go checks two candidate positions and constant literal code widths. Longer chains, mixed code widths and wraparound windows are outside the corpus.",
+    "configurations": "Same-package Go overlay on darwin/arm64 and compiled Lean. 144 boundary profiles and 20,000 cases each at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compress.Flate.findMatch_noAttempts",
+      "GoLean.Compress.Flate.findMatch_rejectsUnprofitable"
+    ],
+    "check": "difftest/compress/flate/find-match/check.go",
+    "review_sources": [
+      "difftest/compress/flate/find-match/testdata/match_test.go"
+    ]
+  },
+  "compressor.deflateFast": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/DeflateFast.lean",
+    "model_symbol": "GoLean.Compress.Flate.deflateFast",
+    "claim": "Waits for a full window unless synchronizing, handles very small buffers directly, and chooses stored, Huffman-only or token-block writing based on encoded token count. Resets pending state after writing and propagates writer errors.",
+    "limits": "Models the fast encoder token count and writer outcome. Go tests routing through real block writers and compares encoded bytes with explicit block calls. Individual fast-encoder algorithms are outside this model.",
+    "configurations": "Same-package Go overlay on darwin/arm64 and compiled Lean. 280 profiles cover two capacities, size and savings boundaries, synchronization, and existing writer failures.",
+    "theorems": [
+      "GoLean.Compress.Flate.deflateFast_smallBoundary",
+      "GoLean.Compress.Flate.deflateFast_savingsBoundary"
+    ],
+    "check": "difftest/compress/flate/deflate-fast-step/check.go",
+    "review_sources": [
+      "difftest/compress/flate/deflate-fast-step/testdata/step_test.go"
+    ]
+  },
+  "fastEncL1.encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/FastLevelOne.lean",
+    "model_symbol": "GoLean.Compress.Flate.encodeLevelOne",
+    "claim": "Appends the next input block to history, performs sparse five-byte hash matching, extends and splits matches, and emits the same token words as the level-one encoder. Short blocks report their size without filling tokens.",
+    "limits": "Models valid history and token storage. The corpus covers two blocks per stream, exact token words, history length and current offset, with reset and rebase. It does not exhaust history compaction or compare all hash table entries.",
+    "configurations": "Same-package Go overlay on darwin/arm64 and compiled Lean. 66 boundary profiles and 20,000 block pairs each at seeds 17, 2718 and 65537. Go also reconstructs input from emitted token streams.",
+    "theorems": [
+      "GoLean.Compress.Flate.encodeLevelOne_shortCount",
+      "GoLean.Compress.Flate.encodeLevelOne_repeatedBytes"
+    ],
+    "check": "difftest/compress/flate/fast-level-one/check.go",
+    "review_sources": [
+      "difftest/compress/flate/fast-level-one/testdata/level_test.go"
+    ]
+  },
+  "fastEncL2.encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/FastLevelOne.lean",
+    "model_symbol": "GoLean.Compress.Flate.encodeLevelTwo",
+    "claim": "Produces the level-two token sequence with the wider five-byte hash table and additional indexing within and around matches. Short blocks report their size without filling tokens.",
+    "limits": "Models valid histories and token storage. Go and Lean compare token words, history size and current offset across two blocks. The corpus covers reset and rebase, but does not exhaust compaction or compare all hash table entries.",
+    "configurations": "Same-package Go overlay on darwin/arm64 and compiled Lean. 66 boundary profiles and 20,000 block pairs each at seeds 17, 2718 and 65537. Also reruns the same corpus against level one.",
+    "theorems": [
+      "GoLean.Compress.Flate.encodeLevelTwo_shortCount",
+      "GoLean.Compress.Flate.encodeLevelTwo_repeatedBytes"
+    ],
+    "check": "difftest/compress/flate/fast-level-one/check.go",
+    "review_sources": [
+      "difftest/compress/flate/fast-level-one/testdata/level_test.go"
+    ]
+  },
+  "fastEncL3.encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/FastLevelOne.lean",
+    "model_symbol": "GoLean.Compress.Flate.encodeLevelThree",
+    "claim": "Models the level-three two-candidate hash buckets, longest-candidate selection during search, match extension, token emission, and history reset or rebase.",
+    "limits": "Models valid history and token storage. Compares exact token words, history size and current offset. History compaction and a full hash-table comparison are outside the corpus.",
+    "configurations": "Same-package Go overlay on darwin/arm64 and compiled Lean. 66 boundary profiles and 20,000 block pairs each at seeds 17, 2718 and 65537. The shared check reruns the same corpus for levels one and two.",
+    "theorems": [
+      "GoLean.Compress.Flate.encodeLevelThree_shortCount",
+      "GoLean.Compress.Flate.encodeLevelThree_repeatedBytes"
+    ],
+    "check": "difftest/compress/flate/fast-level-one/check.go",
+    "review_sources": [
+      "difftest/compress/flate/fast-level-one/testdata/level_test.go"
+    ]
+  },
+  "fastEncL4.encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/FastLevelOne.lean",
+    "model_symbol": "GoLean.Compress.Flate.encodeLevelFour",
+    "claim": "Encodes level-four blocks using separate four- and seven-byte hash tables, with lookahead before accepting a short match. Appends input to history and emits the exact literal and match token sequence.",
+    "limits": "Models valid history and token storage. Checks exact token words, history size and current offset. History compaction and a full hash-table comparison are outside the corpus.",
+    "configurations": "Same-package Go overlay on darwin/arm64 and compiled Lean. 66 boundary profiles and 20,000 block pairs each at seeds 17, 2718 and 65537. The default shared check also exercises levels one through three.",
+    "theorems": [
+      "GoLean.Compress.Flate.encodeLevelFour_shortCount",
+      "GoLean.Compress.Flate.encodeLevelFour_repeatedBytes"
+    ],
+    "check": "difftest/compress/flate/fast-level-one/check.go",
+    "review_sources": [
+      "difftest/compress/flate/fast-level-one/testdata/level_test.go"
+    ]
+  },
+  "fastEncL5.encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/FastLevelOne.lean",
+    "model_symbol": "GoLean.Compress.Flate.encodeLevelFive",
+    "claim": "Encodes level-five blocks using short and paired long hash entries. Selects and extends matches, probes the end of short matches for improvements, and emits literal and match tokens.",
+    "limits": "Models valid history and token storage. Checks exact token words, history size and current offset. History compaction and a full hash-table comparison are outside the corpus.",
+    "configurations": "Same-package Go overlay on darwin/arm64 and compiled Lean. 66 boundary profiles and 20,000 block pairs each at seeds 17, 2718 and 65537. The default shared check also exercises levels one through four.",
+    "theorems": [
+      "GoLean.Compress.Flate.encodeLevelFive_shortCount",
+      "GoLean.Compress.Flate.encodeLevelFive_repeatedBytes"
+    ],
+    "check": "difftest/compress/flate/fast-level-one/check.go",
+    "review_sources": [
+      "difftest/compress/flate/fast-level-one/testdata/level_test.go"
+    ]
+  },
+  "compressor.deflateLazy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/DeflateLazy.lean",
+    "model_symbol": "GoLean.Compress.Flate.deflateLazy",
+    "claim": "With fewer than 262 bytes of unsynchronized lookahead, preserves index and maxInsertIndex. On an empty synchronized call with no pending literal or tokens, preserves index and sets maxInsertIndex to index minus 3.",
+    "limits": "Models only the scalar index update on two early-return paths with valid window bounds. Go checks additional scalar state, pending output, and Huffman encoder allocation. Hash maintenance, match selection, literal skipping, and pending token or block writes are outside scope.",
+    "configurations": "Pinned private method through a Go overlay at levels 7–9 and compiled Lean against a branch-specific oracle. Covers all 262 short lookahead lengths at selected offsets, synchronized empty boundaries, and 50,000 sampled states at seeds 7, 71, 701, 7001, and 70001. 54,734 cases total.",
+    "theorems": [
+      "GoLean.Compress.Flate.deflateLazy_wait",
+      "GoLean.Compress.Flate.deflateLazy_syncEmpty"
+    ],
+    "check": "difftest/compress/flate/deflate-lazy/check.go"
+  },
+  "fastEncL6.encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Flate/FastLevelOne.lean",
+    "model_symbol": "GoLean.Compress.Flate.encodeLevelSix",
+    "claim": "Encodes level-six blocks using paired long hash entries, repeat-distance matching, both match-end candidates, and denser hash indexing. Preserves the exact literal and match token sequence.",
+    "limits": "Models valid history and token storage. Checks token words, history size and current offset. History compaction and a full hash-table comparison are outside the corpus.",
+    "configurations": "Same-package Go overlay on darwin/arm64 and compiled Lean. 66 boundary profiles and 20,000 block pairs each at seeds 17, 2718 and 65537. The default shared check also exercises levels one through five.",
+    "theorems": [
+      "GoLean.Compress.Flate.encodeLevelSix_shortCount",
+      "GoLean.Compress.Flate.encodeLevelSix_repeatedBytes"
+    ],
+    "check": "difftest/compress/flate/fast-level-one/check.go",
+    "review_sources": [
+      "difftest/compress/flate/fast-level-one/testdata/level_test.go"
+    ]
   }
 }

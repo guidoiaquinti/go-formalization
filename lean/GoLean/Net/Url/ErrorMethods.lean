@@ -52,6 +52,9 @@ private def quoteBody : Nat → ErrorBytes → ErrorBytes
 private def quoted (bytes : ErrorBytes) : ErrorBytes :=
   34 :: quoteBody bytes.length bytes ++ [34]
 
+/-- The pinned strconv.Quote rendering used by Go error messages. -/
+def quoteGoString := quoted
+
 private def ascii (s : String) : ErrorBytes := s.toList.map Char.toNat
 
 inductive ErrorFault where

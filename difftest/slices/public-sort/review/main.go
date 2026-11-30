@@ -30,11 +30,23 @@ func main() {
 	for i, v := range words {
 		data[i] = math.Float64frombits(v)
 	}
+	rawFloat := slices.Clone(data)
+	slices.SortFunc(rawFloat, func(a, b float64) int {
+		if a < b {
+			return -1
+		}
+		if b < a {
+			return 1
+		}
+		return 0
+	})
 	slices.Sort(data)
 	want := []uint64{words[1], words[3], words[4], words[0], words[2], words[5]}
 	for i, v := range data {
 		require(math.Float64bits(v) == want[i], "exact NaN and zero ordering")
 	}
+
+	require(math.Float64bits(rawFloat[0]) != want[0], "using raw comparisons failed to distinguish signed zero from the first NaN")
 
 	compareMarker := new(int)
 	values := []int{3, 2, 1}
@@ -49,6 +61,20 @@ func main() {
 		})
 	})
 	require(p == compareMarker && slices.Equal(values, []int{2, 3, 1}) && slices.Equal(calls, [][2]int{{2, 3}, {1, 3}}), "comparator payload, trace and retained prior swap")
+	original := []int{3, 2, 1}
+	buffer := slices.Clone(original)
+	calls = nil
+	p = catch(func() {
+		slices.SortFunc(buffer, func(a, b int) int {
+			calls = append(calls, [2]int{a, b})
+			if len(calls) == 2 {
+				panic(compareMarker)
+			}
+			return cmp.Compare(a, b)
+		})
+		copy(original, buffer)
+	})
+	require(p == compareMarker && !slices.Equal(original, values), "buffered sort failed to distinguish panic-time writes")
 	require(catch(func() { slices.SortFunc([]int{2}, nil) }) == nil, "singleton invokes nil comparator")
 	require(catch(func() { slices.SortFunc([]int{2, 1}, nil) }) != nil, "pair skips nil comparator")
 
@@ -64,6 +90,26 @@ func main() {
 		}, func(a, b int) int { comparisons++; return cmp.Compare(a, b) })
 	})
 	require(p == producerMarker && acknowledged == 3 && comparisons == 0, "sorting started before producer panic")
+	// An incremental sorter compares each newly appended element to its predecessor.
+	earlyComparisons := 0
+	p = catch(func() {
+		var partial []int
+		seq := func(yield func(int) bool) {
+			yield(3)
+			yield(2)
+			yield(1)
+			panic(producerMarker)
+		}
+		seq(func(v int) bool {
+			partial = append(partial, v)
+			slices.SortFunc(partial, func(a, b int) int {
+				earlyComparisons++
+				return cmp.Compare(a, b)
+			})
+			return true
+		})
+	})
+	require(p == producerMarker && earlyComparisons > comparisons, "incremental sort failed to distinguish producer-before-comparator order")
 	finished := false
 	output := slices.SortedFunc(func(yield func(int) bool) {
 		for _, v := range []int{3, 1, 2} {
@@ -79,6 +125,10 @@ func main() {
 		"Sorted failed to collect before sorting into separate storage")
 	sorted[0] = -1
 	require(source[0] == 3, "Sorted result aliases source")
+	inPlace := slices.Clone(source)
+	slices.Sort(inPlace)
+	require(!slices.Equal(inPlace, source), "in-place Sorted mutant failed to distinguish original storage")
+	fmt.Println("Rejected raw float comparison, buffered SortFunc writes, early SortedFunc comparisons and aliased Sorted storage.")
 
 	cases := []struct{ row, expected string }{
 		{"0 1 1 1 1 0 3 2 1", "ok/slice:1,2,3/0/|compare:1/slice:2,3,1/0/2,3;1,3|ok/slice:1,2,3/3/|compare:1/nil/3/2,3;1,3"},

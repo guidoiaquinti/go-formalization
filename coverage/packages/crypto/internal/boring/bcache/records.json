@@ -1,0 +1,92 @@
+{
+  "Cache.Clear": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Boring/Cache.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Boring.Cache.clear",
+    "claim": "Discards the active table and every entry, leaving subsequent access to allocate a new table.",
+    "limits": "Sequential operations and explicit collection points.",
+    "configurations": "Pinned Go darwin/arm64 overlay, compiled Lean and map oracle agree on 60,007 traces, including seven boundaries and seeds 17, 2718 and 65537. Pinned stock TestCache also passes its concurrent stress test.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Boring.Cache.clear_empties"
+    ],
+    "check": "difftest/crypto/internal/boring/bcache/lifecycle/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/boring/bcache/lifecycle/testdata/cache_test.go"
+    ]
+  },
+  "Cache.Get": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Boring/Cache.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Boring.Cache.get",
+    "claim": "Loads or creates the current table and returns the latest value associated with the same pointer key, or nil on a miss.",
+    "limits": "Sequential same-bucket traces include nil keys and nil values. Concurrent schedules are outside the model.",
+    "configurations": "Pinned Go darwin/arm64 overlay, compiled Lean and map oracle agree on 60,007 traces, including seven boundaries and seeds 17, 2718 and 65537. Pinned stock TestCache also passes its concurrent stress test.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Boring.Cache.get_empty"
+    ],
+    "check": "difftest/crypto/internal/boring/bcache/lifecycle/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/boring/bcache/lifecycle/testdata/cache_test.go"
+    ]
+  },
+  "Cache.Put": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Boring/Cache.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Boring.Cache.put",
+    "claim": "Updates an existing association in place, or inserts a new association and discards the previous bucket at the 1,000-entry collision limit.",
+    "limits": "Sequential same-bucket traces cover both sides of the eviction boundary. Concurrent CAS retries are outside the model.",
+    "configurations": "Pinned Go darwin/arm64 overlay, compiled Lean and map oracle agree on 60,007 traces, including seven boundaries and seeds 17, 2718 and 65537. Pinned stock TestCache also passes its concurrent stress test.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Boring.Cache.put_empty"
+    ],
+    "check": "difftest/crypto/internal/boring/bcache/lifecycle/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/boring/bcache/lifecycle/testdata/cache_test.go"
+    ]
+  },
+  "Cache.Register": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Boring/Cache.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Boring.Cache.register",
+    "claim": "Registers the cache table slot for clearing at the start of garbage collection.",
+    "limits": "One registration during package initialization, followed by a forced collection.",
+    "configurations": "Pinned Go darwin/arm64 overlay, compiled Lean and map oracle agree on 60,007 traces, including seven boundaries and seeds 17, 2718 and 65537. Pinned stock TestCache also passes its concurrent stress test.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Boring.Cache.register_marks"
+    ],
+    "check": "difftest/crypto/internal/boring/bcache/lifecycle/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/boring/bcache/lifecycle/testdata/cache_test.go"
+    ]
+  },
+  "Cache.table": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Boring/Cache.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Boring.Cache.table",
+    "claim": "Returns the same live table until clearing, and lazily creates a fresh table after a cleared or zero-value slot.",
+    "limits": "Sequential allocation and explicit collection points. Concurrent CAS retries are outside the model.",
+    "configurations": "Pinned Go darwin/arm64 overlay, compiled Lean and map oracle agree on 60,007 traces, including seven boundaries and seeds 17, 2718 and 65537. Pinned stock TestCache also passes its concurrent stress test.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Boring.Cache.table_keepsLive"
+    ],
+    "check": "difftest/crypto/internal/boring/bcache/lifecycle/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/boring/bcache/lifecycle/testdata/cache_test.go"
+    ]
+  },
+  "registerCache": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Boring/Cache.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Boring.Cache.registerCache",
+    "claim": "Registers an explicit runtime table slot so that a garbage collection clears it.",
+    "limits": "One valid slot registered during package initialization, with forced collection and an unregistered control.",
+    "configurations": "Pinned Go darwin/arm64 overlay, compiled Lean and map oracle agree on 60,007 traces, including seven boundaries and seeds 17, 2718 and 65537. Pinned stock TestCache also passes its concurrent stress test.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Boring.Cache.registerCache_marks"
+    ],
+    "check": "difftest/crypto/internal/boring/bcache/lifecycle/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/boring/bcache/lifecycle/testdata/cache_test.go"
+    ]
+  }
+}

@@ -38,6 +38,7 @@ func main() {
 		{[]byte{1, 2, 3, 4, 5, 6, 7, 8, 0xff}, [6]string{"258", "16909060", "72623859790382856", "513", "67305985", "578437695752307201"}},
 	}
 	var model bytes.Buffer
+	var reversedFailures [6]int
 	for i, c := range cases {
 		storage := append([]byte{0xff, 0xfe, 0xfd}, c.raw...)
 		storage = append(storage, 0x99, 0x88, 0x77, 0x66, 0x55, 0x44, 0x33, 0x22)
@@ -54,6 +55,11 @@ func main() {
 			observe(func() uint64 { return uint64(binary.LittleEndian.Uint32(view)) }),
 			observe(func() uint64 { return binary.LittleEndian.Uint64(view) }),
 		}
+		for j := range observed {
+			if observed[(j+3)%len(observed)] != c.want[j] {
+				reversedFailures[j]++
+			}
+		}
 		if observed != c.want || !bytes.Equal(storage, before) {
 			panic(fmt.Sprintf("native row %d: got %v want %v", i, observed, c.want))
 		}
@@ -62,6 +68,9 @@ func main() {
 			fmt.Fprintf(&model, " %d", b)
 		}
 		fmt.Fprintln(&model)
+	}
+	if want := [6]int{6, 4, 2, 6, 4, 2}; reversedFailures != want {
+		panic(fmt.Sprintf("reversed-endian mutants failed %v cases, want %v", reversedFailures, want))
 	}
 	cmd := exec.Command("lean/.lake/build/bin/godiff-binary-endian-read")
 	cmd.Stdin = &model

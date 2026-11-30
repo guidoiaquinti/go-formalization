@@ -2,7 +2,57 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `b7200599b2bf9744d4d9fb6c71504099b509fdfd4c7552b4527ea6370e14c5c1`
+Evidence SHA-256: `deae936e095241399e46bfc43082975df3c3d54a8f6160bbeb51b5a23305020b`
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `2b150120f07d4c03cd831ca514bb1ea60a031aa4dd914f3064db3e0ac00b52a8`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `ea3cd080834c57f0bb8f540865386814342f0d7f18a54d113ea41a239abd3369`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `d6f62cc1cec8f1f38fb23d6898087e5aacfb1c320f9f616e244fe1cc549c3bd7`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `4f46a3aff5abd1fb2e02526fadd39aac5590b3f4b970bba30f9c1a5e758094fe`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `3791d1d500fdd8f0bb5ec0a9930752fba13c5221bd4f9eb7f745e49b18a00797`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `dbc5d41b0008fee6f2c02c444fa6bd1ac9f45e671f5680053f98345f3b8773c9`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `6eaaa3712cb631f471fbf29a65dd761ce66031c70bfd4bf60677a4ed3da659f8`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `6461538f0a08e449c9ab1ffb59fe508a1f8669879d61ed0d2f88d043e16927b3`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `391e21dc854c53af843de854f3ab929d1459e1b3fbb52bef65206d5ea340c6c7`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `cc0365ecd8749abcf19bd29b331216bcb012f0bcc2151d718c438825a0e89040`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `be427235fc7cb351c1d89592292c00471f7810f0d7c135879aaf305797038bf5`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `60200a02012518445c2375bf2a168f79af2f5c8b778165f0410688c624ef6a14`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `697fdd9fb2e4b3a5ee78fad6b322868a4612daae6d73a65284a4c06fc4d97339`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `81c4e92da9f743de1a69656ae115bf936b995b029a58f6f2df239a9a6200a4ca`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `2f2d61b190c0bb9304a9e4c534ac88fa4a6d29c3824cd4e06ad02f3bf5628656`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `a300e26c49bfe2f5263b275cf94ba293bb03c27311d063ee7dfc333d9da78187`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `e203c9b12ac0d96ed53a448db08d6d58f1c801d05d13189add2031ca8ba885c0`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `a8b3cbb3f6d0c9feb8ec4ac268c46c985e061037a0d87116dde2096c3ffa5b26`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `8e233a06e97dbb514d2746a8d50354d0b25e9e9d704619e42b9f3eddf2b52a4f`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `7f5bc3ada09c042a6068d51a878e586b435c0251d7bd3c9d99af2083df6f9254`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `3e5d1ace4a9047c9811cded3df99135b42090404193212f8fd81630fae82dd16`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `5b6bb894ccbf947526f97a7f55821bbbae0b1b69e354866828fcb12e6107f44f`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `1af6190d5b7bc7c9e887e235862662bb6b14e3d416ddf8b40939d97c1fbaabc3`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `5bfb6bd7c4e029cd914e01fcbcc296e873783f66bff5f4e2869342c665ebc30d`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `b7200599b2bf9744d4d9fb6c71504099b509fdfd4c7552b4527ea6370e14c5c1`.
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `1c51b979b48d6b37d09d5126165b7aab0280c0751ae5fe8a2be9095dafde40e9`.
 
@@ -193,3 +243,11 @@ I checked the pinned Go 1.27.0 wrapper and `internal/stringslite.Cut`. Its looku
 I ran `go run difftest/strings/substring/check.go` on Go 1.27.0, darwin/arm64, and repeated it with `-gcflags=command-line-arguments=-d=ssa/intrinsics/off -gcflags=strings=-d=ssa/intrinsics/off`. Both profiles passed 2,675 boundaries and 20,000 samples per seed 17, 2718, and 65537 against the independent backward window oracle. The compiler flags leave the arm64 byte-search and substring assembly selected by architecture build tags, and `internal/stringslite` retains its own compilation profile.
 
 I ran `go run coverage/packages/strings/controls/Substring/main.go` with both profiles. All seven native fixtures passed. A mutant splitting at the last match and discarding the input on failure fails five fixtures. For "aaaa" and "aaa", Go returns "", "a", and true.
+
+## Independent re-review on 2026-11-28
+
+Compared the source, Lean theorem, and differential oracle. The source slices around the first match and preserves the input on failure. Selecting a later match changed the control split. Go 1.27.0 darwin/arm64 and Lean 4.35.0 agreed on 2,675 boundary cases and 60,000 samples across seeds 17, 2718 and 65537. The registered run with compiler intrinsics disabled also passed.
+
+Previous evidence fingerprint `c94623ca3170926ab8a5b4dc44556e29b217e703cdd0101e061521f413b31ded`.
+
+Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.

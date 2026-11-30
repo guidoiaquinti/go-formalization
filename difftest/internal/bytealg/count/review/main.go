@@ -33,6 +33,7 @@ func main() {
 	defer os.Remove(f.Name())
 	enc := json.NewEncoder(f)
 	var model bytes.Buffer
+	var firstOnly, runeCounting int
 	for _, c := range cases {
 		must(enc.Encode(c))
 		fmt.Fprint(&model, c.Target)
@@ -40,6 +41,25 @@ func main() {
 			fmt.Fprintf(&model, " %d", b)
 		}
 		fmt.Fprintln(&model)
+		first := 0
+		if bytes.IndexByte(c.Bytes, c.Target) >= 0 {
+			first = 1
+		}
+		if first != c.Want {
+			firstOnly++
+		}
+		runes := 0
+		for _, r := range string(c.Bytes) {
+			if r == rune(c.Target) {
+				runes++
+			}
+		}
+		if runes != c.Want {
+			runeCounting++
+		}
+	}
+	if firstOnly != 5 || runeCounting != 6 {
+		log.Fatalf("mutant failures: first occurrence=%d, rune counting=%d, want 5 and 6", firstOnly, runeCounting)
 	}
 	must(f.Close())
 	must(os.Setenv("GOLEAN_BYTEALG_COUNT_CASES", f.Name()))
@@ -51,7 +71,8 @@ func main() {
 			log.Fatalf("row %d got %q want %q", i, got, want)
 		}
 	}
-	fmt.Printf("bytealg count passed %d fixed inputs through four pinned Go and Lean entry points\n", len(cases))
+	fmt.Printf("bytealg count passed %d native and model fixtures; mutants failed %d and %d\n",
+		len(cases), firstOnly, runeCounting)
 }
 func must(err error) {
 	if err != nil {

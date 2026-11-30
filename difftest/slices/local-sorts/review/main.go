@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"slices"
+	"strings"
 
 	"github.com/guidoiaquinti/go-formalization/difftest/internal/check"
 )
@@ -59,13 +60,43 @@ func main() {
 	}
 	must(f.Close())
 	for i, row := range check.LeanRows("godiff-slices-local-sorts", len(cases), &input) {
+		ordered, _, _ := strings.Cut(row, "|")
+		switch i {
+		case 0:
+			// A single adjacent exchange per insertion leaves the first and last
+			// values out of order in the descending triple.
+			shortInsert := slices.Clone(cases[i].Words)
+			for j := cases[i].A + 1; j < cases[i].B; j++ {
+				if shortInsert[j] < shortInsert[j-1] {
+					shortInsert[j], shortInsert[j-1] = shortInsert[j-1], shortInsert[j]
+				}
+			}
+			if ordered == orderedCells(shortInsert) {
+				panic("ordered insertion accepted stopping after one swap")
+			}
+		case 2:
+			// Always selecting the left child leaves the larger right child
+			// above the root after sifting.
+			leftOnly := slices.Clone(cases[i].Words)
+			a := cases[i].A
+			leftOnly[a], leftOnly[a+1] = leftOnly[a+1], leftOnly[a]
+			leftOnly[a+1], leftOnly[a+3] = leftOnly[a+3], leftOnly[a+1]
+			if ordered == orderedCells(leftOnly) {
+				panic("ordered sift accepted selecting the left child unconditionally")
+			}
+		}
 		if row != cases[i].Want {
 			panic(fmt.Sprintf("fixture %d got %q want %q", i, row, cases[i].Want))
 		}
 	}
 	must(os.Setenv("GOLEAN_SLICES_LOCAL_SORT_CASES", f.Name()))
+	fmt.Println("Rejected one-swap insertion and left-child-only sift in the ordered variants.")
 	const data = "difftest/slices/local-sorts/testdata/"
 	must(check.TestInPackage("slices", "TestGoLeanLocalSorts", data+"bridge_test.go", data+"local_sorts_test.go"))
+}
+
+func orderedCells(words []int64) string {
+	return "ok/" + strings.ReplaceAll(strings.Trim(fmt.Sprint(words), "[]"), " ", ",") + "/"
 }
 
 func must(err error) {

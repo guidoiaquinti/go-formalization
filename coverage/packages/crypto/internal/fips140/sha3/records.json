@@ -1,0 +1,192 @@
+{
+  "New224": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/SHA3Metadata.lean",
+    "model_symbol": "GoLean.Crypto.Internal.SHA3Metadata.new224",
+    "claim": "Constructs an absorbing SHA3-224 digest with the pinned rate, output size and domain.",
+    "limits": "Absorbing digest snapshots before permutation, with at most 31 buffered bytes. Native checks constructor identity, clone independence and embedding. Unwrap covers SHA3, nil interfaces and representative other hashes, plus nil and throwing constructor callbacks.",
+    "configurations": "Pinned Go darwin/arm64 sha3 and fips140hash same-package overlays, compiled Lean and size, rate, domain and callback references agree on 61,820 cases, including 1,820 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.SHA3Metadata.new224_rate"
+    ],
+    "check": "difftest/crypto/sha3/digest-metadata/check.go",
+    "review_sources": [
+      "difftest/crypto/sha3/digest-metadata/testdata/metadata_test.go",
+      "difftest/crypto/sha3/digest-metadata/testdata/unwrap_test.go"
+    ]
+  },
+  "New256": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/SHA3Metadata.lean",
+    "model_symbol": "GoLean.Crypto.Internal.SHA3Metadata.new256",
+    "claim": "Constructs an absorbing SHA3-256 digest with the pinned rate, output size and domain.",
+    "limits": "Absorbing digest snapshots before permutation, with at most 31 buffered bytes. Native checks constructor identity, clone independence and embedding. Unwrap covers SHA3, nil interfaces and representative other hashes, plus nil and throwing constructor callbacks.",
+    "configurations": "Pinned Go darwin/arm64 sha3 and fips140hash same-package overlays, compiled Lean and size, rate, domain and callback references agree on 61,820 cases, including 1,820 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.SHA3Metadata.new256_rate"
+    ],
+    "check": "difftest/crypto/sha3/digest-metadata/check.go",
+    "review_sources": [
+      "difftest/crypto/sha3/digest-metadata/testdata/metadata_test.go",
+      "difftest/crypto/sha3/digest-metadata/testdata/unwrap_test.go"
+    ]
+  },
+  "New384": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/SHA3Metadata.lean",
+    "model_symbol": "GoLean.Crypto.Internal.SHA3Metadata.new384",
+    "claim": "Constructs an absorbing SHA3-384 digest with the pinned rate, output size and domain.",
+    "limits": "Absorbing digest snapshots before permutation, with at most 31 buffered bytes. Native checks constructor identity, clone independence and embedding. Unwrap covers SHA3, nil interfaces and representative other hashes, plus nil and throwing constructor callbacks.",
+    "configurations": "Pinned Go darwin/arm64 sha3 and fips140hash same-package overlays, compiled Lean and size, rate, domain and callback references agree on 61,820 cases, including 1,820 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.SHA3Metadata.new384_rate"
+    ],
+    "check": "difftest/crypto/sha3/digest-metadata/check.go",
+    "review_sources": [
+      "difftest/crypto/sha3/digest-metadata/testdata/metadata_test.go",
+      "difftest/crypto/sha3/digest-metadata/testdata/unwrap_test.go"
+    ]
+  },
+  "New512": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/SHA3Metadata.lean",
+    "model_symbol": "GoLean.Crypto.Internal.SHA3Metadata.new512",
+    "claim": "Constructs an absorbing SHA3-512 digest with the pinned rate, output size and domain.",
+    "limits": "Absorbing digest snapshots before permutation, with at most 31 buffered bytes. Native checks constructor identity, clone independence and embedding. Unwrap covers SHA3, nil interfaces and representative other hashes, plus nil and throwing constructor callbacks.",
+    "configurations": "Pinned Go darwin/arm64 sha3 and fips140hash same-package overlays, compiled Lean and size, rate, domain and callback references agree on 61,820 cases, including 1,820 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.SHA3Metadata.new512_rate"
+    ],
+    "check": "difftest/crypto/sha3/digest-metadata/check.go",
+    "review_sources": [
+      "difftest/crypto/sha3/digest-metadata/testdata/metadata_test.go",
+      "difftest/crypto/sha3/digest-metadata/testdata/unwrap_test.go"
+    ]
+  },
+  "NewLegacyKeccak256": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/SHA3Metadata.lean",
+    "model_symbol": "GoLean.Crypto.Internal.SHA3Metadata.newLegacyKeccak256",
+    "claim": "Constructs an absorbing Keccak-256 digest with the legacy domain.",
+    "limits": "Absorbing digest snapshots before permutation, with at most 31 buffered bytes. Native checks constructor identity, clone independence and embedding. Unwrap covers SHA3, nil interfaces and representative other hashes, plus nil and throwing constructor callbacks.",
+    "configurations": "Pinned Go darwin/arm64 sha3 and fips140hash same-package overlays, compiled Lean and size, rate, domain and callback references agree on 61,820 cases, including 1,820 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.SHA3Metadata.newLegacyKeccak256_separator"
+    ],
+    "check": "difftest/crypto/sha3/digest-metadata/check.go",
+    "review_sources": [
+      "difftest/crypto/sha3/digest-metadata/testdata/metadata_test.go",
+      "difftest/crypto/sha3/digest-metadata/testdata/unwrap_test.go"
+    ]
+  },
+  "NewLegacyKeccak512": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/SHA3Metadata.lean",
+    "model_symbol": "GoLean.Crypto.Internal.SHA3Metadata.newLegacyKeccak512",
+    "claim": "Constructs an absorbing Keccak-512 digest with the legacy domain.",
+    "limits": "Absorbing digest snapshots before permutation, with at most 31 buffered bytes. Native checks constructor identity, clone independence and embedding. Unwrap covers SHA3, nil interfaces and representative other hashes, plus nil and throwing constructor callbacks.",
+    "configurations": "Pinned Go darwin/arm64 sha3 and fips140hash same-package overlays, compiled Lean and size, rate, domain and callback references agree on 61,820 cases, including 1,820 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.SHA3Metadata.newLegacyKeccak512_separator"
+    ],
+    "check": "difftest/crypto/sha3/digest-metadata/check.go",
+    "review_sources": [
+      "difftest/crypto/sha3/digest-metadata/testdata/metadata_test.go",
+      "difftest/crypto/sha3/digest-metadata/testdata/unwrap_test.go"
+    ]
+  },
+  "Digest.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/SHA3Metadata.lean",
+    "model_symbol": "GoLean.Crypto.Internal.SHA3Metadata.digestSize",
+    "claim": "Returns the stored digest output length.",
+    "limits": "Absorbing digest snapshots before permutation, with at most 31 buffered bytes. Native checks constructor identity, clone independence and embedding. Unwrap covers SHA3, nil interfaces and representative other hashes, plus nil and throwing constructor callbacks.",
+    "configurations": "Pinned Go darwin/arm64 sha3 and fips140hash same-package overlays, compiled Lean and size, rate, domain and callback references agree on 61,820 cases, including 1,820 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.SHA3Metadata.digestSize_field"
+    ],
+    "check": "difftest/crypto/sha3/digest-metadata/check.go",
+    "review_sources": [
+      "difftest/crypto/sha3/digest-metadata/testdata/metadata_test.go",
+      "difftest/crypto/sha3/digest-metadata/testdata/unwrap_test.go"
+    ]
+  },
+  "Digest.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/SHA3Metadata.lean",
+    "model_symbol": "GoLean.Crypto.Internal.SHA3Metadata.digestBlockSize",
+    "claim": "Returns the stored sponge rate.",
+    "limits": "Absorbing digest snapshots before permutation, with at most 31 buffered bytes. Native checks constructor identity, clone independence and embedding. Unwrap covers SHA3, nil interfaces and representative other hashes, plus nil and throwing constructor callbacks.",
+    "configurations": "Pinned Go darwin/arm64 sha3 and fips140hash same-package overlays, compiled Lean and size, rate, domain and callback references agree on 61,820 cases, including 1,820 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.SHA3Metadata.digestBlockSize_field"
+    ],
+    "check": "difftest/crypto/sha3/digest-metadata/check.go",
+    "review_sources": [
+      "difftest/crypto/sha3/digest-metadata/testdata/metadata_test.go",
+      "difftest/crypto/sha3/digest-metadata/testdata/unwrap_test.go"
+    ]
+  },
+  "Digest.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/SHA3Metadata.lean",
+    "model_symbol": "GoLean.Crypto.Internal.SHA3Metadata.digestReset",
+    "claim": "Clears buffered digest state while retaining its parameters.",
+    "limits": "Absorbing digest snapshots before permutation, with at most 31 buffered bytes. Native checks constructor identity, clone independence and embedding. Unwrap covers SHA3, nil interfaces and representative other hashes, plus nil and throwing constructor callbacks.",
+    "configurations": "Pinned Go darwin/arm64 sha3 and fips140hash same-package overlays, compiled Lean and size, rate, domain and callback references agree on 61,820 cases, including 1,820 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.SHA3Metadata.digestReset_clear"
+    ],
+    "check": "difftest/crypto/sha3/digest-metadata/check.go",
+    "review_sources": [
+      "difftest/crypto/sha3/digest-metadata/testdata/metadata_test.go",
+      "difftest/crypto/sha3/digest-metadata/testdata/unwrap_test.go"
+    ]
+  },
+  "Digest.Clone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/SHA3Metadata.lean",
+    "model_symbol": "GoLean.Crypto.Internal.SHA3Metadata.digestClone",
+    "claim": "Returns an independent digest copy with all observed configuration and absorbed bytes preserved.",
+    "limits": "Absorbing digest snapshots before permutation, with at most 31 buffered bytes. Native checks constructor identity, clone independence and embedding. Unwrap covers SHA3, nil interfaces and representative other hashes, plus nil and throwing constructor callbacks.",
+    "configurations": "Pinned Go darwin/arm64 sha3 and fips140hash same-package overlays, compiled Lean and size, rate, domain and callback references agree on 61,820 cases, including 1,820 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.SHA3Metadata.digestClone_equal"
+    ],
+    "check": "difftest/crypto/sha3/digest-metadata/check.go",
+    "review_sources": [
+      "difftest/crypto/sha3/digest-metadata/testdata/metadata_test.go",
+      "difftest/crypto/sha3/digest-metadata/testdata/unwrap_test.go"
+    ]
+  },
+  "SHAKE.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha3/ShakeMetadata.lean",
+    "model_symbol": "GoLean.Crypto.Sha3.shakeInternalSize",
+    "claim": "Reports the underlying digest output length without initializing or modifying it.",
+    "limits": "Models metadata for nonnil receivers. The Go fixture inspects state before and after the exact internal calls.",
+    "configurations": "Pinned Go darwin/arm64 test overlay in crypto/sha3 calls the internal methods through the wrapped state. 13 distinct cases per method, covering zero, SHAKE128, SHAKE256, cSHAKE128 and cSHAKE256 with fresh, absorbing and squeezing states. Compiled Lean checks all three metadata pairs.",
+    "theorems": [
+      "GoLean.Crypto.Sha3.shakeInternalSize_eq"
+    ],
+    "check": "difftest/crypto/sha3/shake-metadata/check.go",
+    "review_sources": [
+      "difftest/crypto/sha3/shake-metadata/testdata/metadata_test.go"
+    ]
+  },
+  "SHAKE.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha3/ShakeMetadata.lean",
+    "model_symbol": "GoLean.Crypto.Sha3.shakeInternalBlockSize",
+    "claim": "Reports the underlying digest rate without initializing or modifying it.",
+    "limits": "Models metadata for nonnil receivers. The Go fixture inspects state before and after the exact internal calls.",
+    "configurations": "Pinned Go darwin/arm64 test overlay in crypto/sha3 calls the internal methods through the wrapped state. 13 distinct cases per method, covering zero, SHAKE128, SHAKE256, cSHAKE128 and cSHAKE256 with fresh, absorbing and squeezing states. Compiled Lean checks all three metadata pairs.",
+    "theorems": [
+      "GoLean.Crypto.Sha3.shakeInternalBlockSize_eq"
+    ],
+    "check": "difftest/crypto/sha3/shake-metadata/check.go",
+    "review_sources": [
+      "difftest/crypto/sha3/shake-metadata/testdata/metadata_test.go"
+    ]
+  }
+}

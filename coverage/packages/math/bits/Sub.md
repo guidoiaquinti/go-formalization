@@ -2,7 +2,97 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `2f7332ec0e2a50306164ba6482508ae7977b2cb9652fe56d3bceee2a0fe6a340`
+Evidence SHA-256: `00cca399462cd3dbbbc51ee5fab32cbf1481480bff01822ad5166239ff98c96a`
+
+## Independent revalidation, 2026-11-28
+
+I checked the shared update against the prior review inputs. The evidence for this declaration is unchanged after the index/suffixarray.Index.Read evidence and other filepath controls entered the tree. I replayed 49 differential checks and 17 controls with Go 1.27.0 on darwin/arm64 on the combined tree. All passed.
+
+The preceding evidence digest was `fae16aa4d6023a5e268b211aa07048214bb9e687cfa8e54603f139b46657df45`.
+
+## Independent revalidation, 2026-11-28
+
+I checked the shared update against the prior review inputs. The evidence for this declaration is unchanged after the ZIP and URL additions and the two other filepath control updates. I replayed 49 differential checks and 17 controls with Go 1.27.0 on darwin/arm64 on the combined tree. All passed.
+
+The preceding evidence digest was `056124ef4050de12f481bb15133b4234b8777679abe249c21a00c0f26df6e7f0`.
+
+## Independent revalidation, 2026-11-28
+
+I checked the shared update against the prior review inputs. The evidence for this declaration is unchanged. I replayed 49 differential checks and 17 controls with Go 1.27.0 on darwin/arm64 on the combined tree. All passed.
+
+The preceding evidence digest was `312f1bbe7991fed613969cf8856199997244f53f10783135b4a56d2a9336d3d4`.
+
+## Independent revalidation, 2026-11-28
+
+The package evidence and its dependencies are unchanged. This batch adds ZIP OpenRaw and net/url join evidence and extends the encoding/binary endian-read control. I replayed 49 differential checks and 17 controls with Go 1.27.0 on darwin/arm64 against the combined inputs. All passed.
+
+The preceding evidence digest was `03632be9f5a2e63103bb49bed7c8977c457233f36f846c18912a9a338c9b7359`.
+
+## Independent review, 2026-11-28
+
+The shared change includes the archive/zip data-offset evidence updates and the net/url resolvePath evidence. I checked that the pinned toolchain, package source models, Go and Lean drivers, reviewer controls and coverage runner are unchanged for the reviewed declaration. The normalized replay on Go 1.27.0, darwin/arm64 passed 49 differentials, including registered source fallbacks, and 17 reviewer controls.
+
+The preceding evidence digest was `612079755296efc13f57e88ddfc32493b9775a2e29476c11cabf25a1ebfee6d9`.
+
+## Independent review, 2026-11-28
+
+The driver enforces 64-bit uint and calls the Go wrapper, which dispatches to Sub64 on that profile. Lean likewise delegates to its 64-bit model. The claim covers the returned difference and borrow flag. The Lean Boolean matches Go's required zero-or-one borrow. The reconstruction theorem specifies both results, which the independent big-integer oracle computes from sign and modular reduction.
+
+`make diff TARGET=math/bits` passed with Go 1.27.0 on darwin/arm64. Both lowering modes agreed with the oracle on 288 boundary cases and 60,000 seeded cases, with 20,000 each from seeds 17, 2718 and 65537. Go passed all eight controls. Omitting the input borrow failed four, and wrapping the subtrahend before testing borrow failed two.
+
+I checked the shared fingerprint changes against the isolated review worktree. They add the archive/zip DataOffset and index/suffixarray readSlice evidence and extend net/url alias evidence. The math/bits models, drivers, controls and coverage scripts are unchanged. I replayed all 49 math/bits differentials and 17 controls with the combined verification inputs.
+
+The preceding evidence digest was `dcb51b7b1535c855f05775034509afb56e4b1769d7f0b794995d7ef984da05b0`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `625e30a4fd343fef3a9923ad245dfdee753d96eed1b0fe6f779d6d2f267dbdda`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `5d57adece6fc6fbbdb40c5c6f7c8a46b22952a5a576379449cefdb5b16ad3f70`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `703c28bfd3006cf71a6f4924ae129582d95764bc77770ce02af13b57753ad8d7`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `797940a5d79d9ce347fd889692f98ae6c2cab5c99b55b15772277572cdce04d0`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `f92189a236973d84ad203c7ab050fc9a39a99da57035c6d487f2d84858197203`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `3d18a1aac6e7fce50a2619ee177dea0c3e4cd9f6ffc68a62eb7d8b169ea8354a`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `53ba5e20e907833fe391c55f57d4b9bc922baa56f2974ea8fcec64aa8d96d5dc`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `9d791ed5977440b443959ccf417e0b669fcf166a9e76f23d6657b61dcc03cd1d`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `50ee15c43d36960b54b66e9b0cace6d26cc6f16631a354d52c9eae58140affdc`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `2607ec9e307ab39755d997190e4a1f37309c390bb2256010061cbded02a5ecc9`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `62334733c175d751501dccc0d93a5c597d9ed687657308fc7f7db3f244eb7007`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `57e38c0be76d4fd0f522ec857baf2d3f1e08f1997f5001ca49b3c145cd5a9d97`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `a13d4b385ddf6bae615d3fa651c7d21c386a81ada449b98c656a69ab7729e913`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `1bb93eb15d6e5b254a3e21c57501c965f2bef450657fe6645a488ed96afcdbc7`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `9485ca373f0074018151d394f3a9bcaa3563b46be6efbb38ee0df9ad62bfda13`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `73f10c9fa4e207f64fbcf2bd049f798ffb66cf78abe108c5778c6f88ca521978`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `2d4c349320ae983ae235d2262f0ff5e989f1d332baf9387f673fb5037286437f`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `ff446add845384795b0760b0773f39e87e857e14fa9af4f048b36c8d2e8cfb24`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `c5e15bfa7f0892ae6c1afda3a6e39cc15f12ce561ab355de036afa775a450aa3`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `e0d75523d5dd3f994ddd27310f19cd61182a4c0d69164dc95dc89300cdfee971`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `c6fe460d5dfb12cf2c079850c2f20ebe668076b635d18f336eb77d4f8456051a`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `59254be020dda39c2008c376a552f41788a2bf9a52feb732b8c0239a96f2d223`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `5a6153d5cff5f1657596a2da3166f64f59b9e0320d27dbd0b53d9db51604cbce`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `45ea5fbccfe857ed4729301ffb3fd141e06e9bb8aac03943f2f683f9ae6c06ba`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `2f7332ec0e2a50306164ba6482508ae7977b2cb9652fe56d3bceee2a0fe6a340`.
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `12ef4f4d1cfbac9b75cad609d4165fba94602813e07443dddc59e1dc7871320a`.
 
@@ -187,3 +277,5 @@ make verify TARGET=math/bits
 GOTOOLCHAIN=go1.27.0 GOWORK=off CGO_ENABLED=0 go run coverage/packages/math/bits/controls/AddSub/main.go
 GOTOOLCHAIN=go1.27.0 GOWORK=off CGO_ENABLED=0 go run -gcflags=command-line-arguments=-d=ssa/intrinsics/off -gcflags=math/bits=-d=ssa/intrinsics/off coverage/packages/math/bits/controls/AddSub/main.go
 ```
+
+Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.

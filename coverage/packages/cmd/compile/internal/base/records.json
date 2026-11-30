@@ -1,0 +1,110 @@
+{
+  "commonPrefix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/BaseDiagnosticUtils.lean",
+    "model_symbol": "GoLean.Compiler.BaseDiagnosticUtils.commonPrefix",
+    "claim": "Returns the longest common byte prefix of the two strings.",
+    "limits": "Raw strings including malformed UTF-8. Native additionally checks that the nonempty result shares the first input buffer.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent Go oracle. 5,184 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Empty diagnostic slices skip comparisons and swaps.",
+    "theorems": [
+      "GoLean.Compiler.BaseDiagnosticUtils.commonPrefix_cons"
+    ],
+    "check": "difftest/cmd/compile/internal/base/diagnostic-utils/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/LogoptMetadata.lean",
+      "difftest/cmd/compile/internal/base/diagnostic-utils/testdata/utils_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/base/diagnostic-utils/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/base/commonPrefix.md"
+  },
+  "isnumber": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/BaseDiagnosticUtils.lean",
+    "model_symbol": "GoLean.Compiler.BaseDiagnosticUtils.isNumber",
+    "claim": "Skips leading rune values at most ASCII space and recognizes the first ASCII decimal digit, period or sign.",
+    "limits": "Raw strings including malformed UTF-8. The byte-domain Lean model matches the ASCII prefix decision.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent Go oracle. 5,184 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Empty diagnostic slices skip comparisons and swaps.",
+    "theorems": [
+      "GoLean.Compiler.BaseDiagnosticUtils.isNumber_sign"
+    ],
+    "check": "difftest/cmd/compile/internal/base/diagnostic-utils/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/LogoptMetadata.lean",
+      "difftest/cmd/compile/internal/base/diagnostic-utils/testdata/utils_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/base/diagnostic-utils/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/base/isnumber.md"
+  },
+  "sameline": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/BaseDiagnosticUtils.lean",
+    "model_symbol": "GoLean.Compiler.BaseDiagnosticUtils.sameLine",
+    "claim": "Reports whether two positions have the same base object and normalized line, ignoring columns.",
+    "limits": "Initialized XPos values in one pinned position table, using three distinct base identities and ordinary encoded line and column fields. The model abstracts registered base indices and compares the ordinary packed coordinates. Same filename may have distinct bases.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent Go oracle. 5,184 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Empty diagnostic slices skip comparisons and swaps.",
+    "theorems": [
+      "GoLean.Compiler.BaseDiagnosticUtils.sameLine_identity"
+    ],
+    "check": "difftest/cmd/compile/internal/base/diagnostic-utils/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/LogoptMetadata.lean",
+      "difftest/cmd/compile/internal/base/diagnostic-utils/testdata/utils_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/base/diagnostic-utils/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/base/sameline.md"
+  },
+  "byPos.Len": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/BaseDiagnosticUtils.lean",
+    "model_symbol": "GoLean.Compiler.BaseDiagnosticUtils.byPosLen",
+    "claim": "Returns the logical diagnostic slice length.",
+    "limits": "Initialized XPos values in one pinned position table, using three distinct base identities and ordinary encoded line and column fields. The model abstracts registered base indices and compares the ordinary packed coordinates. Diagnostic slice geometry is valid and bounded.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent Go oracle. 5,184 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Empty diagnostic slices skip comparisons and swaps.",
+    "theorems": [
+      "GoLean.Compiler.BaseDiagnosticUtils.byPosLen_cons"
+    ],
+    "check": "difftest/cmd/compile/internal/base/diagnostic-utils/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/LogoptMetadata.lean",
+      "difftest/cmd/compile/internal/base/diagnostic-utils/testdata/utils_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/base/diagnostic-utils/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/base/byPos.Len.md"
+  },
+  "byPos.Less": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/BaseDiagnosticUtils.lean",
+    "model_symbol": "GoLean.Compiler.BaseDiagnosticUtils.byPosLess",
+    "claim": "Orders two diagnostic positions by registered base index and then by encoded line and column.",
+    "limits": "Initialized XPos values in one pinned position table, using three distinct base identities and ordinary encoded line and column fields. The model abstracts registered base indices and compares the ordinary packed coordinates. Valid indices only.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent Go oracle. 5,184 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Empty diagnostic slices skip comparisons and swaps.",
+    "theorems": [
+      "GoLean.Compiler.BaseDiagnosticUtils.byPosLess_baseIndex"
+    ],
+    "check": "difftest/cmd/compile/internal/base/diagnostic-utils/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/LogoptMetadata.lean",
+      "difftest/cmd/compile/internal/base/diagnostic-utils/testdata/utils_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/base/diagnostic-utils/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/base/byPos.Less.md"
+  },
+  "byPos.Swap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/BaseDiagnosticUtils.lean",
+    "model_symbol": "GoLean.Compiler.BaseDiagnosticUtils.byPosSwap",
+    "claim": "Swaps the two indexed diagnostic records in the original slice.",
+    "limits": "Initialized XPos values in one pinned position table, using three distinct base identities and ordinary encoded line and column fields. The model abstracts registered base indices and compares the ordinary packed coordinates. Valid indices only. Lean uses identity tokens. Native also checks the original record positions moved.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent Go oracle. 5,184 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Empty diagnostic slices skip comparisons and swaps.",
+    "theorems": [
+      "GoLean.Compiler.BaseDiagnosticUtils.byPosSwap_distinct"
+    ],
+    "check": "difftest/cmd/compile/internal/base/diagnostic-utils/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/LogoptMetadata.lean",
+      "difftest/cmd/compile/internal/base/diagnostic-utils/testdata/utils_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/base/diagnostic-utils/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/base/byPos.Swap.md"
+  }
+}

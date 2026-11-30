@@ -6,9 +6,11 @@ import (
 	"encoding/binary"
 	"fmt"
 	"log"
+	"math/bits"
 	"math/rand/v2"
 	"os"
 	"os/exec"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -40,6 +42,7 @@ func main() {
 	}
 	var input bytes.Buffer
 	var want []string
+	var rejects [6]int
 	for i, c := range cases {
 		fmt.Fprint(&input, c.draw, " ", c.first, " ", c.second, " ", c.front)
 		for _, key := range [][32]byte{c.seed, c.replacement} {
@@ -51,7 +54,7 @@ func main() {
 			fmt.Fprint(&input, " 165")
 		}
 		fmt.Fprintln(&input)
-		want = append(want, native(i, c, golden))
+		want = append(want, native(i, c, golden, &rejects))
 	}
 	if len(os.Args) == 2 && os.Args[1] == "rows" {
 		_, _ = os.Stdout.Write(input.Bytes())
@@ -73,10 +76,13 @@ func main() {
 		}
 	}
 	checkZeroValue(golden)
-	fmt.Printf("ChaCha8 review: %d pinned Go and Lean rows, golden transcript, and native seed/reset passed\n", len(cases))
+	if rejects != [6]int{18, 18, 1, 18, 8, 5} {
+		log.Fatalf("mutant failures: reversed seed, no reset, big-endian Read, byte-swapped Uint64, omitted buffer, lost append writes: %v", rejects)
+	}
+	fmt.Printf("ChaCha8 review: %d native and model fixtures passed; mutants failed %v\n", len(cases), rejects)
 }
 
-func native(row int, c fixture, golden [32]byte) string {
+func native(row int, c fixture, golden [32]byte, rejects *[6]int) string {
 	r := rand.NewChaCha8(c.seed)
 	marshal := func() []byte {
 		b, err := r.MarshalBinary()
@@ -88,6 +94,13 @@ func native(row int, c fixture, golden [32]byte) string {
 	initial := marshal()
 	if !bytes.Equal(initial, plainState(c.seed, 0)) {
 		log.Fatal("fresh state serialization differed")
+	}
+	reversedSeed := c.seed
+	for start := 0; start < len(reversedSeed); start += 8 {
+		slices.Reverse(reversedSeed[start : start+8])
+	}
+	if !bytes.Equal(initial, plainState(reversedSeed, 0)) {
+		rejects[0]++
 	}
 	drawn := make([]string, c.draw)
 	var transcript []byte
@@ -113,8 +126,26 @@ func native(row int, c fixture, golden [32]byte) string {
 	if row == 0 && fmt.Sprintf("%x", sha256.Sum256(transcript)) != goldenHash {
 		log.Fatal("golden Uint64 transcript differed")
 	}
-	if row == 1 && fmt.Sprintf("%x", sha256.Sum256(a)) != goldenHash {
-		log.Fatal("golden Read transcript differed")
+	if row == 1 {
+		if fmt.Sprintf("%x", sha256.Sum256(a)) != goldenHash {
+			log.Fatal("golden Read transcript differed")
+		}
+		bigEndian := bytes.Clone(a)
+		for start := 0; start < len(bigEndian); start += 8 {
+			slices.Reverse(bigEndian[start : start+8])
+		}
+		if fmt.Sprintf("%x", sha256.Sum256(bigEndian)) != goldenHash {
+			rejects[2]++
+		}
+	}
+	if bits.ReverseBytes64(middle) != middle {
+		rejects[3]++
+	}
+	if bytes.HasPrefix(marshaled, []byte("readbuf:")) {
+		plain := marshaled[len(marshaled)-len(initial):]
+		if !bytes.Equal(plain, marshaled) {
+			rejects[4]++
+		}
 	}
 	if row >= 2 && row < 10 {
 		word := binary.LittleEndian.AppendUint64(nil, firstGolden)
@@ -149,11 +180,17 @@ func native(row int, c fixture, golden [32]byte) string {
 			log.Fatal("append staging differed")
 		}
 	}
+	if !reused && !bytes.Equal(backing, bytes.Repeat([]byte{165}, len(backing))) {
+		rejects[5]++
+	}
 	r.Seed(c.replacement)
 	reset := marshal()
 	resetWord := r.Uint64()
 	if !bytes.Equal(reset, plainState(golden, 0)) || resetWord != firstGolden {
 		log.Fatal("Seed failed to reset counter, buffered bytes or output")
+	}
+	if !bytes.Equal(reset, marshaled) {
+		rejects[1]++
 	}
 	return strings.Join([]string{wire(initial), strings.Join(drawn, ","), wire(a), strconv.FormatUint(middle, 10),
 		wire(b), wire(marshaled), fmt.Sprintf("%t:%s:%s", reused, wire(appended), wire(backing)), wire(reset),

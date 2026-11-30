@@ -1,0 +1,4 @@
+{
+  "name": "godiff-json-legacy-string",
+  "root": "GoDiff.Encoding.Json.LegacyString"
+}

@@ -1113,5 +1113,2653 @@
     ],
     "control": "difftest/time/date-components/review/main.go",
     "review": "coverage/packages/time/norm.md"
+  },
+  "atoi": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ParseComponents.lean",
+    "model_symbol": "GoLean.Time.parseInteger",
+    "claim": "Consumes an optional sign and decimal magnitude, rejecting overflow past 2^63 or any suffix, with native signed conversion.",
+    "limits": "Raw byte strings. Native int width for signed conversion. Generic string and byte slice values and sentinel identity are compared. Slice backing identity and negative-index panic text are outside scope.",
+    "configurations": "32,256 fixed cases and 60,000 sampled at seeds 17, 2718 and 65537. Pinned Go same-package bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.parseInteger_bareSign"
+    ],
+    "check": "difftest/time/parse-components/check.go",
+    "review_sources": [
+      "difftest/time/parse-components/testdata/export_test.go",
+      "difftest/time/parse-components/testdata/parse_test.go"
+    ],
+    "control": "difftest/time/parse-components/review/main.go",
+    "review": "coverage/packages/time/atoi.md"
+  },
+  "leadingInt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ParseComponents.lean",
+    "model_symbol": "GoLean.Time.leadingInteger",
+    "claim": "Consumes a decimal prefix through magnitude 2^63 and returns the exact suffix, or reports overflow.",
+    "limits": "Raw byte strings. Native int width for signed conversion. Generic string and byte slice values and sentinel identity are compared. Slice backing identity and negative-index panic text are outside scope.",
+    "configurations": "32,256 fixed cases and 60,000 sampled at seeds 17, 2718 and 65537. Pinned Go same-package bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.leadingInteger_noDigits"
+    ],
+    "check": "difftest/time/parse-components/check.go",
+    "review_sources": [
+      "difftest/time/parse-components/testdata/export_test.go",
+      "difftest/time/parse-components/testdata/parse_test.go"
+    ],
+    "control": "difftest/time/parse-components/review/main.go",
+    "review": "coverage/packages/time/leading-int.md"
+  },
+  "getnum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ParseComponents.lean",
+    "model_symbol": "GoLean.Time.takeNumber2",
+    "claim": "Parses one or two digits, requires two in fixed mode, and preserves the original suffix on failure.",
+    "limits": "Raw byte strings. Native int width for signed conversion. Generic string and byte slice values and sentinel identity are compared. Slice backing identity and negative-index panic text are outside scope.",
+    "configurations": "32,256 fixed cases and 60,000 sampled at seeds 17, 2718 and 65537. Pinned Go same-package bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.takeNumber2_short"
+    ],
+    "check": "difftest/time/parse-components/check.go",
+    "review_sources": [
+      "difftest/time/parse-components/testdata/export_test.go",
+      "difftest/time/parse-components/testdata/parse_test.go"
+    ],
+    "control": "difftest/time/parse-components/review/main.go",
+    "review": "coverage/packages/time/getnum.md"
+  },
+  "getnum3": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ParseComponents.lean",
+    "model_symbol": "GoLean.Time.takeNumber3",
+    "claim": "Parses up to three digits, requires three in fixed mode, and preserves the original suffix on failure.",
+    "limits": "Raw byte strings. Native int width for signed conversion. Generic string and byte slice values and sentinel identity are compared. Slice backing identity and negative-index panic text are outside scope.",
+    "configurations": "32,256 fixed cases and 60,000 sampled at seeds 17, 2718 and 65537. Pinned Go same-package bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.takeNumber3_prefix"
+    ],
+    "check": "difftest/time/parse-components/check.go",
+    "review_sources": [
+      "difftest/time/parse-components/testdata/export_test.go",
+      "difftest/time/parse-components/testdata/parse_test.go"
+    ],
+    "control": "difftest/time/parse-components/review/main.go",
+    "review": "coverage/packages/time/getnum3.md"
+  },
+  "isDigit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ParseComponents.lean",
+    "model_symbol": "GoLean.Time.numeralAt",
+    "claim": "Tests a byte for an ASCII digit, returns false beyond the end, and panics on negative indices.",
+    "limits": "Raw byte strings. Native int width for signed conversion. Generic string and byte slice values and sentinel identity are compared. Slice backing identity and negative-index panic text are outside scope.",
+    "configurations": "32,256 fixed cases and 60,000 sampled at seeds 17, 2718 and 65537. Pinned Go same-package bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.numeralAt_negative"
+    ],
+    "check": "difftest/time/parse-components/check.go",
+    "review_sources": [
+      "difftest/time/parse-components/testdata/export_test.go",
+      "difftest/time/parse-components/testdata/parse_test.go"
+    ],
+    "control": "difftest/time/parse-components/review/main.go",
+    "review": "coverage/packages/time/is-digit.md"
+  },
+  "cutspace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ParseComponents.lean",
+    "model_symbol": "GoLean.Time.trimLeadingSpaces",
+    "claim": "Removes leading ASCII spaces and preserves all other bytes.",
+    "limits": "Raw byte strings. Native int width for signed conversion. Generic string and byte slice values and sentinel identity are compared. Slice backing identity and negative-index panic text are outside scope.",
+    "configurations": "32,256 fixed cases and 60,000 sampled at seeds 17, 2718 and 65537. Pinned Go same-package bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.trimLeadingSpaces_keepsTab"
+    ],
+    "check": "difftest/time/parse-components/check.go",
+    "review_sources": [
+      "difftest/time/parse-components/testdata/export_test.go",
+      "difftest/time/parse-components/testdata/parse_test.go"
+    ],
+    "control": "difftest/time/parse-components/review/main.go",
+    "review": "coverage/packages/time/cutspace.md"
+  },
+  "commaOrPeriod": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ParseComponents.lean",
+    "model_symbol": "GoLean.Time.delimiterByte",
+    "claim": "Recognizes exactly comma and period delimiter bytes.",
+    "limits": "Raw byte strings. Native int width for signed conversion. Generic string and byte slice values and sentinel identity are compared. Slice backing identity and negative-index panic text are outside scope.",
+    "configurations": "32,256 fixed cases and 60,000 sampled at seeds 17, 2718 and 65537. Pinned Go same-package bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.delimiterByte_comma"
+    ],
+    "check": "difftest/time/parse-components/check.go",
+    "review_sources": [
+      "difftest/time/parse-components/testdata/export_test.go",
+      "difftest/time/parse-components/testdata/parse_test.go"
+    ],
+    "control": "difftest/time/parse-components/review/main.go",
+    "review": "coverage/packages/time/comma-or-period.md"
+  },
+  "stdFracSecond": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/FractionComponents.lean",
+    "model_symbol": "GoLean.Time.packFractionFormat",
+    "claim": "Packs the low 12 precision bits and separator flag into the format word without clearing existing bits.",
+    "limits": "Full native signed inputs.",
+    "configurations": "7,920 fixed rows and 60,000 seeded rows at 17, 2718 and 65537. Native private-helper overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.packFractionFormat_comma"
+    ],
+    "check": "difftest/time/fraction-components/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/fraction-components/testdata/export_test.go",
+      "difftest/time/fraction-components/testdata/fraction_test.go"
+    ],
+    "control": "difftest/time/fraction-components/review/main.go",
+    "review": "coverage/packages/time/std-frac-second.md"
+  },
+  "digitsLen": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/FractionComponents.lean",
+    "model_symbol": "GoLean.Time.fractionDigits",
+    "claim": "Extracts the 12-bit precision field from a native format word.",
+    "limits": "Full native signed words.",
+    "configurations": "7,920 fixed rows and 60,000 seeded rows at 17, 2718 and 65537. Native private-helper overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.fractionDigits_mask"
+    ],
+    "check": "difftest/time/fraction-components/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/fraction-components/testdata/export_test.go",
+      "difftest/time/fraction-components/testdata/fraction_test.go"
+    ],
+    "control": "difftest/time/fraction-components/review/main.go",
+    "review": "coverage/packages/time/digits-len.md"
+  },
+  "separator": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/FractionComponents.lean",
+    "model_symbol": "GoLean.Time.fractionSeparator",
+    "claim": "Uses comma if any native format bit at or above index 28 is present, and period otherwise.",
+    "limits": "Full native signed words.",
+    "configurations": "7,920 fixed rows and 60,000 seeded rows at 17, 2718 and 65537. Native private-helper overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.fractionSeparator_highBit"
+    ],
+    "check": "difftest/time/fraction-components/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/fraction-components/testdata/export_test.go",
+      "difftest/time/fraction-components/testdata/fraction_test.go"
+    ],
+    "control": "difftest/time/fraction-components/review/main.go",
+    "review": "coverage/packages/time/separator.md"
+  },
+  "leadingFraction": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/FractionComponents.lean",
+    "model_symbol": "GoLean.Time.leadingFraction",
+    "claim": "Consumes a decimal prefix, stops numerical accumulation on overflow, and retains the exact suffix and binary64 scale.",
+    "limits": "Raw strings, including long zero runs and binary64 infinity.",
+    "configurations": "7,920 fixed rows and 60,000 seeded rows at 17, 2718 and 65537. Native private-helper overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.leadingFraction_suffix"
+    ],
+    "check": "difftest/time/fraction-components/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/fraction-components/testdata/export_test.go",
+      "difftest/time/fraction-components/testdata/fraction_test.go"
+    ],
+    "control": "difftest/time/fraction-components/review/main.go",
+    "review": "coverage/packages/time/leading-fraction.md"
+  },
+  "parseNanoseconds": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/FractionComponents.lean",
+    "model_symbol": "GoLean.Time.parseNanoseconds",
+    "claim": "Parses a comma- or period-prefixed fraction at the requested width, distinguishing negative values, errors and bounds panics.",
+    "limits": "Raw strings and byte slices with capacity equal to length. Error identity is checked in native Go. Bounds-panic type and text are outside scope.",
+    "configurations": "7,920 fixed rows and 60,000 seeded rows at 17, 2718 and 65537. Native private-helper overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.parseNanoseconds_badDelimiter"
+    ],
+    "check": "difftest/time/fraction-components/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/fraction-components/testdata/export_test.go",
+      "difftest/time/fraction-components/testdata/fraction_test.go"
+    ],
+    "control": "difftest/time/fraction-components/review/main.go",
+    "review": "coverage/packages/time/parse-nanoseconds.md"
+  },
+  "appendInt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/FormatAppend.lean",
+    "model_symbol": "GoLean.Time.appendInteger",
+    "claim": "Appends signed decimal digits with zero padding and models writes to the original backing and whether it is reused.",
+    "limits": "Full native signed values and nonnegative widths with feasible allocation. Returned allocation capacity and pointer identity at zero capacity are outside scope.",
+    "configurations": "23,040 fixed cases and 60,000 seeded cases at 17, 2718 and 65537. Pinned private Go output and full original backing compared with Lean.",
+    "theorems": [
+      "GoLean.Time.appendInteger_twoDigitGrowth"
+    ],
+    "check": "difftest/time/format-append/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/FractionComponents.lean",
+      "difftest/time/format-append/testdata/export_test.go",
+      "difftest/time/format-append/testdata/format_test.go"
+    ],
+    "control": "difftest/time/format-append/review/main.go",
+    "review": "coverage/packages/time/append-int.md"
+  },
+  "appendNano": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/FormatAppend.lean",
+    "model_symbol": "GoLean.Time.appendNanoseconds",
+    "claim": "Appends the chosen fractional separator and nanosecond digits and applies the requested precision and zero trimming, including writes beyond the shortened visible result.",
+    "limits": "Nanoseconds 0 through 999999999 and full native format words. Returned allocation capacity and pointer identity at zero capacity are outside scope.",
+    "configurations": "23,040 fixed cases and 60,000 seeded cases at 17, 2718 and 65537. Pinned private Go output and full original backing compared with Lean.",
+    "theorems": [
+      "GoLean.Time.appendNanoseconds_zeroTrim"
+    ],
+    "check": "difftest/time/format-append/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/FractionComponents.lean",
+      "difftest/time/format-append/testdata/export_test.go",
+      "difftest/time/format-append/testdata/format_test.go"
+    ],
+    "control": "difftest/time/format-append/review/main.go",
+    "review": "coverage/packages/time/append-nano.md"
+  },
+  "startsWithLowerCase": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/FormatText.lean",
+    "model_symbol": "GoLean.Time.startsWithLowerCase",
+    "claim": "Reports whether the first byte is a lowercase ASCII letter.",
+    "limits": "Raw byte strings.",
+    "configurations": "65,536 exhaustive ordered byte pairs, 1,287 fixed rows and 60,000 seeded samples at 17, 2718 and 65537. Same-package pinned native overlay and Lean.",
+    "theorems": [
+      "GoLean.Time.startsWithLowerCase_empty"
+    ],
+    "check": "difftest/time/format-text/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/format-text/testdata/export_test.go",
+      "difftest/time/format-text/testdata/text_test.go"
+    ],
+    "control": "difftest/time/format-text/review/main.go",
+    "review": "coverage/packages/time/startsWithLowerCase.md"
+  },
+  "match": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/FormatText.lean",
+    "model_symbol": "GoLean.Time.matchFormatText",
+    "claim": "Compares bytes with ASCII letter folding, returning early on mismatch and panicking if the compared right-hand input is exhausted.",
+    "limits": "Raw byte strings. Observes bounds panic occurrence.",
+    "configurations": "65,536 exhaustive ordered byte pairs, 1,287 fixed rows and 60,000 seeded samples at 17, 2718 and 65537. Same-package pinned native overlay and Lean.",
+    "theorems": [
+      "GoLean.Time.matchFormatText_ascii"
+    ],
+    "check": "difftest/time/format-text/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/format-text/testdata/export_test.go",
+      "difftest/time/format-text/testdata/text_test.go"
+    ],
+    "control": "difftest/time/format-text/review/main.go",
+    "review": "coverage/packages/time/match.md"
+  },
+  "lookup": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/FormatText.lean",
+    "model_symbol": "GoLean.Time.lookupFormatText",
+    "claim": "Chooses the first matching table entry and preserves the exact remaining suffix or original value on failure.",
+    "limits": "Arbitrary ordered byte-string entries. Differential table sizes zero through three.",
+    "configurations": "65,536 exhaustive ordered byte pairs, 1,287 fixed rows and 60,000 seeded samples at 17, 2718 and 65537. Same-package pinned native overlay and Lean.",
+    "theorems": [
+      "GoLean.Time.lookupFormatText_first"
+    ],
+    "check": "difftest/time/format-text/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/format-text/testdata/export_test.go",
+      "difftest/time/format-text/testdata/text_test.go"
+    ],
+    "control": "difftest/time/format-text/review/main.go",
+    "review": "coverage/packages/time/lookup.md"
+  },
+  "skip": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/FormatText.lean",
+    "model_symbol": "GoLean.Time.skipFormatText",
+    "claim": "Consumes exact prefix characters and equivalent ASCII space runs, reporting the current suffix on a mismatch.",
+    "limits": "Raw byte strings, preserving exact error sentinel in pinned Go.",
+    "configurations": "65,536 exhaustive ordered byte pairs, 1,287 fixed rows and 60,000 seeded samples at 17, 2718 and 65537. Same-package pinned native overlay and Lean.",
+    "theorems": [
+      "GoLean.Time.skipFormatText_emptySpaces"
+    ],
+    "check": "difftest/time/format-text/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/format-text/testdata/export_test.go",
+      "difftest/time/format-text/testdata/text_test.go"
+    ],
+    "control": "difftest/time/format-text/review/main.go",
+    "review": "coverage/packages/time/skip.md"
+  },
+  "Month.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/FormatText.lean",
+    "model_symbol": "GoLean.Time.monthName",
+    "claim": "Returns the civil month name or the diagnostic containing the uint64 representation of the invalid month.",
+    "limits": "All native signed month words.",
+    "configurations": "65,536 exhaustive ordered byte pairs, 1,287 fixed rows and 60,000 seeded samples at 17, 2718 and 65537. Same-package pinned native overlay and Lean.",
+    "theorems": [
+      "GoLean.Time.monthName_january"
+    ],
+    "check": "difftest/time/format-text/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/format-text/testdata/export_test.go",
+      "difftest/time/format-text/testdata/text_test.go"
+    ],
+    "control": "difftest/time/format-text/review/main.go",
+    "review": "coverage/packages/time/Month.String.md"
+  },
+  "Weekday.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/FormatText.lean",
+    "model_symbol": "GoLean.Time.weekdayName",
+    "claim": "Returns the weekday name or the diagnostic containing the uint64 representation of the invalid weekday.",
+    "limits": "All native signed weekday words.",
+    "configurations": "65,536 exhaustive ordered byte pairs, 1,287 fixed rows and 60,000 seeded samples at 17, 2718 and 65537. Same-package pinned native overlay and Lean.",
+    "theorems": [
+      "GoLean.Time.weekdayName_sunday"
+    ],
+    "check": "difftest/time/format-text/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/format-text/testdata/export_test.go",
+      "difftest/time/format-text/testdata/text_test.go"
+    ],
+    "control": "difftest/time/format-text/review/main.go",
+    "review": "coverage/packages/time/Weekday.String.md"
+  },
+  "nextStdChunk": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LayoutScan.lean",
+    "model_symbol": "GoLean.Time.nextStdChunk",
+    "claim": "Finds the earliest recognized layout token and returns the original byte prefix and suffix plus the exact packed token word.",
+    "limits": "Arbitrary raw byte strings, including malformed UTF-8 and fractional precision wrapping at 12 bits. Only token scanning is in scope.",
+    "configurations": "Empty input, exhaustive one- and two-byte strings, every token prefix with delimiter and lowercase boundary variations, long precision runs, and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.nextStdChunk_underscoreYear",
+      "GoLean.Time.nextStdChunk_rejectAbbreviatedWord"
+    ],
+    "check": "difftest/time/layout-scan/check.go",
+    "control": "difftest/time/layout-scan/review/main.go",
+    "review": "coverage/packages/time/nextStdChunk.md",
+    "review_sources": [
+      "lean/GoLean/Time/FormatText.lean",
+      "lean/GoLean/Time/FractionComponents.lean",
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/layout-scan/testdata/export_test.go",
+      "difftest/time/layout-scan/testdata/layout_test.go"
+    ]
+  },
+  "Time.absSec": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LocalFields.lean",
+    "model_symbol": "GoLean.Time.timeAbsSec",
+    "claim": "Applies the cache or resolved zone offset and converts the time words to unsigned March-epoch seconds.",
+    "limits": "Raw native wall/ext words. Lean receives a resolved location lookup and models the UTC and cache branch selection. Native fixtures use nil, UTC, empty locations and fixed single-transition zones with optional caches. Environment-driven Local initialization and general transition-table lookup are outside scope.",
+    "configurations": "3,672 boundaries and 60,000 seeded rows at 17, 2718 and 65537. Pinned native private overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeAbsSec_epoch"
+    ],
+    "check": "difftest/time/local-fields/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/ClockFields.lean",
+      "lean/GoLean/Time/TimeCompare.lean",
+      "difftest/time/local-fields/testdata/export_test.go",
+      "difftest/time/local-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/time/local-fields/review/main.go",
+    "review": "coverage/packages/time/Time.absSec.md"
+  },
+  "Time.locabs": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LocalFields.lean",
+    "model_symbol": "GoLean.Time.timeLocAbs",
+    "claim": "Returns the selected zone name and offset along with the same local absolute seconds.",
+    "limits": "Raw native wall/ext words. Lean receives a resolved location lookup and models the UTC and cache branch selection. Native fixtures use nil, UTC, empty locations and fixed single-transition zones with optional caches. Environment-driven Local initialization and general transition-table lookup are outside scope.",
+    "configurations": "3,672 boundaries and 60,000 seeded rows at 17, 2718 and 65537. Pinned native private overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeLocAbs_cache"
+    ],
+    "check": "difftest/time/local-fields/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/ClockFields.lean",
+      "lean/GoLean/Time/TimeCompare.lean",
+      "difftest/time/local-fields/testdata/export_test.go",
+      "difftest/time/local-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/time/local-fields/review/main.go",
+    "review": "coverage/packages/time/Time.locabs.md"
+  },
+  "Time.Date": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LocalFields.lean",
+    "model_symbol": "GoLean.Time.timeDate",
+    "claim": "Returns the local civil year, month and day.",
+    "limits": "Raw native wall/ext words. Lean receives a resolved location lookup and models the UTC and cache branch selection. Native fixtures use nil, UTC, empty locations and fixed single-transition zones with optional caches. Environment-driven Local initialization and general transition-table lookup are outside scope.",
+    "configurations": "3,672 boundaries and 60,000 seeded rows at 17, 2718 and 65537. Pinned native private overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeDate_epoch"
+    ],
+    "check": "difftest/time/local-fields/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/ClockFields.lean",
+      "lean/GoLean/Time/TimeCompare.lean",
+      "difftest/time/local-fields/testdata/export_test.go",
+      "difftest/time/local-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/time/local-fields/review/main.go",
+    "review": "coverage/packages/time/Time.Date.md"
+  },
+  "Time.Year": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LocalFields.lean",
+    "model_symbol": "GoLean.Time.timeYear",
+    "claim": "Returns the local civil year.",
+    "limits": "Raw native wall/ext words. Lean receives a resolved location lookup and models the UTC and cache branch selection. Native fixtures use nil, UTC, empty locations and fixed single-transition zones with optional caches. Environment-driven Local initialization and general transition-table lookup are outside scope.",
+    "configurations": "3,672 boundaries and 60,000 seeded rows at 17, 2718 and 65537. Pinned native private overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeYear_epoch"
+    ],
+    "check": "difftest/time/local-fields/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/ClockFields.lean",
+      "lean/GoLean/Time/TimeCompare.lean",
+      "difftest/time/local-fields/testdata/export_test.go",
+      "difftest/time/local-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/time/local-fields/review/main.go",
+    "review": "coverage/packages/time/Time.Year.md"
+  },
+  "Time.Month": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LocalFields.lean",
+    "model_symbol": "GoLean.Time.timeMonth",
+    "claim": "Returns the local civil month.",
+    "limits": "Raw native wall/ext words. Lean receives a resolved location lookup and models the UTC and cache branch selection. Native fixtures use nil, UTC, empty locations and fixed single-transition zones with optional caches. Environment-driven Local initialization and general transition-table lookup are outside scope.",
+    "configurations": "3,672 boundaries and 60,000 seeded rows at 17, 2718 and 65537. Pinned native private overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeMonth_epoch"
+    ],
+    "check": "difftest/time/local-fields/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/ClockFields.lean",
+      "lean/GoLean/Time/TimeCompare.lean",
+      "difftest/time/local-fields/testdata/export_test.go",
+      "difftest/time/local-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/time/local-fields/review/main.go",
+    "review": "coverage/packages/time/Time.Month.md"
+  },
+  "Time.Day": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LocalFields.lean",
+    "model_symbol": "GoLean.Time.timeDay",
+    "claim": "Returns the local day of the month.",
+    "limits": "Raw native wall/ext words. Lean receives a resolved location lookup and models the UTC and cache branch selection. Native fixtures use nil, UTC, empty locations and fixed single-transition zones with optional caches. Environment-driven Local initialization and general transition-table lookup are outside scope.",
+    "configurations": "3,672 boundaries and 60,000 seeded rows at 17, 2718 and 65537. Pinned native private overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeDay_epoch"
+    ],
+    "check": "difftest/time/local-fields/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/ClockFields.lean",
+      "lean/GoLean/Time/TimeCompare.lean",
+      "difftest/time/local-fields/testdata/export_test.go",
+      "difftest/time/local-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/time/local-fields/review/main.go",
+    "review": "coverage/packages/time/Time.Day.md"
+  },
+  "Time.Weekday": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LocalFields.lean",
+    "model_symbol": "GoLean.Time.timeWeekday",
+    "claim": "Returns the local weekday.",
+    "limits": "Raw native wall/ext words. Lean receives a resolved location lookup and models the UTC and cache branch selection. Native fixtures use nil, UTC, empty locations and fixed single-transition zones with optional caches. Environment-driven Local initialization and general transition-table lookup are outside scope.",
+    "configurations": "3,672 boundaries and 60,000 seeded rows at 17, 2718 and 65537. Pinned native private overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeWeekday_epoch"
+    ],
+    "check": "difftest/time/local-fields/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/ClockFields.lean",
+      "lean/GoLean/Time/TimeCompare.lean",
+      "difftest/time/local-fields/testdata/export_test.go",
+      "difftest/time/local-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/time/local-fields/review/main.go",
+    "review": "coverage/packages/time/Time.Weekday.md"
+  },
+  "Time.YearDay": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LocalFields.lean",
+    "model_symbol": "GoLean.Time.timeYearDay",
+    "claim": "Returns the local one-based day of the year.",
+    "limits": "Raw native wall/ext words. Lean receives a resolved location lookup and models the UTC and cache branch selection. Native fixtures use nil, UTC, empty locations and fixed single-transition zones with optional caches. Environment-driven Local initialization and general transition-table lookup are outside scope.",
+    "configurations": "3,672 boundaries and 60,000 seeded rows at 17, 2718 and 65537. Pinned native private overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeYearDay_epoch"
+    ],
+    "check": "difftest/time/local-fields/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/ClockFields.lean",
+      "lean/GoLean/Time/TimeCompare.lean",
+      "difftest/time/local-fields/testdata/export_test.go",
+      "difftest/time/local-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/time/local-fields/review/main.go",
+    "review": "coverage/packages/time/Time.YearDay.md"
+  },
+  "Time.Clock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LocalFields.lean",
+    "model_symbol": "GoLean.Time.timeClock",
+    "claim": "Returns the local hour, minute and second as a tuple.",
+    "limits": "Raw native wall/ext words. Lean receives a resolved location lookup and models the UTC and cache branch selection. Native fixtures use nil, UTC, empty locations and fixed single-transition zones with optional caches. Environment-driven Local initialization and general transition-table lookup are outside scope.",
+    "configurations": "3,672 boundaries and 60,000 seeded rows at 17, 2718 and 65537. Pinned native private overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeClock_offset"
+    ],
+    "check": "difftest/time/local-fields/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/ClockFields.lean",
+      "lean/GoLean/Time/TimeCompare.lean",
+      "difftest/time/local-fields/testdata/export_test.go",
+      "difftest/time/local-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/time/local-fields/review/main.go",
+    "review": "coverage/packages/time/Time.Clock.md"
+  },
+  "Time.Hour": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LocalFields.lean",
+    "model_symbol": "GoLean.Time.timeHour",
+    "claim": "Returns the local hour within the day.",
+    "limits": "Raw native wall/ext words. Lean receives a resolved location lookup and models the UTC and cache branch selection. Native fixtures use nil, UTC, empty locations and fixed single-transition zones with optional caches. Environment-driven Local initialization and general transition-table lookup are outside scope.",
+    "configurations": "3,672 boundaries and 60,000 seeded rows at 17, 2718 and 65537. Pinned native private overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeHour_offset"
+    ],
+    "check": "difftest/time/local-fields/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/ClockFields.lean",
+      "lean/GoLean/Time/TimeCompare.lean",
+      "difftest/time/local-fields/testdata/export_test.go",
+      "difftest/time/local-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/time/local-fields/review/main.go",
+    "review": "coverage/packages/time/Time.Hour.md"
+  },
+  "Time.Minute": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LocalFields.lean",
+    "model_symbol": "GoLean.Time.timeMinute",
+    "claim": "Returns the local minute within the hour.",
+    "limits": "Raw native wall/ext words. Lean receives a resolved location lookup and models the UTC and cache branch selection. Native fixtures use nil, UTC, empty locations and fixed single-transition zones with optional caches. Environment-driven Local initialization and general transition-table lookup are outside scope.",
+    "configurations": "3,672 boundaries and 60,000 seeded rows at 17, 2718 and 65537. Pinned native private overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeMinute_offset"
+    ],
+    "check": "difftest/time/local-fields/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/ClockFields.lean",
+      "lean/GoLean/Time/TimeCompare.lean",
+      "difftest/time/local-fields/testdata/export_test.go",
+      "difftest/time/local-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/time/local-fields/review/main.go",
+    "review": "coverage/packages/time/Time.Minute.md"
+  },
+  "Time.Second": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LocalFields.lean",
+    "model_symbol": "GoLean.Time.timeSecond",
+    "claim": "Returns the local second within the minute.",
+    "limits": "Raw native wall/ext words. Lean receives a resolved location lookup and models the UTC and cache branch selection. Native fixtures use nil, UTC, empty locations and fixed single-transition zones with optional caches. Environment-driven Local initialization and general transition-table lookup are outside scope.",
+    "configurations": "3,672 boundaries and 60,000 seeded rows at 17, 2718 and 65537. Pinned native private overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeSecond_offset"
+    ],
+    "check": "difftest/time/local-fields/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/ClockFields.lean",
+      "lean/GoLean/Time/TimeCompare.lean",
+      "difftest/time/local-fields/testdata/export_test.go",
+      "difftest/time/local-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/time/local-fields/review/main.go",
+    "review": "coverage/packages/time/Time.Second.md"
+  },
+  "Time.Zone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneFields.lean",
+    "model_symbol": "GoLean.Time.timeZone",
+    "claim": "Returns the resolved zone name and UTC offset.",
+    "limits": "Raw native time words and all legacy absolute words. The Lean model receives zone lookup results as inputs. Native tests nil, UTC, empty and single-transition locations, with cache hits and misses. External zone loading and Local initialization are outside scope.",
+    "configurations": "1,452 fixed and 60,000 seeded rows at 17, 2718 and 65537 with pinned native overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeZone_utc"
+    ],
+    "check": "difftest/time/zone-fields/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/LocalFields.lean",
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/Location.lean",
+      "difftest/time/zone-fields/testdata/export_test.go",
+      "difftest/time/zone-fields/testdata/zone_test.go"
+    ],
+    "control": "difftest/time/zone-fields/review/main.go",
+    "review": "coverage/packages/time/Time.Zone.md"
+  },
+  "Time.IsDST": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneFields.lean",
+    "model_symbol": "GoLean.Time.timeIsDST",
+    "claim": "Returns the resolved daylight-saving flag.",
+    "limits": "Raw native time words and all legacy absolute words. The Lean model receives zone lookup results as inputs. Native tests nil, UTC, empty and single-transition locations, with cache hits and misses. External zone loading and Local initialization are outside scope.",
+    "configurations": "1,452 fixed and 60,000 seeded rows at 17, 2718 and 65537 with pinned native overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeIsDST_utc"
+    ],
+    "check": "difftest/time/zone-fields/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/LocalFields.lean",
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/Location.lean",
+      "difftest/time/zone-fields/testdata/export_test.go",
+      "difftest/time/zone-fields/testdata/zone_test.go"
+    ],
+    "control": "difftest/time/zone-fields/review/main.go",
+    "review": "coverage/packages/time/Time.IsDST.md"
+  },
+  "Time.ZoneBounds": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneFields.lean",
+    "model_symbol": "GoLean.Time.timeZoneBounds",
+    "claim": "Returns the resolved zone endpoints as times with the original location or zero Time for sentinel bounds.",
+    "limits": "Raw native time words and all legacy absolute words. The Lean model receives zone lookup results as inputs. Native tests nil, UTC, empty and single-transition locations, with cache hits and misses. External zone loading and Local initialization are outside scope.",
+    "configurations": "1,452 fixed and 60,000 seeded rows at 17, 2718 and 65537 with pinned native overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeZoneBounds_unbounded"
+    ],
+    "check": "difftest/time/zone-fields/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/LocalFields.lean",
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/Location.lean",
+      "difftest/time/zone-fields/testdata/export_test.go",
+      "difftest/time/zone-fields/testdata/zone_test.go"
+    ],
+    "control": "difftest/time/zone-fields/review/main.go",
+    "review": "coverage/packages/time/Time.ZoneBounds.md"
+  },
+  "legacyTimeTimeAbs": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneFields.lean",
+    "model_symbol": "GoLean.Time.legacyTimeTimeAbs",
+    "claim": "Shifts local March-epoch seconds to the legacy January epoch with unsigned wraparound.",
+    "limits": "Raw native time words and all legacy absolute words. The Lean model receives zone lookup results as inputs. Native tests nil, UTC, empty and single-transition locations, with cache hits and misses. External zone loading and Local initialization are outside scope.",
+    "configurations": "1,452 fixed and 60,000 seeded rows at 17, 2718 and 65537 with pinned native overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.legacyTimeTimeAbs_epoch"
+    ],
+    "check": "difftest/time/zone-fields/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/LocalFields.lean",
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/Location.lean",
+      "difftest/time/zone-fields/testdata/export_test.go",
+      "difftest/time/zone-fields/testdata/zone_test.go"
+    ],
+    "control": "difftest/time/zone-fields/review/main.go",
+    "review": "coverage/packages/time/legacyTimeTimeAbs.md"
+  },
+  "legacyAbsClock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneFields.lean",
+    "model_symbol": "GoLean.Time.legacyAbsClock",
+    "claim": "Adds the March-epoch shift and returns the local clock components.",
+    "limits": "Raw native time words and all legacy absolute words. The Lean model receives zone lookup results as inputs. Native tests nil, UTC, empty and single-transition locations, with cache hits and misses. External zone loading and Local initialization are outside scope.",
+    "configurations": "1,452 fixed and 60,000 seeded rows at 17, 2718 and 65537 with pinned native overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.legacyAbsClock_epoch"
+    ],
+    "check": "difftest/time/zone-fields/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/LocalFields.lean",
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/Location.lean",
+      "difftest/time/zone-fields/testdata/export_test.go",
+      "difftest/time/zone-fields/testdata/zone_test.go"
+    ],
+    "control": "difftest/time/zone-fields/review/main.go",
+    "review": "coverage/packages/time/legacyAbsClock.md"
+  },
+  "legacyAbsDate": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneFields.lean",
+    "model_symbol": "GoLean.Time.legacyAbsDate",
+    "claim": "Adds the March-epoch shift and returns local civil date and zero-based day of year for either full flag.",
+    "limits": "Raw native time words and all legacy absolute words. The Lean model receives zone lookup results as inputs. Native tests nil, UTC, empty and single-transition locations, with cache hits and misses. External zone loading and Local initialization are outside scope.",
+    "configurations": "1,452 fixed and 60,000 seeded rows at 17, 2718 and 65537 with pinned native overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.legacyAbsDate_epoch"
+    ],
+    "check": "difftest/time/zone-fields/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/LocalFields.lean",
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/Location.lean",
+      "difftest/time/zone-fields/testdata/export_test.go",
+      "difftest/time/zone-fields/testdata/zone_test.go"
+    ],
+    "control": "difftest/time/zone-fields/review/main.go",
+    "review": "coverage/packages/time/legacyAbsDate.md"
+  },
+  "Date": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/DateContract.lean",
+    "model_symbol": "GoLean.Time.dateTime",
+    "claim": "Normalizes civil calendar and clock fields, applies the selected zone offset with transition relookup, and returns raw time words or the nil-location panic.",
+    "limits": "Native integer wrapping and raw time words. Location lookup is an explicit model input. Native fixtures use nil, UTC and a single deterministic transition with fixed offsets. External zone loading and Local initialization are outside scope.",
+    "configurations": "1,404 fixed and 60,000 seeded rows at 17, 2718 and 65537 with pinned native private overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.dateTime_nil"
+    ],
+    "check": "difftest/time/date-contract/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/DateComponents.lean",
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/LocalFields.lean",
+      "lean/GoLean/Time/EpochUnits.lean",
+      "lean/GoLean/Time/Location.lean",
+      "difftest/time/date-contract/testdata/export_test.go",
+      "difftest/time/date-contract/testdata/date_test.go"
+    ],
+    "control": "difftest/time/date-contract/review/main.go",
+    "review": "coverage/packages/time/Date.md"
+  },
+  "Time.AddDate": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/DateContract.lean",
+    "model_symbol": "GoLean.Time.timeAddDate",
+    "claim": "Adds civil year, month and day deltas while preserving the local clock and reconstructing a time in the same location.",
+    "limits": "Native integer wrapping and raw time words. Location lookup is an explicit model input. Native fixtures use nil, UTC and a single deterministic transition with fixed offsets. External zone loading and Local initialization are outside scope.",
+    "configurations": "1,404 fixed and 60,000 seeded rows at 17, 2718 and 65537 with pinned native private overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeAddDate_epoch"
+    ],
+    "check": "difftest/time/date-contract/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/DateComponents.lean",
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/LocalFields.lean",
+      "lean/GoLean/Time/EpochUnits.lean",
+      "lean/GoLean/Time/Location.lean",
+      "difftest/time/date-contract/testdata/export_test.go",
+      "difftest/time/date-contract/testdata/date_test.go"
+    ],
+    "control": "difftest/time/date-contract/review/main.go",
+    "review": "coverage/packages/time/Time.AddDate.md"
+  },
+  "Time.ISOWeek": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/DateContract.lean",
+    "model_symbol": "GoLean.Time.timeISOWeek",
+    "claim": "Returns the year and week containing the local day's ISO Thursday.",
+    "limits": "Native integer wrapping and raw time words. Location lookup is an explicit model input. Native fixtures use nil, UTC and a single deterministic transition with fixed offsets. External zone loading and Local initialization are outside scope.",
+    "configurations": "1,404 fixed and 60,000 seeded rows at 17, 2718 and 65537 with pinned native private overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeISOWeek_epoch"
+    ],
+    "check": "difftest/time/date-contract/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/DateComponents.lean",
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "lean/GoLean/Time/LocalFields.lean",
+      "lean/GoLean/Time/EpochUnits.lean",
+      "lean/GoLean/Time/Location.lean",
+      "difftest/time/date-contract/testdata/export_test.go",
+      "difftest/time/date-contract/testdata/date_test.go"
+    ],
+    "control": "difftest/time/date-contract/review/main.go",
+    "review": "coverage/packages/time/Time.ISOWeek.md"
+  },
+  "quote": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/DurationParse.lean",
+    "model_symbol": "GoLean.Time.quoteTimeText",
+    "claim": "Returns Go time's quoted byte representation, including per-byte hexadecimal escaping of controls and non-ASCII UTF-8 bytes.",
+    "limits": "Arbitrary byte strings. Error formatting receivers are nonnil. Native time duration and binary64 conversions.",
+    "configurations": "All 256 individual bytes, fixed signed/unit/fraction/overflow boundaries, and 60,000 seeded raw and structured rows at 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.quoteTimeText_controls"
+    ],
+    "check": "difftest/time/duration-parse/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/FractionComponents.lean",
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/duration-parse/testdata/export_test.go",
+      "difftest/time/duration-parse/testdata/duration_test.go"
+    ],
+    "control": "difftest/time/duration-parse/review/main.go",
+    "review": "coverage/packages/time/quote.md"
+  },
+  "parseDurationError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/DurationParse.lean",
+    "model_symbol": "GoLean.Time.durationErrorText",
+    "claim": "Combines the literal prefix, message and quoted duration bytes.",
+    "limits": "Arbitrary byte strings. Error formatting receivers are nonnil. Native time duration and binary64 conversions.",
+    "configurations": "All 256 individual bytes, fixed signed/unit/fraction/overflow boundaries, and 60,000 seeded raw and structured rows at 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.durationErrorText_empty"
+    ],
+    "check": "difftest/time/duration-parse/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/FractionComponents.lean",
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/duration-parse/testdata/export_test.go",
+      "difftest/time/duration-parse/testdata/duration_test.go"
+    ],
+    "control": "difftest/time/duration-parse/review/main.go",
+    "review": "coverage/packages/time/parseDurationError.Error.md"
+  },
+  "ParseError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/DurationParse.lean",
+    "model_symbol": "GoLean.Time.parseErrorText",
+    "claim": "Formats the detailed parsing error or appends the custom message verbatim when it is present.",
+    "limits": "Arbitrary byte strings. Error formatting receivers are nonnil. Native time duration and binary64 conversions.",
+    "configurations": "All 256 individual bytes, fixed signed/unit/fraction/overflow boundaries, and 60,000 seeded raw and structured rows at 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.parseErrorText_message"
+    ],
+    "check": "difftest/time/duration-parse/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/FractionComponents.lean",
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/duration-parse/testdata/export_test.go",
+      "difftest/time/duration-parse/testdata/duration_test.go"
+    ],
+    "control": "difftest/time/duration-parse/review/main.go",
+    "review": "coverage/packages/time/ParseError.Error.md"
+  },
+  "ParseDuration": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/DurationParse.lean",
+    "model_symbol": "GoLean.Time.parseDuration",
+    "claim": "Parses signed sums of decimal time quantities, applying pinned binary64 scaling and returning exact diagnostic bytes.",
+    "limits": "Arbitrary byte strings. Error formatting receivers are nonnil. Native time duration and binary64 conversions.",
+    "configurations": "All 256 individual bytes, fixed signed/unit/fraction/overflow boundaries, and 60,000 seeded raw and structured rows at 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.parseDuration_bareZero"
+    ],
+    "check": "difftest/time/duration-parse/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/FractionComponents.lean",
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/duration-parse/testdata/export_test.go",
+      "difftest/time/duration-parse/testdata/duration_test.go"
+    ],
+    "control": "difftest/time/duration-parse/review/main.go",
+    "review": "coverage/packages/time/ParseDuration.md"
+  },
+  "Time.AppendBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/BinaryFormat.lean",
+    "model_symbol": "GoLean.Time.timeAppendBinary",
+    "claim": "Appends the time binary encoding, including both version layouts and the original buffer's writes and reuse.",
+    "limits": "Raw input clock words for encoding. Decoder uses ordinary binary records with valid nanosecond fields and malformed header/length cases. Local offset is resolved from an isolated fixed fixture. Receiver failure atomicity is checked natively. Returned growth capacity is outside scope.",
+    "configurations": "2,048 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537 with pinned private overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeAppendBinary_badOffset"
+    ],
+    "check": "difftest/time/binary-format/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/Location.lean",
+      "lean/GoLean/Time/TimeCompare.lean",
+      "difftest/time/binary-format/testdata/export_test.go",
+      "difftest/time/binary-format/testdata/binary_test.go"
+    ],
+    "control": "difftest/time/binary-format/review/main.go",
+    "review": "coverage/packages/time/Time.AppendBinary.md"
+  },
+  "Time.MarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/BinaryFormat.lean",
+    "model_symbol": "GoLean.Time.timeMarshalBinary",
+    "claim": "Returns the time binary encoding or a nil result and exact offset error.",
+    "limits": "Raw input clock words for encoding. Decoder uses ordinary binary records with valid nanosecond fields and malformed header/length cases. Local offset is resolved from an isolated fixed fixture. Receiver failure atomicity is checked natively. Returned growth capacity is outside scope.",
+    "configurations": "2,048 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537 with pinned private overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeMarshalBinary_zero"
+    ],
+    "check": "difftest/time/binary-format/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/Location.lean",
+      "lean/GoLean/Time/TimeCompare.lean",
+      "difftest/time/binary-format/testdata/export_test.go",
+      "difftest/time/binary-format/testdata/binary_test.go"
+    ],
+    "control": "difftest/time/binary-format/review/main.go",
+    "review": "coverage/packages/time/Time.MarshalBinary.md"
+  },
+  "Time.GobEncode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/BinaryFormat.lean",
+    "model_symbol": "GoLean.Time.timeGobEncode",
+    "claim": "Returns the time binary encoding through the Gob interface.",
+    "limits": "Raw input clock words for encoding. Decoder uses ordinary binary records with valid nanosecond fields and malformed header/length cases. Local offset is resolved from an isolated fixed fixture. Receiver failure atomicity is checked natively. Returned growth capacity is outside scope.",
+    "configurations": "2,048 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537 with pinned private overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeGobEncode_zero"
+    ],
+    "check": "difftest/time/binary-format/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/Location.lean",
+      "lean/GoLean/Time/TimeCompare.lean",
+      "difftest/time/binary-format/testdata/export_test.go",
+      "difftest/time/binary-format/testdata/binary_test.go"
+    ],
+    "control": "difftest/time/binary-format/review/main.go",
+    "review": "coverage/packages/time/Time.GobEncode.md"
+  },
+  "Time.UnmarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/BinaryFormat.lean",
+    "model_symbol": "GoLean.Time.timeUnmarshalBinary",
+    "claim": "Validates time binary headers and decodes the seconds, nanoseconds and resolved UTC, Local or fixed zone.",
+    "limits": "Raw input clock words for encoding. Decoder uses ordinary binary records with valid nanosecond fields and malformed header/length cases. Local offset is resolved from an isolated fixed fixture. Receiver failure atomicity is checked natively. Returned growth capacity is outside scope.",
+    "configurations": "2,048 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537 with pinned private overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeUnmarshalBinary_empty"
+    ],
+    "check": "difftest/time/binary-format/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/Location.lean",
+      "lean/GoLean/Time/TimeCompare.lean",
+      "difftest/time/binary-format/testdata/export_test.go",
+      "difftest/time/binary-format/testdata/binary_test.go"
+    ],
+    "control": "difftest/time/binary-format/review/main.go",
+    "review": "coverage/packages/time/Time.UnmarshalBinary.md"
+  },
+  "Time.GobDecode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/BinaryFormat.lean",
+    "model_symbol": "GoLean.Time.timeGobDecode",
+    "claim": "Uses the time binary representation and decoder errors through the Gob interface.",
+    "limits": "Raw input clock words for encoding. Decoder uses ordinary binary records with valid nanosecond fields and malformed header/length cases. Local offset is resolved from an isolated fixed fixture. Receiver failure atomicity is checked natively. Returned growth capacity is outside scope.",
+    "configurations": "2,048 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537 with pinned private overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeGobDecode_unknown"
+    ],
+    "check": "difftest/time/binary-format/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/Location.lean",
+      "lean/GoLean/Time/TimeCompare.lean",
+      "difftest/time/binary-format/testdata/export_test.go",
+      "difftest/time/binary-format/testdata/binary_test.go"
+    ],
+    "control": "difftest/time/binary-format/review/main.go",
+    "review": "coverage/packages/time/Time.GobDecode.md"
+  },
+  "Time.appendFormatRFC3339": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/RFC3339Encode.lean",
+    "model_symbol": "GoLean.Time.appendRFC3339",
+    "claim": "Appends RFC 3339 date, time, optional trimmed nanoseconds and the zone suffix.",
+    "limits": "Valid stored nanoseconds with raw wall/ext clock words. The zone result is an explicit input. Native UTC and fixed offsets, no environment-driven time zone loading. Visible bytes, errors, original append backing and positive-capacity reuse. New allocation capacity is outside scope.",
+    "configurations": "4,410 fixed cases and 60,000 seeded rows at 17, 2718 and 65537 with pinned native overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.appendRFC3339_epoch"
+    ],
+    "check": "difftest/time/rfc3339-encode/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/FormatAppend.lean",
+      "lean/GoLean/Time/LocalFields.lean",
+      "difftest/time/rfc3339-encode/testdata/export_test.go",
+      "difftest/time/rfc3339-encode/testdata/encode_test.go"
+    ],
+    "control": "difftest/time/rfc3339-encode/review/main.go",
+    "review": "coverage/packages/time/Time.appendFormatRFC3339.md"
+  },
+  "Time.appendStrictRFC3339": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/RFC3339Encode.lean",
+    "model_symbol": "GoLean.Time.appendStrictRFC3339",
+    "claim": "Appends before validation and reports four-digit-year and zone-hour errors in source order.",
+    "limits": "Valid stored nanoseconds with raw wall/ext clock words. The zone result is an explicit input. Native UTC and fixed offsets, no environment-driven time zone loading. Visible bytes, errors, original append backing and positive-capacity reuse. New allocation capacity is outside scope.",
+    "configurations": "4,410 fixed cases and 60,000 seeded rows at 17, 2718 and 65537 with pinned native overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.appendStrictRFC3339_epoch"
+    ],
+    "check": "difftest/time/rfc3339-encode/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/FormatAppend.lean",
+      "lean/GoLean/Time/LocalFields.lean",
+      "difftest/time/rfc3339-encode/testdata/export_test.go",
+      "difftest/time/rfc3339-encode/testdata/encode_test.go"
+    ],
+    "control": "difftest/time/rfc3339-encode/review/main.go",
+    "review": "coverage/packages/time/Time.appendStrictRFC3339.md"
+  },
+  "Time.appendTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/RFC3339Encode.lean",
+    "model_symbol": "GoLean.Time.timeAppendTo",
+    "claim": "Applies strict RFC 3339 validation and prefixes any error, preserving original backing writes.",
+    "limits": "Valid stored nanoseconds with raw wall/ext clock words. The zone result is an explicit input. Native UTC and fixed offsets, no environment-driven time zone loading. Visible bytes, errors, original append backing and positive-capacity reuse. New allocation capacity is outside scope.",
+    "configurations": "4,410 fixed cases and 60,000 seeded rows at 17, 2718 and 65537 with pinned native overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeAppendTo_epoch"
+    ],
+    "check": "difftest/time/rfc3339-encode/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/FormatAppend.lean",
+      "lean/GoLean/Time/LocalFields.lean",
+      "difftest/time/rfc3339-encode/testdata/export_test.go",
+      "difftest/time/rfc3339-encode/testdata/encode_test.go"
+    ],
+    "control": "difftest/time/rfc3339-encode/review/main.go",
+    "review": "coverage/packages/time/Time.appendTo.md"
+  },
+  "Time.AppendText": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/RFC3339Encode.lean",
+    "model_symbol": "GoLean.Time.timeAppendText",
+    "claim": "Appends RFC 3339 text or returns nil with the public error prefix.",
+    "limits": "Valid stored nanoseconds with raw wall/ext clock words. The zone result is an explicit input. Native UTC and fixed offsets, no environment-driven time zone loading. Visible bytes, errors, original append backing and positive-capacity reuse. New allocation capacity is outside scope.",
+    "configurations": "4,410 fixed cases and 60,000 seeded rows at 17, 2718 and 65537 with pinned native overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeAppendText_epoch"
+    ],
+    "check": "difftest/time/rfc3339-encode/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/FormatAppend.lean",
+      "lean/GoLean/Time/LocalFields.lean",
+      "difftest/time/rfc3339-encode/testdata/export_test.go",
+      "difftest/time/rfc3339-encode/testdata/encode_test.go"
+    ],
+    "control": "difftest/time/rfc3339-encode/review/main.go",
+    "review": "coverage/packages/time/Time.AppendText.md"
+  },
+  "Time.MarshalText": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/RFC3339Encode.lean",
+    "model_symbol": "GoLean.Time.timeMarshalText",
+    "claim": "Produces RFC 3339 text or returns nil with the text-marshaling error prefix.",
+    "limits": "Valid stored nanoseconds with raw wall/ext clock words. The zone result is an explicit input. Native UTC and fixed offsets, no environment-driven time zone loading. Visible bytes, errors, original append backing and positive-capacity reuse. New allocation capacity is outside scope.",
+    "configurations": "4,410 fixed cases and 60,000 seeded rows at 17, 2718 and 65537 with pinned native overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeMarshalText_epoch"
+    ],
+    "check": "difftest/time/rfc3339-encode/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/FormatAppend.lean",
+      "lean/GoLean/Time/LocalFields.lean",
+      "difftest/time/rfc3339-encode/testdata/export_test.go",
+      "difftest/time/rfc3339-encode/testdata/encode_test.go"
+    ],
+    "control": "difftest/time/rfc3339-encode/review/main.go",
+    "review": "coverage/packages/time/Time.MarshalText.md"
+  },
+  "Time.MarshalJSON": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/RFC3339Encode.lean",
+    "model_symbol": "GoLean.Time.timeMarshalJSON",
+    "claim": "Returns a quoted RFC 3339 value or nil with the JSON-marshaling error prefix.",
+    "limits": "Valid stored nanoseconds with raw wall/ext clock words. The zone result is an explicit input. Native UTC and fixed offsets, no environment-driven time zone loading. Visible bytes, errors, original append backing and positive-capacity reuse. New allocation capacity is outside scope.",
+    "configurations": "4,410 fixed cases and 60,000 seeded rows at 17, 2718 and 65537 with pinned native overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeMarshalJSON_epoch"
+    ],
+    "check": "difftest/time/rfc3339-encode/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/FormatAppend.lean",
+      "lean/GoLean/Time/LocalFields.lean",
+      "difftest/time/rfc3339-encode/testdata/export_test.go",
+      "difftest/time/rfc3339-encode/testdata/encode_test.go"
+    ],
+    "control": "difftest/time/rfc3339-encode/review/main.go",
+    "review": "coverage/packages/time/Time.MarshalJSON.md"
+  },
+  "parseRFC3339": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/RFC3339Decode.lean",
+    "model_symbol": "GoLean.Time.parseRFC3339",
+    "claim": "Validates the RFC 3339 fast path, truncates fractional seconds to nanoseconds, applies the numeric zone offset, and selects UTC, the supplied local zone or a fixed zone.",
+    "limits": "Arbitrary raw strings and slices. The Lean model receives the resolved local offset function. Native fixtures use nil, UTC and one deterministic zone transition. Go's general layout parser fallback has a separate declaration.",
+    "configurations": "Fixed boundary input prefixes and 60,000 seeded raw and constructed rows at 17, 2718 and 65537. Pinned Go private bridge exercises both generic instantiations.",
+    "theorems": [
+      "GoLean.Time.parseRFC3339_short",
+      "GoLean.Time.parseRFC3339_utc"
+    ],
+    "check": "difftest/time/rfc3339-decode/check.go",
+    "control": "difftest/time/rfc3339-decode/review/main.go",
+    "review": "coverage/packages/time/parseRFC3339.md",
+    "review_sources": [
+      "lean/GoLean/Time/DateContract.lean",
+      "lean/GoLean/Time/DateComponents.lean",
+      "lean/GoLean/Time/Location.lean",
+      "difftest/time/rfc3339-decode/testdata/export_test.go",
+      "difftest/time/rfc3339-decode/testdata/decode_test.go"
+    ]
+  },
+  "parseSignedOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneLexical.lean",
+    "model_symbol": "GoLean.Time.parseSignedOffset",
+    "claim": "Consumes a signed decimal offset through magnitude 23 and returns its byte length, including accepted zero.",
+    "limits": "Raw bytes, native signed width and bounds. Reports bounds panic occurrence without panic text.",
+    "configurations": "Every individual byte, fixed prefix and limit rows, and 60,000 sampled raw or lexical rows at 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.parseSignedOffset_zero"
+    ],
+    "check": "difftest/time/zone-lexical/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/zone-lexical/testdata/export_test.go",
+      "difftest/time/zone-lexical/testdata/zone_test.go"
+    ],
+    "control": "difftest/time/zone-lexical/review/main.go",
+    "review": "coverage/packages/time/parseSignedOffset.md"
+  },
+  "parseGMT": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneLexical.lean",
+    "model_symbol": "GoLean.Time.parseGMT",
+    "claim": "Consumes the three-byte prefix and an optional signed hour offset, preserving the short-input panic.",
+    "limits": "Raw bytes, native signed width and bounds. Reports bounds panic occurrence without panic text.",
+    "configurations": "Every individual byte, fixed prefix and limit rows, and 60,000 sampled raw or lexical rows at 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.parseGMT_short"
+    ],
+    "check": "difftest/time/zone-lexical/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/zone-lexical/testdata/export_test.go",
+      "difftest/time/zone-lexical/testdata/zone_test.go"
+    ],
+    "control": "difftest/time/zone-lexical/review/main.go",
+    "review": "coverage/packages/time/parseGMT.md"
+  },
+  "parseTimeZone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneLexical.lean",
+    "model_symbol": "GoLean.Time.parseTimeZone",
+    "claim": "Recognizes zone-name prefixes, special case spellings, GMT and signed hour offsets.",
+    "limits": "Raw bytes, native signed width and bounds. Reports bounds panic occurrence without panic text.",
+    "configurations": "Every individual byte, fixed prefix and limit rows, and 60,000 sampled raw or lexical rows at 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.parseTimeZone_wita"
+    ],
+    "check": "difftest/time/zone-lexical/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/zone-lexical/testdata/export_test.go",
+      "difftest/time/zone-lexical/testdata/zone_test.go"
+    ],
+    "control": "difftest/time/zone-lexical/review/main.go",
+    "review": "coverage/packages/time/parseTimeZone.md"
+  },
+  "tzsetName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneLexical.lean",
+    "model_symbol": "GoLean.Time.tzsetName",
+    "claim": "Extracts bracketed or unbracketed zone names and their exact suffixes.",
+    "limits": "Raw bytes, native signed width and bounds. Reports bounds panic occurrence without panic text.",
+    "configurations": "Every individual byte, fixed prefix and limit rows, and 60,000 sampled raw or lexical rows at 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.tzsetName_emptyQuoted"
+    ],
+    "check": "difftest/time/zone-lexical/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/zone-lexical/testdata/export_test.go",
+      "difftest/time/zone-lexical/testdata/zone_test.go"
+    ],
+    "control": "difftest/time/zone-lexical/review/main.go",
+    "review": "coverage/packages/time/tzsetName.md"
+  },
+  "tzsetNum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneLexical.lean",
+    "model_symbol": "GoLean.Time.tzsetNum",
+    "claim": "Reads decimal zone-rule numbers with signed native arithmetic, range checks and exact suffix.",
+    "limits": "Raw bytes, native signed width and bounds. Reports bounds panic occurrence without panic text.",
+    "configurations": "Every individual byte, fixed prefix and limit rows, and 60,000 sampled raw or lexical rows at 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.tzsetNum_suffix"
+    ],
+    "check": "difftest/time/zone-lexical/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/zone-lexical/testdata/export_test.go",
+      "difftest/time/zone-lexical/testdata/zone_test.go"
+    ],
+    "control": "difftest/time/zone-lexical/review/main.go",
+    "review": "coverage/packages/time/tzsetNum.md"
+  },
+  "tzsetOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneLexical.lean",
+    "model_symbol": "GoLean.Time.tzsetOffset",
+    "claim": "Parses signed zone offsets in hours and optional minutes and seconds, returning unconsumed bytes.",
+    "limits": "Raw bytes, native signed width and bounds. Reports bounds panic occurrence without panic text.",
+    "configurations": "Every individual byte, fixed prefix and limit rows, and 60,000 sampled raw or lexical rows at 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.tzsetOffset_seconds"
+    ],
+    "check": "difftest/time/zone-lexical/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/zone-lexical/testdata/export_test.go",
+      "difftest/time/zone-lexical/testdata/zone_test.go"
+    ],
+    "control": "difftest/time/zone-lexical/review/main.go",
+    "review": "coverage/packages/time/tzsetOffset.md"
+  },
+  "tzsetRule": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/TZRules.lean",
+    "model_symbol": "GoLean.Time.tzsetRule",
+    "claim": "Reads Julian, ordinal and month-weekday rules, defaulting transition time or parsing an explicit offset.",
+    "limits": "Raw bytes. Preserves rule values, suffix and failure.",
+    "configurations": "15,360 fixed plus 60,000 seeded rows at 17, 2718 and 65537. Pinned native bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.tzsetRule_empty"
+    ],
+    "check": "difftest/time/tz-rules/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ZoneLexical.lean",
+      "lean/GoLean/Time/DateComponents.lean",
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "difftest/time/tz-rules/testdata/export_test.go",
+      "difftest/time/tz-rules/testdata/zone_test.go"
+    ],
+    "control": "difftest/time/tz-rules/review/main.go",
+    "review": "coverage/packages/time/tzsetRule.md"
+  },
+  "tzruleTime": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/TZRules.lean",
+    "model_symbol": "GoLean.Time.tzruleTime",
+    "claim": "Computes the rule transition seconds from the start of the given year, with the specified offset.",
+    "limits": "Valid rule families and fields, arbitrary signed native year and offset.",
+    "configurations": "15,360 fixed plus 60,000 seeded rows at 17, 2718 and 65537. Pinned native bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.tzruleTime_leap"
+    ],
+    "check": "difftest/time/tz-rules/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ZoneLexical.lean",
+      "lean/GoLean/Time/DateComponents.lean",
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "difftest/time/tz-rules/testdata/export_test.go",
+      "difftest/time/tz-rules/testdata/zone_test.go"
+    ],
+    "control": "difftest/time/tz-rules/review/main.go",
+    "review": "coverage/packages/time/tzruleTime.md"
+  },
+  "tzset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/TZRules.lean",
+    "model_symbol": "GoLean.Time.tzset",
+    "claim": "Parses a zone extension and returns the selected name, UTC offset, interval and daylight flag.",
+    "limits": "Raw extension bytes and int64 timestamps. Internal pinned Go interval rounding and signed native arithmetic.",
+    "configurations": "15,360 fixed plus 60,000 seeded rows at 17, 2718 and 65537. Pinned native bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.tzset_empty"
+    ],
+    "check": "difftest/time/tz-rules/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ZoneLexical.lean",
+      "lean/GoLean/Time/DateComponents.lean",
+      "lean/GoLean/Time/CalendarConversion.lean",
+      "difftest/time/tz-rules/testdata/export_test.go",
+      "difftest/time/tz-rules/testdata/zone_test.go"
+    ],
+    "control": "difftest/time/tz-rules/review/main.go",
+    "review": "coverage/packages/time/tzset.md"
+  },
+  "Location.get": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LocationLookup.lean",
+    "model_symbol": "GoLean.Time.locationGet",
+    "claim": "Selects UTC for a nil location and otherwise preserves the resolved location identity.",
+    "limits": "Resolved nil, UTC and explicit locations, valid sorted transitions and zone indices. Model observes raw names, exact times, flags and pointer tags. Local initialization and external timezone loading are outside scope.",
+    "configurations": "4,608 fixed plus 60,000 seeded rows at 17, 2718 and 65537. Pinned native overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.locationGet_nil"
+    ],
+    "check": "difftest/time/location-lookup/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/TZRules.lean",
+      "difftest/time/location-lookup/testdata/export_test.go",
+      "difftest/time/location-lookup/testdata/lookup_test.go"
+    ],
+    "control": "difftest/time/location-lookup/review/main.go",
+    "review": "coverage/packages/time/Location.get.md"
+  },
+  "Location.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LocationLookup.lean",
+    "model_symbol": "GoLean.Time.locationString",
+    "claim": "Returns the resolved location name as raw bytes.",
+    "limits": "Resolved nil, UTC and explicit locations, valid sorted transitions and zone indices. Model observes raw names, exact times, flags and pointer tags. Local initialization and external timezone loading are outside scope.",
+    "configurations": "4,608 fixed plus 60,000 seeded rows at 17, 2718 and 65537. Pinned native overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.locationString_nil"
+    ],
+    "check": "difftest/time/location-lookup/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/TZRules.lean",
+      "difftest/time/location-lookup/testdata/export_test.go",
+      "difftest/time/location-lookup/testdata/lookup_test.go"
+    ],
+    "control": "difftest/time/location-lookup/review/main.go",
+    "review": "coverage/packages/time/Location.String.md"
+  },
+  "Location.firstZoneUsed": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LocationLookup.lean",
+    "model_symbol": "GoLean.Time.firstZoneUsed",
+    "claim": "Reports whether any transition selects zone zero.",
+    "limits": "Resolved nil, UTC and explicit locations, valid sorted transitions and zone indices. Model observes raw names, exact times, flags and pointer tags. Local initialization and external timezone loading are outside scope.",
+    "configurations": "4,608 fixed plus 60,000 seeded rows at 17, 2718 and 65537. Pinned native overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.firstZoneUsed_empty"
+    ],
+    "check": "difftest/time/location-lookup/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/TZRules.lean",
+      "difftest/time/location-lookup/testdata/export_test.go",
+      "difftest/time/location-lookup/testdata/lookup_test.go"
+    ],
+    "control": "difftest/time/location-lookup/review/main.go",
+    "review": "coverage/packages/time/Location.firstZoneUsed.md"
+  },
+  "Location.lookupFirstZone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LocationLookup.lean",
+    "model_symbol": "GoLean.Time.lookupFirstZone",
+    "claim": "Selects the pre-transition zone using zone-zero use, daylight flags and ordered fallbacks.",
+    "limits": "Resolved nil, UTC and explicit locations, valid sorted transitions and zone indices. Model observes raw names, exact times, flags and pointer tags. Local initialization and external timezone loading are outside scope.",
+    "configurations": "4,608 fixed plus 60,000 seeded rows at 17, 2718 and 65537. Pinned native overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.lookupFirstZone_empty"
+    ],
+    "check": "difftest/time/location-lookup/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/TZRules.lean",
+      "difftest/time/location-lookup/testdata/export_test.go",
+      "difftest/time/location-lookup/testdata/lookup_test.go"
+    ],
+    "control": "difftest/time/location-lookup/review/main.go",
+    "review": "coverage/packages/time/Location.lookupFirstZone.md"
+  },
+  "Location.lookup": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LocationLookup.lean",
+    "model_symbol": "GoLean.Time.locationLookup",
+    "claim": "Returns zone name, offset, validity bounds and daylight flag using cache, transition and extension rules.",
+    "limits": "Resolved nil, UTC and explicit locations, valid sorted transitions and zone indices. Model observes raw names, exact times, flags and pointer tags. Local initialization and external timezone loading are outside scope.",
+    "configurations": "4,608 fixed plus 60,000 seeded rows at 17, 2718 and 65537. Pinned native overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.locationLookup_nil"
+    ],
+    "check": "difftest/time/location-lookup/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/TZRules.lean",
+      "difftest/time/location-lookup/testdata/export_test.go",
+      "difftest/time/location-lookup/testdata/lookup_test.go"
+    ],
+    "control": "difftest/time/location-lookup/review/main.go",
+    "review": "coverage/packages/time/Location.lookup.md"
+  },
+  "Location.lookupName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LocationLookup.lean",
+    "model_symbol": "GoLean.Time.locationLookupName",
+    "claim": "Resolves a name by checking the active zone at shifted times, then falls back to the first name match.",
+    "limits": "Resolved nil, UTC and explicit locations, valid sorted transitions and zone indices. Model observes raw names, exact times, flags and pointer tags. Local initialization and external timezone loading are outside scope.",
+    "configurations": "4,608 fixed plus 60,000 seeded rows at 17, 2718 and 65537. Pinned native overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.locationLookupName_nil"
+    ],
+    "check": "difftest/time/location-lookup/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/TZRules.lean",
+      "difftest/time/location-lookup/testdata/export_test.go",
+      "difftest/time/location-lookup/testdata/lookup_test.go"
+    ],
+    "control": "difftest/time/location-lookup/review/main.go",
+    "review": "coverage/packages/time/Location.lookupName.md"
+  },
+  "dataIO.read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/DataReader.lean",
+    "model_symbol": "GoLean.Time.dataRead",
+    "claim": "Reads a byte view and advances the cursor, or clears the cursor with a sticky error when input is short.",
+    "limits": "In-memory byte slices including nil and empty. Native int width. Bounds panic occurrence, unmodified original storage and direct nonempty views. Does not exercise file loading.",
+    "configurations": "23,040 fixed plus 60,000 sampled rows at 17, 2718 and 65537 with pinned private bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.dataRead_negative"
+    ],
+    "check": "difftest/time/data-reader/check.go",
+    "review_sources": [
+      "difftest/time/data-reader/testdata/export_test.go",
+      "difftest/time/data-reader/testdata/reader_test.go"
+    ],
+    "control": "difftest/time/data-reader/review/main.go",
+    "review": "coverage/packages/time/dataIO.read.md"
+  },
+  "dataIO.rest": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/DataReader.lean",
+    "model_symbol": "GoLean.Time.dataRest",
+    "claim": "Returns the remaining slice and clears the cursor while preserving the sticky error.",
+    "limits": "In-memory byte slices including nil and empty. Native int width. Bounds panic occurrence, unmodified original storage and direct nonempty views. Does not exercise file loading.",
+    "configurations": "23,040 fixed plus 60,000 sampled rows at 17, 2718 and 65537 with pinned private bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.dataRest_empty"
+    ],
+    "check": "difftest/time/data-reader/check.go",
+    "review_sources": [
+      "difftest/time/data-reader/testdata/export_test.go",
+      "difftest/time/data-reader/testdata/reader_test.go"
+    ],
+    "control": "difftest/time/data-reader/review/main.go",
+    "review": "coverage/packages/time/dataIO.rest.md"
+  },
+  "dataIO.big4": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/DataReader.lean",
+    "model_symbol": "GoLean.Time.dataBig4",
+    "claim": "Reads a big-endian 32-bit word and retains cursor and sticky-error semantics.",
+    "limits": "In-memory byte slices including nil and empty. Native int width. Bounds panic occurrence, unmodified original storage and direct nonempty views. Does not exercise file loading.",
+    "configurations": "23,040 fixed plus 60,000 sampled rows at 17, 2718 and 65537 with pinned private bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.dataBig4_order"
+    ],
+    "check": "difftest/time/data-reader/check.go",
+    "review_sources": [
+      "difftest/time/data-reader/testdata/export_test.go",
+      "difftest/time/data-reader/testdata/reader_test.go"
+    ],
+    "control": "difftest/time/data-reader/review/main.go",
+    "review": "coverage/packages/time/dataIO.big4.md"
+  },
+  "dataIO.big8": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/DataReader.lean",
+    "model_symbol": "GoLean.Time.dataBig8",
+    "claim": "Reads two big-endian words as one 64-bit value, retaining the cursor state on truncation.",
+    "limits": "In-memory byte slices including nil and empty. Native int width. Bounds panic occurrence, unmodified original storage and direct nonempty views. Does not exercise file loading.",
+    "configurations": "23,040 fixed plus 60,000 sampled rows at 17, 2718 and 65537 with pinned private bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.dataBig8_short"
+    ],
+    "check": "difftest/time/data-reader/check.go",
+    "review_sources": [
+      "difftest/time/data-reader/testdata/export_test.go",
+      "difftest/time/data-reader/testdata/reader_test.go"
+    ],
+    "control": "difftest/time/data-reader/review/main.go",
+    "review": "coverage/packages/time/dataIO.big8.md"
+  },
+  "dataIO.byte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/DataReader.lean",
+    "model_symbol": "GoLean.Time.dataByte",
+    "claim": "Reads one byte and retains the sticky error flag.",
+    "limits": "In-memory byte slices including nil and empty. Native int width. Bounds panic occurrence, unmodified original storage and direct nonempty views. Does not exercise file loading.",
+    "configurations": "23,040 fixed plus 60,000 sampled rows at 17, 2718 and 65537 with pinned private bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.dataByte_keepsFailure"
+    ],
+    "check": "difftest/time/data-reader/check.go",
+    "review_sources": [
+      "difftest/time/data-reader/testdata/export_test.go",
+      "difftest/time/data-reader/testdata/reader_test.go"
+    ],
+    "control": "difftest/time/data-reader/review/main.go",
+    "review": "coverage/packages/time/dataIO.byte.md"
+  },
+  "get2": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/DataReader.lean",
+    "model_symbol": "GoLean.Time.getLittle2",
+    "claim": "Returns the little-endian two-byte value or zero for short input.",
+    "limits": "In-memory byte slices including nil and empty. Native int width. Bounds panic occurrence, unmodified original storage and direct nonempty views. Does not exercise file loading.",
+    "configurations": "23,040 fixed plus 60,000 sampled rows at 17, 2718 and 65537 with pinned private bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.getLittle2_order"
+    ],
+    "check": "difftest/time/data-reader/check.go",
+    "review_sources": [
+      "difftest/time/data-reader/testdata/export_test.go",
+      "difftest/time/data-reader/testdata/reader_test.go"
+    ],
+    "control": "difftest/time/data-reader/review/main.go",
+    "review": "coverage/packages/time/get2.md"
+  },
+  "get4": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/DataReader.lean",
+    "model_symbol": "GoLean.Time.getLittle4",
+    "claim": "Returns the little-endian four-byte native int or zero for short input.",
+    "limits": "In-memory byte slices including nil and empty. Native int width. Bounds panic occurrence, unmodified original storage and direct nonempty views. Does not exercise file loading.",
+    "configurations": "23,040 fixed plus 60,000 sampled rows at 17, 2718 and 65537 with pinned private bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.getLittle4_signed"
+    ],
+    "check": "difftest/time/data-reader/check.go",
+    "review_sources": [
+      "difftest/time/data-reader/testdata/export_test.go",
+      "difftest/time/data-reader/testdata/reader_test.go"
+    ],
+    "control": "difftest/time/data-reader/review/main.go",
+    "review": "coverage/packages/time/get4.md"
+  },
+  "byteString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/DataReader.lean",
+    "model_symbol": "GoLean.Time.byteString",
+    "claim": "Copies the raw prefix up to the first NUL to a string.",
+    "limits": "In-memory byte slices including nil and empty. Native int width. Bounds panic occurrence, unmodified original storage and direct nonempty views. Does not exercise file loading.",
+    "configurations": "23,040 fixed plus 60,000 sampled rows at 17, 2718 and 65537 with pinned private bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.byteString_firstNUL"
+    ],
+    "check": "difftest/time/data-reader/check.go",
+    "review_sources": [
+      "difftest/time/data-reader/testdata/export_test.go",
+      "difftest/time/data-reader/testdata/reader_test.go"
+    ],
+    "control": "difftest/time/data-reader/review/main.go",
+    "review": "coverage/packages/time/byteString.md"
+  },
+  "fileSizeError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/DataReader.lean",
+    "model_symbol": "GoLean.Time.fileSizeError",
+    "claim": "Formats the size error while preserving the raw filename bytes.",
+    "limits": "In-memory byte slices including nil and empty. Native int width. Bounds panic occurrence, unmodified original storage and direct nonempty views. Does not exercise file loading.",
+    "configurations": "23,040 fixed plus 60,000 sampled rows at 17, 2718 and 65537 with pinned private bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.fileSizeError_empty"
+    ],
+    "check": "difftest/time/data-reader/check.go",
+    "review_sources": [
+      "difftest/time/data-reader/testdata/export_test.go",
+      "difftest/time/data-reader/testdata/reader_test.go"
+    ],
+    "control": "difftest/time/data-reader/review/main.go",
+    "review": "coverage/packages/time/fileSizeError.Error.md"
+  },
+  "FixedZone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/FixedZone.lean",
+    "model_symbol": "GoLean.Time.fixedZonePublic",
+    "claim": "Returns a fixed-offset location and reuses location identity for unnamed offsets at the supported whole hours.",
+    "limits": "Arbitrary raw zone names and signed native offsets. Native compares repeated calls and backing identity. Lean models state and cache-eligibility, excluding synchronization scheduling.",
+    "configurations": "741 boundary cases and 60,000 seeded cases at 17, 2718 and 65537. Pinned native overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.fixedZonePublic_edge"
+    ],
+    "check": "difftest/time/fixed-zone/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/LocationLookup.lean",
+      "difftest/time/fixed-zone/testdata/export_test.go",
+      "difftest/time/fixed-zone/testdata/fixed_test.go"
+    ],
+    "control": "difftest/time/fixed-zone/review/main.go",
+    "review": "coverage/packages/time/FixedZone.md"
+  },
+  "fixedZone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/FixedZone.lean",
+    "model_symbol": "GoLean.Time.fixedZone",
+    "claim": "Constructs a fresh location with its single zone, unbounded transition and cached reference.",
+    "limits": "Arbitrary raw zone names and signed native offsets. Native compares repeated calls and backing identity. Lean models state and cache-eligibility, excluding synchronization scheduling.",
+    "configurations": "741 boundary cases and 60,000 seeded cases at 17, 2718 and 65537. Pinned native overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.fixedZone_hasSingleTransition"
+    ],
+    "check": "difftest/time/fixed-zone/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/LocationLookup.lean",
+      "difftest/time/fixed-zone/testdata/export_test.go",
+      "difftest/time/fixed-zone/testdata/fixed_test.go"
+    ],
+    "control": "difftest/time/fixed-zone/review/main.go",
+    "review": "coverage/packages/time/fixed-zone-private.md"
+  },
+  "Time.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/DebugStrings.lean",
+    "model_symbol": "GoLean.Time.timeDebugString",
+    "claim": "Pinned default debug layout with trimmed fraction, signed HHMM offset, raw zone name or fallback, and optional signed monotonic suffix.",
+    "limits": "Nil, UTC and configured fixed locations, including deterministic Local identity, with resolved zone name and offset. Native date values and valid nanosecond fields, packed and wall-only cases, and full int64 monotonic fields. Arbitrary raw location-name bytes and offsets approximately within one day. Location initialization and arbitrary layout formatting are outside scope.",
+    "configurations": "2,940 fixed plus 60,000 sampled cases at seeds 17, 2718 and 65537 with pinned Go same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeDebugString_epoch"
+    ],
+    "check": "difftest/time/debug-strings/check.go",
+    "review_sources": [
+      "difftest/time/debug-strings/testdata/export_test.go",
+      "difftest/time/debug-strings/testdata/debug_test.go",
+      "lean/GoLean/Time/LocalFields.lean",
+      "lean/GoLean/Time/DurationParse.lean"
+    ],
+    "control": "difftest/time/debug-strings/review/main.go",
+    "review": "coverage/packages/time/Time.String.md"
+  },
+  "Time.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/DebugStrings.lean",
+    "model_symbol": "GoLean.Time.timeGoDebugString",
+    "claim": "Prints local date and time fields, nanoseconds and the location using the pinned time.Date debug form.",
+    "limits": "Nil, UTC and configured fixed locations, including deterministic Local identity, with resolved zone name and offset. Native date values and valid nanosecond fields, packed and wall-only cases, and full int64 monotonic fields. Arbitrary raw location-name bytes and offsets approximately within one day. Location initialization and arbitrary layout formatting are outside scope.",
+    "configurations": "2,940 fixed plus 60,000 sampled cases at seeds 17, 2718 and 65537 with pinned Go same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeGoDebugString_epoch"
+    ],
+    "check": "difftest/time/debug-strings/check.go",
+    "review_sources": [
+      "difftest/time/debug-strings/testdata/export_test.go",
+      "difftest/time/debug-strings/testdata/debug_test.go",
+      "lean/GoLean/Time/LocalFields.lean",
+      "lean/GoLean/Time/DurationParse.lean"
+    ],
+    "control": "difftest/time/debug-strings/review/main.go",
+    "review": "coverage/packages/time/Time.GoString.md"
+  },
+  "findZone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneUtilities.lean",
+    "model_symbol": "GoLean.Time.findZone",
+    "claim": "Returns the index of the first matching name, signed offset and daylight flag, or -1 if absent.",
+    "limits": "Bounded in-memory zone lists. Tests use signed native offset limits, duplicate entries, and five raw name spellings including empty, NUL-containing and malformed UTF-8.",
+    "configurations": "1,000 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.findZone_first"
+    ],
+    "check": "difftest/time/zone-utilities/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/LocationLookup.lean",
+      "difftest/time/zone-utilities/testdata/export_test.go",
+      "difftest/time/zone-utilities/testdata/utilities_test.go"
+    ],
+    "control": "difftest/time/zone-utilities/review/main.go",
+    "review": "coverage/packages/time/findZone.md"
+  },
+  "newParseError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneUtilities.lean",
+    "model_symbol": "GoLean.Time.newParseError",
+    "claim": "Preserves all five string fields and copies only the nonempty value and value element.",
+    "limits": "Bounded raw byte fields. Native checks fresh receiver identity and backing identity for nonempty fields. Empty-string storage and allocation scheduling are outside scope.",
+    "configurations": "1,000 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.newParseError_onlyValues"
+    ],
+    "check": "difftest/time/zone-utilities/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/LocationLookup.lean",
+      "difftest/time/zone-utilities/testdata/export_test.go",
+      "difftest/time/zone-utilities/testdata/utilities_test.go"
+    ],
+    "control": "difftest/time/zone-utilities/review/main.go",
+    "review": "coverage/packages/time/newParseError.md"
+  },
+  "parseStrictRFC3339": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/RFC3339Unmarshal.lean",
+    "model_symbol": "GoLean.Time.parseStrictRFC3339",
+    "claim": "Returns the canonical parser result on success and dispatches to the ordinary layout parser on failure.",
+    "limits": "Canonical RFC 3339 timestamps, empty input and ordinary JSON null, quoted and nonstring envelopes. The private model receives the ordinary layout fallback result as a function. Empty input exercises that fallback and compares the exact native ParseError text. General layout parsing, alternate spellings and environment-driven Local initialization are outside scope. Native uses nonnil Time receivers and a deterministic fixed Local location. Error comparison observes the native error class and exact text; Go pointer identity of errors is outside scope.",
+    "configurations": "3,155 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned private bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.parseStrictRFC3339_empty"
+    ],
+    "check": "difftest/time/rfc3339-unmarshal/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/RFC3339Decode.lean",
+      "lean/GoLean/Time/DurationParse.lean",
+      "difftest/time/rfc3339-unmarshal/testdata/export_test.go",
+      "difftest/time/rfc3339-unmarshal/testdata/unmarshal_test.go"
+    ],
+    "control": "difftest/time/rfc3339-unmarshal/review/main.go",
+    "review": "coverage/packages/time/parseStrictRFC3339.md"
+  },
+  "Time.UnmarshalText": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/RFC3339Unmarshal.lean",
+    "model_symbol": "GoLean.Time.timeUnmarshalText",
+    "claim": "Stores the decoded time or the zero time on a parse error, returning the error from the parser.",
+    "limits": "Canonical RFC 3339 timestamps, empty input and ordinary JSON null, quoted and nonstring envelopes. The private model receives the ordinary layout fallback result as a function. Empty input exercises that fallback and compares the exact native ParseError text. General layout parsing, alternate spellings and environment-driven Local initialization are outside scope. Native uses nonnil Time receivers and a deterministic fixed Local location. Error comparison observes the native error class and exact text; Go pointer identity of errors is outside scope.",
+    "configurations": "3,155 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned private bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeUnmarshalText_failure"
+    ],
+    "check": "difftest/time/rfc3339-unmarshal/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/RFC3339Decode.lean",
+      "lean/GoLean/Time/DurationParse.lean",
+      "difftest/time/rfc3339-unmarshal/testdata/export_test.go",
+      "difftest/time/rfc3339-unmarshal/testdata/unmarshal_test.go"
+    ],
+    "control": "difftest/time/rfc3339-unmarshal/review/main.go",
+    "review": "coverage/packages/time/Time.UnmarshalText.md"
+  },
+  "Time.UnmarshalJSON": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/RFC3339Unmarshal.lean",
+    "model_symbol": "GoLean.Time.timeUnmarshalJSON",
+    "claim": "Preserves the receiver on null and envelope errors, and assigns the decoded result or zero time for quoted input.",
+    "limits": "Canonical RFC 3339 timestamps, empty input and ordinary JSON null, quoted and nonstring envelopes. The private model receives the ordinary layout fallback result as a function. Empty input exercises that fallback and compares the exact native ParseError text. General layout parsing, alternate spellings and environment-driven Local initialization are outside scope. Native uses nonnil Time receivers and a deterministic fixed Local location. Error comparison observes the native error class and exact text; Go pointer identity of errors is outside scope.",
+    "configurations": "3,155 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned private bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeUnmarshalJSON_null"
+    ],
+    "check": "difftest/time/rfc3339-unmarshal/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/RFC3339Decode.lean",
+      "lean/GoLean/Time/DurationParse.lean",
+      "difftest/time/rfc3339-unmarshal/testdata/export_test.go",
+      "difftest/time/rfc3339-unmarshal/testdata/unmarshal_test.go"
+    ],
+    "control": "difftest/time/rfc3339-unmarshal/review/main.go",
+    "review": "coverage/packages/time/Time.UnmarshalJSON.md"
+  },
+  "Time.appendFormat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LayoutRender.lean",
+    "model_symbol": "GoLean.Time.timeAppendFormatGeneral",
+    "claim": "Scans the layout and emits Go calendar, clock, fractional and zone token representations with raw literal bytes and the original prefix.",
+    "limits": "Bounded layouts and valid nanosecond fields, nil or explicit fixed locations with offsets from -86401 to 86401 seconds, and ordinary native wall-time words. Result bytes and retained visible prefix only. Allocation, capacity, backing identity and location lookup internals are outside scope.",
+    "configurations": "5,160 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned native public and private paths plus compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeAppendFormatGeneral_literal"
+    ],
+    "check": "difftest/time/layout-render/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/LayoutScan.lean",
+      "lean/GoLean/Time/FormatAppend.lean",
+      "lean/GoLean/Time/RFC3339Encode.lean",
+      "lean/GoLean/Time/LocalFields.lean",
+      "difftest/time/layout-render/testdata/export_test.go",
+      "difftest/time/layout-render/testdata/layout_test.go"
+    ],
+    "control": "difftest/time/layout-render/review/main.go",
+    "review": "coverage/packages/time/append-layout-private.md"
+  },
+  "Time.AppendFormat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LayoutRender.lean",
+    "model_symbol": "GoLean.Time.timeAppendFormat",
+    "claim": "Appends the requested layout and produces the RFC 3339 output for either exact standard layout, with fractional precision selected by that layout.",
+    "limits": "Bounded layouts and valid nanosecond fields, nil or explicit fixed locations with offsets from -86401 to 86401 seconds, and ordinary native wall-time words. Result bytes and retained visible prefix only. Allocation, capacity, backing identity and location lookup internals are outside scope. Dispatch to the dedicated encoder is checked against source; differential comparison observes visible bytes.",
+    "configurations": "5,160 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned native public and private paths plus compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeAppendFormat_empty"
+    ],
+    "check": "difftest/time/layout-render/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/LayoutScan.lean",
+      "lean/GoLean/Time/FormatAppend.lean",
+      "lean/GoLean/Time/RFC3339Encode.lean",
+      "lean/GoLean/Time/LocalFields.lean",
+      "difftest/time/layout-render/testdata/export_test.go",
+      "difftest/time/layout-render/testdata/layout_test.go"
+    ],
+    "control": "difftest/time/layout-render/review/main.go",
+    "review": "coverage/packages/time/Time.AppendFormat.md"
+  },
+  "Time.Format": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/LayoutRender.lean",
+    "model_symbol": "GoLean.Time.timeFormat",
+    "claim": "Returns the logical output bytes of the native formatted layout as a string.",
+    "limits": "Bounded layouts and valid nanosecond fields, nil or explicit fixed locations with offsets from -86401 to 86401 seconds, and ordinary native wall-time words. Result bytes and retained visible prefix only. Allocation, capacity, backing identity and location lookup internals are outside scope.",
+    "configurations": "5,160 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned native public and private paths plus compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeFormat_epoch"
+    ],
+    "check": "difftest/time/layout-render/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/LayoutScan.lean",
+      "lean/GoLean/Time/FormatAppend.lean",
+      "lean/GoLean/Time/RFC3339Encode.lean",
+      "lean/GoLean/Time/LocalFields.lean",
+      "difftest/time/layout-render/testdata/export_test.go",
+      "difftest/time/layout-render/testdata/layout_test.go"
+    ],
+    "control": "difftest/time/layout-render/review/main.go",
+    "review": "coverage/packages/time/Time.Format.md"
+  },
+  "Now": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ClockRuntime.lean",
+    "model_symbol": "GoLean.Time.timeNow",
+    "claim": "Constructs current wall-clock words and location from the runtime clock in a deterministic clock bubble.",
+    "limits": "Positive deterministic runtime clock samples inside Go synctest, valid nanosecond fields, and raw signed/packed target words as applicable. Local pointer identity uses a token. Real clock platform sources, runtime timer integration, and concurrent channel scheduling are outside the differential domain. The fixtures use a serial fake clock path near the synctest start epoch. The send observation concerns channel contents and completion, with intermediate clock evaluation on a dropped send outside scope.",
+    "configurations": "588 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned private bridge with fake clock advanced by exact nanosecond sleeps, and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeNow_wall"
+    ],
+    "check": "difftest/time/clock-runtime/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ClockArithmetic.lean",
+      "difftest/time/clock-runtime/testdata/export_test.go",
+      "difftest/time/clock-runtime/testdata/clock_test.go"
+    ],
+    "control": "difftest/time/clock-runtime/review/main.go",
+    "review": "coverage/packages/time/Now.md"
+  },
+  "Since": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ClockRuntime.lean",
+    "model_symbol": "GoLean.Time.timeSince",
+    "claim": "Subtracts the target time from current time in a deterministic clock bubble, including duration saturation.",
+    "limits": "Positive deterministic runtime clock samples inside Go synctest, valid nanosecond fields, and raw signed/packed target words as applicable. Local pointer identity uses a token. Real clock platform sources, runtime timer integration, and concurrent channel scheduling are outside the differential domain. The fixtures use a serial fake clock path near the synctest start epoch. The send observation concerns channel contents and completion, with intermediate clock evaluation on a dropped send outside scope.",
+    "configurations": "588 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned private bridge with fake clock advanced by exact nanosecond sleeps, and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeSince_same"
+    ],
+    "check": "difftest/time/clock-runtime/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ClockArithmetic.lean",
+      "difftest/time/clock-runtime/testdata/export_test.go",
+      "difftest/time/clock-runtime/testdata/clock_test.go"
+    ],
+    "control": "difftest/time/clock-runtime/review/main.go",
+    "review": "coverage/packages/time/Since.md"
+  },
+  "Until": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ClockRuntime.lean",
+    "model_symbol": "GoLean.Time.timeUntil",
+    "claim": "Subtracts current time from the target time in a deterministic clock bubble, including duration saturation.",
+    "limits": "Positive deterministic runtime clock samples inside Go synctest, valid nanosecond fields, and raw signed/packed target words as applicable. Local pointer identity uses a token. Real clock platform sources, runtime timer integration, and concurrent channel scheduling are outside the differential domain. The fixtures use a serial fake clock path near the synctest start epoch. The send observation concerns channel contents and completion, with intermediate clock evaluation on a dropped send outside scope.",
+    "configurations": "588 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned private bridge with fake clock advanced by exact nanosecond sleeps, and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeUntil_same"
+    ],
+    "check": "difftest/time/clock-runtime/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ClockArithmetic.lean",
+      "difftest/time/clock-runtime/testdata/export_test.go",
+      "difftest/time/clock-runtime/testdata/clock_test.go"
+    ],
+    "control": "difftest/time/clock-runtime/review/main.go",
+    "review": "coverage/packages/time/Until.md"
+  },
+  "when": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ClockRuntime.lean",
+    "model_symbol": "GoLean.Time.timerWhen",
+    "claim": "Computes a deadline from a positive nanosecond clock sample and signed duration, ignoring nonpositive delays and saturating positive overflow.",
+    "limits": "Positive deterministic runtime clock samples inside Go synctest, valid nanosecond fields, and raw signed/packed target words as applicable. Local pointer identity uses a token. Real clock platform sources, runtime timer integration, and concurrent channel scheduling are outside the differential domain. The fixtures use a serial fake clock path near the synctest start epoch. The send observation concerns channel contents and completion, with intermediate clock evaluation on a dropped send outside scope.",
+    "configurations": "588 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned private bridge with fake clock advanced by exact nanosecond sleeps, and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timerWhen_overflow"
+    ],
+    "check": "difftest/time/clock-runtime/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ClockArithmetic.lean",
+      "difftest/time/clock-runtime/testdata/export_test.go",
+      "difftest/time/clock-runtime/testdata/clock_test.go"
+    ],
+    "control": "difftest/time/clock-runtime/review/main.go",
+    "review": "coverage/packages/time/when.md"
+  },
+  "sendTime": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ClockRuntime.lean",
+    "model_symbol": "GoLean.Time.sendTime",
+    "claim": "Attempts a nonblocking buffered send of current time minus the delay, retaining a full channel and doing nothing for a nil channel.",
+    "limits": "Positive deterministic runtime clock samples inside Go synctest, valid nanosecond fields, and raw signed/packed target words as applicable. Local pointer identity uses a token. Real clock platform sources, runtime timer integration, and concurrent channel scheduling are outside the differential domain. The fixtures use a serial fake clock path near the synctest start epoch. The send observation concerns channel contents and completion, with intermediate clock evaluation on a dropped send outside scope.",
+    "configurations": "588 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned private bridge with fake clock advanced by exact nanosecond sleeps, and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.sendTime_drops"
+    ],
+    "check": "difftest/time/clock-runtime/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/ClockArithmetic.lean",
+      "difftest/time/clock-runtime/testdata/export_test.go",
+      "difftest/time/clock-runtime/testdata/clock_test.go"
+    ],
+    "control": "difftest/time/clock-runtime/review/main.go",
+    "review": "coverage/packages/time/sendTime.md"
+  },
+  "containsDotDot": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneSource.lean",
+    "model_symbol": "GoLean.Time.containsDotDot",
+    "claim": "Detects the literal adjacent bytes for two periods anywhere in the input.",
+    "limits": "Bounded in-memory raw byte strings, including empty input and all singleton bytes.",
+    "configurations": "1,028 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned same-package overlay and compiled Lean. Platform-specific zone source variants are excluded.",
+    "theorems": [
+      "GoLean.Time.containsDotDot_adjacent"
+    ],
+    "check": "difftest/time/zone-source/check.go",
+    "review_sources": [
+      "difftest/time/zone-source/testdata/export_test.go",
+      "difftest/time/zone-source/testdata/source_test.go"
+    ],
+    "control": "difftest/time/zone-source/review/main.go",
+    "review": "coverage/packages/time/containsDotDot.md"
+  },
+  "gorootZoneSource": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneSource.lean",
+    "model_symbol": "GoLean.Time.gorootZoneSource",
+    "claim": "Returns no source for an empty root, otherwise appends the literal zoneinfo archive suffix.",
+    "limits": "The non-iOS and non-Android Go source variant. Bounded in-memory raw root bytes only. Environment access and filesystem operations are outside scope.",
+    "configurations": "1,028 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned same-package overlay and compiled Lean. Platform-specific zone source variants are excluded.",
+    "theorems": [
+      "GoLean.Time.gorootZoneSource_empty"
+    ],
+    "check": "difftest/time/zone-source/check.go",
+    "review_sources": [
+      "difftest/time/zone-source/testdata/export_test.go",
+      "difftest/time/zone-source/testdata/source_test.go"
+    ],
+    "control": "difftest/time/zone-source/review/main.go",
+    "review": "coverage/packages/time/gorootZoneSource.md"
+  },
+  "parse": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/CivilParse.lean",
+    "model_symbol": "GoLean.Time.parseCivilLayout",
+    "claim": "Parses the selected numeric civil layouts and chooses a default, named or numeric location as applicable.",
+    "limits": "DateOnly, TimeOnly, DateTime, 03:04:05 PM, DateTime with named UTC/TST/ABC and DateTime with numeric -07:00. Padded fields, single ASCII separating spaces, valid canonical zone offsets and fixed location fixtures. Checks exact time words, location identity and zone offset, or ParseError class and zero result. Arbitrary layouts, RFC3339 dispatch, zone databases and detailed error text are outside scope.",
+    "configurations": "1,164 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned public/private Go comparisons to compiled Lean.",
+    "theorems": [
+      "GoLean.Time.parseCivilLayout_empty"
+    ],
+    "check": "difftest/time/civil-parse/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/DateContract.lean",
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/civil-parse/testdata/export_test.go",
+      "difftest/time/civil-parse/testdata/civil_test.go"
+    ],
+    "control": "difftest/time/civil-parse/review/main.go",
+    "review": "coverage/packages/time/civil-parse-private.md"
+  },
+  "Parse": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/CivilParse.lean",
+    "model_symbol": "GoLean.Time.timeParse",
+    "claim": "Parses selected civil layouts, using UTC for absent zones and Local to match explicit zones.",
+    "limits": "DateOnly, TimeOnly, DateTime, 03:04:05 PM, DateTime with named UTC/TST/ABC and DateTime with numeric -07:00. Padded fields, single ASCII separating spaces, valid canonical zone offsets and fixed location fixtures. Checks exact time words, location identity and zone offset, or ParseError class and zero result. Arbitrary layouts, RFC3339 dispatch, zone databases and detailed error text are outside scope.",
+    "configurations": "1,164 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned public/private Go comparisons to compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeParse_utc"
+    ],
+    "check": "difftest/time/civil-parse/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/DateContract.lean",
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/civil-parse/testdata/export_test.go",
+      "difftest/time/civil-parse/testdata/civil_test.go"
+    ],
+    "control": "difftest/time/civil-parse/review/main.go",
+    "review": "coverage/packages/time/civil-parse-public.md"
+  },
+  "ParseInLocation": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/CivilParse.lean",
+    "model_symbol": "GoLean.Time.timeParseInLocation",
+    "claim": "Parses selected civil layouts, using the specified location both as default and to match explicit zones.",
+    "limits": "DateOnly, TimeOnly, DateTime, 03:04:05 PM, DateTime with named UTC/TST/ABC and DateTime with numeric -07:00. Padded fields, single ASCII separating spaces, valid canonical zone offsets and fixed location fixtures. Checks exact time words, location identity and zone offset, or ParseError class and zero result. Arbitrary layouts, RFC3339 dispatch, zone databases and detailed error text are outside scope.",
+    "configurations": "1,164 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned public/private Go comparisons to compiled Lean.",
+    "theorems": [
+      "GoLean.Time.timeParseInLocation_offset"
+    ],
+    "check": "difftest/time/civil-parse/check.go",
+    "review_sources": [
+      "lean/GoLean/Time/DateContract.lean",
+      "lean/GoLean/Time/ParseComponents.lean",
+      "difftest/time/civil-parse/testdata/export_test.go",
+      "difftest/time/civil-parse/testdata/civil_test.go"
+    ],
+    "control": "difftest/time/civil-parse/review/main.go",
+    "review": "coverage/packages/time/civil-parse-in-location.md"
+  },
+  "runtimeNano": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/FakeClock.lean",
+    "model_symbol": "GoLean.Time.runtimeNano",
+    "claim": "Returns the current fake-clock nanoseconds in a synctest bubble.",
+    "limits": "Positive fake-clock nanoseconds. Platform sampling outside a synctest bubble is abstracted.",
+    "configurations": "12 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned Go synctest, independent arithmetic oracle and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.runtimeNano_usesBubble"
+    ],
+    "check": "difftest/time/fake-clock/check.go",
+    "review_sources": [
+      "difftest/time/fake-clock/testdata/export_test.go",
+      "difftest/time/fake-clock/testdata/clock_test.go"
+    ],
+    "control": "difftest/time/fake-clock/review/main.go",
+    "review": "coverage/packages/time/runtimeNano.md"
+  },
+  "runtimeNow": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/FakeClock.lean",
+    "model_symbol": "GoLean.Time.runtimeNow",
+    "claim": "Splits the bubble clock into seconds and nanoseconds with zero monotonic output.",
+    "limits": "Positive fake-clock nanoseconds. Platform sampling outside a synctest bubble is abstracted.",
+    "configurations": "12 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned Go synctest, independent arithmetic oracle and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.runtimeNow_rollover"
+    ],
+    "check": "difftest/time/fake-clock/check.go",
+    "review_sources": [
+      "difftest/time/fake-clock/testdata/export_test.go",
+      "difftest/time/fake-clock/testdata/clock_test.go"
+    ],
+    "control": "difftest/time/fake-clock/review/main.go",
+    "review": "coverage/packages/time/runtimeNow.md"
+  },
+  "runtimeIsBubbled": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/FakeClock.lean",
+    "model_symbol": "GoLean.Time.runtimeIsBubbled",
+    "claim": "Reports whether the calling goroutine runs inside a synctest bubble.",
+    "limits": "Native verifies inside, before entry and after returning. Nested bubbles are outside scope.",
+    "configurations": "12 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned Go synctest, independent arithmetic oracle and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.runtimeIsBubbled_outside"
+    ],
+    "check": "difftest/time/fake-clock/check.go",
+    "review_sources": [
+      "difftest/time/fake-clock/testdata/export_test.go",
+      "difftest/time/fake-clock/testdata/clock_test.go"
+    ],
+    "control": "difftest/time/fake-clock/review/main.go",
+    "review": "coverage/packages/time/runtimeIsBubbled.md"
+  },
+  "Sleep": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/FakeClock.lean",
+    "model_symbol": "GoLean.Time.sleepFakeClock",
+    "claim": "Advances the fake clock by a positive duration with a single sleeper and no other timers, leaving the clock unchanged for nonpositive duration.",
+    "limits": "Single sleeping goroutine in a synctest bubble without competing timers or other runnable work. Positive clock values and signed durations with nonoverflowing deadlines. Live timing and scheduler behavior are outside scope.",
+    "configurations": "12 fixed and 60,000 seeded rows at 17, 2718 and 65537. Pinned Go synctest, independent arithmetic oracle and compiled Lean.",
+    "theorems": [
+      "GoLean.Time.sleepFakeClock_nonpositive"
+    ],
+    "check": "difftest/time/fake-clock/check.go",
+    "review_sources": [
+      "difftest/time/fake-clock/testdata/export_test.go",
+      "difftest/time/fake-clock/testdata/clock_test.go"
+    ],
+    "control": "difftest/time/fake-clock/review/main.go",
+    "review": "coverage/packages/time/Sleep.md"
+  },
+  "NewTimer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/TimerConstructors.lean",
+    "model_symbol": "GoLean.Time.newTimerPlan",
+    "claim": "Returns a synchronous one-shot channel. Its event has the fake-clock timestamp at construction plus the positive duration, or the construction timestamp for nonpositive duration, including when the first receive is delayed. No second value or close is observed after the next probe.",
+    "limits": "Go synchronous channel mode (asynctimerchan=0) inside a serial synctest bubble. No competing runnable work or timers. Deadlines and probes stay in range; nonpositive durations include MinInt64. The model summarizes the runtime allocation and dispatch by its observable channel capacity and scheduled event timestamps. Timer identity, asynchronous mode, scheduling under contention, and dropped periodic ticks are outside scope.",
+    "configurations": "Pinned Go directly calls each public constructor under synctest, comparing channel capacity, presence or panic, and the Unix nanoseconds of observed events to compiled Lean and an arithmetic oracle. The one-shot native check probes for extra values and closure, with immediate and delayed receives. 33 fixed and 60,000 sampled fixture rows at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Time.newTimerPlan_immediate"
+    ],
+    "check": "difftest/time/timer-constructors/check.go",
+    "review_sources": [
+      "difftest/time/timer-constructors/testdata/constructors_test.go"
+    ],
+    "control": "difftest/time/timer-constructors/review/main.go",
+    "review": "coverage/packages/time/NewTimer.md"
+  },
+  "After": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/TimerConstructors.lean",
+    "model_symbol": "GoLean.Time.afterPlan",
+    "claim": "Exposes a synchronous one-shot channel with the same initial scheduled timestamp as NewTimer, including a construction-time timestamp for nonpositive duration and no second value or close after the next probe.",
+    "limits": "Go synchronous channel mode (asynctimerchan=0) inside a serial synctest bubble. No competing runnable work or timers. Deadlines and probes stay in range; nonpositive durations include MinInt64. The model summarizes the runtime allocation and dispatch by its observable channel capacity and scheduled event timestamps. Timer identity, asynchronous mode, scheduling under contention, and dropped periodic ticks are outside scope.",
+    "configurations": "Pinned Go directly calls each public constructor under synctest, comparing channel capacity, presence or panic, and the Unix nanoseconds of observed events to compiled Lean and an arithmetic oracle. The one-shot native check probes for extra values and closure, with immediate and delayed receives. 33 fixed and 60,000 sampled fixture rows at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Time.afterPlan_oneShot"
+    ],
+    "check": "difftest/time/timer-constructors/check.go",
+    "review_sources": [
+      "difftest/time/timer-constructors/testdata/constructors_test.go"
+    ],
+    "control": "difftest/time/timer-constructors/review/main.go",
+    "review": "coverage/packages/time/After.md"
+  },
+  "NewTicker": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/TimerConstructors.lean",
+    "model_symbol": "GoLean.Time.newTickerPlan",
+    "claim": "Panics for a nonpositive interval. For a positive interval, returns a synchronous channel and delivers its first two events one interval apart, with the first timestamp one interval after construction.",
+    "limits": "Go synchronous channel mode (asynctimerchan=0) inside a serial synctest bubble. No competing runnable work or timers. Deadlines and probes stay in range; nonpositive durations include MinInt64. The model summarizes the runtime allocation and dispatch by its observable channel capacity and scheduled event timestamps. Timer identity, asynchronous mode, scheduling under contention, and dropped periodic ticks are outside scope.",
+    "configurations": "Pinned Go directly calls each public constructor under synctest, comparing channel capacity, presence or panic, and the Unix nanoseconds of observed events to compiled Lean and an arithmetic oracle. The one-shot native check probes for extra values and closure, with immediate and delayed receives. 33 fixed and 60,000 sampled fixture rows at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Time.newTickerPlan_invalid"
+    ],
+    "check": "difftest/time/timer-constructors/check.go",
+    "review_sources": [
+      "difftest/time/timer-constructors/testdata/constructors_test.go"
+    ],
+    "control": "difftest/time/timer-constructors/review/main.go",
+    "review": "coverage/packages/time/NewTicker.md"
+  },
+  "Tick": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/TimerConstructors.lean",
+    "model_symbol": "GoLean.Time.tickPlan",
+    "claim": "Returns nil for a nonpositive interval. A positive interval exposes a synchronous ticker channel and delivers the first two scheduled timestamps one interval apart.",
+    "limits": "Go synchronous channel mode (asynctimerchan=0) inside a serial synctest bubble. No competing runnable work or timers. Deadlines and probes stay in range; nonpositive durations include MinInt64. The model summarizes the runtime allocation and dispatch by its observable channel capacity and scheduled event timestamps. Timer identity, asynchronous mode, scheduling under contention, and dropped periodic ticks are outside scope.",
+    "configurations": "Pinned Go directly calls each public constructor under synctest, comparing channel capacity, presence or panic, and the Unix nanoseconds of observed events to compiled Lean and an arithmetic oracle. The one-shot native check probes for extra values and closure, with immediate and delayed receives. 33 fixed and 60,000 sampled fixture rows at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Time.tickPlan_positive"
+    ],
+    "check": "difftest/time/timer-constructors/check.go",
+    "review_sources": [
+      "difftest/time/timer-constructors/testdata/constructors_test.go"
+    ],
+    "control": "difftest/time/timer-constructors/review/main.go",
+    "review": "coverage/packages/time/Tick.md"
+  },
+  "Timer.Stop": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/TimerMethods.lean",
+    "model_symbol": "GoLean.Time.timerStop",
+    "claim": "Stops a channel timer without closing it and reports true exactly when the tested prior schedule was active, including an overdue timestamp not yet read. A zero-value timer panics. The probe observes no stale delivery.",
+    "limits": "Nonnil receivers in a serial synctest bubble with synchronous channel mode (asynctimerchan=0). Includes zero, active, due but unread, stopped, and already received states. Timer and ticker setup starts with a three-nanosecond interval. All deadlines and probes are representable. Runtime timer internals, callback timers, competing goroutines, and asynchronous channel mode are outside scope.",
+    "configurations": "Pinned Go directly calls each public method under synctest and compares exact panic messages, return bits, channel receives and timestamp results to compiled Lean and an arithmetic oracle. The stop checks use a receive probe after the original deadline, and reset probes distinguish scheduled events from stale events. 50 fixed and 60,000 sampled fixture rows at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Time.timerStop_due"
+    ],
+    "check": "difftest/time/timer-methods/check.go",
+    "review_sources": [
+      "difftest/time/timer-methods/testdata/methods_test.go"
+    ],
+    "control": "difftest/time/timer-methods/review/main.go",
+    "review": "coverage/packages/time/Timer.Stop.md"
+  },
+  "Timer.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/TimerMethods.lean",
+    "model_symbol": "GoLean.Time.timerReset",
+    "claim": "Reports the prior activity and replaces the timer with one scheduled event at the current time plus a positive delay, or at the current time for a nonpositive delay. A zero-value timer panics. Probes distinguish the new timestamp from old and extra events.",
+    "limits": "Nonnil receivers in a serial synctest bubble with synchronous channel mode (asynctimerchan=0). Includes zero, active, due but unread, stopped, and already received states. Timer and ticker setup starts with a three-nanosecond interval. All deadlines and probes are representable. Runtime timer internals, callback timers, competing goroutines, and asynchronous channel mode are outside scope.",
+    "configurations": "Pinned Go directly calls each public method under synctest and compares exact panic messages, return bits, channel receives and timestamp results to compiled Lean and an arithmetic oracle. The stop checks use a receive probe after the original deadline, and reset probes distinguish scheduled events from stale events. 50 fixed and 60,000 sampled fixture rows at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Time.timerReset_received"
+    ],
+    "check": "difftest/time/timer-methods/check.go",
+    "review_sources": [
+      "difftest/time/timer-methods/testdata/methods_test.go"
+    ],
+    "control": "difftest/time/timer-methods/review/main.go",
+    "review": "coverage/packages/time/Timer.Reset.md"
+  },
+  "Ticker.Stop": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/TimerMethods.lean",
+    "model_symbol": "GoLean.Time.tickerStop",
+    "claim": "A zero-value ticker is left without a channel. An initialized ticker stops delivering without closing the channel or exposing an already due value.",
+    "limits": "Nonnil receivers in a serial synctest bubble with synchronous channel mode (asynctimerchan=0). Includes zero, active, due but unread, stopped, and already received states. Timer and ticker setup starts with a three-nanosecond interval. All deadlines and probes are representable. Runtime timer internals, callback timers, competing goroutines, and asynchronous channel mode are outside scope.",
+    "configurations": "Pinned Go directly calls each public method under synctest and compares exact panic messages, return bits, channel receives and timestamp results to compiled Lean and an arithmetic oracle. The stop checks use a receive probe after the original deadline, and reset probes distinguish scheduled events from stale events. 50 fixed and 60,000 sampled fixture rows at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Time.tickerStop_zero"
+    ],
+    "check": "difftest/time/timer-methods/check.go",
+    "review_sources": [
+      "difftest/time/timer-methods/testdata/methods_test.go"
+    ],
+    "control": "difftest/time/timer-methods/review/main.go",
+    "review": "coverage/packages/time/Ticker.Stop.md"
+  },
+  "Ticker.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/TimerMethods.lean",
+    "model_symbol": "GoLean.Time.tickerReset",
+    "claim": "Rejects a nonpositive interval before checking initialization. For initialized tickers the first two new deliveries are scheduled at successive multiples of the new interval from the reset time.",
+    "limits": "Nonnil receivers in a serial synctest bubble with synchronous channel mode (asynctimerchan=0). Includes zero, active, due but unread, stopped, and already received states. Timer and ticker setup starts with a three-nanosecond interval. All deadlines and probes are representable. Runtime timer internals, callback timers, competing goroutines, and asynchronous channel mode are outside scope.",
+    "configurations": "Pinned Go directly calls each public method under synctest and compares exact panic messages, return bits, channel receives and timestamp results to compiled Lean and an arithmetic oracle. The stop checks use a receive probe after the original deadline, and reset probes distinguish scheduled events from stale events. 50 fixed and 60,000 sampled fixture rows at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Time.tickerReset_invalid"
+    ],
+    "check": "difftest/time/timer-methods/check.go",
+    "review_sources": [
+      "difftest/time/timer-methods/testdata/methods_test.go"
+    ],
+    "control": "difftest/time/timer-methods/review/main.go",
+    "review": "coverage/packages/time/Ticker.Reset.md"
+  },
+  "AfterFunc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/TimerCallbacks.lean",
+    "model_symbol": "GoLean.Time.afterFunc",
+    "claim": "Returns a callback timer with no channel. With a live nonnil callback and no contention, runs the callback once in a separate goroutine at the scheduled fake time unless stopped before a positive deadline.",
+    "limits": "Serial synctest with bounded positive fake deadlines and nonnil func() callbacks. Direct dispatch covers nil interface, a defined function type, and a different function signature. Typed-nil func() and callback panics are excluded because their goroutine failures terminate the process. Scheduler interleavings, competing timer work, and runtime timer allocation are outside scope.",
+    "configurations": "Go public AfterFunc and direct same-package goFunc exposure are checked with a callback that can wait for the caller to release it. The harness checks the channel field, exact callback timestamp, stop-before-deadline behavior, no second delivery, and synchronous type assertion panic. Go and Lean are compared with an arithmetic and dispatch oracle on 64 fixed and 60,000 seeded fixtures at 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Time.afterFunc_noChannel",
+      "GoLean.Time.afterFunc_nonpositive"
+    ],
+    "check": "difftest/time/timer-callbacks/check.go",
+    "review_sources": [
+      "difftest/time/timer-callbacks/testdata/callbacks_test.go",
+      "difftest/time/timer-callbacks/testdata/bridge_test.go"
+    ],
+    "control": "difftest/time/timer-callbacks/review/main.go",
+    "review": "coverage/packages/time/AfterFunc.md"
+  },
+  "goFunc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/TimerCallbacks.lean",
+    "model_symbol": "GoLean.Time.goFunc",
+    "claim": "Asserts the dynamic argument is func() before spawning one invocation in its own goroutine. The sequence and delta arguments do not affect dispatch. A nil interface, named function type or other type fails the assertion.",
+    "limits": "Serial synctest with bounded positive fake deadlines and nonnil func() callbacks. Direct dispatch covers nil interface, a defined function type, and a different function signature. Typed-nil func() and callback panics are excluded because their goroutine failures terminate the process. Scheduler interleavings, competing timer work, and runtime timer allocation are outside scope.",
+    "configurations": "Go public AfterFunc and direct same-package goFunc exposure are checked with a callback that can wait for the caller to release it. The harness checks the channel field, exact callback timestamp, stop-before-deadline behavior, no second delivery, and synchronous type assertion panic. Go and Lean are compared with an arithmetic and dispatch oracle on 64 fixed and 60,000 seeded fixtures at 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Time.goFunc_ignoresTimerArgs"
+    ],
+    "check": "difftest/time/timer-callbacks/check.go",
+    "review_sources": [
+      "difftest/time/timer-callbacks/testdata/callbacks_test.go",
+      "difftest/time/timer-callbacks/testdata/bridge_test.go"
+    ],
+    "control": "difftest/time/timer-callbacks/review/main.go",
+    "review": "coverage/packages/time/goFunc.md"
+  },
+  "loadTzinfoFromDirOrZip": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneDispatch.lean",
+    "model_symbol": "GoLean.Time.loadTzinfoFromDirOrZip",
+    "claim": "Dispatches to the ZIP reader if the source has a case-sensitive .zip suffix and is longer than four bytes. Otherwise reads the name alone for an empty source or source slash name for any other source. Returns the selected reader result.",
+    "limits": "Models the selected backend invocation. A nonnil scripted tzdata callback is installed and restored for each sequential case. Android database internals and arbitrary filesystem or ZIP parser behavior are outside scope. The filesystem comparisons cover isolated small files and missing paths. ZIP fixtures cover stored entries, absent entries, a compressed entry and a corrupt archive. The differential is sampled.",
+    "configurations": "Pinned direct same-package bridge and independent request oracle compare 288 fixed and 60,000 sampled rows on darwin/arm64 at seeds 17, 2718 and 65537. Observes distinct file and ZIP contents, error category, callback count and exact tzdata arguments, including partial data and sentinel error identity.",
+    "theorems": [
+      "GoLean.Time.loadTzinfoFromDirOrZip_empty",
+      "GoLean.Time.loadTzinfoFromDirOrZip_bareSuffix"
+    ],
+    "check": "difftest/time/zone-dispatch/check.go",
+    "review_sources": [
+      "difftest/time/zone-dispatch/testdata/dispatch_test.go",
+      "difftest/time/zone-dispatch/testdata/export_test.go"
+    ],
+    "control": "difftest/time/zone-dispatch/review/main.go",
+    "review": "coverage/packages/time/loadTzinfoFromDirOrZip.md"
+  },
+  "loadTzinfo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneDispatch.lean",
+    "model_symbol": "GoLean.Time.loadTzinfo",
+    "claim": "Dispatches to the installed tzdata reader when the source ends in the six case-sensitive bytes tzdata, passing source and name unchanged and returning its exact result. Other sources use directory-or-ZIP dispatch.",
+    "limits": "Models the selected backend invocation. A nonnil scripted tzdata callback is installed and restored for each sequential case. Android database internals and arbitrary filesystem or ZIP parser behavior are outside scope. The filesystem comparisons cover isolated small files and missing paths. ZIP fixtures cover stored entries, absent entries, a compressed entry and a corrupt archive. The differential is sampled.",
+    "configurations": "Pinned direct same-package bridge and independent request oracle compare 288 fixed and 60,000 sampled rows on darwin/arm64 at seeds 17, 2718 and 65537. Observes distinct file and ZIP contents, error category, callback count and exact tzdata arguments, including partial data and sentinel error identity.",
+    "theorems": [
+      "GoLean.Time.loadTzinfo_bareSuffix",
+      "GoLean.Time.loadTzinfo_short"
+    ],
+    "check": "difftest/time/zone-dispatch/check.go",
+    "review_sources": [
+      "difftest/time/zone-dispatch/testdata/dispatch_test.go",
+      "difftest/time/zone-dispatch/testdata/export_test.go"
+    ],
+    "control": "difftest/time/zone-dispatch/review/main.go",
+    "review": "coverage/packages/time/loadTzinfo.md"
+  },
+  "open": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneFiles.lean",
+    "model_symbol": "GoLean.Time.openZoneFile",
+    "claim": "Opens the named regular file read-only at offset zero, or returns a zero descriptor with the open error.",
+    "limits": "Checks fresh descriptors by seeking and proving a write fails with EBADF. Missing path error is syscall.ENOENT. Descriptor identity is represented by a live cursor. The differential is sampled.",
+    "configurations": "Pinned native Unix time source on darwin/arm64. The shared Go and Lean check invokes each private declaration directly through a same-package bridge and compares 1,363 boundary and 60,000 sampled rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.openZoneFile_absent"
+    ],
+    "check": "difftest/time/zone-files/check.go",
+    "review_sources": [
+      "difftest/time/zone-files/testdata/files_test.go",
+      "difftest/time/zone-files/testdata/export_test.go"
+    ],
+    "control": "difftest/time/zone-files/review/main.go",
+    "review": "coverage/packages/time/open.md"
+  },
+  "read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneFiles.lean",
+    "model_symbol": "GoLean.Time.readZoneFile",
+    "claim": "Reads up to the requested buffer size from the current regular-file position, advances by the returned count and preserves untouched buffer bytes. Invalid descriptors return EBADF.",
+    "limits": "Direct syscall wrapper comparison on regular files and EBADF. Pinned native tests compare actual bytes and cursor. The error-path count and device or asynchronous I/O are outside scope. The differential is sampled.",
+    "configurations": "Pinned native Unix time source on darwin/arm64. The shared Go and Lean check invokes each private declaration directly through a same-package bridge and compares 1,363 boundary and 60,000 sampled rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.readZoneFile_afterEnd"
+    ],
+    "check": "difftest/time/zone-files/check.go",
+    "review_sources": [
+      "difftest/time/zone-files/testdata/files_test.go",
+      "difftest/time/zone-files/testdata/export_test.go"
+    ],
+    "control": "difftest/time/zone-files/review/main.go",
+    "review": "coverage/packages/time/read.md"
+  },
+  "closefd": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneFiles.lean",
+    "model_symbol": "GoLean.Time.closeZoneFile",
+    "claim": "Closes an open file descriptor and returns no result. It can also be called on an invalid descriptor without surfacing the syscall error.",
+    "limits": "The prior descriptor is checked by attempting a seek immediately after closure, in a serial harness without concurrent fixture opens. The differential is sampled.",
+    "configurations": "Pinned native Unix time source on darwin/arm64. The shared Go and Lean check invokes each private declaration directly through a same-package bridge and compares 1,363 boundary and 60,000 sampled rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.closeZoneFile_discards"
+    ],
+    "check": "difftest/time/zone-files/check.go",
+    "review_sources": [
+      "difftest/time/zone-files/testdata/files_test.go",
+      "difftest/time/zone-files/testdata/export_test.go"
+    ],
+    "control": "difftest/time/zone-files/review/main.go",
+    "review": "coverage/packages/time/closefd.md"
+  },
+  "preadn": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneFiles.lean",
+    "model_symbol": "GoLean.Time.preadn",
+    "claim": "Seeks relative to end for negative offsets and relative to start otherwise, then fills the destination or returns a seek error or short-read error. Preserves the copied prefix and final cursor on a short read.",
+    "limits": "Comparison uses regular files, empty and bounded request buffers, and seeks before start, at either endpoint, or after end. Also covers invalid descriptors and checks exact copied data and buffer suffix. No concurrent or device I/O. The differential is sampled.",
+    "configurations": "Pinned native Unix time source on darwin/arm64. The shared Go and Lean check invokes each private declaration directly through a same-package bridge and compares 1,363 boundary and 60,000 sampled rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.preadn_seekEnd"
+    ],
+    "check": "difftest/time/zone-files/check.go",
+    "review_sources": [
+      "difftest/time/zone-files/testdata/files_test.go",
+      "difftest/time/zone-files/testdata/export_test.go"
+    ],
+    "control": "difftest/time/zone-files/review/main.go",
+    "review": "coverage/packages/time/preadn.md"
+  },
+  "readFile": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneFiles.lean",
+    "model_symbol": "GoLean.Time.readFile",
+    "claim": "Returns all bytes of a readable regular file through the ten MiB limit, returns nil for empty files and erroring opens, and rejects oversized files with the file-size error containing the supplied file name.",
+    "limits": "Comparison uses isolated deterministic regular files and missing paths. Checks nil versus nonnil output, exact bytes, error identity and payload at the limit. Device or asynchronously failing readers are outside scope. The differential is sampled.",
+    "configurations": "Pinned native Unix time source on darwin/arm64. The shared Go and Lean check invokes each private declaration directly through a same-package bridge and compares 1,363 boundary and 60,000 sampled rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.readFile_limit"
+    ],
+    "check": "difftest/time/zone-files/check.go",
+    "review_sources": [
+      "difftest/time/zone-files/testdata/files_test.go",
+      "difftest/time/zone-files/testdata/export_test.go"
+    ],
+    "control": "difftest/time/zone-files/review/main.go",
+    "review": "coverage/packages/time/readFile.md"
+  },
+  "LoadLocation": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneLoader.lean",
+    "model_symbol": "GoLean.Time.loadLocationPublic",
+    "claim": "Returns the exact UTC and Local singleton results for reserved names, rejects traversal spellings, and tries the environment source before fallback. A fallback success overrides an environment I/O error. A failed environment parse leaves fallback errors in control.",
+    "limits": "Serial isolated native process, reset environment cache per case. Direct calls cover first-load environment precedence with controlled directory sources and embedded callback. Cache behavior across calls, platform local initialization, and arbitrary TZif parsing are outside scope. The differential is sampled.",
+    "configurations": "Pinned Go source on darwin/arm64. The shared Go and Lean check invokes each private declaration directly through a same-package bridge and compares 1,290 boundary and 60,000 sampled rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.loadLocationPublic_empty",
+      "GoLean.Time.loadLocationPublic_badEnvironmentData"
+    ],
+    "check": "difftest/time/zone-loader/check.go",
+    "review_sources": [
+      "difftest/time/zone-loader/testdata/loader_test.go",
+      "difftest/time/zone-loader/testdata/export_test.go"
+    ],
+    "control": "difftest/time/zone-loader/review/main.go",
+    "review": "coverage/packages/time/LoadLocation.md"
+  },
+  "loadLocation": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneLoader.lean",
+    "model_symbol": "GoLean.Time.loadLocation",
+    "claim": "Returns the first parsed zone from the ordered source list, embedded callback, then shipped source. If all fail, returns the first non-ENOENT failure or the named unknown-zone error.",
+    "limits": "Direct same-package call with two controlled directory sources, embedded callback, and the pinned toolchain archive. Zone parsing is treated as a source outcome. The harness distinguishes success using location name and exact offset, and matches specified error identities and unknown-zone text. The differential is sampled.",
+    "configurations": "Pinned Go source on darwin/arm64. The shared Go and Lean check invokes each private declaration directly through a same-package bridge and compares 1,290 boundary and 60,000 sampled rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.loadLocation_firstSuccess",
+      "GoLean.Time.loadLocation_firstNonMissing"
+    ],
+    "check": "difftest/time/zone-loader/check.go",
+    "review_sources": [
+      "difftest/time/zone-loader/testdata/loader_test.go",
+      "difftest/time/zone-loader/testdata/export_test.go"
+    ],
+    "control": "difftest/time/zone-loader/review/main.go",
+    "review": "coverage/packages/time/loadLocation-internal.md"
+  },
+  "registerLoadFromEmbeddedTZData": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneLoader.lean",
+    "model_symbol": "GoLean.Time.registerLoadFromEmbeddedTZData",
+    "claim": "Overwrites the previous embedded callback with the supplied callback, including nil.",
+    "limits": "Serial direct same-package call; prior callback and incoming callback have independent effects. The harness observes the supplied name, exact returned string and sentinel error, then restores preexisting global state. The differential is sampled.",
+    "configurations": "Pinned Go source on darwin/arm64. The shared Go and Lean check invokes each private declaration directly through a same-package bridge and compares 1,290 boundary and 60,000 sampled rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.registerLoadFromEmbeddedTZData_overwrites"
+    ],
+    "check": "difftest/time/zone-loader/check.go",
+    "review_sources": [
+      "difftest/time/zone-loader/testdata/loader_test.go",
+      "difftest/time/zone-loader/testdata/export_test.go"
+    ],
+    "control": "difftest/time/zone-loader/review/main.go",
+    "review": "coverage/packages/time/registerLoadFromEmbeddedTZData.md"
+  },
+  "syncTimer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/RuntimeTimers.lean",
+    "model_symbol": "GoLean.Time.syncTimer",
+    "claim": "Returns the runtime pointer for the supplied channel, preserving nil and nonnil channel identity.",
+    "limits": "Direct same-package call with nil, unbuffered and buffered channels. The Go fixture compares pointer identity via reflect and distinguishes separately allocated channels; it does not dereference the pointer. The differential is sampled.",
+    "configurations": "Pinned Go source on darwin/arm64. The shared Go and Lean check invokes each private declaration directly through a same-package bridge and compares 432 boundary and 60,000 sampled rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.syncTimer_nil",
+      "GoLean.Time.syncTimer_keepsIdentity"
+    ],
+    "check": "difftest/time/runtime-timers/check.go",
+    "review_sources": [
+      "difftest/time/runtime-timers/testdata/timers_test.go",
+      "difftest/time/runtime-timers/testdata/export_test.go"
+    ],
+    "control": "difftest/time/runtime-timers/review/main.go",
+    "review": "coverage/packages/time/syncTimer.md"
+  },
+  "newTimer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/RuntimeTimers.lean",
+    "model_symbol": "GoLean.Time.newRuntimeTimer",
+    "claim": "Creates an initialized timer for a channel-free callback with the supplied argument, absolute deadline, and period. One-shot timers run once and periodic timers repeat at the specified interval.",
+    "limits": "Direct time runtime linkname call inside a serial synctest bubble. Positive delays are bounded and period is zero or at least two nanoseconds. Checks initialized shape, nil C, exact first two scheduled offsets for periodic timers, callback argument identity, sequence and delay. Channel-backed timers, invalid runtime inputs and concurrent changes are outside scope. The differential is sampled.",
+    "configurations": "Pinned Go source on darwin/arm64. The shared Go and Lean check invokes each private declaration directly through a same-package bridge and compares 432 boundary and 60,000 sampled rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.newRuntimeTimer_periodic"
+    ],
+    "check": "difftest/time/runtime-timers/check.go",
+    "review_sources": [
+      "difftest/time/runtime-timers/testdata/timers_test.go",
+      "difftest/time/runtime-timers/testdata/export_test.go"
+    ],
+    "control": "difftest/time/runtime-timers/review/main.go",
+    "review": "coverage/packages/time/newTimer-internal.md"
+  },
+  "stopTimer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/RuntimeTimers.lean",
+    "model_symbol": "GoLean.Time.stopRuntimeTimer",
+    "claim": "Reports true when stopping the active callback timer, false after expiration or an earlier stop, and prevents later callback delivery.",
+    "limits": "Direct time runtime linkname call on a serial initialized one-shot callback timer inside the same synctest bubble. Checks the return from the first and second stop and absence of later callbacks. Concurrent or channel-backed timers are outside scope. The differential is sampled.",
+    "configurations": "Pinned Go source on darwin/arm64. The shared Go and Lean check invokes each private declaration directly through a same-package bridge and compares 432 boundary and 60,000 sampled rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.stopRuntimeTimer_expired",
+      "GoLean.Time.stopRuntimeTimer_active"
+    ],
+    "check": "difftest/time/runtime-timers/check.go",
+    "review_sources": [
+      "difftest/time/runtime-timers/testdata/timers_test.go",
+      "difftest/time/runtime-timers/testdata/export_test.go"
+    ],
+    "control": "difftest/time/runtime-timers/review/main.go",
+    "review": "coverage/packages/time/stopTimer.md"
+  },
+  "resetTimer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/RuntimeTimers.lean",
+    "model_symbol": "GoLean.Time.resetRuntimeTimer",
+    "claim": "Replaces the deadline and period while preserving the callback and its argument. Reports whether the callback timer was active immediately before reset.",
+    "limits": "Direct time runtime linkname call on a serial one-shot callback timer inside the same synctest bubble, in active, expired or stopped state. The replacement is one-shot or periodic. The fixture checks exact schedule, arguments and absence of callbacks from the old schedule within the observation window. Concurrent or channel-backed timers are outside scope. The differential is sampled.",
+    "configurations": "Pinned Go source on darwin/arm64. The shared Go and Lean check invokes each private declaration directly through a same-package bridge and compares 432 boundary and 60,000 sampled rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.resetRuntimeTimer_stopped"
+    ],
+    "check": "difftest/time/runtime-timers/check.go",
+    "review_sources": [
+      "difftest/time/runtime-timers/testdata/timers_test.go",
+      "difftest/time/runtime-timers/testdata/export_test.go"
+    ],
+    "control": "difftest/time/runtime-timers/review/main.go",
+    "review": "coverage/packages/time/resetTimer.md"
+  },
+  "initLocal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/InitLocal.lean",
+    "model_symbol": "GoLean.Time.initLocal",
+    "claim": "Initializes the local zone from an unset TZ, an absolute TZ path, or a relative zone name. Strips one colon prefix, labels /etc/localtime and successful unset defaults Local, and otherwise sets the fallback name UTC without replacing existing offset state.",
+    "limits": "Serial isolated native Unix process on the time zoneinfo_unix source profile. Fixtures check exact resulting name and epoch offset using controlled relative and absolute files, malformed and missing files, the shipped zone database, and the host /etc/localtime when readable. Backend parsing/cache and concurrent local initialization are outside scope. The differential is sampled.",
+    "configurations": "Pinned Go source on darwin/arm64. The shared Go and Lean check invokes the private declaration directly through a same-package bridge and compares 57 boundary and 60,000 sampled rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.initLocal_unset",
+      "GoLean.Time.initLocal_empty",
+      "GoLean.Time.initLocal_colonLocaltime"
+    ],
+    "check": "difftest/time/init-local/check.go",
+    "review_sources": [
+      "difftest/time/init-local/testdata/local_test.go",
+      "difftest/time/init-local/testdata/export_test.go",
+      "difftest/time/init-local/testdata/review_test.go"
+    ],
+    "control": "difftest/time/init-local/review/main.go",
+    "review": "coverage/packages/time/initLocal.md"
+  },
+  "loadTzinfoFromZip": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/ZoneZip.lean",
+    "model_symbol": "GoLean.Time.loadTzinfoFromZip",
+    "claim": "Reads the end record at the exact final 22 bytes, scans its central records in order, then checks the matching entry and its local header. Returns the exact stored bytes using the local extra length, or the not-found, corrupt archive, or unsupported compression error.",
+    "limits": "Direct pinned call with a missing path or regular bounded-size file. Covers two structurally bounded directory entries, exact byte names, duplicate first-match behavior, local extra fields, and individual read, signature, method and name failures. In-scope directory record lengths fit the directory slice. Partial central records with out-of-bounds lengths and platform-specific filesystem failures are outside scope. The differential is sampled.",
+    "configurations": "Pinned Go source on darwin/arm64. The shared Go and Lean check invokes the private declaration directly through a same-package bridge and compares 410 boundary and 60,000 sampled rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.loadTzinfoFromZip_missing",
+      "GoLean.Time.loadTzinfoFromZip_short"
+    ],
+    "check": "difftest/time/zone-zip/check.go",
+    "review_sources": [
+      "difftest/time/zone-zip/testdata/zip_test.go",
+      "difftest/time/zone-zip/testdata/export_test.go"
+    ],
+    "control": "difftest/time/zone-zip/review/main.go",
+    "review": "coverage/packages/time/loadTzinfoFromZip.md"
+  },
+  "LoadLocationFromTZData": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/TZif.lean",
+    "model_symbol": "GoLean.Time.loadLocationFromTZData",
+    "claim": "Parses TZif versions 1, 2 and 3, including the second sections and signed transition times, and rejects malformed headers, sections and indices. Preserves the projected zone, transition and extension fields, supplies the zero-transition default and initializes the current-time cache with POSIX extension handling.",
+    "limits": "Pinned darwin/arm64 bounded byte fixtures and synthetic UTC clock. The parser assumes count arithmetic and allocations fit native positive-width sizes. The differential compares exact malformed error identity, names, signed offsets, DST, UTC and standard flags, transition times, remainder text, cache range, and reuse or synthesis of the cache zone. AIX zone-name overrides, unbounded allocation and native integer overflow are outside scope. The differential is sampled.",
+    "configurations": "Pinned Go source on darwin/arm64. The shared Go and Lean check invokes the declaration directly through a same-package bridge and compares 12,942 boundary and 60,000 sampled rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.loadLocationFromTZData_short"
+    ],
+    "check": "difftest/time/tzif/check.go",
+    "review_sources": [
+      "difftest/time/tzif/testdata/tzif_test.go",
+      "difftest/time/tzif/testdata/export_test.go",
+      "lean/GoLean/Time/TZRules.lean"
+    ],
+    "control": "difftest/time/tzif/review/main.go",
+    "review": "coverage/packages/time/LoadLocationFromTZData.md"
+  },
+  "now": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/NativeClock.lean",
+    "model_symbol": "GoLean.Time.now",
+    "claim": "Uses the real wall and monotonic clock lanes, including inside a synctest bubble whose public clock is fake.",
+    "limits": "Pinned native Unix clock projection on darwin/arm64. Tests normalized nanoseconds and nondecreasing monotonic readings, brackets wall nanoseconds with syscall.Gettimeofday, and compares the monotonic lane in the bubble to the real runtimeNano window outside it. The model takes host clock values as input. Assembly internals, wall adjustments and non-native profiles are outside scope. The differential is sampled.",
+    "configurations": "Pinned Go source on darwin/arm64. The shared Go and Lean check invokes the declaration directly through a same-package bridge and compares 22 boundary and 60,000 sampled rows across both declarations using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.now_keepsRealClock"
+    ],
+    "check": "difftest/time/native-clock/check.go",
+    "review_sources": [
+      "difftest/time/native-clock/testdata/clock_test.go",
+      "difftest/time/native-clock/testdata/export_test.go"
+    ],
+    "control": "difftest/time/native-clock/review/main.go",
+    "review": "coverage/packages/time/now-legacy.md"
+  },
+  "interrupt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Time/NativeClock.lean",
+    "model_symbol": "GoLean.Time.interrupt",
+    "claim": "Requests SIGCHLD for the calling native Unix process.",
+    "limits": "Direct same-package call in an isolated test process. A Go signal receiver observes one SIGCHLD per serial call before proceeding. The model has a separate WASI no-signal branch that is not exercised by native verification. OS signal coalescing under concurrency is outside scope. The differential is sampled.",
+    "configurations": "Pinned Go source on darwin/arm64. The shared Go and Lean check invokes the declaration directly through a same-package bridge and compares 22 boundary and 60,000 sampled rows across both declarations using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Time.interrupt_unix"
+    ],
+    "check": "difftest/time/native-clock/check.go",
+    "review_sources": [
+      "difftest/time/native-clock/testdata/clock_test.go",
+      "difftest/time/native-clock/testdata/export_test.go"
+    ],
+    "control": "difftest/time/native-clock/review/main.go",
+    "review": "coverage/packages/time/interrupt.md"
   }
 }

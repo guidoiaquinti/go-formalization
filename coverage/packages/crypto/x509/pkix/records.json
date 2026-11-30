@@ -1,0 +1,17 @@
+{
+  "oidInAttributeTypeAndValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/X509/Pkix/OIDMembership.lean",
+    "model_symbol": "GoLean.Crypto.X509.Pkix.oidInAttributeTypeAndValue",
+    "claim": "Returns true exactly when an attribute Type has the same length and ordered signed integer arcs as the query OID. Attribute values are ignored, and nil and empty OIDs compare equal.",
+    "limits": "Models attributes by their Type and Go int arcs by Lean Int. The theorem covers all finite lists in this projection. Equality uses the existing length-first slices.Equal model. ASN.1 validity, representation and surrounding name construction are outside scope.",
+    "configurations": "Pinned Go 1.27.0 on darwin/arm64, direct calls through a same-package test overlay, compiled Lean and an independent decimal OID key oracle. 592 exhaustive cases for binary arcs and query, type and attribute-list lengths up to two, with nil and empty slices; seven boundary cases; and 20,000 cases each at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.X509.Pkix.oidInAttributeTypeAndValue_iff_mem"
+    ],
+    "check": "difftest/crypto/x509/pkix/oid-membership/check.go",
+    "review_sources": [
+      "difftest/crypto/x509/pkix/oid-membership/testdata/oid_test.go"
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "Hash.HashFunc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/HashMetadata.lean",
+    "model_symbol": "GoLean.Crypto.hashFunc",
+    "claim": "Returns the exact unsigned receiver identifier through crypto.SignerOpts, including undefined identifiers.",
+    "limits": "Uses the native uint width on Go. The comparison exhausts known identifiers and samples undefined identifiers. Hash implementation and registration are outside scope.",
+    "configurations": "Direct pinned crypto methods and compiled Lean at the native word width. 60,028 rows including 28 boundaries and 20,000 identifiers per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Crypto.hashFunc_identity"
+    ],
+    "check": "difftest/crypto/hash-metadata/check.go"
+  },
+  "Hash.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/HashMetadata.lean",
+    "model_symbol": "GoLean.Crypto.hashSize",
+    "claim": "Returns the defined digest byte length for each known identifier, including MLDSAMu. Other identifiers trigger the exact unknown-hash panic.",
+    "limits": "Uses the native uint width on Go. The comparison exhausts known identifiers and samples undefined identifiers. Hash implementation and registration are outside scope.",
+    "configurations": "Direct pinned crypto methods and compiled Lean at the native word width. 60,028 rows including 28 boundaries and 20,000 identifiers per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Crypto.hashSize_unknown",
+      "GoLean.Crypto.hashSize_mldsaMu"
+    ],
+    "check": "difftest/crypto/hash-metadata/check.go"
+  },
+  "Hash.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/HashRegistry.lean",
+    "model_symbol": "GoLean.Crypto.HashRegistry.hashString",
+    "claim": "Returns the pinned name for known identifiers. For unknown identifiers formats the native signed interpretation in decimal.",
+    "limits": "Uses the native uint width and models the selected registry slot under sequential access. Represents callbacks by return identity, nil, or panic, with an invocation indicator. Concurrent registration and digest computation are outside scope.",
+    "configurations": "Direct native Go calls, compiled Lean, and a fixture map and registry-transition oracle. 60,328 inputs including 328 boundaries and 20,000 per seed 17, 2718, and 65537, plus first-use behavior for an unlinked MD4 slot.",
+    "theorems": [
+      "GoLean.Crypto.HashRegistry.hashString_unknown"
+    ],
+    "check": "difftest/crypto/hash-registry/check.go"
+  },
+  "Hash.Available": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/HashRegistry.lean",
+    "model_symbol": "GoLean.Crypto.HashRegistry.available",
+    "claim": "Reports whether the selected in-range registry slot has a nonnil constructor.",
+    "limits": "Uses the native uint width and models the selected registry slot under sequential access. Represents callbacks by return identity, nil, or panic, with an invocation indicator. Concurrent registration and digest computation are outside scope.",
+    "configurations": "Direct native Go calls, compiled Lean, and a fixture map and registry-transition oracle. 60,328 inputs including 328 boundaries and 20,000 per seed 17, 2718, and 65537, plus first-use behavior for an unlinked MD4 slot.",
+    "theorems": [
+      "GoLean.Crypto.HashRegistry.available_unregistered",
+      "GoLean.Crypto.HashRegistry.available_registered"
+    ],
+    "check": "difftest/crypto/hash-registry/check.go"
+  },
+  "Hash.New": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/HashRegistry.lean",
+    "model_symbol": "GoLean.Crypto.HashRegistry.newHash",
+    "claim": "Invokes the registered constructor once, preserves its result including nil, and propagates its panic. An unavailable identifier panics with its formatted hash name.",
+    "limits": "Uses the native uint width and models the selected registry slot under sequential access. Represents callbacks by return identity, nil, or panic, with an invocation indicator. Concurrent registration and digest computation are outside scope.",
+    "configurations": "Direct native Go calls, compiled Lean, and a fixture map and registry-transition oracle. 60,328 inputs including 328 boundaries and 20,000 per seed 17, 2718, and 65537, plus first-use behavior for an unlinked MD4 slot.",
+    "theorems": [
+      "GoLean.Crypto.HashRegistry.newHash_nilResult",
+      "GoLean.Crypto.HashRegistry.newHash_propagatesPanic"
+    ],
+    "check": "difftest/crypto/hash-registry/check.go"
+  },
+  "RegisterHash": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/HashRegistry.lean",
+    "model_symbol": "GoLean.Crypto.HashRegistry.registerHash",
+    "claim": "Replaces the selected constructor, including unregistering with nil. Rejects out-of-range IDs and MLDSAMu with distinct panic strings and does not call the constructor.",
+    "limits": "Uses the native uint width and models the selected registry slot under sequential access. Represents callbacks by return identity, nil, or panic, with an invocation indicator. Concurrent registration and digest computation are outside scope.",
+    "configurations": "Direct native Go calls, compiled Lean, and a fixture map and registry-transition oracle. 60,328 inputs including 328 boundaries and 20,000 per seed 17, 2718, and 65537, plus first-use behavior for an unlinked MD4 slot.",
+    "theorems": [
+      "GoLean.Crypto.HashRegistry.registerHash_replace",
+      "GoLean.Crypto.HashRegistry.registerHash_reserved"
+    ],
+    "check": "difftest/crypto/hash-registry/check.go"
+  },
+  "SignMessage": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/SignMessage.lean",
+    "model_symbol": "GoLean.Crypto.SignMessage.signMessage",
+    "claim": "Dispatches directly to MessageSigner when implemented. The fallback uses the options hash, rejects unavailable hashes, ignores a returned Write error, and preserves the signing outcome and callback effects in order.",
+    "limits": "Uses simulated signers, readers, hashers and options. Tests callback effects, returned errors, and propagated panics. Digest algorithms, signature generation, arbitrary callback implementations, and typed-nil signers or options are outside scope.",
+    "configurations": "Direct Go SignMessage call and private formatter via same-package overlay, compiled Lean, and a callback-trace or prefix oracle. 60,129 rows including 129 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Crypto.SignMessage.signMessage_direct_shortCircuit",
+      "GoLean.Crypto.SignMessage.signMessage_writeErrorContinues"
+    ],
+    "check": "difftest/crypto/sign-message/check.go"
+  },
+  "hashUnavailableError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/SignMessage.lean",
+    "model_symbol": "GoLean.Crypto.SignMessage.hashUnavailableError",
+    "claim": "Prefixes the selected hash label with the unavailable-hash message. Unknown identifiers include the native signed decimal interpretation.",
+    "limits": "Formats identifiers at native uint width. Checks every known hash label and samples unknown identifiers. The hash labels reuse the registered Hash.String model.",
+    "configurations": "Direct Go SignMessage call and private formatter via same-package overlay, compiled Lean, and a callback-trace or prefix oracle. 60,129 rows including 129 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Crypto.SignMessage.hashUnavailableError_unknown"
+    ],
+    "check": "difftest/crypto/sign-message/check.go"
+  }
+}

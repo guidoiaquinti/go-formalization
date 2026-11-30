@@ -2,7 +2,57 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `532df4ba9c0cc7f014b1d12379aafb52edf04889698f496b9edc51a96c1e8665`
+Evidence SHA-256: `9ca82ff6777dbd7732ad6c75ca9b7278ce7e1476566060e8cac508e0a6ce3390`
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `f0948f7c0d1d103c9fd8b4cda6ea842cdf810c9028ccb80d64d66585800e45b7`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `39bca9d0a3d50843eac8a1146bc6b9b605ebe8c6d0839fc6c422751b5de51a8b`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `2b9640416a8ba2ba8c56f89310539152abf5c07eaaf9aec534a623d7fe202b53`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `2363e75139d0930c92014a85d016d1ed4e824ca2aceba43d87f5f65d12a74a87`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `761c310532625419eed705cb9d4e4aaf929d10403c8a0e419a2ad49387f6ff02`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `65f4cbf690563a00e25b3a514a0e3580f03e478655c81ab73aaf84b3783d3b60`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `927f07cb04ca17751e934d94dfeabac426d1944716db533e3970e08a269d9151`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `a2f51c8d44af55ec8dc9b05e801cf5d334c0dd87a0478bfe92f336d51727936e`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `6b4fe2978e2f7d0fa53db8252805ebf9454984c150f70662ecb8180afab46bf7`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `6b45c50f5208783486a8bac2f1af765905e6a8963e5d478789769c63a581a2f1`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `00385852de7bf8e616d117870c0fac02120feca68c3103668a079be7cb4372f4`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `c1f782841a99124b4ede566f4fece6d4d804817e373e31674c1a12fc2883dc36`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `5e6512da6fb63c46dc70cc8a3e43c2a07242505a72028938edc99bb752b8bd5d`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `a143a13e35f559b74b64cdc491472622956144f9e069a44d430fe8c7d2e864db`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `86fedaacbb6ba98fa354f71b577b90dd7ce8312f805a24a02b24bd5482c37c86`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `c39ccdd8a1fa6d5cb15c0ed98b6b6a2d0e7982dd4ccd815ed276e7738cb7676a`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `ddf7c7ec218d7d674b330d025c21bf97e9943753a93fa892f51e9c4ba8c9b643`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `f43f875c1228d4b706c6eafd7e3d9f0c65719b254edb25d182a9be75e4869e56`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `585e8f69561fc156dab222fb6c78e9710d103eb05daa69f3b3005a9f1f76d0a2`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `b4c9c8b4d21ce2afeed08504ea68a0d4f0ae092f99b3ba2c1940c2e8af62a13e`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `526ede7bfd218755027f9cb1d3be2ff4d26f51123aea67994a3c5f5df10d9398`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `a3728f0c87be66c8f8b21537c2e655dc81913e4a3385707128e36c27b10877c8`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `619bed05ede816c62073ce57253581f5471b80f707c086b28baca8853ca353ba`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `bde09f9ce2f777c116e6a9937006078857718f09455bcc4c70432fe93cfd1f93`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `532df4ba9c0cc7f014b1d12379aafb52edf04889698f496b9edc51a96c1e8665`.
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `710b4f32c90aa319cb36f39477eb96b3708f299d7dbf46c76bd37b0e3a869208`.
 
@@ -211,3 +261,11 @@ The pinned method clears the identity pointer before clearing the buffer slice. 
 The Go differential checks the resulting length, capacity and byte contents, the nil receiver panic, successful reuse, and preservation of a string returned before reset. Go and Lean agreed on 261 boundary cases and 60,000 samples on Go 1.27.0 darwin/arm64, using seeds 17, 2718 and 65537. [Go comparison](../../../difftest/strings/builder-reset/check.go)
 
 The independent control reads both private fields via reflection on a zero, grown, and previously written builder. All three matched the cleared state and allowed reuse. An omitted identity assignment and a reslice retaining the old capacity each failed two fixtures. Run `go run coverage/packages/strings/controls/BuilderReset/main.go`. [Reviewer control](controls/BuilderReset/main.go)
+
+## Independent re-review on 2026-11-28
+
+Compared the source, Lean theorem, and differential oracle. Go clears both the identity and the buffer, allowing reuse while preserving earlier strings. Retaining identity or capacity each disagreed with two of three controls. Go 1.27.0 darwin/arm64 and Lean 4.35.0 agreed on 261 boundary cases and 60,000 samples across seeds 17, 2718 and 65537.
+
+Previous evidence fingerprint `781eedb1913e9676d694a40b82d1b60eda9861eccc0188a812f6e6c7a1d8bf4f`.
+
+Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.

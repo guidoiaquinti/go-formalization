@@ -1,0 +1,105 @@
+{
+  "Bools.JSONOptions": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Flags.lean",
+    "model_symbol": "GoLean.Encoding.Json.boolsJSONOptions",
+    "claim": "The option marker accepts its encoded flag word and the internal marker argument and completes without producing a result.",
+    "limits": "The marker has no observable result or callback. The finite comparison is sampled across 64-bit words.",
+    "configurations": "Pinned same-package Go test overlay under the default Go 1.27.0 JSON v2 build configuration. Compares 32,768 boundary combinations and 60,000 samples per declaration at seeds 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.boolsJSONOptions_unit"
+    ],
+    "check": "difftest/encoding/json/internal/jsonflags/flags/check.go",
+    "control": "difftest/encoding/json/internal/jsonflags/flags/review/main.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonflags/flags/testdata/flags_test.go",
+      "difftest/encoding/json/internal/jsonflags/flags/review/testdata/marker_test.go"
+    ],
+    "review": "coverage/packages/encoding/json/internal/jsonflags/Bools.JSONOptions.md"
+  },
+  "Flags.Join": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Flags.lean",
+    "model_symbol": "GoLean.Encoding.Json.flagsJoin",
+    "claim": "ORs source presence into destination presence, clears covered destination values, then ORs the source value word.",
+    "limits": "Nonnil receivers. The comparison includes invariant-preserving flags and raw exported field words, including reserved bit zero. The finite comparison is sampled across 64-bit words.",
+    "configurations": "Pinned same-package Go test overlay under the default Go 1.27.0 JSON v2 build configuration. Compares 32,768 boundary combinations and 60,000 samples per declaration at seeds 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.flagsJoin_falseOverrides"
+    ],
+    "check": "difftest/encoding/json/internal/jsonflags/flags/check.go",
+    "control": "difftest/encoding/json/internal/jsonflags/flags/review/main.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonflags/flags/testdata/flags_test.go"
+    ],
+    "review": "coverage/packages/encoding/json/internal/jsonflags/Flags.Join.md"
+  },
+  "Flags.Set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Flags.lean",
+    "model_symbol": "GoLean.Encoding.Json.flagsSet",
+    "claim": "Sets the presence of all flags encoded above bit zero and replaces their values using the encoded truth bit.",
+    "limits": "Nonnil receivers. The comparison includes invariant-preserving flags and raw exported field words, including reserved bit zero. The finite comparison is sampled across 64-bit words.",
+    "configurations": "Pinned same-package Go test overlay under the default Go 1.27.0 JSON v2 build configuration. Compares 32,768 boundary combinations and 60,000 samples per declaration at seeds 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.flagsSet_multiple"
+    ],
+    "check": "difftest/encoding/json/internal/jsonflags/flags/check.go",
+    "control": "difftest/encoding/json/internal/jsonflags/flags/review/main.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonflags/flags/testdata/flags_test.go"
+    ],
+    "review": "coverage/packages/encoding/json/internal/jsonflags/Flags.Set.md"
+  },
+  "Flags.Get": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Flags.lean",
+    "model_symbol": "GoLean.Encoding.Json.flagsGet",
+    "claim": "Reports whether any requested mask bit intersects the stored values.",
+    "limits": "Nonnil receivers. The comparison includes invariant-preserving flags and raw exported field words, including reserved bit zero. The finite comparison is sampled across 64-bit words.",
+    "configurations": "Pinned same-package Go test overlay under the default Go 1.27.0 JSON v2 build configuration. Compares 32,768 boundary combinations and 60,000 samples per declaration at seeds 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.flagsGet_any"
+    ],
+    "check": "difftest/encoding/json/internal/jsonflags/flags/check.go",
+    "control": "difftest/encoding/json/internal/jsonflags/flags/review/main.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonflags/flags/testdata/flags_test.go"
+    ],
+    "review": "coverage/packages/encoding/json/internal/jsonflags/Flags.Get.md"
+  },
+  "Flags.Has": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Flags.lean",
+    "model_symbol": "GoLean.Encoding.Json.flagsHas",
+    "claim": "Reports whether any requested mask bit intersects the stored presence.",
+    "limits": "Nonnil receivers. The comparison includes invariant-preserving flags and raw exported field words, including reserved bit zero. The finite comparison is sampled across 64-bit words.",
+    "configurations": "Pinned same-package Go test overlay under the default Go 1.27.0 JSON v2 build configuration. Compares 32,768 boundary combinations and 60,000 samples per declaration at seeds 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.flagsHas_falsePresent"
+    ],
+    "check": "difftest/encoding/json/internal/jsonflags/flags/check.go",
+    "control": "difftest/encoding/json/internal/jsonflags/flags/review/main.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonflags/flags/testdata/flags_test.go"
+    ],
+    "review": "coverage/packages/encoding/json/internal/jsonflags/Flags.Has.md"
+  },
+  "Flags.Clear": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Flags.lean",
+    "model_symbol": "GoLean.Encoding.Json.flagsClear",
+    "claim": "Clears every requested bit from both stored words.",
+    "limits": "Nonnil receivers. The comparison includes invariant-preserving flags and raw exported field words, including reserved bit zero. The finite comparison is sampled across 64-bit words.",
+    "configurations": "Pinned same-package Go test overlay under the default Go 1.27.0 JSON v2 build configuration. Compares 32,768 boundary combinations and 60,000 samples per declaration at seeds 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.flagsClear_fields"
+    ],
+    "check": "difftest/encoding/json/internal/jsonflags/flags/check.go",
+    "control": "difftest/encoding/json/internal/jsonflags/flags/review/main.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonflags/flags/testdata/flags_test.go"
+    ],
+    "review": "coverage/packages/encoding/json/internal/jsonflags/Flags.Clear.md"
+  }
+}

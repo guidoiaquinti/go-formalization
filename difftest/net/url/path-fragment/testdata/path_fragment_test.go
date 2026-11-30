@@ -31,7 +31,7 @@ func TestGoLeanPathFragment(t *testing.T) {
 			if i == 0 {
 				t.Fatal("missing path and fragment fixtures")
 			}
-			t.Logf("all five pinned URL field declarations matched %d rows", i)
+			t.Logf("all six pinned URL field declarations matched %d rows", i)
 			return
 		} else if err != nil {
 			t.Fatal(err)
@@ -61,21 +61,27 @@ func TestGoLeanPathFragment(t *testing.T) {
 		}
 		ep := unchanged(p, (*url.URL).EscapedPath)
 		ef := unchanged(f, (*url.URL).EscapedFragment)
-		sp := nativeNoNil(func() string {
-			var before url.URL
-			if p != nil {
-				before = *p
-			}
-			err := url.GoLeanSetPath(p, update)
-			if p == nil {
-				return nativeSetterStatus(err) + "/nil"
-			}
-			before.Path, before.RawPath = p.Path, p.RawPath
-			if *p != before {
-				t.Fatal("setPath changed unrelated fields")
-			}
-			return nativeSetterStatus(err) + "/" + nativePartBytes(p.Path) + "/" + nativePartBytes(p.RawPath)
-		})
+		setPath := func(p *url.URL, set func(*url.URL, string) error) string {
+			return nativeNoNil(func() string {
+				var before url.URL
+				if p != nil {
+					before = *p
+				}
+				err := set(p, update)
+				if p == nil {
+					return nativeSetterStatus(err) + "/nil"
+				}
+				before.Path, before.RawPath = p.Path, p.RawPath
+				if *p != before {
+					t.Fatal("setPath changed unrelated fields")
+				}
+				return nativeSetterStatus(err) + "/" + nativePartBytes(p.Path) + "/" + nativePartBytes(p.RawPath)
+			})
+		}
+		sp := setPath(p, url.GoLeanSetPath)
+		if alias := setPath(state(), url.GoLeanBadSetPath); alias != sp {
+			t.Fatalf("row %d badSetPath = %q, setPath = %q", i, alias, sp)
+		}
 		sf := nativeNoNil(func() string {
 			var before url.URL
 			if f != nil {

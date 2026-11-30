@@ -1,0 +1,62 @@
+{
+  "init@fips140.go:17": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Fips140/Status.lean",
+    "model_symbol": "GoLean.Crypto.Fips140.Status.mode",
+    "claim": "Selects enablement and debug logging from the startup mode and rejects an unsupported setting.",
+    "limits": "Each supported startup value in an isolated process, one invalid setting, and the presence of self-test logs only in debug mode.",
+    "configurations": "Pinned Go darwin/arm64 isolated startup processes and compiled Lean agree on 600 cases spanning five settings, 12 hash types or identity variants, five reader variants and two integrity states. No random seed applies.",
+    "theorems": [
+      "GoLean.Crypto.Fips140.Status.mode_only"
+    ],
+    "check": "difftest/crypto/fips140/status/check.go",
+    "review_sources": [
+      "difftest/crypto/fips140/status/testdata/status_test.go"
+    ]
+  },
+  "Name": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Fips140/Status.lean",
+    "model_symbol": "GoLean.Crypto.Fips140.Status.moduleName",
+    "claim": "Returns the pinned module name.",
+    "limits": "The declaration is constant and is checked in every startup mode.",
+    "configurations": "Pinned Go darwin/arm64 isolated startup processes and compiled Lean agree on 600 cases spanning five settings, 12 hash types or identity variants, five reader variants and two integrity states. No random seed applies.",
+    "theorems": [
+      "GoLean.Crypto.Fips140.Status.moduleName_text"
+    ],
+    "check": "difftest/crypto/fips140/status/check.go",
+    "review_sources": [
+      "difftest/crypto/fips140/status/testdata/status_test.go"
+    ]
+  },
+  "Version": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Fips140/Status.lean",
+    "model_symbol": "GoLean.Crypto.Fips140.Status.internalVersion",
+    "claim": "Reports latest for the unfrozen module.",
+    "limits": "The unfrozen module is checked directly. Frozen build substitutions are outside the comparison.",
+    "configurations": "Pinned Go darwin/arm64 isolated startup processes and compiled Lean agree on 600 cases spanning five settings, 12 hash types or identity variants, five reader variants and two integrity states. No random seed applies.",
+    "theorems": [
+      "GoLean.Crypto.Fips140.Status.internalVersion_latest"
+    ],
+    "check": "difftest/crypto/fips140/status/check.go",
+    "review_sources": [
+      "difftest/crypto/fips140/status/testdata/status_test.go"
+    ]
+  },
+  "Supported": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Fips140/Status.lean",
+    "model_symbol": "GoLean.Crypto.Fips140.Status.supported",
+    "claim": "Reports whether the build configuration and platform can enable FIPS mode.",
+    "limits": "Direct comparison is on the pinned supported darwin/arm64 build with purego, ASAN and BoringCrypto disabled. Other platform and build constraint branches are modeled.",
+    "configurations": "Pinned Go darwin/arm64 isolated startup processes and compiled Lean agree on 600 cases spanning five settings, 12 hash types or identity variants, five reader variants and two integrity states. No random seed applies.",
+    "theorems": [
+      "GoLean.Crypto.Fips140.Status.supported_pureGo"
+    ],
+    "check": "difftest/crypto/fips140/status/check.go",
+    "review_sources": [
+      "difftest/crypto/fips140/status/testdata/status_test.go"
+    ]
+  }
+}

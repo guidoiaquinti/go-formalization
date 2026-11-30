@@ -2,7 +2,83 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `7724c4188ea3d6bbb61a6c39b388f5b5c2fd775930da78a155df7acb05dcce3c`
+Evidence SHA-256: `d32ec954e06ad8208c1c8dc1b5b4f707cb0a07aaf5eaf4f6ca98880cad6cd858`
+
+## Independent revalidation, 2026-11-28
+
+I checked the shared update against the prior review inputs. The evidence for this declaration is unchanged after the index/suffixarray.Index.Read evidence and other filepath controls entered the tree. I replayed 29 differential checks across 31 declarations and 17 controls with Go 1.27.0 on darwin/arm64 on the combined tree. All passed.
+
+The preceding evidence digest was `d3c76a0d51d7414e0bf2b9579b847a9f79b0f173d87aa853f459948d3a3dc230`.
+
+## Independent revalidation, 2026-11-28
+
+I checked the shared update against the prior review inputs. The evidence for this declaration is unchanged after the ZIP and URL additions and the two other filepath control updates. I replayed 29 differential checks across 31 declarations and 17 controls with Go 1.27.0 on darwin/arm64 on the combined tree. All passed.
+
+The preceding evidence digest was `d5d800f20e94fbede765d115f9504aad4080486f945bc8cd312aff9299f789de`.
+
+## Independent revalidation, 2026-11-28
+
+I checked the shared update against the prior review inputs. The evidence for this declaration is unchanged. I replayed 29 differential checks across 31 declarations and 17 controls with Go 1.27.0 on darwin/arm64 on the combined tree. All passed.
+
+The preceding evidence digest was `909ab44e613518677612d67209887217e7b3f227aa2e1e9e14f277616b32319d`.
+
+## Independent review, 2026-11-28
+
+Go selects the maximum after widening, branches before dividing at zero, and then uses the exact deficit for each ink and the black complement. Lean proves the quotient fits each output byte. The comparison checks 98,688 boundary tuples and 60,000 samples. The shared ink control rejects changing truncation to rounding.
+
+The normalized replay on Go 1.27.0, darwin/arm64 passed 29 registered differential checks and 17 reviewer controls covering the package's 31 declarations. Sample cases used seeds 17, 2718 and 65537.
+
+The preceding evidence digest was `dc8b692e3b054d2f1d0ed805fdd155345d72944b84277c41911d1704f3359005`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `6332eee98a2b695e8cae4fb76d2275a60d678678a867ea0fe4e592b796514f2e`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `79c8fb4bc44c244590a16f2827d99a04bdce28f6fadde19d093a268104d0a03b`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `454c9a25839975d359a226f2b8a782be03a1f86eed198a106859ddae8364e7a1`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `d025041ad0c8e660e3d84a06ed83d8e5305f3db314a9567151e59de75ce1a01c`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `20e27e75c56d789af607cb782849c2aed44789ff79e963bdd92842076a72a7f0`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `cec2eff25647001365f2d1c8243c97bd96b73e6f486a07a8a7efe83ec24549c1`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `8fbd405176c8c274c1d4e66228b09867ff0ce88bda88cf4d6d3c7f94d4ecd2ed`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `278831344b187c5fc1379fccca6422762e11bf372ca9f9003047ae87636591d5`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `af51ca49462f1e35dd36242bf1779360fa27df4a64c3d02116d3c5a1fa2cb970`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `c52c7bab2d2dbd3fe93135138ab95df8cb611babd7b8ed94a04cbb34a4c6bf9a`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `91529df506bff64e7623aaba46bdc89ea3e2f857e7f4f10ede701494f37ca9c5`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `13a5f91c029a179187a329c77292688f051c36f83cc15dd5739da078b06cc81b`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `ff57c148ba11ca4121a43a03e972050ff6d10f4f7fad477f83c3fc6c09bcf5ea`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `f51c352b0511310e6a4dcafecff8defafb5f106a8853b4cc67cb37203e25545b`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `6cfb4771ae9deecd5de6da7b74bf72d1b844f6885c3d84af85cd28b1291a8f15`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `ef57ee20704982628cabf34054262ec4bc5752823994a14e6b8eab15c2ca7aaf`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `992712cf859bc6b1baeaab7a6cc837f261d5bc8327ca2b814937103c9818e64c`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `b78bc9d3d4c284e7ed94a52418e46a2d5bc82460ef8c725a95670b7344c9c71d`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `93dcea07970ce6505b1533c9b53f733620fadb99424ff53fec9ed589ee6e35f4`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `030bf9b1e9d609d1c7f12d227e7cbd2900c7128316a6dd665b2a14800c20a107`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `a1b766dd3603a11f93f312637e7631803b6a114da8df522ff9f033f687f423c7`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `02bb750cf92c7e9575afe40e463590ef374b8474ed046eebddfb836a6166235e`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `99c69f23e3f72e2d6c66c5c1a484aa55bd250cc6ef1ff7cb3fe6f1040faa6613`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `02ad0348fd5508943f21e228b009ae9f494586db09489c12998f721549e82e29`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `7724c4188ea3d6bbb61a6c39b388f5b5c2fd775930da78a155df7acb05dcce3c`.
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `e9af56df5490c89343ccbf4f01d5fab7a702477ecf89891608a21a7c9361fa62`.
 
@@ -195,3 +271,5 @@ The pinned function finds the largest RGB channel, returns full black ink for a 
 Go 1.27.0 and Lean agreed on 98,688 representative tuples spanning channel–maximum pairs and 60,000 sampled triples on darwin/arm64. Samples used seeds 17, 2718, and 65537. The comparison uses the complementary ceiling formula to check the three truncated deficits. [Go comparison](../../../../difftest/image/color/rgb-to-cmyk/check.go)
 
 The independent control checks zero RGB and a rounding-sensitive triple. Go returned magenta 72 at RGB (7, 5, 1), and rounding the scaled deficit to nearest would return 73. Run `go run coverage/packages/image/color/controls/InkConversions/main.go`. [Reviewer control](controls/InkConversions/main.go)
+
+Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.

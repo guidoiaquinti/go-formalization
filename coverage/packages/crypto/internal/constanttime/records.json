@@ -1,0 +1,69 @@
+{
+  "ByteEq": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/ConstantTime.lean",
+    "model_symbol": "GoLean.Crypto.Internal.ConstantTime.byteEq",
+    "claim": "Returns one exactly when the two unsigned bytes are equal.",
+    "limits": "Models functional results at the native signed width and compares defined selectors and domains. Also checks the pinned panic when intrinsics are disabled. Timing behavior and out-of-contract operands are outside scope.",
+    "configurations": "Direct public Go calls and same-package overlay for internal declarations, compiled Lean, and a selector and comparison oracle. 125,586 rows including 65,586 boundaries and 20,000 per seed 17, 2718, and 65537 in both compiler profiles.",
+    "theorems": [
+      "GoLean.Crypto.Internal.ConstantTime.byteEq_one"
+    ],
+    "check": "difftest/crypto/subtle/scalars/check.go",
+    "source_fallback": true
+  },
+  "Eq": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/ConstantTime.lean",
+    "model_symbol": "GoLean.Crypto.Internal.ConstantTime.eq",
+    "claim": "Returns one exactly when the two signed 32-bit integers are equal.",
+    "limits": "Models functional results at the native signed width and compares defined selectors and domains. Also checks the pinned panic when intrinsics are disabled. Timing behavior and out-of-contract operands are outside scope.",
+    "configurations": "Direct public Go calls and same-package overlay for internal declarations, compiled Lean, and a selector and comparison oracle. 125,586 rows including 65,586 boundaries and 20,000 per seed 17, 2718, and 65537 in both compiler profiles.",
+    "theorems": [
+      "GoLean.Crypto.Internal.ConstantTime.eq_one"
+    ],
+    "check": "difftest/crypto/subtle/scalars/check.go",
+    "source_fallback": true
+  },
+  "LessOrEq": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/ConstantTime.lean",
+    "model_symbol": "GoLean.Crypto.Internal.ConstantTime.lessOrEq",
+    "claim": "Returns one exactly when the first supported nonnegative integer is at most the second.",
+    "limits": "Models functional results at the native signed width and compares defined selectors and domains. Also checks the pinned panic when intrinsics are disabled. Timing behavior and out-of-contract operands are outside scope.",
+    "configurations": "Direct public Go calls and same-package overlay for internal declarations, compiled Lean, and a selector and comparison oracle. 125,586 rows including 65,586 boundaries and 20,000 per seed 17, 2718, and 65537 in both compiler profiles.",
+    "theorems": [
+      "GoLean.Crypto.Internal.ConstantTime.lessOrEq_one"
+    ],
+    "check": "difftest/crypto/subtle/scalars/check.go",
+    "source_fallback": true
+  },
+  "Select": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/ConstantTime.lean",
+    "model_symbol": "GoLean.Crypto.Internal.ConstantTime.select",
+    "claim": "Returns y for selector zero and x for selector one.",
+    "limits": "Models functional results at the native signed width and compares defined selectors and domains. Also checks the pinned panic when intrinsics are disabled. Timing behavior and out-of-contract operands are outside scope.",
+    "configurations": "Direct public Go calls and same-package overlay for internal declarations, compiled Lean, and a selector and comparison oracle. 125,586 rows including 65,586 boundaries and 20,000 per seed 17, 2718, and 65537 in both compiler profiles.",
+    "theorems": [
+      "GoLean.Crypto.Internal.ConstantTime.select_zero",
+      "GoLean.Crypto.Internal.ConstantTime.select_one"
+    ],
+    "check": "difftest/crypto/subtle/scalars/check.go",
+    "source_fallback": true
+  },
+  "boolToUint8": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/ConstantTime.lean",
+    "model_symbol": "GoLean.Crypto.Internal.ConstantTime.boolToUint8",
+    "claim": "The intrinsic returns the normalized byte for each Boolean. The source body panics when invoked without the intrinsic.",
+    "limits": "Models functional results at the native signed width and compares defined selectors and domains. Also checks the pinned panic when intrinsics are disabled. Timing behavior and out-of-contract operands are outside scope.",
+    "configurations": "Direct public Go calls and same-package overlay for internal declarations, compiled Lean, and a selector and comparison oracle. 125,586 rows including 65,586 boundaries and 20,000 per seed 17, 2718, and 65537 in both compiler profiles.",
+    "theorems": [
+      "GoLean.Crypto.Internal.ConstantTime.boolToUint8_one",
+      "GoLean.Crypto.Internal.ConstantTime.boolToUint8_source"
+    ],
+    "check": "difftest/crypto/subtle/scalars/check.go",
+    "source_fallback": true
+  }
+}

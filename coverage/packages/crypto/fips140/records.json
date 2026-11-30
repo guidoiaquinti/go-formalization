@@ -1,0 +1,47 @@
+{
+  "Enabled": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Fips140/Status.lean",
+    "model_symbol": "GoLean.Crypto.Fips140.Status.enabled",
+    "claim": "Reports module enablement and panics if enabled without the verified integrity marker.",
+    "limits": "All five startup values at the current module version and both integrity marker states; the false marker is injected to check rejection.",
+    "configurations": "Pinned Go darwin/arm64 isolated startup processes and compiled Lean agree on 600 cases spanning five settings, 12 hash types or identity variants, five reader variants and two integrity states. No random seed applies.",
+    "theorems": [
+      "GoLean.Crypto.Fips140.Status.enabled_unverified"
+    ],
+    "check": "difftest/crypto/fips140/status/check.go",
+    "review_sources": [
+      "difftest/crypto/fips140/status/testdata/status_test.go"
+    ]
+  },
+  "Enforced": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Fips140/Status.lean",
+    "model_symbol": "GoLean.Crypto.Fips140.Status.enforced",
+    "claim": "Reports strict enforcement when started in the only mode and outside temporary exemption.",
+    "limits": "Five startup values and ordinary unexempted calls. Exemption transitions are outside this comparison.",
+    "configurations": "Pinned Go darwin/arm64 isolated startup processes and compiled Lean agree on 600 cases spanning five settings, 12 hash types or identity variants, five reader variants and two integrity states. No random seed applies.",
+    "theorems": [
+      "GoLean.Crypto.Fips140.Status.enforced_off"
+    ],
+    "check": "difftest/crypto/fips140/status/check.go",
+    "review_sources": [
+      "difftest/crypto/fips140/status/testdata/status_test.go"
+    ]
+  },
+  "Version": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Fips140/Status.lean",
+    "model_symbol": "GoLean.Crypto.Fips140.Status.version",
+    "claim": "Reports the selected cryptographic module version from the internal module.",
+    "limits": "Direct observation of the unfrozen module. Frozen versions are not part of this test.",
+    "configurations": "Pinned Go darwin/arm64 isolated startup processes and compiled Lean agree on 600 cases spanning five settings, 12 hash types or identity variants, five reader variants and two integrity states. No random seed applies.",
+    "theorems": [
+      "GoLean.Crypto.Fips140.Status.version_latest"
+    ],
+    "check": "difftest/crypto/fips140/status/check.go",
+    "review_sources": [
+      "difftest/crypto/fips140/status/testdata/status_test.go"
+    ]
+  }
+}

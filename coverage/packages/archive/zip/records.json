@@ -1,4 +1,151 @@
 {
+  "dirReader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/DirectoryIo.lean",
+    "model_symbol": "GoLean.Archive.Zip.dirReaderRead",
+    "claim": "Returns zero and the exact stored error, without changing the provided buffer. A nil receiver panics.",
+    "limits": "The stored error is represented by an identity token. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay directly invokes all seven methods. Checks 1,080 boundaries and 60,000 samples per method using seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.dirReaderRead_retains"
+    ],
+    "check": "difftest/archive/zip/directory-io/check.go",
+    "review_sources": [
+      "difftest/archive/zip/directory-io/testdata/directory_test.go",
+      "lean/GoLean/Archive/Zip/EntryStat.lean",
+      "lean/GoLean/Archive/Zip/FileListEntry.lean",
+      "lean/GoLean/Archive/Zip/HeaderInfo.lean",
+      "lean/GoLean/Unicode/Utf8/ValidString.lean"
+    ],
+    "control": "difftest/archive/zip/directory-io/review/main.go",
+    "review": "coverage/packages/archive/zip/dirReader.Read.md"
+  },
+  "dirReader.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/DirectoryIo.lean",
+    "model_symbol": "GoLean.Archive.Zip.dirReaderClose",
+    "claim": "Returns nil, including for a nil receiver.",
+    "limits": "Covers return status. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay directly invokes all seven methods. Checks 1,080 boundaries and 60,000 samples per method using seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.dirReaderClose_nil"
+    ],
+    "check": "difftest/archive/zip/directory-io/check.go",
+    "review_sources": [
+      "difftest/archive/zip/directory-io/testdata/directory_test.go",
+      "lean/GoLean/Archive/Zip/EntryStat.lean",
+      "lean/GoLean/Archive/Zip/FileListEntry.lean",
+      "lean/GoLean/Archive/Zip/HeaderInfo.lean",
+      "lean/GoLean/Unicode/Utf8/ValidString.lean"
+    ],
+    "control": "difftest/archive/zip/directory-io/review/main.go",
+    "review": "coverage/packages/archive/zip/dirReader.Close.md"
+  },
+  "dirWriter.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/DirectoryIo.lean",
+    "model_symbol": "GoLean.Archive.Zip.dirWriterWrite",
+    "claim": "Returns zero. An empty input has a nil error and a nonempty input produces the pinned directory-write error.",
+    "limits": "Compares the exact error text and preservation of the input bytes. Error allocation identity is outside scope. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay directly invokes all seven methods. Checks 1,080 boundaries and 60,000 samples per method using seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.dirWriterWrite_empty"
+    ],
+    "check": "difftest/archive/zip/directory-io/check.go",
+    "review_sources": [
+      "difftest/archive/zip/directory-io/testdata/directory_test.go",
+      "lean/GoLean/Archive/Zip/EntryStat.lean",
+      "lean/GoLean/Archive/Zip/FileListEntry.lean",
+      "lean/GoLean/Archive/Zip/HeaderInfo.lean",
+      "lean/GoLean/Unicode/Utf8/ValidString.lean"
+    ],
+    "control": "difftest/archive/zip/directory-io/review/main.go",
+    "review": "coverage/packages/archive/zip/dirWriter.Write.md"
+  },
+  "checksumReader.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/DirectoryIo.lean",
+    "model_symbol": "GoLean.Archive.Zip.checksumReaderClose",
+    "claim": "Calls the stored closer exactly once and preserves its error identity or panic. A nil closer interface panics before callback entry.",
+    "limits": "Valid outer receiver. Native also checks preservation of the read count and sticky read error. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay directly invokes all seven methods. Checks 1,080 boundaries and 60,000 samples per method using seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.checksumReaderClose_forwards"
+    ],
+    "check": "difftest/archive/zip/directory-io/check.go",
+    "review_sources": [
+      "difftest/archive/zip/directory-io/testdata/directory_test.go",
+      "lean/GoLean/Archive/Zip/EntryStat.lean",
+      "lean/GoLean/Archive/Zip/FileListEntry.lean",
+      "lean/GoLean/Archive/Zip/HeaderInfo.lean",
+      "lean/GoLean/Unicode/Utf8/ValidString.lean"
+    ],
+    "control": "difftest/archive/zip/directory-io/review/main.go",
+    "review": "coverage/packages/archive/zip/checksumReader.Close.md"
+  },
+  "openDir.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/DirectoryIo.lean",
+    "model_symbol": "GoLean.Archive.Zip.openDirClose",
+    "claim": "Returns nil, including for a nil receiver.",
+    "limits": "Covers return status. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay directly invokes all seven methods. Checks 1,080 boundaries and 60,000 samples per method using seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.openDirClose_nil"
+    ],
+    "check": "difftest/archive/zip/directory-io/check.go",
+    "review_sources": [
+      "difftest/archive/zip/directory-io/testdata/directory_test.go",
+      "lean/GoLean/Archive/Zip/EntryStat.lean",
+      "lean/GoLean/Archive/Zip/FileListEntry.lean",
+      "lean/GoLean/Archive/Zip/HeaderInfo.lean",
+      "lean/GoLean/Unicode/Utf8/ValidString.lean"
+    ],
+    "control": "difftest/archive/zip/directory-io/review/main.go",
+    "review": "coverage/packages/archive/zip/openDir.Close.md"
+  },
+  "openDir.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/DirectoryIo.lean",
+    "model_symbol": "GoLean.Archive.Zip.openDirRead",
+    "claim": "Returns zero and a PathError with operation read, raw directory name, and the pinned directory-read error text. A nil receiver panics.",
+    "limits": "A live directory has a present entry. Compares raw diagnostic bytes and preservation of the input buffer. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay directly invokes all seven methods. Checks 1,080 boundaries and 60,000 samples per method using seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.openDirRead_nil"
+    ],
+    "check": "difftest/archive/zip/directory-io/check.go",
+    "review_sources": [
+      "difftest/archive/zip/directory-io/testdata/directory_test.go",
+      "lean/GoLean/Archive/Zip/EntryStat.lean",
+      "lean/GoLean/Archive/Zip/FileListEntry.lean",
+      "lean/GoLean/Archive/Zip/HeaderInfo.lean",
+      "lean/GoLean/Unicode/Utf8/ValidString.lean"
+    ],
+    "control": "difftest/archive/zip/directory-io/review/main.go",
+    "review": "coverage/packages/archive/zip/openDir.Read.md"
+  },
+  "openDir.ReadDir": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/DirectoryIo.lean",
+    "model_symbol": "GoLean.Archive.Zip.openDirReadDir",
+    "claim": "Lists up to the requested count, or all remaining entries for nonpositive counts, preserving entry order and identity. EOF depends on count. Any error preserves the prior cursor without exposing a partial slice.",
+    "limits": "Initialized nonnil outer reader and directory entry with a valid starting cursor. Reuses the modeled stat and name projections and UTF-8 validator. Includes duplicate errors, absent backing files and invalid projected names. Checks exact cursor, nilness, errors and entry identity across two sequential calls. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay directly invokes all seven methods. Checks 1,080 boundaries and 60,000 samples per method using seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.openDirReadDir_eof"
+    ],
+    "check": "difftest/archive/zip/directory-io/check.go",
+    "review_sources": [
+      "difftest/archive/zip/directory-io/testdata/directory_test.go",
+      "lean/GoLean/Archive/Zip/EntryStat.lean",
+      "lean/GoLean/Archive/Zip/FileListEntry.lean",
+      "lean/GoLean/Archive/Zip/HeaderInfo.lean",
+      "lean/GoLean/Unicode/Utf8/ValidString.lean"
+    ],
+    "control": "difftest/archive/zip/directory-io/review/main.go",
+    "review": "coverage/packages/archive/zip/openDir.ReadDir.md"
+  },
   "FileHeader.Mode": {
     "go_version": "1.27.0",
     "model": "lean/GoLean/Archive/Zip/FileMode.lean",
@@ -685,5 +832,1066 @@
     "check": "difftest/archive/zip/writer-io/check.go",
     "control": "difftest/archive/zip/writer-io/review/main.go",
     "review": "coverage/packages/archive/zip/NewWriter.md"
+  },
+  "File.DataOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/DataOffset.lean",
+    "model_symbol": "GoLean.Archive.Zip.fileDataOffset",
+    "claim": "File.DataOffset propagates the error from reading a local header, rejects a wrong signature after a successful read, and otherwise returns the signed 64-bit sum of the header offset, fixed header size, little-endian filename length, and little-endian extra-field length.",
+    "limits": "Models the header buffer and error outcome from the single ReaderAt call. The overlay separately verifies the requested offset and length, one call, and error identity. It uses scripted readers with nonnegative offsets, including boundaries for signed arithmetic, and abstracts archive construction and backing storage. Checks 375 boundaries and 60,000 sampled headers using seeds 17, 2718 and 65537.",
+    "configurations": "Pinned archive/zip.File.DataOffset directly invoked by a same-package overlay with scripted ReaderAt responses. Cases include correct and incorrect signatures, short reads with an injected error, unrelated header bytes, and both byte positions of each length field.",
+    "theorems": [
+      "GoLean.Archive.Zip.fileDataOffset_readFailure",
+      "GoLean.Archive.Zip.fileDataOffset_wrongSignature",
+      "GoLean.Archive.Zip.fileDataOffset_fields"
+    ],
+    "check": "difftest/archive/zip/data-offset/check.go",
+    "control": "difftest/archive/zip/data-offset/review/main.go",
+    "review": "coverage/packages/archive/zip/File.DataOffset.md",
+    "review_sources": [
+      "difftest/archive/zip/data-offset/testdata/data_offset_test.go",
+      "difftest/archive/zip/data-offset/testdata/control_test.go"
+    ]
+  },
+  "File.findBodyOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/DataOffset.lean",
+    "model_symbol": "GoLean.Archive.Zip.fileFindBodyOffset",
+    "claim": "File.findBodyOffset propagates a failed local-header read, returns ErrFormat for a wrong signature after a successful read, and otherwise returns the fixed header size plus the little-endian filename and extra-field lengths, relative to the start of the header.",
+    "limits": "Models the header buffer and error outcome from the single ReaderAt call. The overlay independently tests one read of the fixed header at the supplied nonnegative offset and checks error identity. Archive construction and backing storage are outside scope. Tests 375 boundaries and 60,000 samples using seeds 17, 2718 and 65537.",
+    "configurations": "The same-package overlay invokes pinned private archive/zip.File.findBodyOffset directly with scripted ReaderAt replies. Cases include nonzero header offsets, short reads with an injected error, incorrect signatures after a full read, and both bytes in both length fields.",
+    "theorems": [
+      "GoLean.Archive.Zip.fileFindBodyOffset_readFailure",
+      "GoLean.Archive.Zip.fileFindBodyOffset_wrongSignature",
+      "GoLean.Archive.Zip.fileFindBodyOffset_fields"
+    ],
+    "check": "difftest/archive/zip/data-offset/check.go",
+    "control": "difftest/archive/zip/data-offset/review/main.go",
+    "review": "coverage/packages/archive/zip/File.findBodyOffset.md",
+    "review_sources": [
+      "difftest/archive/zip/data-offset/testdata/data_offset_test.go",
+      "difftest/archive/zip/data-offset/testdata/control_test.go"
+    ]
+  },
+  "File.OpenRaw": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/OpenRaw.lean",
+    "model_symbol": "GoLean.Archive.Zip.fileOpenRaw",
+    "claim": "File.OpenRaw propagates a local-header read or format error with a nil reader, otherwise uses the original ReaderAt and creates a raw section beginning at the absolute local body offset with length CompressedSize64.",
+    "limits": "The model reuses the local header decoder and projects the delegated SectionReader base and length for nonnegative ranges representable in int64. It abstracts allocation and the SectionReader state machine. The Go overlay also checks first-read clipping, empty-section EOF and unchanged payload bytes. Checks 360 boundaries and 60,000 sampled cases using seeds 17, 2718 and 65537.",
+    "configurations": "Calls pinned archive/zip.File.OpenRaw directly in a same-package test overlay with scripted ReaderAt and distinct compressed and uncompressed sizes. Uses SectionReader.Outer and Size to observe the successful construction. Checks a failed read, wrong signature, nonzero offsets, empty sections, and a first read that is shorter than, equal to or longer than the section.",
+    "theorems": [
+      "GoLean.Archive.Zip.fileOpenRaw_error",
+      "GoLean.Archive.Zip.fileOpenRaw_section"
+    ],
+    "check": "difftest/archive/zip/open-raw/check.go",
+    "control": "difftest/archive/zip/open-raw/review/main.go",
+    "review": "coverage/packages/archive/zip/File.OpenRaw.md",
+    "review_sources": [
+      "difftest/archive/zip/open-raw/testdata/open_raw_test.go",
+      "difftest/archive/zip/open-raw/testdata/control_test.go"
+    ]
+  },
+  "Reader.decompressor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/ReaderDecompressor.lean",
+    "model_symbol": "GoLean.Archive.Zip.readerDecompressor",
+    "claim": "Reader.decompressor returns the non-nil local callback at the requested method ID. A missing local entry or a stored nil callback falls back to the package registry at the same ID, which can return nil.",
+    "limits": "The model uses method-keyed lookups and represents callback identity by a tag. Registry mutation and concurrency, nil receivers, and the callbacks’ decompression behavior are outside scope. Lean proves lookup selection for arbitrary local and global mappings. Exhausts the uint16 method domain for each of four fixed local registry profiles, for 262,144 comparisons.",
+    "configurations": "Calls pinned private archive/zip.Reader.decompressor directly in a same-package overlay. The local registry is nil, has a nil callback for the requested ID, has a non-nil marked callback for that ID, or has a callback only for the next ID. The package registry includes built-in Store and Deflate with a stored nil function at method 65534 and a tagged global callback at method 65535. The oracle checks the selected callback tag or nil.",
+    "theorems": [
+      "GoLean.Archive.Zip.readerDecompressor_local",
+      "GoLean.Archive.Zip.readerDecompressor_nil",
+      "GoLean.Archive.Zip.readerDecompressor_missing"
+    ],
+    "check": "difftest/archive/zip/reader-decompressor/check.go",
+    "control": "difftest/archive/zip/reader-decompressor/review/main.go",
+    "review": "coverage/packages/archive/zip/Reader.decompressor.md",
+    "review_sources": [
+      "difftest/archive/zip/reader-decompressor/testdata/decompressor_test.go",
+      "difftest/archive/zip/reader-decompressor/testdata/control_test.go"
+    ]
+  },
+  "decompressor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/ReaderDecompressor.lean",
+    "model_symbol": "GoLean.Archive.Zip.packageDecompressor",
+    "claim": "The package decompressor lookup returns nil for a missing method and otherwise returns the registered Decompressor for the exact method ID, including a registered nil function.",
+    "limits": "The model abstracts sync.Map as an exact method-keyed snapshot with values of the Decompressor type, as stored by registration. It distinguishes a missing entry from a stored nil callback. Registry mutation, concurrency, and decompression behavior are outside scope. Exhausts the uint16 domain for the fixed test registry.",
+    "configurations": "Calls pinned private archive/zip.decompressor directly in a same-package Go overlay. Uses built-in Store and Deflate, a tagged callback at method 65535, and a stored nil function at method 65534. Compares the selected identity or nil for all 65,536 method IDs.",
+    "theorems": [
+      "GoLean.Archive.Zip.packageDecompressor_missing",
+      "GoLean.Archive.Zip.packageDecompressor_registered"
+    ],
+    "check": "difftest/archive/zip/reader-decompressor/check.go",
+    "control": "difftest/archive/zip/reader-decompressor/review/main.go",
+    "review": "coverage/packages/archive/zip/decompressor.md",
+    "review_sources": [
+      "difftest/archive/zip/reader-decompressor/testdata/decompressor_test.go",
+      "difftest/archive/zip/reader-decompressor/testdata/control_test.go"
+    ]
+  },
+  "File.Open": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/FileOpen.lean",
+    "model_symbol": "GoLean.Archive.Zip.fileOpen",
+    "claim": "File.Open propagates local-header errors before dispatch. A slash-terminated name returns a directory reader whose reads yield EOF for zero uncompressed size or ErrFormat otherwise. Regular files report ErrAlgorithm if no decompressor is available. Otherwise they invoke the selected callback on the compressed data section and construct the checksum reader with the optional descriptor section.",
+    "limits": "Models initial reader setup with normally returning callbacks and nonnegative section ranges representable in int64. The header decode, registry choice, and descriptor flag reuse existing Lean models. Payload decompression, later checksumReader reads, and descriptor decoding are outside scope. The Go overlay also checks file and source identity, the initial IEEE CRC32 state, exact callback counts, and directory Read and Close behavior. Checks 1,080 boundaries and 60,000 sampled setups with seeds 17, 2718 and 65537.",
+    "configurations": "Calls pinned archive/zip.File.Open directly using a same-package test overlay. A scripted ReaderAt admits only the local header read during setup. Three method profiles use an absent registry entry, a local callback overriding a global callback, or a global callback alone. Inspects the rejected, directory and checksum-reader outcomes, including exact payload and descriptor ranges.",
+    "theorems": [
+      "GoLean.Archive.Zip.fileOpen_headerError",
+      "GoLean.Archive.Zip.fileOpen_directory",
+      "GoLean.Archive.Zip.fileOpen_file"
+    ],
+    "check": "difftest/archive/zip/file-open/check.go",
+    "control": "difftest/archive/zip/file-open/review/main.go",
+    "review": "coverage/packages/archive/zip/File.Open.md",
+    "review_sources": [
+      "difftest/archive/zip/file-open/testdata/file_open_test.go",
+      "difftest/archive/zip/file-open/testdata/control_test.go"
+    ]
+  },
+  "RegisterCompressor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/RegisterCodecs.lean",
+    "model_symbol": "GoLean.Archive.Zip.registerCompressor",
+    "claim": "RegisterCompressor inserts the supplied callback at a previously unregistered method ID, including a typed nil callback. It panics with the pinned duplicate message when the ID is already registered and preserves the existing binding and every other method.",
+    "limits": "Models a sequential registration against an exact method-keyed registry snapshot. Callback identity is a tag and an absent key is distinct from a stored typed nil function. Models the result of the LoadOrStore transition without modeling concurrent scheduling, sync.Map internals, or callback behavior.",
+    "configurations": "Pinned archive/zip.RegisterCompressor is invoked directly in a same-package overlay. Exhausts all uint16 method IDs for the applicable profiles, comparing absent, tagged, and typed nil existing bindings at nonbuiltin methods, and duplicate attempts at both actual builtin methods. Tries both nil and tagged replacements, checks exact panic text, retained callback or nil, and unchanged builtin identities. Go and Lean each exercise 393,208 transitions.",
+    "theorems": [
+      "GoLean.Archive.Zip.registerCompressor_insert",
+      "GoLean.Archive.Zip.registerCompressor_duplicate",
+      "GoLean.Archive.Zip.registerCompressor_untouched"
+    ],
+    "check": "difftest/archive/zip/register-codecs/check.go",
+    "control": "difftest/archive/zip/register-codecs/review/main.go",
+    "review": "coverage/packages/archive/zip/RegisterCompressor.md",
+    "review_sources": [
+      "difftest/archive/zip/register-codecs/testdata/register_test.go",
+      "difftest/archive/zip/register-codecs/testdata/control_test.go"
+    ]
+  },
+  "RegisterDecompressor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/RegisterCodecs.lean",
+    "model_symbol": "GoLean.Archive.Zip.registerDecompressor",
+    "claim": "RegisterDecompressor inserts the supplied callback at a previously unregistered method ID, including a typed nil callback. It panics with the pinned duplicate message when the ID is already registered and preserves the existing binding and every other method.",
+    "limits": "Models a sequential registration against an exact method-keyed registry snapshot. Callback identity is a tag and an absent key is distinct from a stored typed nil function. Models the result of the LoadOrStore transition without modeling concurrent scheduling, sync.Map internals, or callback behavior.",
+    "configurations": "Pinned archive/zip.RegisterDecompressor is invoked directly in a same-package overlay. Exhausts all uint16 method IDs for the applicable profiles, comparing absent, tagged, and typed nil existing bindings at nonbuiltin methods, and duplicate attempts at both actual builtin methods. Tries both nil and tagged replacements, checks exact panic text, retained callback or nil, and unchanged builtin identities. Go and Lean each exercise 393,208 transitions.",
+    "theorems": [
+      "GoLean.Archive.Zip.registerDecompressor_insert",
+      "GoLean.Archive.Zip.registerDecompressor_duplicate",
+      "GoLean.Archive.Zip.registerDecompressor_untouched"
+    ],
+    "check": "difftest/archive/zip/register-codecs/check.go",
+    "control": "difftest/archive/zip/register-codecs/review/main.go",
+    "review": "coverage/packages/archive/zip/RegisterDecompressor.md",
+    "review_sources": [
+      "difftest/archive/zip/register-codecs/testdata/register_test.go",
+      "difftest/archive/zip/register-codecs/testdata/control_test.go"
+    ]
+  },
+  "readBuf.uint8": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/BufferPrimitives.lean",
+    "model_symbol": "GoLean.Archive.Zip.readBufUint8",
+    "claim": "Reads the leading 1-byte little-endian value and advances the slice by 1. A short visible slice panics before any state changes.",
+    "limits": "Nonnil receiver pointers with valid slice geometry, including nil slices. Bounds panics are compared as a category. Lean describes backing bytes, lengths, capacity and nilness. Direct Go also checks shared backing identity when the observed views have positive capacity.",
+    "configurations": "Pinned Go same-package overlay invokes all nine private methods directly. Checks 597 boundary and 60,000 sampled input fixtures per method using seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.readBufUint8_empty"
+    ],
+    "check": "difftest/archive/zip/buffer-primitives/check.go",
+    "review_sources": [
+      "difftest/archive/zip/buffer-primitives/testdata/primitives_test.go",
+      "lean/GoLean/Encoding/Binary/EndianRead.lean",
+      "lean/GoLean/Encoding/Binary/EndianPut.lean"
+    ],
+    "control": "difftest/archive/zip/buffer-primitives/review/main.go",
+    "review": "coverage/packages/archive/zip/readBuf.uint8.md"
+  },
+  "readBuf.uint16": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/BufferPrimitives.lean",
+    "model_symbol": "GoLean.Archive.Zip.readBufUint16",
+    "claim": "Reads the leading 2-byte little-endian value and advances the slice by 2. A short visible slice panics before any state changes.",
+    "limits": "Nonnil receiver pointers with valid slice geometry, including nil slices. Bounds panics are compared as a category. Lean describes backing bytes, lengths, capacity and nilness. Direct Go also checks shared backing identity when the observed views have positive capacity.",
+    "configurations": "Pinned Go same-package overlay invokes all nine private methods directly. Checks 597 boundary and 60,000 sampled input fixtures per method using seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.readBufUint16_order"
+    ],
+    "check": "difftest/archive/zip/buffer-primitives/check.go",
+    "review_sources": [
+      "difftest/archive/zip/buffer-primitives/testdata/primitives_test.go",
+      "lean/GoLean/Encoding/Binary/EndianRead.lean",
+      "lean/GoLean/Encoding/Binary/EndianPut.lean"
+    ],
+    "control": "difftest/archive/zip/buffer-primitives/review/main.go",
+    "review": "coverage/packages/archive/zip/readBuf.uint16.md"
+  },
+  "readBuf.uint32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/BufferPrimitives.lean",
+    "model_symbol": "GoLean.Archive.Zip.readBufUint32",
+    "claim": "Reads the leading 4-byte little-endian value and advances the slice by 4. A short visible slice panics before any state changes.",
+    "limits": "Nonnil receiver pointers with valid slice geometry, including nil slices. Bounds panics are compared as a category. Lean describes backing bytes, lengths, capacity and nilness. Direct Go also checks shared backing identity when the observed views have positive capacity.",
+    "configurations": "Pinned Go same-package overlay invokes all nine private methods directly. Checks 597 boundary and 60,000 sampled input fixtures per method using seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.readBufUint32_order"
+    ],
+    "check": "difftest/archive/zip/buffer-primitives/check.go",
+    "review_sources": [
+      "difftest/archive/zip/buffer-primitives/testdata/primitives_test.go",
+      "lean/GoLean/Encoding/Binary/EndianRead.lean",
+      "lean/GoLean/Encoding/Binary/EndianPut.lean"
+    ],
+    "control": "difftest/archive/zip/buffer-primitives/review/main.go",
+    "review": "coverage/packages/archive/zip/readBuf.uint32.md"
+  },
+  "readBuf.uint64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/BufferPrimitives.lean",
+    "model_symbol": "GoLean.Archive.Zip.readBufUint64",
+    "claim": "Reads the leading 8-byte little-endian value and advances the slice by 8. A short visible slice panics before any state changes.",
+    "limits": "Nonnil receiver pointers with valid slice geometry, including nil slices. Bounds panics are compared as a category. Lean describes backing bytes, lengths, capacity and nilness. Direct Go also checks shared backing identity when the observed views have positive capacity.",
+    "configurations": "Pinned Go same-package overlay invokes all nine private methods directly. Checks 597 boundary and 60,000 sampled input fixtures per method using seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.readBufUint64_order"
+    ],
+    "check": "difftest/archive/zip/buffer-primitives/check.go",
+    "review_sources": [
+      "difftest/archive/zip/buffer-primitives/testdata/primitives_test.go",
+      "lean/GoLean/Encoding/Binary/EndianRead.lean",
+      "lean/GoLean/Encoding/Binary/EndianPut.lean"
+    ],
+    "control": "difftest/archive/zip/buffer-primitives/review/main.go",
+    "review": "coverage/packages/archive/zip/readBuf.uint64.md"
+  },
+  "writeBuf.uint8": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/BufferPrimitives.lean",
+    "model_symbol": "GoLean.Archive.Zip.writeBufUint8",
+    "claim": "Stores the leading 1-byte little-endian value and advances the slice by 1, preserving subsequent bytes. A short visible slice panics before any state changes.",
+    "limits": "Nonnil receiver pointers with valid slice geometry, including nil slices. Bounds panics are compared as a category. Lean describes backing bytes, lengths, capacity and nilness. Direct Go also checks shared backing identity when the observed views have positive capacity.",
+    "configurations": "Pinned Go same-package overlay invokes all nine private methods directly. Checks 597 boundary and 60,000 sampled input fixtures per method using seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.writeBufUint8_order"
+    ],
+    "check": "difftest/archive/zip/buffer-primitives/check.go",
+    "review_sources": [
+      "difftest/archive/zip/buffer-primitives/testdata/primitives_test.go",
+      "lean/GoLean/Encoding/Binary/EndianRead.lean",
+      "lean/GoLean/Encoding/Binary/EndianPut.lean"
+    ],
+    "control": "difftest/archive/zip/buffer-primitives/review/main.go",
+    "review": "coverage/packages/archive/zip/writeBuf.uint8.md"
+  },
+  "writeBuf.uint16": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/BufferPrimitives.lean",
+    "model_symbol": "GoLean.Archive.Zip.writeBufUint16",
+    "claim": "Stores the leading 2-byte little-endian value and advances the slice by 2, preserving subsequent bytes. A short visible slice panics before any state changes.",
+    "limits": "Nonnil receiver pointers with valid slice geometry, including nil slices. Bounds panics are compared as a category. Lean describes backing bytes, lengths, capacity and nilness. Direct Go also checks shared backing identity when the observed views have positive capacity.",
+    "configurations": "Pinned Go same-package overlay invokes all nine private methods directly. Checks 597 boundary and 60,000 sampled input fixtures per method using seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.writeBufUint16_order"
+    ],
+    "check": "difftest/archive/zip/buffer-primitives/check.go",
+    "review_sources": [
+      "difftest/archive/zip/buffer-primitives/testdata/primitives_test.go",
+      "lean/GoLean/Encoding/Binary/EndianRead.lean",
+      "lean/GoLean/Encoding/Binary/EndianPut.lean"
+    ],
+    "control": "difftest/archive/zip/buffer-primitives/review/main.go",
+    "review": "coverage/packages/archive/zip/writeBuf.uint16.md"
+  },
+  "writeBuf.uint32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/BufferPrimitives.lean",
+    "model_symbol": "GoLean.Archive.Zip.writeBufUint32",
+    "claim": "Stores the leading 4-byte little-endian value and advances the slice by 4, preserving subsequent bytes. A short visible slice panics before any state changes.",
+    "limits": "Nonnil receiver pointers with valid slice geometry, including nil slices. Bounds panics are compared as a category. Lean describes backing bytes, lengths, capacity and nilness. Direct Go also checks shared backing identity when the observed views have positive capacity.",
+    "configurations": "Pinned Go same-package overlay invokes all nine private methods directly. Checks 597 boundary and 60,000 sampled input fixtures per method using seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.writeBufUint32_order"
+    ],
+    "check": "difftest/archive/zip/buffer-primitives/check.go",
+    "review_sources": [
+      "difftest/archive/zip/buffer-primitives/testdata/primitives_test.go",
+      "lean/GoLean/Encoding/Binary/EndianRead.lean",
+      "lean/GoLean/Encoding/Binary/EndianPut.lean"
+    ],
+    "control": "difftest/archive/zip/buffer-primitives/review/main.go",
+    "review": "coverage/packages/archive/zip/writeBuf.uint32.md"
+  },
+  "writeBuf.uint64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/BufferPrimitives.lean",
+    "model_symbol": "GoLean.Archive.Zip.writeBufUint64",
+    "claim": "Stores the leading 8-byte little-endian value and advances the slice by 8, preserving subsequent bytes. A short visible slice panics before any state changes.",
+    "limits": "Nonnil receiver pointers with valid slice geometry, including nil slices. Bounds panics are compared as a category. Lean describes backing bytes, lengths, capacity and nilness. Direct Go also checks shared backing identity when the observed views have positive capacity.",
+    "configurations": "Pinned Go same-package overlay invokes all nine private methods directly. Checks 597 boundary and 60,000 sampled input fixtures per method using seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.writeBufUint64_order"
+    ],
+    "check": "difftest/archive/zip/buffer-primitives/check.go",
+    "review_sources": [
+      "difftest/archive/zip/buffer-primitives/testdata/primitives_test.go",
+      "lean/GoLean/Encoding/Binary/EndianRead.lean",
+      "lean/GoLean/Encoding/Binary/EndianPut.lean"
+    ],
+    "control": "difftest/archive/zip/buffer-primitives/review/main.go",
+    "review": "coverage/packages/archive/zip/writeBuf.uint64.md"
+  },
+  "readBuf.sub": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/BufferPrimitives.lean",
+    "model_symbol": "GoLean.Archive.Zip.readBufSub",
+    "claim": "Returns the requested prefix and advances the receiver by its length, preserving slice capacity and nilness. A negative or too-large count panics without changing the receiver, including counts that fit the backing capacity but exceed the visible length.",
+    "limits": "Nonnil receiver pointers with valid slice geometry, including nil slices. Bounds panics are compared as a category. Lean describes backing bytes, lengths, capacity and nilness. Direct Go also checks shared backing identity when the observed views have positive capacity.",
+    "configurations": "Pinned Go same-package overlay invokes all nine private methods directly. Checks 597 boundary and 60,000 sampled input fixtures per method using seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.readBufSub_zero"
+    ],
+    "check": "difftest/archive/zip/buffer-primitives/check.go",
+    "review_sources": [
+      "difftest/archive/zip/buffer-primitives/testdata/primitives_test.go",
+      "lean/GoLean/Encoding/Binary/EndianRead.lean",
+      "lean/GoLean/Encoding/Binary/EndianPut.lean"
+    ],
+    "control": "difftest/archive/zip/buffer-primitives/review/main.go",
+    "review": "coverage/packages/archive/zip/readBuf.sub.md"
+  },
+  "Reader.RegisterDecompressor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/LocalCodecs.lean",
+    "model_symbol": "GoLean.Archive.Zip.readerRegisterDecompressor",
+    "claim": "Allocates a map if absent and sets the requested method to the supplied callback, including nil, leaving other entries unchanged.",
+    "limits": "Sequential registration checks nil receiver, empty and populated local state, and exact callback identity by a distinguishing observation. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 864 boundaries and 60,000 samples at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.readerRegisterDecompressor_overwrites"
+    ],
+    "check": "difftest/archive/zip/local-codecs/check.go",
+    "review_sources": [
+      "difftest/archive/zip/local-codecs/testdata/codecs_test.go",
+      "difftest/archive/zip/local-codecs/review/testdata/isolation_test.go",
+      "lean/GoLean/Archive/Zip/RegisterCodecs.lean"
+    ],
+    "control": "difftest/archive/zip/local-codecs/review/main.go",
+    "review": "coverage/packages/archive/zip/Reader.RegisterDecompressor.md"
+  },
+  "Writer.RegisterCompressor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/LocalCodecs.lean",
+    "model_symbol": "GoLean.Archive.Zip.writerRegisterCompressor",
+    "claim": "Allocates a map if absent and sets the requested method to the supplied callback, including nil, leaving other entries unchanged.",
+    "limits": "Sequential registration checks nil receiver, empty and populated local state, and exact callback identity by a distinguishing observation. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 864 boundaries and 60,000 samples at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.writerRegisterCompressor_retainsOther"
+    ],
+    "check": "difftest/archive/zip/local-codecs/check.go",
+    "review_sources": [
+      "difftest/archive/zip/local-codecs/testdata/codecs_test.go",
+      "difftest/archive/zip/local-codecs/review/testdata/isolation_test.go",
+      "lean/GoLean/Archive/Zip/RegisterCodecs.lean"
+    ],
+    "control": "difftest/archive/zip/local-codecs/review/main.go",
+    "review": "coverage/packages/archive/zip/Writer.RegisterCompressor.md"
+  },
+  "Writer.compressor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/LocalCodecs.lean",
+    "model_symbol": "GoLean.Archive.Zip.writerCompressor",
+    "claim": "Returns a nonnil local compressor if present, otherwise delegates to the package-level lookup, including when the local key is present with a nil value.",
+    "limits": "Compares lookup result and panic categories before and after registration. Callback execution is outside the method; the native driver calls returned fixtures separately to identify them. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 864 boundaries and 60,000 samples at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.writerCompressor_nilFallback"
+    ],
+    "check": "difftest/archive/zip/local-codecs/check.go",
+    "review_sources": [
+      "difftest/archive/zip/local-codecs/testdata/codecs_test.go",
+      "difftest/archive/zip/local-codecs/review/testdata/isolation_test.go",
+      "lean/GoLean/Archive/Zip/RegisterCodecs.lean"
+    ],
+    "control": "difftest/archive/zip/local-codecs/review/main.go",
+    "review": "coverage/packages/archive/zip/Writer.compressor.md"
+  },
+  "compressor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/LocalCodecs.lean",
+    "model_symbol": "GoLean.Archive.Zip.lookupCompressor",
+    "claim": "Looks up the method in the package registry. Absent and typed nil values both return nil; a value of another dynamic type causes a type-assertion panic.",
+    "limits": "Sequential, isolated overlay with a saved and restored test slot in the package registry. Actual compression and concurrent registry interactions are not modeled. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 864 boundaries and 60,000 samples at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.lookupCompressor_typedNil"
+    ],
+    "check": "difftest/archive/zip/local-codecs/check.go",
+    "review_sources": [
+      "difftest/archive/zip/local-codecs/testdata/codecs_test.go",
+      "difftest/archive/zip/local-codecs/review/testdata/isolation_test.go",
+      "lean/GoLean/Archive/Zip/RegisterCodecs.lean"
+    ],
+    "control": "difftest/archive/zip/local-codecs/review/main.go",
+    "review": "coverage/packages/archive/zip/compressor.md"
+  },
+  "findSignatureInBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/DirectoryRecords.lean",
+    "model_symbol": "GoLean.Archive.Zip.findSignatureInBlock",
+    "claim": "Searches backward for the first eligible end-of-directory signature. Returns its index when the declared comment fits, otherwise returns -1 immediately. Returns -1 when no candidate matches.",
+    "limits": "Byte slices are read-only. The differential includes competing signatures, small arbitrary buffers and maximum-length comment boundaries. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes all three declarations directly on darwin/arm64. The shared check runs 1,379 boundary rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Archive.Zip.findSignatureInBlock_short",
+      "GoLean.Archive.Zip.findSignatureInBlock_terminal",
+      "GoLean.Archive.Zip.findSignatureInBlock_terminalTruncated"
+    ],
+    "check": "difftest/archive/zip/directory-records/check.go",
+    "review_sources": [
+      "difftest/archive/zip/directory-records/testdata/records_test.go"
+    ],
+    "control": "difftest/archive/zip/directory-records/review/main.go",
+    "review": "coverage/packages/archive/zip/findSignatureInBlock.md"
+  },
+  "findDirectory64End": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/DirectoryRecords.lean",
+    "model_symbol": "GoLean.Archive.Zip.findDirectory64End",
+    "claim": "Subtracts the locator width with signed 64-bit wrapping, skips a negative location, otherwise reads exactly 20 bytes at the computed offset. Forwards read errors, validates signature and single-disk fields, and converts the locator destination to signed 64-bit.",
+    "limits": "The scripted ReaderAt writes a byte prefix to the initially zero-filled buffer and returns a sampled count and error. The driver compares call count, width, offset, returned value and exact error identity. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes all three declarations directly on darwin/arm64. The shared check runs 1,379 boundary rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Archive.Zip.findDirectory64End_skips",
+      "GoLean.Archive.Zip.findDirectory64End_decodes"
+    ],
+    "check": "difftest/archive/zip/directory-records/check.go",
+    "review_sources": [
+      "difftest/archive/zip/directory-records/testdata/records_test.go"
+    ],
+    "control": "difftest/archive/zip/directory-records/review/main.go",
+    "review": "coverage/packages/archive/zip/findDirectory64End.md"
+  },
+  "readDirectory64End": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/DirectoryRecords.lean",
+    "model_symbol": "GoLean.Archive.Zip.readDirectory64End",
+    "claim": "Reads exactly 56 bytes at the supplied offset and forwards read errors. A bad signature yields ErrFormat. Otherwise writes the two 32-bit and four 64-bit directory fields while retaining comment state, or panics for a nil output pointer.",
+    "limits": "The scripted ReaderAt writes a byte prefix to the initially zero-filled buffer and returns a sampled count and error. The target has preset distinct fields and comment. The driver checks unchanged state on errors, read call count, width, offset, exact error identity and nil-pointer panic category. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes all three declarations directly on darwin/arm64. The shared check runs 1,379 boundary rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Archive.Zip.readDirectory64End_forwards",
+      "GoLean.Archive.Zip.readDirectory64End_badSignature",
+      "GoLean.Archive.Zip.readDirectory64End_decodes"
+    ],
+    "check": "difftest/archive/zip/directory-records/check.go",
+    "review_sources": [
+      "difftest/archive/zip/directory-records/testdata/records_test.go"
+    ],
+    "control": "difftest/archive/zip/directory-records/review/main.go",
+    "review": "coverage/packages/archive/zip/readDirectory64End.md"
+  },
+  "readDataDescriptor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/DataDescriptor.lean",
+    "model_symbol": "GoLean.Archive.Zip.readDataDescriptor",
+    "claim": "Recognizes the optional data descriptor signature and consumes 16 signed or 12 unsigned bytes on a complete descriptor. Compares the parsed CRC32 to the file header, ignores the two size words, and returns the exact read or checksum error.",
+    "limits": "Direct call with a nonnil file header and a finite byte prefix delivered in bounded chunks, ending in EOF, unexpected EOF, or an injected sentinel. Checks consumed byte count and error identity, including normalization of partial EOF separately for each read stage. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes both declarations directly on darwin/arm64. The shared check runs 2,956 boundary rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Archive.Zip.readDataDescriptor_empty",
+      "GoLean.Archive.Zip.readDataDescriptor_unsignedAtLimit"
+    ],
+    "check": "difftest/archive/zip/data-descriptor/check.go",
+    "review_sources": [
+      "difftest/archive/zip/data-descriptor/testdata/descriptor_test.go"
+    ],
+    "control": "difftest/archive/zip/data-descriptor/review/main.go",
+    "review": "coverage/packages/archive/zip/readDataDescriptor.md"
+  },
+  "fileWriter.writeDataDescriptor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/DataDescriptor.lean",
+    "model_symbol": "GoLean.Archive.Zip.writeDataDescriptor",
+    "claim": "Skips the write if the descriptor flag is clear. Otherwise writes the signature, CRC32 and two little-endian size fields once. The ZIP64 fields are used when either 64-bit size exceeds UINT32_MAX. Returns the writer error independently of the write count.",
+    "limits": "Direct call with a nonnil entry and a scripted writer. Compares the exact write argument, number of calls, and error identity, including short writes with nil error and independent legacy and 64-bit header fields. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes both declarations directly on darwin/arm64. The shared check runs 2,956 boundary rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Archive.Zip.writeDataDescriptor_disabled",
+      "GoLean.Archive.Zip.writeDataDescriptor_forwards",
+      "GoLean.Archive.Zip.writeDataDescriptor_zip64Width"
+    ],
+    "check": "difftest/archive/zip/data-descriptor/check.go",
+    "review_sources": [
+      "difftest/archive/zip/data-descriptor/testdata/descriptor_test.go"
+    ],
+    "control": "difftest/archive/zip/data-descriptor/review/main.go",
+    "review": "coverage/packages/archive/zip/fileWriter.writeDataDescriptor.md"
+  },
+  "toValidName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/FileIndex.lean",
+    "model_symbol": "GoLean.Archive.Zip.toValidName",
+    "claim": "Replaces backslashes with slashes, applies slash-based path cleaning, strips one leading slash and removes every leading ../ component, while preserving a bare .. after cleaning.",
+    "limits": "Byte strings include invalid UTF-8, NUL, mixed separators, lexical dot components and repeated leading traversal components. This is normalization only. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes all four declarations directly on darwin/arm64. The shared check runs 242 boundary rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Archive.Zip.toValidName_bareParent",
+      "GoLean.Archive.Zip.toValidName_root"
+    ],
+    "check": "difftest/archive/zip/file-index/check.go",
+    "review_sources": [
+      "difftest/archive/zip/file-index/testdata/index_test.go",
+      "lean/GoLean/Archive/Zip/FileListEntry.lean",
+      "lean/GoLean/Path/Filepath/Clean.lean"
+    ],
+    "control": "difftest/archive/zip/file-index/review/main.go",
+    "review": "coverage/packages/archive/zip/toValidName.md"
+  },
+  "Reader.initFileList": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/FileIndex.lean",
+    "model_symbol": "GoLean.Archive.Zip.initFileList",
+    "claim": "Builds the first file index from archive order. Normalizes names, skips empty results, preserves the first file identity for a duplicate, synthesizes missing parent directories, marks file-parent collisions, and sorts by directory and basename.",
+    "limits": "Fresh Reader with nonnil File pointers, compared by normalized names, source pointer identity, directory and duplicate flags, and order. Later calls, concurrent initialization and filesystem validation are outside scope. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes all four declarations directly on darwin/arm64. The shared check runs 242 boundary rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Archive.Zip.initFileList_empty",
+      "GoLean.Archive.Zip.initFileList_firstDuplicate"
+    ],
+    "check": "difftest/archive/zip/file-index/check.go",
+    "review_sources": [
+      "difftest/archive/zip/file-index/testdata/index_test.go",
+      "lean/GoLean/Archive/Zip/FileListEntry.lean",
+      "lean/GoLean/Path/Filepath/Clean.lean"
+    ],
+    "control": "difftest/archive/zip/file-index/review/main.go",
+    "review": "coverage/packages/archive/zip/Reader.initFileList.md"
+  },
+  "Reader.openLookup": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/FileIndex.lean",
+    "model_symbol": "GoLean.Archive.Zip.openLookup",
+    "claim": "Returns the root sentinel for dot or the exact entry pointer at the sorted lower bound when the stored name equals the query or query with one extra slash. Returns nil on a miss.",
+    "limits": "Direct lookup of raw queries against a fresh initialized index plus a direct stored trailing-slash fixture. The Lean model assumes entries sorted by the declaration’s comparator. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes all four declarations directly on darwin/arm64. The shared check runs 242 boundary rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Archive.Zip.openLookup_root",
+      "GoLean.Archive.Zip.openLookup_directory_withoutTrailingSlash"
+    ],
+    "check": "difftest/archive/zip/file-index/check.go",
+    "review_sources": [
+      "difftest/archive/zip/file-index/testdata/index_test.go",
+      "lean/GoLean/Archive/Zip/FileListEntry.lean",
+      "lean/GoLean/Path/Filepath/Clean.lean"
+    ],
+    "control": "difftest/archive/zip/file-index/review/main.go",
+    "review": "coverage/packages/archive/zip/Reader.openLookup.md"
+  },
+  "Reader.openReadDir": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/FileIndex.lean",
+    "model_symbol": "GoLean.Archive.Zip.openReadDir",
+    "claim": "Returns an aliased slice over the contiguous range of entries whose immediate parent equals the requested directory, including the correct empty insertion slice on a miss.",
+    "limits": "Direct query uses the initialized sorted reader index. The harness checks the returned range using slice capacity and the first element address for nonempty slices. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes all four declarations directly on darwin/arm64. The shared check runs 242 boundary rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Archive.Zip.openReadDir_empty",
+      "GoLean.Archive.Zip.openReadDir_directChildren"
+    ],
+    "check": "difftest/archive/zip/file-index/check.go",
+    "review_sources": [
+      "difftest/archive/zip/file-index/testdata/index_test.go",
+      "lean/GoLean/Archive/Zip/FileListEntry.lean",
+      "lean/GoLean/Path/Filepath/Clean.lean"
+    ],
+    "control": "difftest/archive/zip/file-index/review/main.go",
+    "review": "coverage/packages/archive/zip/Reader.openReadDir.md"
+  },
+  "writeHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/RawHeader.lean",
+    "model_symbol": "GoLean.Archive.Zip.writeLocalHeader",
+    "claim": "Rejects overlong name before overlong extra. Emits the local header, name, extra and generated ZIP64 extra in order, stopping at the first write error. Uses known CRC and sizes only for raw entries without the descriptor flag and writes both ZIP64 sizes when either exceeds the legacy width.",
+    "limits": "The Lean wire records all header and ZIP64 bytes, and native fixtures assert unchanged name and extra bytes and io.StringWriter dispatch. Scripted writes can return any sampled short count and a sentinel at a selected stage. Includes modulo-65536 total extra length, legacy size threshold and masked version fields. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes all three declarations directly on darwin/arm64. The shared check runs 1,220 boundary rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Archive.Zip.writeLocalHeader_checksNameFirst"
+    ],
+    "check": "difftest/archive/zip/raw-header/check.go",
+    "review_sources": [
+      "difftest/archive/zip/raw-header/testdata/raw_header_test.go"
+    ],
+    "control": "difftest/archive/zip/raw-header/review/main.go",
+    "review": "coverage/packages/archive/zip/writeHeader.md"
+  },
+  "Writer.prepare": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/RawHeader.lean",
+    "model_symbol": "GoLean.Archive.Zip.prepareRawHeader",
+    "claim": "Closes an existing live last writer before testing whether the new header pointer equals the last directory header. Forwards a close error first, distinguishes already closed and absent writers and permits matching an earlier pointer.",
+    "limits": "Observable previous-writer close and state use a nonraw entry with a scripted compressor close callback and an optional sentinel. Actual compression and concurrent writer access are outside scope. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes all three declarations directly on darwin/arm64. The shared check runs 1,220 boundary rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Archive.Zip.prepareRawHeader_closeBeforeDuplicate"
+    ],
+    "check": "difftest/archive/zip/raw-header/check.go",
+    "review_sources": [
+      "difftest/archive/zip/raw-header/testdata/raw_header_test.go"
+    ],
+    "control": "difftest/archive/zip/raw-header/review/main.go",
+    "review": "coverage/packages/archive/zip/Writer.prepare.md"
+  },
+  "Writer.CreateRaw": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/RawHeader.lean",
+    "model_symbol": "GoLean.Archive.Zip.createRaw",
+    "claim": "Prepares the writer, saturates legacy sizes, appends the same header pointer with raw flag and current offset, then writes the local header. On success returns a directory or file writer according to the raw name suffix and updates the last writer accordingly.",
+    "limits": "Uses serial nonnil headers and an initialized count writer with a scripted sink. Checks legacy sizes, call data, pointer and state, partial count, offset, preserved state on preparation error and retained directory entry on header error. Delegated prior close uses the preparation fixture. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes all three declarations directly on darwin/arm64. The shared check runs 1,220 boundary rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Archive.Zip.createRaw_appendsBeforeValidation"
+    ],
+    "check": "difftest/archive/zip/raw-header/check.go",
+    "review_sources": [
+      "difftest/archive/zip/raw-header/testdata/raw_header_test.go"
+    ],
+    "control": "difftest/archive/zip/raw-header/review/main.go",
+    "review": "coverage/packages/archive/zip/Writer.CreateRaw.md"
+  },
+  "fileWriter.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/FileWriter.lean",
+    "model_symbol": "GoLean.Archive.Zip.fileWriterWrite",
+    "claim": "Returns the closed-file error without invoking a writer for a closed receiver. An open raw receiver forwards the input directly. An open nonraw receiver updates the IEEE CRC before forwarding the input and adds the returned byte count modulo 2^64, including on error.",
+    "limits": "Projects closed state, delegated writer identity, returned count and error identity, CRC and raw count. Uses scripted writer results, initialized concrete state, and valid counts in the buffered input domain. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 4,096 boundaries and 60,000 samples at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.fileWriterWrite_closed"
+    ],
+    "check": "difftest/archive/zip/file-writer/check.go",
+    "review_sources": [
+      "difftest/archive/zip/file-writer/testdata/file_writer_test.go",
+      "lean/GoLean/Archive/Zip/DataDescriptor.lean"
+    ],
+    "control": "difftest/archive/zip/file-writer/review/main.go",
+    "review": "coverage/packages/archive/zip/fileWriter.Write.md"
+  },
+  "fileWriter.close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/FileWriter.lean",
+    "model_symbol": "GoLean.Archive.Zip.fileWriterClose",
+    "claim": "Rejects repeated closure and marks a live receiver closed before invoking callbacks. Raw closure emits the existing descriptor when enabled. Nonraw closure propagates compressor failure immediately, then on success records final CRC and sizes, chooses legacy or ZIP64 fields, and propagates any enabled descriptor writer error.",
+    "limits": "Projects closed state, compressor callback count, exact error identity, header fields and descriptor bytes. Compression, other callback effects, reentrancy, concurrency and invalid internal pointers are outside the scripted callback domain. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 4,096 boundaries and 60,000 samples at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.fileWriterClose_compressorFailure"
+    ],
+    "check": "difftest/archive/zip/file-writer/check.go",
+    "review_sources": [
+      "difftest/archive/zip/file-writer/testdata/file_writer_test.go",
+      "lean/GoLean/Archive/Zip/DataDescriptor.lean"
+    ],
+    "control": "difftest/archive/zip/file-writer/review/main.go",
+    "review": "coverage/packages/archive/zip/fileWriter.close.md"
+  },
+  "FileInfoHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/FileInfoHeader.lean",
+    "model_symbol": "GoLean.Archive.Zip.fileInfoHeader",
+    "claim": "Calls Size, Name, ModTime and Mode once in order. Creates a header with the exact name, unsigned size and saturated legacy size, UTC modification time and DOS words, and creator version and mode attributes. Other fields remain zero and the error is nil.",
+    "limits": "Projects initialized FileInfo callbacks and uses the UTC civil fields of the returned instant. Driver checks whole-header remaining fields, timestamp location and callback sequence. Callback panic and side effects beyond the call trace are outside this domain. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 1,152 boundaries and 60,000 samples at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.fileInfoHeader_size64"
+    ],
+    "check": "difftest/archive/zip/file-info-header/check.go",
+    "review_sources": [
+      "difftest/archive/zip/file-info-header/testdata/file_info_header_test.go",
+      "lean/GoLean/Archive/Zip/DOSTime.lean",
+      "lean/GoLean/Archive/Zip/FileMode.lean"
+    ],
+    "control": "difftest/archive/zip/file-info-header/review/main.go",
+    "review": "coverage/packages/archive/zip/FileInfoHeader.md"
+  },
+  "Writer.Create": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/WriterCreate.lean",
+    "model_symbol": "GoLean.Archive.Zip.writerCreate",
+    "claim": "Creates a fresh header from the exact name bytes with the Deflate method, delegates to CreateHeader, and returns both of its results.",
+    "limits": "Models the outer call using the two populated request fields and an opaque delegate outcome. Go compares the native writer state, returned error or writer, and emitted bytes with the same fixture using CreateHeader directly. Compression callbacks are scripted. The differential is sampled.",
+    "configurations": "Pinned Go invokes each public declaration directly. Checks 40 boundaries and 60,000 samples at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.writerCreate_forwards"
+    ],
+    "check": "difftest/archive/zip/writer-create/check.go",
+    "control": "difftest/archive/zip/writer-create/review/main.go",
+    "review": "coverage/packages/archive/zip/Writer.Create.md"
+  },
+  "newFlateReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/FlatePoolConstructors.lean",
+    "model_symbol": "GoLean.Archive.Zip.newFlateReader",
+    "claim": "Reuses a matching pooled reader after resetting it to the supplied source with a nil dictionary, ignoring the reset error. An empty pool or an entry that does not implement io.ReadCloser selects a fresh reader.",
+    "limits": "Models serial fixture lookup, reset and wrapper identity. Native overlay also verifies output bytes with compressed input for a fresh reader and a scripted matching resetter on reuse. Pool concurrency and invalid matching readers that lack Reset are outside scope. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 48 boundaries and 60,000 samples at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.newFlateReader_resetFailure"
+    ],
+    "check": "difftest/archive/zip/flate-pool-constructors/check.go",
+    "review_sources": [
+      "difftest/archive/zip/flate-pool-constructors/testdata/pool_test.go"
+    ],
+    "control": "difftest/archive/zip/flate-pool-constructors/review/main.go",
+    "review": "coverage/packages/archive/zip/newFlateReader.md"
+  },
+  "newFlateWriter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/FlatePoolConstructors.lean",
+    "model_symbol": "GoLean.Archive.Zip.newFlateWriter",
+    "claim": "Resets a matching pooled Flate writer to the new sink, preserving the writer identity and its compression level. An empty pool or mismatched entry allocates a writer with level 5.",
+    "limits": "Models serial fixture lookup, reuse and fresh compression level. Native overlay verifies byte streams against independent flate.Writer references and checks that a reused writer writes to the new sink. Codec internals and concurrent pool activity are outside scope. Fresh and wrong-type writer cases occur in the boundary matrix. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 48 boundaries and 60,000 samples at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.newFlateWriter_freshLevel"
+    ],
+    "check": "difftest/archive/zip/flate-pool-constructors/check.go",
+    "review_sources": [
+      "difftest/archive/zip/flate-pool-constructors/testdata/pool_test.go"
+    ],
+    "control": "difftest/archive/zip/flate-pool-constructors/review/main.go",
+    "review": "coverage/packages/archive/zip/newFlateWriter.md"
+  },
+  "pooledFlateReader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/FlatePoolMethods.lean",
+    "model_symbol": "GoLean.Archive.Zip.pooledFlateRead",
+    "claim": "Returns zero and the closed error on a cleared wrapper. With a live reader, reads into the supplied buffer and forwards the count and error without changing the handle.",
+    "limits": "Sequential wrapper projection. A scripted reader observes call count, output bytes and injected partial errors. Synchronization and codec internals are outside scope. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 64 boundaries and 60,000 samples at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.pooledFlateRead_closed"
+    ],
+    "check": "difftest/archive/zip/flate-pool-methods/check.go",
+    "review_sources": [
+      "difftest/archive/zip/flate-pool-methods/testdata/pool_test.go",
+      "difftest/archive/zip/flate-pool-methods/testdata/review_test.go"
+    ],
+    "control": "difftest/archive/zip/flate-pool-methods/review/main.go",
+    "review": "coverage/packages/archive/zip/pooledFlateReader.Read.md"
+  },
+  "pooledFlateWriter.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/FlatePoolMethods.lean",
+    "model_symbol": "GoLean.Archive.Zip.pooledFlateWrite",
+    "claim": "Returns zero and the closed error on a cleared wrapper. With a live writer, forwards the input to the writer and returns its count and error without changing the handle.",
+    "limits": "Sequential wrapper projection of liveness and delegate receipt. Native live writer fixtures use short buffered writes accepted by a fresh or reset Flate writer; preexisting and write-time compressor errors are outside the sampled domain. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 64 boundaries and 60,000 samples at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.pooledFlateWrite_closed"
+    ],
+    "check": "difftest/archive/zip/flate-pool-methods/check.go",
+    "review_sources": [
+      "difftest/archive/zip/flate-pool-methods/testdata/pool_test.go",
+      "difftest/archive/zip/flate-pool-methods/testdata/review_test.go"
+    ],
+    "control": "difftest/archive/zip/flate-pool-methods/review/main.go",
+    "review": "coverage/packages/archive/zip/pooledFlateWriter.Write.md"
+  },
+  "pooledFlateReader.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/FlatePoolMethods.lean",
+    "model_symbol": "GoLean.Archive.Zip.pooledFlateReaderClose",
+    "claim": "On a live wrapper closes the delegate, clears the handle and returns the delegate error. Repeated close succeeds without another close call.",
+    "limits": "Sequential wrapper projection using a scripted reader with close callback counts and injected close failures. Pool residency is outside the observation. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 64 boundaries and 60,000 samples at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.pooledFlateReaderClose_clears"
+    ],
+    "check": "difftest/archive/zip/flate-pool-methods/check.go",
+    "review_sources": [
+      "difftest/archive/zip/flate-pool-methods/testdata/pool_test.go",
+      "difftest/archive/zip/flate-pool-methods/testdata/review_test.go"
+    ],
+    "control": "difftest/archive/zip/flate-pool-methods/review/main.go",
+    "review": "coverage/packages/archive/zip/pooledFlateReader.Close.md"
+  },
+  "pooledFlateWriter.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/FlatePoolMethods.lean",
+    "model_symbol": "GoLean.Archive.Zip.pooledFlateWriterClose",
+    "claim": "On a live wrapper closes the delegate, clears the handle and returns the delegate error. Repeated close succeeds without another close call.",
+    "limits": "Sequential wrapper projection using a concrete Flate writer and scripted output sink to observe successful and failed close flushes. Pool residency is outside the observation. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 64 boundaries and 60,000 samples at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.pooledFlateWriterClose_clears"
+    ],
+    "check": "difftest/archive/zip/flate-pool-methods/check.go",
+    "review_sources": [
+      "difftest/archive/zip/flate-pool-methods/testdata/pool_test.go",
+      "difftest/archive/zip/flate-pool-methods/testdata/review_test.go"
+    ],
+    "control": "difftest/archive/zip/flate-pool-methods/review/main.go",
+    "review": "coverage/packages/archive/zip/pooledFlateWriter.Close.md"
+  },
+  "checksumReader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/ChecksumRead.lean",
+    "model_symbol": "GoLean.Archive.Zip.checksumRead",
+    "claim": "Short-circuits sticky errors, hashes the returned bytes, and increments the uint64 byte count. Overruns and premature EOF return zero and leave the error nonsticky. At exact EOF validates any descriptor and CRC before recording the terminal error.",
+    "limits": "Two sequential calls on an initialized reader with scripted bytes and backend EOF or error. The model receives the post-write CRC and delegates descriptor parsing to the existing model. Native checks actual buffer and hash slices, state, exact errors, and descriptor consumption for byte-stream descriptors with terminal EOF. Concurrent reads, backend panics or invalid counts are outside scope. The differential is sampled.",
+    "configurations": "Pinned Go same-package overlay invokes the private declaration twice per row directly on darwin/arm64. The shared check runs 9,072 boundary rows and 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Archive.Zip.checksumRead_sticky",
+      "GoLean.Archive.Zip.checksumRead_sizeMismatch"
+    ],
+    "check": "difftest/archive/zip/checksum-read/check.go",
+    "review_sources": [
+      "difftest/archive/zip/checksum-read/testdata/checksum_test.go",
+      "lean/GoLean/Archive/Zip/DataDescriptor.lean"
+    ],
+    "control": "difftest/archive/zip/checksum-read/review/main.go",
+    "review": "coverage/packages/archive/zip/checksumReader.Read.md"
+  },
+  "Reader.Open": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/ReaderOpen.lean",
+    "model_symbol": "GoLean.Archive.Zip.readerOpen",
+    "claim": "Initializes the file index, rejects invalid UTF-8 or invalid fs path components, and distinguishes missing entries, directory wrappers with their direct child window, files, and the regular-file delegate error.",
+    "limits": "Models first open on a populated reader with existing index evidence and projected File.Open outcome. Native same-package fixtures check exact path errors, root and nested directory child windows, Store data and exact unsupported-method error identity. Concurrent mutation and codec internals are outside scope.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 144 boundary fixtures and 60,000 sampled queries at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.readerOpen_invalid"
+    ],
+    "check": "difftest/archive/zip/reader-open/check.go",
+    "review_sources": [
+      "difftest/archive/zip/reader-open/testdata/open_test.go",
+      "difftest/archive/zip/reader-open/review/testdata/window_test.go",
+      "lean/GoLean/Archive/Zip/FileIndex.lean",
+      "lean/GoLean/Archive/Zip/DetectUTF8.lean"
+    ],
+    "control": "difftest/archive/zip/reader-open/review/main.go",
+    "review": "coverage/packages/archive/zip/Reader.Open.md"
+  },
+  "NewReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/ReaderConstructors.lean",
+    "model_symbol": "GoLean.Archive.Zip.newReader",
+    "claim": "Rejects negative sizes without invoking the reader. Retains the initialized reader on success or the ErrInsecurePath sentinel and returns nil with other initialization errors.",
+    "limits": "Projects Reader.init to its outcome. The overlay checks actual small ZIP metadata and retained reader identity, malformed archives, size zero and negative size, exact injected ReaderAt error identity and insecure name mode. Reader.init parsing is outside the model.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 113 fixed fixtures across the recorded finite outcome matrix on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.newReader_negative"
+    ],
+    "check": "difftest/archive/zip/reader-constructors/check.go",
+    "review_sources": [
+      "difftest/archive/zip/reader-constructors/testdata/reader_test.go"
+    ],
+    "control": "difftest/archive/zip/reader-constructors/review/main.go",
+    "review": "coverage/packages/archive/zip/NewReader.md"
+  },
+  "OpenReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/ReaderConstructors.lean",
+    "model_symbol": "GoLean.Archive.Zip.openReader",
+    "claim": "Opens and stats the named file, delegates initialization, and retains the opened file in the returned reader on success or ErrInsecurePath. Returns nil on failures in other categories.",
+    "limits": "Projects os.Open, Stat and Reader.init outcomes. The finite overlay observes missing file, malformed input, successful initialization and retention after ErrInsecurePath. Stat failure and external observation of file closure on initialization failure are outside the tested domain.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 113 fixed fixtures across the recorded finite outcome matrix on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.openReader_retainsInsecure"
+    ],
+    "check": "difftest/archive/zip/reader-constructors/check.go",
+    "review_sources": [
+      "difftest/archive/zip/reader-constructors/testdata/reader_test.go"
+    ],
+    "control": "difftest/archive/zip/reader-constructors/review/main.go",
+    "review": "coverage/packages/archive/zip/OpenReader.md"
+  },
+  "ReadCloser.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/ReaderConstructors.lean",
+    "model_symbol": "GoLean.Archive.Zip.readCloserClose",
+    "claim": "Delegates closure to the embedded file and returns its error.",
+    "limits": "Models the delegate result as opaque. Native finite fixtures use live, already closed and nil embedded files and check exact error category, path metadata and rejection of subsequent file operations. Nil receiver and concurrent use are outside scope.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 113 fixed fixtures across the recorded finite outcome matrix on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.readCloserClose_forwards"
+    ],
+    "check": "difftest/archive/zip/reader-constructors/check.go",
+    "review_sources": [
+      "difftest/archive/zip/reader-constructors/testdata/reader_test.go"
+    ],
+    "control": "difftest/archive/zip/reader-constructors/review/main.go",
+    "review": "coverage/packages/archive/zip/ReadCloser.Close.md"
+  },
+  "headerFileInfo.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/HeaderString.lean",
+    "model_symbol": "GoLean.Archive.Zip.headerFileInfoString",
+    "claim": "Formats mode text, signed size, second-resolution UTC timestamp and exact basename bytes, appending a slash for directories.",
+    "limits": "Composes existing header metadata models with a supplied UTC calendar view of the modification time and models the byte formatting. Native fixtures cover both modern timestamps and packed DOS fallback, signed extremes, Unix and DOS mode metadata, and invalid UTF-8 names. Nil header pointer is outside scope.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 900 boundary fixtures and 60,000 sampled headers at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.headerFileInfoString_directory"
+    ],
+    "check": "difftest/archive/zip/header-string/check.go",
+    "review_sources": [
+      "difftest/archive/zip/header-string/testdata/string_test.go",
+      "lean/GoLean/Archive/Zip/HeaderInfo.lean",
+      "lean/GoLean/Archive/Zip/DOSTime.lean"
+    ],
+    "control": "difftest/archive/zip/header-string/review/main.go",
+    "review": "coverage/packages/archive/zip/headerFileInfo.String.md"
+  },
+  "Writer.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/WriterCopy.lean",
+    "model_symbol": "GoLean.Archive.Zip.writerCopy",
+    "claim": "Opens the raw source, passes an independent shallow header copy to CreateRaw, and copies raw bytes. Each delegated error is forwarded and earlier failures prevent body reads.",
+    "limits": "Models delegations by their error and retention receipts. The native overlay observes the actual destination header identity and shared Extra storage, exact raw payload bytes up to a failure, and skip of body reads on OpenRaw or CreateRaw errors. Bounded payloads and destination headers exclude overlarge size arithmetic. Codec work does not participate in raw copy.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 36 boundary fixtures and 60,000 sampled cases at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.writerCopy_openFailure"
+    ],
+    "check": "difftest/archive/zip/writer-copy/check.go",
+    "review_sources": [
+      "difftest/archive/zip/writer-copy/testdata/copy_test.go",
+      "difftest/archive/zip/writer-copy/review/testdata/order_test.go"
+    ],
+    "control": "difftest/archive/zip/writer-copy/review/main.go",
+    "review": "coverage/packages/archive/zip/Writer.Copy.md"
+  },
+  "Writer.AddFS": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/WriterAddFS.lean",
+    "model_symbol": "GoLean.Archive.Zip.writerAddFS",
+    "claim": "Processes the filesystem walk in order, skips the root entry, creates directory and regular-file headers, copies regular-file bytes, and closes opened sources while forwarding the first walk, metadata, creation, open or copy error.",
+    "limits": "Projects fs.WalkDir to ordered callback events and FileInfoHeader/CreateHeader to fixture metadata and constructor receipts. Uses a finite nested filesystem, scripted delegate failures and a recording compressor. Concurrency, filesystem traversal internals and failures after CreateHeader has appended a header are outside the modeled domain. Source close errors do not alter the result.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 240 exhaustive combinations of fault stage, target and payload on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.writerAddFS_rootSkipped"
+    ],
+    "check": "difftest/archive/zip/writer-addfs/check.go",
+    "review_sources": [
+      "difftest/archive/zip/writer-addfs/testdata/addfs_test.go"
+    ],
+    "control": "difftest/archive/zip/writer-addfs/review/main.go",
+    "review": "coverage/packages/archive/zip/Writer.AddFS.md"
+  },
+  "readDirectoryEnd": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/DirectoryEnd.lean",
+    "model_symbol": "GoLean.Archive.Zip.readDirectoryEnd",
+    "claim": "Scans the two end windows, decodes the selected directory record and comment, follows ZIP64 locator and replacement records when signaled, checks signed bounds, and applies the zero-base compatibility probe.",
+    "limits": "The ReaderAt callback supplies bytes and error categories. Uses nonnegative size and bounded synthetic byte buffers including full-length comments, ZIP64 malformed locator/record and signed boundary values. Directory-header parsing in the final compatibility check is a delegated boolean observed through actual valid or missing headers. Concurrency and arbitrary ReaderAt side effects are outside scope.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 69 boundary fixtures and 60,000 sampled cases at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.readDirectoryEnd_empty"
+    ],
+    "check": "difftest/archive/zip/directory-end/check.go",
+    "review_sources": [
+      "difftest/archive/zip/directory-end/testdata/end_test.go",
+      "lean/GoLean/Archive/Zip/DirectoryRecords.lean"
+    ],
+    "control": "difftest/archive/zip/directory-end/review/main.go",
+    "review": "coverage/packages/archive/zip/readDirectoryEnd.md"
+  },
+  "Writer.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/WriterClose.lean",
+    "model_symbol": "GoLean.Archive.Zip.writerClose",
+    "claim": "Closes a live last file before finalization, rejects repeat closure, emits exact central directory and end records including ZIP64 fields, and returns the scripted sink failure with its accepted output prefix.",
+    "limits": "Bounded entry lists and header strings with a nonnegative starting count. The last-file branch uses a raw descriptor-free success or scripted compressor-close failure. Observes central bytes, stored writer closed state and last-file pointer clearing. Huge record counts and side effects following incomplete central writes are outside sampled domain.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 2,048 boundary fixtures and 60,000 sampled cases at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.writerClose_lastFailure"
+    ],
+    "check": "difftest/archive/zip/writer-close/check.go",
+    "review_sources": [
+      "difftest/archive/zip/writer-close/testdata/close_test.go"
+    ],
+    "control": "difftest/archive/zip/writer-close/review/main.go",
+    "review": "coverage/packages/archive/zip/Writer.Close.md"
+  },
+  "readDirectoryHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/DirectoryHeader.lean",
+    "model_symbol": "GoLean.Archive.Zip.readDirectoryHeader",
+    "claim": "Reads the fixed central directory header and variable fields, updates the receiver progressively, chooses the encoding flag, and interprets ZIP64, NTFS, Unix and extended timestamp extras using pinned precedence and error rules.",
+    "limits": "Fresh File and byte-slice reader, exact fixed and variable field bytes, offset, partial state and time instant and zone categories. Reader faults other than EOF and unexpected EOF, nil File, and allocation capacity are outside scope. Bounded extra arrays include malformed outer and nested fields.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 1,920 boundary fixtures and 60,000 sampled cases at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.readDirectoryHeader_empty"
+    ],
+    "check": "difftest/archive/zip/directory-header/check.go",
+    "review_sources": [
+      "difftest/archive/zip/directory-header/testdata/header_test.go",
+      "lean/GoLean/Archive/Zip/DirectoryRecords.lean",
+      "lean/GoLean/Archive/Zip/DetectUTF8.lean",
+      "lean/GoLean/Archive/Zip/DOSTime.lean",
+      "lean/GoLean/Archive/Zip/TimeZone.lean"
+    ],
+    "control": "difftest/archive/zip/directory-header/review/main.go",
+    "review": "coverage/packages/archive/zip/readDirectoryHeader.md"
+  },
+  "Reader.init": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/ReaderInit.lean",
+    "model_symbol": "GoLean.Archive.Zip.readerInit",
+    "claim": "Obtains the directory end, installs the decoded base and comment, reads entries and rebases their offsets, checks the count modulo 65536, and reports insecure paths after successful directory traversal when configured.",
+    "limits": "Composes integrated directory-end and central-header parsers in the differential driver and uses the Unix locality profile. Fresh Reader and bounded byte buffers with scripted first-directory or end-read faults. Observes nilness of the file slice, initialized source and entry identities, but does not model allocation capacity or arbitrary ReaderAt behavior.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 1,344 boundary fixtures and 60,000 sampled cases at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.readerInit_empty"
+    ],
+    "check": "difftest/archive/zip/reader-init/check.go",
+    "review_sources": [
+      "difftest/archive/zip/reader-init/testdata/init_test.go",
+      "lean/GoLean/Archive/Zip/DirectoryEnd.lean",
+      "lean/GoLean/Archive/Zip/DirectoryHeader.lean",
+      "lean/GoLean/Path/Filepath/IsLocal.lean"
+    ],
+    "control": "difftest/archive/zip/reader-init/review/main.go",
+    "review": "coverage/packages/archive/zip/Reader.init.md"
+  },
+  "Writer.CreateHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/CreateHeader.lean",
+    "model_symbol": "GoLean.Archive.Zip.createHeader",
+    "claim": "Prepares the previous writer, sets encoding bits and versions, applies local DOS and extended timestamps, picks directory or compressor behavior, retains the caller header, and emits local bytes while preserving append and last-writer ordering on failure.",
+    "limits": "Fresh serial Writer fixture with previous-file closure projected by the integrated preparation model, a scripted compressor at method 99, and an exact initial output count. Includes fixed write failures and oversized name/extra validation, mutable header fields and ownership, and distinct initialized writer results. Subsequent codec work, concurrent use and nil pointers are outside scope.",
+    "configurations": "Pinned Go same-package overlay invokes each private or public declaration directly. Checks 728 boundary fixtures and 60,000 sampled cases at seeds 17, 2718 and 65537 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.createHeader_previousFailure"
+    ],
+    "check": "difftest/archive/zip/create-header/check.go",
+    "review_sources": [
+      "difftest/archive/zip/create-header/testdata/create_test.go",
+      "lean/GoLean/Archive/Zip/RawHeader.lean",
+      "lean/GoLean/Archive/Zip/DetectUTF8.lean",
+      "lean/GoLean/Archive/Zip/DOSTime.lean"
+    ],
+    "control": "difftest/archive/zip/create-header/review/main.go",
+    "review": "coverage/packages/archive/zip/Writer.CreateHeader.md"
+  },
+  "init@register.go:109": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Zip/RegisterInit.lean",
+    "model_symbol": "GoLean.Archive.Zip.initZipRegistries",
+    "claim": "Initializes exactly the Store and Deflate compressor and decompressor bindings, selecting pass-through Store wrappers and pooled Flate constructors.",
+    "limits": "The Go language runs the actual initializer before the isolated test starts. Native checks both complete registries, lookup absence, type and callback identity where comparable, and selected byte flows of the four installed callbacks. Compression internals and subsequent registration are outside scope.",
+    "configurations": "Pinned Go same-package overlay observes package-init state in a fresh process. Checks all 65,536 uint16 method keys on darwin/arm64.",
+    "theorems": [
+      "GoLean.Archive.Zip.initZipRegistries_deflate"
+    ],
+    "check": "difftest/archive/zip/register-init/check.go",
+    "review_sources": [
+      "difftest/archive/zip/register-init/testdata/init_test.go"
+    ],
+    "control": "difftest/archive/zip/register-init/review/main.go",
+    "review": "coverage/packages/archive/zip/register-init.md"
   }
 }

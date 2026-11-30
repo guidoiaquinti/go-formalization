@@ -1,0 +1,148 @@
+{
+  "Struct.InitializeMultiline": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/WhitespaceOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.WhitespaceOptions.initializeMultiline",
+    "claim": "Supplies missing space-after-colon, space-after-comma, and indentation defaults while retaining explicit values.",
+    "limits": "The option projection models all three states of each boolean flag and absent or present indent payloads. Native checks compare presence and values, preserve indent-prefix bytes, and check an unrelated flag.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes both declarations directly and compares compiled Lean on 2,916 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.WhitespaceOptions.initializeMultiline_preservesExplicitFalse"
+    ],
+    "check": "difftest/encoding/json/internal/jsonopts/whitespace/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonopts/whitespace/testdata/whitespace_test.go",
+      "difftest/encoding/json/internal/jsonopts/whitespace/review/testdata/whitespace_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonopts/whitespace/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonopts/Struct.InitializeMultiline.md"
+  },
+  "ChangedWhitespace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/WhitespaceOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.WhitespaceOptions.changedWhitespace",
+    "claim": "Detects effective changes in the multiline and spacing flags, and changes in indentation bytes when the new multiline flag is true.",
+    "limits": "Canonical option flags with an unset flag reading false. Indentation and prefix strings are treated as byte sequences.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes both declarations directly and compares compiled Lean on 2,916 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.WhitespaceOptions.changedWhitespace_withoutMultiline"
+    ],
+    "check": "difftest/encoding/json/internal/jsonopts/whitespace/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonopts/whitespace/testdata/whitespace_test.go",
+      "difftest/encoding/json/internal/jsonopts/whitespace/review/testdata/whitespace_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonopts/whitespace/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonopts/ChangedWhitespace.md"
+  },
+  "Struct.JSONOptions": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/OptionMarkers.lean",
+    "model_symbol": "GoLean.Encoding.Json.OptionMarkers.structJSONOptions",
+    "claim": "Returns without changing the option struct, including when the receiver is nil.",
+    "limits": "Models the empty marker bodies and two format-option identities. Caller-side address allocation and other option semantics are outside scope.",
+    "configurations": "Direct private-package Go calls through an overlay, compiled Lean, and independent state and identity checks. 60,400 cases including 400 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.OptionMarkers.structJSONOptions_nil"
+    ],
+    "check": "difftest/encoding/json/internal/jsonopts/markers/check.go"
+  },
+  "ByteLimit.JSONOptions": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/OptionMarkers.lean",
+    "model_symbol": "GoLean.Encoding.Json.OptionMarkers.byteLimitJSONOptions",
+    "claim": "The marker returns normally for every signed byte limit.",
+    "limits": "Models the empty marker bodies and two format-option identities. Caller-side address allocation and other option semantics are outside scope.",
+    "configurations": "Direct private-package Go calls through an overlay, compiled Lean, and independent state and identity checks. 60,400 cases including 400 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.OptionMarkers.byteLimitJSONOptions_inert"
+    ],
+    "check": "difftest/encoding/json/internal/jsonopts/markers/check.go"
+  },
+  "DepthLimit.JSONOptions": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/OptionMarkers.lean",
+    "model_symbol": "GoLean.Encoding.Json.OptionMarkers.depthLimitJSONOptions",
+    "claim": "The marker returns normally for every signed depth limit.",
+    "limits": "Models the empty marker bodies and two format-option identities. Caller-side address allocation and other option semantics are outside scope.",
+    "configurations": "Direct private-package Go calls through an overlay, compiled Lean, and independent state and identity checks. 60,400 cases including 400 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.OptionMarkers.depthLimitJSONOptions_inert"
+    ],
+    "check": "difftest/encoding/json/internal/jsonopts/markers/check.go"
+  },
+  "Indent.JSONOptions": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/OptionMarkers.lean",
+    "model_symbol": "GoLean.Encoding.Json.OptionMarkers.indentJSONOptions",
+    "claim": "The marker returns normally for arbitrary indent bytes.",
+    "limits": "Models the empty marker bodies and two format-option identities. Caller-side address allocation and other option semantics are outside scope.",
+    "configurations": "Direct private-package Go calls through an overlay, compiled Lean, and independent state and identity checks. 60,400 cases including 400 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.OptionMarkers.indentJSONOptions_inert"
+    ],
+    "check": "difftest/encoding/json/internal/jsonopts/markers/check.go"
+  },
+  "IndentPrefix.JSONOptions": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/OptionMarkers.lean",
+    "model_symbol": "GoLean.Encoding.Json.OptionMarkers.indentPrefixJSONOptions",
+    "claim": "The marker returns normally for arbitrary indent-prefix bytes.",
+    "limits": "Models the empty marker bodies and two format-option identities. Caller-side address allocation and other option semantics are outside scope.",
+    "configurations": "Direct private-package Go calls through an overlay, compiled Lean, and independent state and identity checks. 60,400 cases including 400 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.OptionMarkers.indentPrefixJSONOptions_inert"
+    ],
+    "check": "difftest/encoding/json/internal/jsonopts/markers/check.go"
+  },
+  "ExperimentalSupportFormatTag": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/OptionMarkers.lean",
+    "model_symbol": "GoLean.Encoding.Json.OptionMarkers.experimentalSupportFormatTag",
+    "claim": "Returns one of two stable, distinct option identities for the Boolean input.",
+    "limits": "Models the empty marker bodies and two format-option identities. Caller-side address allocation and other option semantics are outside scope.",
+    "configurations": "Direct private-package Go calls through an overlay, compiled Lean, and independent state and identity checks. 60,400 cases including 400 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.OptionMarkers.experimentalSupportFormatTag_distinct"
+    ],
+    "check": "difftest/encoding/json/internal/jsonopts/markers/check.go"
+  },
+  "supportFormatTag.ExperimentalSupportFormatTag": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/OptionMarkers.lean",
+    "model_symbol": "GoLean.Encoding.Json.OptionMarkers.supportFormatTag",
+    "claim": "Returns the stored Boolean. A nil receiver panics.",
+    "limits": "Models the empty marker bodies and two format-option identities. Caller-side address allocation and other option semantics are outside scope.",
+    "configurations": "Direct private-package Go calls through an overlay, compiled Lean, and independent state and identity checks. 60,400 cases including 400 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.OptionMarkers.supportFormatTag_value",
+      "GoLean.Encoding.Json.OptionMarkers.supportFormatTag_nil"
+    ],
+    "check": "difftest/encoding/json/internal/jsonopts/markers/check.go"
+  },
+  "Struct.Join": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ComposeOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.ComposeOptions.join",
+    "claim": "Applies options in order, merging flags and associated values. Nil options are skipped. A later failing source preserves earlier writes.",
+    "limits": "Covers typed setters with matching result types, modifier ordering and receiver/source nil, including partial mutation on failure. The overlay uses the v2-installed rejecting hook for its unsupported fixture type. Arbitrary injected options and receiver/source aliasing are outside scope.",
+    "configurations": "Direct pinned internal Go calls via a same-package overlay, compiled Lean, and independent bit and field merge oracles. 64,840 cases including 4,840 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.ComposeOptions.join_preservesPriorWrites"
+    ],
+    "check": "difftest/encoding/json/internal/jsonopts/compose/check.go"
+  },
+  "GetOption": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ComposeOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.ComposeOptions.getOption",
+    "claim": "Queries the typed option and its presence after collapsing non-struct inputs. Calls the setter once with its zero value. StringifyNumbers falls back to the string tag when unset.",
+    "limits": "Covers typed setters with matching result types, modifier ordering and receiver/source nil, including partial mutation on failure. The overlay uses the v2-installed rejecting hook for its unsupported fixture type. Arbitrary injected options and receiver/source aliasing are outside scope.",
+    "configurations": "Direct pinned internal Go calls via a same-package overlay, compiled Lean, and independent bit and field merge oracles. 64,840 cases including 4,840 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.ComposeOptions.getOption_stringTagFallback",
+      "GoLean.Encoding.Json.ComposeOptions.getOption_badSourceBeforeSetter"
+    ],
+    "check": "difftest/encoding/json/internal/jsonopts/compose/check.go"
+  }
+}

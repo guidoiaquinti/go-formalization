@@ -1,0 +1,1574 @@
+{
+  "Type.Kind": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeKinds.lean",
+    "model_symbol": "GoLean.Compiler.TypeKinds.typeKind",
+    "claim": "Returns the exact stored compiler Kind code.",
+    "limits": "Pure kind metadata of nonnil representatives for all 37 pinned Kind constants, plus four distinct untyped numeric singleton identities. Objects are used only for the listed kind observations. Type construction, payload-dependent operations and nil receivers are outside scope.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent category oracle. 43,008 exhaustive rows across 37 kind representatives, four untyped numeric identities, nil, all requested Kind bytes and four direction flag combinations. Nil rows omit other receiver methods.",
+    "theorems": [
+      "GoLean.Compiler.TypeKinds.typeKind_project"
+    ],
+    "check": "difftest/cmd/compile/internal/types/kinds/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/kinds/testdata/kinds_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/kinds/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.Kind.md"
+  },
+  "Type.IsKind": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeKinds.lean",
+    "model_symbol": "GoLean.Compiler.TypeKinds.typeIsKind",
+    "claim": "Reports whether a nonnil receiver stores the requested Kind, and returns false for nil.",
+    "limits": "All requested Kind byte values and all pinned stored kind representatives, including absent receiver. Stored values are observed only through Kind metadata.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent category oracle. 43,008 exhaustive rows across 37 kind representatives, four untyped numeric identities, nil, all requested Kind bytes and four direction flag combinations. Nil rows omit other receiver methods.",
+    "theorems": [
+      "GoLean.Compiler.TypeKinds.typeIsKind_nil"
+    ],
+    "check": "difftest/cmd/compile/internal/types/kinds/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/kinds/testdata/kinds_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/kinds/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsKind.md"
+  },
+  "Type.IsBoolean": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeKinds.lean",
+    "model_symbol": "GoLean.Compiler.TypeKinds.typeIsBoolean",
+    "claim": "Reports the boolean kind.",
+    "limits": "Pure kind metadata of nonnil representatives for all 37 pinned Kind constants, plus four distinct untyped numeric singleton identities. Objects are used only for the listed kind observations. Type construction, payload-dependent operations and nil receivers are outside scope.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent category oracle. 43,008 exhaustive rows across 37 kind representatives, four untyped numeric identities, nil, all requested Kind bytes and four direction flag combinations. Nil rows omit other receiver methods.",
+    "theorems": [
+      "GoLean.Compiler.TypeKinds.typeIsBoolean_bool"
+    ],
+    "check": "difftest/cmd/compile/internal/types/kinds/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/kinds/testdata/kinds_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/kinds/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsBoolean.md"
+  },
+  "Type.IsInteger": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeKinds.lean",
+    "model_symbol": "GoLean.Compiler.TypeKinds.typeIsInteger",
+    "claim": "Accepts all typed integer kinds and the exact untyped integer and rune singleton identities.",
+    "limits": "Pure kind metadata of nonnil representatives for all 37 pinned Kind constants, plus four distinct untyped numeric singleton identities. Objects are used only for the listed kind observations. Type construction, payload-dependent operations and nil receivers are outside scope.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent category oracle. 43,008 exhaustive rows across 37 kind representatives, four untyped numeric identities, nil, all requested Kind bytes and four direction flag combinations. Nil rows omit other receiver methods.",
+    "theorems": [
+      "GoLean.Compiler.TypeKinds.typeIsInteger_untyped"
+    ],
+    "check": "difftest/cmd/compile/internal/types/kinds/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/kinds/testdata/kinds_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/kinds/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsInteger.md"
+  },
+  "Type.IsSigned": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeKinds.lean",
+    "model_symbol": "GoLean.Compiler.TypeKinds.typeIsSigned",
+    "claim": "Accepts the five typed signed integer kinds.",
+    "limits": "Pure kind metadata of nonnil representatives for all 37 pinned Kind constants, plus four distinct untyped numeric singleton identities. Objects are used only for the listed kind observations. Type construction, payload-dependent operations and nil receivers are outside scope.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent category oracle. 43,008 exhaustive rows across 37 kind representatives, four untyped numeric identities, nil, all requested Kind bytes and four direction flag combinations. Nil rows omit other receiver methods.",
+    "theorems": [
+      "GoLean.Compiler.TypeKinds.typeIsSigned_int8"
+    ],
+    "check": "difftest/cmd/compile/internal/types/kinds/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/kinds/testdata/kinds_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/kinds/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsSigned.md"
+  },
+  "Type.IsUnsigned": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeKinds.lean",
+    "model_symbol": "GoLean.Compiler.TypeKinds.typeIsUnsigned",
+    "claim": "Accepts the six typed unsigned integer kinds including uintptr.",
+    "limits": "Pure kind metadata of nonnil representatives for all 37 pinned Kind constants, plus four distinct untyped numeric singleton identities. Objects are used only for the listed kind observations. Type construction, payload-dependent operations and nil receivers are outside scope.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent category oracle. 43,008 exhaustive rows across 37 kind representatives, four untyped numeric identities, nil, all requested Kind bytes and four direction flag combinations. Nil rows omit other receiver methods.",
+    "theorems": [
+      "GoLean.Compiler.TypeKinds.typeIsUnsigned_uintptr"
+    ],
+    "check": "difftest/cmd/compile/internal/types/kinds/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/kinds/testdata/kinds_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/kinds/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsUnsigned.md"
+  },
+  "Type.IsFloat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeKinds.lean",
+    "model_symbol": "GoLean.Compiler.TypeKinds.typeIsFloat",
+    "claim": "Accepts typed float kinds and the exact untyped float singleton identity.",
+    "limits": "Pure kind metadata of nonnil representatives for all 37 pinned Kind constants, plus four distinct untyped numeric singleton identities. Objects are used only for the listed kind observations. Type construction, payload-dependent operations and nil receivers are outside scope.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent category oracle. 43,008 exhaustive rows across 37 kind representatives, four untyped numeric identities, nil, all requested Kind bytes and four direction flag combinations. Nil rows omit other receiver methods.",
+    "theorems": [
+      "GoLean.Compiler.TypeKinds.typeIsFloat_untyped"
+    ],
+    "check": "difftest/cmd/compile/internal/types/kinds/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/kinds/testdata/kinds_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/kinds/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsFloat.md"
+  },
+  "Type.IsComplex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeKinds.lean",
+    "model_symbol": "GoLean.Compiler.TypeKinds.typeIsComplex",
+    "claim": "Accepts typed complex kinds and the exact untyped complex singleton identity.",
+    "limits": "Pure kind metadata of nonnil representatives for all 37 pinned Kind constants, plus four distinct untyped numeric singleton identities. Objects are used only for the listed kind observations. Type construction, payload-dependent operations and nil receivers are outside scope.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent category oracle. 43,008 exhaustive rows across 37 kind representatives, four untyped numeric identities, nil, all requested Kind bytes and four direction flag combinations. Nil rows omit other receiver methods.",
+    "theorems": [
+      "GoLean.Compiler.TypeKinds.typeIsComplex_untyped"
+    ],
+    "check": "difftest/cmd/compile/internal/types/kinds/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/kinds/testdata/kinds_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/kinds/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsComplex.md"
+  },
+  "Type.IsScalar": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeKinds.lean",
+    "model_symbol": "GoLean.Compiler.TypeKinds.typeIsScalar",
+    "claim": "Accepts typed numeric and boolean kinds, including uintptr.",
+    "limits": "Pure kind metadata of nonnil representatives for all 37 pinned Kind constants, plus four distinct untyped numeric singleton identities. Objects are used only for the listed kind observations. Type construction, payload-dependent operations and nil receivers are outside scope.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent category oracle. 43,008 exhaustive rows across 37 kind representatives, four untyped numeric identities, nil, all requested Kind bytes and four direction flag combinations. Nil rows omit other receiver methods.",
+    "theorems": [
+      "GoLean.Compiler.TypeKinds.typeIsScalar_untyped"
+    ],
+    "check": "difftest/cmd/compile/internal/types/kinds/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/kinds/testdata/kinds_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/kinds/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsScalar.md"
+  },
+  "Type.IsUintptr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeKinds.lean",
+    "model_symbol": "GoLean.Compiler.TypeKinds.typeIsUintptr",
+    "claim": "Distinguishes uintptr from every other stored kind.",
+    "limits": "Pure kind metadata of nonnil representatives for all 37 pinned Kind constants, plus four distinct untyped numeric singleton identities. Objects are used only for the listed kind observations. Type construction, payload-dependent operations and nil receivers are outside scope.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent category oracle. 43,008 exhaustive rows across 37 kind representatives, four untyped numeric identities, nil, all requested Kind bytes and four direction flag combinations. Nil rows omit other receiver methods.",
+    "theorems": [
+      "GoLean.Compiler.TypeKinds.typeIsUintptr_distinct"
+    ],
+    "check": "difftest/cmd/compile/internal/types/kinds/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/kinds/testdata/kinds_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/kinds/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsUintptr.md"
+  },
+  "ChanDir.CanRecv": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeKinds.lean",
+    "model_symbol": "GoLean.Compiler.TypeKinds.channelCanRecv",
+    "claim": "Reports the receive flag for an ordinary channel direction.",
+    "limits": "Every combination of the two defined direction flags, including neither and both. Other flag bits are outside scope.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent category oracle. 43,008 exhaustive rows across 37 kind representatives, four untyped numeric identities, nil, all requested Kind bytes and four direction flag combinations. Nil rows omit other receiver methods.",
+    "theorems": [
+      "GoLean.Compiler.TypeKinds.channelCanRecv_only"
+    ],
+    "check": "difftest/cmd/compile/internal/types/kinds/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/kinds/testdata/kinds_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/kinds/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/ChanDir.CanRecv.md"
+  },
+  "ChanDir.CanSend": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeKinds.lean",
+    "model_symbol": "GoLean.Compiler.TypeKinds.channelCanSend",
+    "claim": "Reports the send flag for an ordinary channel direction.",
+    "limits": "Every combination of the two defined direction flags, including neither and both. Other flag bits are outside scope.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent category oracle. 43,008 exhaustive rows across 37 kind representatives, four untyped numeric identities, nil, all requested Kind bytes and four direction flag combinations. Nil rows omit other receiver methods.",
+    "theorems": [
+      "GoLean.Compiler.TypeKinds.channelCanSend_only"
+    ],
+    "check": "difftest/cmd/compile/internal/types/kinds/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/kinds/testdata/kinds_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/kinds/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/ChanDir.CanSend.md"
+  },
+  "Type.IsPtr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeCompositeAccess.lean",
+    "model_symbol": "GoLean.Compiler.TypeCompositeAccess.isPtr",
+    "claim": "Recognizes regular pointer kinds and excludes unsafe.Pointer.",
+    "limits": "Ordinary constructor-produced pointer, array, channel, empty interface, map, slice and empty struct shapes, with initialized scalar and unsafe pointer kind representatives. Lean models resolved kind and metadata only. Types are nonnil and accessors are called on supported kinds.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent fixture oracle. 600 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Exact element identity checked against four type pointers, two of which have the same kind. Array bounds sampled below 2^20 and all three ordinary channel directions included.",
+    "theorems": [
+      "GoLean.Compiler.TypeCompositeAccess.isPtr_regular"
+    ],
+    "check": "difftest/cmd/compile/internal/types/composite-access/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/composite-access/testdata/composite_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/composite-access/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsPtr.md"
+  },
+  "Type.IsUnsafePtr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeCompositeAccess.lean",
+    "model_symbol": "GoLean.Compiler.TypeCompositeAccess.isUnsafePtr",
+    "claim": "Recognizes unsafe.Pointer and excludes regular pointer kinds.",
+    "limits": "Ordinary constructor-produced pointer, array, channel, empty interface, map, slice and empty struct shapes, with initialized scalar and unsafe pointer kind representatives. Lean models resolved kind and metadata only. Types are nonnil and accessors are called on supported kinds.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent fixture oracle. 600 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Exact element identity checked against four type pointers, two of which have the same kind. Array bounds sampled below 2^20 and all three ordinary channel directions included.",
+    "theorems": [
+      "GoLean.Compiler.TypeCompositeAccess.isUnsafePtr_distinct"
+    ],
+    "check": "difftest/cmd/compile/internal/types/composite-access/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/composite-access/testdata/composite_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/composite-access/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsUnsafePtr.md"
+  },
+  "Type.IsArray": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeCompositeAccess.lean",
+    "model_symbol": "GoLean.Compiler.TypeCompositeAccess.isArray",
+    "claim": "Recognizes array kinds independently of element and bound.",
+    "limits": "Ordinary constructor-produced pointer, array, channel, empty interface, map, slice and empty struct shapes, with initialized scalar and unsafe pointer kind representatives. Lean models resolved kind and metadata only. Types are nonnil and accessors are called on supported kinds.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent fixture oracle. 600 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Exact element identity checked against four type pointers, two of which have the same kind. Array bounds sampled below 2^20 and all three ordinary channel directions included.",
+    "theorems": [
+      "GoLean.Compiler.TypeCompositeAccess.isArray_array"
+    ],
+    "check": "difftest/cmd/compile/internal/types/composite-access/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/composite-access/testdata/composite_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/composite-access/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsArray.md"
+  },
+  "Type.IsChan": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeCompositeAccess.lean",
+    "model_symbol": "GoLean.Compiler.TypeCompositeAccess.isChan",
+    "claim": "Recognizes channel kinds independently of element and direction.",
+    "limits": "Ordinary constructor-produced pointer, array, channel, empty interface, map, slice and empty struct shapes, with initialized scalar and unsafe pointer kind representatives. Lean models resolved kind and metadata only. Types are nonnil and accessors are called on supported kinds.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent fixture oracle. 600 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Exact element identity checked against four type pointers, two of which have the same kind. Array bounds sampled below 2^20 and all three ordinary channel directions included.",
+    "theorems": [
+      "GoLean.Compiler.TypeCompositeAccess.isChan_channel"
+    ],
+    "check": "difftest/cmd/compile/internal/types/composite-access/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/composite-access/testdata/composite_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/composite-access/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsChan.md"
+  },
+  "Type.IsInterface": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeCompositeAccess.lean",
+    "model_symbol": "GoLean.Compiler.TypeCompositeAccess.isInterface",
+    "claim": "Recognizes interface kinds among the tested compiler types.",
+    "limits": "Ordinary constructor-produced pointer, array, channel, empty interface, map, slice and empty struct shapes, with initialized scalar and unsafe pointer kind representatives. Lean models resolved kind and metadata only. Types are nonnil and accessors are called on supported kinds.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent fixture oracle. 600 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Exact element identity checked against four type pointers, two of which have the same kind. Array bounds sampled below 2^20 and all three ordinary channel directions included.",
+    "theorems": [
+      "GoLean.Compiler.TypeCompositeAccess.isInterface_interface"
+    ],
+    "check": "difftest/cmd/compile/internal/types/composite-access/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/composite-access/testdata/composite_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/composite-access/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsInterface.md"
+  },
+  "Type.IsMap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeCompositeAccess.lean",
+    "model_symbol": "GoLean.Compiler.TypeCompositeAccess.isMap",
+    "claim": "Recognizes map kinds independently of key and element.",
+    "limits": "Ordinary constructor-produced pointer, array, channel, empty interface, map, slice and empty struct shapes, with initialized scalar and unsafe pointer kind representatives. Lean models resolved kind and metadata only. Types are nonnil and accessors are called on supported kinds.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent fixture oracle. 600 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Exact element identity checked against four type pointers, two of which have the same kind. Array bounds sampled below 2^20 and all three ordinary channel directions included.",
+    "theorems": [
+      "GoLean.Compiler.TypeCompositeAccess.isMap_map"
+    ],
+    "check": "difftest/cmd/compile/internal/types/composite-access/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/composite-access/testdata/composite_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/composite-access/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsMap.md"
+  },
+  "Type.IsSlice": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeCompositeAccess.lean",
+    "model_symbol": "GoLean.Compiler.TypeCompositeAccess.isSlice",
+    "claim": "Recognizes the slice kind.",
+    "limits": "Ordinary constructor-produced pointer, array, channel, empty interface, map, slice and empty struct shapes, with initialized scalar and unsafe pointer kind representatives. Lean models resolved kind and metadata only. Types are nonnil and accessors are called on supported kinds.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent fixture oracle. 600 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Exact element identity checked against four type pointers, two of which have the same kind. Array bounds sampled below 2^20 and all three ordinary channel directions included.",
+    "theorems": [
+      "GoLean.Compiler.TypeCompositeAccess.isSlice_slice"
+    ],
+    "check": "difftest/cmd/compile/internal/types/composite-access/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/composite-access/testdata/composite_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/composite-access/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsSlice.md"
+  },
+  "Type.IsString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeCompositeAccess.lean",
+    "model_symbol": "GoLean.Compiler.TypeCompositeAccess.isString",
+    "claim": "Recognizes the string kind, including against packed reference shapes.",
+    "limits": "Ordinary constructor-produced pointer, array, channel, empty interface, map, slice and empty struct shapes, with initialized scalar and unsafe pointer kind representatives. Lean models resolved kind and metadata only. Types are nonnil and accessors are called on supported kinds.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent fixture oracle. 600 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Exact element identity checked against four type pointers, two of which have the same kind. Array bounds sampled below 2^20 and all three ordinary channel directions included.",
+    "theorems": [
+      "GoLean.Compiler.TypeCompositeAccess.isString_string"
+    ],
+    "check": "difftest/cmd/compile/internal/types/composite-access/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/composite-access/testdata/composite_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/composite-access/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsString.md"
+  },
+  "Type.IsStruct": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeCompositeAccess.lean",
+    "model_symbol": "GoLean.Compiler.TypeCompositeAccess.isStruct",
+    "claim": "Recognizes the struct kind.",
+    "limits": "Ordinary constructor-produced pointer, array, channel, empty interface, map, slice and empty struct shapes, with initialized scalar and unsafe pointer kind representatives. Lean models resolved kind and metadata only. Types are nonnil and accessors are called on supported kinds.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent fixture oracle. 600 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Exact element identity checked against four type pointers, two of which have the same kind. Array bounds sampled below 2^20 and all three ordinary channel directions included.",
+    "theorems": [
+      "GoLean.Compiler.TypeCompositeAccess.isStruct_struct"
+    ],
+    "check": "difftest/cmd/compile/internal/types/composite-access/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/composite-access/testdata/composite_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/composite-access/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsStruct.md"
+  },
+  "Type.Elem": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeCompositeAccess.lean",
+    "model_symbol": "GoLean.Compiler.TypeCompositeAccess.elem",
+    "claim": "Returns the exact element type pointer on pointer, array, slice, channel and map types.",
+    "limits": "Ordinary constructor-produced pointer, array, channel, empty interface, map, slice and empty struct shapes, with initialized scalar and unsafe pointer kind representatives. Lean models resolved kind and metadata only. Types are nonnil and accessors are called on supported kinds.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent fixture oracle. 600 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Exact element identity checked against four type pointers, two of which have the same kind. Array bounds sampled below 2^20 and all three ordinary channel directions included.",
+    "theorems": [
+      "GoLean.Compiler.TypeCompositeAccess.elem_map"
+    ],
+    "check": "difftest/cmd/compile/internal/types/composite-access/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/composite-access/testdata/composite_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/composite-access/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.Elem.md"
+  },
+  "Type.NumElem": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeCompositeAccess.lean",
+    "model_symbol": "GoLean.Compiler.TypeCompositeAccess.numElem",
+    "claim": "Returns the stored array bound, including zero.",
+    "limits": "Ordinary constructor-produced pointer, array, channel, empty interface, map, slice and empty struct shapes, with initialized scalar and unsafe pointer kind representatives. Lean models resolved kind and metadata only. Types are nonnil and accessors are called on supported kinds.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent fixture oracle. 600 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Exact element identity checked against four type pointers, two of which have the same kind. Array bounds sampled below 2^20 and all three ordinary channel directions included.",
+    "theorems": [
+      "GoLean.Compiler.TypeCompositeAccess.numElem_array"
+    ],
+    "check": "difftest/cmd/compile/internal/types/composite-access/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/composite-access/testdata/composite_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/composite-access/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.NumElem.md"
+  },
+  "Type.ChanDir": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeCompositeAccess.lean",
+    "model_symbol": "GoLean.Compiler.TypeCompositeAccess.chanDir",
+    "claim": "Returns the channel direction flag for initialized channels.",
+    "limits": "Ordinary constructor-produced pointer, array, channel, empty interface, map, slice and empty struct shapes, with initialized scalar and unsafe pointer kind representatives. Lean models resolved kind and metadata only. Types are nonnil and accessors are called on supported kinds.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent fixture oracle. 600 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Exact element identity checked against four type pointers, two of which have the same kind. Array bounds sampled below 2^20 and all three ordinary channel directions included.",
+    "theorems": [
+      "GoLean.Compiler.TypeCompositeAccess.chanDir_channel"
+    ],
+    "check": "difftest/cmd/compile/internal/types/composite-access/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/composite-access/testdata/composite_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/composite-access/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.ChanDir.md"
+  },
+  "Type.IsMemory": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeProperties.lean",
+    "model_symbol": "GoLean.Compiler.TypeProperties.isMemory",
+    "claim": "Reports true for the exact TypeMem singleton, a tuple whose second item is that singleton, or a result list whose last item is that singleton.",
+    "limits": "Ordinary metadata-only observations with pinned stored kind codes, identity tokens for compiler singletons, finite valid tuples and result lists, and selected SIMD marker states. Native checks nil only for IsUntyped. No compiler lowering or generated code.",
+    "configurations": "16,576 exhaustive combinations over 14 specimen selectors, 37 stored kind codes, four tuple second items and eight result-list patterns. Pinned same-package Go, compiled Lean and a separate finite category oracle.",
+    "theorems": [
+      "GoLean.Compiler.TypeProperties.isMemory_last"
+    ],
+    "check": "difftest/cmd/compile/internal/types/properties/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/properties/testdata/properties_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/properties/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsMemory.md"
+  },
+  "Type.IsFlags": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeProperties.lean",
+    "model_symbol": "GoLean.Compiler.TypeProperties.isFlags",
+    "claim": "Reports true only for the exact compiler flags singleton.",
+    "limits": "Ordinary metadata-only observations with pinned stored kind codes, identity tokens for compiler singletons, finite valid tuples and result lists, and selected SIMD marker states. Native checks nil only for IsUntyped. No compiler lowering or generated code.",
+    "configurations": "16,576 exhaustive combinations over 14 specimen selectors, 37 stored kind codes, four tuple second items and eight result-list patterns. Pinned same-package Go, compiled Lean and a separate finite category oracle.",
+    "theorems": [
+      "GoLean.Compiler.TypeProperties.isFlags_identity"
+    ],
+    "check": "difftest/cmd/compile/internal/types/properties/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/properties/testdata/properties_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/properties/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsFlags.md"
+  },
+  "Type.IsVoid": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeProperties.lean",
+    "model_symbol": "GoLean.Compiler.TypeProperties.isVoid",
+    "claim": "Reports true only for the exact compiler void singleton.",
+    "limits": "Ordinary metadata-only observations with pinned stored kind codes, identity tokens for compiler singletons, finite valid tuples and result lists, and selected SIMD marker states. Native checks nil only for IsUntyped. No compiler lowering or generated code.",
+    "configurations": "16,576 exhaustive combinations over 14 specimen selectors, 37 stored kind codes, four tuple second items and eight result-list patterns. Pinned same-package Go, compiled Lean and a separate finite category oracle.",
+    "theorems": [
+      "GoLean.Compiler.TypeProperties.isVoid_identity"
+    ],
+    "check": "difftest/cmd/compile/internal/types/properties/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/properties/testdata/properties_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/properties/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsVoid.md"
+  },
+  "Type.IsTuple": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeProperties.lean",
+    "model_symbol": "GoLean.Compiler.TypeProperties.isTuple",
+    "claim": "Matches the tuple kind code.",
+    "limits": "Ordinary metadata-only observations with pinned stored kind codes, identity tokens for compiler singletons, finite valid tuples and result lists, and selected SIMD marker states. Native checks nil only for IsUntyped. No compiler lowering or generated code.",
+    "configurations": "16,576 exhaustive combinations over 14 specimen selectors, 37 stored kind codes, four tuple second items and eight result-list patterns. Pinned same-package Go, compiled Lean and a separate finite category oracle.",
+    "theorems": [
+      "GoLean.Compiler.TypeProperties.isTuple_kind"
+    ],
+    "check": "difftest/cmd/compile/internal/types/properties/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/properties/testdata/properties_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/properties/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsTuple.md"
+  },
+  "Type.IsResults": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeProperties.lean",
+    "model_symbol": "GoLean.Compiler.TypeProperties.isResults",
+    "claim": "Matches the results kind code, including an empty result list.",
+    "limits": "Ordinary metadata-only observations with pinned stored kind codes, identity tokens for compiler singletons, finite valid tuples and result lists, and selected SIMD marker states. Native checks nil only for IsUntyped. No compiler lowering or generated code.",
+    "configurations": "16,576 exhaustive combinations over 14 specimen selectors, 37 stored kind codes, four tuple second items and eight result-list patterns. Pinned same-package Go, compiled Lean and a separate finite category oracle.",
+    "theorems": [
+      "GoLean.Compiler.TypeProperties.isResults_empty"
+    ],
+    "check": "difftest/cmd/compile/internal/types/properties/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/properties/testdata/properties_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/properties/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsResults.md"
+  },
+  "Type.IsSIMD": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeProperties.lean",
+    "model_symbol": "GoLean.Compiler.TypeProperties.isSIMD",
+    "claim": "Returns the stored SIMD marker bit.",
+    "limits": "Ordinary metadata-only observations with pinned stored kind codes, identity tokens for compiler singletons, finite valid tuples and result lists, and selected SIMD marker states. Native checks nil only for IsUntyped. No compiler lowering or generated code.",
+    "configurations": "16,576 exhaustive combinations over 14 specimen selectors, 37 stored kind codes, four tuple second items and eight result-list patterns. Pinned same-package Go, compiled Lean and a separate finite category oracle.",
+    "theorems": [
+      "GoLean.Compiler.TypeProperties.isSIMD_flag"
+    ],
+    "check": "difftest/cmd/compile/internal/types/properties/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/properties/testdata/properties_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/properties/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsSIMD.md"
+  },
+  "Type.IsPtrShaped": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeProperties.lean",
+    "model_symbol": "GoLean.Compiler.TypeProperties.isPtrShaped",
+    "claim": "Matches the pointer, unsafe pointer, map, channel and function kind codes.",
+    "limits": "Ordinary metadata-only observations with pinned stored kind codes, identity tokens for compiler singletons, finite valid tuples and result lists, and selected SIMD marker states. Native checks nil only for IsUntyped. No compiler lowering or generated code.",
+    "configurations": "16,576 exhaustive combinations over 14 specimen selectors, 37 stored kind codes, four tuple second items and eight result-list patterns. Pinned same-package Go, compiled Lean and a separate finite category oracle.",
+    "theorems": [
+      "GoLean.Compiler.TypeProperties.isPtrShaped_function"
+    ],
+    "check": "difftest/cmd/compile/internal/types/properties/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/properties/testdata/properties_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/properties/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsPtrShaped.md"
+  },
+  "Type.IsUntyped": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeProperties.lean",
+    "model_symbol": "GoLean.Compiler.TypeProperties.isUntyped",
+    "claim": "Accepts the exact untyped string or boolean singleton or a stored nil or ideal kind. A nil receiver returns false.",
+    "limits": "Ordinary metadata-only observations with pinned stored kind codes, identity tokens for compiler singletons, finite valid tuples and result lists, and selected SIMD marker states. Native checks nil only for IsUntyped. No compiler lowering or generated code.",
+    "configurations": "16,576 exhaustive combinations over 14 specimen selectors, 37 stored kind codes, four tuple second items and eight result-list patterns. Pinned same-package Go, compiled Lean and a separate finite category oracle.",
+    "theorems": [
+      "GoLean.Compiler.TypeProperties.isUntyped_nil"
+    ],
+    "check": "difftest/cmd/compile/internal/types/properties/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/properties/testdata/properties_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/properties/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsUntyped.md"
+  },
+  "Field.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFieldMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeFieldMetadata.copyField",
+    "claim": "Returns a copy with the same modeled field metadata.",
+    "limits": "Initialized ordinary field or aggregate metadata. Type and field pointers are represented by identity tokens. Scope excludes layout computation and invalid access paths. Native only checks a distinct field pointer and exact equality of all copied fields.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent metadata oracle. 6,144 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Empty structs and results omit indexed calls.",
+    "theorems": [
+      "GoLean.Compiler.TypeFieldMetadata.copyField_metadata"
+    ],
+    "check": "difftest/cmd/compile/internal/types/field-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/field-metadata/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/field-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Field.Copy.md"
+  },
+  "Field.End": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFieldMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeFieldMetadata.fieldEnd",
+    "claim": "Adds the stored field offset and the resolved field type width.",
+    "limits": "Initialized ordinary field or aggregate metadata. Type and field pointers are represented by identity tokens. Scope excludes layout computation and invalid access paths. Bounded nonnegative offsets and widths, including width zero.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent metadata oracle. 6,144 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Empty structs and results omit indexed calls.",
+    "theorems": [
+      "GoLean.Compiler.TypeFieldMetadata.fieldEnd_offset"
+    ],
+    "check": "difftest/cmd/compile/internal/types/field-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/field-metadata/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/field-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Field.End.md"
+  },
+  "Field.IsDDD": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFieldMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeFieldMetadata.isDDD",
+    "claim": "Reads the variadic metadata flag.",
+    "limits": "Initialized ordinary field or aggregate metadata. Type and field pointers are represented by identity tokens. Scope excludes layout computation and invalid access paths. The other seven bits are opaque metadata.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent metadata oracle. 6,144 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Empty structs and results omit indexed calls.",
+    "theorems": [
+      "GoLean.Compiler.TypeFieldMetadata.isDDD_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/types/field-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/field-metadata/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/field-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Field.IsDDD.md"
+  },
+  "Field.Nointerface": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFieldMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeFieldMetadata.nointerface",
+    "claim": "Reads the nointerface metadata flag.",
+    "limits": "Initialized ordinary field or aggregate metadata. Type and field pointers are represented by identity tokens. Scope excludes layout computation and invalid access paths. The other seven bits are opaque metadata.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent metadata oracle. 6,144 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Empty structs and results omit indexed calls.",
+    "theorems": [
+      "GoLean.Compiler.TypeFieldMetadata.nointerface_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/types/field-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/field-metadata/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/field-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Field.Nointerface.md"
+  },
+  "Field.SetIsDDD": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFieldMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeFieldMetadata.setIsDDD",
+    "claim": "Sets or clears only the variadic flag.",
+    "limits": "Initialized ordinary field or aggregate metadata. Type and field pointers are represented by identity tokens. Scope excludes layout computation and invalid access paths. Native also compares all unrelated field metadata.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent metadata oracle. 6,144 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Empty structs and results omit indexed calls.",
+    "theorems": [
+      "GoLean.Compiler.TypeFieldMetadata.setIsDDD_preserves"
+    ],
+    "check": "difftest/cmd/compile/internal/types/field-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/field-metadata/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/field-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Field.SetIsDDD.md"
+  },
+  "Field.SetNointerface": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFieldMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeFieldMetadata.setNointerface",
+    "claim": "Sets or clears only the nointerface flag.",
+    "limits": "Initialized ordinary field or aggregate metadata. Type and field pointers are represented by identity tokens. Scope excludes layout computation and invalid access paths. Native also compares all unrelated field metadata.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent metadata oracle. 6,144 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Empty structs and results omit indexed calls.",
+    "theorems": [
+      "GoLean.Compiler.TypeFieldMetadata.setNointerface_preserves"
+    ],
+    "check": "difftest/cmd/compile/internal/types/field-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/field-metadata/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/field-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Field.SetNointerface.md"
+  },
+  "Type.Fields": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFieldMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeFieldMetadata.fields",
+    "claim": "Returns stored struct field order and capacity, with an empty list normalized to a nil slice.",
+    "limits": "Initialized ordinary field or aggregate metadata. Type and field pointers are represented by identity tokens. Scope excludes layout computation and invalid access paths. Native also checks backing identity for nonempty slices.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent metadata oracle. 6,144 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Empty structs and results omit indexed calls.",
+    "theorems": [
+      "GoLean.Compiler.TypeFieldMetadata.fields_empty"
+    ],
+    "check": "difftest/cmd/compile/internal/types/field-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/field-metadata/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/field-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.Fields.md"
+  },
+  "Type.Field": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFieldMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeFieldMetadata.field",
+    "claim": "Returns the exact struct field pointer at a valid index.",
+    "limits": "Initialized ordinary field or aggregate metadata. Type and field pointers are represented by identity tokens. Scope excludes layout computation and invalid access paths. Structs only.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent metadata oracle. 6,144 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Empty structs and results omit indexed calls.",
+    "theorems": [
+      "GoLean.Compiler.TypeFieldMetadata.field_head"
+    ],
+    "check": "difftest/cmd/compile/internal/types/field-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/field-metadata/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/field-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.Field.md"
+  },
+  "Type.NumFields": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFieldMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeFieldMetadata.numFields",
+    "claim": "Returns the count of struct fields or result types.",
+    "limits": "Initialized ordinary field or aggregate metadata. Type and field pointers are represented by identity tokens. Scope excludes layout computation and invalid access paths. Struct and compiler result aggregates.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent metadata oracle. 6,144 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Empty structs and results omit indexed calls.",
+    "theorems": [
+      "GoLean.Compiler.TypeFieldMetadata.numFields_results"
+    ],
+    "check": "difftest/cmd/compile/internal/types/field-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/field-metadata/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/field-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.NumFields.md"
+  },
+  "Type.FieldType": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFieldMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeFieldMetadata.fieldType",
+    "claim": "Returns the exact type pointer at a valid struct, tuple or result index.",
+    "limits": "Initialized ordinary field or aggregate metadata. Type and field pointers are represented by identity tokens. Scope excludes layout computation and invalid access paths. Native distinguishes same-kind distinct type pointers.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent metadata oracle. 6,144 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Empty structs and results omit indexed calls.",
+    "theorems": [
+      "GoLean.Compiler.TypeFieldMetadata.fieldType_tuple"
+    ],
+    "check": "difftest/cmd/compile/internal/types/field-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/field-metadata/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/field-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.FieldType.md"
+  },
+  "Type.FieldOff": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFieldMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeFieldMetadata.fieldOff",
+    "claim": "Returns the stored offset of the selected struct field.",
+    "limits": "Initialized ordinary field or aggregate metadata. Type and field pointers are represented by identity tokens. Scope excludes layout computation and invalid access paths. Valid struct index.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent metadata oracle. 6,144 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Empty structs and results omit indexed calls.",
+    "theorems": [
+      "GoLean.Compiler.TypeFieldMetadata.fieldOff_value"
+    ],
+    "check": "difftest/cmd/compile/internal/types/field-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/field-metadata/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/field-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.FieldOff.md"
+  },
+  "Type.FieldName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFieldMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeFieldMetadata.fieldName",
+    "claim": "Returns the stored symbol spelling of the selected named struct field.",
+    "limits": "Initialized ordinary field or aggregate metadata. Type and field pointers are represented by identity tokens. Scope excludes layout computation and invalid access paths. Valid struct index and nonnil symbols.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent metadata oracle. 6,144 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Empty structs and results omit indexed calls.",
+    "theorems": [
+      "GoLean.Compiler.TypeFieldMetadata.fieldName_value"
+    ],
+    "check": "difftest/cmd/compile/internal/types/field-metadata/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/field-metadata/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/field-metadata/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.FieldName.md"
+  },
+  "Type.Recvs": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeSignatureMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeSignatureMetadata.recvs",
+    "claim": "Returns the receiver slice and its capacity.",
+    "limits": "Nonnil initialized signature metadata created by NewSignature. At most one receiver, valid indices and bounded parameter and result counts. Lean models field identities and logical storage; native verifies exact pointers. Native also observes nonnil slices and shared backing when capacity is positive.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent partition oracle. 5,476 exhaustive rows over zero or one receiver, 0\u20138 parameters and results, both final variadic settings and each valid parameter and result index.",
+    "theorems": [
+      "GoLean.Compiler.TypeSignatureMetadata.recvs_prefix"
+    ],
+    "check": "difftest/cmd/compile/internal/types/signature-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/signature-meta/testdata/signature_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/signature-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.Recvs.md"
+  },
+  "Type.Params": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeSignatureMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeSignatureMetadata.params",
+    "claim": "Returns the regular parameter slice and its capacity.",
+    "limits": "Nonnil initialized signature metadata created by NewSignature. At most one receiver, valid indices and bounded parameter and result counts. Lean models field identities and logical storage; native verifies exact pointers. Native also observes nonnil slices and shared backing when capacity is positive.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent partition oracle. 5,476 exhaustive rows over zero or one receiver, 0\u20138 parameters and results, both final variadic settings and each valid parameter and result index.",
+    "theorems": [
+      "GoLean.Compiler.TypeSignatureMetadata.params_middle"
+    ],
+    "check": "difftest/cmd/compile/internal/types/signature-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/signature-meta/testdata/signature_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/signature-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.Params.md"
+  },
+  "Type.Results": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeSignatureMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeSignatureMetadata.results",
+    "claim": "Returns the result slice and its capacity.",
+    "limits": "Nonnil initialized signature metadata created by NewSignature. At most one receiver, valid indices and bounded parameter and result counts. Lean models field identities and logical storage; native verifies exact pointers. Native also observes nonnil slices and shared backing when capacity is positive.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent partition oracle. 5,476 exhaustive rows over zero or one receiver, 0\u20138 parameters and results, both final variadic settings and each valid parameter and result index.",
+    "theorems": [
+      "GoLean.Compiler.TypeSignatureMetadata.results_suffix"
+    ],
+    "check": "difftest/cmd/compile/internal/types/signature-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/signature-meta/testdata/signature_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/signature-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.Results.md"
+  },
+  "Type.RecvParamsResults": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeSignatureMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeSignatureMetadata.recvParamsResults",
+    "claim": "Returns all signature fields in receiver, parameter and result order.",
+    "limits": "Nonnil initialized signature metadata created by NewSignature. At most one receiver, valid indices and bounded parameter and result counts. Lean models field identities and logical storage; native verifies exact pointers. Native also observes nonnil slices and shared backing when capacity is positive.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent partition oracle. 5,476 exhaustive rows over zero or one receiver, 0\u20138 parameters and results, both final variadic settings and each valid parameter and result index.",
+    "theorems": [
+      "GoLean.Compiler.TypeSignatureMetadata.recvParamsResults_all"
+    ],
+    "check": "difftest/cmd/compile/internal/types/signature-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/signature-meta/testdata/signature_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/signature-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.RecvParamsResults.md"
+  },
+  "Type.RecvParams": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeSignatureMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeSignatureMetadata.recvParams",
+    "claim": "Returns the optional receiver followed by regular parameters, preserving slice capacity.",
+    "limits": "Nonnil initialized signature metadata created by NewSignature. At most one receiver, valid indices and bounded parameter and result counts. Lean models field identities and logical storage; native verifies exact pointers. Native also observes nonnil slices and shared backing when capacity is positive.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent partition oracle. 5,476 exhaustive rows over zero or one receiver, 0\u20138 parameters and results, both final variadic settings and each valid parameter and result index.",
+    "theorems": [
+      "GoLean.Compiler.TypeSignatureMetadata.recvParams_prefix"
+    ],
+    "check": "difftest/cmd/compile/internal/types/signature-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/signature-meta/testdata/signature_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/signature-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.RecvParams.md"
+  },
+  "Type.ParamsResults": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeSignatureMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeSignatureMetadata.paramsResults",
+    "claim": "Returns the parameters followed by results, preserving slice capacity.",
+    "limits": "Nonnil initialized signature metadata created by NewSignature. At most one receiver, valid indices and bounded parameter and result counts. Lean models field identities and logical storage; native verifies exact pointers. Native also observes nonnil slices and shared backing when capacity is positive.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent partition oracle. 5,476 exhaustive rows over zero or one receiver, 0\u20138 parameters and results, both final variadic settings and each valid parameter and result index.",
+    "theorems": [
+      "GoLean.Compiler.TypeSignatureMetadata.paramsResults_suffix"
+    ],
+    "check": "difftest/cmd/compile/internal/types/signature-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/signature-meta/testdata/signature_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/signature-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.ParamsResults.md"
+  },
+  "Type.NumRecvs": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeSignatureMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeSignatureMetadata.numRecvs",
+    "claim": "Returns the receiver count.",
+    "limits": "Nonnil initialized signature metadata created by NewSignature. At most one receiver, valid indices and bounded parameter and result counts. Lean models field identities and logical storage; native verifies exact pointers.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent partition oracle. 5,476 exhaustive rows over zero or one receiver, 0\u20138 parameters and results, both final variadic settings and each valid parameter and result index.",
+    "theorems": [
+      "GoLean.Compiler.TypeSignatureMetadata.numRecvs_one"
+    ],
+    "check": "difftest/cmd/compile/internal/types/signature-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/signature-meta/testdata/signature_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/signature-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.NumRecvs.md"
+  },
+  "Type.NumParams": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeSignatureMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeSignatureMetadata.numParams",
+    "claim": "Returns the regular parameter count.",
+    "limits": "Nonnil initialized signature metadata created by NewSignature. At most one receiver, valid indices and bounded parameter and result counts. Lean models field identities and logical storage; native verifies exact pointers.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent partition oracle. 5,476 exhaustive rows over zero or one receiver, 0\u20138 parameters and results, both final variadic settings and each valid parameter and result index.",
+    "theorems": [
+      "GoLean.Compiler.TypeSignatureMetadata.numParams_two"
+    ],
+    "check": "difftest/cmd/compile/internal/types/signature-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/signature-meta/testdata/signature_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/signature-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.NumParams.md"
+  },
+  "Type.NumResults": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeSignatureMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeSignatureMetadata.numResults",
+    "claim": "Returns the result count.",
+    "limits": "Nonnil initialized signature metadata created by NewSignature. At most one receiver, valid indices and bounded parameter and result counts. Lean models field identities and logical storage; native verifies exact pointers.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent partition oracle. 5,476 exhaustive rows over zero or one receiver, 0\u20138 parameters and results, both final variadic settings and each valid parameter and result index.",
+    "theorems": [
+      "GoLean.Compiler.TypeSignatureMetadata.numResults_one"
+    ],
+    "check": "difftest/cmd/compile/internal/types/signature-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/signature-meta/testdata/signature_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/signature-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.NumResults.md"
+  },
+  "Type.IsVariadic": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeSignatureMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeSignatureMetadata.variadic",
+    "claim": "Reports whether the final regular parameter is variadic.",
+    "limits": "Nonnil initialized signature metadata created by NewSignature. At most one receiver, valid indices and bounded parameter and result counts. Lean models field identities and logical storage; native verifies exact pointers. Empty or result-only signatures are included.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent partition oracle. 5,476 exhaustive rows over zero or one receiver, 0\u20138 parameters and results, both final variadic settings and each valid parameter and result index.",
+    "theorems": [
+      "GoLean.Compiler.TypeSignatureMetadata.variadic_empty"
+    ],
+    "check": "difftest/cmd/compile/internal/types/signature-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/signature-meta/testdata/signature_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/signature-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsVariadic.md"
+  },
+  "Type.Recv": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeSignatureMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeSignatureMetadata.recv",
+    "claim": "Returns the exact receiver field pointer, or nil when absent.",
+    "limits": "Nonnil initialized signature metadata created by NewSignature. At most one receiver, valid indices and bounded parameter and result counts. Lean models field identities and logical storage; native verifies exact pointers.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent partition oracle. 5,476 exhaustive rows over zero or one receiver, 0\u20138 parameters and results, both final variadic settings and each valid parameter and result index.",
+    "theorems": [
+      "GoLean.Compiler.TypeSignatureMetadata.recv_first"
+    ],
+    "check": "difftest/cmd/compile/internal/types/signature-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/signature-meta/testdata/signature_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/signature-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.Recv.md"
+  },
+  "Type.Param": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeSignatureMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeSignatureMetadata.param",
+    "claim": "Returns the exact regular parameter field pointer at a valid index.",
+    "limits": "Nonnil initialized signature metadata created by NewSignature. At most one receiver, valid indices and bounded parameter and result counts. Lean models field identities and logical storage; native verifies exact pointers. Empty parameter lists skip indexed calls.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent partition oracle. 5,476 exhaustive rows over zero or one receiver, 0\u20138 parameters and results, both final variadic settings and each valid parameter and result index.",
+    "theorems": [
+      "GoLean.Compiler.TypeSignatureMetadata.param_second"
+    ],
+    "check": "difftest/cmd/compile/internal/types/signature-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/signature-meta/testdata/signature_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/signature-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.Param.md"
+  },
+  "Type.Result": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeSignatureMetadata.lean",
+    "model_symbol": "GoLean.Compiler.TypeSignatureMetadata.result",
+    "claim": "Returns the exact result field pointer at a valid index.",
+    "limits": "Nonnil initialized signature metadata created by NewSignature. At most one receiver, valid indices and bounded parameter and result counts. Lean models field identities and logical storage; native verifies exact pointers. Empty result lists skip indexed calls.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent partition oracle. 5,476 exhaustive rows over zero or one receiver, 0\u20138 parameters and results, both final variadic settings and each valid parameter and result index.",
+    "theorems": [
+      "GoLean.Compiler.TypeSignatureMetadata.result_first"
+    ],
+    "check": "difftest/cmd/compile/internal/types/signature-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/signature-meta/testdata/signature_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/signature-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.Result.md"
+  },
+  "Type.NotInHeap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFlags.lean",
+    "model_symbol": "GoLean.Compiler.TypeFlags.readNotInHeap",
+    "claim": "Reads bit 0 of the stored Type metadata flags.",
+    "limits": "Nonnil receiver. Models stored bits only. Caller-maintained shape invariants and downstream type processing are outside scope. The native fixture observes an unchanged kind as an additional check.",
+    "configurations": "Exhaustive 512 combinations of uint8 flag word and Boolean update per flag via pinned same-package Go on darwin/arm64, compiled Lean, and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.TypeFlags.readNotInHeap_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/type-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/type-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/type-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/type-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.NotInHeap.md"
+  },
+  "Type.SetNotInHeap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFlags.lean",
+    "model_symbol": "GoLean.Compiler.TypeFlags.writeNotInHeap",
+    "claim": "Sets or clears bit 0 of the stored Type metadata flags and preserves every other flag bit.",
+    "limits": "Nonnil receiver. Models stored bits only. Caller-maintained shape invariants and downstream type processing are outside scope. The native fixture observes an unchanged kind as an additional check.",
+    "configurations": "Exhaustive 512 combinations of uint8 flag word and Boolean update per flag via pinned same-package Go on darwin/arm64, compiled Lean, and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.TypeFlags.writeNotInHeap_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/type-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/type-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/type-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/type-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.SetNotInHeap.md"
+  },
+  "Type.Noalg": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFlags.lean",
+    "model_symbol": "GoLean.Compiler.TypeFlags.readNoalg",
+    "claim": "Reads bit 1 of the stored Type metadata flags.",
+    "limits": "Nonnil receiver. Models stored bits only. Caller-maintained shape invariants and downstream type processing are outside scope. The native fixture observes an unchanged kind as an additional check.",
+    "configurations": "Exhaustive 512 combinations of uint8 flag word and Boolean update per flag via pinned same-package Go on darwin/arm64, compiled Lean, and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.TypeFlags.readNoalg_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/type-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/type-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/type-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/type-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.Noalg.md"
+  },
+  "Type.SetNoalg": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFlags.lean",
+    "model_symbol": "GoLean.Compiler.TypeFlags.writeNoalg",
+    "claim": "Sets or clears bit 1 of the stored Type metadata flags and preserves every other flag bit.",
+    "limits": "Nonnil receiver. Models stored bits only. Caller-maintained shape invariants and downstream type processing are outside scope. The native fixture observes an unchanged kind as an additional check.",
+    "configurations": "Exhaustive 512 combinations of uint8 flag word and Boolean update per flag via pinned same-package Go on darwin/arm64, compiled Lean, and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.TypeFlags.writeNoalg_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/type-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/type-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/type-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/type-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.SetNoalg.md"
+  },
+  "Type.Deferwidth": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFlags.lean",
+    "model_symbol": "GoLean.Compiler.TypeFlags.readDeferwidth",
+    "claim": "Reads bit 2 of the stored Type metadata flags.",
+    "limits": "Nonnil receiver. Models stored bits only. Caller-maintained shape invariants and downstream type processing are outside scope. The native fixture observes an unchanged kind as an additional check.",
+    "configurations": "Exhaustive 512 combinations of uint8 flag word and Boolean update per flag via pinned same-package Go on darwin/arm64, compiled Lean, and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.TypeFlags.readDeferwidth_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/type-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/type-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/type-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/type-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.Deferwidth.md"
+  },
+  "Type.SetDeferwidth": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFlags.lean",
+    "model_symbol": "GoLean.Compiler.TypeFlags.writeDeferwidth",
+    "claim": "Sets or clears bit 2 of the stored Type metadata flags and preserves every other flag bit.",
+    "limits": "Nonnil receiver. Models stored bits only. Caller-maintained shape invariants and downstream type processing are outside scope. The native fixture observes an unchanged kind as an additional check.",
+    "configurations": "Exhaustive 512 combinations of uint8 flag word and Boolean update per flag via pinned same-package Go on darwin/arm64, compiled Lean, and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.TypeFlags.writeDeferwidth_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/type-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/type-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/type-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/type-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.SetDeferwidth.md"
+  },
+  "Type.Recur": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFlags.lean",
+    "model_symbol": "GoLean.Compiler.TypeFlags.readRecur",
+    "claim": "Reads bit 3 of the stored Type metadata flags.",
+    "limits": "Nonnil receiver. Models stored bits only. Caller-maintained shape invariants and downstream type processing are outside scope. The native fixture observes an unchanged kind as an additional check.",
+    "configurations": "Exhaustive 512 combinations of uint8 flag word and Boolean update per flag via pinned same-package Go on darwin/arm64, compiled Lean, and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.TypeFlags.readRecur_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/type-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/type-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/type-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/type-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.Recur.md"
+  },
+  "Type.SetRecur": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFlags.lean",
+    "model_symbol": "GoLean.Compiler.TypeFlags.writeRecur",
+    "claim": "Sets or clears bit 3 of the stored Type metadata flags and preserves every other flag bit.",
+    "limits": "Nonnil receiver. Models stored bits only. Caller-maintained shape invariants and downstream type processing are outside scope. The native fixture observes an unchanged kind as an additional check.",
+    "configurations": "Exhaustive 512 combinations of uint8 flag word and Boolean update per flag via pinned same-package Go on darwin/arm64, compiled Lean, and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.TypeFlags.writeRecur_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/type-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/type-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/type-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/type-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.SetRecur.md"
+  },
+  "Type.IsShape": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFlags.lean",
+    "model_symbol": "GoLean.Compiler.TypeFlags.readIsShape",
+    "claim": "Reads bit 4 of the stored Type metadata flags.",
+    "limits": "Nonnil receiver. Models stored bits only. Caller-maintained shape invariants and downstream type processing are outside scope. The native fixture observes an unchanged kind as an additional check.",
+    "configurations": "Exhaustive 512 combinations of uint8 flag word and Boolean update per flag via pinned same-package Go on darwin/arm64, compiled Lean, and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.TypeFlags.readIsShape_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/type-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/type-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/type-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/type-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsShape.md"
+  },
+  "Type.SetIsShape": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFlags.lean",
+    "model_symbol": "GoLean.Compiler.TypeFlags.writeIsShape",
+    "claim": "Sets or clears bit 4 of the stored Type metadata flags and preserves every other flag bit.",
+    "limits": "Nonnil receiver. Models stored bits only. Caller-maintained shape invariants and downstream type processing are outside scope. The native fixture observes an unchanged kind as an additional check.",
+    "configurations": "Exhaustive 512 combinations of uint8 flag word and Boolean update per flag via pinned same-package Go on darwin/arm64, compiled Lean, and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.TypeFlags.writeIsShape_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/type-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/type-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/type-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/type-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.SetIsShape.md"
+  },
+  "Type.HasShape": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFlags.lean",
+    "model_symbol": "GoLean.Compiler.TypeFlags.readHasShape",
+    "claim": "Reads bit 5 of the stored Type metadata flags.",
+    "limits": "Nonnil receiver. Models stored bits only. Caller-maintained shape invariants and downstream type processing are outside scope. The native fixture observes an unchanged kind as an additional check.",
+    "configurations": "Exhaustive 512 combinations of uint8 flag word and Boolean update per flag via pinned same-package Go on darwin/arm64, compiled Lean, and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.TypeFlags.readHasShape_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/type-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/type-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/type-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/type-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.HasShape.md"
+  },
+  "Type.SetHasShape": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFlags.lean",
+    "model_symbol": "GoLean.Compiler.TypeFlags.writeHasShape",
+    "claim": "Sets or clears bit 5 of the stored Type metadata flags and preserves every other flag bit.",
+    "limits": "Nonnil receiver. Models stored bits only. Caller-maintained shape invariants and downstream type processing are outside scope. The native fixture observes an unchanged kind as an additional check.",
+    "configurations": "Exhaustive 512 combinations of uint8 flag word and Boolean update per flag via pinned same-package Go on darwin/arm64, compiled Lean, and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.TypeFlags.writeHasShape_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/type-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/type-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/type-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/type-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.SetHasShape.md"
+  },
+  "Type.IsFullyInstantiated": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFlags.lean",
+    "model_symbol": "GoLean.Compiler.TypeFlags.readIsFullyInstantiated",
+    "claim": "Reads bit 6 of the stored Type metadata flags.",
+    "limits": "Nonnil receiver. Models stored bits only. Caller-maintained shape invariants and downstream type processing are outside scope. The native fixture observes an unchanged kind as an additional check.",
+    "configurations": "Exhaustive 512 combinations of uint8 flag word and Boolean update per flag via pinned same-package Go on darwin/arm64, compiled Lean, and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.TypeFlags.readIsFullyInstantiated_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/type-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/type-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/type-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/type-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.IsFullyInstantiated.md"
+  },
+  "Type.SetIsFullyInstantiated": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeFlags.lean",
+    "model_symbol": "GoLean.Compiler.TypeFlags.writeIsFullyInstantiated",
+    "claim": "Sets or clears bit 6 of the stored Type metadata flags and preserves every other flag bit.",
+    "limits": "Nonnil receiver. Models stored bits only. Caller-maintained shape invariants and downstream type processing are outside scope. The native fixture observes an unchanged kind as an additional check.",
+    "configurations": "Exhaustive 512 combinations of uint8 flag word and Boolean update per flag via pinned same-package Go on darwin/arm64, compiled Lean, and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.TypeFlags.writeIsFullyInstantiated_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/type-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/type-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/type-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/type-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.SetIsFullyInstantiated.md"
+  },
+  "Type.Obj": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeObjectLinks.lean",
+    "model_symbol": "GoLean.Compiler.TypeObjectLinks.getObj",
+    "claim": "Returns the same stored Object interface identity, including a nil interface.",
+    "limits": "Nonnil Type receiver. A nil Object interface or a nonnil deterministic Object receiver. Identity tokens abstract types, symbols and source positions. Typed-nil Object values, callback panics and type resolution are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct fixture projections. 108 exhaustive combinations of three object identities, four underlying identities, three symbols and three positions; includes same-spelling symbols and source positions on distinct files.",
+    "theorems": [
+      "GoLean.Compiler.TypeObjectLinks.getObj_preservesIdentity"
+    ],
+    "check": "difftest/cmd/compile/internal/types/object-links/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/object-links/testdata/links_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/object-links/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.Obj.md"
+  },
+  "Type.Underlying": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeObjectLinks.lean",
+    "model_symbol": "GoLean.Compiler.TypeObjectLinks.getUnderlying",
+    "claim": "Returns the stored underlying Type pointer, including nil and self links.",
+    "limits": "Nonnil Type receiver. A nil Object interface or a nonnil deterministic Object receiver. Identity tokens abstract types, symbols and source positions. Typed-nil Object values, callback panics and type resolution are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct fixture projections. 108 exhaustive combinations of three object identities, four underlying identities, three symbols and three positions; includes same-spelling symbols and source positions on distinct files.",
+    "theorems": [
+      "GoLean.Compiler.TypeObjectLinks.getUnderlying_stored"
+    ],
+    "check": "difftest/cmd/compile/internal/types/object-links/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/object-links/testdata/links_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/object-links/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.Underlying.md"
+  },
+  "Type.Sym": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeObjectLinks.lean",
+    "model_symbol": "GoLean.Compiler.TypeObjectLinks.getSym",
+    "claim": "Returns nil for an absent Object. Otherwise calls Object.Sym exactly once and returns its symbol pointer.",
+    "limits": "Nonnil Type receiver. A nil Object interface or a nonnil deterministic Object receiver. Identity tokens abstract types, symbols and source positions. Typed-nil Object values, callback panics and type resolution are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct fixture projections. 108 exhaustive combinations of three object identities, four underlying identities, three symbols and three positions; includes same-spelling symbols and source positions on distinct files.",
+    "theorems": [
+      "GoLean.Compiler.TypeObjectLinks.getSym_dispatch"
+    ],
+    "check": "difftest/cmd/compile/internal/types/object-links/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/object-links/testdata/links_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/object-links/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.Sym.md"
+  },
+  "Type.Pos": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeObjectLinks.lean",
+    "model_symbol": "GoLean.Compiler.TypeObjectLinks.getPos",
+    "claim": "Returns NoXPos for an absent Object. Otherwise calls Object.Pos exactly once and returns its position.",
+    "limits": "Nonnil Type receiver. A nil Object interface or a nonnil deterministic Object receiver. Identity tokens abstract types, symbols and source positions. Typed-nil Object values, callback panics and type resolution are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct fixture projections. 108 exhaustive combinations of three object identities, four underlying identities, three symbols and three positions; includes same-spelling symbols and source positions on distinct files.",
+    "theorems": [
+      "GoLean.Compiler.TypeObjectLinks.getPos_dispatch"
+    ],
+    "check": "difftest/cmd/compile/internal/types/object-links/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/object-links/testdata/links_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/object-links/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.Pos.md"
+  },
+  "fields.Slice": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/MethodFields.lean",
+    "model_symbol": "GoLean.Compiler.MethodFields.fieldsSlice",
+    "claim": "Returns the stored slice, preserving element order, capacity and original backing, or nil for an absent slice.",
+    "limits": "Nonnil receivers and ordinary initialized storage. Type fixtures use non-interface metadata without computing its method set. Element identities and slice headers are in scope. Method resolution, interface lazy computation and allocator behavior are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct profile projection. Exhausts 512 triples of eight slice profiles for existing direct, existing all and replacement headers. Includes nil, nonnil empty with and without capacity, ordered identities, spare capacity, repeated and nil field entries.",
+    "theorems": [
+      "GoLean.Compiler.MethodFields.fieldsSlice_stored"
+    ],
+    "check": "difftest/cmd/compile/internal/types/method-fields/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/method-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/method-fields/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/fields.Slice.md"
+  },
+  "fields.Set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/MethodFields.lean",
+    "model_symbol": "GoLean.Compiler.MethodFields.fieldsSet",
+    "claim": "Clears storage for either nil or empty input. Otherwise stores the supplied header and shares its backing array.",
+    "limits": "Nonnil receivers and ordinary initialized storage. Type fixtures use non-interface metadata without computing its method set. Element identities and slice headers are in scope. Method resolution, interface lazy computation and allocator behavior are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct profile projection. Exhausts 512 triples of eight slice profiles for existing direct, existing all and replacement headers. Includes nil, nonnil empty with and without capacity, ordered identities, spare capacity, repeated and nil field entries.",
+    "theorems": [
+      "GoLean.Compiler.MethodFields.fieldsSet_empty",
+      "GoLean.Compiler.MethodFields.fieldsSet_nonempty"
+    ],
+    "check": "difftest/cmd/compile/internal/types/method-fields/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/method-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/method-fields/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/fields.Set.md"
+  },
+  "Type.Methods": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/MethodFields.lean",
+    "model_symbol": "GoLean.Compiler.MethodFields.methods",
+    "claim": "Returns the stored direct method slice.",
+    "limits": "Nonnil receivers and ordinary initialized storage. Type fixtures use non-interface metadata without computing its method set. Element identities and slice headers are in scope. Method resolution, interface lazy computation and allocator behavior are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct profile projection. Exhausts 512 triples of eight slice profiles for existing direct, existing all and replacement headers. Includes nil, nonnil empty with and without capacity, ordered identities, spare capacity, repeated and nil field entries.",
+    "theorems": [
+      "GoLean.Compiler.MethodFields.methods_direct"
+    ],
+    "check": "difftest/cmd/compile/internal/types/method-fields/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/method-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/method-fields/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.Methods.md"
+  },
+  "Type.AllMethods": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/MethodFields.lean",
+    "model_symbol": "GoLean.Compiler.MethodFields.allMethods",
+    "claim": "Returns the stored all-method slice for an ordinary non-interface type whose method metadata is already prepared.",
+    "limits": "Nonnil receivers and ordinary initialized storage. Type fixtures use non-interface metadata without computing its method set. Element identities and slice headers are in scope. Method resolution, interface lazy computation and allocator behavior are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct profile projection. Exhausts 512 triples of eight slice profiles for existing direct, existing all and replacement headers. Includes nil, nonnil empty with and without capacity, ordered identities, spare capacity, repeated and nil field entries.",
+    "theorems": [
+      "GoLean.Compiler.MethodFields.allMethods_cached"
+    ],
+    "check": "difftest/cmd/compile/internal/types/method-fields/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/method-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/method-fields/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.AllMethods.md"
+  },
+  "Type.SetMethods": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/MethodFields.lean",
+    "model_symbol": "GoLean.Compiler.MethodFields.setMethods",
+    "claim": "Updates only the direct method list, clearing zero-length input and retaining nonempty backing.",
+    "limits": "Nonnil receivers and ordinary initialized storage. Type fixtures use non-interface metadata without computing its method set. Element identities and slice headers are in scope. Method resolution, interface lazy computation and allocator behavior are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct profile projection. Exhausts 512 triples of eight slice profiles for existing direct, existing all and replacement headers. Includes nil, nonnil empty with and without capacity, ordered identities, spare capacity, repeated and nil field entries.",
+    "theorems": [
+      "GoLean.Compiler.MethodFields.setMethods_isolates"
+    ],
+    "check": "difftest/cmd/compile/internal/types/method-fields/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/method-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/method-fields/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.SetMethods.md"
+  },
+  "Type.SetAllMethods": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/MethodFields.lean",
+    "model_symbol": "GoLean.Compiler.MethodFields.setAllMethods",
+    "claim": "Updates only the all-method list, clearing zero-length input and retaining nonempty backing.",
+    "limits": "Nonnil receivers and ordinary initialized storage. Type fixtures use non-interface metadata without computing its method set. Element identities and slice headers are in scope. Method resolution, interface lazy computation and allocator behavior are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct profile projection. Exhausts 512 triples of eight slice profiles for existing direct, existing all and replacement headers. Includes nil, nonnil empty with and without capacity, ordered identities, spare capacity, repeated and nil field entries.",
+    "theorems": [
+      "GoLean.Compiler.MethodFields.setAllMethods_isolates"
+    ],
+    "check": "difftest/cmd/compile/internal/types/method-fields/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/method-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/method-fields/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Type.SetAllMethods.md"
+  },
+  "Sym.OnExportList": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SymFlags.lean",
+    "model_symbol": "GoLean.Compiler.SymFlags.readOnExportList",
+    "claim": "Reads bit 0 of the stored symbol metadata.",
+    "limits": "Nonnil symbol receiver. Models stored bits only. Native also checks preserved names. Downstream compiler and linker effects are outside scope.",
+    "configurations": "Exhaustive 512 combinations of uint8 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.SymFlags.readOnExportList_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/sym-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/sym-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/sym-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/sym-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Sym.OnExportList.md"
+  },
+  "Sym.SetOnExportList": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SymFlags.lean",
+    "model_symbol": "GoLean.Compiler.SymFlags.writeOnExportList",
+    "claim": "Sets or clears bit 0 of the stored symbol metadata and preserves every other bit.",
+    "limits": "Nonnil symbol receiver. Models stored bits only. Native also checks preserved names. Downstream compiler and linker effects are outside scope.",
+    "configurations": "Exhaustive 512 combinations of uint8 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.SymFlags.writeOnExportList_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/sym-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/sym-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/sym-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/sym-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Sym.SetOnExportList.md"
+  },
+  "Sym.Uniq": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SymFlags.lean",
+    "model_symbol": "GoLean.Compiler.SymFlags.readUniq",
+    "claim": "Reads bit 1 of the stored symbol metadata.",
+    "limits": "Nonnil symbol receiver. Models stored bits only. Native also checks preserved names. Downstream compiler and linker effects are outside scope.",
+    "configurations": "Exhaustive 512 combinations of uint8 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.SymFlags.readUniq_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/sym-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/sym-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/sym-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/sym-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Sym.Uniq.md"
+  },
+  "Sym.SetUniq": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SymFlags.lean",
+    "model_symbol": "GoLean.Compiler.SymFlags.writeUniq",
+    "claim": "Sets or clears bit 1 of the stored symbol metadata and preserves every other bit.",
+    "limits": "Nonnil symbol receiver. Models stored bits only. Native also checks preserved names. Downstream compiler and linker effects are outside scope.",
+    "configurations": "Exhaustive 512 combinations of uint8 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.SymFlags.writeUniq_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/sym-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/sym-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/sym-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/sym-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Sym.SetUniq.md"
+  },
+  "Sym.Siggen": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SymFlags.lean",
+    "model_symbol": "GoLean.Compiler.SymFlags.readSiggen",
+    "claim": "Reads bit 2 of the stored symbol metadata.",
+    "limits": "Nonnil symbol receiver. Models stored bits only. Native also checks preserved names. Downstream compiler and linker effects are outside scope.",
+    "configurations": "Exhaustive 512 combinations of uint8 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.SymFlags.readSiggen_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/sym-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/sym-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/sym-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/sym-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Sym.Siggen.md"
+  },
+  "Sym.SetSiggen": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SymFlags.lean",
+    "model_symbol": "GoLean.Compiler.SymFlags.writeSiggen",
+    "claim": "Sets or clears bit 2 of the stored symbol metadata and preserves every other bit.",
+    "limits": "Nonnil symbol receiver. Models stored bits only. Native also checks preserved names. Downstream compiler and linker effects are outside scope.",
+    "configurations": "Exhaustive 512 combinations of uint8 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.SymFlags.writeSiggen_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/sym-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/sym-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/sym-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/sym-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Sym.SetSiggen.md"
+  },
+  "Sym.Asm": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SymFlags.lean",
+    "model_symbol": "GoLean.Compiler.SymFlags.readAsm",
+    "claim": "Reads bit 3 of the stored symbol metadata.",
+    "limits": "Nonnil symbol receiver. Models stored bits only. Native also checks preserved names. Downstream compiler and linker effects are outside scope.",
+    "configurations": "Exhaustive 512 combinations of uint8 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.SymFlags.readAsm_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/sym-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/sym-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/sym-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/sym-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Sym.Asm.md"
+  },
+  "Sym.SetAsm": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SymFlags.lean",
+    "model_symbol": "GoLean.Compiler.SymFlags.writeAsm",
+    "claim": "Sets or clears bit 3 of the stored symbol metadata and preserves every other bit.",
+    "limits": "Nonnil symbol receiver. Models stored bits only. Native also checks preserved names. Downstream compiler and linker effects are outside scope.",
+    "configurations": "Exhaustive 512 combinations of uint8 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.SymFlags.writeAsm_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/sym-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/sym-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/sym-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/sym-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Sym.SetAsm.md"
+  },
+  "Sym.Func": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SymFlags.lean",
+    "model_symbol": "GoLean.Compiler.SymFlags.readFunc",
+    "claim": "Reads bit 4 of the stored symbol metadata.",
+    "limits": "Nonnil symbol receiver. Models stored bits only. Native also checks preserved names. Downstream compiler and linker effects are outside scope.",
+    "configurations": "Exhaustive 512 combinations of uint8 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.SymFlags.readFunc_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/sym-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/sym-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/sym-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/sym-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Sym.Func.md"
+  },
+  "Sym.SetFunc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SymFlags.lean",
+    "model_symbol": "GoLean.Compiler.SymFlags.writeFunc",
+    "claim": "Sets or clears bit 4 of the stored symbol metadata and preserves every other bit.",
+    "limits": "Nonnil symbol receiver. Models stored bits only. Native also checks preserved names. Downstream compiler and linker effects are outside scope.",
+    "configurations": "Exhaustive 512 combinations of uint8 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic one-bit replacement oracle. Each getter is exercised twice per distinct word.",
+    "theorems": [
+      "GoLean.Compiler.SymFlags.writeFunc_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/types/sym-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/types/sym-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/types/sym-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/types/sym-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/types/Sym.SetFunc.md"
+  }
+}

@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"cmp"
 	"encoding/json"
 	"fmt"
 	"log"
@@ -40,7 +41,14 @@ func main() {
 		}
 		return len(data)
 	}
+	var signedOrdering, lengthEquality int
 	for _, c := range cases {
+		if signedCompare(c.Left, c.Right) != c.Order {
+			signedOrdering++
+		}
+		if (len(c.Left) == len(c.Right)) != (c.Order == 0) {
+			lengthEquality++
+		}
 		must(enc.Encode(c))
 		fmt.Fprintf(&model, "%d %d", width(c.Left), width(c.Right))
 		for _, part := range [][]byte{c.Left, c.Right} {
@@ -49,6 +57,10 @@ func main() {
 			}
 		}
 		fmt.Fprintln(&model)
+	}
+	if signedOrdering != 2 || lengthEquality != 3 {
+		log.Fatalf("mutant failures: signed ordering=%d, length-only equality=%d, want 2 and 3",
+			signedOrdering, lengthEquality)
 	}
 	must(f.Close())
 	must(os.Setenv("GOLEAN_BYTEALG_COMPARE_CASES", f.Name()))
@@ -61,8 +73,19 @@ func main() {
 			log.Fatalf("row %d: got %q want %q", i, got, want)
 		}
 	}
-	fmt.Printf("bytealg comparison passed %d fixed inputs through four native and Lean entries\n", len(cases))
+	fmt.Printf("bytealg comparison passed %d native and model fixtures; mutants failed %d and %d\n",
+		len(cases), signedOrdering, lengthEquality)
 }
+
+func signedCompare(left, right []byte) int {
+	for i := range min(len(left), len(right)) {
+		if order := cmp.Compare(int8(left[i]), int8(right[i])); order != 0 {
+			return order
+		}
+	}
+	return cmp.Compare(len(left), len(right))
+}
+
 func must(err error) {
 	if err != nil {
 		log.Fatal(err)

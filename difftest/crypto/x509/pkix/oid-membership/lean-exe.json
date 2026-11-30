@@ -1,0 +1,4 @@
+{
+  "name": "godiff-pkix-oid-membership",
+  "root": "GoDiff.Crypto.X509.Pkix.OIDMembership"
+}

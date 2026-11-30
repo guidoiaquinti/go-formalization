@@ -1,0 +1,87 @@
+{
+  "blockHeap.Len": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/BlockHeap.lean",
+    "model_symbol": "GoLean.Compiler.BlockHeap.heapLen",
+    "claim": "Returns the number of visible block pointers.",
+    "limits": "Ordinary initialized block pointer slices, a four-entry int32 depth table and valid indices. Native evaluates exact pointer identity, duplicate IDs and spare backing. Invalid index/type behavior, capacity after growth and compiler graph construction are outside scope.",
+    "configurations": "564 fixed and 60,000 sampled rows at 17, 2718 and 65537. Pinned direct same-package calls, compiled Lean and independent slice-state oracle.",
+    "theorems": [
+      "GoLean.Compiler.BlockHeap.heapLen_length"
+    ],
+    "check": "difftest/cmd/compile/internal/ssagen/block-heap/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ssagen/block-heap/testdata/heap_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ssagen/block-heap/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ssagen/blockHeap.Len.md"
+  },
+  "blockHeap.Less": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/BlockHeap.lean",
+    "model_symbol": "GoLean.Compiler.BlockHeap.heapLess",
+    "claim": "Orders valid block positions by decreasing stored depth, with equal depths comparing false.",
+    "limits": "Ordinary initialized block pointer slices, a four-entry int32 depth table and valid indices. Native evaluates exact pointer identity, duplicate IDs and spare backing. Invalid index/type behavior, capacity after growth and compiler graph construction are outside scope.",
+    "configurations": "564 fixed and 60,000 sampled rows at 17, 2718 and 65537. Pinned direct same-package calls, compiled Lean and independent slice-state oracle.",
+    "theorems": [
+      "GoLean.Compiler.BlockHeap.heapLess_depth"
+    ],
+    "check": "difftest/cmd/compile/internal/ssagen/block-heap/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ssagen/block-heap/testdata/heap_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ssagen/block-heap/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ssagen/blockHeap.Less.md"
+  },
+  "blockHeap.Swap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/BlockHeap.lean",
+    "model_symbol": "GoLean.Compiler.BlockHeap.heapSwap",
+    "claim": "Exchanges the two block pointer identities in the visible slice.",
+    "limits": "Ordinary initialized block pointer slices, a four-entry int32 depth table and valid indices. Native evaluates exact pointer identity, duplicate IDs and spare backing. Invalid index/type behavior, capacity after growth and compiler graph construction are outside scope.",
+    "configurations": "564 fixed and 60,000 sampled rows at 17, 2718 and 65537. Pinned direct same-package calls, compiled Lean and independent slice-state oracle.",
+    "theorems": [
+      "GoLean.Compiler.BlockHeap.heapSwap_exchange"
+    ],
+    "check": "difftest/cmd/compile/internal/ssagen/block-heap/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ssagen/block-heap/testdata/heap_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ssagen/block-heap/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ssagen/blockHeap.Swap.md"
+  },
+  "blockHeap.Push": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/BlockHeap.lean",
+    "model_symbol": "GoLean.Compiler.BlockHeap.heapPush",
+    "claim": "Appends one typed block pointer and reuses the existing backing when capacity permits.",
+    "limits": "Ordinary initialized block pointer slices, a four-entry int32 depth table and valid indices. Native evaluates exact pointer identity, duplicate IDs and spare backing. Invalid index/type behavior, capacity after growth and compiler graph construction are outside scope.",
+    "configurations": "564 fixed and 60,000 sampled rows at 17, 2718 and 65537. Pinned direct same-package calls, compiled Lean and independent slice-state oracle.",
+    "theorems": [
+      "GoLean.Compiler.BlockHeap.heapPush_spare"
+    ],
+    "check": "difftest/cmd/compile/internal/ssagen/block-heap/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ssagen/block-heap/testdata/heap_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ssagen/block-heap/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ssagen/blockHeap.Push.md"
+  },
+  "blockHeap.Pop": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/BlockHeap.lean",
+    "model_symbol": "GoLean.Compiler.BlockHeap.heapPop",
+    "claim": "Returns the final block pointer and shortens the slice, preserving backing storage and the former last cell.",
+    "limits": "Ordinary initialized block pointer slices, a four-entry int32 depth table and valid indices. Native evaluates exact pointer identity, duplicate IDs and spare backing. Invalid index/type behavior, capacity after growth and compiler graph construction are outside scope.",
+    "configurations": "564 fixed and 60,000 sampled rows at 17, 2718 and 65537. Pinned direct same-package calls, compiled Lean and independent slice-state oracle.",
+    "theorems": [
+      "GoLean.Compiler.BlockHeap.heapPop_last"
+    ],
+    "check": "difftest/cmd/compile/internal/ssagen/block-heap/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ssagen/block-heap/testdata/heap_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ssagen/block-heap/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ssagen/blockHeap.Pop.md"
+  }
+}

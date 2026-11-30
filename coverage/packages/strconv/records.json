@@ -153,5 +153,638 @@
     ],
     "review": "coverage/packages/strconv/AppendInt.md",
     "control": "difftest/strconv/integer-format/review/main.go"
+  },
+  "unhex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/Unhex.lean",
+    "model_symbol": "GoLean.Strconv.unhex",
+    "claim": "Decodes an ASCII hexadecimal digit in either case into its value from 0 to 15. All other bytes return zero and false.",
+    "limits": "Exhaustive over the 256 byte inputs.",
+    "configurations": "Pinned private Go strconv.unhex called in a same-package Go test overlay.",
+    "theorems": [
+      "GoLean.Strconv.unhex_spec",
+      "GoLean.Strconv.unhex_value"
+    ],
+    "check": "difftest/strconv/unhex/check.go",
+    "control": "difftest/strconv/unhex/review/main.go",
+    "review": "coverage/packages/strconv/unhex.md"
+  },
+  "index": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ByteSearch.lean",
+    "model_symbol": "GoLean.Strconv.index",
+    "claim": "Returns the first occurrence of the target raw byte or -1 when absent.",
+    "limits": "Raw byte strings including malformed UTF-8. Native Go and Lean compare 858 boundary cases and 60,000 generated cases at seeds 17, 2718 and 65537.",
+    "configurations": "Direct pinned private strconv entry via a same-package test overlay using the standard native bytealg implementation.",
+    "theorems": [
+      "GoLean.Strconv.index_found",
+      "GoLean.Strconv.index_missing"
+    ],
+    "check": "difftest/strconv/byte-search/check.go",
+    "control": "difftest/strconv/byte-search/review/main.go",
+    "review": "coverage/packages/strconv/index.md"
+  },
+  "contains": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ByteSearch.lean",
+    "model_symbol": "GoLean.Strconv.contains",
+    "claim": "Reports whether the target raw byte occurs in the string.",
+    "limits": "Raw byte strings including malformed UTF-8. Native Go and Lean compare 858 boundary cases and 60,000 generated cases at seeds 17, 2718 and 65537.",
+    "configurations": "Direct pinned private strconv entry via a same-package test overlay using the standard native bytealg implementation.",
+    "theorems": [
+      "GoLean.Strconv.contains_spec"
+    ],
+    "check": "difftest/strconv/byte-search/check.go",
+    "control": "difftest/strconv/byte-search/review/main.go",
+    "review": "coverage/packages/strconv/contains.md"
+  },
+  "IsPrint": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/PrintClassification.lean",
+    "model_symbol": "GoLean.Strconv.PrintClassification.isPrint",
+    "claim": "Matches the Unicode print categories for all checked runes, including rejection of negative runes and soft hyphen.",
+    "limits": "Uses the Go 1.27.0 generated Unicode tables. Exhausts the Unicode code-point interval and two negative 65,536-value windows, plus out-of-range boundaries and sampled int32 values.",
+    "configurations": "Public Go entry points and private graphic-list bridge, compiled Lean, and Unicode category oracle with pinned negative-divergence replay. 1,305,187 rows, including 20,000 per seed 17, 2718, and 65537. The contract probe preserves the original expectation.",
+    "theorems": [
+      "GoLean.Strconv.PrintClassification.isPrint_negative",
+      "GoLean.Strconv.PrintClassification.isPrint_softHyphen"
+    ],
+    "check": "difftest/strconv/print-classification/check.go",
+    "review_sources": [
+      "lean/GoLean/Strconv/PinnedPrintTables.lean",
+      "difftest/strconv/print-classification/tablegen/main.go",
+      "difftest/strconv/print-classification/contract/main.go",
+      "coverage/packages/strconv/IsGraphic-contract.md"
+    ]
+  },
+  "IsGraphic": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/PrintClassification.lean",
+    "model_symbol": "GoLean.Strconv.PrintClassification.isGraphic",
+    "claim": "Matches the Unicode graphic categories for the checked nonnegative runes. On negative runes, reproduces the pinned low-16-bit alias against the extra graphic-space table.",
+    "limits": "Uses the Go 1.27.0 generated Unicode tables. Exhausts the Unicode code-point interval and two negative 65,536-value windows, plus out-of-range boundaries and sampled int32 values.",
+    "configurations": "Public Go entry points and private graphic-list bridge, compiled Lean, and Unicode category oracle with pinned negative-divergence replay. 1,305,187 rows, including 20,000 per seed 17, 2718, and 65537. The contract probe preserves the original expectation.",
+    "theorems": [
+      "GoLean.Strconv.PrintClassification.isGraphic_negativeAlias",
+      "GoLean.Strconv.PrintClassification.isGraphic_negativeWitness"
+    ],
+    "check": "difftest/strconv/print-classification/check.go",
+    "review_sources": [
+      "lean/GoLean/Strconv/PinnedPrintTables.lean",
+      "difftest/strconv/print-classification/tablegen/main.go",
+      "difftest/strconv/print-classification/contract/main.go",
+      "coverage/packages/strconv/IsGraphic-contract.md"
+    ]
+  },
+  "isInGraphicList": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/PrintClassification.lean",
+    "model_symbol": "GoLean.Strconv.PrintClassification.isInGraphicList",
+    "claim": "Checks the extra graphic-space table for the unsigned low 16 bits when the signed rune is at most 65,535.",
+    "limits": "Uses the Go 1.27.0 generated Unicode tables. Exhausts the Unicode code-point interval and two negative 65,536-value windows, plus out-of-range boundaries and sampled int32 values.",
+    "configurations": "Public Go entry points and private graphic-list bridge, compiled Lean, and Unicode category oracle with pinned negative-divergence replay. 1,305,187 rows, including 20,000 per seed 17, 2718, and 65537. The contract probe preserves the original expectation.",
+    "theorems": [
+      "GoLean.Strconv.PrintClassification.isInGraphicList_alias"
+    ],
+    "check": "difftest/strconv/print-classification/check.go",
+    "review_sources": [
+      "lean/GoLean/Strconv/PinnedPrintTables.lean",
+      "difftest/strconv/print-classification/tablegen/main.go",
+      "difftest/strconv/print-classification/contract/main.go",
+      "coverage/packages/strconv/IsGraphic-contract.md"
+    ]
+  },
+  "bsearch": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/PrintClassification.lean",
+    "model_symbol": "GoLean.Strconv.PrintClassification.bsearch",
+    "claim": "Returns the first insertion point and reports whether the target occupies it, including the first position in a run of duplicate values.",
+    "limits": "Verifies sorted uint16 and uint32 slices. Proves the result when comparisons induce a lower-bound partition. The comparison covers built-in and defined element types in defined slice types.",
+    "configurations": "Pinned private Go declaration through a test-only bridge, compiled Lean, and a linear-search oracle. 60,060 rows including 60 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.PrintClassification.bsearch_first"
+    ],
+    "check": "difftest/strconv/bsearch/check.go"
+  },
+  "QuoteRune": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/QuoteRune.lean",
+    "model_symbol": "GoLean.Strconv.QuoteRune.quoteRune",
+    "claim": "Returns single-quoted Go literal bytes using the pinned printable-rune policy. Invalid runes become U+FFFD.",
+    "limits": "Projects buffers to visible bytes. Includes arbitrary delimiters and both policy flags for private helpers. Allocation, capacities, and backing-array identity are outside scope.",
+    "configurations": "Public native Go calls and private same-package bridges, compiled Lean, and an independent Unicode and escape-format oracle. 93,792 rows including 33,792 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.QuoteRune.quoteRune_invalid"
+    ],
+    "check": "difftest/strconv/quote-rune/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "QuoteRuneToASCII": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/QuoteRune.lean",
+    "model_symbol": "GoLean.Strconv.QuoteRune.quoteRuneToASCII",
+    "claim": "Returns a single-quoted ASCII Go literal, normalizing invalid runes to U+FFFD before escaping.",
+    "limits": "Projects buffers to visible bytes. Includes arbitrary delimiters and both policy flags for private helpers. Allocation, capacities, and backing-array identity are outside scope.",
+    "configurations": "Public native Go calls and private same-package bridges, compiled Lean, and an independent Unicode and escape-format oracle. 93,792 rows including 33,792 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.QuoteRune.quoteRuneToASCII_invalid"
+    ],
+    "check": "difftest/strconv/quote-rune/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "QuoteRuneToGraphic": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/QuoteRune.lean",
+    "model_symbol": "GoLean.Strconv.QuoteRune.quoteRuneToGraphic",
+    "claim": "Returns a single-quoted Go literal preserving graphic runes, with U+FFFD substituted for invalid runes.",
+    "limits": "Projects buffers to visible bytes. Includes arbitrary delimiters and both policy flags for private helpers. Allocation, capacities, and backing-array identity are outside scope.",
+    "configurations": "Public native Go calls and private same-package bridges, compiled Lean, and an independent Unicode and escape-format oracle. 93,792 rows including 33,792 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.QuoteRune.quoteRuneToGraphic_invalid"
+    ],
+    "check": "difftest/strconv/quote-rune/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "AppendQuoteRune": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/QuoteRune.lean",
+    "model_symbol": "GoLean.Strconv.QuoteRune.appendQuoteRune",
+    "claim": "Preserves the destination byte prefix and appends the ordinary single-quoted rune literal.",
+    "limits": "Projects buffers to visible bytes. Includes arbitrary delimiters and both policy flags for private helpers. Allocation, capacities, and backing-array identity are outside scope.",
+    "configurations": "Public native Go calls and private same-package bridges, compiled Lean, and an independent Unicode and escape-format oracle. 93,792 rows including 33,792 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.QuoteRune.appendQuoteRune_prefix"
+    ],
+    "check": "difftest/strconv/quote-rune/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "AppendQuoteRuneToASCII": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/QuoteRune.lean",
+    "model_symbol": "GoLean.Strconv.QuoteRune.appendQuoteRuneToASCII",
+    "claim": "Preserves the destination byte prefix and appends the ASCII-only rune literal.",
+    "limits": "Projects buffers to visible bytes. Includes arbitrary delimiters and both policy flags for private helpers. Allocation, capacities, and backing-array identity are outside scope.",
+    "configurations": "Public native Go calls and private same-package bridges, compiled Lean, and an independent Unicode and escape-format oracle. 93,792 rows including 33,792 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.QuoteRune.appendQuoteRuneToASCII_prefix"
+    ],
+    "check": "difftest/strconv/quote-rune/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "AppendQuoteRuneToGraphic": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/QuoteRune.lean",
+    "model_symbol": "GoLean.Strconv.QuoteRune.appendQuoteRuneToGraphic",
+    "claim": "Preserves the destination byte prefix and appends the graphic rune literal.",
+    "limits": "Projects buffers to visible bytes. Includes arbitrary delimiters and both policy flags for private helpers. Allocation, capacities, and backing-array identity are outside scope.",
+    "configurations": "Public native Go calls and private same-package bridges, compiled Lean, and an independent Unicode and escape-format oracle. 93,792 rows including 33,792 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.QuoteRune.appendQuoteRuneToGraphic_prefix"
+    ],
+    "check": "difftest/strconv/quote-rune/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "quoteRuneWith": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/QuoteRune.lean",
+    "model_symbol": "GoLean.Strconv.QuoteRune.quoteRuneWith",
+    "claim": "Quotes a rune with the supplied delimiter and output policies. Invalid runes normalize to U+FFFD.",
+    "limits": "Projects buffers to visible bytes. Includes arbitrary delimiters and both policy flags for private helpers. Allocation, capacities, and backing-array identity are outside scope.",
+    "configurations": "Public native Go calls and private same-package bridges, compiled Lean, and an independent Unicode and escape-format oracle. 93,792 rows including 33,792 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.QuoteRune.quoteRuneWith_invalid"
+    ],
+    "check": "difftest/strconv/quote-rune/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "appendQuotedRuneWith": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/QuoteRune.lean",
+    "model_symbol": "GoLean.Strconv.QuoteRune.appendQuotedRuneWith",
+    "claim": "Appends the configured rune literal after the destination prefix, normalizing invalid runes first.",
+    "limits": "Projects buffers to visible bytes. Includes arbitrary delimiters and both policy flags for private helpers. Allocation, capacities, and backing-array identity are outside scope.",
+    "configurations": "Public native Go calls and private same-package bridges, compiled Lean, and an independent Unicode and escape-format oracle. 93,792 rows including 33,792 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.QuoteRune.appendQuotedRuneWith_prefix"
+    ],
+    "check": "difftest/strconv/quote-rune/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "appendEscapedRune": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/QuoteRune.lean",
+    "model_symbol": "GoLean.Strconv.QuoteRune.appendEscapedRune",
+    "claim": "Appends the escaped rune body. Delimiter and backslash are always backslashed before applying printable, named-escape and numeric-escape rules.",
+    "limits": "Projects buffers to visible bytes. Includes arbitrary delimiters and both policy flags for private helpers. Allocation, capacities, and backing-array identity are outside scope.",
+    "configurations": "Public native Go calls and private same-package bridges, compiled Lean, and an independent Unicode and escape-format oracle. 93,792 rows including 33,792 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.QuoteRune.appendEscapedRune_backslash"
+    ],
+    "check": "difftest/strconv/quote-rune/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "Quote": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/QuoteString.lean",
+    "model_symbol": "GoLean.Strconv.QuoteString.quote",
+    "claim": "Produces a double-quoted Go string literal with the printable-rune policy and byte escapes for malformed UTF-8.",
+    "limits": "Models byte strings including malformed UTF-8. Uses the existing UTF-8 width and decode model. Buffer preallocation, capacity and backing-array identity are outside scope.",
+    "configurations": "Public native Go calls and private same-package bridges, compiled Lean, and an independent Unicode and escape-format oracle. 130,912 rows including 70,912 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.QuoteString.quote_malformedByte"
+    ],
+    "check": "difftest/strconv/quote-string/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "QuoteToASCII": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/QuoteString.lean",
+    "model_symbol": "GoLean.Strconv.QuoteString.quoteToASCII",
+    "claim": "Produces a double-quoted ASCII Go literal, with a byte escape for each malformed UTF-8 byte.",
+    "limits": "Models byte strings including malformed UTF-8. Uses the existing UTF-8 width and decode model. Buffer preallocation, capacity and backing-array identity are outside scope.",
+    "configurations": "Public native Go calls and private same-package bridges, compiled Lean, and an independent Unicode and escape-format oracle. 130,912 rows including 70,912 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.QuoteString.quoteToASCII_malformedByte"
+    ],
+    "check": "difftest/strconv/quote-string/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "QuoteToGraphic": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/QuoteString.lean",
+    "model_symbol": "GoLean.Strconv.QuoteString.quoteToGraphic",
+    "claim": "Produces a double-quoted Go literal preserving graphic runes and escaping malformed UTF-8 bytes.",
+    "limits": "Models byte strings including malformed UTF-8. Uses the existing UTF-8 width and decode model. Buffer preallocation, capacity and backing-array identity are outside scope.",
+    "configurations": "Public native Go calls and private same-package bridges, compiled Lean, and an independent Unicode and escape-format oracle. 130,912 rows including 70,912 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.QuoteString.quoteToGraphic_malformedByte"
+    ],
+    "check": "difftest/strconv/quote-string/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "AppendQuote": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/QuoteString.lean",
+    "model_symbol": "GoLean.Strconv.QuoteString.appendQuote",
+    "claim": "Preserves the destination prefix and appends the ordinary quoted string.",
+    "limits": "Models byte strings including malformed UTF-8. Uses the existing UTF-8 width and decode model. Buffer preallocation, capacity and backing-array identity are outside scope.",
+    "configurations": "Public native Go calls and private same-package bridges, compiled Lean, and an independent Unicode and escape-format oracle. 130,912 rows including 70,912 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.QuoteString.appendQuote_prefix"
+    ],
+    "check": "difftest/strconv/quote-string/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "AppendQuoteToASCII": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/QuoteString.lean",
+    "model_symbol": "GoLean.Strconv.QuoteString.appendQuoteToASCII",
+    "claim": "Preserves the destination prefix and appends the ASCII-only quoted string.",
+    "limits": "Models byte strings including malformed UTF-8. Uses the existing UTF-8 width and decode model. Buffer preallocation, capacity and backing-array identity are outside scope.",
+    "configurations": "Public native Go calls and private same-package bridges, compiled Lean, and an independent Unicode and escape-format oracle. 130,912 rows including 70,912 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.QuoteString.appendQuoteToASCII_prefix"
+    ],
+    "check": "difftest/strconv/quote-string/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "AppendQuoteToGraphic": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/QuoteString.lean",
+    "model_symbol": "GoLean.Strconv.QuoteString.appendQuoteToGraphic",
+    "claim": "Preserves the destination prefix and appends the graphic quoted string.",
+    "limits": "Models byte strings including malformed UTF-8. Uses the existing UTF-8 width and decode model. Buffer preallocation, capacity and backing-array identity are outside scope.",
+    "configurations": "Public native Go calls and private same-package bridges, compiled Lean, and an independent Unicode and escape-format oracle. 130,912 rows including 70,912 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.QuoteString.appendQuoteToGraphic_prefix"
+    ],
+    "check": "difftest/strconv/quote-string/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "quoteWith": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/QuoteString.lean",
+    "model_symbol": "GoLean.Strconv.QuoteString.quoteWith",
+    "claim": "Applies the configured delimiter and output modes, with byte escapes for malformed UTF-8.",
+    "limits": "Models byte strings including malformed UTF-8. Uses the existing UTF-8 width and decode model. Buffer preallocation, capacity and backing-array identity are outside scope.",
+    "configurations": "Public native Go calls and private same-package bridges, compiled Lean, and an independent Unicode and escape-format oracle. 130,912 rows including 70,912 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.QuoteString.quoteWith_malformedByte"
+    ],
+    "check": "difftest/strconv/quote-string/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "appendQuotedWith": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/QuoteString.lean",
+    "model_symbol": "GoLean.Strconv.QuoteString.appendQuotedWith",
+    "claim": "Appends a configured literal to the destination prefix, escaping malformed UTF-8 one byte at a time.",
+    "limits": "Models byte strings including malformed UTF-8. Uses the existing UTF-8 width and decode model. Buffer preallocation, capacity and backing-array identity are outside scope.",
+    "configurations": "Public native Go calls and private same-package bridges, compiled Lean, and an independent Unicode and escape-format oracle. 130,912 rows including 70,912 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.QuoteString.appendQuotedWith_prefix"
+    ],
+    "check": "difftest/strconv/quote-string/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "UnquoteChar": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/Unquote.lean",
+    "model_symbol": "GoLean.Strconv.Unquote.unquoteChar",
+    "claim": "Decodes one character and reports its byte-versus-rune mode and the unconsumed tail. Bad escapes and unescaped matching delimiters return ErrSyntax with zeroed outputs.",
+    "limits": "Models raw byte strings, Unicode decoding, malformed input, and error identity. String storage, append allocation, and alias identity are outside scope. UTF-8 validation uses its 64-bit profile.",
+    "configurations": "Public pinned Go calls and a private same-package bridge, compiled Lean, and independent literal and escape parsing. 131,948 inputs including 71,948 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.Unquote.unquoteChar_bareDelimiter"
+    ],
+    "check": "difftest/strconv/unquote/check.go"
+  },
+  "QuotedPrefix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/Unquote.lean",
+    "model_symbol": "GoLean.Strconv.Unquote.quotedPrefix",
+    "claim": "Returns the verbatim first valid quoted literal and ignores its remaining suffix. Invalid input returns ErrSyntax.",
+    "limits": "Models raw byte strings, Unicode decoding, malformed input, and error identity. String storage, append allocation, and alias identity are outside scope. UTF-8 validation uses its 64-bit profile.",
+    "configurations": "Public pinned Go calls and a private same-package bridge, compiled Lean, and independent literal and escape parsing. 131,948 inputs including 71,948 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.Unquote.quotedPrefix_raw"
+    ],
+    "check": "difftest/strconv/unquote/check.go"
+  },
+  "Unquote": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/Unquote.lean",
+    "model_symbol": "GoLean.Strconv.Unquote.unquote",
+    "claim": "Decodes a whole Go literal, rejecting trailing bytes. Raw literals discard carriage returns, and interpreted literals distinguish byte from Unicode escapes.",
+    "limits": "Models raw byte strings, Unicode decoding, malformed input, and error identity. String storage, append allocation, and alias identity are outside scope. UTF-8 validation uses its 64-bit profile.",
+    "configurations": "Public pinned Go calls and a private same-package bridge, compiled Lean, and independent literal and escape parsing. 131,948 inputs including 71,948 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.Unquote.unquote_rejectsTrailing"
+    ],
+    "check": "difftest/strconv/unquote/check.go"
+  },
+  "unquote": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/Unquote.lean",
+    "model_symbol": "GoLean.Strconv.Unquote.unquotePrefix",
+    "claim": "Returns decoded content or the verbatim prefix according to the flag, plus the exact remaining bytes. On ErrSyntax the remaining bytes are the original input.",
+    "limits": "Models raw byte strings, Unicode decoding, malformed input, and error identity. String storage, append allocation, and alias identity are outside scope. UTF-8 validation uses its 64-bit profile.",
+    "configurations": "Public pinned Go calls and a private same-package bridge, compiled Lean, and independent literal and escape parsing. 131,948 inputs including 71,948 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.Unquote.unquotePrefix_raw"
+    ],
+    "check": "difftest/strconv/unquote/check.go"
+  },
+  "NumError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/NumberErrors.lean",
+    "model_symbol": "GoLean.Strconv.NumberErrors.numErrorError",
+    "claim": "Formats the conversion function, quoted input, and underlying error bytes. Calls the underlying error once and propagates a panic.",
+    "limits": "Models string clone by its contents and preserves opaque error identities. The Go bridge checks independent storage for nonempty cloned inputs. Panic outcome and callback count are checked with mock errors.",
+    "configurations": "Direct public Go method and private same-package bridges, compiled Lean, and independent byte, sentinel, and formatting checks. 60,720 inputs including 720 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.NumberErrors.numErrorError_bytes"
+    ],
+    "check": "difftest/strconv/number-errors/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "syntaxError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/NumberErrors.lean",
+    "model_symbol": "GoLean.Strconv.NumberErrors.syntaxError",
+    "claim": "Preserves function and input bytes and wraps the exact public ErrSyntax sentinel in a fresh NumError.",
+    "limits": "Models string clone by its contents and preserves opaque error identities. The Go bridge checks independent storage for nonempty cloned inputs. Panic outcome and callback count are checked with mock errors.",
+    "configurations": "Direct public Go method and private same-package bridges, compiled Lean, and independent byte, sentinel, and formatting checks. 60,720 inputs including 720 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.NumberErrors.syntaxError_fields"
+    ],
+    "check": "difftest/strconv/number-errors/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "rangeError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/NumberErrors.lean",
+    "model_symbol": "GoLean.Strconv.NumberErrors.rangeError",
+    "claim": "Preserves function and input bytes and wraps the exact public ErrRange sentinel in a fresh NumError.",
+    "limits": "Models string clone by its contents and preserves opaque error identities. The Go bridge checks independent storage for nonempty cloned inputs. Panic outcome and callback count are checked with mock errors.",
+    "configurations": "Direct public Go method and private same-package bridges, compiled Lean, and independent byte, sentinel, and formatting checks. 60,720 inputs including 720 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.NumberErrors.rangeError_fields"
+    ],
+    "check": "difftest/strconv/number-errors/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "baseError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/NumberErrors.lean",
+    "model_symbol": "GoLean.Strconv.NumberErrors.baseError",
+    "claim": "Preserves function and input bytes and formats the supplied native signed base in the error cause.",
+    "limits": "Models string clone by its contents and preserves opaque error identities. The Go bridge checks independent storage for nonempty cloned inputs. Panic outcome and callback count are checked with mock errors.",
+    "configurations": "Direct public Go method and private same-package bridges, compiled Lean, and independent byte, sentinel, and formatting checks. 60,720 inputs including 720 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.NumberErrors.baseError_fields"
+    ],
+    "check": "difftest/strconv/number-errors/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "bitSizeError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/NumberErrors.lean",
+    "model_symbol": "GoLean.Strconv.NumberErrors.bitSizeError",
+    "claim": "Preserves function and input bytes and formats the supplied native signed bit size in the error cause.",
+    "limits": "Models string clone by its contents and preserves opaque error identities. The Go bridge checks independent storage for nonempty cloned inputs. Panic outcome and callback count are checked with mock errors.",
+    "configurations": "Direct public Go method and private same-package bridges, compiled Lean, and independent byte, sentinel, and formatting checks. 60,720 inputs including 720 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.NumberErrors.bitSizeError_fields"
+    ],
+    "check": "difftest/strconv/number-errors/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "toError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/NumberErrors.lean",
+    "model_symbol": "GoLean.Strconv.NumberErrors.toError",
+    "claim": "Converts the four internal sentinel values to public NumError wrappers and preserves other error interfaces exactly.",
+    "limits": "Models string clone by its contents and preserves opaque error identities. The Go bridge checks independent storage for nonempty cloned inputs. Panic outcome and callback count are checked with mock errors.",
+    "configurations": "Direct public Go method and private same-package bridges, compiled Lean, and independent byte, sentinel, and formatting checks. 60,720 inputs including 720 boundaries and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Strconv.NumberErrors.toError_otherIdentity"
+    ],
+    "check": "difftest/strconv/number-errors/check.go",
+    "review_sources": [
+      "difftest/strconv/internal/quotecheck/quote.go"
+    ]
+  },
+  "ParseUint": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ParseIntegers.lean",
+    "model_symbol": "GoLean.Strconv.ParseIntegers.publicParseUint",
+    "claim": "Returns the underlying unsigned result and wraps failures in NumError with the original input, operation and cause.",
+    "limits": "Bounded byte strings and selected valid and invalid base and width parameters. Native int is parameterized in the model and tested at 64 bits on this host. Public errors are compared by fields, sentinel and diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 on the public entry points and an internal/strconv test overlay, compiled Lean and an arbitrary-precision arithmetic and adjacency oracle agree on 154,666 cases, including 94,666 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ParseIntegers.publicParseUint_success"
+    ],
+    "check": "difftest/strconv/parse-integers/check.go",
+    "review_sources": [
+      "difftest/strconv/parse-integers/testdata/export_test.go",
+      "difftest/strconv/parse-integers/testdata/parse_integers_test.go"
+    ]
+  },
+  "ParseInt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ParseIntegers.lean",
+    "model_symbol": "GoLean.Strconv.ParseIntegers.publicParseInt",
+    "claim": "Returns the underlying signed result and wraps failures in NumError with the original input, operation and cause.",
+    "limits": "Bounded byte strings and selected valid and invalid base and width parameters. Native int is parameterized in the model and tested at 64 bits on this host. Public errors are compared by fields, sentinel and diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 on the public entry points and an internal/strconv test overlay, compiled Lean and an arbitrary-precision arithmetic and adjacency oracle agree on 154,666 cases, including 94,666 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ParseIntegers.publicParseInt_success"
+    ],
+    "check": "difftest/strconv/parse-integers/check.go",
+    "review_sources": [
+      "difftest/strconv/parse-integers/testdata/export_test.go",
+      "difftest/strconv/parse-integers/testdata/parse_integers_test.go"
+    ]
+  },
+  "Atoi": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/ParseIntegers.lean",
+    "model_symbol": "GoLean.Strconv.ParseIntegers.publicAtoi",
+    "claim": "Returns the native-width decimal result and wraps failures in NumError with the original input, operation and cause.",
+    "limits": "Bounded byte strings and selected valid and invalid base and width parameters. Native int is parameterized in the model and tested at 64 bits on this host. Public errors are compared by fields, sentinel and diagnostic bytes.",
+    "configurations": "Pinned Go darwin/arm64 on the public entry points and an internal/strconv test overlay, compiled Lean and an arbitrary-precision arithmetic and adjacency oracle agree on 154,666 cases, including 94,666 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.ParseIntegers.publicAtoi_success"
+    ],
+    "check": "difftest/strconv/parse-integers/check.go",
+    "review_sources": [
+      "difftest/strconv/parse-integers/testdata/export_test.go",
+      "difftest/strconv/parse-integers/testdata/parse_integers_test.go"
+    ]
+  },
+  "ParseFloat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/FloatRead.lean",
+    "model_symbol": "GoLean.Internal.Strconv.FloatRead.publicParseFloat",
+    "claim": "Parses the entire float string and preserves the original string and operation in the public error wrapper.",
+    "limits": "Bounded decimal and hexadecimal input strings, IEEE32 and IEEE64 boundaries, representative invalid widths, normalized decimal fallback values and up to 19-digit direct coefficients. Compares bit patterns, cursors and error categories. The floatBits mutation of its internal scratch decimal is outside the projection.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry point, compiled Lean and arbitrary-precision rational and independent lexical references agree on 132,962 cases, including 72,962 boundaries and 60,000 samples at seeds 17, 2718 and 65537. Repeats every 97th atof row with optimization disabled.",
+    "theorems": [
+      "GoLean.Internal.Strconv.FloatRead.publicParseFloat_empty"
+    ],
+    "check": "difftest/internal/strconv/float-read/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-read/testdata/export_test.go",
+      "difftest/internal/strconv/float-read/testdata/float_read_test.go"
+    ]
+  },
+  "AppendFloat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FloatFormat.lean",
+    "model_symbol": "GoLean.Strconv.FloatFormat.publicAppendFloat",
+    "claim": "Returns the internal appending behavior, including the original prefix and width panic.",
+    "limits": "Sampled binary32 and binary64 words across all exponent fields and representative mantissas, supported and unsupported formats, bounded precisions and width panics. Decimal helper results are compared as coefficient/exponent values after removing redundant zero digits.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry points, compiled Lean, and exact rational rounding and shortest-roundtrip references agree on 72,816 rows, including 12,816 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FloatFormat.publicAppendFloat_same"
+    ],
+    "check": "difftest/internal/strconv/float-format/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-format/testdata/export_test.go",
+      "difftest/internal/strconv/float-format/testdata/float_format_test.go"
+    ]
+  },
+  "FormatFloat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FloatFormat.lean",
+    "model_symbol": "GoLean.Strconv.FloatFormat.publicFormatFloat",
+    "claim": "Returns the internal floating-point text and width panic through the public entry point.",
+    "limits": "Sampled binary32 and binary64 words across all exponent fields and representative mantissas, supported and unsupported formats, bounded precisions and width panics. Decimal helper results are compared as coefficient/exponent values after removing redundant zero digits.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry points, compiled Lean, and exact rational rounding and shortest-roundtrip references agree on 72,816 rows, including 12,816 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FloatFormat.publicFormatFloat_same"
+    ],
+    "check": "difftest/internal/strconv/float-format/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-format/testdata/export_test.go",
+      "difftest/internal/strconv/float-format/testdata/float_format_test.go"
+    ]
+  },
+  "FormatComplex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strconv/FloatFormat.lean",
+    "model_symbol": "GoLean.Strconv.FloatFormat.publicFormatComplex",
+    "claim": "Returns the internal complex text and width panic through the public entry point.",
+    "limits": "Sampled binary32 and binary64 words across all exponent fields and representative mantissas, supported and unsupported formats, bounded precisions and width panics. Decimal helper results are compared as coefficient/exponent values after removing redundant zero digits.",
+    "configurations": "Pinned Go darwin/arm64 internal/strconv overlay and public strconv entry points, compiled Lean, and exact rational rounding and shortest-roundtrip references agree on 72,816 rows, including 12,816 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Strconv.FloatFormat.publicFormatComplex_same"
+    ],
+    "check": "difftest/internal/strconv/float-format/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-format/testdata/export_test.go",
+      "difftest/internal/strconv/float-format/testdata/float_format_test.go"
+    ]
+  },
+  "ParseComplex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Strconv/ComplexRead.lean",
+    "model_symbol": "GoLean.Internal.Strconv.ComplexRead.publicParseComplex",
+    "claim": "Parses the complete complex value and wraps errors with the original input and operation name.",
+    "limits": "Bounded raw floating and complex byte strings, binary32 and binary64 component widths, sampled adjacent invalid input and width values, and exact bit patterns, status and public wrapper fields.",
+    "configurations": "Pinned Go darwin/arm64 internal and public entry points, compiled Lean and the complex syntax and rational-number reference agree on 132,962 rows, including 72,962 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Internal.Strconv.ComplexRead.publicParseComplex_empty"
+    ],
+    "check": "difftest/internal/strconv/float-read/check.go",
+    "review_sources": [
+      "difftest/internal/strconv/float-read/testdata/export_test.go",
+      "difftest/internal/strconv/float-read/testdata/float_read_test.go"
+    ]
   }
 }

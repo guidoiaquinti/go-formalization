@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"slices"
+	"strings"
 
 	"github.com/guidoiaquinti/go-formalization/difftest/internal/check"
 )
@@ -61,11 +62,27 @@ func main() {
 	}
 	must(f.Close())
 	for i, row := range check.LeanRows("godiff-slices-partition", len(cases), &input) {
+		if i == 3 {
+			c := cases[i]
+			pivot := c.Words[c.Pivot]
+			// This input has one value below the pivot and one above. The
+			// equality-only mutation excludes the lower value.
+			end := c.A + 1
+			for _, value := range c.Words[c.A+1 : c.B] {
+				if value == pivot {
+					end++
+				}
+			}
+			if strings.HasPrefix(row, fmt.Sprintf("ok:%d/", end)) {
+				panic("ordered equal partition accepted counting equal values only")
+			}
+		}
 		if row != cases[i].Want {
 			panic(fmt.Sprintf("fixture %d got %q want %q", i, row, cases[i].Want))
 		}
 	}
 	must(os.Setenv("GOLEAN_SLICES_PARTITION_CASES", f.Name()))
+	fmt.Println("Rejected equality-only ordered partition with a below-pivot input.")
 	const data = "difftest/slices/partition/testdata/"
 	must(check.TestInPackage("slices", "TestGoLeanPartition", data+"bridge_test.go", data+"partition_test.go"))
 }

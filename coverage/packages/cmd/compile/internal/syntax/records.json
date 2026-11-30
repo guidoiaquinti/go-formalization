@@ -1,0 +1,1035 @@
+{
+  "token.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxTokenHelpers.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxTokenHelpers.tokenString",
+    "claim": "Returns the generated token spelling or the decimal token fallback, including the empty sentinel spelling.",
+    "limits": "Portable unsigned token IDs up to MaxInt32; the underlying target-width conversion is not exercised beyond that range.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent literal spelling and arithmetic oracles. 8,514 fixed plus 60,000 generated rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxTokenHelpers.tokenString_sentinel"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/token-helpers/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/token-helpers/testdata/helpers_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/token-helpers/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/token.String.md"
+  },
+  "Operator.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxTokenHelpers.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxTokenHelpers.operatorString",
+    "claim": "Returns the generated operator spelling or the decimal operator fallback.",
+    "limits": "Portable unsigned operator IDs up to MaxInt32; the underlying target-width conversion is not exercised beyond that range.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent literal spelling and arithmetic oracles. 8,514 fixed plus 60,000 generated rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxTokenHelpers.operatorString_fallback"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/token-helpers/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/token-helpers/testdata/helpers_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/token-helpers/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/Operator.String.md"
+  },
+  "tokStrFast": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxTokenHelpers.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxTokenHelpers.fastTokenString",
+    "claim": "Returns the generated token spelling for valid table slots, including the empty sentinel.",
+    "limits": "Valid token indices 1 through 47, including the table sentinel. No invalid indexing calls.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent literal spelling and arithmetic oracles. 8,514 fixed plus 60,000 generated rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxTokenHelpers.fastTokenString_punctuation"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/token-helpers/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/token-helpers/testdata/helpers_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/token-helpers/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/tokStrFast.md"
+  },
+  "contains": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxTokenHelpers.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxTokenHelpers.tokenContains",
+    "claim": "Tests token membership in the 64-bit bitset, including the zero result above its last available bit.",
+    "limits": "Full 64-bit set words and portable nonnegative token IDs through MaxInt32.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent literal spelling and arithmetic oracles. 8,514 fixed plus 60,000 generated rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxTokenHelpers.tokenContains_edge"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/token-helpers/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/token-helpers/testdata/helpers_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/token-helpers/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/contains.md"
+  },
+  "hash": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxTokenHelpers.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxTokenHelpers.keywordHash",
+    "claim": "Computes the six-bit bucket of an ordinary lowercase ASCII identifier from the first two bytes and its length.",
+    "limits": "ASCII identifiers of byte length 2 through 65. This checks the numeric hash result only.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent literal spelling and arithmetic oracles. 8,514 fixed plus 60,000 generated rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxTokenHelpers.keywordHash_precedence"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/token-helpers/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/token-helpers/testdata/helpers_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/token-helpers/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/hash.md"
+  },
+  "lower": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxTokenHelpers.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxTokenHelpers.lower",
+    "claim": "Sets bit five of the rune word, mapping ASCII uppercase letters to lowercase.",
+    "limits": "Signed int32 rune carrier words, treated solely as numeric values by the pure helper.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent literal spelling and arithmetic oracles. 8,514 fixed plus 60,000 generated rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxTokenHelpers.lower_digit"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/token-helpers/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/token-helpers/testdata/helpers_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/token-helpers/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/lower.md"
+  },
+  "isLetter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxTokenHelpers.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxTokenHelpers.isLetter",
+    "claim": "Recognizes ASCII alphabetic runes and underscore.",
+    "limits": "Signed int32 rune carrier words, treated solely as numeric values by the pure helper.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent literal spelling and arithmetic oracles. 8,514 fixed plus 60,000 generated rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxTokenHelpers.isLetter_underscore"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/token-helpers/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/token-helpers/testdata/helpers_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/token-helpers/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/isLetter.md"
+  },
+  "isDecimal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxTokenHelpers.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxTokenHelpers.isDecimal",
+    "claim": "Recognizes ASCII decimal digit runes.",
+    "limits": "Signed int32 rune carrier words, treated solely as numeric values by the pure helper.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent literal spelling and arithmetic oracles. 8,514 fixed plus 60,000 generated rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxTokenHelpers.isDecimal_ascii"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/token-helpers/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/token-helpers/testdata/helpers_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/token-helpers/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/isDecimal.md"
+  },
+  "isHex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxTokenHelpers.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxTokenHelpers.isHex",
+    "claim": "Recognizes ASCII decimal digits and hexadecimal letters in either case.",
+    "limits": "Signed int32 rune carrier words, treated solely as numeric values by the pure helper.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against independent literal spelling and arithmetic oracles. 8,514 fixed plus 60,000 generated rows using seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxTokenHelpers.isHex_ascii"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/token-helpers/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/token-helpers/testdata/helpers_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/token-helpers/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/isHex.md"
+  },
+  "MakePos": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionMetadata.makePos",
+    "claim": "Stores the exact base identity and independently saturates absolute line and column at PosMax.",
+    "limits": "Ordinary in-memory positions with a nil base, a self-rooted file base, one or two line directives, or a directive anchored without a file. Model uses opaque base identities. Relative positions follow the line directive anchor and use nonnegative representable results.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent table and coordinate oracle. 1,080 fixed and 60,000 generated fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionMetadata.makePos_saturated"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/position-meta/testdata/position_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/MakePos.md"
+  },
+  "Pos.Pos": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionMetadata.posPos",
+    "claim": "Returns the original source position metadata unchanged.",
+    "limits": "Ordinary in-memory positions with a nil base, a self-rooted file base, one or two line directives, or a directive anchored without a file. Model uses opaque base identities. Relative positions follow the line directive anchor and use nonnegative representable results.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent table and coordinate oracle. 1,080 fixed and 60,000 generated fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionMetadata.posPos_identity"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/position-meta/testdata/position_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/Pos.Pos.md"
+  },
+  "Pos.IsKnown": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionMetadata.posKnown",
+    "claim": "Reports whether the stored absolute line is positive.",
+    "limits": "Ordinary in-memory positions with a nil base, a self-rooted file base, one or two line directives, or a directive anchored without a file. Model uses opaque base identities. Relative positions follow the line directive anchor and use nonnegative representable results.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent table and coordinate oracle. 1,080 fixed and 60,000 generated fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionMetadata.posKnown_zero"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/position-meta/testdata/position_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/Pos.IsKnown.md"
+  },
+  "Pos.Base": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionMetadata.posBase",
+    "claim": "Returns the exact stored base identity, including nil.",
+    "limits": "Ordinary in-memory positions with a nil base, a self-rooted file base, one or two line directives, or a directive anchored without a file. Model uses opaque base identities. Relative positions follow the line directive anchor and use nonnegative representable results.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent table and coordinate oracle. 1,080 fixed and 60,000 generated fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionMetadata.posBase_stored"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/position-meta/testdata/position_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/Pos.Base.md"
+  },
+  "Pos.Line": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionMetadata.posLine",
+    "claim": "Returns the stored absolute line.",
+    "limits": "Ordinary in-memory positions with a nil base, a self-rooted file base, one or two line directives, or a directive anchored without a file. Model uses opaque base identities. Relative positions follow the line directive anchor and use nonnegative representable results.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent table and coordinate oracle. 1,080 fixed and 60,000 generated fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionMetadata.posLine_stored"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/position-meta/testdata/position_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/Pos.Line.md"
+  },
+  "Pos.Col": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionMetadata.posCol",
+    "claim": "Returns the stored absolute column.",
+    "limits": "Ordinary in-memory positions with a nil base, a self-rooted file base, one or two line directives, or a directive anchored without a file. Model uses opaque base identities. Relative positions follow the line directive anchor and use nonnegative representable results.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent table and coordinate oracle. 1,080 fixed and 60,000 generated fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionMetadata.posCol_stored"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/position-meta/testdata/position_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/Pos.Col.md"
+  },
+  "Pos.FileBase": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionMetadata.posFileBase",
+    "claim": "Follows intermediate directive bases to a self-rooted file base or nil.",
+    "limits": "Ordinary in-memory positions with a nil base, a self-rooted file base, one or two line directives, or a directive anchored without a file. Model uses opaque base identities. Relative positions follow the line directive anchor and use nonnegative representable results.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent table and coordinate oracle. 1,080 fixed and 60,000 generated fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionMetadata.posFileBase_nil"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/position-meta/testdata/position_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/Pos.FileBase.md"
+  },
+  "Pos.RelFilename": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionMetadata.relFilename",
+    "claim": "Returns the selected base filename or the empty string if the base is absent.",
+    "limits": "Ordinary in-memory positions with a nil base, a self-rooted file base, one or two line directives, or a directive anchored without a file. Model uses opaque base identities. Relative positions follow the line directive anchor and use nonnegative representable results.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent table and coordinate oracle. 1,080 fixed and 60,000 generated fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionMetadata.relFilename_nil"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/position-meta/testdata/position_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/Pos.RelFilename.md"
+  },
+  "Pos.RelLine": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionMetadata.relLine",
+    "claim": "Uses the directive anchor and relative line to compute the position line, preserving unknown zero.",
+    "limits": "Ordinary in-memory positions with a nil base, a self-rooted file base, one or two line directives, or a directive anchored without a file. Model uses opaque base identities. Relative positions follow the line directive anchor and use nonnegative representable results.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent table and coordinate oracle. 1,080 fixed and 60,000 generated fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionMetadata.relLine_example"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/position-meta/testdata/position_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/Pos.RelLine.md"
+  },
+  "Pos.RelCol": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionMetadata.relCol",
+    "claim": "Uses the relative base column on the anchor line, the absolute column on later lines, or zero if unknown.",
+    "limits": "Ordinary in-memory positions with a nil base, a self-rooted file base, one or two line directives, or a directive anchored without a file. Model uses opaque base identities. Relative positions follow the line directive anchor and use nonnegative representable results.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent table and coordinate oracle. 1,080 fixed and 60,000 generated fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionMetadata.relCol_example"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/position-meta/testdata/position_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/Pos.RelCol.md"
+  },
+  "NewFileBase": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionMetadata.fileBase",
+    "claim": "Creates a self-rooted file base at position one, one with the supplied filename and untrimmed state.",
+    "limits": "Ordinary in-memory positions with a nil base, a self-rooted file base, one or two line directives, or a directive anchored without a file. Model uses opaque base identities. Relative positions follow the line directive anchor and use nonnegative representable results.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent table and coordinate oracle. 1,080 fixed and 60,000 generated fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionMetadata.fileBase_self"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/position-meta/testdata/position_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/NewFileBase.md"
+  },
+  "NewLineBase": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionMetadata.lineBase",
+    "claim": "Stores the exact anchor and filename, trimmed flag, and saturated relative line and column.",
+    "limits": "Ordinary in-memory positions with a nil base, a self-rooted file base, one or two line directives, or a directive anchored without a file. Model uses opaque base identities. Relative positions follow the line directive anchor and use nonnegative representable results.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent table and coordinate oracle. 1,080 fixed and 60,000 generated fixtures at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionMetadata.lineBase_anchor"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/position-meta/testdata/position_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/NewLineBase.md"
+  },
+  "sat32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionDisplay.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionDisplay.sat32",
+    "claim": "Saturates the input unsigned coordinate at PosMax.",
+    "limits": "Ordinary initialized in-memory positions, nil bases, self-rooted file bases or at most two directive bases. Coordinates follow any directive anchor. Native names use fixed empty, ASCII and UTF-8 spellings. No filesystem or parser execution.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent coordinate, comparison and formatting oracle. 1,800 fixed plus 60,000 generated rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionDisplay.sat32_boundary"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-display/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+      "difftest/cmd/compile/internal/syntax/position-display/testdata/display_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-display/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/sat32.md"
+  },
+  "NewTrimmedFileBase": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionDisplay.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionDisplay.newTrimmedFileBase",
+    "claim": "Builds a self-rooted file base at 1:1 with its exact name and supplied trim flag.",
+    "limits": "Ordinary initialized in-memory positions, nil bases, self-rooted file bases or at most two directive bases. Coordinates follow any directive anchor. Native names use fixed empty, ASCII and UTF-8 spellings. No filesystem or parser execution.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent coordinate, comparison and formatting oracle. 1,800 fixed plus 60,000 generated rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionDisplay.newTrimmedFileBase_flag"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-display/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+      "difftest/cmd/compile/internal/syntax/position-display/testdata/display_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-display/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/NewTrimmedFileBase.md"
+  },
+  "PosBase.IsFileBase": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionDisplay.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionDisplay.baseIsFile",
+    "claim": "Returns true for the self-rooted base and false on nil or directive bases.",
+    "limits": "Ordinary initialized in-memory positions, nil bases, self-rooted file bases or at most two directive bases. Coordinates follow any directive anchor. Native names use fixed empty, ASCII and UTF-8 spellings. No filesystem or parser execution.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent coordinate, comparison and formatting oracle. 1,800 fixed plus 60,000 generated rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionDisplay.baseIsFile_nil"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-display/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+      "difftest/cmd/compile/internal/syntax/position-display/testdata/display_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-display/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/PosBase.IsFileBase.md"
+  },
+  "PosBase.Pos": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionDisplay.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionDisplay.basePos",
+    "claim": "Returns the exact anchor coordinates and base identity, or the zero position for nil.",
+    "limits": "Ordinary initialized in-memory positions, nil bases, self-rooted file bases or at most two directive bases. Coordinates follow any directive anchor. Native names use fixed empty, ASCII and UTF-8 spellings. No filesystem or parser execution.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent coordinate, comparison and formatting oracle. 1,800 fixed plus 60,000 generated rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionDisplay.basePos_nil"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-display/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+      "difftest/cmd/compile/internal/syntax/position-display/testdata/display_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-display/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/PosBase.Pos.md"
+  },
+  "PosBase.Filename": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionDisplay.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionDisplay.baseFilename",
+    "claim": "Returns the stored filename or empty for nil.",
+    "limits": "Ordinary initialized in-memory positions, nil bases, self-rooted file bases or at most two directive bases. Coordinates follow any directive anchor. Native names use fixed empty, ASCII and UTF-8 spellings. No filesystem or parser execution.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent coordinate, comparison and formatting oracle. 1,800 fixed plus 60,000 generated rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionDisplay.baseFilename_nil"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-display/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+      "difftest/cmd/compile/internal/syntax/position-display/testdata/display_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-display/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/PosBase.Filename.md"
+  },
+  "PosBase.Line": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionDisplay.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionDisplay.baseLine",
+    "claim": "Returns the stored line or zero for nil.",
+    "limits": "Ordinary initialized in-memory positions, nil bases, self-rooted file bases or at most two directive bases. Coordinates follow any directive anchor. Native names use fixed empty, ASCII and UTF-8 spellings. No filesystem or parser execution.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent coordinate, comparison and formatting oracle. 1,800 fixed plus 60,000 generated rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionDisplay.baseLine_nil"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-display/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+      "difftest/cmd/compile/internal/syntax/position-display/testdata/display_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-display/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/PosBase.Line.md"
+  },
+  "PosBase.Col": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionDisplay.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionDisplay.baseCol",
+    "claim": "Returns the stored column or zero for nil.",
+    "limits": "Ordinary initialized in-memory positions, nil bases, self-rooted file bases or at most two directive bases. Coordinates follow any directive anchor. Native names use fixed empty, ASCII and UTF-8 spellings. No filesystem or parser execution.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent coordinate, comparison and formatting oracle. 1,800 fixed plus 60,000 generated rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionDisplay.baseCol_nil"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-display/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+      "difftest/cmd/compile/internal/syntax/position-display/testdata/display_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-display/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/PosBase.Col.md"
+  },
+  "PosBase.Trimmed": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionDisplay.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionDisplay.baseTrimmed",
+    "claim": "Returns the stored trim flag or false for nil.",
+    "limits": "Ordinary initialized in-memory positions, nil bases, self-rooted file bases or at most two directive bases. Coordinates follow any directive anchor. Native names use fixed empty, ASCII and UTF-8 spellings. No filesystem or parser execution.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent coordinate, comparison and formatting oracle. 1,800 fixed plus 60,000 generated rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionDisplay.baseTrimmed_nil"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-display/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+      "difftest/cmd/compile/internal/syntax/position-display/testdata/display_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-display/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/PosBase.Trimmed.md"
+  },
+  "position_.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionDisplay.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionDisplay.renderPosition",
+    "claim": "Formats the source name and its known coordinates, including the unknown marker.",
+    "limits": "Ordinary initialized in-memory positions, nil bases, self-rooted file bases or at most two directive bases. Coordinates follow any directive anchor. Native names use fixed empty, ASCII and UTF-8 spellings. No filesystem or parser execution.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent coordinate, comparison and formatting oracle. 1,800 fixed plus 60,000 generated rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionDisplay.renderPosition_unknown"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-display/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+      "difftest/cmd/compile/internal/syntax/position-display/testdata/display_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-display/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/position_.String.md"
+  },
+  "Pos.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionDisplay.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionDisplay.positionString",
+    "claim": "Prints the relative position and adds the bracketed absolute position when the position triples differ.",
+    "limits": "Ordinary initialized in-memory positions, nil bases, self-rooted file bases or at most two directive bases. Coordinates follow any directive anchor. Native names use fixed empty, ASCII and UTF-8 spellings. No filesystem or parser execution.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent coordinate, comparison and formatting oracle. 1,800 fixed plus 60,000 generated rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionDisplay.positionString_unknown"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-display/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+      "difftest/cmd/compile/internal/syntax/position-display/testdata/display_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-display/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/Pos.String.md"
+  },
+  "Pos.Cmp": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxPositionDisplay.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxPositionDisplay.positionCmp",
+    "claim": "Orders by relative filename first, then by stored absolute line and column.",
+    "limits": "Ordinary initialized in-memory positions, nil bases, self-rooted file bases or at most two directive bases. Coordinates follow any directive anchor. Native names use fixed empty, ASCII and UTF-8 spellings. No filesystem or parser execution.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent coordinate, comparison and formatting oracle. 1,800 fixed plus 60,000 generated rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxPositionDisplay.positionCmp_columns"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/position-display/check.go",
+    "review_sources": [
+      "lean/GoLean/Compiler/SyntaxPositionMetadata.lean",
+      "difftest/cmd/compile/internal/syntax/position-display/testdata/display_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/position-display/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/Pos.Cmp.md"
+  },
+  "exprFlags.IsVoid": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprFlags.readIsVoid",
+    "claim": "Reads bit 0 of the stored expression metadata.",
+    "limits": "All uint16 metadata words. Setter receiver is a nonnil pointer to a stored word. Stored-bit effects only. Interpretation by downstream compiler passes is outside scope.",
+    "configurations": "Exhaustive 65,536 words on pinned same-package Go (darwin/arm64), compiled Lean and arithmetic one-bit projection or replacement.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprFlags.readIsVoid_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/syntax/expr-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/exprFlags.IsVoid.md"
+  },
+  "exprFlags.SetIsVoid": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprFlags.setIsVoid",
+    "claim": "Sets bit 0 of the stored expression metadata, preserving every other bit.",
+    "limits": "All uint16 metadata words. Setter receiver is a nonnil pointer to a stored word. Stored-bit effects only. Interpretation by downstream compiler passes is outside scope.",
+    "configurations": "Exhaustive 65,536 words on pinned same-package Go (darwin/arm64), compiled Lean and arithmetic one-bit projection or replacement.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprFlags.setIsVoid_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/syntax/expr-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/exprFlags.SetIsVoid.md"
+  },
+  "exprFlags.IsType": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprFlags.readIsType",
+    "claim": "Reads bit 1 of the stored expression metadata.",
+    "limits": "All uint16 metadata words. Setter receiver is a nonnil pointer to a stored word. Stored-bit effects only. Interpretation by downstream compiler passes is outside scope.",
+    "configurations": "Exhaustive 65,536 words on pinned same-package Go (darwin/arm64), compiled Lean and arithmetic one-bit projection or replacement.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprFlags.readIsType_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/syntax/expr-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/exprFlags.IsType.md"
+  },
+  "exprFlags.SetIsType": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprFlags.setIsType",
+    "claim": "Sets bit 1 of the stored expression metadata, preserving every other bit.",
+    "limits": "All uint16 metadata words. Setter receiver is a nonnil pointer to a stored word. Stored-bit effects only. Interpretation by downstream compiler passes is outside scope.",
+    "configurations": "Exhaustive 65,536 words on pinned same-package Go (darwin/arm64), compiled Lean and arithmetic one-bit projection or replacement.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprFlags.setIsType_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/syntax/expr-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/exprFlags.SetIsType.md"
+  },
+  "exprFlags.IsBuiltin": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprFlags.readIsBuiltin",
+    "claim": "Reads bit 2 of the stored expression metadata.",
+    "limits": "All uint16 metadata words. Setter receiver is a nonnil pointer to a stored word. Stored-bit effects only. Interpretation by downstream compiler passes is outside scope.",
+    "configurations": "Exhaustive 65,536 words on pinned same-package Go (darwin/arm64), compiled Lean and arithmetic one-bit projection or replacement.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprFlags.readIsBuiltin_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/syntax/expr-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/exprFlags.IsBuiltin.md"
+  },
+  "exprFlags.SetIsBuiltin": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprFlags.setIsBuiltin",
+    "claim": "Sets bit 2 of the stored expression metadata, preserving every other bit.",
+    "limits": "All uint16 metadata words. Setter receiver is a nonnil pointer to a stored word. Stored-bit effects only. Interpretation by downstream compiler passes is outside scope.",
+    "configurations": "Exhaustive 65,536 words on pinned same-package Go (darwin/arm64), compiled Lean and arithmetic one-bit projection or replacement.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprFlags.setIsBuiltin_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/syntax/expr-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/exprFlags.SetIsBuiltin.md"
+  },
+  "exprFlags.IsValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprFlags.readIsValue",
+    "claim": "Reads bit 3 of the stored expression metadata.",
+    "limits": "All uint16 metadata words. Setter receiver is a nonnil pointer to a stored word. Stored-bit effects only. Interpretation by downstream compiler passes is outside scope.",
+    "configurations": "Exhaustive 65,536 words on pinned same-package Go (darwin/arm64), compiled Lean and arithmetic one-bit projection or replacement.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprFlags.readIsValue_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/syntax/expr-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/exprFlags.IsValue.md"
+  },
+  "exprFlags.SetIsValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprFlags.setIsValue",
+    "claim": "Sets bit 3 of the stored expression metadata, preserving every other bit.",
+    "limits": "All uint16 metadata words. Setter receiver is a nonnil pointer to a stored word. Stored-bit effects only. Interpretation by downstream compiler passes is outside scope.",
+    "configurations": "Exhaustive 65,536 words on pinned same-package Go (darwin/arm64), compiled Lean and arithmetic one-bit projection or replacement.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprFlags.setIsValue_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/syntax/expr-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/exprFlags.SetIsValue.md"
+  },
+  "exprFlags.IsNil": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprFlags.readIsNil",
+    "claim": "Reads bit 4 of the stored expression metadata.",
+    "limits": "All uint16 metadata words. Setter receiver is a nonnil pointer to a stored word. Stored-bit effects only. Interpretation by downstream compiler passes is outside scope.",
+    "configurations": "Exhaustive 65,536 words on pinned same-package Go (darwin/arm64), compiled Lean and arithmetic one-bit projection or replacement.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprFlags.readIsNil_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/syntax/expr-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/exprFlags.IsNil.md"
+  },
+  "exprFlags.SetIsNil": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprFlags.setIsNil",
+    "claim": "Sets bit 4 of the stored expression metadata, preserving every other bit.",
+    "limits": "All uint16 metadata words. Setter receiver is a nonnil pointer to a stored word. Stored-bit effects only. Interpretation by downstream compiler passes is outside scope.",
+    "configurations": "Exhaustive 65,536 words on pinned same-package Go (darwin/arm64), compiled Lean and arithmetic one-bit projection or replacement.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprFlags.setIsNil_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/syntax/expr-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/exprFlags.SetIsNil.md"
+  },
+  "exprFlags.Addressable": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprFlags.readAddressable",
+    "claim": "Reads bit 5 of the stored expression metadata.",
+    "limits": "All uint16 metadata words. Setter receiver is a nonnil pointer to a stored word. Stored-bit effects only. Interpretation by downstream compiler passes is outside scope.",
+    "configurations": "Exhaustive 65,536 words on pinned same-package Go (darwin/arm64), compiled Lean and arithmetic one-bit projection or replacement.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprFlags.readAddressable_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/syntax/expr-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/exprFlags.Addressable.md"
+  },
+  "exprFlags.SetAddressable": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprFlags.setAddressable",
+    "claim": "Sets bit 5 of the stored expression metadata, preserving every other bit.",
+    "limits": "All uint16 metadata words. Setter receiver is a nonnil pointer to a stored word. Stored-bit effects only. Interpretation by downstream compiler passes is outside scope.",
+    "configurations": "Exhaustive 65,536 words on pinned same-package Go (darwin/arm64), compiled Lean and arithmetic one-bit projection or replacement.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprFlags.setAddressable_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/syntax/expr-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/exprFlags.SetAddressable.md"
+  },
+  "exprFlags.Assignable": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprFlags.readAssignable",
+    "claim": "Reads bit 6 of the stored expression metadata.",
+    "limits": "All uint16 metadata words. Setter receiver is a nonnil pointer to a stored word. Stored-bit effects only. Interpretation by downstream compiler passes is outside scope.",
+    "configurations": "Exhaustive 65,536 words on pinned same-package Go (darwin/arm64), compiled Lean and arithmetic one-bit projection or replacement.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprFlags.readAssignable_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/syntax/expr-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/exprFlags.Assignable.md"
+  },
+  "exprFlags.SetAssignable": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprFlags.setAssignable",
+    "claim": "Sets bit 6 of the stored expression metadata, preserving every other bit.",
+    "limits": "All uint16 metadata words. Setter receiver is a nonnil pointer to a stored word. Stored-bit effects only. Interpretation by downstream compiler passes is outside scope.",
+    "configurations": "Exhaustive 65,536 words on pinned same-package Go (darwin/arm64), compiled Lean and arithmetic one-bit projection or replacement.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprFlags.setAssignable_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/syntax/expr-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/exprFlags.SetAssignable.md"
+  },
+  "exprFlags.HasOk": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprFlags.readHasOk",
+    "claim": "Reads bit 7 of the stored expression metadata.",
+    "limits": "All uint16 metadata words. Setter receiver is a nonnil pointer to a stored word. Stored-bit effects only. Interpretation by downstream compiler passes is outside scope.",
+    "configurations": "Exhaustive 65,536 words on pinned same-package Go (darwin/arm64), compiled Lean and arithmetic one-bit projection or replacement.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprFlags.readHasOk_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/syntax/expr-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/exprFlags.HasOk.md"
+  },
+  "exprFlags.SetHasOk": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprFlags.setHasOk",
+    "claim": "Sets bit 7 of the stored expression metadata, preserving every other bit.",
+    "limits": "All uint16 metadata words. Setter receiver is a nonnil pointer to a stored word. Stored-bit effects only. Interpretation by downstream compiler passes is outside scope.",
+    "configurations": "Exhaustive 65,536 words on pinned same-package Go (darwin/arm64), compiled Lean and arithmetic one-bit projection or replacement.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprFlags.setHasOk_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/syntax/expr-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/exprFlags.SetHasOk.md"
+  },
+  "exprFlags.IsRuntimeHelper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprFlags.readIsRuntimeHelper",
+    "claim": "Reads bit 8 of the stored expression metadata.",
+    "limits": "All uint16 metadata words. Setter receiver is a nonnil pointer to a stored word. Stored-bit effects only. Interpretation by downstream compiler passes is outside scope.",
+    "configurations": "Exhaustive 65,536 words on pinned same-package Go (darwin/arm64), compiled Lean and arithmetic one-bit projection or replacement.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprFlags.readIsRuntimeHelper_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/syntax/expr-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/exprFlags.IsRuntimeHelper.md"
+  },
+  "exprFlags.SetIsRuntimeHelper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprFlags.setIsRuntimeHelper",
+    "claim": "Sets bit 8 of the stored expression metadata, preserving every other bit.",
+    "limits": "All uint16 metadata words. Setter receiver is a nonnil pointer to a stored word. Stored-bit effects only. Interpretation by downstream compiler passes is outside scope.",
+    "configurations": "Exhaustive 65,536 words on pinned same-package Go (darwin/arm64), compiled Lean and arithmetic one-bit projection or replacement.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprFlags.setIsRuntimeHelper_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/syntax/expr-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/exprFlags.SetIsRuntimeHelper.md"
+  },
+  "NewName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxNameMetadata.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxNameMetadata.newName",
+    "claim": "Allocates a fresh Name retaining the supplied position and name bytes, with zero-valued type information.",
+    "limits": "Uses initialized Name values and valid receivers. Lean models value metadata with opaque position, type and constant tokens. Native observes fresh identity, exact bytes and original metadata after updating a separate receiver. Parsing and type checking are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct fixture projection. 65,536 deterministic rows covering all uint16 metadata words, four position profiles including distinct base pointers with equal coordinate text, three type and constant tokens each, and five name-byte profiles.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxNameMetadata.newName_initialized"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/name-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/name-meta/testdata/meta_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/name-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/NewName.md"
+  },
+  "node.Pos": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxNameMetadata.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxNameMetadata.nodePos",
+    "claim": "Returns the exact stored position.",
+    "limits": "Uses initialized Name values and valid receivers. Lean models value metadata with opaque position, type and constant tokens. Native observes fresh identity, exact bytes and original metadata after updating a separate receiver. Parsing and type checking are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct fixture projection. 65,536 deterministic rows covering all uint16 metadata words, four position profiles including distinct base pointers with equal coordinate text, three type and constant tokens each, and five name-byte profiles.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxNameMetadata.nodePos_stored"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/name-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/name-meta/testdata/meta_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/name-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/node.Pos.md"
+  },
+  "node.SetPos": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxNameMetadata.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxNameMetadata.nodeSetPos",
+    "claim": "Replaces the stored position while leaving other name metadata unchanged.",
+    "limits": "Uses initialized Name values and valid receivers. Lean models value metadata with opaque position, type and constant tokens. Native observes fresh identity, exact bytes and original metadata after updating a separate receiver. Parsing and type checking are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct fixture projection. 65,536 deterministic rows covering all uint16 metadata words, four position profiles including distinct base pointers with equal coordinate text, three type and constant tokens each, and five name-byte profiles.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxNameMetadata.nodeSetPos_onlyPosition"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/name-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/name-meta/testdata/meta_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/name-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/node.SetPos.md"
+  },
+  "typeAndValue.GetTypeInfo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxNameMetadata.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxNameMetadata.getTypeInfo",
+    "claim": "Returns the stored type identity, constant value and raw flags.",
+    "limits": "Uses initialized Name values and valid receivers. Lean models value metadata with opaque position, type and constant tokens. Native observes fresh identity, exact bytes and original metadata after updating a separate receiver. Parsing and type checking are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct fixture projection. 65,536 deterministic rows covering all uint16 metadata words, four position profiles including distinct base pointers with equal coordinate text, three type and constant tokens each, and five name-byte profiles.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxNameMetadata.getTypeInfo_stored"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/name-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/name-meta/testdata/meta_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/name-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/typeAndValue.GetTypeInfo.md"
+  },
+  "typeAndValue.SetTypeInfo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxNameMetadata.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxNameMetadata.setTypeInfo",
+    "claim": "Replaces stored type identity, constant value and raw flags without touching other name metadata.",
+    "limits": "Uses initialized Name values and valid receivers. Lean models value metadata with opaque position, type and constant tokens. Native observes fresh identity, exact bytes and original metadata after updating a separate receiver. Parsing and type checking are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct fixture projection. 65,536 deterministic rows covering all uint16 metadata words, four position profiles including distinct base pointers with equal coordinate text, three type and constant tokens each, and five name-byte profiles.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxNameMetadata.setTypeInfo_onlyInfo"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/name-meta/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/name-meta/testdata/meta_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/name-meta/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/typeAndValue.SetTypeInfo.md"
+  },
+  "Unparen": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprShape.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprShape.unparen",
+    "claim": "Returns the same first nonparenthesized expression reached through outer wrappers, including nil. Dereferencing a typed nil parenthesis panics.",
+    "limits": "Finite acyclic expression shapes with direct nil interfaces and typed nil pointers for dereferenced and representative leaf forms. Only observed shape, expression identity, slice length, capacity, nilness and panic category are modeled. Parsing, type checking, cyclic graphs and exact panic payloads are outside scope.",
+    "configurations": "Pinned same-package Go calls the actual helpers on 4,896 boundary shapes and 60,000 generated shapes using seeds 17, 2718 and 65537. Tests compare original node identity and list backing where capacity is positive.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprShape.unparen_nested"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-shape/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-shape/testdata/shape_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-shape/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/Unparen.md"
+  },
+  "UnpackListExpr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprShape.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprShape.unpackListExpr",
+    "claim": "Returns nil for a nil interface, returns the stored slice unchanged for a list expression, and wraps other expressions in a one-element slice. A typed nil list panics.",
+    "limits": "Finite acyclic expression shapes with direct nil interfaces and typed nil pointers for dereferenced and representative leaf forms. Only observed shape, expression identity, slice length, capacity, nilness and panic category are modeled. Parsing, type checking, cyclic graphs and exact panic payloads are outside scope.",
+    "configurations": "Pinned same-package Go calls the actual helpers on 4,896 boundary shapes and 60,000 generated shapes using seeds 17, 2718 and 65537. Tests compare original node identity and list backing where capacity is positive.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprShape.unpackListExpr_original"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-shape/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-shape/testdata/shape_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-shape/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/UnpackListExpr.md"
+  },
+  "isTypeElem": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprShape.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprShape.isTypeElem",
+    "claim": "Recognizes the seven direct type node forms and searches through parentheses and operations, checking the left operand, optional right operand and tilde in that order.",
+    "limits": "Finite acyclic expression shapes with direct nil interfaces and typed nil pointers for dereferenced and representative leaf forms. Only observed shape, expression identity, slice length, capacity, nilness and panic category are modeled. Parsing, type checking, cyclic graphs and exact panic payloads are outside scope.",
+    "configurations": "Pinned same-package Go calls the actual helpers on 4,896 boundary shapes and 60,000 generated shapes using seeds 17, 2718 and 65537. Tests compare original node identity and list backing where capacity is positive.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprShape.isTypeElem_tilde"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-shape/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-shape/testdata/shape_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-shape/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/isTypeElem.md"
+  },
+  "isValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/SyntaxExprShape.lean",
+    "model_symbol": "GoLean.Compiler.SyntaxExprShape.isValue",
+    "claim": "Recognizes the seven value node forms, the operation and unary-star distinction, and recursive parenthesized or indexed values in source order.",
+    "limits": "Finite acyclic expression shapes with direct nil interfaces and typed nil pointers for dereferenced and representative leaf forms. Only observed shape, expression identity, slice length, capacity, nilness and panic category are modeled. Parsing, type checking, cyclic graphs and exact panic payloads are outside scope.",
+    "configurations": "Pinned same-package Go calls the actual helpers on 4,896 boundary shapes and 60,000 generated shapes using seeds 17, 2718 and 65537. Tests compare original node identity and list backing where capacity is positive.",
+    "theorems": [
+      "GoLean.Compiler.SyntaxExprShape.isValue_star",
+      "GoLean.Compiler.SyntaxExprShape.isValue_index_short"
+    ],
+    "check": "difftest/cmd/compile/internal/syntax/expr-shape/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/syntax/expr-shape/testdata/shape_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/syntax/expr-shape/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/syntax/isValue.md"
+  }
+}

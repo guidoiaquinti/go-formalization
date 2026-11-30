@@ -3,6 +3,7 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"errors"
 	"flag"
 	"fmt"
@@ -10,11 +11,13 @@ import (
 	"io/fs"
 	"os"
 	"os/exec"
+	"os/signal"
 	"path/filepath"
 	"runtime"
 	"slices"
 	"strings"
 	"sync"
+	"syscall"
 )
 
 func run(args []string) error {
@@ -218,7 +221,23 @@ func run(args []string) error {
 
 // Keep the number of simultaneous Go builds bounded and print each
 // command's output together so failures and seeds are easy to attribute.
-func runDifferentials(version string, jobs [][]string) error {
+func runDifferentials(version string, jobs [][]string) (err error) {
+	if len(jobs) == 0 {
+		return nil
+	}
+	temp, err := filepath.Abs(os.TempDir())
+	if err != nil {
+		return err
+	}
+	dir, err := os.MkdirTemp(temp, "golean-diff-")
+	if err != nil {
+		return err
+	}
+	defer func() { err = errors.Join(err, os.RemoveAll(dir)) }()
+
+	// On interruption, stop scheduling and wait for active checks before cleanup.
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
 	type result struct {
 		output bytes.Buffer
 		err    error
@@ -229,18 +248,26 @@ func runDifferentials(version string, jobs [][]string) error {
 	for range min(4, runtime.GOMAXPROCS(0), len(jobs)) {
 		workers.Go(func() {
 			for i := range queue {
+				if ctx.Err() != nil {
+					return
+				}
 				res := &results[i]
 				fmt.Fprintf(&res.output, "go %s\n", strings.Join(jobs[i], " "))
-				res.err = runGoWithOutput(version, &res.output, &res.output, jobs[i]...)
+				res.err = runDifferentialJob(version, dir, &res.output, jobs[i])
 			}
 		})
 	}
+schedule:
 	for i := range jobs {
-		queue <- i
+		select {
+		case <-ctx.Done():
+			break schedule
+		case queue <- i:
+		}
 	}
 	close(queue)
 	workers.Wait()
-	var failures []error
+	failures := []error{ctx.Err()}
 	for i := range results {
 		_, err := results[i].output.WriteTo(os.Stdout)
 		failures = append(failures, err, results[i].err)
@@ -248,16 +275,29 @@ func runDifferentials(version string, jobs [][]string) error {
 	return errors.Join(failures...)
 }
 
-func runGo(version string, args ...string) error {
-	return runGoWithOutput(version, os.Stdout, os.Stderr, args...)
+func runDifferentialJob(version, dir string, output io.Writer, args []string) (err error) {
+	tmp, err := os.MkdirTemp(dir, "check-")
+	if err != nil {
+		return err
+	}
+	// A driver can exit without running its own deferred cleanup.
+	defer func() { err = errors.Join(err, os.RemoveAll(tmp)) }()
+	env := []string{"TMPDIR=" + tmp, "TMP=" + tmp, "TEMP=" + tmp, "GOTMPDIR=" + tmp,
+		"GOCACHE=" + filepath.Join(dir, "go-cache"), "GOCACHEPROG="}
+	return runGoWithOutput(version, output, output, env, args...)
 }
 
-func runGoWithOutput(version string, stdout, stderr io.Writer, args ...string) error {
+func runGo(version string, args ...string) error {
+	return runGoWithOutput(version, os.Stdout, os.Stderr, nil, args...)
+}
+
+func runGoWithOutput(version string, stdout, stderr io.Writer, env []string, args ...string) error {
 	cmd := exec.Command("go", args...)
 	cmd.Env = append(os.Environ(), "GOTOOLCHAIN=go"+version, "GOWORK=off", "GOENV=off",
 		"GOOS=", "GOARCH=", "GOFLAGS=", "GOEXPERIMENT=", "CGO_ENABLED=0",
 		"GO386=", "GOAMD64=", "GOARM=", "GOARM64=", "GOMIPS=",
 		"GOMIPS64=", "GOPPC64=", "GORISCV64=", "GOWASM=")
+	cmd.Env = append(cmd.Env, env...)
 	cmd.Stdout, cmd.Stderr = stdout, stderr
 	if err := cmd.Run(); err != nil {
 		return fmt.Errorf("go %s: %w", strings.Join(args, " "), err)

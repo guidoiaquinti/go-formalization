@@ -1,4 +1,148 @@
 {
+  "URL.ResolveReference": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Net/Url/ResolveReference.lean",
+    "model_symbol": "GoLean.Net.Url.urlResolveReference",
+    "claim": "Resolves the reference into a fresh URL, selecting scheme, query, fragment, authority and path inheritance according to the reference form. Explicit schemes avoid base access. Distinguishes nil accesses and preserves the original operands.",
+    "limits": "Models raw bytes, all URL field values, and nil pointer access. Uses canonical User and UserPassword credentials. Reuses escaped path, path resolution, setter and parser models. Allocation failures, storage identity other than separately tested copy and credential behavior, and GODEBUG statistics are outside scope. Tests 4,896 fixed and 60,000 sampled cases across seeds 17, 2718 and 65537. Lean proves independence from the base for scheme-bearing references, nil reference access, and the zero reference's inheritance. The Go overlay separately checks fresh result pointer and shallow credential identity.",
+    "configurations": "Pinned Go directly calls the declaration in a same-package overlay with urlstrictcolons set to both 0 and 1. The oracle compares every field, wrapped errors or runtime nil-access panic against independently composed field rules and the pinned path primitives. Includes synthetic URL states, nil base and reference, opaque values, query and fragment inheritance, raw path and fragment hints, credentials and malformed input.",
+    "theorems": [
+      "GoLean.Net.Url.urlResolveReference_nilRef",
+      "GoLean.Net.Url.urlResolveReference_absolute",
+      "GoLean.Net.Url.urlResolveReference_emptyRelative"
+    ],
+    "check": "difftest/net/url/resolve-reference/check.go",
+    "review_sources": [
+      "difftest/net/url/resolve-reference/testdata/reference_test.go",
+      "difftest/net/url/parse-url/testdata/parse_test.go",
+      "difftest/net/url/parse-host/testdata/host_test.go",
+      "lean/GoLean/Net/Url/ParseUrl.lean",
+      "lean/GoLean/Net/Url/ResolvePath.lean",
+      "lean/GoLean/Net/Url/PathFragment.lean",
+      "difftest/net/url/resolve-reference/testdata/control_test.go"
+    ],
+    "control": "difftest/net/url/resolve-reference/review/main.go",
+    "review": "coverage/packages/net/url/URL.ResolveReference.md"
+  },
+  "URL.Parse": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Net/Url/ResolveReference.lean",
+    "model_symbol": "GoLean.Net.Url.urlMethodParse",
+    "claim": "Parses a reference before resolving it against the base. Returns the wrapped parse error unchanged when parsing fails and the resolved URL when parsing succeeds, including nil-base access only when resolution needs the base.",
+    "limits": "Models raw bytes, all URL field values, and nil pointer access. Uses canonical User and UserPassword credentials. Reuses escaped path, path resolution, setter and parser models. Allocation failures, storage identity other than separately tested copy and credential behavior, and GODEBUG statistics are outside scope. Tests 4,896 fixed and 60,000 sampled cases across seeds 17, 2718 and 65537. Lean proves rejection and successful resolution composition. The Go overlay also checks that the method leaves the base untouched and returns a new URL pointer.",
+    "configurations": "Pinned Go directly calls the declaration in a same-package overlay with urlstrictcolons set to both 0 and 1. The oracle compares every field, wrapped errors or runtime nil-access panic against independently composed field rules and the pinned path primitives. Includes synthetic URL states, nil base and reference, opaque values, query and fragment inheritance, raw path and fragment hints, credentials and malformed input.",
+    "theorems": [
+      "GoLean.Net.Url.urlMethodParse_reject",
+      "GoLean.Net.Url.urlMethodParse_resolve"
+    ],
+    "check": "difftest/net/url/resolve-reference/check.go",
+    "review_sources": [
+      "difftest/net/url/resolve-reference/testdata/reference_test.go",
+      "difftest/net/url/parse-url/testdata/parse_test.go",
+      "difftest/net/url/parse-host/testdata/host_test.go",
+      "lean/GoLean/Net/Url/ParseUrl.lean",
+      "lean/GoLean/Net/Url/ResolvePath.lean",
+      "lean/GoLean/Net/Url/PathFragment.lean",
+      "difftest/net/url/resolve-reference/testdata/control_test.go"
+    ],
+    "control": "difftest/net/url/resolve-reference/review/main.go",
+    "review": "coverage/packages/net/url/URL.Parse.md"
+  },
+  "parse": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Net/Url/ParseUrl.lean",
+    "model_symbol": "GoLean.Net.Url.parseURL",
+    "claim": "Checks control bytes, recognizes scheme and query state, distinguishes relative, opaque and authority forms in request and reference modes, and decodes the path. Returns every parsed field or the first parser error.",
+    "limits": "Models raw URL bytes, field values and structured outcomes. Reuses scheme recognition, authority parsing, and mode-specific escape and unescape models. Allocation, error pointer identity, and non-default GODEBUG metric increments are outside scope. Tests 1,458 boundary cases and 60,000 samples across seeds 17, 2718 and 65537. The proofs cover control-byte rejection, empty request and the asterisk shortcut.",
+    "configurations": "Pinned Go directly calls the declaration in a same-package overlay with urlstrictcolons set to 0 and 1. A component oracle uses regex scheme recognition, independently split query and authority fields, and pinned authority and setter primitives. Checks every URL field, nil results on errors, typed payloads, and the parse operation and input on public wrapped errors.",
+    "theorems": [
+      "GoLean.Net.Url.parseURL_control",
+      "GoLean.Net.Url.parseURL_requestEmpty",
+      "GoLean.Net.Url.parseURL_star"
+    ],
+    "check": "difftest/net/url/parse-url/check.go",
+    "review_sources": [
+      "difftest/net/url/parse-url/testdata/parse_test.go",
+      "difftest/net/url/parse-host/testdata/host_test.go",
+      "lean/GoLean/Net/Url/ParseAuthority.lean",
+      "lean/GoLean/Net/Url/Lexical.lean",
+      "lean/GoLean/Net/Url/Unescape.lean",
+      "difftest/net/url/parse-url/testdata/control_test.go"
+    ],
+    "control": "difftest/net/url/parse-url/review/main.go",
+    "review": "coverage/packages/net/url/parse-private.md"
+  },
+  "Parse": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Net/Url/ParseUrl.lean",
+    "model_symbol": "GoLean.Net.Url.urlParseReference",
+    "claim": "Splits the first fragment delimiter before core reference parsing. Retains the parsed URL and sets decoded fragment fields on success. A core error wraps the fragment-free input, while a fragment error wraps the full input.",
+    "limits": "Models raw URL bytes, field values and structured outcomes. Reuses scheme recognition, authority parsing, and mode-specific escape and unescape models. Allocation, error pointer identity, and non-default GODEBUG metric increments are outside scope. Tests 1,458 boundary cases and 60,000 samples across seeds 17, 2718 and 65537. The proofs distinguish the diagnostic input for representative core and fragment errors.",
+    "configurations": "Pinned Go directly calls the declaration in a same-package overlay with urlstrictcolons set to 0 and 1. A component oracle uses regex scheme recognition, independently split query and authority fields, and pinned authority and setter primitives. Checks every URL field, nil results on errors, typed payloads, and the parse operation and input on public wrapped errors.",
+    "theorems": [
+      "GoLean.Net.Url.urlParseReference_coreError",
+      "GoLean.Net.Url.urlParseReference_fragmentError"
+    ],
+    "check": "difftest/net/url/parse-url/check.go",
+    "review_sources": [
+      "difftest/net/url/parse-url/testdata/parse_test.go",
+      "difftest/net/url/parse-host/testdata/host_test.go",
+      "lean/GoLean/Net/Url/ParseAuthority.lean",
+      "lean/GoLean/Net/Url/Lexical.lean",
+      "lean/GoLean/Net/Url/Unescape.lean",
+      "difftest/net/url/parse-url/testdata/control_test.go"
+    ],
+    "control": "difftest/net/url/parse-url/review/main.go",
+    "review": "coverage/packages/net/url/Parse.md"
+  },
+  "ParseRequestURI": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Net/Url/ParseUrl.lean",
+    "model_symbol": "GoLean.Net.Url.urlParseRequestURI",
+    "claim": "Parses the full input in request mode and preserves it in any parse error wrapper. A raw hash in the path remains part of the path rather than becoming a fragment delimiter.",
+    "limits": "Models raw URL bytes, field values and structured outcomes. Reuses scheme recognition, authority parsing, and mode-specific escape and unescape models. Allocation, error pointer identity, and non-default GODEBUG metric increments are outside scope. Tests 1,458 boundary cases and 60,000 samples across seeds 17, 2718 and 65537. The proofs check empty request rejection and a raw hash path example.",
+    "configurations": "Pinned Go directly calls the declaration in a same-package overlay with urlstrictcolons set to 0 and 1. A component oracle uses regex scheme recognition, independently split query and authority fields, and pinned authority and setter primitives. Checks every URL field, nil results on errors, typed payloads, and the parse operation and input on public wrapped errors.",
+    "theorems": [
+      "GoLean.Net.Url.urlParseRequestURI_empty",
+      "GoLean.Net.Url.urlParseRequestURI_hashPath"
+    ],
+    "check": "difftest/net/url/parse-url/check.go",
+    "review_sources": [
+      "difftest/net/url/parse-url/testdata/parse_test.go",
+      "difftest/net/url/parse-host/testdata/host_test.go",
+      "lean/GoLean/Net/Url/ParseAuthority.lean",
+      "lean/GoLean/Net/Url/Lexical.lean",
+      "lean/GoLean/Net/Url/Unescape.lean",
+      "difftest/net/url/parse-url/testdata/control_test.go"
+    ],
+    "control": "difftest/net/url/parse-url/review/main.go",
+    "review": "coverage/packages/net/url/ParseRequestURI.md"
+  },
+  "parseAuthority": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Net/Url/ParseAuthority.lean",
+    "model_symbol": "GoLean.Net.Url.parseAuthority",
+    "claim": "Splits at the last at-sign, validates and decodes the host before userinfo, then separates credentials at the first literal colon. Returns the exact decoded host and optional credentials or the first typed parser error.",
+    "limits": "Models scheme, authority and returned fields as raw bytes. Reuses parseHost, the credential constructors, userinfo validation and unescape. Error identity, allocation and GODEBUG metric increments are outside scope. Lean proves direct host delegation for no userinfo and boundary cases for error precedence, first-colon splitting and an explicitly empty password. Checks 2,550 fixed and 60,000 sampled cases across seeds 17, 2718 and 65537.",
+    "configurations": "Calls pinned private net/url.parseAuthority directly using a same-package overlay with urlstrictcolons set to 0 and 1. The component oracle uses independently split authority parts, the pinned host primitive, an ASCII userinfo character list and PathUnescape for credential bytes. Compares host and credential bytes, absent or present userinfo, password presence, empty outputs on failure and typed error categories and payloads.",
+    "theorems": [
+      "GoLean.Net.Url.parseAuthority_noUser",
+      "GoLean.Net.Url.parseAuthority_hostBeforeUser",
+      "GoLean.Net.Url.parseAuthority_emptyPassword",
+      "GoLean.Net.Url.parseAuthority_firstColon"
+    ],
+    "check": "difftest/net/url/parse-authority/check.go",
+    "review_sources": [
+      "difftest/net/url/parse-authority/testdata/authority_test.go",
+      "difftest/net/url/parse-host/testdata/host_test.go",
+      "lean/GoLean/Net/Url/ParseHost.lean",
+      "lean/GoLean/Net/Url/Userinfo.lean",
+      "lean/GoLean/Net/Url/Unescape.lean",
+      "difftest/net/url/parse-authority/testdata/control_test.go"
+    ],
+    "control": "difftest/net/url/parse-authority/review/main.go",
+    "review": "coverage/packages/net/url/parseAuthority.md"
+  },
   "validOptionalPort": {
     "go_version": "1.27.0",
     "model": "lean/GoLean/Net/Url/Lexical.lean",
@@ -525,6 +669,28 @@
     "review": "coverage/packages/net/url/escaped-fragment.md",
     "control": "difftest/net/url/path-fragment/review/main.go"
   },
+  "badSetPath": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Net/Url/PathFragment.lean",
+    "model_symbol": "GoLean.Net.Url.setPath",
+    "claim": "Decodes the proposed path before updating Path. It clears RawPath for canonical spelling and otherwise records the provided raw spelling. An invalid escape leaves the fields unchanged and returns the typed error before nil receiver access.",
+    "limits": "Raw byte strings, including malformed UTF-8, and feasible output allocations. The shared comparison checks 66,336 boundaries and 60,000 samples with seeds 17, 2718 and 65537. String storage, allocation failure and concurrency are outside scope.",
+    "configurations": "The bodyless badSetPath declaration names the linker symbol of (*URL).setPath and uses the same Lean model. A same-package overlay calls badSetPath on a fresh receiver for each row. It compares the resulting bytes, typed errors and nil-receiver fault class with the method result, which is checked against Lean and an independent byte oracle. The overlay also asserts that unrelated URL fields are unchanged.",
+    "theorems": [
+      "GoLean.Net.Url.setPath_errorPreserves",
+      "GoLean.Net.Url.setPath_nonCanonical",
+      "GoLean.Net.Url.setPath_canonical"
+    ],
+    "check": "difftest/net/url/path-fragment/check.go",
+    "control": "difftest/net/url/path-fragment/alias-review/main.go",
+    "review": "coverage/packages/net/url/badSetPath.md",
+    "review_sources": [
+      "lean/GoLean/Net/Url/Escape.lean",
+      "lean/GoLean/Net/Url/Unescape.lean",
+      "difftest/net/url/path-fragment/testdata/bridge_test.go",
+      "difftest/net/url/path-fragment/testdata/path_fragment_test.go"
+    ]
+  },
   "URL.setPath": {
     "go_version": "1.27.0",
     "model": "lean/GoLean/Net/Url/PathFragment.lean",
@@ -959,5 +1125,120 @@
     ],
     "control": "difftest/net/url/serialize/review/main.go",
     "review": "coverage/packages/net/url/URL.MarshalBinary.md"
+  },
+  "resolvePath": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Net/Url/ResolvePath.lean",
+    "model_symbol": "GoLean.Net.Url.resolvePath",
+    "claim": "Merges a relative reference with the base directory and resolves literal dot and parent segments. Absolute references are independent of the base, an empty base and reference yield an empty result, and the terminal parent in /a/b/.. removes b while preserving a trailing slash.",
+    "limits": "Models raw byte strings and the source slash and dot processing. Allocations and output storage identity are outside scope. Lean proves base independence for every absolute reference, the terminal-parent example for any base, and the empty case. The full output is compared on 400 boundary pairs and 60,000 sampled pairs across seeds 17, 2718 and 65537.",
+    "configurations": "Calls pinned private net/url.resolvePath using a same-package test overlay. An output component stack independently checks exact Go and Lean bytes, including repeated separators, escaped dot spellings and invalid UTF-8. Absolute references are also called with an empty base to check independence.",
+    "theorems": [
+      "GoLean.Net.Url.resolvePath_absolute",
+      "GoLean.Net.Url.resolvePath_parent",
+      "GoLean.Net.Url.resolvePath_empty"
+    ],
+    "check": "difftest/net/url/resolve-path/check.go",
+    "review_sources": [
+      "difftest/net/url/resolve-path/testdata/resolve_test.go",
+      "difftest/net/url/resolve-path/testdata/control_test.go"
+    ],
+    "control": "difftest/net/url/resolve-path/review/main.go",
+    "review": "coverage/packages/net/url/resolvePath.md"
+  },
+  "URL.JoinPath": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Net/Url/JoinPath.lean",
+    "limits": "Models the two path fields of a non-nil receiver as raw bytes. The slash-only join reuses the false-platform filepath model and is compared with pinned path.Join in the oracle. Lean proves a terminal-slash case and a malformed-escape case. The Go overlay also checks fresh copy identity, unchanged receiver and argument slice, and preservation of sentinel non-path fields. Nil receivers, allocation failure and concurrent mutation are outside the claim. Checks 130 boundaries and 60,000 sampled rows using seeds 17, 2718 and 65537.",
+    "configurations": "Pinned Go calls the URL method directly in a same-package overlay. The oracle uses the public EscapedPath, path.Join and PathUnescape primitives and independently selects expected copy fields and error status.",
+    "check": "difftest/net/url/join-path/check.go",
+    "review_sources": [
+      "difftest/net/url/join-path/testdata/join_test.go",
+      "difftest/net/url/join-path/testdata/control_test.go"
+    ],
+    "claim": "Returns a new URL with joined path fields, preserving a terminal slash and suppressing an invalid escape error while leaving the copied path fields unchanged in that case.",
+    "model_symbol": "GoLean.Net.Url.urlJoinPath",
+    "theorems": [
+      "GoLean.Net.Url.urlJoinPath_preserveSlash",
+      "GoLean.Net.Url.urlJoinPath_invalidEscape"
+    ],
+    "control": "difftest/net/url/join-path/review/main.go",
+    "review": "coverage/packages/net/url/URL.JoinPath.md"
+  },
+  "URL.joinPath": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Net/Url/JoinPath.lean",
+    "limits": "Models the two path fields of a non-nil receiver as raw bytes. The slash-only join reuses the false-platform filepath model and is compared with pinned path.Join in the oracle. Lean proves a terminal-slash case and a malformed-escape case. The Go overlay also checks fresh copy identity, unchanged receiver and argument slice, and preservation of sentinel non-path fields. Nil receivers, allocation failure and concurrent mutation are outside the claim. Checks 130 boundaries and 60,000 sampled rows using seeds 17, 2718 and 65537.",
+    "configurations": "Pinned Go calls the URL method directly in a same-package overlay. The oracle uses the public EscapedPath, path.Join and PathUnescape primitives and independently selects expected copy fields and error status.",
+    "check": "difftest/net/url/join-path/check.go",
+    "review_sources": [
+      "difftest/net/url/join-path/testdata/join_test.go",
+      "difftest/net/url/join-path/testdata/control_test.go"
+    ],
+    "claim": "Joins the escaped base and supplied elements, removes dot segments within a temporary root for relative input, preserves a final slash, and updates the copied path fields. On invalid escapes it returns the typed error and leaves the copied path fields unchanged.",
+    "model_symbol": "GoLean.Net.Url.urlJoinPathResult",
+    "theorems": [
+      "GoLean.Net.Url.urlJoinPathResult_preserveSlash",
+      "GoLean.Net.Url.urlJoinPathResult_invalidEscape"
+    ],
+    "control": "difftest/net/url/join-path/review/main.go",
+    "review": "coverage/packages/net/url/URL.joinPath-private.md"
+  },
+  "JoinPath": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Net/Url/PackageJoinPath.lean",
+    "model_symbol": "GoLean.Net.Url.packageJoinPath",
+    "claim": "Package-level JoinPath propagates the parse error before joining, propagates the path update error before rendering, and otherwise serializes the parsed URL with the updated path fields.",
+    "limits": "The Lean model takes the delegated parse result as input, preserving a parse error token or the parsed URL fields. It composes the source-shaped join and URL serialization models. The parse algorithm itself, error identity across independent calls, allocation behavior and storage identity are outside scope. Checks 216 boundary pairs and 60,000 samples using seeds 17, 2718 and 65537.",
+    "configurations": "Pinned Go directly invokes net/url.JoinPath. A separate Parse call supplies the Lean input and the typed parse error observation if parsing fails. On a valid base, path.Join and PathUnescape independently check join errors, and the separately exercised URL.JoinPath method and URL.String supply the Go success oracle. Results include exact output bytes and parse error fields or the typed escape payload.",
+    "theorems": [
+      "GoLean.Net.Url.packageJoinPath_parseError",
+      "GoLean.Net.Url.packageJoinPath_joinError",
+      "GoLean.Net.Url.packageJoinPath_render"
+    ],
+    "check": "difftest/net/url/package-join-path/check.go",
+    "control": "difftest/net/url/package-join-path/review/main.go",
+    "review": "coverage/packages/net/url/JoinPath.md"
+  },
+  "URL.UnmarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Net/Url/UnmarshalBinary.lean",
+    "model_symbol": "GoLean.Net.Url.urlUnmarshalBinary",
+    "claim": "Replaces all receiver fields on successful parsing. A parse error returns before receiver access, preserves any existing receiver state, and propagates the typed parse error. A successful parse with a nil receiver panics.",
+    "limits": "Lean models the assignment and error ordering after the delegated Parse result. It represents receiver fields as bytes, flags and optional credentials, and parse error details as a token. The Parse algorithm, cross-call error identity, string storage, allocations and concurrency are outside scope. Checks 68 boundaries and 60,000 samples using seeds 17, 2718 and 65537.",
+    "configurations": "Pinned Go invokes URL.UnmarshalBinary directly on nil, zero and prepopulated receivers. A separate Parse call supplies the Lean input and the expected fields or error. The driver checks the dynamic parse error type and details, every URL field and credential field, nil pointer panic class, and input bytes unchanged.",
+    "theorems": [
+      "GoLean.Net.Url.urlUnmarshalBinary_rejected",
+      "GoLean.Net.Url.urlUnmarshalBinary_applied",
+      "GoLean.Net.Url.urlUnmarshalBinary_nil"
+    ],
+    "check": "difftest/net/url/unmarshal-binary/check.go",
+    "control": "difftest/net/url/unmarshal-binary/review/main.go",
+    "review": "coverage/packages/net/url/URL.UnmarshalBinary.md"
+  },
+  "parseHost": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Net/Url/ParseHost.lean",
+    "model_symbol": "GoLean.Net.Url.parseHost",
+    "claim": "Parses bracketed host literals and optional ports, validates decoded bracketed addresses as IPv6, and decodes unbracketed host bytes subject to the scheme-dependent colon rule. Distinguishes misplaced or missing brackets, invalid port suffixes, typed unescape failures, and wrapped address-parser errors.",
+    "limits": "Models host and scheme as raw bytes and reuses the existing port, unescape, netip address and netip error-rendering models. Models the setting as enabled or disabled. GODEBUG metric increments and error identity are outside scope. Lean proves missing-bracket, strict and permissive colon, and encoded zone examples. Tests 320 boundaries and 60,000 sampled cases across seeds 17, 2718 and 65537.",
+    "configurations": "Calls pinned private net/url.parseHost directly using a same-package overlay with urlstrictcolons explicitly set to 0 and 1. The oracle splits into bracket and port components and uses the pinned unescape and netip primitives. It checks exact host bytes, empty output on failure, invalid-port suffixes, typed unescape payloads and wrapped address error text.",
+    "theorems": [
+      "GoLean.Net.Url.parseHost_missingBracket",
+      "GoLean.Net.Url.parseHost_strictColons",
+      "GoLean.Net.Url.parseHost_permissiveColons",
+      "GoLean.Net.Url.parseHost_zone"
+    ],
+    "check": "difftest/net/url/parse-host/check.go",
+    "review_sources": [
+      "difftest/net/url/parse-host/testdata/host_test.go",
+      "lean/GoLean/Net/Url/Lexical.lean",
+      "lean/GoLean/Net/Url/Unescape.lean",
+      "lean/GoLean/Net/Netip/ParseAddress.lean",
+      "lean/GoLean/Net/Netip/RenderErrors.lean",
+      "difftest/net/url/parse-host/testdata/control_test.go"
+    ],
+    "control": "difftest/net/url/parse-host/review/main.go",
+    "review": "coverage/packages/net/url/parseHost.md"
   }
 }

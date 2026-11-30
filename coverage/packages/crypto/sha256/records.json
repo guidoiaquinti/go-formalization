@@ -1,0 +1,77 @@
+{
+  "New": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha256/Public.lean",
+    "model_symbol": "GoLean.Crypto.Sha256.newHash",
+    "claim": "Returns the default backend’s initialized SHA-256 hash with the variant’s size and supported state marshaling.",
+    "limits": "Native cgo-disabled Go backend. BoringCrypto selection and backend-specific representation are outside scope.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on a shared 60,592-case suite, with 48,550 internal and 12,042 public cases, 592 boundaries, and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Sha256.newHash_size"
+    ],
+    "check": "difftest/crypto/internal/fips140/sha256/digest/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/sha256/digest/testdata/digest_test.go"
+    ]
+  },
+  "New224": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha256/Public.lean",
+    "model_symbol": "GoLean.Crypto.Sha256.new224",
+    "claim": "Returns the default backend’s initialized SHA-224 hash with the variant’s size and supported state marshaling.",
+    "limits": "Native cgo-disabled Go backend. BoringCrypto selection and backend-specific representation are outside scope.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on a shared 60,592-case suite, with 48,550 internal and 12,042 public cases, 592 boundaries, and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Sha256.new224_size"
+    ],
+    "check": "difftest/crypto/internal/fips140/sha256/digest/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/sha256/digest/testdata/digest_test.go"
+    ]
+  },
+  "Sum224": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha256/Public.lean",
+    "model_symbol": "GoLean.Crypto.Sha256.sum224",
+    "claim": "Returns the 28-byte one-shot SHA-224 checksum.",
+    "limits": "Native cgo-disabled Go backend, checked with known answers and streaming public hashes.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on a shared 60,592-case suite, with 48,550 internal and 12,042 public cases, 592 boundaries, and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Sha256.sum224_abcSize"
+    ],
+    "check": "difftest/crypto/internal/fips140/sha256/digest/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/sha256/digest/testdata/digest_test.go"
+    ]
+  },
+  "Sum256": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha256/Public.lean",
+    "model_symbol": "GoLean.Crypto.Sha256.sum256",
+    "claim": "Returns the 32-byte one-shot SHA-256 checksum.",
+    "limits": "Native cgo-disabled Go backend, checked with known answers and streaming public hashes.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on a shared 60,592-case suite, with 48,550 internal and 12,042 public cases, 592 boundaries, and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Sha256.sum256_abcSize"
+    ],
+    "check": "difftest/crypto/internal/fips140/sha256/digest/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/sha256/digest/testdata/digest_test.go"
+    ]
+  },
+  "init@sha256.go:16": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha256/Public.lean",
+    "model_symbol": "GoLean.Crypto.Sha256.register",
+    "claim": "Registers both constructors at their crypto.Hash identifiers.",
+    "limits": "Observes both registrations through Available and New in the Go process. Model represents a registered constructor by its initialized digest.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on a shared 60,592-case suite, with 48,550 internal and 12,042 public cases, 592 boundaries, and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Sha256.register_sha2"
+    ],
+    "check": "difftest/crypto/internal/fips140/sha256/digest/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/sha256/digest/testdata/digest_test.go"
+    ]
+  }
+}

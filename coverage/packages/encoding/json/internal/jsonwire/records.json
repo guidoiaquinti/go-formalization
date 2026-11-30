@@ -1,0 +1,640 @@
+{
+  "TrimSuffixWhitespace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/Lexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.trimSuffixWhitespace",
+    "claim": "Removes the maximal trailing suffix of space, horizontal tab, CR and LF.",
+    "limits": "Byte-slice and native unsigned word projections. The differential is sampled with all byte values in fixed fixtures. Native checks also verify preserved slice origin, capacity and nilness.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 1,296 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.trimSuffixWhitespace_formFeed"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/internal/jsonwire/lexical/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/TrimSuffixWhitespace.md"
+  },
+  "ConsumeWhitespace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/Lexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.consumeWhitespace",
+    "claim": "Returns the length of the maximal leading prefix of space, horizontal tab, CR and LF.",
+    "limits": "Byte-slice and native unsigned word projections. The differential is sampled with all byte values in fixed fixtures.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 1,296 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.consumeWhitespace_verticalTab"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/internal/jsonwire/lexical/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/ConsumeWhitespace.md"
+  },
+  "HasSuffixByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/Lexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.hasSuffixByte",
+    "claim": "Returns whether the final byte is the specified byte, with false for an empty slice.",
+    "limits": "Byte-slice and native unsigned word projections. The differential is sampled with all byte values in fixed fixtures.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 1,296 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.hasSuffixByte_empty"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/internal/jsonwire/lexical/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/HasSuffixByte.md"
+  },
+  "TrimSuffixByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/Lexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.trimSuffixByte",
+    "claim": "Removes exactly one matching final byte when present.",
+    "limits": "Byte-slice and native unsigned word projections. The differential is sampled with all byte values in fixed fixtures. Native checks also verify preserved slice origin, capacity and nilness.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 1,296 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.trimSuffixByte_once"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/internal/jsonwire/lexical/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/TrimSuffixByte.md"
+  },
+  "ConsumeNull": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/Lexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.consumeNull",
+    "claim": "Consumes the exact lowercase null prefix and returns zero when absent or short.",
+    "limits": "Byte-slice and native unsigned word projections. The differential is sampled with all byte values in fixed fixtures.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 1,296 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.consumeNull_keepsFollowing"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/internal/jsonwire/lexical/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/ConsumeNull.md"
+  },
+  "ConsumeFalse": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/Lexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.consumeFalse",
+    "claim": "Consumes the exact lowercase false prefix and returns zero when absent or short.",
+    "limits": "Byte-slice and native unsigned word projections. The differential is sampled with all byte values in fixed fixtures.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 1,296 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.consumeFalse_short"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/internal/jsonwire/lexical/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/ConsumeFalse.md"
+  },
+  "ConsumeTrue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/Lexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.consumeTrue",
+    "claim": "Consumes the exact lowercase true prefix and returns zero when absent or short.",
+    "limits": "Byte-slice and native unsigned word projections. The differential is sampled with all byte values in fixed fixtures.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 1,296 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.consumeTrue_case"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/internal/jsonwire/lexical/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/ConsumeTrue.md"
+  },
+  "ConsumeSimpleString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/Lexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.consumeSimpleString",
+    "claim": "Returns the byte count through the closing quote for a simple unescaped ASCII string, or zero for truncated or disallowed content.",
+    "limits": "Byte-slice and native unsigned word projections. The differential is sampled with all byte values in fixed fixtures.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 1,296 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.consumeSimpleString_html"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/internal/jsonwire/lexical/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/ConsumeSimpleString.md"
+  },
+  "NeedEscape": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/Lexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.needEscape",
+    "claim": "Reports bytes requiring conservative JSON escaping, including ASCII controls and HTML-sensitive bytes, replacement runes, and U+2028 or U+2029.",
+    "limits": "Byte-slice and native unsigned word projections. The differential is sampled with all byte values in fixed fixtures. Uses the established pinned UTF-8 first-rune decoder.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 1,296 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.needEscape_ampersand"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/internal/jsonwire/lexical/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/NeedEscape.md"
+  },
+  "ValueFlags.Join": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/Lexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.joinValueFlags",
+    "claim": "Updates the unsigned receiver flag word with the bitwise union of its old value and incoming bits.",
+    "limits": "Byte-slice and native unsigned word projections. The differential is sampled with all byte values in fixed fixtures.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 1,296 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.joinValueFlags_accumulates"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/internal/jsonwire/lexical/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/ValueFlags.Join.md"
+  },
+  "ValueFlags.IsVerbatim": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/Lexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.isVerbatim",
+    "claim": "Reports the absence of the stringNonVerbatim bit regardless of all other flags.",
+    "limits": "Byte-slice and native unsigned word projections. The differential is sampled with all byte values in fixed fixtures.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 1,296 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.isVerbatim_otherBits"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/internal/jsonwire/lexical/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/ValueFlags.IsVerbatim.md"
+  },
+  "ValueFlags.IsCanonical": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/Lexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.isCanonical",
+    "claim": "Reports the absence of the stringNonCanonical bit regardless of all other flags.",
+    "limits": "Byte-slice and native unsigned word projections. The differential is sampled with all byte values in fixed fixtures.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 1,296 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.isCanonical_otherBits"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/internal/jsonwire/lexical/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/ValueFlags.IsCanonical.md"
+  },
+  "CompareUTF16": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/ParseCompare.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.compareUTF16",
+    "claim": "Compares UTF-8 byte sequences in UTF-16 order with the pinned leading-byte tie rule on malformed UTF-8.",
+    "limits": "Finite byte strings or bounded rune and size fixtures, with sampled and fixed cases. Reuses established UTF-8 first and last rune decoder models.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 4,232 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.compareUTF16_ascii_before_high"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/parse-compare/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/parse-compare/testdata/parse_compare_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/parse-compare/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/CompareUTF16.md"
+  },
+  "ParseUint": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/ParseCompare.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.parseUint",
+    "claim": "Accepts canonical unsigned decimal strings, returning exact values, zero on syntax failure or MaxUint64 on numeric overflow.",
+    "limits": "Finite byte strings or bounded rune and size fixtures, with sampled and fixed cases.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 4,232 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.parseUint_leadingZero"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/parse-compare/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/parse-compare/testdata/parse_compare_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/parse-compare/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/ParseUint.md"
+  },
+  "TruncatePointer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/ParseCompare.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.truncatePointer",
+    "claim": "Returns the original bytes within the budget, or truncates around slash boundaries and complete UTF-8 runes, inserting slash-sensitive ellipses.",
+    "limits": "Finite byte strings or bounded rune and size fixtures, with sampled and fixed cases. Budget is nonnegative. Byte output is compared exactly even for malformed input. Reuses established UTF-8 first and last rune decoder models.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 4,232 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.truncatePointer_keepsShort"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/parse-compare/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/parse-compare/testdata/parse_compare_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/parse-compare/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/TruncatePointer.md"
+  },
+  "isInvalidUTF8": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/ParseCompare.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.isInvalidUTF8",
+    "claim": "Classifies a replacement rune only when its decoded size is one.",
+    "limits": "Finite byte strings or bounded rune and size fixtures, with sampled and fixed cases.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 4,232 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.isInvalidUTF8_literalReplacement"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/parse-compare/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/parse-compare/testdata/parse_compare_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/parse-compare/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/isInvalidUTF8.md"
+  },
+  "QuoteRune": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/Diagnostics.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.quoteRune",
+    "claim": "Quotes the first decoded rune with Go rune-literal escaping, preserving the exact invalid lead byte as a hexadecimal escape.",
+    "limits": "Bounded byte inputs with sampled and fixed cases. Native Go observes exact diagnostics and byte counts. Reuses the established pinned Go string quoting model.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 1,114 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.quoteRune_singleQuote"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/diagnostics/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/diagnostics/testdata/diagnostics_test.go",
+      "difftest/encoding/json/internal/jsonwire/diagnostics/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/diagnostics/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/QuoteRune.md"
+  },
+  "NewInvalidCharacterError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/Diagnostics.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.newInvalidCharacterError",
+    "claim": "Creates an invalid-character diagnostic containing the leading decoded rune bytes and its supplied location.",
+    "limits": "Bounded byte inputs with sampled and fixed cases. Native Go observes exact diagnostics and byte counts.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 1,114 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.newInvalidCharacterError_empty"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/diagnostics/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/diagnostics/testdata/diagnostics_test.go",
+      "difftest/encoding/json/internal/jsonwire/diagnostics/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/diagnostics/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/NewInvalidCharacterError.md"
+  },
+  "NewInvalidEscapeSequenceError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/Diagnostics.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.newInvalidEscapeSequenceError",
+    "claim": "Creates an invalid-escape diagnostic and chooses the surrogate pair label when the byte sequence exceeds six bytes.",
+    "limits": "Bounded byte inputs with sampled and fixed cases. Native Go observes exact diagnostics and byte counts.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 1,114 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.newInvalidEscapeSequenceError_long"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/diagnostics/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/diagnostics/testdata/diagnostics_test.go",
+      "difftest/encoding/json/internal/jsonwire/diagnostics/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/diagnostics/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/NewInvalidEscapeSequenceError.md"
+  },
+  "InvalidTextError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/Diagnostics.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.invalidTextError",
+    "claim": "Composes exact diagnostic bytes and chooses rune, quoted string or backtick formatting based on the invalid text.",
+    "limits": "Bounded byte inputs with sampled and fixed cases. Native Go observes exact diagnostics and byte counts. Reuses the established pinned Go string quoting model.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 1,114 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.invalidTextError_emptyWhat"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/diagnostics/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/diagnostics/testdata/diagnostics_test.go",
+      "difftest/encoding/json/internal/jsonwire/diagnostics/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/diagnostics/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/InvalidTextError.Error.md"
+  },
+  "ConsumeLiteral": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/Diagnostics.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.consumeLiteral",
+    "claim": "Consumes the matching literal prefix or reports an unexpected EOF or the first mismatch with its exact expected byte diagnostic.",
+    "limits": "Bounded byte inputs with sampled and fixed cases. Native Go observes exact diagnostics and byte counts. Reuses the established pinned Go string quoting model.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 1,114 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.consumeLiteral_prefix"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/diagnostics/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/diagnostics/testdata/diagnostics_test.go",
+      "difftest/encoding/json/internal/jsonwire/diagnostics/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/diagnostics/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/ConsumeLiteral.md"
+  },
+  "TrimSuffixString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/Diagnostics.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.trimSuffixString",
+    "claim": "Removes a valid trailing JSON string without consuming the bytes preceding its opening quote.",
+    "limits": "Bounded byte inputs with sampled and fixed cases. Native Go observes exact diagnostics and byte counts. The suffix is a valid JSON string after a fixed family of valid prefix bytes. Native also checks slice origin and capacity.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay invokes each declaration directly and compares compiled Lean on 1,114 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.trimSuffixString_emptyToken"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/diagnostics/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/diagnostics/testdata/diagnostics_test.go",
+      "difftest/encoding/json/internal/jsonwire/diagnostics/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/encoding/json/internal/jsonwire/diagnostics/review/main.go",
+    "review": "coverage/packages/encoding/json/internal/jsonwire/TrimSuffixString.md"
+  },
+  "ConsumeSimpleNumber": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/NumberScan.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.NumberScan.consumeSimpleNumber",
+    "claim": "Consumes a simple unsigned integer prefix and declines fractions and exponents.",
+    "limits": "Bounded byte inputs. Resumption uses states obtained by scanning a prefix that ends at an unexpected EOF or at a consumed boundary. Invalid digit errors are compared by category and offset.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a regular-expression grammar oracle agree on 125,705 cases, including 65,705 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.NumberScan.consumeSimpleNumber_leadingZero"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/number-scan/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/number-scan/testdata/number_scan_test.go"
+    ]
+  },
+  "ConsumeNumber": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/NumberScan.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.NumberScan.consumeNumber",
+    "claim": "Consumes a JSON number prefix and reports the cursor and error category.",
+    "limits": "Bounded byte inputs. Resumption uses states obtained by scanning a prefix that ends at an unexpected EOF or at a consumed boundary. Invalid digit errors are compared by category and offset.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a regular-expression grammar oracle agree on 125,705 cases, including 65,705 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.NumberScan.consumeNumber_truncatedFraction"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/number-scan/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/number-scan/testdata/number_scan_test.go"
+    ]
+  },
+  "ConsumeNumberResumable": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/NumberScan.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.NumberScan.consumeNumberResumable",
+    "claim": "Resumes JSON number scanning and returns its consumed byte count, phase and error category.",
+    "limits": "Bounded byte inputs. Resumption uses states obtained by scanning a prefix that ends at an unexpected EOF or at a consumed boundary. Invalid digit errors are compared by category and offset.",
+    "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a regular-expression grammar oracle agree on 125,705 cases, including 65,705 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.NumberScan.consumeNumberResumable_signedExponent"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/number-scan/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/number-scan/testdata/number_scan_test.go"
+    ]
+  },
+  "parseHexUint16": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/QuotedText.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.QuotedText.parseHexUint16",
+    "claim": "Decodes exactly four ASCII hexadecimal digits into a 16-bit word.",
+    "limits": "All 65,536 values with both letter cases represented, plus malformed or wrong-length bounded byte input.",
+    "configurations": "Pinned Go darwin/arm64 jsonwire overlay and jsontext public entry point, compiled Lean and independent UTF-16, rune, and hexadecimal references agree on 128,680 cases, including 68,680 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.QuotedText.parseHexUint16_zero"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/quoted-text/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/quoted-text/testdata/export_test.go",
+      "difftest/encoding/json/internal/jsonwire/quoted-text/testdata/quoted_text_test.go"
+    ]
+  },
+  "hasEscapedUTF16Prefix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/QuotedText.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.QuotedText.hasEscapedUTF16Prefix",
+    "claim": "Reports whether the byte sequence can be the partial prefix of a Unicode escape or low surrogate escape.",
+    "limits": "Bounded input with every byte exercised at escape-prefix positions, including bytes after the first six.",
+    "configurations": "Pinned Go darwin/arm64 jsonwire overlay and jsontext public entry point, compiled Lean and independent UTF-16, rune, and hexadecimal references agree on 128,680 cases, including 68,680 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.QuotedText.hasEscapedUTF16Prefix_empty"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/quoted-text/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/quoted-text/testdata/export_test.go",
+      "difftest/encoding/json/internal/jsonwire/quoted-text/testdata/quoted_text_test.go"
+    ]
+  },
+  "appendEscapedUTF16": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/QuotedText.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.QuotedText.appendEscapedUTF16",
+    "claim": "Appends the lowercase six-byte escape for a UTF-16 code unit.",
+    "limits": "All 16-bit words. Compares the emitted bytes and destination prefix.",
+    "configurations": "Pinned Go darwin/arm64 jsonwire overlay and jsontext public entry point, compiled Lean and independent UTF-16, rune, and hexadecimal references agree on 128,680 cases, including 68,680 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.QuotedText.appendEscapedUTF16_zero"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/quoted-text/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/quoted-text/testdata/export_test.go",
+      "difftest/encoding/json/internal/jsonwire/quoted-text/testdata/quoted_text_test.go"
+    ]
+  },
+  "appendEscapedASCII": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/QuotedText.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.QuotedText.appendEscapedASCII",
+    "claim": "Appends the named escape or lowercase Unicode escape for the supplied byte.",
+    "limits": "All 256 byte inputs. Compares the emitted bytes and destination prefix.",
+    "configurations": "Pinned Go darwin/arm64 jsonwire overlay and jsontext public entry point, compiled Lean and independent UTF-16, rune, and hexadecimal references agree on 128,680 cases, including 68,680 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.QuotedText.appendEscapedASCII_quote"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/quoted-text/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/quoted-text/testdata/export_test.go",
+      "difftest/encoding/json/internal/jsonwire/quoted-text/testdata/quoted_text_test.go"
+    ]
+  },
+  "appendEscapedUnicode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/QuotedText.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.QuotedText.appendEscapedUnicode",
+    "claim": "Appends a surrogate-pair escape for a supplemental rune or a single truncated UTF-16 code unit otherwise.",
+    "limits": "Exhaustive BMP inputs and seeded signed 32-bit runes, including supplementary and out-of-range values.",
+    "configurations": "Pinned Go darwin/arm64 jsonwire overlay and jsontext public entry point, compiled Lean and independent UTF-16, rune, and hexadecimal references agree on 128,680 cases, including 68,680 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.QuotedText.appendEscapedUnicode_supplement"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/quoted-text/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/quoted-text/testdata/export_test.go",
+      "difftest/encoding/json/internal/jsonwire/quoted-text/testdata/quoted_text_test.go"
+    ]
+  },
+  "AppendQuote": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/QuotedText.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.QuotedText.appendQuote",
+    "claim": "Appends the JSON string encoding, honoring HTML and JS escape flags and replacing malformed UTF-8 with optional error reporting.",
+    "limits": "Bounded disjoint source and destination bytes, with all eight flag combinations and exact sentinel identity. Allocation and alias behavior are outside the model.",
+    "configurations": "Pinned Go darwin/arm64 jsonwire overlay and jsontext public entry point, compiled Lean and independent UTF-16, rune, and hexadecimal references agree on 128,680 cases, including 68,680 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.QuotedText.appendQuote_empty"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/quoted-text/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/quoted-text/testdata/export_test.go",
+      "difftest/encoding/json/internal/jsonwire/quoted-text/testdata/quoted_text_test.go"
+    ]
+  },
+  "ConsumeString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/StringRead.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.StringRead.consumeString",
+    "claim": "Consumes a JSON string prefix with its canonicality and verbatim flags, UTF-8 policy and exact diagnostic.",
+    "limits": "Bounded raw byte inputs and native-width initial flags.",
+    "configurations": "Pinned Go darwin/arm64 jsonwire overlay and jsontext public entry point, compiled Lean and grammar, UTF-16 and JSON decoding references agree on 133,568 cases, including 73,568 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.StringRead.consumeString_empty"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/string-read/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/string-read/testdata/string_read_test.go"
+    ]
+  },
+  "ConsumeStringResumable": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/StringRead.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.StringRead.consumeStringResumable",
+    "claim": "Resumes scanning from the pinned cursor after truncation, with the original flags and UTF-8 policy.",
+    "limits": "Resumption uses a prior unexpected EOF result on a prefix of the same bounded input.",
+    "configurations": "Pinned Go darwin/arm64 jsonwire overlay and jsontext public entry point, compiled Lean and grammar, UTF-16 and JSON decoding references agree on 133,568 cases, including 73,568 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.StringRead.consumeStringResumable_opener"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/string-read/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/string-read/testdata/string_read_test.go"
+    ]
+  },
+  "AppendUnquote": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/StringRead.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.StringRead.appendUnquote",
+    "claim": "Appends the decoded bytes, preserving partial output and the pinned precedence of invalid UTF-8, escape, trailing-data and truncation errors.",
+    "limits": "Bounded raw input and disjoint destination. Allocation behavior is outside the claim.",
+    "configurations": "Pinned Go darwin/arm64 jsonwire overlay and jsontext public entry point, compiled Lean and grammar, UTF-16 and JSON decoding references agree on 133,568 cases, including 73,568 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.StringRead.appendUnquote_empty"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/string-read/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/string-read/testdata/string_read_test.go"
+    ]
+  },
+  "UnquoteMayCopy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/StringRead.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.StringRead.unquoteMayCopy",
+    "claim": "Returns an alias of the interior when the verbatim flag is true, otherwise decodes to independent storage.",
+    "limits": "Valid unescaped quoted strings, tested with both flag values. Compares bytes and pointer alias.",
+    "configurations": "Pinned Go darwin/arm64 jsonwire overlay and jsontext public entry point, compiled Lean and grammar, UTF-16 and JSON decoding references agree on 133,568 cases, including 73,568 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.StringRead.unquoteMayCopy_verbatim"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/string-read/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/string-read/testdata/string_read_test.go"
+    ]
+  },
+  "ReformatString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/StringRead.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.StringRead.reformatString",
+    "claim": "Consumes a string prefix and copies, escapes or normalizes it according to the raw preservation, HTML, JS and invalid-UTF-8 options.",
+    "limits": "Bounded raw byte strings, exact diagnostics and disjoint output, covering all sixteen flag combinations.",
+    "configurations": "Pinned Go darwin/arm64 jsonwire overlay and jsontext public entry point, compiled Lean and grammar, UTF-16 and JSON decoding references agree on 133,568 cases, including 73,568 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.StringRead.reformatString_emptyLiteral"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/string-read/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/string-read/testdata/string_read_test.go"
+    ]
+  },
+  "AppendFloat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/NumberFormat.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.NumberFormat.appendFloat",
+    "claim": "Appends the shortest float representation at the requested binary precision, choosing decimal or exponent notation at the JSON thresholds and trimming a leading zero from a negative exponent.",
+    "limits": "Sampled binary32 and binary64 patterns with threshold neighbors, signed zero, infinities and NaNs, disjoint destination prefixes and representative unsupported widths. Non-finite cases cover pinned bytes.",
+    "configurations": "Pinned Go darwin/arm64 overlay, public jsontext call, compiled Lean, a regex scanner, an exact rational conversion and strconv scientific digits agree on 62,356 cases, including 2,356 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.NumberFormat.appendFloat_invalid"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/number-format/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/number-format/testdata/number_format_test.go"
+    ]
+  },
+  "ReformatNumber": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Wire/NumberFormat.lean",
+    "model_symbol": "GoLean.Encoding.Json.Wire.NumberFormat.reformatNumber",
+    "claim": "Consumes one numeric prefix and either appends it verbatim or canonicalizes it with binary64 rounding, signed-zero normalization and infinity saturation. Preserves the prefix destination on scan failure.",
+    "limits": "All four canonicalization flag combinations, bounded disjoint input and destination, cursor and error category. Allocation, aliasing, nil flags and full error text are outside the comparison.",
+    "configurations": "Pinned Go darwin/arm64 overlay, public jsontext call, compiled Lean, a regex scanner, an exact rational conversion and strconv scientific digits agree on 62,356 cases, including 2,356 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Wire.NumberFormat.reformatNumber_empty"
+    ],
+    "check": "difftest/encoding/json/internal/jsonwire/number-format/check.go",
+    "review_sources": [
+      "difftest/encoding/json/internal/jsonwire/number-format/testdata/number_format_test.go"
+    ]
+  }
+}

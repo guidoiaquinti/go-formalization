@@ -1,0 +1,227 @@
+{
+  "Digest.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Sha256/Digest.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Sha256.reset",
+    "claim": "Restores the selected initial chaining words and clears the byte counters while retaining buffered backing bytes.",
+    "limits": "Both variants on reachable states following split writes. Full private buffer and all counters are compared.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on a shared 60,592-case suite, with 48,550 internal and 12,042 public cases, 592 boundaries, and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Sha256.reset_preservesBuffer"
+    ],
+    "check": "difftest/crypto/internal/fips140/sha256/digest/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/sha256/digest/testdata/digest_test.go"
+    ]
+  },
+  "New": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Sha256/Digest.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Sha256.new256",
+    "claim": "Creates the SHA-256 digest with the correct initial chaining words and zero byte counters.",
+    "limits": "Repeated calls in digest traces cover the initialized private state.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on a shared 60,592-case suite, with 48,550 internal and 12,042 public cases, 592 boundaries, and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Sha256.new256_iv"
+    ],
+    "check": "difftest/crypto/internal/fips140/sha256/digest/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/sha256/digest/testdata/digest_test.go"
+    ]
+  },
+  "New224": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Sha256/Digest.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Sha256.new224",
+    "claim": "Creates the SHA-224 digest with its distinct initial chaining words and zero byte counters.",
+    "limits": "Repeated calls in digest traces cover the initialized private state.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on a shared 60,592-case suite, with 48,550 internal and 12,042 public cases, 592 boundaries, and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Sha256.new224_iv"
+    ],
+    "check": "difftest/crypto/internal/fips140/sha256/digest/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/sha256/digest/testdata/digest_test.go"
+    ]
+  },
+  "Digest.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Sha256/Digest.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Sha256.size",
+    "claim": "Returns the byte length for the receiver’s SHA-224 or SHA-256 variant.",
+    "limits": "Both nonnil receiver variants.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on a shared 60,592-case suite, with 48,550 internal and 12,042 public cases, 592 boundaries, and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Sha256.size_sha224"
+    ],
+    "check": "difftest/crypto/internal/fips140/sha256/digest/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/sha256/digest/testdata/digest_test.go"
+    ]
+  },
+  "Digest.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Sha256/Digest.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Sha256.blockSize",
+    "claim": "Returns 64 for either variant, including with a nil receiver.",
+    "limits": "Direct nil calls and public interface calls.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on a shared 60,592-case suite, with 48,550 internal and 12,042 public cases, 592 boundaries, and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Sha256.blockSize_nil"
+    ],
+    "check": "difftest/crypto/internal/fips140/sha256/digest/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/sha256/digest/testdata/digest_test.go"
+    ]
+  },
+  "Digest.Clone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Sha256/Digest.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Sha256.clone",
+    "claim": "Copies the digest into independent storage with matching words, counters and buffer bytes.",
+    "limits": "The native test checks pointer inequality and verifies an extra write on the clone leaves the original unchanged.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on a shared 60,592-case suite, with 48,550 internal and 12,042 public cases, 592 boundaries, and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Sha256.clone_preservesState"
+    ],
+    "check": "difftest/crypto/internal/fips140/sha256/digest/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/sha256/digest/testdata/digest_test.go"
+    ]
+  },
+  "Digest.AppendBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Sha256/Digest.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Sha256.appendBinary",
+    "claim": "Appends a versioned wire state with big-endian chaining words, visible buffered bytes, zero padding and length.",
+    "limits": "Reachable write states with a sentinel prefix. Checks bytes and success, with slice allocation outside scope.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on a shared 60,592-case suite, with 48,550 internal and 12,042 public cases, 592 boundaries, and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Sha256.appendBinary_prefix"
+    ],
+    "check": "difftest/crypto/internal/fips140/sha256/digest/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/sha256/digest/testdata/digest_test.go"
+    ]
+  },
+  "Digest.MarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Sha256/Digest.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Sha256.marshalBinary",
+    "claim": "Returns the variant-specific 108-byte serialized digest state.",
+    "limits": "Both variants and pending byte counts, including wire states restored from arbitrary chaining words.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on a shared 60,592-case suite, with 48,550 internal and 12,042 public cases, 592 boundaries, and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Sha256.marshalBinary_header"
+    ],
+    "check": "difftest/crypto/internal/fips140/sha256/digest/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/sha256/digest/testdata/digest_test.go"
+    ]
+  },
+  "consumeUint32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Sha256/Digest.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Sha256.consumeUint32",
+    "claim": "Consumes four big-endian bytes and returns the remaining suffix, with short inputs panicking.",
+    "limits": "Visible byte content and short-input panic; capacity and backing identity outside scope.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on a shared 60,592-case suite, with 48,550 internal and 12,042 public cases, 592 boundaries, and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Sha256.consumeUint32_empty"
+    ],
+    "check": "difftest/crypto/internal/fips140/sha256/digest/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/sha256/digest/testdata/digest_test.go"
+    ]
+  },
+  "consumeUint64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Sha256/Digest.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Sha256.consumeUint64",
+    "claim": "Consumes eight big-endian bytes and returns the remaining suffix, with short inputs panicking.",
+    "limits": "Visible byte content and short-input panic; capacity and backing identity outside scope.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on a shared 60,592-case suite, with 48,550 internal and 12,042 public cases, 592 boundaries, and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Sha256.consumeUint64_empty"
+    ],
+    "check": "difftest/crypto/internal/fips140/sha256/digest/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/sha256/digest/testdata/digest_test.go"
+    ]
+  },
+  "Digest.UnmarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Sha256/Digest.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Sha256.unmarshalBinary",
+    "claim": "Validates the identifier before size, restores words and bytes, and derives the buffered count from the byte length.",
+    "limits": "Short, extended and wrong-variant states plus arbitrary full-length bodies and all unsigned length bits. Errors preserve state.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on a shared 60,592-case suite, with 48,550 internal and 12,042 public cases, 592 boundaries, and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Sha256.unmarshalBinary_empty"
+    ],
+    "check": "difftest/crypto/internal/fips140/sha256/digest/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/sha256/digest/testdata/digest_test.go"
+    ]
+  },
+  "blockGeneric": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Sha256/Digest.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Sha256.blockGeneric",
+    "claim": "Applies the source-shaped SHA-256 schedule and compression rounds to each complete block, preserving non-chaining state and ignoring partial trailing bytes.",
+    "limits": "Direct generic calls on arbitrary serialized chaining words, with zero through three complete blocks or partial tails. Assembly dispatch is separate.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on a shared 60,592-case suite, with 48,550 internal and 12,042 public cases, 592 boundaries, and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Sha256.blockGeneric_empty"
+    ],
+    "check": "difftest/crypto/internal/fips140/sha256/digest/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/sha256/digest/testdata/digest_test.go"
+    ]
+  },
+  "Digest.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Sha256/Digest.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Sha256.write",
+    "claim": "Updates the byte count, fills pending data, compresses complete blocks and retains the tail.",
+    "limits": "Split writes including block and 64 KiB assembly-chunk boundaries. Compares exact state; assembly dispatch is summarized by the generic state transform.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on a shared 60,592-case suite, with 48,550 internal and 12,042 public cases, 592 boundaries, and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Sha256.write_empty_unbuffered"
+    ],
+    "check": "difftest/crypto/internal/fips140/sha256/digest/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/sha256/digest/testdata/digest_test.go"
+    ]
+  },
+  "Digest.checkSum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Sha256/Digest.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Sha256.checkSum",
+    "claim": "Applies the SHA-2 padding and bit length, returning all 32 bytes with a zero final word for SHA-224.",
+    "limits": "Consistent reached digest states and length boundaries around both one-block and two-block finalization. Compares the mutated receiver.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on a shared 60,592-case suite, with 48,550 internal and 12,042 public cases, 592 boundaries, and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Sha256.checkSum_empty_padding"
+    ],
+    "check": "difftest/crypto/internal/fips140/sha256/digest/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/sha256/digest/testdata/digest_test.go"
+    ]
+  },
+  "Digest.Sum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Sha256/Digest.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Sha256.sum",
+    "claim": "Appends the selected digest bytes to the caller prefix without modifying the receiver.",
+    "limits": "Both variants and reachable split states with a sentinel prefix. External FIPS approval accounting and append allocation are outside scope.",
+    "configurations": "Pinned Go darwin/arm64 direct comparison and compiled Lean agree on a shared 60,592-case suite, with 48,550 internal and 12,042 public cases, 592 boundaries, and seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Sha256.sum_empty_input_prefix"
+    ],
+    "check": "difftest/crypto/internal/fips140/sha256/digest/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/sha256/digest/testdata/digest_test.go"
+    ]
+  }
+}

@@ -30,7 +30,7 @@ func main() {
 	}
 	cases = append(cases, fixture{Mode: 1}, fixture{Mode: 2}, fixture{Mode: 3})
 	var wire bytes.Buffer
-	var rejects [4]int
+	var rejects [8]int
 	for i := range cases {
 		c := &cases[i]
 		fmt.Fprintf(&wire, "%d %d %d\n", strconv.IntSize, c.Mode, c.Word)
@@ -52,20 +52,35 @@ func main() {
 			for _, v := range vals {
 				c.Want += fmt.Sprintf("|ok:%d:1", v)
 			}
-			for j, alternative := range [4]uint64{extract(w, 0, 32), extract(w, 0, 31), extract(w, 11, 53), extract(w, 40, 24)} {
-				if vals[[4]int{1, 3, 6, 7}[j]] != alternative {
+			for j, alternative := range [8]uint64{
+				extract(w, 0, 32), extract(w, 0, 31), extract(w, 11, 53), extract(w, 40, 24),
+				w, extract(w, 0, 63), extract(w, 0, strconv.IntSize), extract(w, 0, 16),
+			} {
+				if vals[[8]int{1, 3, 6, 7, 0, 2, 4, 5}[j]] != alternative {
 					rejects[j]++
 				}
 			}
 		}
 	}
-	if rejects != [4]int{64, 62, 64, 32} {
+	if rejects != [8]int{64, 62, 64, 32, 2, 2, 2, strconv.IntSize - 15} {
 		log.Fatalf("unexpected interval mutant counts %v", rejects)
 	}
+	var eagerDraw, dropNilSource int
 	for i, got := range check.LeanRows("godiff-rand-v2-word", len(cases), &wire) {
 		if got != cases[i].Want {
 			log.Fatalf("row %d: Lean %q, want %q", i, got, cases[i].Want)
 		}
+		installed, _, _ := strings.Cut(got, "|")
+		if cases[i].Mode != 2 && installed != "source:1" {
+			eagerDraw++
+		}
+		if cases[i].Mode == 2 && installed != "no Rand" {
+			dropNilSource++
+		}
+	}
+	if eagerDraw != 68 || dropNilSource != 1 {
+		log.Fatalf("constructor mutant failures: eager draw=%d, reject nil source=%d, want 68 and 1",
+			eagerDraw, dropNilSource)
 	}
 	file, err := os.CreateTemp("", "golean-rand-word-review-")
 	must(err)
@@ -78,7 +93,8 @@ func main() {
 	must(os.Setenv("GOLEAN_RAND_WORD_CASES", file.Name()))
 	const dir = "difftest/math/rand/v2/word/testdata/"
 	must(check.TestInPackage("math/rand/v2", "TestGoLeanRandWord", dir+"bridge_test.go", dir+"word_test.go"))
-	fmt.Printf("Rand one-word review: %d independent native and Lean rows, incorrect interval counts %v\n", len(cases), rejects)
+	fmt.Printf("Rand one-word review: %d independent native and Lean rows, incorrect interval counts %v, constructor mutant failures %d and %d\n",
+		len(cases), rejects, eagerDraw, dropNilSource)
 }
 func must(err error) {
 	if err != nil {

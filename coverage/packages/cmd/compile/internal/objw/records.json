@@ -1,0 +1,121 @@
+{
+  "Uint8": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ObjectDataWrites.lean",
+    "model_symbol": "GoLean.Compiler.ObjectDataWrites.writeUint8",
+    "claim": "Writes a single unsigned byte, extending logical storage with zero-filled gaps and returning the next offset.",
+    "limits": "Ordinary isolated non-FIPS data symbol kinds with bounded nonnegative offsets and valid alignment. The model observes logical bytes, next offset, size and symbol-kind transition. Allocator capacity, backing pointer identity, linkage and diagnostics are outside scope.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent byte-layout specification. 1,200 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Native fixture uses both byte orders and both pointer widths via configured compiler metadata.",
+    "theorems": [
+      "GoLean.Compiler.ObjectDataWrites.writeUint8_gap"
+    ],
+    "check": "difftest/cmd/compile/internal/objw/data-writers/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/objw/data-writers/testdata/writes_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/objw/data-writers/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/objw/Uint8.md"
+  },
+  "Uint16": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ObjectDataWrites.lean",
+    "model_symbol": "GoLean.Compiler.ObjectDataWrites.writeUint16",
+    "claim": "Writes the two-byte unsigned value in configured target endian order and updates the ordinary data symbol.",
+    "limits": "Ordinary isolated non-FIPS data symbol kinds with bounded nonnegative offsets and valid alignment. The model observes logical bytes, next offset, size and symbol-kind transition. Allocator capacity, backing pointer identity, linkage and diagnostics are outside scope.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent byte-layout specification. 1,200 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Native fixture uses both byte orders and both pointer widths via configured compiler metadata.",
+    "theorems": [
+      "GoLean.Compiler.ObjectDataWrites.writeUint16_little"
+    ],
+    "check": "difftest/cmd/compile/internal/objw/data-writers/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/objw/data-writers/testdata/writes_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/objw/data-writers/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/objw/Uint16.md"
+  },
+  "Uint32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ObjectDataWrites.lean",
+    "model_symbol": "GoLean.Compiler.ObjectDataWrites.writeUint32",
+    "claim": "Writes four unsigned bytes in configured target endian order and updates the ordinary data symbol.",
+    "limits": "Ordinary isolated non-FIPS data symbol kinds with bounded nonnegative offsets and valid alignment. The model observes logical bytes, next offset, size and symbol-kind transition. Allocator capacity, backing pointer identity, linkage and diagnostics are outside scope.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent byte-layout specification. 1,200 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Native fixture uses both byte orders and both pointer widths via configured compiler metadata.",
+    "theorems": [
+      "GoLean.Compiler.ObjectDataWrites.writeUint32_low"
+    ],
+    "check": "difftest/cmd/compile/internal/objw/data-writers/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/objw/data-writers/testdata/writes_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/objw/data-writers/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/objw/Uint32.md"
+  },
+  "Uintptr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ObjectDataWrites.lean",
+    "model_symbol": "GoLean.Compiler.ObjectDataWrites.writeUintptr",
+    "claim": "Writes the low target pointer-width bytes in target endian order and returns the next offset.",
+    "limits": "Ordinary isolated non-FIPS data symbol kinds with bounded nonnegative offsets and valid alignment. The model observes logical bytes, next offset, size and symbol-kind transition. Allocator capacity, backing pointer identity, linkage and diagnostics are outside scope.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent byte-layout specification. 1,200 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Native fixture uses both byte orders and both pointer widths via configured compiler metadata.",
+    "theorems": [
+      "GoLean.Compiler.ObjectDataWrites.writeUintptr_width"
+    ],
+    "check": "difftest/cmd/compile/internal/objw/data-writers/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/objw/data-writers/testdata/writes_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/objw/data-writers/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/objw/Uintptr.md"
+  },
+  "UintN": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ObjectDataWrites.lean",
+    "model_symbol": "GoLean.Compiler.ObjectDataWrites.writeUintN",
+    "claim": "Writes the low bytes at a supported width of one, two, four or eight with target byte order.",
+    "limits": "Ordinary isolated non-FIPS data symbol kinds with bounded nonnegative offsets and valid alignment. The model observes logical bytes, next offset, size and symbol-kind transition. Allocator capacity, backing pointer identity, linkage and diagnostics are outside scope.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent byte-layout specification. 1,200 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Native fixture uses both byte orders and both pointer widths via configured compiler metadata.",
+    "theorems": [
+      "GoLean.Compiler.ObjectDataWrites.writeUintN_big"
+    ],
+    "check": "difftest/cmd/compile/internal/objw/data-writers/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/objw/data-writers/testdata/writes_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/objw/data-writers/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/objw/UintN.md"
+  },
+  "Bool": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ObjectDataWrites.lean",
+    "model_symbol": "GoLean.Compiler.ObjectDataWrites.writeBool",
+    "claim": "Writes one byte equal to zero or one and updates the ordinary data symbol.",
+    "limits": "Ordinary isolated non-FIPS data symbol kinds with bounded nonnegative offsets and valid alignment. The model observes logical bytes, next offset, size and symbol-kind transition. Allocator capacity, backing pointer identity, linkage and diagnostics are outside scope.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent byte-layout specification. 1,200 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Native fixture uses both byte orders and both pointer widths via configured compiler metadata.",
+    "theorems": [
+      "GoLean.Compiler.ObjectDataWrites.writeBool_false"
+    ],
+    "check": "difftest/cmd/compile/internal/objw/data-writers/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/objw/data-writers/testdata/writes_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/objw/data-writers/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/objw/Bool.md"
+  },
+  "Uvarint": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/ObjectDataWrites.lean",
+    "model_symbol": "GoLean.Compiler.ObjectDataWrites.writeUvarint",
+    "claim": "Writes the complete unsigned base-128 byte sequence independently of target endian order and returns the next offset.",
+    "limits": "Ordinary isolated non-FIPS data symbol kinds with bounded nonnegative offsets and valid alignment. The model observes logical bytes, next offset, size and symbol-kind transition. Allocator capacity, backing pointer identity, linkage and diagnostics are outside scope.",
+    "configurations": "Pinned same-package Go and compiled Lean against an independent byte-layout specification. 1,200 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Native fixture uses both byte orders and both pointer widths via configured compiler metadata.",
+    "theorems": [
+      "GoLean.Compiler.ObjectDataWrites.writeUvarint_boundary"
+    ],
+    "check": "difftest/cmd/compile/internal/objw/data-writers/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/objw/data-writers/testdata/writes_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/objw/data-writers/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/objw/Uvarint.md"
+  }
+}

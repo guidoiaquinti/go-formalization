@@ -1,0 +1,223 @@
+{
+  "NewCursor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/RuntimeCursor.lean",
+    "model_symbol": "GoLean.Compiler.RuntimeCursor.newCursor",
+    "claim": "Creates a cursor that retains the given symbol, offset and type.",
+    "limits": "Valid field and index operations on ordinary cursor geometry. Native configured 8-byte compiler layout and exact symbol/type identity. Lean uses resolved type layout and signed offset arithmetic. Invalid fatal paths and writes are outside scope.",
+    "configurations": "1,260 fixed plus 60,000 seeded cases at 17, 2718 and 65537 with pinned private bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.RuntimeCursor.newCursor_symbol"
+    ],
+    "check": "difftest/cmd/compile/runtime-cursor/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/runtime-cursor/testdata/cursor_test.go"
+    ],
+    "control": "difftest/cmd/compile/runtime-cursor/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/rttype/NewCursor.md"
+  },
+  "Cursor.Field": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/RuntimeCursor.lean",
+    "model_symbol": "GoLean.Compiler.RuntimeCursor.cursorField",
+    "claim": "Selects an existing struct field's type and adds its offset while preserving the symbol.",
+    "limits": "Valid field and index operations on ordinary cursor geometry. Native configured 8-byte compiler layout and exact symbol/type identity. Lean uses resolved type layout and signed offset arithmetic. Invalid fatal paths and writes are outside scope.",
+    "configurations": "1,260 fixed plus 60,000 seeded cases at 17, 2718 and 65537 with pinned private bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.RuntimeCursor.cursorField_type"
+    ],
+    "check": "difftest/cmd/compile/runtime-cursor/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/runtime-cursor/testdata/cursor_test.go"
+    ],
+    "control": "difftest/cmd/compile/runtime-cursor/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/rttype/Cursor.Field.md"
+  },
+  "Cursor.Elem": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/RuntimeCursor.lean",
+    "model_symbol": "GoLean.Compiler.RuntimeCursor.cursorElem",
+    "claim": "Selects an in-range element by adding the indexed element stride and transferring its type.",
+    "limits": "Valid field and index operations on ordinary cursor geometry. Native configured 8-byte compiler layout and exact symbol/type identity. Lean uses resolved type layout and signed offset arithmetic. Invalid fatal paths and writes are outside scope.",
+    "configurations": "1,260 fixed plus 60,000 seeded cases at 17, 2718 and 65537 with pinned private bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.RuntimeCursor.cursorElem_offset"
+    ],
+    "check": "difftest/cmd/compile/runtime-cursor/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/runtime-cursor/testdata/cursor_test.go"
+    ],
+    "control": "difftest/cmd/compile/runtime-cursor/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/rttype/Cursor.Elem.md"
+  },
+  "NewArrayCursor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/RuntimeCursor.lean",
+    "model_symbol": "GoLean.Compiler.RuntimeCursor.newArrayCursor",
+    "claim": "Stores an element cursor and its supplied count.",
+    "limits": "Valid field and index operations on ordinary cursor geometry. Native configured 8-byte compiler layout and exact symbol/type identity. Lean uses resolved type layout and signed offset arithmetic. Invalid fatal paths and writes are outside scope.",
+    "configurations": "1,260 fixed plus 60,000 seeded cases at 17, 2718 and 65537 with pinned private bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.RuntimeCursor.newArrayCursor_count"
+    ],
+    "check": "difftest/cmd/compile/runtime-cursor/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/runtime-cursor/testdata/cursor_test.go"
+    ],
+    "control": "difftest/cmd/compile/runtime-cursor/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/rttype/NewArrayCursor.md"
+  },
+  "ArrayCursor.Elem": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/RuntimeCursor.lean",
+    "model_symbol": "GoLean.Compiler.RuntimeCursor.arrayCursorElem",
+    "claim": "Offsets the cursor by the selected stride while preserving symbol and element type.",
+    "limits": "Valid field and index operations on ordinary cursor geometry. Native configured 8-byte compiler layout and exact symbol/type identity. Lean uses resolved type layout and signed offset arithmetic. Invalid fatal paths and writes are outside scope.",
+    "configurations": "1,260 fixed plus 60,000 seeded cases at 17, 2718 and 65537 with pinned private bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.RuntimeCursor.arrayCursorElem_type"
+    ],
+    "check": "difftest/cmd/compile/runtime-cursor/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/runtime-cursor/testdata/cursor_test.go"
+    ],
+    "control": "difftest/cmd/compile/runtime-cursor/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/rttype/ArrayCursor.Elem.md"
+  },
+  "Cursor.ModifyArray": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/RuntimeCursor.lean",
+    "model_symbol": "GoLean.Compiler.RuntimeCursor.modifyArray",
+    "claim": "Returns an array cursor with the new count and reports the signed change in total size.",
+    "limits": "Valid field and index operations on ordinary cursor geometry. Native configured 8-byte compiler layout and exact symbol/type identity. Lean uses resolved type layout and signed offset arithmetic. Invalid fatal paths and writes are outside scope.",
+    "configurations": "1,260 fixed plus 60,000 seeded cases at 17, 2718 and 65537 with pinned private bridge and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.RuntimeCursor.modifyArray_shrink"
+    ],
+    "check": "difftest/cmd/compile/runtime-cursor/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/runtime-cursor/testdata/cursor_test.go"
+    ],
+    "control": "difftest/cmd/compile/runtime-cursor/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/rttype/Cursor.ModifyArray.md"
+  },
+  "Cursor.WriteBool": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/RuntimeCursorScalar.lean",
+    "model_symbol": "GoLean.Compiler.RuntimeCursorScalar.writeBool",
+    "claim": "Writes a single byte of 0 or 1 for a boolean. Other existing bytes are preserved, any gap is zero-filled, and logical size grows as needed.",
+    "limits": "Valid kind-matched aligned offsets, initialized ordinary SDATA symbols, 4- or 8-byte pointer width. Model observes byte slice and logical size. Diagnostics, allocation capacity, symbol flags, and other effects are outside scope.",
+    "configurations": "Pinned same-package Go configured with both byte orders and pointer widths, compiled Lean and a binary encoding oracle. 288 fixed and 60,000 generated rows per operation. Seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.RuntimeCursorScalar.writeBool_true"
+    ],
+    "check": "difftest/cmd/compile/runtime-cursor-scalar/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/runtime-cursor-scalar/testdata/scalar_test.go"
+    ],
+    "control": "difftest/cmd/compile/runtime-cursor-scalar/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/rttype/Cursor.WriteBool.md"
+  },
+  "Cursor.WriteUint8": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/RuntimeCursorScalar.lean",
+    "model_symbol": "GoLean.Compiler.RuntimeCursorScalar.writeUint8",
+    "claim": "Writes the input byte at the cursor offset. Other existing bytes are preserved, any gap is zero-filled, and logical size grows as needed.",
+    "limits": "Valid kind-matched aligned offsets, initialized ordinary SDATA symbols, 4- or 8-byte pointer width. Model observes byte slice and logical size. Diagnostics, allocation capacity, symbol flags, and other effects are outside scope.",
+    "configurations": "Pinned same-package Go configured with both byte orders and pointer widths, compiled Lean and a binary encoding oracle. 288 fixed and 60,000 generated rows per operation. Seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.RuntimeCursorScalar.writeUint8_overwrite"
+    ],
+    "check": "difftest/cmd/compile/runtime-cursor-scalar/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/runtime-cursor-scalar/testdata/scalar_test.go"
+    ],
+    "control": "difftest/cmd/compile/runtime-cursor-scalar/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/rttype/Cursor.WriteUint8.md"
+  },
+  "Cursor.WriteUint16": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/RuntimeCursorScalar.lean",
+    "model_symbol": "GoLean.Compiler.RuntimeCursorScalar.writeUint16",
+    "claim": "Writes a 16-bit unsigned scalar in the configured byte order. Other existing bytes are preserved, any gap is zero-filled, and logical size grows as needed.",
+    "limits": "Valid kind-matched aligned offsets, initialized ordinary SDATA symbols, 4- or 8-byte pointer width. Model observes byte slice and logical size. Diagnostics, allocation capacity, symbol flags, and other effects are outside scope.",
+    "configurations": "Pinned same-package Go configured with both byte orders and pointer widths, compiled Lean and a binary encoding oracle. 288 fixed and 60,000 generated rows per operation. Seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.RuntimeCursorScalar.writeUint16_big"
+    ],
+    "check": "difftest/cmd/compile/runtime-cursor-scalar/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/runtime-cursor-scalar/testdata/scalar_test.go"
+    ],
+    "control": "difftest/cmd/compile/runtime-cursor-scalar/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/rttype/Cursor.WriteUint16.md"
+  },
+  "Cursor.WriteUint32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/RuntimeCursorScalar.lean",
+    "model_symbol": "GoLean.Compiler.RuntimeCursorScalar.writeUint32",
+    "claim": "Writes a 32-bit unsigned scalar in the configured byte order. Other existing bytes are preserved, any gap is zero-filled, and logical size grows as needed.",
+    "limits": "Valid kind-matched aligned offsets, initialized ordinary SDATA symbols, 4- or 8-byte pointer width. Model observes byte slice and logical size. Diagnostics, allocation capacity, symbol flags, and other effects are outside scope.",
+    "configurations": "Pinned same-package Go configured with both byte orders and pointer widths, compiled Lean and a binary encoding oracle. 288 fixed and 60,000 generated rows per operation. Seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.RuntimeCursorScalar.writeUint32_little"
+    ],
+    "check": "difftest/cmd/compile/runtime-cursor-scalar/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/runtime-cursor-scalar/testdata/scalar_test.go"
+    ],
+    "control": "difftest/cmd/compile/runtime-cursor-scalar/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/rttype/Cursor.WriteUint32.md"
+  },
+  "Cursor.WriteInt32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/RuntimeCursorScalar.lean",
+    "model_symbol": "GoLean.Compiler.RuntimeCursorScalar.writeInt32",
+    "claim": "Writes a 32-bit signed scalar in two's-complement byte order. Other existing bytes are preserved, any gap is zero-filled, and logical size grows as needed.",
+    "limits": "Valid kind-matched aligned offsets, initialized ordinary SDATA symbols, 4- or 8-byte pointer width. Model observes byte slice and logical size. Diagnostics, allocation capacity, symbol flags, and other effects are outside scope.",
+    "configurations": "Pinned same-package Go configured with both byte orders and pointer widths, compiled Lean and a binary encoding oracle. 288 fixed and 60,000 generated rows per operation. Seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.RuntimeCursorScalar.writeInt32_negative"
+    ],
+    "check": "difftest/cmd/compile/runtime-cursor-scalar/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/runtime-cursor-scalar/testdata/scalar_test.go"
+    ],
+    "control": "difftest/cmd/compile/runtime-cursor-scalar/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/rttype/Cursor.WriteInt32.md"
+  },
+  "Cursor.WriteInt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/RuntimeCursorScalar.lean",
+    "model_symbol": "GoLean.Compiler.RuntimeCursorScalar.writeInt",
+    "claim": "Writes the low pointer-width two's-complement bytes of a signed scalar in the configured order. Other existing bytes are preserved, any gap is zero-filled, and logical size grows as needed.",
+    "limits": "Valid kind-matched aligned offsets, initialized ordinary SDATA symbols, 4- or 8-byte pointer width. Model observes byte slice and logical size. Diagnostics, allocation capacity, symbol flags, and other effects are outside scope.",
+    "configurations": "Pinned same-package Go configured with both byte orders and pointer widths, compiled Lean and a binary encoding oracle. 288 fixed and 60,000 generated rows per operation. Seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.RuntimeCursorScalar.writeInt_size"
+    ],
+    "check": "difftest/cmd/compile/runtime-cursor-scalar/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/runtime-cursor-scalar/testdata/scalar_test.go"
+    ],
+    "control": "difftest/cmd/compile/runtime-cursor-scalar/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/rttype/Cursor.WriteInt.md"
+  },
+  "Cursor.WriteUintptr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/RuntimeCursorScalar.lean",
+    "model_symbol": "GoLean.Compiler.RuntimeCursorScalar.writeUintptr",
+    "claim": "Writes the low pointer-width bytes of an unsigned scalar in the configured order. Other existing bytes are preserved, any gap is zero-filled, and logical size grows as needed.",
+    "limits": "Valid kind-matched aligned offsets, initialized ordinary SDATA symbols, 4- or 8-byte pointer width. Model observes byte slice and logical size. Diagnostics, allocation capacity, symbol flags, and other effects are outside scope.",
+    "configurations": "Pinned same-package Go configured with both byte orders and pointer widths, compiled Lean and a binary encoding oracle. 288 fixed and 60,000 generated rows per operation. Seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.RuntimeCursorScalar.writeUintptr_truncates"
+    ],
+    "check": "difftest/cmd/compile/runtime-cursor-scalar/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/runtime-cursor-scalar/testdata/scalar_test.go"
+    ],
+    "control": "difftest/cmd/compile/runtime-cursor-scalar/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/rttype/Cursor.WriteUintptr.md"
+  }
+}

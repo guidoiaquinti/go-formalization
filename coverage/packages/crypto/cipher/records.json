@@ -1,0 +1,26 @@
+{
+  "gcmWithRandomNonce.Overhead": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/RandomNonceOverhead.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.randomNonceOverhead",
+    "claim": "Reports 28 bytes of overhead, comprising a 12-byte nonce and a 16-byte tag.",
+    "limits": "The method does not read the embedded GCM. The model covers the constant return value. Encryption and decryption are outside scope.",
+    "configurations": "Go 1.27.0 on darwin/arm64 dispatches the exact method through the AEAD returned by NewGCMWithRandomNonce for AES-128, AES-192 and AES-256. Compiled Lean and Go are compared with the documented overhead.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.randomNonceOverhead_bytes"
+    ],
+    "check": "difftest/crypto/cipher/random-nonce-overhead/check.go"
+  },
+  "gcmWithRandomNonce.NonceSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/RandomNonceOverhead.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.randomNonceSize",
+    "claim": "Reports zero bytes of caller-supplied nonce.",
+    "limits": "The method ignores the embedded GCM. Nonce generation and encryption are outside scope.",
+    "configurations": "Go 1.27.0 on darwin/arm64 dispatches the exact method through NewGCMWithRandomNonce for all three AES key sizes. Compiled Lean and Go are compared with the documented nonce argument size.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.randomNonceSize_bytes"
+    ],
+    "check": "difftest/crypto/cipher/random-nonce-overhead/check.go"
+  }
+}

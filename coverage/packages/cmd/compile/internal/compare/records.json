@@ -1,0 +1,104 @@
+{
+  "IsRegularMemory": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/CompareCost.lean",
+    "model_symbol": "GoLean.Compiler.CompareCost.isRegularMemory",
+    "claim": "Classifies the modeled comparable descriptors by whether their equality algorithm is regular memory.",
+    "limits": "Bounded comparable compiler layouts with eight-byte pointers, selected scalar and array field types, and flat structs over those descriptors. Synthetic profiles use register widths 4 or 8, with each load-merging and strict-alignment setting. Memrun and per-field costs require a valid starting index. No compiler lowering or generated code.",
+    "configurations": "9,144 fixed and 60,000 seeded rows at seeds 17, 2718 and 65537. Pinned same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.CompareCost.isRegularMemory_small"
+    ],
+    "check": "difftest/cmd/compile/compare-cost/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/compare-cost/testdata/cost_test.go"
+    ],
+    "control": "difftest/cmd/compile/compare-cost/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/compare/IsRegularMemory.md"
+  },
+  "EqCanPanic": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/CompareCost.lean",
+    "model_symbol": "GoLean.Compiler.CompareCost.eqCanPanic",
+    "claim": "Reports whether a comparable type contains an interface relevant to equality, including array elements and nonblank struct fields.",
+    "limits": "Bounded comparable compiler layouts with eight-byte pointers, selected scalar and array field types, and flat structs over those descriptors. Synthetic profiles use register widths 4 or 8, with each load-merging and strict-alignment setting. Memrun and per-field costs require a valid starting index. No compiler lowering or generated code.",
+    "configurations": "9,144 fixed and 60,000 seeded rows at seeds 17, 2718 and 65537. Pinned same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.CompareCost.eqCanPanic_interface"
+    ],
+    "check": "difftest/cmd/compile/compare-cost/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/compare-cost/testdata/cost_test.go"
+    ],
+    "control": "difftest/cmd/compile/compare-cost/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/compare/EqCanPanic.md"
+  },
+  "calculateCostForType": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/CompareCost.lean",
+    "model_symbol": "GoLean.Compiler.CompareCost.calculateCostForType",
+    "claim": "Returns the comparison cost for the selected scalar and array types given the configured register width.",
+    "limits": "Bounded comparable compiler layouts with eight-byte pointers, selected scalar and array field types, and flat structs over those descriptors. Synthetic profiles use register widths 4 or 8, with each load-merging and strict-alignment setting. Memrun and per-field costs require a valid starting index. No compiler lowering or generated code.",
+    "configurations": "9,144 fixed and 60,000 seeded rows at seeds 17, 2718 and 65537. Pinned same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.CompareCost.calculateCostForType_string"
+    ],
+    "check": "difftest/cmd/compile/compare-cost/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/compare-cost/testdata/cost_test.go"
+    ],
+    "control": "difftest/cmd/compile/compare-cost/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/compare/calculateCostForType.md"
+  },
+  "Memrun": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/CompareCost.lean",
+    "model_symbol": "GoLean.Compiler.CompareCost.memrun",
+    "claim": "Returns the byte extent and next index of the struct memory run, stopping for padding, blank/non-memory fields and alignment.",
+    "limits": "Bounded comparable compiler layouts with eight-byte pointers, selected scalar and array field types, and flat structs over those descriptors. Synthetic profiles use register widths 4 or 8, with each load-merging and strict-alignment setting. Memrun and per-field costs require a valid starting index. No compiler lowering or generated code.",
+    "configurations": "9,144 fixed and 60,000 seeded rows at seeds 17, 2718 and 65537. Pinned same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.CompareCost.memrun_single"
+    ],
+    "check": "difftest/cmd/compile/compare-cost/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/compare-cost/testdata/cost_test.go"
+    ],
+    "control": "difftest/cmd/compile/compare-cost/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/compare/Memrun.md"
+  },
+  "eqStructFieldCost": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/CompareCost.lean",
+    "model_symbol": "GoLean.Compiler.CompareCost.eqStructFieldCost",
+    "claim": "Reports comparison cost, byte extent and next field for one field or a mergeable memory run.",
+    "limits": "Bounded comparable compiler layouts with eight-byte pointers, selected scalar and array field types, and flat structs over those descriptors. Synthetic profiles use register widths 4 or 8, with each load-merging and strict-alignment setting. Memrun and per-field costs require a valid starting index. No compiler lowering or generated code.",
+    "configurations": "9,144 fixed and 60,000 seeded rows at seeds 17, 2718 and 65537. Pinned same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.CompareCost.eqStructFieldCost_single"
+    ],
+    "check": "difftest/cmd/compile/compare-cost/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/compare-cost/testdata/cost_test.go"
+    ],
+    "control": "difftest/cmd/compile/compare-cost/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/compare/eqStructFieldCost.md"
+  },
+  "EqStructCost": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/CompareCost.lean",
+    "model_symbol": "GoLean.Compiler.CompareCost.eqStructCost",
+    "claim": "Accumulates field costs, skipping blank fields and advancing past each combined run.",
+    "limits": "Bounded comparable compiler layouts with eight-byte pointers, selected scalar and array field types, and flat structs over those descriptors. Synthetic profiles use register widths 4 or 8, with each load-merging and strict-alignment setting. Memrun and per-field costs require a valid starting index. No compiler lowering or generated code.",
+    "configurations": "9,144 fixed and 60,000 seeded rows at seeds 17, 2718 and 65537. Pinned same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.CompareCost.eqStructCost_blank"
+    ],
+    "check": "difftest/cmd/compile/compare-cost/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/compare-cost/testdata/cost_test.go"
+    ],
+    "control": "difftest/cmd/compile/compare-cost/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/compare/EqStructCost.md"
+  }
+}

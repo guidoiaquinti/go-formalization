@@ -2,7 +2,61 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `75baaffeec072226de6702fea540346b645156bc283a18dee6e399d2c9189137`
+Evidence SHA-256: `2da1047c3c2f9e7a7798eae2818bedd69acf292ba0befee4bfb61926d4eeac32`
+
+## Independent review, 2026-11-28
+
+The integer fold starts at the first element and uses the maximum on the tail. The control rejects initializing with zero on an all-negative input and checks the exact empty-input panic. The registered differential and reviewer control passed with Go 1.27.0 on darwin/arm64. The preceding digest was `75b8596af588d1219e34c4528a50ec045bf9da32e49ef8c452af514d60ced3f0`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `3c4eac426423659cdc475fca96d89d29e1602d8929d641965d08192c6b43c422`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `521942bdeb4d45bd5a8c980a0f691a3bdb415752b328f12045d3724bf0bc729b`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `8b2478bd31c4f849e83778210c3284ec82cdb1c1592cfd52f5ba88fc5ffdc37b`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `58a9c045e664d81bde65f77af671cd9e0298703efa16120f4515cdcce283d054`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `82446cc19c3b6bedd559e473dd2d254b103f12382ef8d65ea58c28b108e5903e`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `61808d5e95d8c87dd968c7d1bb12d31130073df67e1c51c347c72b1fd0c96e89`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `760a9232e72eadc8fe6f579c0500c026c58379eca886e2508a63bb6ccf5d82bc`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `40e89b88968192b9a2ead7eed572dbb1fc96360f8777b4126567cc4962b6d6bb`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `124ee808e517ad1baea3bd645d0eedc392ea6a623996df20afa3f65fe3613020`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `a66ff727411d94f9863ceedea6cc73929afe4e5e499764954f6de898bfd00b08`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `86ac7ae6ce4bb09bb9813672ac7a6de3ee06c46fb6d4cc70048a61cb5335893e`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `3dd11564aecc5b9bc2631e31a02d682b15ec401b0ec9bf191c19ea3a6c62f298`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `708a33b0d1e511d92eb800ee3cec4ddaffaf386aae6281b40be364f3b6443dae`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `fba233fed85008155b6520b93f087a5a0749c601c1d59724250dfbae7a603b27`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `8e0d5c27620f9c24ba6fa6e9f091c352f91b340864e14ae78dc2aac75b4d76b1`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `234590d2e488271627af7196c1d8c64dad9dd808d5774c47a71570940edd53ec`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `2a07791eb0e6963e6d91936389b05165e1fc1a24a1891e8b0c068460afbb5c82`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `cb52997ddf9dcf138edd46565ff4a37f0d0d88ef2b7c4cf18a7faccec03ad223`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `cdfdca196d547b8e5e07298ef57799c229fcb3761fde531a1b3377a1f8ae754f`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `616f84fe2859a9468fd2caf605ab67f6f902999063637564bdd90773cdb706e8`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `389e1457f5166d90bc4d6f28eae0697d57b3818e8f9c2e434025df52d551f6a6`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `99a2904d2c733a378adeee1c2a1e7abc81caece72891ffbaa05d98a8a53429ce`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `6fa47b01c3fd4bb5527d5fc7a871fd1117d361f621bc7749fe3734b64d9a9982`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `363b24533563e8da85bb6a7132cc5fdd1c4be52f2064f04c0b699c67523f2630`.
+
+The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `75baaffeec072226de6702fea540346b645156bc283a18dee6e399d2c9189137`.
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `7a95d4f33044599b29f5eb18caa6a816b4a9c3bd5e33f102efdc7e7390eb581a`.
 
@@ -203,3 +257,5 @@ I independently checked pinned source correspondence and replayed the normalized
 I checked Go 1.27.0's implementation in `src/slices/sort.go`. It panics with the registered string on an empty slice, initializes the accumulator from the first element, and folds the typed `max` operation over the rest. The Lean theorem specializes to ints and establishes that the result is a member no less than any other member. Go's floating-point ordering and special values are outside this scope.
 
 I ran `go run difftest/slices/max/check.go` on Go 1.27.0, darwin/arm64. Native Go and Lean matched the sorting oracle and exact panic message on eight boundaries and 20,000 samples per seed 17, 2718, and 65537. I ran the shared reviewer control, `go run coverage/packages/slices/controls/Extrema/main.go`. Seeding the fold with zero gives 0 for [-8, -3, -12], where Go returns -3. The control also checks the exact empty-input panic string.
+
+Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.

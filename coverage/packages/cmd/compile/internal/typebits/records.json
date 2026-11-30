@@ -1,0 +1,53 @@
+{
+  "Set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeBits.lean",
+    "model_symbol": "GoLean.Compiler.TypeBits.typeBitsSet",
+    "claim": "Marks the heap pointer slots of a bounded, aligned compiler layout while preserving all other bitmap bits.",
+    "limits": "Shapes and positive layout sizes of a configured eight-byte pointer compiler universe. Output is a supplied 64-bit bitmap with valid marked slots; no invalid pointer alignment, fatal diagnostics or original type-checking/layout calculation. Tests cover arrays and structures with pointer-bearing and pointer-free children, including a non-heap pointer.",
+    "configurations": "3,360 fixed and 60,000 generated fixtures at seeds 17, 2718 and 65537. Checked on all aligned cases. Pinned same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.TypeBits.typeBitsSet_array"
+    ],
+    "check": "difftest/cmd/compile/typebits/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/typebits/testdata/layout_test.go"
+    ],
+    "control": "difftest/cmd/compile/typebits/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/typebits/Set-checked.md"
+  },
+  "SetNoCheck": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeBits.lean",
+    "model_symbol": "GoLean.Compiler.TypeBits.typeBitsSetNoCheck",
+    "claim": "Marks heap pointer slots without the initial alignment check, preserving all previous bits.",
+    "limits": "Shapes and positive layout sizes of a configured eight-byte pointer compiler universe. Output is a supplied 64-bit bitmap with valid marked slots; no invalid pointer alignment, fatal diagnostics or original type-checking/layout calculation. Tests cover arrays and structures with pointer-bearing and pointer-free children, including a non-heap pointer.",
+    "configurations": "3,360 fixed and 60,000 generated fixtures at seeds 17, 2718 and 65537. Checked on all cases, including pointer-free unaligned starts. Pinned same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.TypeBits.typeBitsSetNoCheck_scalar"
+    ],
+    "check": "difftest/cmd/compile/typebits/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/typebits/testdata/layout_test.go"
+    ],
+    "control": "difftest/cmd/compile/typebits/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/typebits/SetNoCheck.md"
+  },
+  "set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/TypeBits.lean",
+    "model_symbol": "GoLean.Compiler.TypeBits.typeBitsSetCore",
+    "claim": "Traverses resolved array and struct layouts and sets their heap-pointer bits, marking only the second word for interfaces.",
+    "limits": "Shapes and positive layout sizes of a configured eight-byte pointer compiler universe. Output is a supplied 64-bit bitmap with valid marked slots; no invalid pointer alignment, fatal diagnostics or original type-checking/layout calculation. Tests cover arrays and structures with pointer-bearing and pointer-free children, including a non-heap pointer.",
+    "configurations": "3,360 fixed and 60,000 generated fixtures at seeds 17, 2718 and 65537. Both skip flag settings tested. Pinned same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.TypeBits.typeBitsSetCore_interface"
+    ],
+    "check": "difftest/cmd/compile/typebits/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/typebits/testdata/layout_test.go"
+    ],
+    "control": "difftest/cmd/compile/typebits/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/typebits/set-core.md"
+  }
+}

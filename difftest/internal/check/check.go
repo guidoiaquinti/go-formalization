@@ -9,6 +9,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"runtime/debug"
 	"strconv"
 	"strings"
 )
@@ -47,4 +48,19 @@ func Exhaustive(binary string, count int, outcomes func(int) (actual, expected i
 		}
 	}
 	fmt.Printf("%s: %s and Lean agree with the specification on all %d inputs.\n", binary, runtime.Version(), count)
+}
+
+// SourceFallback reports whether the coverage runner disabled compiler
+// intrinsics when building this differential driver.
+func SourceFallback() bool {
+	info, ok := debug.ReadBuildInfo()
+	if !ok {
+		return false
+	}
+	for _, setting := range info.Settings {
+		if setting.Key == "-gcflags" && strings.Contains(setting.Value, "-d=ssa/intrinsics/off") {
+			return true
+		}
+	}
+	return false
 }

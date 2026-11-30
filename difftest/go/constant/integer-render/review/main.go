@@ -9,6 +9,7 @@ import (
 	"math/big"
 	"os"
 	"strconv"
+	"strings"
 
 	"github.com/guidoiaquinti/go-formalization/difftest/internal/check"
 )
@@ -59,14 +60,37 @@ func main() {
 		}{c.Word, c.Big, c.Present, want}))
 	}
 	must(f.Close())
-	for i, got := range check.LeanRows("godiff-go-constant-integer-render", len(fixed), &input) {
+	rows := check.LeanRows("godiff-go-constant-integer-render", len(fixed), &input)
+	for i, got := range rows {
 		if got != wants[i] {
 			log.Fatalf("fixture %d: Lean differs from exact control", i)
 		}
 	}
 	must(os.Setenv("GOLEAN_CONSTANT_INTEGER_RENDER", f.Name()))
 	must(check.TestInPackage("go/constant", "TestGoLeanIntegerRender", "difftest/go/constant/integer-render/testdata/render_test.go"))
-	fmt.Printf("%d pinned Go and Lean controls for nil rendering and signed and magnitude width thresholds\n", len(fixed))
+	wide, ok := new(big.Int).SetString(fixed[0].Big, 10)
+	if !ok {
+		log.Fatal("invalid wide fixture integer")
+	}
+	mutations := []struct {
+		name        string
+		row, column int
+		result      string
+	}{
+		{"int64 String renders unsigned", 0, 0, strconv.FormatUint(uint64(fixed[0].Word), 10)},
+		{"int64 ExactString narrows to 32 bits", 1, 1, strconv.FormatInt(int64(int32(fixed[1].Word)), 10)},
+		{"big integer String renders nil as zero", 5, 2, "0"},
+		{"big integer ExactString truncates to int64", 0, 3, strconv.FormatInt(wide.Int64(), 10)},
+		{"is32bit allows one past MaxInt32", 5, 4, "true"},
+		{"is63bit excludes the minimum", 7, 5, "false"},
+		{"smallInt includes 4096-bit magnitude", 8, 6, "true"},
+	}
+	for _, m := range mutations {
+		if strings.Split(rows[m.row], "|")[m.column] == m.result {
+			log.Fatalf("%s: mutant survived row %d", m.name, m.row)
+		}
+	}
+	fmt.Printf("%d pinned Go and Lean render rows rejected %d mutations\n", len(fixed), len(mutations))
 }
 
 func must(err error) {

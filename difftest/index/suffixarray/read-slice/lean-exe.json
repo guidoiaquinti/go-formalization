@@ -1,0 +1,4 @@
+{
+  "name": "godiff-suffixarray-read-slice",
+  "root": "GoDiff.Index.Suffixarray.ReadSlice"
+}

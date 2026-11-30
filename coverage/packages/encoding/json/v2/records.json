@@ -1,0 +1,1404 @@
+{
+  "isLetterOrDigit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/IsLetterOrDigit.lean",
+    "model_symbol": "GoLean.Encoding.Json.isTagLetterOrDigit",
+    "claim": "The tag-option continuation predicate accepts underscore and Unicode Letter or Number runes, including non-decimal numbers, and rejects other runes.",
+    "limits": "The Lean model uses the pinned Go Unicode 17.0.0 Letter and Number tables with binary search. The comparison exhausts the Unicode code-point interval and spot-checks out-of-range int32 values. Tag parsing itself is outside scope.",
+    "configurations": "1114116 cases including every code point from zero to U+10FFFF and four out-of-range runes. Direct Go 1.27.0 in-package overlay and compiled Lean on darwin/arm64.",
+    "theorems": [
+      "GoLean.Encoding.Json.isTagLetterOrDigit_underscore",
+      "GoLean.Encoding.Json.isTagLetterOrDigit_outside"
+    ],
+    "check": "difftest/encoding/json/v2/is-letter-or-digit/check.go",
+    "review_sources": ["difftest/encoding/json/v2/is-letter-or-digit/testdata/fields_test.go"]
+  },
+  "Unmarshal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/UnmarshalRead.lean",
+    "model_symbol": "GoLean.Encoding.Json.unmarshalRead",
+    "claim": "After a successful v2 decode from a byte slice, an error on trailing input retains the decoded value. Legacy lookahead on the same input reports the syntax error before changing the destination.",
+    "limits": "Shares the single-value control flow with UnmarshalRead. Decoder acquisition, pointer validation, typed decoding, EOF conversion and syntax validation are delegated. The comparison covers Boolean destinations and classified errors. It excludes error offsets, destination types other than bool, arbitrary malformed JSON and custom unmarshaling.",
+    "configurations": "28 exhaustive combinations of v2 or legacy semantics, two initial Boolean values, and seven inputs covering valid booleans, wrong-type strings, a second JSON value, and whitespace-only input. Direct pinned Go and compiled Lean on darwin/arm64.",
+    "theorems": [
+      "GoLean.Encoding.Json.unmarshalRead_tailErrorKeepsUpdate",
+      "GoLean.Encoding.Json.unmarshalRead_legacyLookaheadPreservesDestination"
+    ],
+    "check": "difftest/encoding/json/v2/unmarshal/check.go"
+  },
+  "SemanticError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/SemanticError.lean",
+    "model_symbol": "GoLean.Encoding.Json.semanticErrorText",
+    "claim": "With an empty action and an ordinary or absent cause, a nonempty JSON pointer takes precedence over the byte offset, and JSON values at least 100 bytes long are omitted.",
+    "limits": "The process modal and quoted short pointer are supplied. Nonempty internal actions, long Go type names, pointer truncation, specialized name errors, and wrapped syntactic errors are outside the model and comparison.",
+    "configurations": "1320 exhaustive combinations of eleven kind bytes, five ASCII value lengths, nil or int Go type, absent or short pointer, three offsets, and absent or ordinary cause. The Go-selected process modal is checked and supplied to Lean. Go 1.27.0 on darwin/arm64.",
+    "theorems": [
+      "GoLean.Encoding.Json.semanticErrorText_omitsLongValue",
+      "GoLean.Encoding.Json.semanticErrorText_pointerPrecedence"
+    ],
+    "check": "difftest/encoding/json/v2/semantic-error-error/check.go"
+  },
+  "UnmarshalFromFunc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/UnmarshalFromFunc.lean",
+    "model_symbol": "GoLean.Encoding.Json.unmarshalFromFunc",
+    "claim": "At top-level EOF no callback runs. Unsupported results permit fallback only when the token position is unchanged. When a callback fails under legacy semantics, successful recovery resumes at the next value and returns the callback or validation error directly.",
+    "limits": "The model takes decoder position snapshots and EOF, callback and SkipUntil results as inputs. The comparison covers successful recovery on valid input. Recovery failures, nested invocation, I/O, malformed input, panics and reflective cast rules are outside its scope.",
+    "configurations": "24 exhaustive combinations of v2 or legacy semantics, reading zero tokens or a Boolean or an opening array token or starting at EOF, and callback returns nil or wrapped unsupported or an ordinary error. Direct Go 1.27.0 and compiled Lean on darwin/arm64.",
+    "theorems": [
+      "GoLean.Encoding.Json.unmarshalFromFunc_unsupported",
+      "GoLean.Encoding.Json.unmarshalFromFunc_earlyEOF"
+    ],
+    "check": "difftest/encoding/json/v2/unmarshal-from-func/check.go"
+  },
+  "MarshalToFunc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MarshalToFunc.lean",
+    "model_symbol": "GoLean.Encoding.Json.marshalToFunc",
+    "claim": "A successful callback must complete one value at the original depth. Unsupported errors allow fallback only at an unchanged token position, and mutation turns the unsupported error into a wrapped failure.",
+    "limits": "Encoder token snapshots and callback outcomes are supplied. Reflective casts, error positions, I/O failures, panics and reentrant callbacks are outside the comparison.",
+    "configurations": "18 exhaustive combinations of v2 or legacy error semantics, emitting nothing or a Boolean or an unclosed array, and returning nil or wrapped unsupported or an ordinary error, using an int callback and a fallback. Direct pinned Go and compiled Lean on darwin/arm64.",
+    "theorems": [
+      "GoLean.Encoding.Json.marshalToFunc_unsupported",
+      "GoLean.Encoding.Json.marshalToFunc_complete"
+    ],
+    "check": "difftest/encoding/json/v2/marshal-to-func/check.go"
+  },
+  "UnmarshalRead": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/UnmarshalRead.lean",
+    "model_symbol": "GoLean.Encoding.Json.unmarshalRead",
+    "claim": "With a valid destination and a successful v2 decode, a trailing-input error retains the decoded value. With legacy error semantics, failed lookahead preserves the initial destination and returns the transformed error.",
+    "limits": "Destination validation, typed decode, legacy lookahead, tail validation and error conversion are modeled as delegated results. The comparison covers Boolean destinations and error categories. Error offsets and text, empty inputs, arbitrary readers and other destination types are outside the comparison.",
+    "configurations": "72 exhaustive combinations of v2 or legacy semantics, non-nil or typed-nil Boolean pointer, true or false or wrong-type string, no suffix or JSON whitespace or an extra null, and both initial Boolean values. Direct pinned Go and compiled Lean on darwin/arm64.",
+    "theorems": [
+      "GoLean.Encoding.Json.unmarshalRead_tailErrorKeepsUpdate",
+      "GoLean.Encoding.Json.unmarshalRead_legacyLookaheadPreservesDestination"
+    ],
+    "check": "difftest/encoding/json/v2/unmarshal-read/check.go"
+  },
+  "UnmarshalDecode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/UnmarshalDecode.lean",
+    "model_symbol": "GoLean.Encoding.Json.unmarshalDecode",
+    "claim": "Rejects duplicate-name or UTF-8 option changes at an object name before consuming input, applies permitted overrides for one call, and restores original options while retaining decode effects.",
+    "limits": "Option joining, token state, decoding, and error conversion are supplied inputs. Go checks offset and follow-up decoding for the selected cases. Arbitrary destination mutations and recursive callbacks are outside the fixtures.",
+    "configurations": "Seven pinned Go and compiled Lean cases covering ordinary decoding, a scoped case-insensitivity override, guard precedence, and legacy and v2 type errors.",
+    "theorems": [
+      "GoLean.Encoding.Json.unmarshalDecode_duplicatePriority",
+      "GoLean.Encoding.Json.unmarshalDecode_invalidUTF8",
+      "GoLean.Encoding.Json.unmarshalDecode_restores"
+    ],
+    "check": "difftest/encoding/json/v2/unmarshal-decode/check.go"
+  },
+  "MarshalEncode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MarshalEncode.lean",
+    "model_symbol": "GoLean.Encoding.Json.marshalEncode",
+    "claim": "Rejects incompatible per-call options in order, uses permitted overrides during encoding, and restores original options after success or failure. Writer effects are retained.",
+    "limits": "Option joining, whitespace comparison, and encoding are supplied inputs. Go checks option restoration, output offsets, and selected transformed errors. Arbitrary encoder state, writer failures, and callback recursion are outside the fixtures.",
+    "configurations": "Eight direct pinned Go and compiled Lean cases covering ordinary encoding, a scoped HTML override, three guard classes and their precedence, and legacy and v2 type errors.",
+    "theorems": [
+      "GoLean.Encoding.Json.marshalEncode_duplicatePriority",
+      "GoLean.Encoding.Json.marshalEncode_whitespace",
+      "GoLean.Encoding.Json.marshalEncode_restores"
+    ],
+    "check": "difftest/encoding/json/v2/marshal-encode/check.go"
+  },
+  "MarshalWrite": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MarshalWrite.lean",
+    "model_symbol": "GoLean.Encoding.Json.marshalWrite",
+    "claim": "Uses streaming encoding with newline suppression, retains writer effects, and transforms errors only when the legacy option is enabled.",
+    "limits": "The streaming encoder and legacy error transform are inputs. Go checks exact written bytes, writer error identity through wrapping, and unsupported type failures before a flush. Pooling and larger streaming flush schedules are outside the fixtures.",
+    "configurations": "Eight pinned Go and compiled Lean cases crossing two error profiles with successful output, partial and zero-length writes on failure, and an unsupported nested type.",
+    "theorems": [
+      "GoLean.Encoding.Json.marshalWrite_v2",
+      "GoLean.Encoding.Json.marshalWrite_legacyError"
+    ],
+    "check": "difftest/encoding/json/v2/marshal-write/check.go"
+  },
+  "Marshal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MarshalV2.lean",
+    "model_symbol": "GoLean.Encoding.Json.marshalV2",
+    "claim": "Requests newline suppression and returns buffered bytes, including partial output on v2 error. Under legacy error semantics it discards the buffer and returns a transformed error.",
+    "limits": "The encoder and legacy error transform are supplied. Byte cloning is represented by value semantics. Go checks retained output across a later Marshal call, without modeling allocator and pool implementation details.",
+    "configurations": "60,004 pinned Go and compiled Lean cases using integers, slices, and unsupported channel values in both error modes. Seeds 17, 2718, and 65537 generate 20,000 cases each.",
+    "theorems": [
+      "GoLean.Encoding.Json.marshalV2_legacyError",
+      "GoLean.Encoding.Json.marshalV2_partial",
+      "GoLean.Encoding.Json.marshalV2_suppressesNewline"
+    ],
+    "check": "difftest/encoding/json/v2/marshal/check.go"
+  },
+  "UnmarshalFunc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/UnmarshalFunc.lean",
+    "model_symbol": "GoLean.Encoding.Json.unmarshalFunc",
+    "claim": "Skips the callback on a failed read, retains destination mutations made by the callback, and returns an unwrapped ordinary callback error in legacy mode or a semantic error in v2 mode.",
+    "limits": "Read and reflection dispatch are supplied. Errors are projected to categories. Go verifies legacy error identity, unsupported-sentinel conversion, and destination mutation for integer callbacks. General reflection and I/O errors are outside the fixtures.",
+    "configurations": "16 direct pinned Go and compiled Lean cases crossing exact and interface callbacks, two error profiles, and four outcomes.",
+    "theorems": [
+      "GoLean.Encoding.Json.unmarshalFunc_readError",
+      "GoLean.Encoding.Json.unmarshalFunc_callbackError",
+      "GoLean.Encoding.Json.unmarshalFunc_unsupported"
+    ],
+    "check": "difftest/encoding/json/v2/unmarshal-func/check.go"
+  },
+  "MarshalFunc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MarshalFunc.lean",
+    "model_symbol": "GoLean.Encoding.Json.marshalFunc",
+    "claim": "Writes a successful callback's bytes and selects the error wrapping path for callback or value-writing failures. A returned unsupported sentinel is converted to a terminal error.",
+    "limits": "Callback dispatch and value writing are supplied inputs. The model projects errors to wrapping categories. Go checks concrete and interface callbacks, error identities, and syntactic error types, with arbitrary reflection and non-syntax writer failures outside the fixture domain.",
+    "configurations": "16 direct pinned Go and compiled Lean cases crossing legacy and v2 errors, exact and interface callbacks, and four callback outcomes.",
+    "theorems": [
+      "GoLean.Encoding.Json.marshalFunc_unsupported",
+      "GoLean.Encoding.Json.marshalFunc_syntax",
+      "GoLean.Encoding.Json.marshalFunc_success"
+    ],
+    "check": "difftest/encoding/json/v2/marshal-func/check.go"
+  },
+  "JoinUnmarshalers": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/JoinUnmarshalers.lean",
+    "model_symbol": "GoLean.Encoding.Json.joinUnmarshalers",
+    "claim": "Flattens nonnil callback lists in input order and returns nil for an empty result. Earlier applicable callbacks take precedence unless they skip.",
+    "limits": "Reuses the shared typed callback concatenation model. Go checks invocation order and destination values for an integer with exact and interface matches. Other types and reflection caching remain outside scope.",
+    "configurations": "341 pinned Go and compiled Lean cases exhausting lists through length four over nil, a skipping callback, a concrete callback, and a nested join with an interface callback.",
+    "theorems": [
+      "GoLean.Encoding.Json.joinUnmarshalers_empty",
+      "GoLean.Encoding.Json.joinUnmarshalers_order",
+      "GoLean.Encoding.Json.joinUnmarshalers_nested"
+    ],
+    "check": "difftest/encoding/json/v2/join-unmarshalers/check.go"
+  },
+  "JoinMarshalers": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/JoinMarshalers.lean",
+    "model_symbol": "GoLean.Encoding.Json.joinMarshalers",
+    "claim": "Flattens nonnil callback lists in input order and returns nil for an empty result. The Go comparison checks that earlier applicable callbacks take precedence and skipping advances to the next callback.",
+    "limits": "Callback descriptors are abstract. Go observes invocation order and result for an integer with exact and interface matches. Reflection dispatch across other types and cache behavior are outside scope.",
+    "configurations": "341 pinned Go and compiled Lean cases exhausting lists through length four over nil, a skipping callback, a concrete callback, and a nested join with an interface callback.",
+    "theorems": [
+      "GoLean.Encoding.Json.joinMarshalers_empty",
+      "GoLean.Encoding.Json.joinMarshalers_order",
+      "GoLean.Encoding.Json.joinMarshalers_nested"
+    ],
+    "check": "difftest/encoding/json/v2/join-marshalers/check.go"
+  },
+  "GetOption": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/GetOption.lean",
+    "model_symbol": "GoLean.Encoding.Json.getPublicOption",
+    "claim": "Delegates option lookup using the query returned by calling the setter with its type's zero value, preserving presence and setter failure.",
+    "limits": "The model supplies the zero value and reuses internal option lookup. Go tests boolean and string presence and an integer setter panic. Other option types and malformed internal representations remain outside the fixture domain.",
+    "configurations": "18 direct pinned Go and compiled Lean cases crossing six option sources with boolean, string, and panicking setters.",
+    "theorems": [
+      "GoLean.Encoding.Json.getPublicOption_delegates",
+      "GoLean.Encoding.Json.getPublicOption_failedSetter"
+    ],
+    "check": "difftest/encoding/json/v2/get-option/check.go"
+  },
+  "JoinOptions": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/JoinOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.joinOptions",
+    "claim": "Joins options from an empty structure with later present properties taking precedence. Turning off multiline preserves the stored indent.",
+    "limits": "Reuses the internal option composition model. Go observes presence and values for deterministic, multiline, indent, and indent prefix. Other option types and invalid internal options are outside the public fixture domain.",
+    "configurations": "4,681 pinned Go and compiled Lean cases exhausting lists through length four over eight option sources, including nil and a separately joined structure.",
+    "theorems": [
+      "GoLean.Encoding.Json.joinOptions_empty",
+      "GoLean.Encoding.Json.joinOptions_indentOverride",
+      "GoLean.Encoding.Json.joinOptions_preservesIndent"
+    ],
+    "check": "difftest/encoding/json/v2/join-options/check.go"
+  },
+  "isSemanticError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ErrorClasses.lean",
+    "model_symbol": "GoLean.Encoding.Json.ErrorClasses.isSemanticError",
+    "claim": "Recognizes a direct SemanticError dynamic type, including a typed nil.",
+    "limits": "The projection distinguishes direct, wrapped, ordinary and nil error interfaces.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all five declarations directly and compares compiled Lean on 180 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.ErrorClasses.isSemanticError_wrapped"
+    ],
+    "check": "difftest/encoding/json/v2/error-classes/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/error-classes/testdata/error_classes_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/error-classes/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/isSemanticError.md"
+  },
+  "isSyntacticError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ErrorClasses.lean",
+    "model_symbol": "GoLean.Encoding.Json.ErrorClasses.isSyntacticError",
+    "claim": "Recognizes a direct jsontext.SyntacticError dynamic type, including a typed nil.",
+    "limits": "The projection distinguishes direct, wrapped, ordinary and nil error interfaces.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all five declarations directly and compares compiled Lean on 180 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.ErrorClasses.isSyntacticError_wrapped"
+    ],
+    "check": "difftest/encoding/json/v2/error-classes/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/error-classes/testdata/error_classes_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/error-classes/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/isSyntacticError.md"
+  },
+  "isFatalError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ErrorClasses.lean",
+    "model_symbol": "GoLean.Encoding.Json.ErrorClasses.isFatalError",
+    "claim": "Reports fatal for all errors outside legacy mode and only for direct syntactic and JSON I/O errors in legacy mode.",
+    "limits": "The error class projection includes a native I/O error constructed via a failing reader and its wrapped counterpart.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all five declarations directly and compares compiled Lean on 180 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.ErrorClasses.isFatalError_legacyIo"
+    ],
+    "check": "difftest/encoding/json/v2/error-classes/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/error-classes/testdata/error_classes_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/error-classes/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/isFatalError.md"
+  },
+  "toUnexpectedEOF": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ErrorClasses.lean",
+    "model_symbol": "GoLean.Encoding.Json.ErrorClasses.toUnexpectedEOF",
+    "claim": "Replaces the exact io.EOF sentinel with io.ErrUnexpectedEOF and preserves the input otherwise.",
+    "limits": "Errors have comparable dynamic types in the fixture. The Go bridge verifies error identity and the exact substitute sentinel.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all five declarations directly and compares compiled Lean on 180 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.ErrorClasses.toUnexpectedEOF_wrapped"
+    ],
+    "check": "difftest/encoding/json/v2/error-classes/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/error-classes/testdata/error_classes_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/error-classes/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/toUnexpectedEOF.md"
+  },
+  "wrapErrUnsupported": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ErrorClasses.lean",
+    "model_symbol": "GoLean.Encoding.Json.ErrorClasses.wrapErrUnsupported",
+    "claim": "Replaces an error matching errors.ErrUnsupported with the exact contextual message and preserves other input error identities.",
+    "limits": "Tests direct and doubly wrapped sentinel, ordinary errors, and typed nil SemanticError and SyntacticError, which panic during unwrapping. The error-matching relation is modeled as an input class. Independent controls also exercise multi-error unwrapping and a custom Is matcher.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all five declarations directly and compares compiled Lean on 180 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.ErrorClasses.wrapErrUnsupported_plainEOF"
+    ],
+    "check": "difftest/encoding/json/v2/error-classes/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/error-classes/testdata/error_classes_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/error-classes/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/wrapErrUnsupported.md"
+  },
+  "uintSet64.has": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/UIntSet.lean",
+    "model_symbol": "GoLean.Encoding.Json.UIntSet.has64",
+    "claim": "Tests membership by a single-bit mask; indices at least 64 are absent.",
+    "limits": "Native unsigned indices and arbitrary scalar word bits.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all four declarations directly and compares compiled Lean on 3,456 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.UIntSet.has64_beyond"
+    ],
+    "check": "difftest/encoding/json/v2/uint-set/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/uint-set/testdata/uint_set_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/uint-set/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/uintSet64.has.md"
+  },
+  "uintSet64.set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/UIntSet.lean",
+    "model_symbol": "GoLean.Encoding.Json.UIntSet.set64",
+    "claim": "Sets precisely the selected bit, leaving the word unchanged for indices at least 64.",
+    "limits": "Native unsigned indices and arbitrary scalar word bits.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all four declarations directly and compares compiled Lean on 3,456 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.UIntSet.set64_beyond"
+    ],
+    "check": "difftest/encoding/json/v2/uint-set/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/uint-set/testdata/uint_set_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/uint-set/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/uintSet64.set.md"
+  },
+  "uintSet.has": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/UIntSet.lean",
+    "model_symbol": "GoLean.Encoding.Json.UIntSet.has",
+    "claim": "Reads a bit from the low word or appropriate high word and returns false for an unallocated word.",
+    "limits": "Native fixtures use queried indices 0 through 703, low words and up to two arbitrary initial high words; trailing zero storage is treated as absent.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all four declarations directly and compares compiled Lean on 3,456 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.UIntSet.has_boundary"
+    ],
+    "check": "difftest/encoding/json/v2/uint-set/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/uint-set/testdata/uint_set_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/uint-set/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/uintSet.has.md"
+  },
+  "uintSet.insert": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/UIntSet.lean",
+    "model_symbol": "GoLean.Encoding.Json.UIntSet.insert",
+    "claim": "Sets the selected bit, grows the high words as required, and reports whether the bit was previously clear.",
+    "limits": "Native fixtures use indices 0 through 703 and up to two initial high words. Tests observe all high words up to the highest generated index after two consecutive insertions. Spare capacity and zero padding are excluded from the observation.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all four declarations directly and compares compiled Lean on 3,456 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.UIntSet.insert_duplicate"
+    ],
+    "check": "difftest/encoding/json/v2/uint-set/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/uint-set/testdata/uint_set_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/uint-set/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/uintSet.insert.md"
+  },
+  "collapseSemanticErrors": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ErrorStructures.lean",
+    "model_symbol": "GoLean.Encoding.Json.ErrorStructures.collapseSemanticErrors",
+    "claim": "Combines the offsets and pointers of directly nested semantic errors, overwrites the outer metadata from the inner error, and returns the original interface.",
+    "limits": "Direct nonnil nested semantic errors, transparent wrappers around either layer, and a nil error. The position model includes signed int64 overflow. Native checks ensure the cause and copied inner metadata keep identity. Typed nil inner and outer pointers are outside this projection.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all three declarations directly and compares compiled Lean on 1,200 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.ErrorStructures.collapseSemanticErrors_nondirect"
+    ],
+    "check": "difftest/encoding/json/v2/error-structures/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/error-structures/testdata/error_structures_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/error-structures/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/collapseSemanticErrors.md"
+  },
+  "SemanticError.Unwrap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ErrorStructures.lean",
+    "model_symbol": "GoLean.Encoding.Json.ErrorStructures.unwrapSemanticError",
+    "claim": "Returns the original cause and panics when the receiver is nil.",
+    "limits": "Cause identities are projected to tags, with the native check comparing actual interface identity for nil, io.EOF and a distinct ordinary error.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all three declarations directly and compares compiled Lean on 1,200 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.ErrorStructures.unwrapSemanticError_nilReceiver"
+    ],
+    "check": "difftest/encoding/json/v2/error-structures/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/error-structures/testdata/error_structures_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/error-structures/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/SemanticError.Unwrap.md"
+  },
+  "newDuplicateNameError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ErrorStructures.lean",
+    "model_symbol": "GoLean.Encoding.Json.ErrorStructures.newDuplicateNameError",
+    "claim": "Returns a duplicate-name syntactic error with the given offset and an appended escaped pointer token when a quoted name is present.",
+    "limits": "Native fixtures cover nil and valid JSON string literals, including empty, escaped and UTF-8 names. Quote decoding is delegated to the supplied decoded-name projection. The native check validates the concrete error type and exact sentinel.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all three declarations directly and compares compiled Lean on 1,200 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.ErrorStructures.newDuplicateNameError_escaping"
+    ],
+    "check": "difftest/encoding/json/v2/error-structures/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/error-structures/testdata/error_structures_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/error-structures/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/newDuplicateNameError.md"
+  },
+  "mapKeyWithUniqueRepresentation": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Kinds.lean",
+    "model_symbol": "GoLean.Encoding.Json.Kinds.mapKeyWithUniqueRepresentation",
+    "claim": "Selects boolean and integer key kinds, plus string keys when invalid UTF-8 is rejected, as having unique JSON representation.",
+    "limits": "The input is the pinned reflect.Kind discriminant and option flag. Native tests exhaust named discriminants and sample other uint values. Actual encoding of map keys is outside scope.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes both declarations directly and compares compiled Lean on 256 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Kinds.uniqueStringKey"
+    ],
+    "check": "difftest/encoding/json/v2/kinds/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/kinds/testdata/kinds_test.go",
+      "difftest/encoding/json/v2/kinds/review/testdata/kinds_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/kinds/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/mapKeyWithUniqueRepresentation.md"
+  },
+  "stringOrNumberKind": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Kinds.lean",
+    "model_symbol": "GoLean.Encoding.Json.Kinds.stringOrNumberKind",
+    "claim": "Returns the string token kind for true and the number token kind for false.",
+    "limits": "Both boolean cases are checked exhaustively. This observation is the kind discriminator, independent of any subsequent token payload.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes both declarations directly and compares compiled Lean on 256 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Kinds.stringOrNumberKind_distinct"
+    ],
+    "check": "difftest/encoding/json/v2/kinds/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/kinds/testdata/kinds_test.go",
+      "difftest/encoding/json/v2/kinds/review/testdata/kinds_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/kinds/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/stringOrNumberKind.md"
+  },
+  "mayAppendDurationSign": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TimeLexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.TimeLexical.mayAppendDurationSign",
+    "claim": "Appends a minus for negative durations and returns the unsigned magnitude.",
+    "limits": "All signed int64 duration values and arbitrary prefix bytes, including the minimum signed value.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all ten declarations directly and compares compiled Lean on 2,200 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.TimeLexical.duration_append_min"
+    ],
+    "check": "difftest/encoding/json/v2/time-lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/time-lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/v2/time-lexical/review/testdata/lexical_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/time-lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/mayAppendDurationSign.md"
+  },
+  "mayApplyDurationSign": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TimeLexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.TimeLexical.mayApplyDurationSign",
+    "claim": "Applies the requested sign and converts the result to a signed duration with int64 wrapping.",
+    "limits": "The two sign flags and uint64 magnitudes.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all ten declarations directly and compares compiled Lean on 2,200 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.TimeLexical.duration_apply_wrap"
+    ],
+    "check": "difftest/encoding/json/v2/time-lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/time-lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/v2/time-lexical/review/testdata/lexical_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/time-lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/mayApplyDurationSign.md"
+  },
+  "negateSecNano": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TimeLexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.TimeLexical.negateSecNano",
+    "claim": "Negates seconds and nanoseconds with carry normalization, preserving the wrapped seconds result.",
+    "limits": "Signed int64 seconds and normalized nanoseconds from 0 through 999999999.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all ten declarations directly and compares compiled Lean on 2,200 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.TimeLexical.negateSecNano_fraction"
+    ],
+    "check": "difftest/encoding/json/v2/time-lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/time-lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/v2/time-lexical/review/testdata/lexical_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/time-lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/negateSecNano.md"
+  },
+  "appendPaddedBase10": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TimeLexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.TimeLexical.appendPaddedBase10",
+    "claim": "Appends the decimal digits with the pinned leading zero padding.",
+    "limits": "Powers of ten through 10^19, n below the scale and arbitrary prefix bytes.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all ten declarations directly and compares compiled Lean on 2,200 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.TimeLexical.appendPaddedBase10_short"
+    ],
+    "check": "difftest/encoding/json/v2/time-lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/time-lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/v2/time-lexical/review/testdata/lexical_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/time-lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/appendPaddedBase10.md"
+  },
+  "appendFracBase10": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TimeLexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.TimeLexical.appendFracBase10",
+    "claim": "Appends a nonzero decimal fraction, trimming its trailing zeros. Zero leaves the prefix unchanged.",
+    "limits": "Powers of ten through 10^19, n below the scale and arbitrary prefix bytes.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all ten declarations directly and compares compiled Lean on 2,200 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.TimeLexical.appendFracBase10_trim"
+    ],
+    "check": "difftest/encoding/json/v2/time-lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/time-lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/v2/time-lexical/review/testdata/lexical_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/time-lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/appendFracBase10.md"
+  },
+  "parsePaddedBase10": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TimeLexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.TimeLexical.parsePaddedBase10",
+    "claim": "Parses scaled digits with implicit zero padding, verifies the ignored suffix, and returns the partial value on syntax failure.",
+    "limits": "Powers of ten through 10^19 and arbitrary byte strings.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all ten declarations directly and compares compiled Lean on 2,200 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.TimeLexical.parsePaddedBase10_partial"
+    ],
+    "check": "difftest/encoding/json/v2/time-lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/time-lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/v2/time-lexical/review/testdata/lexical_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/time-lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/parsePaddedBase10.md"
+  },
+  "parseFracBase10": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TimeLexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.TimeLexical.parseFracBase10",
+    "claim": "Accepts empty input or a dot followed by at least one byte and delegates scaled digit checks.",
+    "limits": "Powers of ten through 10^19 and arbitrary byte strings.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all ten declarations directly and compares compiled Lean on 2,200 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.TimeLexical.parseFracBase10_bareDot"
+    ],
+    "check": "difftest/encoding/json/v2/time-lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/time-lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/v2/time-lexical/review/testdata/lexical_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/time-lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/parseFracBase10.md"
+  },
+  "consumeSign": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TimeLexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.TimeLexical.consumeSign",
+    "claim": "Removes a leading minus or allowed plus and reports negativity.",
+    "limits": "Arbitrary byte strings, both allow-plus values and exact returned bytes.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all ten declarations directly and compares compiled Lean on 2,200 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.TimeLexical.consumeSign_plusDisabled"
+    ],
+    "check": "difftest/encoding/json/v2/time-lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/time-lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/v2/time-lexical/review/testdata/lexical_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/time-lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/consumeSign.md"
+  },
+  "bytesCutByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TimeLexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.TimeLexical.bytesCutByte",
+    "claim": "Splits at the first matching byte, optionally retaining it in the suffix; absence gives a nil suffix.",
+    "limits": "Arbitrary byte strings and all byte values. The model projects suffix nilness and contents.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all ten declarations directly and compares compiled Lean on 2,200 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.TimeLexical.bytesCutByte_emptySuffix"
+    ],
+    "check": "difftest/encoding/json/v2/time-lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/time-lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/v2/time-lexical/review/testdata/lexical_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/time-lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/bytesCutByte.md"
+  },
+  "parseDec2": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TimeLexical.lean",
+    "model_symbol": "GoLean.Encoding.Json.TimeLexical.parseDec2",
+    "claim": "Returns zero for fewer than two bytes and evaluates the first two bytes with pinned byte-width arithmetic.",
+    "limits": "The contract assumes decimal digits for meaningful numeric results. The native fixtures also sample the pinned undefined-input arithmetic on nondigits.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all ten declarations directly and compares compiled Lean on 2,200 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.TimeLexical.parseDec2_short"
+    ],
+    "check": "difftest/encoding/json/v2/time-lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/time-lexical/testdata/lexical_test.go",
+      "difftest/encoding/json/v2/time-lexical/review/testdata/lexical_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/time-lexical/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/parseDec2.md"
+  },
+  "foldRune": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/NameFold.lean",
+    "model_symbol": "GoLean.Encoding.Json.NameFold.foldRune",
+    "claim": "Returns the smallest rune in the pinned Unicode simple-fold orbit.",
+    "limits": "Signed Go rune inputs; reuses the pinned Unicode 17 simple-fold successor table.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all five declarations directly and compares compiled Lean on 1,080 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.NameFold.foldRune_negative"
+    ],
+    "check": "difftest/encoding/json/v2/name-fold/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/name-fold/testdata/fold_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/name-fold/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/foldRune.md"
+  },
+  "appendFoldedName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/NameFold.lean",
+    "model_symbol": "GoLean.Encoding.Json.NameFold.appendFoldedName",
+    "claim": "Appends the folded name to the supplied prefix, ignoring ASCII dashes and underscores.",
+    "limits": "Raw byte strings, with non-ASCII bytes decoded using the pinned UTF-8 decoder model. Backing-array identity is outside scope.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all five declarations directly and compares compiled Lean on 1,080 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.NameFold.appendFoldedName_ascii"
+    ],
+    "check": "difftest/encoding/json/v2/name-fold/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/name-fold/testdata/fold_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/name-fold/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/appendFoldedName.md"
+  },
+  "foldName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/NameFold.lean",
+    "model_symbol": "GoLean.Encoding.Json.NameFold.foldName",
+    "claim": "Returns ASCII-delimiter-free, case-folded name bytes using the pinned fold orbit.",
+    "limits": "The observation is exact bytes. Initial buffer allocation is outside scope.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all five declarations directly and compares compiled Lean on 1,080 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.NameFold.foldName_ascii"
+    ],
+    "check": "difftest/encoding/json/v2/name-fold/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/name-fold/testdata/fold_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/name-fold/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/foldName.md"
+  },
+  "structField.matchFoldedName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/NameFold.lean",
+    "model_symbol": "GoLean.Encoding.Json.NameFold.matchFoldedName",
+    "claim": "Applies the field casing override, then requires simple case equality when delimiter sensitivity is enabled.",
+    "limits": "The three canonical casing flags. Fixtures include matching folded keys and arbitrary byte strings, and exercise the established EqualFold model.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all five declarations directly and compares compiled Lean on 1,080 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.NameFold.matchFoldedName_strict"
+    ],
+    "check": "difftest/encoding/json/v2/name-fold/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/name-fold/testdata/fold_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/name-fold/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/structField.matchFoldedName.md"
+  },
+  "boolsCompare": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/NameFold.lean",
+    "model_symbol": "GoLean.Encoding.Json.NameFold.boolsCompare",
+    "claim": "Compares booleans with false ordered before true.",
+    "limits": "All four boolean pairs are exercised exhaustively.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all five declarations directly and compares compiled Lean on 1,080 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.NameFold.boolsCompare_falseTrue"
+    ],
+    "check": "difftest/encoding/json/v2/name-fold/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/name-fold/testdata/fold_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/name-fold/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/boolsCompare.md"
+  },
+  "isLegacyEmpty": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ValueMeta.lean",
+    "model_symbol": "GoLean.Encoding.Json.ValueMeta.isLegacyEmpty",
+    "claim": "Applies the legacy zero, length and nil predicates for supported reflected kinds and returns false for other kinds.",
+    "limits": "The model projects numeric equality to zero, reflected length, and nilness. Native tests include every valid kind, negative zero, NaN, and a nonnil interface containing a typed nil.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all five declarations directly and compares compiled Lean on 3,328 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.ValueMeta.isLegacyEmpty_struct"
+    ],
+    "check": "difftest/encoding/json/v2/value-meta/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/value-meta/testdata/meta_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/value-meta/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/isLegacyEmpty.md"
+  },
+  "sliceLen": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ValueMeta.lean",
+    "model_symbol": "GoLean.Encoding.Json.ValueMeta.sliceLen",
+    "claim": "Returns a reflected slice length and zero for other reflected kinds.",
+    "limits": "Native valid reflect.Values of every kind, including nil, zero-length and allocated nonempty slices.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all five declarations directly and compares compiled Lean on 3,328 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.ValueMeta.sliceLen_array"
+    ],
+    "check": "difftest/encoding/json/v2/value-meta/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/value-meta/testdata/meta_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/value-meta/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/sliceLen.md"
+  },
+  "indirectType": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ValueMeta.lean",
+    "model_symbol": "GoLean.Encoding.Json.ValueMeta.indirectType",
+    "claim": "Unwraps one unnamed pointer type and retains all other nonnil types.",
+    "limits": "The Lean projection is the unwrap decision. Native comparison verifies exact reflect.Type identity or exact element identity, including named pointer types.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all five declarations directly and compares compiled Lean on 3,328 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.ValueMeta.indirectType_named"
+    ],
+    "check": "difftest/encoding/json/v2/value-meta/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/value-meta/testdata/meta_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/value-meta/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/indirectType.md"
+  },
+  "isAnyType": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ValueMeta.lean",
+    "model_symbol": "GoLean.Encoding.Json.ValueMeta.isAnyType",
+    "claim": "Tests whether a reflected interface type is equivalent to any.",
+    "limits": "Restricted to nonnil ordinary interface types with available reflection metadata. Native fixtures cover any, a defined empty interface, and interfaces with one and two methods.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all five declarations directly and compares compiled Lean on 3,328 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.ValueMeta.isAnyType_method"
+    ],
+    "check": "difftest/encoding/json/v2/value-meta/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/value-meta/testdata/meta_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/value-meta/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/isAnyType.md"
+  },
+  "len64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ValueMeta.lean",
+    "model_symbol": "GoLean.Encoding.Json.ValueMeta.len64",
+    "claim": "Returns byte length as a signed 64-bit integer for string and byte-slice types.",
+    "limits": "Inputs with length representable as int64, including arbitrary byte strings and both defined and unnamed slice or string types.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all five declarations directly and compares compiled Lean on 3,328 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.ValueMeta.len64_nul"
+    ],
+    "check": "difftest/encoding/json/v2/value-meta/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/value-meta/testdata/meta_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/value-meta/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/len64.md"
+  },
+  "StringifyNumbers": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/OptionFlags.lean",
+    "model_symbol": "GoLean.Encoding.Json.OptionFlags.stringifyNumbers",
+    "claim": "Encodes the StringifyNumbers option with the requested boolean value.",
+    "limits": "Both inputs, exact type and flag word, and the effective value after joining.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all eight declarations directly and exhausts both boolean inputs.",
+    "theorems": [
+      "GoLean.Encoding.Json.OptionFlags.stringifyNumbers_on"
+    ],
+    "check": "difftest/encoding/json/v2/option-flags/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/option-flags/testdata/flags_test.go",
+      "difftest/encoding/json/v2/option-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/option-flags/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/StringifyNumbers.md"
+  },
+  "Deterministic": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/OptionFlags.lean",
+    "model_symbol": "GoLean.Encoding.Json.OptionFlags.deterministic",
+    "claim": "Encodes the Deterministic option with the requested boolean value.",
+    "limits": "Both inputs, exact type and flag word, and the effective value after joining.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all eight declarations directly and exhausts both boolean inputs.",
+    "theorems": [
+      "GoLean.Encoding.Json.OptionFlags.deterministic_on"
+    ],
+    "check": "difftest/encoding/json/v2/option-flags/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/option-flags/testdata/flags_test.go",
+      "difftest/encoding/json/v2/option-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/option-flags/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/Deterministic.md"
+  },
+  "FormatNilMapAsNull": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/OptionFlags.lean",
+    "model_symbol": "GoLean.Encoding.Json.OptionFlags.formatNilMapAsNull",
+    "claim": "Encodes the FormatNilMapAsNull option with the requested boolean value.",
+    "limits": "Both inputs, exact type and flag word, and the effective value after joining.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all eight declarations directly and exhausts both boolean inputs.",
+    "theorems": [
+      "GoLean.Encoding.Json.OptionFlags.formatNilMapAsNull_on"
+    ],
+    "check": "difftest/encoding/json/v2/option-flags/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/option-flags/testdata/flags_test.go",
+      "difftest/encoding/json/v2/option-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/option-flags/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/FormatNilMapAsNull.md"
+  },
+  "FormatNilSliceAsNull": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/OptionFlags.lean",
+    "model_symbol": "GoLean.Encoding.Json.OptionFlags.formatNilSliceAsNull",
+    "claim": "Encodes the FormatNilSliceAsNull option with the requested boolean value.",
+    "limits": "Both inputs, exact type and flag word, and the effective value after joining.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all eight declarations directly and exhausts both boolean inputs.",
+    "theorems": [
+      "GoLean.Encoding.Json.OptionFlags.formatNilSliceAsNull_off"
+    ],
+    "check": "difftest/encoding/json/v2/option-flags/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/option-flags/testdata/flags_test.go",
+      "difftest/encoding/json/v2/option-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/option-flags/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/FormatNilSliceAsNull.md"
+  },
+  "OmitZeroStructFields": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/OptionFlags.lean",
+    "model_symbol": "GoLean.Encoding.Json.OptionFlags.omitZeroStructFields",
+    "claim": "Encodes the OmitZeroStructFields option with the requested boolean value.",
+    "limits": "Both inputs, exact type and flag word, and the effective value after joining.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all eight declarations directly and exhausts both boolean inputs.",
+    "theorems": [
+      "GoLean.Encoding.Json.OptionFlags.omitZeroStructFields_on"
+    ],
+    "check": "difftest/encoding/json/v2/option-flags/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/option-flags/testdata/flags_test.go",
+      "difftest/encoding/json/v2/option-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/option-flags/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/OmitZeroStructFields.md"
+  },
+  "MatchCaseInsensitiveNames": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/OptionFlags.lean",
+    "model_symbol": "GoLean.Encoding.Json.OptionFlags.matchCaseInsensitiveNames",
+    "claim": "Encodes the MatchCaseInsensitiveNames option with the requested boolean value.",
+    "limits": "Both inputs, exact type and flag word, and the effective value after joining.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all eight declarations directly and exhausts both boolean inputs.",
+    "theorems": [
+      "GoLean.Encoding.Json.OptionFlags.matchCaseInsensitiveNames_off"
+    ],
+    "check": "difftest/encoding/json/v2/option-flags/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/option-flags/testdata/flags_test.go",
+      "difftest/encoding/json/v2/option-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/option-flags/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/MatchCaseInsensitiveNames.md"
+  },
+  "RejectUnknownMembers": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/OptionFlags.lean",
+    "model_symbol": "GoLean.Encoding.Json.OptionFlags.rejectUnknownMembers",
+    "claim": "Encodes the RejectUnknownMembers option with the requested boolean value.",
+    "limits": "Both inputs, exact type and flag word, and the effective value after joining.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all eight declarations directly and exhausts both boolean inputs.",
+    "theorems": [
+      "GoLean.Encoding.Json.OptionFlags.rejectUnknownMembers_on"
+    ],
+    "check": "difftest/encoding/json/v2/option-flags/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/option-flags/testdata/flags_test.go",
+      "difftest/encoding/json/v2/option-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/option-flags/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/RejectUnknownMembers.md"
+  },
+  "DefaultOptionsV2": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/OptionFlags.lean",
+    "model_symbol": "GoLean.Encoding.Json.OptionFlags.defaultOptionsV2",
+    "claim": "Returns the shared V2 default options with explicit false values for legacy compatibility flags.",
+    "limits": "The model compares both bitmaps and the native check verifies singleton pointer identity and zero state for other fields.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes all eight declarations directly and exhausts both boolean inputs.",
+    "theorems": [
+      "GoLean.Encoding.Json.OptionFlags.defaultOptionsV2_false"
+    ],
+    "check": "difftest/encoding/json/v2/option-flags/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/option-flags/testdata/flags_test.go",
+      "difftest/encoding/json/v2/option-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/option-flags/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/DefaultOptionsV2.md"
+  },
+  "castableTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/CastMetadata.lean",
+    "model_symbol": "GoLean.Encoding.Json.CastMetadata.castableTo",
+    "claim": "Tests pointer method-set inclusion for an interface target, exact pointer construction for a pointer target, and exact identity for other types.",
+    "limits": "The finite test catalog distinguishes unnamed and named pointers, zero and multiple interface methods, and value and pointer method sets. Reflection type identities and methods enter the model as metadata.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes the declarations directly on all 61,952 combinations of the finite type and flag catalog.",
+    "theorems": [
+      "GoLean.Encoding.Json.CastMetadata.castableTo_ordinary"
+    ],
+    "check": "difftest/encoding/json/v2/cast-metadata/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/cast-metadata/testdata/cast_test.go",
+      "difftest/encoding/json/v2/cast-metadata/review/testdata/cast_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/cast-metadata/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/castableTo.md"
+  },
+  "assertCastableTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/CastMetadata.lean",
+    "model_symbol": "GoLean.Encoding.Json.CastMetadata.assertCastableTo",
+    "claim": "Allows interface targets and unnamed pointer targets in both modes and permits other non-pointer targets for marshaling.",
+    "limits": "Nonnil reflect.Type fixtures. Native comparisons verify the mode-specific exact panic text.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes the declarations directly on all 61,952 combinations of the finite type and flag catalog.",
+    "theorems": [
+      "GoLean.Encoding.Json.CastMetadata.assertCastableTo_namedPointer"
+    ],
+    "check": "difftest/encoding/json/v2/cast-metadata/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/cast-metadata/testdata/cast_test.go",
+      "difftest/encoding/json/v2/cast-metadata/review/testdata/cast_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/cast-metadata/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/assertCastableTo.md"
+  },
+  "addressableValue.castTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/CastMetadata.lean",
+    "model_symbol": "GoLean.Encoding.Json.CastMetadata.castTo",
+    "claim": "Uses the original value, its address, or an interface conversion of the address based on target kind.",
+    "limits": "Only cases passing castableTo enter this method. Native checks exact result type and source-address identity.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes the declarations directly on all 61,952 combinations of the finite type and flag catalog.",
+    "theorems": [
+      "GoLean.Encoding.Json.CastMetadata.castTo_interface"
+    ],
+    "check": "difftest/encoding/json/v2/cast-metadata/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/cast-metadata/testdata/cast_test.go",
+      "difftest/encoding/json/v2/cast-metadata/review/testdata/cast_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/cast-metadata/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/addressableValue.castTo.md"
+  },
+  "castableToFromAny": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/CastMetadata.lean",
+    "model_symbol": "GoLean.Encoding.Json.CastMetadata.castableToFromAny",
+    "claim": "Searches the six arbitrary-JSON source shapes for a castable type.",
+    "limits": "The native target fixtures cover the six ordinary source types, their address shapes, other types, and interfaces. The model takes the source catalog explicitly.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes the declarations directly on all 61,952 combinations of the finite type and flag catalog.",
+    "theorems": [
+      "GoLean.Encoding.Json.CastMetadata.castableToFromAny_empty"
+    ],
+    "check": "difftest/encoding/json/v2/cast-metadata/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/cast-metadata/testdata/cast_test.go",
+      "difftest/encoding/json/v2/cast-metadata/review/testdata/cast_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/cast-metadata/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/castableToFromAny.md"
+  },
+  "implements": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/CastMetadata.lean",
+    "model_symbol": "GoLean.Encoding.Json.CastMetadata.implements",
+    "claim": "Checks value and then address method sets, reporting whether address-taking is required.",
+    "limits": "Targets are nonnil ordinary interfaces. Method-set projections use the finite M/N fixture catalog.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes the declarations directly on all 61,952 combinations of the finite type and flag catalog.",
+    "theorems": [
+      "GoLean.Encoding.Json.CastMetadata.implements_preferValue"
+    ],
+    "check": "difftest/encoding/json/v2/cast-metadata/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/cast-metadata/testdata/cast_test.go",
+      "difftest/encoding/json/v2/cast-metadata/review/testdata/cast_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/cast-metadata/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/implements.md"
+  },
+  "implementsAny": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/CastMetadata.lean",
+    "model_symbol": "GoLean.Encoding.Json.CastMetadata.implementsAny",
+    "claim": "Reports whether the value or its address implements any interface in the supplied list.",
+    "limits": "Native fixtures exhaust subsets of four interface types and 22 value types.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes the declarations directly on all 61,952 combinations of the finite type and flag catalog.",
+    "theorems": [
+      "GoLean.Encoding.Json.CastMetadata.implementsAny_empty"
+    ],
+    "check": "difftest/encoding/json/v2/cast-metadata/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/cast-metadata/testdata/cast_test.go",
+      "difftest/encoding/json/v2/cast-metadata/review/testdata/cast_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/cast-metadata/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/implementsAny.md"
+  },
+  "newAddressableValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/CastMetadata.lean",
+    "model_symbol": "GoLean.Encoding.Json.CastMetadata.newAddressableValue",
+    "claim": "Returns a zero value with the requested dynamic type, addressability and forced-address flag.",
+    "limits": "Nonnil reflect.Type inputs. Native observations check exact type, zero status and both flags. Allocation identity is outside scope.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes the declarations directly on all 61,952 combinations of the finite type and flag catalog.",
+    "theorems": [
+      "GoLean.Encoding.Json.CastMetadata.newAddressableValue_zero"
+    ],
+    "check": "difftest/encoding/json/v2/cast-metadata/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/cast-metadata/testdata/cast_test.go",
+      "difftest/encoding/json/v2/cast-metadata/review/testdata/cast_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/cast-metadata/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/newAddressableValue.md"
+  },
+  "getStrings": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/StringPool.lean",
+    "model_symbol": "GoLean.Encoding.Json.StringPool.getStrings",
+    "claim": "Returns a slice holder of the requested length, reusing sufficient backing and allocating zeroed storage when needed.",
+    "limits": "Nonnegative requested length, isolated sequential pool hits and misses. The native overlay checks holder and backing reuse, nilness, length, capacity, and both live and dormant values.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes both declarations directly and compares compiled Lean on 420 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.StringPool.getStrings_growth"
+    ],
+    "check": "difftest/encoding/json/v2/string-pool/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/string-pool/testdata/pool_test.go",
+      "difftest/encoding/json/v2/string-pool/review/testdata/pool_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/string-pool/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/getStrings.md"
+  },
+  "putStrings": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/StringPool.lean",
+    "model_symbol": "GoLean.Encoding.Json.StringPool.putStrings",
+    "claim": "Clears the live strings and returns the holder to the pool, discarding backing above capacity 1024.",
+    "limits": "Valid nonnil holder and sequential isolated pool. Native compares holder identity, the untouched backing of discarded slices, and preservation of retainable dormant values.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes both declarations directly and compares compiled Lean on 420 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.StringPool.putStrings_preservesDormant"
+    ],
+    "check": "difftest/encoding/json/v2/string-pool/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/string-pool/testdata/pool_test.go",
+      "difftest/encoding/json/v2/string-pool/review/testdata/pool_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/string-pool/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/putStrings.md"
+  },
+  "hash64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Intern.lean",
+    "model_symbol": "GoLean.Encoding.Json.Intern.hash64",
+    "claim": "Mixes two uint32 words with the pinned rotate and multiply sequence.",
+    "limits": "The 32-bit arithmetic is modulo 2^32. The optional avalanche stage is disabled in pinned Go.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes both declarations directly and compares compiled Lean on 336 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Intern.hash64_zero"
+    ],
+    "check": "difftest/encoding/json/v2/intern/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/intern/testdata/intern_test.go",
+      "difftest/encoding/json/v2/intern/review/testdata/intern_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/intern/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/hash64.md"
+  },
+  "makeString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Intern.lean",
+    "model_symbol": "GoLean.Encoding.Json.Intern.makeString",
+    "claim": "Converts bytes to the same string and uses the hash-selected intern slot when a cache exists and the length is within two through 256 bytes.",
+    "limits": "Native tests use a nil or empty cache and a single warm-up value, including exact hits, collision replacement and unchanged unrelated slots. They check returned bytes, input independence and cached-string identity.",
+    "configurations": "Pinned darwin/arm64 same-package Go overlay invokes both declarations directly and compares compiled Lean on 336 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.Intern.makeString_empty"
+    ],
+    "check": "difftest/encoding/json/v2/intern/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/intern/testdata/intern_test.go",
+      "difftest/encoding/json/v2/intern/review/testdata/intern_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/intern/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/makeString.md"
+  },
+  "visitPointer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/PointerTracking.lean",
+    "model_symbol": "GoLean.Encoding.Json.PointerTracking.visitPointer",
+    "claim": "Tracks the reflected type, pointer and slice-length tuple. A repeated key returns the exact cycle sentinel and preserves the map.",
+    "limits": "Valid reflected pointers, slices and maps. Native checks type aliases, nil values, shared storage with different capacities and lengths, and map nilness and size after each step.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package overlay compares all 10,976 combinations in the finite key catalog.",
+    "theorems": [
+      "GoLean.Encoding.Json.PointerTracking.visitPointer_seen"
+    ],
+    "check": "difftest/encoding/json/v2/pointer-tracking/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/pointer-tracking/testdata/pointer_test.go",
+      "difftest/encoding/json/v2/pointer-tracking/review/testdata/pointer_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/pointer-tracking/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/visitPointer.md"
+  },
+  "leavePointer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/PointerTracking.lean",
+    "model_symbol": "GoLean.Encoding.Json.PointerTracking.leavePointer",
+    "claim": "Deletes exactly the reflected key, preserving map nilness.",
+    "limits": "Valid reflected pointers, slices and maps. Native checks absent deletion and subsequent visits across matching and distinct tuple keys.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package overlay compares all 10,976 combinations in the finite key catalog.",
+    "theorems": [
+      "GoLean.Encoding.Json.PointerTracking.leavePointer_nil"
+    ],
+    "check": "difftest/encoding/json/v2/pointer-tracking/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/pointer-tracking/testdata/pointer_test.go",
+      "difftest/encoding/json/v2/pointer-tracking/review/testdata/pointer_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/pointer-tracking/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/leavePointer.md"
+  },
+  "WithMarshalers": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TypedOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.TypedOptions.withMarshalers",
+    "claim": "Wraps the same marshalers pointer in its dedicated option type.",
+    "limits": "Nonnil pointers with distinct function lists, empty holders and typed nil. Native compares dynamic option type and actual pointer identity.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package overlay compares all 800 combinations in the finite typed-option catalog.",
+    "theorems": [
+      "GoLean.Encoding.Json.TypedOptions.withMarshalers_nil"
+    ],
+    "check": "difftest/encoding/json/v2/typed-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/typed-options/testdata/options_test.go",
+      "difftest/encoding/json/v2/typed-options/review/testdata/options_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/typed-options/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/WithMarshalers.md"
+  },
+  "WithUnmarshalers": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TypedOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.TypedOptions.withUnmarshalers",
+    "claim": "Wraps the same unmarshalers pointer in its dedicated option type.",
+    "limits": "Nonnil pointers with distinct function lists, empty holders and typed nil. Native compares dynamic option type and actual pointer identity.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package overlay compares all 800 combinations in the finite typed-option catalog.",
+    "theorems": [
+      "GoLean.Encoding.Json.TypedOptions.withUnmarshalers_nil"
+    ],
+    "check": "difftest/encoding/json/v2/typed-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/typed-options/testdata/options_test.go",
+      "difftest/encoding/json/v2/typed-options/review/testdata/options_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/typed-options/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/WithUnmarshalers.md"
+  },
+  "marshalersOption.JSONOptions": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TypedOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.TypedOptions.marshalersJSONOptions",
+    "claim": "Implements the options marker without mutating its receiver.",
+    "limits": "Native direct call on nil, empty and populated receivers with marker-state snapshots.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package overlay compares all 800 combinations in the finite typed-option catalog.",
+    "theorems": [
+      "GoLean.Encoding.Json.TypedOptions.marshalersJSONOptions_noEffect"
+    ],
+    "check": "difftest/encoding/json/v2/typed-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/typed-options/testdata/options_test.go",
+      "difftest/encoding/json/v2/typed-options/review/testdata/options_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/typed-options/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/marshalersOption.JSONOptions.md"
+  },
+  "unmarshalersOption.JSONOptions": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TypedOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.TypedOptions.unmarshalersJSONOptions",
+    "claim": "Implements the options marker without mutating its receiver.",
+    "limits": "Native direct call on nil, empty and populated receivers with marker-state snapshots.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package overlay compares all 800 combinations in the finite typed-option catalog.",
+    "theorems": [
+      "GoLean.Encoding.Json.TypedOptions.unmarshalersJSONOptions_noEffect"
+    ],
+    "check": "difftest/encoding/json/v2/typed-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/typed-options/testdata/options_test.go",
+      "difftest/encoding/json/v2/typed-options/review/testdata/options_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/typed-options/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/unmarshalersOption.JSONOptions.md"
+  },
+  "init@options.go:274": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TypedOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.TypedOptions.initOptions",
+    "claim": "Installs lookup and join handlers for the two typed options. Lookup preserves identity and distinguishes absence from an explicit typed nil.",
+    "limits": "Native invokes both installed handlers for the two supported option types, including distinct prior values, both join orders and unrelated flag preservation. Other package initialization and unrecognized option types are outside scope.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package overlay compares all 800 combinations in the finite typed-option catalog.",
+    "theorems": [
+      "GoLean.Encoding.Json.TypedOptions.initOptions_typedNil"
+    ],
+    "check": "difftest/encoding/json/v2/typed-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/typed-options/testdata/options_test.go",
+      "difftest/encoding/json/v2/typed-options/review/testdata/options_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/typed-options/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/init@options.go:274.md"
+  },
+  "addressableValue.indirect": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Indirect.lean",
+    "model_symbol": "GoLean.Encoding.Json.Indirect.indirect",
+    "claim": "Dereferences pointers, allocating a nil settable pointer only when permitted. A successful dereference clears forced-address metadata.",
+    "limits": "Finite catalog of valid pointer and struct roots plus invalid reflect.Value. Native observes nilness, addressability, settability and pointer allocation. Reflection panics for unsupported inputs are outside projection.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package overlay compares all 280 combinations of the bounded reference and field-path catalog.",
+    "theorems": [
+      "GoLean.Encoding.Json.Indirect.indirect_nilCannotSet"
+    ],
+    "check": "difftest/encoding/json/v2/indirect/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/indirect/testdata/indirect_test.go",
+      "difftest/encoding/json/v2/indirect/review/testdata/indirect_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/indirect/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/addressableValue.indirect.md"
+  },
+  "addressableValue.fieldByIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/Indirect.lean",
+    "model_symbol": "GoLean.Encoding.Json.Indirect.fieldByIndex",
+    "claim": "Walks a field index path, dereferencing each intermediate value and preserving the forced-address flag between dereferences.",
+    "limits": "Valid exported field paths of length zero through two, with nil blocked or allocated pointers. The native overlay checks exact reflected value, intermediate allocations and setting the resulting field in original storage.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package overlay compares all 280 combinations of the bounded reference and field-path catalog.",
+    "theorems": [
+      "GoLean.Encoding.Json.Indirect.fieldByIndex_empty"
+    ],
+    "check": "difftest/encoding/json/v2/indirect/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/indirect/testdata/indirect_test.go",
+      "difftest/encoding/json/v2/indirect/review/testdata/indirect_test.go"
+    ],
+    "control": "difftest/encoding/json/v2/indirect/review/main.go",
+    "review": "coverage/packages/encoding/json/v2/addressableValue.fieldByIndex.md"
+  },
+  "durationArshaler.isNumeric": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/DurationNumeric.lean",
+    "model_symbol": "GoLean.Encoding.Json.durationIsNumeric",
+    "claim": "Returns false exactly for the units and ISO 8601 bases (0 and 8601).",
+    "limits": "Models the uint64 base field. Format initialization and duration serialization are outside scope.",
+    "configurations": "Direct same-package Go overlay on darwin/arm64 and compiled Lean against an exclusion-set oracle. Ten boundaries and 20,000 uint64 samples each from seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.durationIsNumeric_false_iff"
+    ],
+    "check": "difftest/encoding/json/v2/duration-is-numeric/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/duration-is-numeric/testdata/numeric_test.go"
+    ]
+  },
+  "timeArshaler.isNumeric": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TimeNumeric.lean",
+    "model_symbol": "GoLean.Encoding.Json.timeIsNumeric",
+    "claim": "Returns true exactly when the native int bits of the uint64 base are nonzero with the sign bit clear.",
+    "limits": "The driver projects the base to the native word width before passing it to Lean. The model proves the signed test for arbitrary word widths. Native Go replay is darwin/arm64.",
+    "configurations": "Direct same-package overlay and compiled Lean against a sign-bit oracle. Nine boundaries and 20,000 uint64 samples each from seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.timeIsNumeric_iff"
+    ],
+    "check": "difftest/encoding/json/v2/time-is-numeric/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/time-is-numeric/testdata/numeric_test.go"
+    ]
+  },
+  "timeArshaler.hasCustomFormat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TimeCustomFormat.lean",
+    "model_symbol": "GoLean.Encoding.Json.timeHasCustomFormat",
+    "claim": "Returns true exactly when the full uint64 base equals the maximum unsigned native word.",
+    "limits": "Models only the base sentinel test. The theorem covers arbitrary native widths and the Go comparison exercises the native 64-bit word width.",
+    "configurations": "Direct same-package overlay on darwin/arm64 and compiled Lean against a native-word sentinel oracle. Nine boundaries and 20,000 uint64 samples each at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.timeHasCustomFormat_iff"
+    ],
+    "check": "difftest/encoding/json/v2/time-has-custom-format/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/time-has-custom-format/testdata/custom_test.go"
+    ]
+  },
+  "durationArshaler.initFormat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/DurationInitFormat.lean",
+    "model_symbol": "GoLean.Encoding.Json.durationInitFormat",
+    "claim": "Recognizes exactly six format names and sets their respective bases. Rejected names return false and preserve the base.",
+    "limits": "Models only the result and base field. The same-package comparison also verifies that the duration field is preserved. Format strings are modeled as byte sequences.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean against the documented format-to-base mapping. 36 boundaries and 20,000 cases each at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.durationInitFormat_rejected"
+    ],
+    "check": "difftest/encoding/json/v2/duration-init-format/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/duration-init-format/testdata/format_test.go"
+    ]
+  },
+  "appendDurationBase10": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/DurationBase10.lean",
+    "model_symbol": "GoLean.Encoding.Json.appendDurationBase10",
+    "claim": "Appends the signed exact decimal duration divided by the scale, preserving prefix bytes and dropping redundant fractional zeros. Exact multiples have no fractional part.",
+    "limits": "All int64 durations and decimal scales 10^0 through 10^19 under the helper precondition. Models byte contents and summarizes decimal digit rendering. Slice capacity and allocation are outside scope.",
+    "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean against an exact rational decimal oracle. 780 boundaries and 20,000 cases each at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.appendDurationBase10_integral"
+    ],
+    "check": "difftest/encoding/json/v2/append-duration-base10/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/append-duration-base10/testdata/base10_test.go"
+    ]
+  },
+  "appendDurationISO8601": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/DurationISO8601.lean",
+    "model_symbol": "GoLean.Encoding.Json.appendDurationISO8601",
+    "claim": "Appends the restricted signed ISO 8601 spelling, using hours, minutes and decimal seconds, omitting zero components except for PT0S at zero.",
+    "limits": "Signed int64 duration and arbitrary byte prefix. Models output contents. Slice capacity and allocation are outside scope.",
+    "configurations": "Same-package Go overlay on darwin/arm64 and compiled Lean against a restricted grammar oracle. 78 boundaries and 20,000 cases each at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Json.appendDurationISO8601_zero",
+      "GoLean.Encoding.Json.appendDurationISO8601_negativeHour"
+    ],
+    "check": "difftest/encoding/json/v2/append-duration-iso8601/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/append-duration-iso8601/testdata/iso8601_test.go"
+    ]
+  }
+}

@@ -1,0 +1,1913 @@
+{
+  "Op.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IREnums.lean",
+    "model_symbol": "GoLean.Compiler.IREnums.opString",
+    "claim": "Returns the exact pinned compiler name, with decimal fallback for values outside the enum.",
+    "limits": "All uint8 values for the enum and name operations. Formatting uses a deterministic successful writer and Unicode scalar verbs. Slicing classification is restricted to its five valid operations per source.",
+    "configurations": "4,096 fixed cases covering all values and two flags across eight verbs, plus 60,000 seeded cases (17, 2718 and 65537). Pinned same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.IREnums.opString_invalid"
+    ],
+    "check": "difftest/cmd/compile/ir-enums/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/ir-enums/testdata/enums_test.go"
+    ],
+    "control": "difftest/cmd/compile/ir-enums/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Op.String.md"
+  },
+  "Op.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IREnums.lean",
+    "model_symbol": "GoLean.Compiler.IREnums.opGoString",
+    "claim": "Uses the pinned Go syntax spelling where available and otherwise returns the compiler name.",
+    "limits": "All uint8 values for the enum and name operations. Formatting uses a deterministic successful writer and Unicode scalar verbs. Slicing classification is restricted to its five valid operations per source.",
+    "configurations": "4,096 fixed cases covering all values and two flags across eight verbs, plus 60,000 seeded cases (17, 2718 and 65537). Pinned same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.IREnums.opGoString_add"
+    ],
+    "check": "difftest/cmd/compile/ir-enums/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/ir-enums/testdata/enums_test.go"
+    ],
+    "control": "difftest/cmd/compile/ir-enums/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Op.GoString.md"
+  },
+  "Op.Format": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IREnums.lean",
+    "model_symbol": "GoLean.Compiler.IREnums.opFormat",
+    "claim": "Writes Go syntax for v, debug spelling for +v, or the exact invalid-verb diagnostic.",
+    "limits": "All uint8 values for the enum and name operations. Formatting uses a deterministic successful writer and Unicode scalar verbs. Slicing classification is restricted to its five valid operations per source.",
+    "configurations": "4,096 fixed cases covering all values and two flags across eight verbs, plus 60,000 seeded cases (17, 2718 and 65537). Pinned same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.IREnums.opFormat_debug"
+    ],
+    "check": "difftest/cmd/compile/ir-enums/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/ir-enums/testdata/enums_test.go"
+    ],
+    "control": "difftest/cmd/compile/ir-enums/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Op.Format.md"
+  },
+  "Op.IsCmp": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IREnums.lean",
+    "model_symbol": "GoLean.Compiler.IREnums.opIsCmp",
+    "claim": "Identifies the six equality and ordering comparison operations.",
+    "limits": "All uint8 values for the enum and name operations. Formatting uses a deterministic successful writer and Unicode scalar verbs. Slicing classification is restricted to its five valid operations per source.",
+    "configurations": "4,096 fixed cases covering all values and two flags across eight verbs, plus 60,000 seeded cases (17, 2718 and 65537). Pinned same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.IREnums.opIsCmp_equality"
+    ],
+    "check": "difftest/cmd/compile/ir-enums/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/ir-enums/testdata/enums_test.go"
+    ],
+    "control": "difftest/cmd/compile/ir-enums/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Op.IsCmp.md"
+  },
+  "Op.IsSlice3": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IREnums.lean",
+    "model_symbol": "GoLean.Compiler.IREnums.opIsSlice3",
+    "claim": "Distinguishes three-index slicing from the other supported slicing operations.",
+    "limits": "All uint8 values for the enum and name operations. Formatting uses a deterministic successful writer and Unicode scalar verbs. Slicing classification is restricted to its five valid operations per source.",
+    "configurations": "Every legal operation covered in each of 16 fixed verb/flag profiles, with additional seeded visits.",
+    "theorems": [
+      "GoLean.Compiler.IREnums.opIsSlice3_cap"
+    ],
+    "check": "difftest/cmd/compile/ir-enums/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/ir-enums/testdata/enums_test.go"
+    ],
+    "control": "difftest/cmd/compile/ir-enums/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Op.IsSlice3.md"
+  },
+  "Class.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IREnums.lean",
+    "model_symbol": "GoLean.Compiler.IREnums.classString",
+    "claim": "Returns the exact pinned storage class name, with decimal fallback for unrecognized values.",
+    "limits": "All uint8 values for the enum and name operations. Formatting uses a deterministic successful writer and Unicode scalar verbs. Slicing classification is restricted to its five valid operations per source.",
+    "configurations": "4,096 fixed cases covering all values and two flags across eight verbs, plus 60,000 seeded cases (17, 2718 and 65537). Pinned same-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Compiler.IREnums.classString_invalid"
+    ],
+    "check": "difftest/cmd/compile/ir-enums/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/ir-enums/testdata/enums_test.go"
+    ],
+    "control": "difftest/cmd/compile/ir-enums/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Class.String.md"
+  },
+  "miniNode.Op": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRMiniNode.lean",
+    "model_symbol": "GoLean.Compiler.IRMiniNode.nodeOp",
+    "claim": "Returns the original operation identity.",
+    "limits": "Isolated nonnil initialized miniNode records with four ordinary operator and position representatives, 16-bit metadata, valid typecheck states 0\u20132 and opaque unrelated flag bits. No compiler transformations or invalid setter arguments are involved.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent arithmetic metadata oracle. 4,608 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.IRMiniNode.nodeOp_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/mininode/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/mininode/testdata/mininode_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/mininode/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniNode.Op.md"
+  },
+  "miniNode.Pos": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRMiniNode.lean",
+    "model_symbol": "GoLean.Compiler.IRMiniNode.nodePos",
+    "claim": "Returns the original source position identity.",
+    "limits": "Isolated nonnil initialized miniNode records with four ordinary operator and position representatives, 16-bit metadata, valid typecheck states 0\u20132 and opaque unrelated flag bits. No compiler transformations or invalid setter arguments are involved.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent arithmetic metadata oracle. 4,608 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.IRMiniNode.nodePos_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/mininode/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/mininode/testdata/mininode_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/mininode/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniNode.Pos.md"
+  },
+  "miniNode.SetPos": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRMiniNode.lean",
+    "model_symbol": "GoLean.Compiler.IRMiniNode.nodeSetPos",
+    "claim": "Replaces the encoded position and preserves the other metadata fields.",
+    "limits": "Isolated nonnil initialized miniNode records with four ordinary operator and position representatives, 16-bit metadata, valid typecheck states 0\u20132 and opaque unrelated flag bits. No compiler transformations or invalid setter arguments are involved.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent arithmetic metadata oracle. 4,608 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.IRMiniNode.nodeSetPos_roundtrip"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/mininode/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/mininode/testdata/mininode_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/mininode/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniNode.SetPos.md"
+  },
+  "miniNode.Esc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRMiniNode.lean",
+    "model_symbol": "GoLean.Compiler.IRMiniNode.nodeEsc",
+    "claim": "Returns the stored 16-bit metadata field.",
+    "limits": "Isolated nonnil initialized miniNode records with four ordinary operator and position representatives, 16-bit metadata, valid typecheck states 0\u20132 and opaque unrelated flag bits. No compiler transformations or invalid setter arguments are involved.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent arithmetic metadata oracle. 4,608 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.IRMiniNode.nodeEsc_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/mininode/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/mininode/testdata/mininode_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/mininode/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniNode.Esc.md"
+  },
+  "miniNode.SetEsc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRMiniNode.lean",
+    "model_symbol": "GoLean.Compiler.IRMiniNode.nodeSetEsc",
+    "claim": "Replaces the stored 16-bit metadata field and preserves all other fields.",
+    "limits": "Isolated nonnil initialized miniNode records with four ordinary operator and position representatives, 16-bit metadata, valid typecheck states 0\u20132 and opaque unrelated flag bits. No compiler transformations or invalid setter arguments are involved.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent arithmetic metadata oracle. 4,608 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.IRMiniNode.nodeSetEsc_roundtrip"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/mininode/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/mininode/testdata/mininode_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/mininode/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniNode.SetEsc.md"
+  },
+  "miniNode.Typecheck": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRMiniNode.lean",
+    "model_symbol": "GoLean.Compiler.IRMiniNode.nodeTypecheck",
+    "claim": "Returns the low two bits of the metadata flags on initialized nodes.",
+    "limits": "Isolated nonnil initialized miniNode records with four ordinary operator and position representatives, 16-bit metadata, valid typecheck states 0\u20132 and opaque unrelated flag bits. No compiler transformations or invalid setter arguments are involved.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent arithmetic metadata oracle. 4,608 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.IRMiniNode.nodeTypecheck_low"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/mininode/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/mininode/testdata/mininode_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/mininode/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniNode.Typecheck.md"
+  },
+  "miniNode.SetTypecheck": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRMiniNode.lean",
+    "model_symbol": "GoLean.Compiler.IRMiniNode.nodeSetTypecheck",
+    "claim": "Replaces the low two bits with a valid state and preserves the other bits and fields.",
+    "limits": "Isolated nonnil initialized miniNode records with four ordinary operator and position representatives, 16-bit metadata, valid typecheck states 0\u20132 and opaque unrelated flag bits. No compiler transformations or invalid setter arguments are involved.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent arithmetic metadata oracle. 4,608 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.IRMiniNode.nodeSetTypecheck_preserves"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/mininode/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/mininode/testdata/mininode_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/mininode/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniNode.SetTypecheck.md"
+  },
+  "miniNode.Walked": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRMiniNode.lean",
+    "model_symbol": "GoLean.Compiler.IRMiniNode.nodeWalked",
+    "claim": "Returns the packed walked flag.",
+    "limits": "Isolated nonnil initialized miniNode records with four ordinary operator and position representatives, 16-bit metadata, valid typecheck states 0\u20132 and opaque unrelated flag bits. No compiler transformations or invalid setter arguments are involved.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent arithmetic metadata oracle. 4,608 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.IRMiniNode.nodeWalked_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/mininode/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/mininode/testdata/mininode_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/mininode/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniNode.Walked.md"
+  },
+  "miniNode.SetWalked": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRMiniNode.lean",
+    "model_symbol": "GoLean.Compiler.IRMiniNode.nodeSetWalked",
+    "claim": "Sets or clears the walked flag and preserves the other bits and fields.",
+    "limits": "Isolated nonnil initialized miniNode records with four ordinary operator and position representatives, 16-bit metadata, valid typecheck states 0\u20132 and opaque unrelated flag bits. No compiler transformations or invalid setter arguments are involved.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent arithmetic metadata oracle. 4,608 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.IRMiniNode.nodeSetWalked_clears"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/mininode/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/mininode/testdata/mininode_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/mininode/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniNode.SetWalked.md"
+  },
+  "miniNode.Init": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRMiniNode.lean",
+    "model_symbol": "GoLean.Compiler.IRMiniNode.nodeInit",
+    "claim": "Returns an empty initialization list.",
+    "limits": "Isolated nonnil initialized miniNode records with four ordinary operator and position representatives, 16-bit metadata, valid typecheck states 0\u20132 and opaque unrelated flag bits. No compiler transformations or invalid setter arguments are involved. Native also checks the nonnil zero-capacity slice; Lean models list contents.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent arithmetic metadata oracle. 4,608 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.IRMiniNode.nodeInit_empty"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/mininode/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/mininode/testdata/mininode_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/mininode/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniNode.Init.md"
+  },
+  "miniNode.Type": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRMiniNode.lean",
+    "model_symbol": "GoLean.Compiler.IRMiniNode.nodeType",
+    "claim": "Returns a nil type pointer on the minimal node.",
+    "limits": "Isolated nonnil initialized miniNode records with four ordinary operator and position representatives, 16-bit metadata, valid typecheck states 0\u20132 and opaque unrelated flag bits. No compiler transformations or invalid setter arguments are involved.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent arithmetic metadata oracle. 4,608 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.IRMiniNode.nodeType_nil"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/mininode/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/mininode/testdata/mininode_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/mininode/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniNode.Type.md"
+  },
+  "miniNode.Sym": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRMiniNode.lean",
+    "model_symbol": "GoLean.Compiler.IRMiniNode.nodeSym",
+    "claim": "Returns a nil symbol pointer on the minimal node.",
+    "limits": "Isolated nonnil initialized miniNode records with four ordinary operator and position representatives, 16-bit metadata, valid typecheck states 0\u20132 and opaque unrelated flag bits. No compiler transformations or invalid setter arguments are involved.",
+    "configurations": "Pinned direct same-package Go and compiled Lean against an independent arithmetic metadata oracle. 4,608 fixed plus 60,000 sampled rows at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Compiler.IRMiniNode.nodeSym_nil"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/mininode/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/mininode/testdata/mininode_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/mininode/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniNode.Sym.md"
+  },
+  "BranchStmt.Sym": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRSymbols.lean",
+    "model_symbol": "GoLean.Compiler.IRSymbols.branchSymbol",
+    "claim": "Returns the stored branch label symbol, including nil for an absent label.",
+    "limits": "Ordinary nonnil nodes, present Name and Field where accessed, and nil or initialized symbol pointers. Lean represents pointer identity by tokens. Native checks separate same-spelling symbols and a shared function/name reference. Compilation and symbol resolution are outside scope.",
+    "configurations": "65,536 exhaustive assignments of four symbol identities across eight fields. Pinned same-package native Go, compiled Lean and an independent field projection oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRSymbols.branchSymbol_absent"
+    ],
+    "check": "difftest/cmd/compile/ir-symbols/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/ir-symbols/testdata/symbols_test.go",
+      "difftest/cmd/compile/ir-symbols/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/ir-symbols/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/BranchStmt.Sym.md"
+  },
+  "LabelStmt.Sym": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRSymbols.lean",
+    "model_symbol": "GoLean.Compiler.IRSymbols.labelSymbol",
+    "claim": "Returns the exact stored label symbol.",
+    "limits": "Ordinary nonnil nodes, present Name and Field where accessed, and nil or initialized symbol pointers. Lean represents pointer identity by tokens. Native checks separate same-spelling symbols and a shared function/name reference. Compilation and symbol resolution are outside scope.",
+    "configurations": "65,536 exhaustive assignments of four symbol identities across eight fields. Pinned same-package native Go, compiled Lean and an independent field projection oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRSymbols.labelSymbol_preserves"
+    ],
+    "check": "difftest/cmd/compile/ir-symbols/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/ir-symbols/testdata/symbols_test.go",
+      "difftest/cmd/compile/ir-symbols/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/ir-symbols/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/LabelStmt.Sym.md"
+  },
+  "Ident.Sym": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRSymbols.lean",
+    "model_symbol": "GoLean.Compiler.IRSymbols.identSymbol",
+    "claim": "Returns the exact stored identifier symbol.",
+    "limits": "Ordinary nonnil nodes, present Name and Field where accessed, and nil or initialized symbol pointers. Lean represents pointer identity by tokens. Native checks separate same-spelling symbols and a shared function/name reference. Compilation and symbol resolution are outside scope.",
+    "configurations": "65,536 exhaustive assignments of four symbol identities across eight fields. Pinned same-package native Go, compiled Lean and an independent field projection oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRSymbols.identSymbol_preserves"
+    ],
+    "check": "difftest/cmd/compile/ir-symbols/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/ir-symbols/testdata/symbols_test.go",
+      "difftest/cmd/compile/ir-symbols/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/ir-symbols/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Ident.Sym.md"
+  },
+  "Name.Sym": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRSymbols.lean",
+    "model_symbol": "GoLean.Compiler.IRSymbols.nameSymbol",
+    "claim": "Returns the exact current symbol stored on the name.",
+    "limits": "Ordinary nonnil nodes, present Name and Field where accessed, and nil or initialized symbol pointers. Lean represents pointer identity by tokens. Native checks separate same-spelling symbols and a shared function/name reference. Compilation and symbol resolution are outside scope.",
+    "configurations": "65,536 exhaustive assignments of four symbol identities across eight fields. Pinned same-package native Go, compiled Lean and an independent field projection oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRSymbols.nameSymbol_stored"
+    ],
+    "check": "difftest/cmd/compile/ir-symbols/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/ir-symbols/testdata/symbols_test.go",
+      "difftest/cmd/compile/ir-symbols/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/ir-symbols/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.Sym.md"
+  },
+  "Name.SetSym": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRSymbols.lean",
+    "model_symbol": "GoLean.Compiler.IRSymbols.setNameSymbol",
+    "claim": "Replaces the name symbol and preserves the modeled offset and storage class.",
+    "limits": "Ordinary nonnil nodes, present Name and Field where accessed, and nil or initialized symbol pointers. Lean represents pointer identity by tokens. Native checks separate same-spelling symbols and a shared function/name reference. Compilation and symbol resolution are outside scope.",
+    "configurations": "65,536 exhaustive assignments of four symbol identities across eight fields. Pinned same-package native Go, compiled Lean and an independent field projection oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRSymbols.setNameSymbol_only"
+    ],
+    "check": "difftest/cmd/compile/ir-symbols/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/ir-symbols/testdata/symbols_test.go",
+      "difftest/cmd/compile/ir-symbols/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/ir-symbols/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.SetSym.md"
+  },
+  "Func.Sym": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRSymbols.lean",
+    "model_symbol": "GoLean.Compiler.IRSymbols.funcSymbol",
+    "claim": "Returns the symbol through the current name reference, including after mutation of a shared name.",
+    "limits": "Ordinary nonnil nodes, present Name and Field where accessed, and nil or initialized symbol pointers. Lean represents pointer identity by tokens. Native checks separate same-spelling symbols and a shared function/name reference. Compilation and symbol resolution are outside scope.",
+    "configurations": "65,536 exhaustive assignments of four symbol identities across eight fields. Pinned same-package native Go, compiled Lean and an independent field projection oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRSymbols.funcSymbol_live"
+    ],
+    "check": "difftest/cmd/compile/ir-symbols/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/ir-symbols/testdata/symbols_test.go",
+      "difftest/cmd/compile/ir-symbols/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/ir-symbols/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.Sym.md"
+  },
+  "SelectorExpr.Sym": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRSymbols.lean",
+    "model_symbol": "GoLean.Compiler.IRSymbols.selectorSymbol",
+    "claim": "Returns the stored selector symbol independently of the selected field's symbol.",
+    "limits": "Ordinary nonnil nodes, present Name and Field where accessed, and nil or initialized symbol pointers. Lean represents pointer identity by tokens. Native checks separate same-spelling symbols and a shared function/name reference. Compilation and symbol resolution are outside scope.",
+    "configurations": "65,536 exhaustive assignments of four symbol identities across eight fields. Pinned same-package native Go, compiled Lean and an independent field projection oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRSymbols.selectorSymbol_precedence"
+    ],
+    "check": "difftest/cmd/compile/ir-symbols/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/ir-symbols/testdata/symbols_test.go",
+      "difftest/cmd/compile/ir-symbols/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/ir-symbols/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/SelectorExpr.Sym.md"
+  },
+  "StructKeyExpr.Sym": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRSymbols.lean",
+    "model_symbol": "GoLean.Compiler.IRSymbols.structKeySymbol",
+    "claim": "Returns the exact symbol of the stored struct field.",
+    "limits": "Ordinary nonnil nodes, present Name and Field where accessed, and nil or initialized symbol pointers. Lean represents pointer identity by tokens. Native checks separate same-spelling symbols and a shared function/name reference. Compilation and symbol resolution are outside scope.",
+    "configurations": "65,536 exhaustive assignments of four symbol identities across eight fields. Pinned same-package native Go, compiled Lean and an independent field projection oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRSymbols.structKeySymbol_field"
+    ],
+    "check": "difftest/cmd/compile/ir-symbols/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/ir-symbols/testdata/symbols_test.go",
+      "difftest/cmd/compile/ir-symbols/review/testdata/identity_test.go"
+    ],
+    "control": "difftest/cmd/compile/ir-symbols/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/StructKeyExpr.Sym.md"
+  },
+  "miniExpr.Init": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRMiniInit.lean",
+    "model_symbol": "GoLean.Compiler.IRMiniInit.exprInit",
+    "claim": "Reads the initializer slice header, preserving nilness, length, capacity and backing identity.",
+    "limits": "Valid nonnil receiver, exclusive access, and ordinary Nodes slice metadata. Element values and graph traversal are outside scope. Empty slices with zero capacity are distinguished only by nilness. Nonzero capacity fixtures have distinct backing arrays.",
+    "configurations": "Pinned Go same-package overlay and compiled Lean on darwin/arm64. 63,480 deterministic rows per declaration, covering nil, nonnil empty and all lengths through capacities 1 to 8, with 30 receiver operation tags.",
+    "theorems": [
+      "GoLean.Compiler.IRMiniInit.exprInit_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/mini-init/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/mini-init/testdata/init_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/mini-init/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniExpr.Init.md"
+  },
+  "miniExpr.PtrInit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRMiniInit.lean",
+    "model_symbol": "GoLean.Compiler.IRMiniInit.exprPtrInit",
+    "claim": "Returns the address of the receiver initializer field. Reading through that pointer observes the existing header, and writing through it replaces the same field without changing the receiver operation.",
+    "limits": "Valid nonnil receiver, exclusive access, and ordinary Nodes slice metadata. Element values and graph traversal are outside scope. Empty slices with zero capacity are distinguished only by nilness. Nonzero capacity fixtures have distinct backing arrays.",
+    "configurations": "Pinned Go same-package overlay and compiled Lean on darwin/arm64. 63,480 deterministic rows per declaration, covering nil, nonnil empty and all lengths through capacities 1 to 8, with 30 receiver operation tags.",
+    "theorems": [
+      "GoLean.Compiler.IRMiniInit.exprPtrInit_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/mini-init/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/mini-init/testdata/init_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/mini-init/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniExpr.PtrInit.md"
+  },
+  "miniExpr.SetInit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRMiniInit.lean",
+    "model_symbol": "GoLean.Compiler.IRMiniInit.exprSetInit",
+    "claim": "Replaces the initializer slice header with the supplied header, preserving the receiver operation.",
+    "limits": "Valid nonnil receiver, exclusive access, and ordinary Nodes slice metadata. Element values and graph traversal are outside scope. Empty slices with zero capacity are distinguished only by nilness. Nonzero capacity fixtures have distinct backing arrays.",
+    "configurations": "Pinned Go same-package overlay and compiled Lean on darwin/arm64. 63,480 deterministic rows per declaration, covering nil, nonnil empty and all lengths through capacities 1 to 8, with 30 receiver operation tags.",
+    "theorems": [
+      "GoLean.Compiler.IRMiniInit.exprSetInit_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/mini-init/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/mini-init/testdata/init_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/mini-init/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniExpr.SetInit.md"
+  },
+  "miniStmt.Init": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRMiniInit.lean",
+    "model_symbol": "GoLean.Compiler.IRMiniInit.stmtInit",
+    "claim": "Reads the initializer slice header, preserving nilness, length, capacity and backing identity.",
+    "limits": "Valid nonnil receiver, exclusive access, and ordinary Nodes slice metadata. Element values and graph traversal are outside scope. Empty slices with zero capacity are distinguished only by nilness. Nonzero capacity fixtures have distinct backing arrays.",
+    "configurations": "Pinned Go same-package overlay and compiled Lean on darwin/arm64. 63,480 deterministic rows per declaration, covering nil, nonnil empty and all lengths through capacities 1 to 8, with 30 receiver operation tags.",
+    "theorems": [
+      "GoLean.Compiler.IRMiniInit.stmtInit_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/mini-init/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/mini-init/testdata/init_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/mini-init/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniStmt.Init.md"
+  },
+  "miniStmt.PtrInit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRMiniInit.lean",
+    "model_symbol": "GoLean.Compiler.IRMiniInit.stmtPtrInit",
+    "claim": "Returns the address of the receiver initializer field. Reading through that pointer observes the existing header, and writing through it replaces the same field without changing the receiver operation.",
+    "limits": "Valid nonnil receiver, exclusive access, and ordinary Nodes slice metadata. Element values and graph traversal are outside scope. Empty slices with zero capacity are distinguished only by nilness. Nonzero capacity fixtures have distinct backing arrays.",
+    "configurations": "Pinned Go same-package overlay and compiled Lean on darwin/arm64. 63,480 deterministic rows per declaration, covering nil, nonnil empty and all lengths through capacities 1 to 8, with 30 receiver operation tags.",
+    "theorems": [
+      "GoLean.Compiler.IRMiniInit.stmtPtrInit_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/mini-init/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/mini-init/testdata/init_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/mini-init/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniStmt.PtrInit.md"
+  },
+  "miniStmt.SetInit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRMiniInit.lean",
+    "model_symbol": "GoLean.Compiler.IRMiniInit.stmtSetInit",
+    "claim": "Replaces the initializer slice header with the supplied header, preserving the receiver operation.",
+    "limits": "Valid nonnil receiver, exclusive access, and ordinary Nodes slice metadata. Element values and graph traversal are outside scope. Empty slices with zero capacity are distinguished only by nilness. Nonzero capacity fixtures have distinct backing arrays.",
+    "configurations": "Pinned Go same-package overlay and compiled Lean on darwin/arm64. 63,480 deterministic rows per declaration, covering nil, nonnil empty and all lengths through capacities 1 to 8, with 30 receiver operation tags.",
+    "theorems": [
+      "GoLean.Compiler.IRMiniInit.stmtSetInit_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/mini-init/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/mini-init/testdata/init_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/mini-init/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniStmt.SetInit.md"
+  },
+  "Func.Dupok": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRFuncFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRFuncFlags.readDupok",
+    "claim": "Reads bit 0 of the stored function metadata flags as a Boolean.",
+    "limits": "Valid nonnil receiver. Read-only metadata observations with no compiler passes or interpretation of downstream flag effects.",
+    "configurations": "Exhaustive 65,536 uint16 words per accessor via pinned same-package Go on darwin/arm64, compiled Lean, and numeric bit projection.",
+    "theorems": [
+      "GoLean.Compiler.IRFuncFlags.readDupok_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/func-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/func-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/func-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/func-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.Dupok.md"
+  },
+  "Func.Wrapper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRFuncFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRFuncFlags.readWrapper",
+    "claim": "Reads bit 1 of the stored function metadata flags as a Boolean.",
+    "limits": "Valid nonnil receiver. Read-only metadata observations with no compiler passes or interpretation of downstream flag effects.",
+    "configurations": "Exhaustive 65,536 uint16 words per accessor via pinned same-package Go on darwin/arm64, compiled Lean, and numeric bit projection.",
+    "theorems": [
+      "GoLean.Compiler.IRFuncFlags.readWrapper_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/func-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/func-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/func-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/func-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.Wrapper.md"
+  },
+  "Func.ABIWrapper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRFuncFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRFuncFlags.readABIWrapper",
+    "claim": "Reads bit 2 of the stored function metadata flags as a Boolean.",
+    "limits": "Valid nonnil receiver. Read-only metadata observations with no compiler passes or interpretation of downstream flag effects.",
+    "configurations": "Exhaustive 65,536 uint16 words per accessor via pinned same-package Go on darwin/arm64, compiled Lean, and numeric bit projection.",
+    "theorems": [
+      "GoLean.Compiler.IRFuncFlags.readABIWrapper_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/func-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/func-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/func-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/func-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.ABIWrapper.md"
+  },
+  "Func.Needctxt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRFuncFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRFuncFlags.readNeedctxt",
+    "claim": "Reads bit 3 of the stored function metadata flags as a Boolean.",
+    "limits": "Valid nonnil receiver. Read-only metadata observations with no compiler passes or interpretation of downstream flag effects.",
+    "configurations": "Exhaustive 65,536 uint16 words per accessor via pinned same-package Go on darwin/arm64, compiled Lean, and numeric bit projection.",
+    "theorems": [
+      "GoLean.Compiler.IRFuncFlags.readNeedctxt_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/func-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/func-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/func-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/func-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.Needctxt.md"
+  },
+  "Func.HasDefer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRFuncFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRFuncFlags.readHasDefer",
+    "claim": "Reads bit 4 of the stored function metadata flags as a Boolean.",
+    "limits": "Valid nonnil receiver. Read-only metadata observations with no compiler passes or interpretation of downstream flag effects.",
+    "configurations": "Exhaustive 65,536 uint16 words per accessor via pinned same-package Go on darwin/arm64, compiled Lean, and numeric bit projection.",
+    "theorems": [
+      "GoLean.Compiler.IRFuncFlags.readHasDefer_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/func-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/func-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/func-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/func-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.HasDefer.md"
+  },
+  "Func.InlinabilityChecked": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRFuncFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRFuncFlags.readInlinabilityChecked",
+    "claim": "Reads bit 6 of the stored function metadata flags as a Boolean.",
+    "limits": "Valid nonnil receiver. Read-only metadata observations with no compiler passes or interpretation of downstream flag effects.",
+    "configurations": "Exhaustive 65,536 uint16 words per accessor via pinned same-package Go on darwin/arm64, compiled Lean, and numeric bit projection.",
+    "theorems": [
+      "GoLean.Compiler.IRFuncFlags.readInlinabilityChecked_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/func-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/func-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/func-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/func-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.InlinabilityChecked.md"
+  },
+  "Func.NeverReturns": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRFuncFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRFuncFlags.readNeverReturns",
+    "claim": "Reads bit 7 of the stored function metadata flags as a Boolean.",
+    "limits": "Valid nonnil receiver. Read-only metadata observations with no compiler passes or interpretation of downstream flag effects.",
+    "configurations": "Exhaustive 65,536 uint16 words per accessor via pinned same-package Go on darwin/arm64, compiled Lean, and numeric bit projection.",
+    "theorems": [
+      "GoLean.Compiler.IRFuncFlags.readNeverReturns_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/func-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/func-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/func-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/func-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.NeverReturns.md"
+  },
+  "Func.OpenCodedDeferDisallowed": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRFuncFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRFuncFlags.readOpenCodedDeferDisallowed",
+    "claim": "Reads bit 8 of the stored function metadata flags as a Boolean.",
+    "limits": "Valid nonnil receiver. Read-only metadata observations with no compiler passes or interpretation of downstream flag effects.",
+    "configurations": "Exhaustive 65,536 uint16 words per accessor via pinned same-package Go on darwin/arm64, compiled Lean, and numeric bit projection.",
+    "theorems": [
+      "GoLean.Compiler.IRFuncFlags.readOpenCodedDeferDisallowed_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/func-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/func-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/func-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/func-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.OpenCodedDeferDisallowed.md"
+  },
+  "Func.ClosureResultsLost": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRFuncFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRFuncFlags.readClosureResultsLost",
+    "claim": "Reads bit 9 of the stored function metadata flags as a Boolean.",
+    "limits": "Valid nonnil receiver. Read-only metadata observations with no compiler passes or interpretation of downstream flag effects.",
+    "configurations": "Exhaustive 65,536 uint16 words per accessor via pinned same-package Go on darwin/arm64, compiled Lean, and numeric bit projection.",
+    "theorems": [
+      "GoLean.Compiler.IRFuncFlags.readClosureResultsLost_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/func-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/func-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/func-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/func-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.ClosureResultsLost.md"
+  },
+  "Func.IsPackageInit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRFuncFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRFuncFlags.readIsPackageInit",
+    "claim": "Reads bit 10 of the stored function metadata flags as a Boolean.",
+    "limits": "Valid nonnil receiver. Read-only metadata observations with no compiler passes or interpretation of downstream flag effects.",
+    "configurations": "Exhaustive 65,536 uint16 words per accessor via pinned same-package Go on darwin/arm64, compiled Lean, and numeric bit projection.",
+    "theorems": [
+      "GoLean.Compiler.IRFuncFlags.readIsPackageInit_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/func-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/func-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/func-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/func-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.IsPackageInit.md"
+  },
+  "Name.Name": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFields.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFields.nameIdentity",
+    "claim": "Returns the receiver pointer itself, including a nil receiver.",
+    "limits": "Nil and nonnil receiver pointers represented by identity tokens. Native includes two distinct same-valued Name receivers.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct field projection. 147 fixed boundary rows plus 65,536 rows exercising every uint16 pragma and uint8 operation value, with offsets sampled using seeds 17, 2718, 65537 and 104729.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFields.nameIdentity_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-fields/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-fields/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.Name.md"
+  },
+  "Name.SubOp": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFields.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFields.subOp",
+    "claim": "Returns the stored builtin operation byte.",
+    "limits": "Nonnil Name with OTYPE node operation. Raw stored metadata only. Native checks unchanged node operation. Effects of consuming these values elsewhere in the compiler are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct field projection. 147 fixed boundary rows plus 65,536 rows exercising every uint16 pragma and uint8 operation value, with offsets sampled using seeds 17, 2718, 65537 and 104729.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFields.subOp_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-fields/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-fields/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.SubOp.md"
+  },
+  "Name.SetSubOp": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFields.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFields.setSubOp",
+    "claim": "Replaces the builtin operation byte and preserves the offset and pragma.",
+    "limits": "Nonnil Name with OTYPE node operation. Raw stored metadata only. Native checks unchanged node operation. Effects of consuming these values elsewhere in the compiler are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct field projection. 147 fixed boundary rows plus 65,536 rows exercising every uint16 pragma and uint8 operation value, with offsets sampled using seeds 17, 2718, 65537 and 104729.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFields.setSubOp_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-fields/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-fields/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.SetSubOp.md"
+  },
+  "Name.FrameOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFields.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFields.frameOffset",
+    "claim": "Returns the stored signed frame offset.",
+    "limits": "Nonnil Name with OTYPE node operation. Raw stored metadata only. Native checks unchanged node operation. Effects of consuming these values elsewhere in the compiler are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct field projection. 147 fixed boundary rows plus 65,536 rows exercising every uint16 pragma and uint8 operation value, with offsets sampled using seeds 17, 2718, 65537 and 104729.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFields.frameOffset_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-fields/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-fields/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.FrameOffset.md"
+  },
+  "Name.SetFrameOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFields.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFields.setFrameOffset",
+    "claim": "Replaces the signed frame offset and preserves the builtin operation and pragma.",
+    "limits": "Nonnil Name with OTYPE node operation. Raw stored metadata only. Native checks unchanged node operation. Effects of consuming these values elsewhere in the compiler are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct field projection. 147 fixed boundary rows plus 65,536 rows exercising every uint16 pragma and uint8 operation value, with offsets sampled using seeds 17, 2718, 65537 and 104729.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFields.setFrameOffset_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-fields/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-fields/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.SetFrameOffset.md"
+  },
+  "Name.Pragma": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFields.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFields.pragma",
+    "claim": "Returns the stored raw pragma word.",
+    "limits": "Nonnil Name with OTYPE node operation. Raw stored metadata only. Native checks unchanged node operation. Effects of consuming these values elsewhere in the compiler are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct field projection. 147 fixed boundary rows plus 65,536 rows exercising every uint16 pragma and uint8 operation value, with offsets sampled using seeds 17, 2718, 65537 and 104729.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFields.pragma_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-fields/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-fields/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.Pragma.md"
+  },
+  "Name.SetPragma": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFields.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFields.setPragma",
+    "claim": "Replaces the raw pragma word and preserves the builtin operation and frame offset.",
+    "limits": "Nonnil Name with OTYPE node operation. Raw stored metadata only. Native checks unchanged node operation. Effects of consuming these values elsewhere in the compiler are outside scope.",
+    "configurations": "Pinned same-package Go on darwin/arm64, compiled Lean and direct field projection. 147 fixed boundary rows plus 65,536 rows exercising every uint16 pragma and uint8 operation value, with offsets sampled using seeds 17, 2718, 65537 and 104729.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFields.setPragma_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-fields/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-fields/testdata/fields_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-fields/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.SetPragma.md"
+  },
+  "Name.AutoTemp": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFlags.readAutoTemp",
+    "claim": "Reads bit 3 of stored Name metadata.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word, with native checks on operation and frame-offset preservation. Downstream compiler effects outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFlags.readAutoTemp_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.AutoTemp.md"
+  },
+  "Name.SetAutoTemp": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFlags.writeAutoTemp",
+    "claim": "Sets or clears bit 3 of stored Name metadata and preserves every other bit.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word, with native checks on operation and frame-offset preservation. Downstream compiler effects outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFlags.writeAutoTemp_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.SetAutoTemp.md"
+  },
+  "Name.Used": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFlags.readUsed",
+    "claim": "Reads bit 4 of stored Name metadata.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word, with native checks on operation and frame-offset preservation. Downstream compiler effects outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFlags.readUsed_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.Used.md"
+  },
+  "Name.SetUsed": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFlags.writeUsed",
+    "claim": "Sets or clears bit 4 of stored Name metadata and preserves every other bit.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word, with native checks on operation and frame-offset preservation. Downstream compiler effects outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFlags.writeUsed_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.SetUsed.md"
+  },
+  "Name.IsClosureVar": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFlags.readIsClosureVar",
+    "claim": "Reads bit 5 of stored Name metadata.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word, with native checks on operation and frame-offset preservation. Downstream compiler effects outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFlags.readIsClosureVar_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.IsClosureVar.md"
+  },
+  "Name.SetIsClosureVar": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFlags.writeIsClosureVar",
+    "claim": "Sets or clears bit 5 of stored Name metadata and preserves every other bit.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word, with native checks on operation and frame-offset preservation. Downstream compiler effects outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFlags.writeIsClosureVar_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.SetIsClosureVar.md"
+  },
+  "Name.Addrtaken": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFlags.readAddrtaken",
+    "claim": "Reads bit 8 of stored Name metadata.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word, with native checks on operation and frame-offset preservation. Downstream compiler effects outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFlags.readAddrtaken_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.Addrtaken.md"
+  },
+  "Name.SetAddrtaken": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFlags.writeAddrtaken",
+    "claim": "Sets or clears bit 8 of stored Name metadata and preserves every other bit.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word, with native checks on operation and frame-offset preservation. Downstream compiler effects outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFlags.writeAddrtaken_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.SetAddrtaken.md"
+  },
+  "Name.InlFormal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFlags.readInlFormal",
+    "claim": "Reads bit 9 of stored Name metadata.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word, with native checks on operation and frame-offset preservation. Downstream compiler effects outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFlags.readInlFormal_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.InlFormal.md"
+  },
+  "Name.SetInlFormal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFlags.writeInlFormal",
+    "claim": "Sets or clears bit 9 of stored Name metadata and preserves every other bit.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word, with native checks on operation and frame-offset preservation. Downstream compiler effects outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFlags.writeInlFormal_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.SetInlFormal.md"
+  },
+  "Name.InlLocal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFlags.readInlLocal",
+    "claim": "Reads bit 10 of stored Name metadata.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word, with native checks on operation and frame-offset preservation. Downstream compiler effects outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFlags.readInlLocal_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.InlLocal.md"
+  },
+  "Name.SetInlLocal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFlags.writeInlLocal",
+    "claim": "Sets or clears bit 10 of stored Name metadata and preserves every other bit.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word, with native checks on operation and frame-offset preservation. Downstream compiler effects outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFlags.writeInlLocal_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.SetInlLocal.md"
+  },
+  "Name.CoverageAuxVar": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFlags.readCoverageAuxVar",
+    "claim": "Reads bit 13 of stored Name metadata.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word, with native checks on operation and frame-offset preservation. Downstream compiler effects outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFlags.readCoverageAuxVar_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.CoverageAuxVar.md"
+  },
+  "Name.SetCoverageAuxVar": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFlags.writeCoverageAuxVar",
+    "claim": "Sets or clears bit 13 of stored Name metadata and preserves every other bit.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word, with native checks on operation and frame-offset preservation. Downstream compiler effects outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFlags.writeCoverageAuxVar_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.SetCoverageAuxVar.md"
+  },
+  "Name.NonMergeable": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFlags.readNonMergeable",
+    "claim": "Reads bit 15 of stored Name metadata.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word, with native checks on operation and frame-offset preservation. Downstream compiler effects outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFlags.readNonMergeable_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.NonMergeable.md"
+  },
+  "Name.SetNonMergeable": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameFlags.writeNonMergeable",
+    "claim": "Sets or clears bit 15 of stored Name metadata and preserves every other bit.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word, with native checks on operation and frame-offset preservation. Downstream compiler effects outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameFlags.writeNonMergeable_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.SetNonMergeable.md"
+  },
+  "Name.Readonly": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameAuxFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameAuxFlags.readReadonly",
+    "claim": "Reads bit 0 of stored Name metadata.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word with native checks on operation and frame-offset preservation. Compilation and downstream flag interpretation are outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameAuxFlags.readReadonly_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-aux-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-aux-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-aux-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-aux-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.Readonly.md"
+  },
+  "Name.setReadonly": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameAuxFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameAuxFlags.writeReadonly",
+    "claim": "Sets or clears bit 0 of stored Name metadata and preserves every other bit.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word with native checks on operation and frame-offset preservation. Compilation and downstream flag interpretation are outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameAuxFlags.writeReadonly_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-aux-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-aux-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-aux-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-aux-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.setReadonly.md"
+  },
+  "Name.Needzero": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameAuxFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameAuxFlags.readNeedzero",
+    "claim": "Reads bit 2 of stored Name metadata.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word with native checks on operation and frame-offset preservation. Compilation and downstream flag interpretation are outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameAuxFlags.readNeedzero_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-aux-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-aux-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-aux-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-aux-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.Needzero.md"
+  },
+  "Name.SetNeedzero": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameAuxFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameAuxFlags.writeNeedzero",
+    "claim": "Sets or clears bit 2 of stored Name metadata and preserves every other bit.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word with native checks on operation and frame-offset preservation. Compilation and downstream flag interpretation are outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameAuxFlags.writeNeedzero_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-aux-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-aux-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-aux-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-aux-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.SetNeedzero.md"
+  },
+  "Name.IsOutputParamHeapAddr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameAuxFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameAuxFlags.readIsOutputParamHeapAddr",
+    "claim": "Reads bit 6 of stored Name metadata.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word with native checks on operation and frame-offset preservation. Compilation and downstream flag interpretation are outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameAuxFlags.readIsOutputParamHeapAddr_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-aux-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-aux-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-aux-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-aux-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.IsOutputParamHeapAddr.md"
+  },
+  "Name.SetIsOutputParamHeapAddr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameAuxFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameAuxFlags.writeIsOutputParamHeapAddr",
+    "claim": "Sets or clears bit 6 of stored Name metadata and preserves every other bit.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word with native checks on operation and frame-offset preservation. Compilation and downstream flag interpretation are outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameAuxFlags.writeIsOutputParamHeapAddr_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-aux-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-aux-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-aux-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-aux-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.SetIsOutputParamHeapAddr.md"
+  },
+  "Name.IsOutputParamInRegisters": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameAuxFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameAuxFlags.readIsOutputParamInRegisters",
+    "claim": "Reads bit 7 of stored Name metadata.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word with native checks on operation and frame-offset preservation. Compilation and downstream flag interpretation are outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameAuxFlags.readIsOutputParamInRegisters_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-aux-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-aux-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-aux-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-aux-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.IsOutputParamInRegisters.md"
+  },
+  "Name.SetIsOutputParamInRegisters": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameAuxFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameAuxFlags.writeIsOutputParamInRegisters",
+    "claim": "Sets or clears bit 7 of stored Name metadata and preserves every other bit.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word with native checks on operation and frame-offset preservation. Compilation and downstream flag interpretation are outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameAuxFlags.writeIsOutputParamInRegisters_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-aux-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-aux-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-aux-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-aux-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.SetIsOutputParamInRegisters.md"
+  },
+  "Name.OpenDeferSlot": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameAuxFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameAuxFlags.readOpenDeferSlot",
+    "claim": "Reads bit 11 of stored Name metadata.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word with native checks on operation and frame-offset preservation. Compilation and downstream flag interpretation are outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameAuxFlags.readOpenDeferSlot_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-aux-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-aux-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-aux-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-aux-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.OpenDeferSlot.md"
+  },
+  "Name.SetOpenDeferSlot": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameAuxFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameAuxFlags.writeOpenDeferSlot",
+    "claim": "Sets or clears bit 11 of stored Name metadata and preserves every other bit.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word with native checks on operation and frame-offset preservation. Compilation and downstream flag interpretation are outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameAuxFlags.writeOpenDeferSlot_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-aux-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-aux-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-aux-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-aux-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.SetOpenDeferSlot.md"
+  },
+  "Name.Libfuzzer8BitCounter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameAuxFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameAuxFlags.readLibfuzzer8BitCounter",
+    "claim": "Reads bit 12 of stored Name metadata.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word with native checks on operation and frame-offset preservation. Compilation and downstream flag interpretation are outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameAuxFlags.readLibfuzzer8BitCounter_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-aux-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-aux-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-aux-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-aux-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.Libfuzzer8BitCounter.md"
+  },
+  "Name.SetLibfuzzer8BitCounter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameAuxFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameAuxFlags.writeLibfuzzer8BitCounter",
+    "claim": "Sets or clears bit 12 of stored Name metadata and preserves every other bit.",
+    "limits": "Nonnil Name with ONAME operation. Models the stored flag word with native checks on operation and frame-offset preservation. Compilation and downstream flag interpretation are outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameAuxFlags.writeLibfuzzer8BitCounter_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-aux-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-aux-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-aux-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-aux-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.SetLibfuzzer8BitCounter.md"
+  },
+  "Name.Alias": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameAuxFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameAuxFlags.readAlias",
+    "claim": "Reads bit 14 of stored Name metadata.",
+    "limits": "Nonnil Name with OTYPE operation. Models the stored flag word with native checks on operation and frame-offset preservation. Compilation and downstream flag interpretation are outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameAuxFlags.readAlias_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-aux-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-aux-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-aux-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-aux-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.Alias.md"
+  },
+  "Name.SetAlias": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRNameAuxFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRNameAuxFlags.writeAlias",
+    "claim": "Sets or clears bit 14 of stored Name metadata and preserves every other bit.",
+    "limits": "Nonnil Name with OTYPE operation. Models the stored flag word with native checks on operation and frame-offset preservation. Compilation and downstream flag interpretation are outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic bit replacement oracle. Reads exercise 65,536 distinct words twice.",
+    "theorems": [
+      "GoLean.Compiler.IRNameAuxFlags.writeAlias_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/name-aux-flags/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/name-aux-flags/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/name-aux-flags/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/name-aux-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Name.SetAlias.md"
+  },
+  "Func.SetDupok": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRFuncFlagSetters.lean",
+    "model_symbol": "GoLean.Compiler.IRFuncFlagSetters.setDupok",
+    "claim": "Sets or clears bit 0 of stored Func metadata and preserves every other bit.",
+    "limits": "Nonnil Func receiver. Stored metadata only, with the native fixture also checking that the node operation is preserved. Downstream compiler behavior is outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic replacement oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRFuncFlagSetters.setDupok_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/func-flag-setters/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/func-flag-setters/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/func-flag-setters/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/func-flag-setters/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.SetDupok.md"
+  },
+  "Func.SetWrapper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRFuncFlagSetters.lean",
+    "model_symbol": "GoLean.Compiler.IRFuncFlagSetters.setWrapper",
+    "claim": "Sets or clears bit 1 of stored Func metadata and preserves every other bit.",
+    "limits": "Nonnil Func receiver. Stored metadata only, with the native fixture also checking that the node operation is preserved. Downstream compiler behavior is outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic replacement oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRFuncFlagSetters.setWrapper_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/func-flag-setters/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/func-flag-setters/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/func-flag-setters/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/func-flag-setters/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.SetWrapper.md"
+  },
+  "Func.SetABIWrapper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRFuncFlagSetters.lean",
+    "model_symbol": "GoLean.Compiler.IRFuncFlagSetters.setABIWrapper",
+    "claim": "Sets or clears bit 2 of stored Func metadata and preserves every other bit.",
+    "limits": "Nonnil Func receiver. Stored metadata only, with the native fixture also checking that the node operation is preserved. Downstream compiler behavior is outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic replacement oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRFuncFlagSetters.setABIWrapper_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/func-flag-setters/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/func-flag-setters/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/func-flag-setters/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/func-flag-setters/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.SetABIWrapper.md"
+  },
+  "Func.SetNeedctxt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRFuncFlagSetters.lean",
+    "model_symbol": "GoLean.Compiler.IRFuncFlagSetters.setNeedctxt",
+    "claim": "Sets or clears bit 3 of stored Func metadata and preserves every other bit.",
+    "limits": "Nonnil Func receiver. Stored metadata only, with the native fixture also checking that the node operation is preserved. Downstream compiler behavior is outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic replacement oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRFuncFlagSetters.setNeedctxt_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/func-flag-setters/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/func-flag-setters/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/func-flag-setters/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/func-flag-setters/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.SetNeedctxt.md"
+  },
+  "Func.SetHasDefer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRFuncFlagSetters.lean",
+    "model_symbol": "GoLean.Compiler.IRFuncFlagSetters.setHasDefer",
+    "claim": "Sets or clears bit 4 of stored Func metadata and preserves every other bit.",
+    "limits": "Nonnil Func receiver. Stored metadata only, with the native fixture also checking that the node operation is preserved. Downstream compiler behavior is outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic replacement oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRFuncFlagSetters.setHasDefer_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/func-flag-setters/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/func-flag-setters/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/func-flag-setters/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/func-flag-setters/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.SetHasDefer.md"
+  },
+  "Func.SetInlinabilityChecked": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRFuncFlagSetters.lean",
+    "model_symbol": "GoLean.Compiler.IRFuncFlagSetters.setInlinabilityChecked",
+    "claim": "Sets or clears bit 6 of stored Func metadata and preserves every other bit.",
+    "limits": "Nonnil Func receiver. Stored metadata only, with the native fixture also checking that the node operation is preserved. Downstream compiler behavior is outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic replacement oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRFuncFlagSetters.setInlinabilityChecked_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/func-flag-setters/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/func-flag-setters/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/func-flag-setters/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/func-flag-setters/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.SetInlinabilityChecked.md"
+  },
+  "Func.SetNeverReturns": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRFuncFlagSetters.lean",
+    "model_symbol": "GoLean.Compiler.IRFuncFlagSetters.setNeverReturns",
+    "claim": "Sets or clears bit 7 of stored Func metadata and preserves every other bit.",
+    "limits": "Nonnil Func receiver. Stored metadata only, with the native fixture also checking that the node operation is preserved. Downstream compiler behavior is outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic replacement oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRFuncFlagSetters.setNeverReturns_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/func-flag-setters/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/func-flag-setters/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/func-flag-setters/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/func-flag-setters/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.SetNeverReturns.md"
+  },
+  "Func.SetOpenCodedDeferDisallowed": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRFuncFlagSetters.lean",
+    "model_symbol": "GoLean.Compiler.IRFuncFlagSetters.setOpenCodedDeferDisallowed",
+    "claim": "Sets or clears bit 8 of stored Func metadata and preserves every other bit.",
+    "limits": "Nonnil Func receiver. Stored metadata only, with the native fixture also checking that the node operation is preserved. Downstream compiler behavior is outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic replacement oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRFuncFlagSetters.setOpenCodedDeferDisallowed_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/func-flag-setters/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/func-flag-setters/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/func-flag-setters/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/func-flag-setters/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.SetOpenCodedDeferDisallowed.md"
+  },
+  "Func.SetClosureResultsLost": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRFuncFlagSetters.lean",
+    "model_symbol": "GoLean.Compiler.IRFuncFlagSetters.setClosureResultsLost",
+    "claim": "Sets or clears bit 9 of stored Func metadata and preserves every other bit.",
+    "limits": "Nonnil Func receiver. Stored metadata only, with the native fixture also checking that the node operation is preserved. Downstream compiler behavior is outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic replacement oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRFuncFlagSetters.setClosureResultsLost_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/func-flag-setters/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/func-flag-setters/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/func-flag-setters/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/func-flag-setters/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.SetClosureResultsLost.md"
+  },
+  "Func.SetIsPackageInit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRFuncFlagSetters.lean",
+    "model_symbol": "GoLean.Compiler.IRFuncFlagSetters.setIsPackageInit",
+    "claim": "Sets or clears bit 10 of stored Func metadata and preserves every other bit.",
+    "limits": "Nonnil Func receiver. Stored metadata only, with the native fixture also checking that the node operation is preserved. Downstream compiler behavior is outside scope.",
+    "configurations": "Exhaustive 131,072 combinations of uint16 words and Boolean replacement via pinned same-package Go on darwin/arm64, compiled Lean and an arithmetic replacement oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRFuncFlagSetters.setIsPackageInit_mask"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/func-flag-setters/check.go",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/func-flag-setters/testdata/flags_test.go",
+      "difftest/cmd/compile/internal/ir/func-flag-setters/review/testdata/flags_test.go"
+    ],
+    "control": "difftest/cmd/compile/internal/ir/func-flag-setters/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/Func.SetIsPackageInit.md"
+  },
+  "AddrExpr.Implicit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRExprFlags.exprFlag",
+    "claim": "Reports whether bit 3 of the expression flags is set, preserving the flag byte.",
+    "limits": "Exhausts all 256 flag bytes. Non-nil receivers and sequential access. The complete flag byte is observed, including bits unrelated to the selected flag. Other receiver fields are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the named method in a same-package overlay. Compiled Lean and Go are checked against a positional arithmetic oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRExprFlags.exprFlag_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/expr-flags/check.go",
+    "control": "difftest/cmd/compile/internal/ir/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/AddrExpr.Implicit.md",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/expr-flags/testdata/flags_test.go"
+    ]
+  },
+  "AddrExpr.SetImplicit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRExprFlags.setExprFlag",
+    "claim": "Assigns bit 3 of the expression flags to the supplied value, preserving every other bit.",
+    "limits": "Exhausts 512 flag-byte and Boolean pairs. Non-nil receivers and sequential access. The complete flag byte is observed, including bits unrelated to the selected flag. Other receiver fields are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the named method in a same-package overlay. Compiled Lean and Go are checked against a positional arithmetic oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRExprFlags.setExprFlag_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/expr-flags/check.go",
+    "control": "difftest/cmd/compile/internal/ir/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/AddrExpr.SetImplicit.md",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/expr-flags/testdata/flags_test.go"
+    ]
+  },
+  "CompLitExpr.Implicit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRExprFlags.exprFlag",
+    "claim": "Reports whether bit 3 of the expression flags is set, preserving the flag byte.",
+    "limits": "Exhausts all 256 flag bytes. Non-nil receivers and sequential access. The complete flag byte is observed, including bits unrelated to the selected flag. Other receiver fields are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the named method in a same-package overlay. Compiled Lean and Go are checked against a positional arithmetic oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRExprFlags.exprFlag_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/expr-flags/check.go",
+    "control": "difftest/cmd/compile/internal/ir/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/CompLitExpr.Implicit.md",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/expr-flags/testdata/flags_test.go"
+    ]
+  },
+  "CompLitExpr.SetImplicit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRExprFlags.setExprFlag",
+    "claim": "Assigns bit 3 of the expression flags to the supplied value, preserving every other bit.",
+    "limits": "Exhausts 512 flag-byte and Boolean pairs. Non-nil receivers and sequential access. The complete flag byte is observed, including bits unrelated to the selected flag. Other receiver fields are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the named method in a same-package overlay. Compiled Lean and Go are checked against a positional arithmetic oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRExprFlags.setExprFlag_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/expr-flags/check.go",
+    "control": "difftest/cmd/compile/internal/ir/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/CompLitExpr.SetImplicit.md",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/expr-flags/testdata/flags_test.go"
+    ]
+  },
+  "ConvExpr.Implicit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRExprFlags.exprFlag",
+    "claim": "Reports whether bit 3 of the expression flags is set, preserving the flag byte.",
+    "limits": "Exhausts all 256 flag bytes. Non-nil receivers and sequential access. The complete flag byte is observed, including bits unrelated to the selected flag. Other receiver fields are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the named method in a same-package overlay. Compiled Lean and Go are checked against a positional arithmetic oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRExprFlags.exprFlag_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/expr-flags/check.go",
+    "control": "difftest/cmd/compile/internal/ir/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/ConvExpr.Implicit.md",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/expr-flags/testdata/flags_test.go"
+    ]
+  },
+  "ConvExpr.SetImplicit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRExprFlags.setExprFlag",
+    "claim": "Assigns bit 3 of the expression flags to the supplied value, preserving every other bit.",
+    "limits": "Exhausts 512 flag-byte and Boolean pairs. Non-nil receivers and sequential access. The complete flag byte is observed, including bits unrelated to the selected flag. Other receiver fields are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the named method in a same-package overlay. Compiled Lean and Go are checked against a positional arithmetic oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRExprFlags.setExprFlag_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/expr-flags/check.go",
+    "control": "difftest/cmd/compile/internal/ir/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/ConvExpr.SetImplicit.md",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/expr-flags/testdata/flags_test.go"
+    ]
+  },
+  "ParenExpr.Implicit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRExprFlags.exprFlag",
+    "claim": "Reports whether bit 3 of the expression flags is set, preserving the flag byte.",
+    "limits": "Exhausts all 256 flag bytes. Non-nil receivers and sequential access. The complete flag byte is observed, including bits unrelated to the selected flag. Other receiver fields are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the named method in a same-package overlay. Compiled Lean and Go are checked against a positional arithmetic oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRExprFlags.exprFlag_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/expr-flags/check.go",
+    "control": "difftest/cmd/compile/internal/ir/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/ParenExpr.Implicit.md",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/expr-flags/testdata/flags_test.go"
+    ]
+  },
+  "ParenExpr.SetImplicit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRExprFlags.setExprFlag",
+    "claim": "Assigns bit 3 of the expression flags to the supplied value, preserving every other bit.",
+    "limits": "Exhausts 512 flag-byte and Boolean pairs. Non-nil receivers and sequential access. The complete flag byte is observed, including bits unrelated to the selected flag. Other receiver fields are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the named method in a same-package overlay. Compiled Lean and Go are checked against a positional arithmetic oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRExprFlags.setExprFlag_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/expr-flags/check.go",
+    "control": "difftest/cmd/compile/internal/ir/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/ParenExpr.SetImplicit.md",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/expr-flags/testdata/flags_test.go"
+    ]
+  },
+  "SelectorExpr.Implicit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRExprFlags.exprFlag",
+    "claim": "Reports whether bit 3 of the expression flags is set, preserving the flag byte.",
+    "limits": "Exhausts all 256 flag bytes. Non-nil receivers and sequential access. The complete flag byte is observed, including bits unrelated to the selected flag. Other receiver fields are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the named method in a same-package overlay. Compiled Lean and Go are checked against a positional arithmetic oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRExprFlags.exprFlag_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/expr-flags/check.go",
+    "control": "difftest/cmd/compile/internal/ir/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/SelectorExpr.Implicit.md",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/expr-flags/testdata/flags_test.go"
+    ]
+  },
+  "SelectorExpr.SetImplicit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRExprFlags.setExprFlag",
+    "claim": "Assigns bit 3 of the expression flags to the supplied value, preserving every other bit.",
+    "limits": "Exhausts 512 flag-byte and Boolean pairs. Non-nil receivers and sequential access. The complete flag byte is observed, including bits unrelated to the selected flag. Other receiver fields are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the named method in a same-package overlay. Compiled Lean and Go are checked against a positional arithmetic oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRExprFlags.setExprFlag_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/expr-flags/check.go",
+    "control": "difftest/cmd/compile/internal/ir/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/SelectorExpr.SetImplicit.md",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/expr-flags/testdata/flags_test.go"
+    ]
+  },
+  "StarExpr.Implicit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRExprFlags.exprFlag",
+    "claim": "Reports whether bit 3 of the expression flags is set, preserving the flag byte.",
+    "limits": "Exhausts all 256 flag bytes. Non-nil receivers and sequential access. The complete flag byte is observed, including bits unrelated to the selected flag. Other receiver fields are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the named method in a same-package overlay. Compiled Lean and Go are checked against a positional arithmetic oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRExprFlags.exprFlag_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/expr-flags/check.go",
+    "control": "difftest/cmd/compile/internal/ir/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/StarExpr.Implicit.md",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/expr-flags/testdata/flags_test.go"
+    ]
+  },
+  "StarExpr.SetImplicit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRExprFlags.setExprFlag",
+    "claim": "Assigns bit 3 of the expression flags to the supplied value, preserving every other bit.",
+    "limits": "Exhausts 512 flag-byte and Boolean pairs. Non-nil receivers and sequential access. The complete flag byte is observed, including bits unrelated to the selected flag. Other receiver fields are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the named method in a same-package overlay. Compiled Lean and Go are checked against a positional arithmetic oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRExprFlags.setExprFlag_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/expr-flags/check.go",
+    "control": "difftest/cmd/compile/internal/ir/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/StarExpr.SetImplicit.md",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/expr-flags/testdata/flags_test.go"
+    ]
+  },
+  "ConvExpr.CheckPtr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRExprFlags.exprFlag",
+    "claim": "Reports whether bit 4 of the expression flags is set, preserving the flag byte.",
+    "limits": "Exhausts all 256 flag bytes. Non-nil receivers and sequential access. The complete flag byte is observed, including bits unrelated to the selected flag. Other receiver fields are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the named method in a same-package overlay. Compiled Lean and Go are checked against a positional arithmetic oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRExprFlags.exprFlag_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/expr-flags/check.go",
+    "control": "difftest/cmd/compile/internal/ir/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/ConvExpr.CheckPtr.md",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/expr-flags/testdata/flags_test.go"
+    ]
+  },
+  "ConvExpr.SetCheckPtr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRExprFlags.setExprFlag",
+    "claim": "Assigns bit 4 of the expression flags to the supplied value, preserving every other bit.",
+    "limits": "Exhausts 512 flag-byte and Boolean pairs. Non-nil receivers and sequential access. The complete flag byte is observed, including bits unrelated to the selected flag. Other receiver fields are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the named method in a same-package overlay. Compiled Lean and Go are checked against a positional arithmetic oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRExprFlags.setExprFlag_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/expr-flags/check.go",
+    "control": "difftest/cmd/compile/internal/ir/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/ConvExpr.SetCheckPtr.md",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/expr-flags/testdata/flags_test.go"
+    ]
+  },
+  "miniExpr.Transient": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRExprFlags.exprFlag",
+    "claim": "Reports whether bit 1 of the expression flags is set, preserving the flag byte.",
+    "limits": "Exhausts all 256 flag bytes. Non-nil receivers and sequential access. The complete flag byte is observed, including bits unrelated to the selected flag. Other receiver fields are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the named method in a same-package overlay. Compiled Lean and Go are checked against a positional arithmetic oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRExprFlags.exprFlag_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/expr-flags/check.go",
+    "control": "difftest/cmd/compile/internal/ir/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniExpr.Transient.md",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/expr-flags/testdata/flags_test.go"
+    ]
+  },
+  "miniExpr.SetTransient": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRExprFlags.setExprFlag",
+    "claim": "Assigns bit 1 of the expression flags to the supplied value, preserving every other bit.",
+    "limits": "Exhausts 512 flag-byte and Boolean pairs. Non-nil receivers and sequential access. The complete flag byte is observed, including bits unrelated to the selected flag. Other receiver fields are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the named method in a same-package overlay. Compiled Lean and Go are checked against a positional arithmetic oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRExprFlags.setExprFlag_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/expr-flags/check.go",
+    "control": "difftest/cmd/compile/internal/ir/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniExpr.SetTransient.md",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/expr-flags/testdata/flags_test.go"
+    ]
+  },
+  "miniExpr.Bounded": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRExprFlags.exprFlag",
+    "claim": "Reports whether bit 2 of the expression flags is set, preserving the flag byte.",
+    "limits": "Exhausts all 256 flag bytes. Non-nil receivers and sequential access. The complete flag byte is observed, including bits unrelated to the selected flag. Other receiver fields are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the named method in a same-package overlay. Compiled Lean and Go are checked against a positional arithmetic oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRExprFlags.exprFlag_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/expr-flags/check.go",
+    "control": "difftest/cmd/compile/internal/ir/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniExpr.Bounded.md",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/expr-flags/testdata/flags_test.go"
+    ]
+  },
+  "miniExpr.SetBounded": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRExprFlags.setExprFlag",
+    "claim": "Assigns bit 2 of the expression flags to the supplied value, preserving every other bit.",
+    "limits": "Exhausts 512 flag-byte and Boolean pairs. Non-nil receivers and sequential access. The complete flag byte is observed, including bits unrelated to the selected flag. Other receiver fields are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the named method in a same-package overlay. Compiled Lean and Go are checked against a positional arithmetic oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRExprFlags.setExprFlag_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/expr-flags/check.go",
+    "control": "difftest/cmd/compile/internal/ir/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniExpr.SetBounded.md",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/expr-flags/testdata/flags_test.go"
+    ]
+  },
+  "miniExpr.NonNil": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRExprFlags.exprFlag",
+    "claim": "Reports whether bit zero is set, preserving the flag byte.",
+    "limits": "Exhausts all 256 flag bytes. Non-nil receivers and sequential access. The complete flag byte is observed, including bits unrelated to the selected flag. Other receiver fields are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the named method in a same-package overlay. Compiled Lean and Go are checked against a positional arithmetic oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRExprFlags.exprFlag_value"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/expr-flags/check.go",
+    "control": "difftest/cmd/compile/internal/ir/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniExpr.NonNil.md",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/expr-flags/testdata/flags_test.go"
+    ]
+  },
+  "miniExpr.MarkNonNil": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compiler/IRExprFlags.lean",
+    "model_symbol": "GoLean.Compiler.IRExprFlags.markExprNonNil",
+    "claim": "Sets bit zero and preserves every other flag bit.",
+    "limits": "Exhausts all 256 flag bytes. Non-nil receivers and sequential access. The complete flag byte is observed, including bits unrelated to the selected flag. Other receiver fields are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the named method in a same-package overlay. Compiled Lean and Go are checked against a positional arithmetic oracle.",
+    "theorems": [
+      "GoLean.Compiler.IRExprFlags.markExprNonNil_bit"
+    ],
+    "check": "difftest/cmd/compile/internal/ir/expr-flags/check.go",
+    "control": "difftest/cmd/compile/internal/ir/expr-flags/review/main.go",
+    "review": "coverage/packages/cmd/compile/internal/ir/miniExpr.MarkNonNil.md",
+    "review_sources": [
+      "difftest/cmd/compile/internal/ir/expr-flags/testdata/flags_test.go"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "AnyOverlap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Alias.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Alias.anyOverlap",
+    "claim": "Reports whether the active byte intervals have a shared address. Empty slices never overlap.",
+    "limits": "Models well-formed slices as non-wrapping address intervals. Capacity and storage beyond slice length do not affect the result.",
+    "configurations": "Direct pinned internal package calls through a test overlay, compiled Lean, and an index-pair oracle. 64,232 rows including 4,232 exhaustive pairs in two eight-byte allocation profiles and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Alias.anyOverlap_intersection"
+    ],
+    "check": "difftest/crypto/internal/fips140/alias/overlap/check.go"
+  },
+  "InexactOverlap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Alias.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Alias.inexactOverlap",
+    "claim": "Reports overlap at different relative slice indices. Overlapping slices starting at the same byte return false.",
+    "limits": "Models well-formed slices as non-wrapping address intervals. Capacity and storage beyond slice length do not affect the result.",
+    "configurations": "Direct pinned internal package calls through a test overlay, compiled Lean, and an index-pair oracle. 64,232 rows including 4,232 exhaustive pairs in two eight-byte allocation profiles and 20,000 per seed 17, 2718, and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Alias.inexactOverlap_distinctStart"
+    ],
+    "check": "difftest/crypto/internal/fips140/alias/overlap/check.go"
+  }
+}
