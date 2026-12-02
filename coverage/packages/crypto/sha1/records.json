@@ -1,4 +1,256 @@
 {
+  "digest.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha1/DigestWrite.lean",
+    "model_symbol": "GoLean.Crypto.Sha1.digestWrite",
+    "claim": "In ordinary mode, counts all input bytes, dispatches complete blocks in order and buffers the remainder while the length counter wraps modulo 2^64.",
+    "limits": "Reuses the MD5 buffering model to track ordered complete blocks. Go checks resulting SHA-1 words against its generic compressor on the expected blocks. Compression correctness, FIPS-only rejection and the BoringCrypto backend are outside scope.",
+    "configurations": "1152 deterministic cases crossing every valid buffered length, nine input sizes and two total-length ranges. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Crypto.Sha1.digestWrite_count",
+      "GoLean.Crypto.Sha1.digestWrite_length"
+    ],
+    "check": "difftest/crypto/sha1/digest-write/check.go",
+    "review_sources": [
+      "difftest/crypto/sha1/digest-write/testdata/write_test.go"
+    ]
+  },
+  "consumeUint64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha1/ConsumeUint64.lean",
+    "model_symbol": "GoLean.Crypto.Sha1.consumeUint64",
+    "claim": "Reads a eight-byte big-endian word and returns the suffix, or panics on a short input.",
+    "limits": "The model represents suffix bytes and the panic category. Go additionally checks backing storage identity for a nonempty suffix and input preservation. Exact panic wording is outside scope.",
+    "configurations": "60016 cases: 16 boundaries and 20000 samples each from PCG seed pairs (17,1), (2718,1) and (65537,1). Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Crypto.Sha1.consumeUint64_short",
+      "GoLean.Crypto.Sha1.consumeUint64_suffix"
+    ],
+    "check": "difftest/crypto/sha1/consume-uint64/check.go",
+    "review_sources": [
+      "difftest/crypto/sha1/consume-uint64/testdata/consume_test.go"
+    ]
+  },
+  "consumeUint32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha1/ConsumeUint32.lean",
+    "model_symbol": "GoLean.Crypto.Sha1.consumeUint32",
+    "claim": "Reads a four-byte big-endian word and returns the suffix, or panics on a short input.",
+    "limits": "The model represents suffix bytes and the panic category. Go additionally checks backing storage identity for a nonempty suffix and input preservation. Exact panic wording is outside scope.",
+    "configurations": "60012 cases: 12 boundaries and 20000 samples each from PCG seed pairs (17,1), (2718,1) and (65537,1). Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Crypto.Sha1.consumeUint32_short",
+      "GoLean.Crypto.Sha1.consumeUint32_suffix"
+    ],
+    "check": "difftest/crypto/sha1/consume-uint32/check.go",
+    "review_sources": [
+      "difftest/crypto/sha1/consume-uint32/testdata/consume_test.go"
+    ]
+  },
+  "digest.UnmarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha1/DigestUnmarshalBinary.lean",
+    "model_symbol": "GoLean.Crypto.Sha1.digestUnmarshalBinary",
+    "claim": "Checks the identifier before size, preserves the receiver on either error, and restores the five words, full scratch array, and length from a valid encoding. The buffered count is length modulo 64.",
+    "limits": "Models state decoding into a nonnil receiver, including nonzero unused scratch bytes. Nil receivers and downstream digest computation are outside scope.",
+    "configurations": "514 deterministic cases across all buffered lengths in two total-length ranges, with valid, identifier, and size variants plus empty and marker-only inputs. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Crypto.Sha1.digestUnmarshalBinary_empty",
+      "GoLean.Crypto.Sha1.digestUnmarshalBinary_markerOnly"
+    ],
+    "check": "difftest/crypto/sha1/digest-unmarshal-binary/check.go",
+    "review_sources": [
+      "difftest/crypto/sha1/digest-unmarshal-binary/testdata/unmarshal_test.go"
+    ]
+  },
+  "digest.MarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha1/DigestMarshalBinary.lean",
+    "model_symbol": "GoLean.Crypto.Sha1.digestMarshalBinary",
+    "claim": "Returns a fresh 96-byte encoding of the digest state without a prefix and without modifying the receiver.",
+    "limits": "Reuses the AppendBinary model with an empty prefix. Go also checks snapshot independence. Invalid receiver states and allocation capacity are outside scope.",
+    "configurations": "128 deterministic digest states covering all valid buffered lengths in two total-length ranges, with two direct pinned Go calls per state and a compiled Lean byte comparison.",
+    "theorems": [
+      "GoLean.Crypto.Sha1.digestMarshalBinary_emptyPrefix",
+      "GoLean.Crypto.Sha1.digestMarshalBinary_initialLength"
+    ],
+    "check": "difftest/crypto/sha1/digest-marshal-binary/check.go",
+    "review_sources": [
+      "difftest/crypto/sha1/digest-marshal-binary/testdata/marshal_test.go"
+    ]
+  },
+  "digest.AppendBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha1/DigestAppendBinary.lean",
+    "model_symbol": "GoLean.Crypto.Sha1.digestAppendBinary",
+    "claim": "Preserves the destination prefix and serializes the marker, big-endian chaining words and length, and the active scratch bytes followed by zero padding.",
+    "limits": "Models byte contents for a nonnil receiver with valid buffered length. Go checks receiver preservation and paths with and without spare destination capacity. Allocation identity and invalid receiver states are outside scope.",
+    "configurations": "128 deterministic states, covering all valid buffered lengths at two total-length ranges, with 256 Go calls across two destination capacities. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Crypto.Sha1.digestAppendBinary_preservesPrefix",
+      "GoLean.Crypto.Sha1.digestAppendBinary_unbufferedIgnoresScratch"
+    ],
+    "check": "difftest/crypto/sha1/digest-append-binary/check.go",
+    "review_sources": [
+      "difftest/crypto/sha1/digest-append-binary/testdata/append_test.go"
+    ]
+  },
+  "New": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha1/New.lean",
+    "model_symbol": "GoLean.Crypto.Sha1.sha1New",
+    "claim": "Constructs a fresh digest with the SHA-1 initialization words, zero counters and a zero-filled scratch buffer.",
+    "limits": "Models the constructor state. Go observes the concrete digest and checks independence across allocations. Subsequent hashing and allocation internals are outside scope. The runner uses the default pure-Go backend, with BoringCrypto disabled.",
+    "configurations": "One initial-state contract checked against compiled Lean and three pinned Go in-package constructor calls, including a call after mutating an earlier digest.",
+    "theorems": [
+      "GoLean.Crypto.Sha1.sha1New_initialState"
+    ],
+    "check": "difftest/crypto/sha1/new/check.go",
+    "review_sources": [
+      "difftest/crypto/sha1/new/testdata/new_test.go"
+    ]
+  },
+  "Sum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha1/Sum.lean",
+    "model_symbol": "GoLean.Crypto.Sha1.sha1Sum",
+    "claim": "Initializes the digest, processes the message and final padding, and returns the five SHA-1 chaining words serialized in big-endian order as 20 bytes.",
+    "limits": "FIPS-only mode and BoringCrypto are outside scope. Lean models portable compression and samples agreement with the public Go entry point, which can select architecture-specific compression.",
+    "configurations": "51,005 cases on Go 1.27.0 darwin/arm64. Four fixed vectors plus a separate nil input and 17,000 random inputs per seed 17, 2718 and 65537 covering lengths 0 through 130. The public Sum and compiled Lean both compare with fixed digests or the Go streaming API fed in two writes.",
+    "theorems": [
+      "GoLean.Crypto.Sha1.sha1Sum_length",
+      "GoLean.Crypto.Sha1.sha1Sum_empty"
+    ],
+    "check": "difftest/crypto/sha1/sum/check.go"
+  },
+  "blockGeneric": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha1/BlockGeneric.lean",
+    "model_symbol": "GoLean.Crypto.Sha1.blockGeneric",
+    "claim": "Compresses the complete 64-byte blocks in order with the SHA-1 rolling schedule, rounds and feed-forward additions, and ignores a partial block at the end.",
+    "limits": "Models the five chaining words of a nonnil receiver. The Go overlay checks preservation of other receiver fields and input. It uses Go's architecture-dispatched block on the complete prefix, which can select the same portable implementation if hardware acceleration is unavailable.",
+    "configurations": "51,001 cases on Go 1.27.0 darwin/arm64, including a padded-empty known answer and 17,000 inputs per seed 17, 2718 and 65537. Lengths 0 through 383 and arbitrary starting words compare the private Go declaration and compiled Lean.",
+    "theorems": [
+      "GoLean.Crypto.Sha1.blockGeneric_short",
+      "GoLean.Crypto.Sha1.blockGeneric_paddedEmpty"
+    ],
+    "check": "difftest/crypto/sha1/block-generic/check.go",
+    "review_sources": [
+      "difftest/crypto/sha1/block-generic/testdata/block_test.go"
+    ]
+  },
+  "init@sha1.go:20": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha1/Init.lean",
+    "model_symbol": "GoLean.Crypto.Sha1.registerSha1",
+    "claim": "Registers the SHA-1 constructor in the crypto.SHA1 slot without changing any other slot.",
+    "limits": "Models constructors by their initialized state with BoringCrypto disabled. Go observes other slots through availability and checks the concrete SHA-1 constructor type, initial serialized state words and message length, sizes, and allocation of distinct receivers.",
+    "configurations": "Two fresh Go 1.27.0 darwin/arm64 processes using the same probe with and without the SHA-1 import, checking all 21 registry indices. Compiled Lean receives the baseline availability profile. No random seeds.",
+    "theorems": [
+      "GoLean.Crypto.Sha1.registerSha1_selected",
+      "GoLean.Crypto.Sha1.registerSha1_other"
+    ],
+    "check": "difftest/crypto/sha1/init/check.go",
+    "review_sources": [
+      "difftest/crypto/sha1/init/testdata/probe.go",
+      "difftest/crypto/sha1/init/testdata/import_sha1.go"
+    ]
+  },
+  "digest.ConstantTimeSum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha1/DigestConstantTimeSum.lean",
+    "model_symbol": "GoLean.Crypto.Sha1.digestConstantTimeSum",
+    "claim": "Appends the digest produced by constSum on a copy, preserving the prefix and all original receiver state.",
+    "limits": "Models normal nonnil receiver behavior with FIPS-only mode disabled. Lean models the resulting bytes and receiver values. Go also checks nil prefixes and backing array reuse at sufficient capacity. Execution timing is outside scope.",
+    "configurations": "51,000 profiles against six known digest vectors including 55- and 56-byte messages, and prefix lengths 0 through 78, with 17,000 profiles per seed 17, 2718 and 65537. Pinned Go darwin/arm64 overlay checks spare capacities 0, 19 and 20. Lean builds the digest state and runs the modeled finalizer.",
+    "theorems": [
+      "GoLean.Crypto.Sha1.digestConstantTimeSum_preservesReceiver",
+      "GoLean.Crypto.Sha1.digestConstantTimeSum_preservesPrefix"
+    ],
+    "check": "difftest/crypto/sha1/digest-constant-time-sum/check.go",
+    "review_sources": [
+      "difftest/crypto/sha1/digest-constant-time-sum/testdata/sum_test.go"
+    ]
+  },
+  "digest.constSum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha1/DigestConstSum.lean",
+    "model_symbol": "GoLean.Crypto.Sha1.digestConstSum",
+    "claim": "Builds and compresses both final blocks, selects the returned SHA-1 digest with a byte mask, and retains the second block and its chaining words in the receiver.",
+    "limits": "Models a nonnil consistent receiver with FIPS-only mode disabled. Does not assert execution timing. The Go overlay also checks that the receiver counters are unchanged.",
+    "configurations": "51,000 profiles on Go 1.27.0 darwin/arm64, with 17,000 per seed 17, 2718 and 65537. All buffered lengths, zero and maximum complete-block counts, random full lengths, chaining words and scratch bytes. The in-package Go overlay compares the digest with ordinary finalization and the receiver state with independently padded blocks fed to the portable compressor.",
+    "theorems": [
+      "GoLean.Crypto.Sha1.digestConstSum_digestLength"
+    ],
+    "check": "difftest/crypto/sha1/digest-const-sum/check.go",
+    "review_sources": [
+      "difftest/crypto/sha1/digest-const-sum/testdata/sum_test.go"
+    ]
+  },
+  "digest.Sum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha1/DigestSum.lean",
+    "model_symbol": "GoLean.Crypto.Sha1.digestSum",
+    "claim": "Appends the checksum of a copy of the digest to the input bytes and leaves the original receiver intact.",
+    "limits": "The Lean model supplies checksum computation as a function and uses list append for the result. The Go overlay checks concrete digest state, nil input and backing array reuse at sufficient capacity. Nil receivers, FIPS-only behavior and BoringCrypto are outside scope.",
+    "configurations": "51,000 profiles against six fixed digest vectors including 55- and 56-byte messages, and prefix lengths 0 through 78, with 17,000 profiles for each seed 17, 2718 and 65537. Pinned Go darwin/arm64 overlay checks spare capacities 0, 19 and 20 for each profile. Compiled Lean uses the same prefix bytes and expected checksums.",
+    "theorems": [
+      "GoLean.Crypto.Sha1.digestSum_preservesPrefix",
+      "GoLean.Crypto.Sha1.digestSum_preservesReceiver"
+    ],
+    "check": "difftest/crypto/sha1/digest-sum/check.go",
+    "review_sources": [
+      "difftest/crypto/sha1/digest-sum/testdata/sum_test.go"
+    ]
+  },
+  "digest.checkSum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha1/DigestCheckSum.lean",
+    "model_symbol": "GoLean.Crypto.Sha1.digestCheckSum",
+    "claim": "Appends SHA-1 padding with a wrapped big-endian bit length and dispatches the final complete blocks.",
+    "limits": "Models consistent receiver state with FIPS-only mode and BoringCrypto disabled. Compression and digest serialization are checked against the generic Go compressor and explicit encoding in the overlay but are outside the Lean model.",
+    "configurations": "128 deterministic profiles cover every valid buffered length at zero and maximum complete-block counts. Direct Go 1.27.0 darwin/arm64 in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Crypto.Sha1.digestCheckSum_paddingBoundary"
+    ],
+    "check": "difftest/crypto/sha1/digest-check-sum/check.go",
+    "review_sources": [
+      "difftest/crypto/sha1/digest-check-sum/testdata/checksum_test.go"
+    ]
+  },
+  "digest.Clone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha1/DigestClone.lean",
+    "model_symbol": "GoLean.Crypto.Sha1.digestClone",
+    "claim": "Returns a separate digest with a copy of every state field and no error.",
+    "limits": "Models a nonnil receiver as values. Go additionally checks concrete return type, pointer identity and isolation after mutating the clone. Nil receiver panic and digest computation are outside scope.",
+    "configurations": "128 deterministic profiles across all valid buffered lengths at zero and maximum complete-block counts. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Crypto.Sha1.digestClone_snapshot",
+      "GoLean.Crypto.Sha1.digestClone_original"
+    ],
+    "check": "difftest/crypto/sha1/digest-clone/check.go",
+    "review_sources": [
+      "difftest/crypto/sha1/digest-clone/testdata/clone_test.go"
+    ]
+  },
+  "digest.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Sha1/DigestReset.lean",
+    "model_symbol": "GoLean.Crypto.Sha1.digestReset",
+    "claim": "Restores the five SHA-1 initialization words and clears both counters while preserving the scratch bytes.",
+    "limits": "Models nonnil receiver state only. The comparison uses synthetic digest states and observes the five words, both counters and all scratch bytes. Digest computation and nil receiver panic are outside scope.",
+    "configurations": "128 deterministic profiles covering every valid buffered length with zero and maximum complete-block counts. Direct Go 1.27.0 darwin/arm64 in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Crypto.Sha1.digestReset_initialWords",
+      "GoLean.Crypto.Sha1.digestReset_clearsCounters",
+      "GoLean.Crypto.Sha1.digestReset_keepsScratch"
+    ],
+    "check": "difftest/crypto/sha1/digest-reset/check.go",
+    "review_sources": [
+      "difftest/crypto/sha1/digest-reset/testdata/reset_test.go"
+    ]
+  },
   "digest.Size": {
     "go_version": "1.27.0",
     "model": "lean/GoLean/Crypto/Sha1/DigestMetadata.lean",

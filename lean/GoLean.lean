@@ -223,15 +223,118 @@ import GoLean.Container.Heap.Pop
 import GoLean.Container.Heap.Push
 import GoLean.Container.Heap.Remove
 import GoLean.Container.Heap.Up
+import GoLean.Crypto.Aes.KeySizeError
+import GoLean.Crypto.Aes.NewCipher
+import GoLean.Crypto.Cipher.CbcEncrypterBlockSize
+import GoLean.Crypto.Cipher.CbcEncrypterSetIV
+import GoLean.Crypto.Cipher.GcmFallbackNonceSize
+import GoLean.Crypto.Cipher.GcmInc32
+import GoLean.Crypto.Cipher.NewCBC
+import GoLean.Crypto.Cipher.NewCBCDecrypter
+import GoLean.Crypto.Cipher.NewCBCEncrypter
+import GoLean.Crypto.Cipher.NewCBCGenericDecrypter
+import GoLean.Crypto.Cipher.NewCBCGenericEncrypter
+import GoLean.Crypto.Cipher.NewCFBEncrypter
+import GoLean.Crypto.Cipher.NewCTR
+import GoLean.Crypto.Cipher.NewGCM
+import GoLean.Crypto.Cipher.NewGCMFallback
+import GoLean.Crypto.Cipher.NewGCMWithNonceSize
+import GoLean.Crypto.Cipher.NewGCMWithRandomNonce
+import GoLean.Crypto.Cipher.NewGCMWithTagSize
+import GoLean.Crypto.Cipher.NewOFB
 import GoLean.Crypto.Cipher.RandomNonceOverhead
+import GoLean.Crypto.Cipher.SliceForAppend
+import GoLean.Crypto.Cipher.StreamReaderRead
+import GoLean.Crypto.Cipher.StreamWriterClose
+import GoLean.Crypto.Cipher.StreamWriterWrite
+import GoLean.Crypto.Des.BlockSize
+import GoLean.Crypto.Des.CryptBlock
+import GoLean.Crypto.Des.Encrypt
+import GoLean.Crypto.Des.Feistel
+import GoLean.Crypto.Des.GenerateSubkeys
+import GoLean.Crypto.Des.InitFeistelBox
+import GoLean.Crypto.Des.KeySizeError
+import GoLean.Crypto.Des.KsRotate
+import GoLean.Crypto.Des.NewCipher
+import GoLean.Crypto.Des.PermuteBlock
+import GoLean.Crypto.Des.TripleEncrypt
+import GoLean.Crypto.Des.Unpack
+import GoLean.Crypto.Ecdh.IsZero
+import GoLean.Crypto.Ecdh.NistECDH
+import GoLean.Crypto.Ecdh.NistGenerateKey
+import GoLean.Crypto.Ecdh.NistNewPrivateKey
+import GoLean.Crypto.Ecdh.NistNewPublicKey
+import GoLean.Crypto.Ecdh.NistString
+import GoLean.Crypto.Ecdh.PrivateKeyECDH
+import GoLean.Crypto.Ecdh.PublicKeyBytes
+import GoLean.Crypto.Ecdh.PublicKeyCurve
+import GoLean.Crypto.Ecdh.PublicKeyEqual
+import GoLean.Crypto.Ecdh.X25519ECDH
+import GoLean.Crypto.Ecdh.X25519GenerateKey
+import GoLean.Crypto.Ecdh.X25519NewPublicKey
+import GoLean.Crypto.Ecdh.X25519ScalarMult
+import GoLean.Crypto.Ecdh.X25519String
 import GoLean.Crypto.Fips140.Status
 import GoLean.Crypto.HashMetadata
 import GoLean.Crypto.HashRegistry
 import GoLean.Crypto.Internal.Boring.BigWords
 import GoLean.Crypto.Internal.Boring.Cache
 import GoLean.Crypto.Internal.ConstantTime
+import GoLean.Crypto.Internal.Fips140.Aes.Add128
+import GoLean.Crypto.Internal.Fips140.Aes.BlockEncrypt
+import GoLean.Crypto.Internal.Fips140.Aes.BlockSize
+import GoLean.Crypto.Internal.Fips140.Aes.CBCEncrypterCryptBlocks
+import GoLean.Crypto.Internal.Fips140.Aes.CbcEncrypterSetIV
+import GoLean.Crypto.Internal.Fips140.Aes.CheckGenericIsExpected
+import GoLean.Crypto.Internal.Fips140.Aes.CryptBlocksDecGeneric
+import GoLean.Crypto.Internal.Fips140.Aes.CryptBlocksEncGeneric
+import GoLean.Crypto.Internal.Fips140.Aes.EncryptBlock
+import GoLean.Crypto.Internal.Fips140.Aes.EncryptBlockGeneric
+import GoLean.Crypto.Internal.Fips140.Aes.EncryptBlockInternal
+import GoLean.Crypto.Internal.Fips140.Aes.EncryptionKeySchedule
+import GoLean.Crypto.Internal.Fips140.Aes.ExpandKeyAsm
+import GoLean.Crypto.Internal.Fips140.Aes.ExpandKeyGeneric
+import GoLean.Crypto.Internal.Fips140.Aes.Gcm.CMACMAC
+import GoLean.Crypto.Internal.Fips140.Aes.Gcm.CheckGenericIsExpected
+import GoLean.Crypto.Internal.Fips140.Aes.Gcm.CounterNonceSize
+import GoLean.Crypto.Internal.Fips140.Aes.Gcm.DeriveCounterGeneric
+import GoLean.Crypto.Internal.Fips140.Aes.Gcm.DeriveKey
+import GoLean.Crypto.Internal.Fips140.Aes.Gcm.DeriveSubkeys
+import GoLean.Crypto.Internal.Fips140.Aes.Gcm.GcmAuthGeneric
+import GoLean.Crypto.Internal.Fips140.Aes.Gcm.Ghash
+import GoLean.Crypto.Internal.Fips140.Aes.Gcm.GhashMul
+import GoLean.Crypto.Internal.Fips140.Aes.Gcm.Inc32
+import GoLean.Crypto.Internal.Fips140.Aes.Gcm.NewGCM
+import GoLean.Crypto.Internal.Fips140.Aes.Gcm.NewGCMForQUIC
+import GoLean.Crypto.Internal.Fips140.Aes.Gcm.NewGCMForSSH
+import GoLean.Crypto.Internal.Fips140.Aes.Gcm.NonceSize
+import GoLean.Crypto.Internal.Fips140.Aes.Gcm.SetNoncePrefixAndMask
+import GoLean.Crypto.Internal.Fips140.Aes.Gcm.ShiftLeft
+import GoLean.Crypto.Internal.Fips140.Aes.Gcm.SliceForAppend
+import GoLean.Crypto.Internal.Fips140.Aes.KeySizeError
+import GoLean.Crypto.Internal.Fips140.Aes.New
+import GoLean.Crypto.Internal.Fips140.Aes.NewBlock
+import GoLean.Crypto.Internal.Fips140.Aes.NewBlockExpanded
+import GoLean.Crypto.Internal.Fips140.Aes.NewCBCEncrypter
+import GoLean.Crypto.Internal.Fips140.Aes.NewCTR
+import GoLean.Crypto.Internal.Fips140.Aes.NewOutlined
+import GoLean.Crypto.Internal.Fips140.Aes.Rotw
+import GoLean.Crypto.Internal.Fips140.Aes.RoundKeysSize
+import GoLean.Crypto.Internal.Fips140.Aes.RoundToBlock
+import GoLean.Crypto.Internal.Fips140.Aes.Subw
 import GoLean.Crypto.Internal.Fips140.Alias
+import GoLean.Crypto.Internal.Fips140.Ecdh.ApprovedExchange
+import GoLean.Crypto.Internal.Fips140.Ecdh.Exchange
+import GoLean.Crypto.Internal.Fips140.Ecdh.GenerateKey
+import GoLean.Crypto.Internal.Fips140.Ecdh.IsLess
+import GoLean.Crypto.Internal.Fips140.Ecdh.NewPrivateKey
+import GoLean.Crypto.Internal.Fips140.Ecdh.NewPublicKey
+import GoLean.Crypto.Internal.Fips140.Ecdh.P256
+import GoLean.Crypto.Internal.Fips140.Ecdh.PrivateKeyBytes
+import GoLean.Crypto.Internal.Fips140.Ecdh.PrivateKeyPublicKey
 import GoLean.Crypto.Internal.Fips140.LessOrEqBytes
+import GoLean.Crypto.Internal.Fips140.Mldsa.SliceForAppend
+import GoLean.Crypto.Internal.Fips140.Mlkem.SliceForAppend
 import GoLean.Crypto.Internal.Fips140.Sha256.Digest
 import GoLean.Crypto.Internal.Fips140.SubtleSlices
 import GoLean.Crypto.Internal.Fips140.XorBytes
@@ -241,12 +344,44 @@ import GoLean.Crypto.Internal.Fips140Deps.Godebug
 import GoLean.Crypto.Internal.FipsCache
 import GoLean.Crypto.Internal.ImplementationRegistry
 import GoLean.Crypto.Internal.SHA3Metadata
+import GoLean.Crypto.Md5.Block
+import GoLean.Crypto.Md5.BlockGeneric
+import GoLean.Crypto.Md5.ConsumeUint32
+import GoLean.Crypto.Md5.ConsumeUint64
+import GoLean.Crypto.Md5.DigestAppendBinary
+import GoLean.Crypto.Md5.DigestCheckSum
+import GoLean.Crypto.Md5.DigestClone
+import GoLean.Crypto.Md5.DigestMarshalBinary
 import GoLean.Crypto.Md5.DigestMetadata
+import GoLean.Crypto.Md5.DigestReset
+import GoLean.Crypto.Md5.DigestSum
+import GoLean.Crypto.Md5.DigestUnmarshalBinary
+import GoLean.Crypto.Md5.DigestWrite
+import GoLean.Crypto.Md5.Init
+import GoLean.Crypto.Md5.New
+import GoLean.Crypto.Md5.Sum
+import GoLean.Crypto.Sha1.BlockGeneric
+import GoLean.Crypto.Sha1.ConsumeUint32
+import GoLean.Crypto.Sha1.ConsumeUint64
+import GoLean.Crypto.Sha1.DigestAppendBinary
+import GoLean.Crypto.Sha1.DigestCheckSum
+import GoLean.Crypto.Sha1.DigestClone
+import GoLean.Crypto.Sha1.DigestConstSum
+import GoLean.Crypto.Sha1.DigestConstantTimeSum
+import GoLean.Crypto.Sha1.DigestMarshalBinary
 import GoLean.Crypto.Sha1.DigestMetadata
+import GoLean.Crypto.Sha1.DigestReset
+import GoLean.Crypto.Sha1.DigestSum
+import GoLean.Crypto.Sha1.DigestUnmarshalBinary
+import GoLean.Crypto.Sha1.DigestWrite
+import GoLean.Crypto.Sha1.Init
+import GoLean.Crypto.Sha1.New
+import GoLean.Crypto.Sha1.Sum
 import GoLean.Crypto.Sha256.Public
 import GoLean.Crypto.Sha3.ShakeMetadata
 import GoLean.Crypto.SignMessage
 import GoLean.Crypto.Subtle.DataIndependentTiming
+import GoLean.Crypto.Tls.SliceForAppend
 import GoLean.Crypto.X509.Pkix.OIDMembership
 import GoLean.Encoding.Binary.CoderByte
 import GoLean.Encoding.Binary.CoderSkip
@@ -268,6 +403,7 @@ import GoLean.Encoding.Binary.VarintPut
 import GoLean.Encoding.Binary.VarintRead
 import GoLean.Encoding.Json.AppendFormat
 import GoLean.Encoding.Json.AppendIndent
+import GoLean.Encoding.Json.AppendTimeUnix
 import GoLean.Encoding.Json.BufferViews
 import GoLean.Encoding.Json.CastMetadata
 import GoLean.Encoding.Json.CheckNextValue
@@ -276,6 +412,10 @@ import GoLean.Encoding.Json.Compact
 import GoLean.Encoding.Json.CompareObjectMember
 import GoLean.Encoding.Json.CompatErrors
 import GoLean.Encoding.Json.ComposeOptions
+import GoLean.Encoding.Json.ConsumeArray
+import GoLean.Encoding.Json.ConsumeObject
+import GoLean.Encoding.Json.ConsumeTagOption
+import GoLean.Encoding.Json.ConsumeValue
 import GoLean.Encoding.Json.DecoderDecode
 import GoLean.Encoding.Json.DecoderDelimWhitespace
 import GoLean.Encoding.Json.DecoderDelimiters
@@ -290,10 +430,12 @@ import GoLean.Encoding.Json.DecoderStateReadToken
 import GoLean.Encoding.Json.DecoderStateReadValue
 import GoLean.Encoding.Json.DecoderString
 import GoLean.Encoding.Json.DecoderToken
+import GoLean.Encoding.Json.DurationAppendMarshal
 import GoLean.Encoding.Json.DurationBase10
 import GoLean.Encoding.Json.DurationISO8601
 import GoLean.Encoding.Json.DurationInitFormat
 import GoLean.Encoding.Json.DurationNumeric
+import GoLean.Encoding.Json.DurationUnmarshal
 import GoLean.Encoding.Json.EncoderAppendRaw
 import GoLean.Encoding.Json.EncoderDelimWhitespace
 import GoLean.Encoding.Json.EncoderEncode
@@ -318,6 +460,9 @@ import GoLean.Encoding.Json.HtmlEscape
 import GoLean.Encoding.Json.Indent
 import GoLean.Encoding.Json.Indirect
 import GoLean.Encoding.Json.Intern
+import GoLean.Encoding.Json.InternalMarshalEncode
+import GoLean.Encoding.Json.InternalUnmarshalDecode
+import GoLean.Encoding.Json.InvalidFormatError
 import GoLean.Encoding.Json.IsLetterOrDigit
 import GoLean.Encoding.Json.JoinMarshalers
 import GoLean.Encoding.Json.JoinOptions
@@ -331,12 +476,36 @@ import GoLean.Encoding.Json.LegacyNumber
 import GoLean.Encoding.Json.LegacyOptions
 import GoLean.Encoding.Json.LegacyString
 import GoLean.Encoding.Json.LegacyTransforms
+import GoLean.Encoding.Json.LookupArshaler
+import GoLean.Encoding.Json.LookupByFoldedName
+import GoLean.Encoding.Json.MakeArrayArshaler
+import GoLean.Encoding.Json.MakeBoolArshaler
+import GoLean.Encoding.Json.MakeBytesArshaler
+import GoLean.Encoding.Json.MakeDefaultArshaler
+import GoLean.Encoding.Json.MakeFloatArshaler
+import GoLean.Encoding.Json.MakeIntArshaler
+import GoLean.Encoding.Json.MakeInterfaceArshaler
+import GoLean.Encoding.Json.MakeInvalidArshaler
+import GoLean.Encoding.Json.MakeMapArshaler
+import GoLean.Encoding.Json.MakeMethodArshaler
+import GoLean.Encoding.Json.MakePointerArshaler
+import GoLean.Encoding.Json.MakeSliceArshaler
+import GoLean.Encoding.Json.MakeStringArshaler
+import GoLean.Encoding.Json.MakeStructArshaler
+import GoLean.Encoding.Json.MakeStructFields
+import GoLean.Encoding.Json.MakeTimeArshaler
+import GoLean.Encoding.Json.MakeUintArshaler
 import GoLean.Encoding.Json.Marshal
+import GoLean.Encoding.Json.MarshalArrayAny
+import GoLean.Encoding.Json.MarshalEmbeddedFallbackAll
 import GoLean.Encoding.Json.MarshalEncode
+import GoLean.Encoding.Json.MarshalErrorBefore
 import GoLean.Encoding.Json.MarshalFunc
 import GoLean.Encoding.Json.MarshalIndent
+import GoLean.Encoding.Json.MarshalObjectAny
 import GoLean.Encoding.Json.MarshalToFunc
 import GoLean.Encoding.Json.MarshalV2
+import GoLean.Encoding.Json.MarshalValueAny
 import GoLean.Encoding.Json.MarshalWrite
 import GoLean.Encoding.Json.NameFold
 import GoLean.Encoding.Json.NumericTokenAccessors
@@ -345,6 +514,10 @@ import GoLean.Encoding.Json.ObjectNameStack
 import GoLean.Encoding.Json.ObjectNamespace
 import GoLean.Encoding.Json.OptionFlags
 import GoLean.Encoding.Json.OptionMarkers
+import GoLean.Encoding.Json.ParseDurationBase10
+import GoLean.Encoding.Json.ParseDurationISO8601
+import GoLean.Encoding.Json.ParseFieldOptions
+import GoLean.Encoding.Json.ParseTimeUnix
 import GoLean.Encoding.Json.PeekKind
 import GoLean.Encoding.Json.Pointer
 import GoLean.Encoding.Json.PointerSuffix
@@ -355,25 +528,43 @@ import GoLean.Encoding.Json.PutObjectMembers
 import GoLean.Encoding.Json.PutStreamingDecoder
 import GoLean.Encoding.Json.PutStreamingEncoder
 import GoLean.Encoding.Json.ReformatArray
+import GoLean.Encoding.Json.ReformatObject
 import GoLean.Encoding.Json.ReformatValue
+import GoLean.Encoding.Json.ReorderObjects
+import GoLean.Encoding.Json.ReorderObjectsFromDecoder
 import GoLean.Encoding.Json.SemanticError
+import GoLean.Encoding.Json.SemanticErrorWithPosition
 import GoLean.Encoding.Json.StackPointer
 import GoLean.Encoding.Json.StateEntryFlags
 import GoLean.Encoding.Json.StreamOptions
 import GoLean.Encoding.Json.StringPool
+import GoLean.Encoding.Json.StructFieldsReindex
 import GoLean.Encoding.Json.SyntacticDisplay
 import GoLean.Encoding.Json.TextOptions
+import GoLean.Encoding.Json.TimeAppendMarshal
+import GoLean.Encoding.Json.TimeArshalerUnmarshal
 import GoLean.Encoding.Json.TimeCustomFormat
+import GoLean.Encoding.Json.TimeInitFormat
 import GoLean.Encoding.Json.TimeLexical
 import GoLean.Encoding.Json.TimeNumeric
 import GoLean.Encoding.Json.TokenStack
+import GoLean.Encoding.Json.TypedArshalersLookup
 import GoLean.Encoding.Json.TypedOptions
 import GoLean.Encoding.Json.UIntSet
 import GoLean.Encoding.Json.Unmarshal
+import GoLean.Encoding.Json.UnmarshalArrayAny
 import GoLean.Encoding.Json.UnmarshalDecode
+import GoLean.Encoding.Json.UnmarshalEmbeddedFallbackNext
+import GoLean.Encoding.Json.UnmarshalErrorAfter
+import GoLean.Encoding.Json.UnmarshalErrorAfterSkipping
+import GoLean.Encoding.Json.UnmarshalErrorAfterWithValue
+import GoLean.Encoding.Json.UnmarshalErrorBefore
+import GoLean.Encoding.Json.UnmarshalErrorBeforeSkipping
 import GoLean.Encoding.Json.UnmarshalFromFunc
 import GoLean.Encoding.Json.UnmarshalFunc
+import GoLean.Encoding.Json.UnmarshalObjectAny
 import GoLean.Encoding.Json.UnmarshalRead
+import GoLean.Encoding.Json.UnmarshalValueAny
 import GoLean.Encoding.Json.UnwriteEmptyMember
 import GoLean.Encoding.Json.UnwriteObjectName
 import GoLean.Encoding.Json.Valid
@@ -2311,8 +2502,141 @@ private def registeredTheoremsChunk8 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Container.Heap.up, ``GoLean.Container.Heap.up_root),
    (``GoLean.Container.Heap.up, ``GoLean.Container.Heap.up_stop),
    (``GoLean.Container.Heap.up, ``GoLean.Container.Heap.up_swap),
+   (``GoLean.Crypto.Aes.keySizeError, ``GoLean.Crypto.Aes.keySizeError_minInt64),
+   (``GoLean.Crypto.Aes.keySizeError, ``GoLean.Crypto.Aes.keySizeError_negative),
+   (``GoLean.Crypto.Aes.newCipher, ``GoLean.Crypto.Aes.newCipher_accepted),
+   (``GoLean.Crypto.Aes.newCipher, ``GoLean.Crypto.Aes.newCipher_rejectsEmpty),
+   (``GoLean.Crypto.Cipher.cbcDecrypterBlockSize, ``GoLean.Crypto.Cipher.cbcDecrypterBlockSize_cached),
+   (``GoLean.Crypto.Cipher.cbcDecrypterBlockSize, ``GoLean.Crypto.Cipher.cbcDecrypterBlockSize_nil),
+   (``GoLean.Crypto.Cipher.cbcDecrypterSetIV, ``GoLean.Crypto.Cipher.cbcDecrypterSetIV_copies),
+   (``GoLean.Crypto.Cipher.cbcDecrypterSetIV, ``GoLean.Crypto.Cipher.cbcDecrypterSetIV_rejects),
+   (``GoLean.Crypto.Cipher.cbcEncrypterBlockSize, ``GoLean.Crypto.Cipher.cbcEncrypterBlockSize_cached),
+   (``GoLean.Crypto.Cipher.cbcEncrypterBlockSize, ``GoLean.Crypto.Cipher.cbcEncrypterBlockSize_nil),
+   (``GoLean.Crypto.Cipher.cbcEncrypterSetIV, ``GoLean.Crypto.Cipher.cbcEncrypterSetIV_copies),
+   (``GoLean.Crypto.Cipher.cbcEncrypterSetIV, ``GoLean.Crypto.Cipher.cbcEncrypterSetIV_rejects),
+   (``GoLean.Crypto.Cipher.gcmFallbackNonceSize, ``GoLean.Crypto.Cipher.gcmFallbackNonceSize_nil),
+   (``GoLean.Crypto.Cipher.gcmFallbackNonceSize, ``GoLean.Crypto.Cipher.gcmFallbackNonceSize_stored),
+   (``GoLean.Crypto.Cipher.gcmFallbackOverhead, ``GoLean.Crypto.Cipher.gcmFallbackOverhead_nil),
+   (``GoLean.Crypto.Cipher.gcmFallbackOverhead, ``GoLean.Crypto.Cipher.gcmFallbackOverhead_stored),
+   (``GoLean.Crypto.Cipher.gcmInc32, ``GoLean.Crypto.Cipher.gcmInc32_wrap),
+   (``GoLean.Crypto.Cipher.newCBC, ``GoLean.Crypto.Cipher.newCBC_distinctSizes),
+   (``GoLean.Crypto.Cipher.newCBC, ``GoLean.Crypto.Cipher.newCBC_firstPanic),
+   (``GoLean.Crypto.Cipher.newCBCDecrypter, ``GoLean.Crypto.Cipher.newCBCDecrypter_checksIV),
+   (``GoLean.Crypto.Cipher.newCBCDecrypter, ``GoLean.Crypto.Cipher.newCBCDecrypter_fipsPrecedesCustom),
+   (``GoLean.Crypto.Cipher.newCBCEncrypter, ``GoLean.Crypto.Cipher.newCBCEncrypter_checksIV),
+   (``GoLean.Crypto.Cipher.newCBCEncrypter, ``GoLean.Crypto.Cipher.newCBCEncrypter_fipsPrecedesCustom),
+   (``GoLean.Crypto.Cipher.newCBCGenericDecrypter, ``GoLean.Crypto.Cipher.newCBCGenericDecrypter_mismatch),
+   (``GoLean.Crypto.Cipher.newCBCGenericDecrypter, ``GoLean.Crypto.Cipher.newCBCGenericDecrypter_valid),
+   (``GoLean.Crypto.Cipher.newCBCGenericEncrypter, ``GoLean.Crypto.Cipher.newCBCGenericEncrypter_mismatch),
+   (``GoLean.Crypto.Cipher.newCBCGenericEncrypter, ``GoLean.Crypto.Cipher.newCBCGenericEncrypter_valid),
+   (``GoLean.Crypto.Cipher.newCFB, ``GoLean.Crypto.Cipher.newCFB_initial),
+   (``GoLean.Crypto.Cipher.newCFB, ``GoLean.Crypto.Cipher.newCFB_mismatch),
+   (``GoLean.Crypto.Cipher.newCFBDecrypter, ``GoLean.Crypto.Cipher.newCFBDecrypter_fips),
+   (``GoLean.Crypto.Cipher.newCFBDecrypter, ``GoLean.Crypto.Cipher.newCFBDecrypter_initial),
+   (``GoLean.Crypto.Cipher.newCFBEncrypter, ``GoLean.Crypto.Cipher.newCFBEncrypter_fips),
+   (``GoLean.Crypto.Cipher.newCFBEncrypter, ``GoLean.Crypto.Cipher.newCFBEncrypter_initial),
+   (``GoLean.Crypto.Cipher.newCTR, ``GoLean.Crypto.Cipher.newCTR_aesFirst),
+   (``GoLean.Crypto.Cipher.newCTR, ``GoLean.Crypto.Cipher.newCTR_customBeforeIV),
+   (``GoLean.Crypto.Cipher.newGCM, ``GoLean.Crypto.Cipher.newGCM_custom),
+   (``GoLean.Crypto.Cipher.newGCM, ``GoLean.Crypto.Cipher.newGCM_fips),
+   (``GoLean.Crypto.Cipher.newGCMFallback, ``GoLean.Crypto.Cipher.newGCMFallback_custom),
+   (``GoLean.Crypto.Cipher.newGCMFallback, ``GoLean.Crypto.Cipher.newGCMFallback_tagFirst),
+   (``GoLean.Crypto.Cipher.newGCMWithNonceSize, ``GoLean.Crypto.Cipher.newGCMWithNonceSize_fips),
+   (``GoLean.Crypto.Cipher.newGCMWithNonceSize, ``GoLean.Crypto.Cipher.newGCMWithNonceSize_invalid),
+   (``GoLean.Crypto.Cipher.newGCMWithRandomNonce, ``GoLean.Crypto.Cipher.newGCMWithRandomNonce_rejects),
+   (``GoLean.Crypto.Cipher.newGCMWithRandomNonce, ``GoLean.Crypto.Cipher.newGCMWithRandomNonce_sizes),
+   (``GoLean.Crypto.Cipher.newGCMWithTagSize, ``GoLean.Crypto.Cipher.newGCMWithTagSize_fips),
+   (``GoLean.Crypto.Cipher.newGCMWithTagSize, ``GoLean.Crypto.Cipher.newGCMWithTagSize_invalid),
+   (``GoLean.Crypto.Cipher.newOFB, ``GoLean.Crypto.Cipher.newOFB_fips),
+   (``GoLean.Crypto.Cipher.newOFB, ``GoLean.Crypto.Cipher.newOFB_initial),
    (``GoLean.Crypto.Cipher.randomNonceOverhead, ``GoLean.Crypto.Cipher.randomNonceOverhead_bytes),
    (``GoLean.Crypto.Cipher.randomNonceSize, ``GoLean.Crypto.Cipher.randomNonceSize_bytes),
+   (``GoLean.Crypto.Cipher.sliceForAppend, ``GoLean.Crypto.Cipher.sliceForAppend_allocates),
+   (``GoLean.Crypto.Cipher.sliceForAppend, ``GoLean.Crypto.Cipher.sliceForAppend_negative),
+   (``GoLean.Crypto.Cipher.streamReaderRead, ``GoLean.Crypto.Cipher.streamReaderRead_fullResult),
+   (``GoLean.Crypto.Cipher.streamReaderRead, ``GoLean.Crypto.Cipher.streamReaderRead_readerPanic),
+   (``GoLean.Crypto.Cipher.streamWriterClose, ``GoLean.Crypto.Cipher.streamWriterClose_forwards),
+   (``GoLean.Crypto.Cipher.streamWriterClose, ``GoLean.Crypto.Cipher.streamWriterClose_noCloser),
+   (``GoLean.Crypto.Cipher.streamWriterWrite, ``GoLean.Crypto.Cipher.streamWriterWrite_short),
+   (``GoLean.Crypto.Cipher.streamWriterWrite, ``GoLean.Crypto.Cipher.streamWriterWrite_streamPanic),
+   (``GoLean.Crypto.Des.cryptBlock, ``GoLean.Crypto.Des.cryptBlock_decrypt_reverses),
+   (``GoLean.Crypto.Des.desCipherBlockSize, ``GoLean.Crypto.Des.desCipherBlockSize_bytes),
+   (``GoLean.Crypto.Des.desCipherDecrypt, ``GoLean.Crypto.Des.desCipherDecrypt_exactBlock),
+   (``GoLean.Crypto.Des.desCipherDecrypt, ``GoLean.Crypto.Des.desCipherDecrypt_shortSource),
+   (``GoLean.Crypto.Des.desCipherEncrypt, ``GoLean.Crypto.Des.desCipherEncrypt_exactBlock),
+   (``GoLean.Crypto.Des.desCipherEncrypt, ``GoLean.Crypto.Des.desCipherEncrypt_shortSource),
+   (``GoLean.Crypto.Des.feistel, ``GoLean.Crypto.Des.feistel_second_round_uses_updated_left),
+   (``GoLean.Crypto.Des.feistel, ``GoLean.Crypto.Des.feistel_zero_table),
+   (``GoLean.Crypto.Des.generateSubkeys, ``GoLean.Crypto.Des.generateSubkeys_first_round),
+   (``GoLean.Crypto.Des.generateSubkeys, ``GoLean.Crypto.Des.generateSubkeys_short),
+   (``GoLean.Crypto.Des.initFeistelBox, ``GoLean.Crypto.Des.initFeistelBox_first_entry),
+   (``GoLean.Crypto.Des.keySizeError, ``GoLean.Crypto.Des.keySizeError_minInt32),
+   (``GoLean.Crypto.Des.keySizeError, ``GoLean.Crypto.Des.keySizeError_minInt64),
+   (``GoLean.Crypto.Des.ksRotate, ``GoLean.Crypto.Des.ksRotate_length),
+   (``GoLean.Crypto.Des.ksRotate, ``GoLean.Crypto.Des.ksRotate_wrap_and_discard),
+   (``GoLean.Crypto.Des.newCipher, ``GoLean.Crypto.Des.newCipher_accepts_eight),
+   (``GoLean.Crypto.Des.newCipher, ``GoLean.Crypto.Des.newCipher_enforcement_first),
+   (``GoLean.Crypto.Des.newCipher, ``GoLean.Crypto.Des.newCipher_rejects_other_sizes),
+   (``GoLean.Crypto.Des.newTripleDESCipher, ``GoLean.Crypto.Des.newTripleDESCipher_enforcement_first),
+   (``GoLean.Crypto.Des.newTripleDESCipher, ``GoLean.Crypto.Des.newTripleDESCipher_rejects_other_sizes),
+   (``GoLean.Crypto.Des.newTripleDESCipher, ``GoLean.Crypto.Des.newTripleDESCipher_splits),
+   (``GoLean.Crypto.Des.permuteBlock, ``GoLean.Crypto.Des.permuteBlock_empty),
+   (``GoLean.Crypto.Des.permuteBlock, ``GoLean.Crypto.Des.permuteBlock_repeated_and_out_of_range),
+   (``GoLean.Crypto.Des.permuteFinalBlock, ``GoLean.Crypto.Des.permuteFinalBlock_referenceWord),
+   (``GoLean.Crypto.Des.permuteInitialBlock, ``GoLean.Crypto.Des.permuteInitialBlock_referenceWord),
+   (``GoLean.Crypto.Des.tripleDESCipherBlockSize, ``GoLean.Crypto.Des.tripleDESCipherBlockSize_bytes),
+   (``GoLean.Crypto.Des.tripleDESCipherDecrypt, ``GoLean.Crypto.Des.tripleDESCipherDecrypt_exactBlock),
+   (``GoLean.Crypto.Des.tripleDESCipherDecrypt, ``GoLean.Crypto.Des.tripleDESCipherDecrypt_shortSource),
+   (``GoLean.Crypto.Des.tripleDESCipherEncrypt, ``GoLean.Crypto.Des.tripleDESCipherEncrypt_exactBlock),
+   (``GoLean.Crypto.Des.tripleDESCipherEncrypt, ``GoLean.Crypto.Des.tripleDESCipherEncrypt_shortSource),
+   (``GoLean.Crypto.Des.unpack, ``GoLean.Crypto.Des.unpack_ignores_high_bits),
+   (``GoLean.Crypto.Des.unpack, ``GoLean.Crypto.Des.unpack_last_group),
+   (``GoLean.Crypto.Ecdh.isZero, ``GoLean.Crypto.Ecdh.isZero_iff),
+   (``GoLean.Crypto.Ecdh.nistCurveString, ``GoLean.Crypto.Ecdh.nistCurveString_name),
+   (``GoLean.Crypto.Ecdh.nistCurveString, ``GoLean.Crypto.Ecdh.nistCurveString_nil),
+   (``GoLean.Crypto.Ecdh.nistECDH, ``GoLean.Crypto.Ecdh.nistECDH_boring),
+   (``GoLean.Crypto.Ecdh.nistECDH, ``GoLean.Crypto.Ecdh.nistECDH_native),
+   (``GoLean.Crypto.Ecdh.nistGenerateKey, ``GoLean.Crypto.Ecdh.nistGenerateKey_nativeSystem),
+   (``GoLean.Crypto.Ecdh.nistGenerateKey, ``GoLean.Crypto.Ecdh.nistGenerateKey_rejectsCaller),
+   (``GoLean.Crypto.Ecdh.nistNewPrivateKey, ``GoLean.Crypto.Ecdh.nistNewPrivateKey_copiesAfterParsing),
+   (``GoLean.Crypto.Ecdh.nistNewPrivateKey, ``GoLean.Crypto.Ecdh.nistNewPrivateKey_forwardsParseError),
+   (``GoLean.Crypto.Ecdh.nistNewPublicKey, ``GoLean.Crypto.Ecdh.nistNewPublicKey_badMarker),
+   (``GoLean.Crypto.Ecdh.nistNewPublicKey, ``GoLean.Crypto.Ecdh.nistNewPublicKey_forwardsError),
+   (``GoLean.Crypto.Ecdh.p256, ``GoLean.Crypto.Ecdh.p256_returnsSingleton),
+   (``GoLean.Crypto.Ecdh.p384, ``GoLean.Crypto.Ecdh.p384_returnsSingleton),
+   (``GoLean.Crypto.Ecdh.p521, ``GoLean.Crypto.Ecdh.p521_returnsSingleton),
+   (``GoLean.Crypto.Ecdh.privateKeyBytes, ``GoLean.Crypto.Ecdh.privateKeyBytes_contents),
+   (``GoLean.Crypto.Ecdh.privateKeyBytes, ``GoLean.Crypto.Ecdh.privateKeyBytes_nil),
+   (``GoLean.Crypto.Ecdh.privateKeyCurve, ``GoLean.Crypto.Ecdh.privateKeyCurve_nil),
+   (``GoLean.Crypto.Ecdh.privateKeyCurve, ``GoLean.Crypto.Ecdh.privateKeyCurve_stored),
+   (``GoLean.Crypto.Ecdh.privateKeyECDH, ``GoLean.Crypto.Ecdh.privateKeyECDH_forwards),
+   (``GoLean.Crypto.Ecdh.privateKeyECDH, ``GoLean.Crypto.Ecdh.privateKeyECDH_mismatch),
+   (``GoLean.Crypto.Ecdh.privateKeyEqual, ``GoLean.Crypto.Ecdh.privateKeyEqual_iff),
+   (``GoLean.Crypto.Ecdh.privateKeyEqual, ``GoLean.Crypto.Ecdh.privateKeyEqual_wrongType),
+   (``GoLean.Crypto.Ecdh.privateKeyPublic, ``GoLean.Crypto.Ecdh.privateKeyPublic_nil),
+   (``GoLean.Crypto.Ecdh.privateKeyPublic, ``GoLean.Crypto.Ecdh.privateKeyPublic_typed),
+   (``GoLean.Crypto.Ecdh.privateKeyPublicKey, ``GoLean.Crypto.Ecdh.privateKeyPublicKey_nil),
+   (``GoLean.Crypto.Ecdh.privateKeyPublicKey, ``GoLean.Crypto.Ecdh.privateKeyPublicKey_stored),
+   (``GoLean.Crypto.Ecdh.publicKeyBytes, ``GoLean.Crypto.Ecdh.publicKeyBytes_contents),
+   (``GoLean.Crypto.Ecdh.publicKeyBytes, ``GoLean.Crypto.Ecdh.publicKeyBytes_nil),
+   (``GoLean.Crypto.Ecdh.publicKeyCurve, ``GoLean.Crypto.Ecdh.publicKeyCurve_nil),
+   (``GoLean.Crypto.Ecdh.publicKeyCurve, ``GoLean.Crypto.Ecdh.publicKeyCurve_stored),
+   (``GoLean.Crypto.Ecdh.publicKeyEqual, ``GoLean.Crypto.Ecdh.publicKeyEqual_iff),
+   (``GoLean.Crypto.Ecdh.publicKeyEqual, ``GoLean.Crypto.Ecdh.publicKeyEqual_wrongType),
+   (``GoLean.Crypto.Ecdh.x25519, ``GoLean.Crypto.Ecdh.x25519_returnsSingleton),
+   (``GoLean.Crypto.Ecdh.x25519CurveString, ``GoLean.Crypto.Ecdh.x25519CurveString_label)]
+
+private def registeredTheoremsChunk9 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Crypto.Ecdh.x25519ECDH, ``GoLean.Crypto.Ecdh.x25519ECDH_rejectsZero),
+   (``GoLean.Crypto.Ecdh.x25519ECDH, ``GoLean.Crypto.Ecdh.x25519ECDH_returnsNonzero),
+   (``GoLean.Crypto.Ecdh.x25519GenerateKey, ``GoLean.Crypto.Ecdh.x25519GenerateKey_enforcement),
+   (``GoLean.Crypto.Ecdh.x25519GenerateKey, ``GoLean.Crypto.Ecdh.x25519GenerateKey_readError),
+   (``GoLean.Crypto.Ecdh.x25519NewPrivateKey, ``GoLean.Crypto.Ecdh.x25519NewPrivateKey_derives),
+   (``GoLean.Crypto.Ecdh.x25519NewPrivateKey, ``GoLean.Crypto.Ecdh.x25519NewPrivateKey_enforced),
+   (``GoLean.Crypto.Ecdh.x25519NewPublicKey, ``GoLean.Crypto.Ecdh.x25519NewPublicKey_accepts),
+   (``GoLean.Crypto.Ecdh.x25519NewPublicKey, ``GoLean.Crypto.Ecdh.x25519NewPublicKey_enforced),
+   (``GoLean.Crypto.Ecdh.x25519ScalarMult, ``GoLean.Crypto.Ecdh.x25519ScalarMult_destinationLength),
+   (``GoLean.Crypto.Ecdh.x25519ScalarMult, ``GoLean.Crypto.Ecdh.x25519ScalarMult_invalidPointLength),
    (``GoLean.Crypto.Fips140.Status.approvedHash, ``GoLean.Crypto.Fips140.Status.approvedHash_sha3),
    (``GoLean.Crypto.Fips140.Status.approvedRandomReader, ``GoLean.Crypto.Fips140.Status.approvedRandomReader_marker),
    (``GoLean.Crypto.Fips140.Status.enabled, ``GoLean.Crypto.Fips140.Status.enabled_unverified),
@@ -2346,8 +2670,160 @@ private def registeredTheoremsChunk8 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Crypto.Internal.ConstantTime.lessOrEq, ``GoLean.Crypto.Internal.ConstantTime.lessOrEq_one),
    (``GoLean.Crypto.Internal.ConstantTime.select, ``GoLean.Crypto.Internal.ConstantTime.select_one),
    (``GoLean.Crypto.Internal.ConstantTime.select, ``GoLean.Crypto.Internal.ConstantTime.select_zero),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.checkGenericIsExpected, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.checkGenericIsExpected_accelerated),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.checkGenericIsExpected, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.checkGenericIsExpected_generic),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.cmacMAC, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.cmacMAC_complete),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.cmacMAC, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.cmacMAC_empty),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.counterNonceOverhead, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.counterNonceOverhead_bytes),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.counterNonceSize, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.counterNonceSize_bytes),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.deriveCounterGeneric, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.deriveCounterGeneric_empty),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.deriveCounterGeneric, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.deriveCounterGeneric_standard),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.deriveKey, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.deriveKey_order),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.deriveSubkeys, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.deriveSubkeys_reduction),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.deriveSubkeys, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.deriveSubkeys_second),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmAuthGeneric, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmAuthGeneric_short),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmAuthGeneric, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmAuthGeneric_suffix),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmInc32, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmInc32_wrap),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmNonceSize, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmNonceSize_nil),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmNonceSize, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmNonceSize_stored),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmOverhead, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmOverhead_nil),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmOverhead, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmOverhead_stored),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.ghash, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.ghash_emptyInput),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.ghash, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.ghash_noInputs),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.ghashMul, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.ghashMul_highBit),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.ghashMul, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.ghashMul_zero),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.ghashPublic, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.ghashPublic_result),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newCMAC, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newCMAC_initialized),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newCMAC, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newCMAC_nil),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newCounterKDF, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newCounterKDF_mac),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCM, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCM_invalidNonce),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCM, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCM_tag_first),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCM, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCM_valid),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForHPKE, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForHPKE_initialized),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForHPKE, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForHPKE_nil),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForQUIC, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForQUIC_initialized),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForQUIC, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForQUIC_length),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForQUIC, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForQUIC_nil),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForSSH, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForSSH_initialized),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForSSH, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForSSH_nil),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForTLS12, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForTLS12_initialized),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForTLS12, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForTLS12_nil),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForTLS13, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForTLS13_initialized),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForTLS13, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForTLS13_nil),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMPublic, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMPublic_freshDestination),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMWithCounterNonce, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMWithCounterNonce_initialized),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMWithCounterNonce, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMWithCounterNonce_nil),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMWithXORCounterNonce, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMWithXORCounterNonce_initialized),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMWithXORCounterNonce, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMWithXORCounterNonce_nil),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.setNoncePrefixAndMask, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.setNoncePrefixAndMask_length),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.setNoncePrefixAndMask, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.setNoncePrefixAndMask_nil),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.setNoncePrefixAndMask, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.setNoncePrefixAndMask_ready),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.setNoncePrefixAndMask, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.setNoncePrefixAndMask_update),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.shiftLeft, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.shiftLeft_carry),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.shiftLeft, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.shiftLeft_length),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.shiftLeft, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.shiftLeft_reference),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.sliceForAppend, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.sliceForAppend_allocates),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.sliceForAppend, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.sliceForAppend_negative),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.xorCounterNonceOverhead, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.xorCounterNonceOverhead_bytes),
+   (``GoLean.Crypto.Internal.Fips140.Aes.Gcm.xorCounterNonceSize, ``GoLean.Crypto.Internal.Fips140.Aes.Gcm.xorCounterNonceSize_bytes),
+   (``GoLean.Crypto.Internal.Fips140.Aes.add128, ``GoLean.Crypto.Internal.Fips140.Aes.add128_mod),
+   (``GoLean.Crypto.Internal.Fips140.Aes.blockDecrypt, ``GoLean.Crypto.Internal.Fips140.Aes.blockDecrypt_dispatch),
+   (``GoLean.Crypto.Internal.Fips140.Aes.blockDecrypt, ``GoLean.Crypto.Internal.Fips140.Aes.blockDecrypt_shortInput),
+   (``GoLean.Crypto.Internal.Fips140.Aes.blockEncrypt, ``GoLean.Crypto.Internal.Fips140.Aes.blockEncrypt_dispatch),
+   (``GoLean.Crypto.Internal.Fips140.Aes.blockEncrypt, ``GoLean.Crypto.Internal.Fips140.Aes.blockEncrypt_shortInput),
+   (``GoLean.Crypto.Internal.Fips140.Aes.blockSize, ``GoLean.Crypto.Internal.Fips140.Aes.blockSize_bytes),
+   (``GoLean.Crypto.Internal.Fips140.Aes.cbcDecrypterBlockSize, ``GoLean.Crypto.Internal.Fips140.Aes.cbcDecrypterBlockSize_bytes),
+   (``GoLean.Crypto.Internal.Fips140.Aes.cbcDecrypterCryptBlocks, ``GoLean.Crypto.Internal.Fips140.Aes.cbcDecrypterCryptBlocks_empty),
+   (``GoLean.Crypto.Internal.Fips140.Aes.cbcDecrypterCryptBlocks, ``GoLean.Crypto.Internal.Fips140.Aes.cbcDecrypterCryptBlocks_partial),
+   (``GoLean.Crypto.Internal.Fips140.Aes.cbcDecrypterSetIV, ``GoLean.Crypto.Internal.Fips140.Aes.cbcDecrypterSetIV_copies),
+   (``GoLean.Crypto.Internal.Fips140.Aes.cbcDecrypterSetIV, ``GoLean.Crypto.Internal.Fips140.Aes.cbcDecrypterSetIV_rejects),
+   (``GoLean.Crypto.Internal.Fips140.Aes.cbcEncrypterBlockSize, ``GoLean.Crypto.Internal.Fips140.Aes.cbcEncrypterBlockSize_bytes),
+   (``GoLean.Crypto.Internal.Fips140.Aes.cbcEncrypterCryptBlocks, ``GoLean.Crypto.Internal.Fips140.Aes.cbcEncrypterCryptBlocks_empty),
+   (``GoLean.Crypto.Internal.Fips140.Aes.cbcEncrypterCryptBlocks, ``GoLean.Crypto.Internal.Fips140.Aes.cbcEncrypterCryptBlocks_partial),
+   (``GoLean.Crypto.Internal.Fips140.Aes.cbcEncrypterSetIV, ``GoLean.Crypto.Internal.Fips140.Aes.cbcEncrypterSetIV_copies),
+   (``GoLean.Crypto.Internal.Fips140.Aes.cbcEncrypterSetIV, ``GoLean.Crypto.Internal.Fips140.Aes.cbcEncrypterSetIV_rejects),
+   (``GoLean.Crypto.Internal.Fips140.Aes.checkGenericIsExpected, ``GoLean.Crypto.Internal.Fips140.Aes.checkGenericIsExpected_accelerated),
+   (``GoLean.Crypto.Internal.Fips140.Aes.checkGenericIsExpected, ``GoLean.Crypto.Internal.Fips140.Aes.checkGenericIsExpected_generic),
+   (``GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksDec, ``GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksDec_forward),
+   (``GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksDecGeneric, ``GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksDecGeneric_empty),
+   (``GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksDecGeneric, ``GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksDecGeneric_single),
+   (``GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksEnc, ``GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksEnc_forward),
+   (``GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksEncGeneric, ``GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksEncGeneric_empty),
+   (``GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksEncGeneric, ``GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksEncGeneric_single),
+   (``GoLean.Crypto.Internal.Fips140.Aes.decryptBlock, ``GoLean.Crypto.Internal.Fips140.Aes.decryptBlock_assembly),
+   (``GoLean.Crypto.Internal.Fips140.Aes.decryptBlock, ``GoLean.Crypto.Internal.Fips140.Aes.decryptBlock_generic),
+   (``GoLean.Crypto.Internal.Fips140.Aes.decryptBlockAsm, ``GoLean.Crypto.Internal.Fips140.Aes.decryptBlockAsm_size),
+   (``GoLean.Crypto.Internal.Fips140.Aes.decryptBlockGeneric, ``GoLean.Crypto.Internal.Fips140.Aes.decryptBlockGeneric_size),
+   (``GoLean.Crypto.Internal.Fips140.Aes.encryptBlock, ``GoLean.Crypto.Internal.Fips140.Aes.encryptBlock_assembly)]
+
+private def registeredTheoremsChunk10 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Crypto.Internal.Fips140.Aes.encryptBlock, ``GoLean.Crypto.Internal.Fips140.Aes.encryptBlock_generic),
+   (``GoLean.Crypto.Internal.Fips140.Aes.encryptBlockAsm, ``GoLean.Crypto.Internal.Fips140.Aes.encryptBlockAsm_size),
+   (``GoLean.Crypto.Internal.Fips140.Aes.encryptBlockGeneric, ``GoLean.Crypto.Internal.Fips140.Aes.encryptBlockGeneric_size),
+   (``GoLean.Crypto.Internal.Fips140.Aes.encryptBlockInternal, ``GoLean.Crypto.Internal.Fips140.Aes.encryptBlockInternal_forward),
+   (``GoLean.Crypto.Internal.Fips140.Aes.encryptionKeySchedule, ``GoLean.Crypto.Internal.Fips140.Aes.encryptionKeySchedule_aes128),
+   (``GoLean.Crypto.Internal.Fips140.Aes.encryptionKeySchedule, ``GoLean.Crypto.Internal.Fips140.Aes.encryptionKeySchedule_nil),
+   (``GoLean.Crypto.Internal.Fips140.Aes.expandKeyAsm, ``GoLean.Crypto.Internal.Fips140.Aes.expandKeyAsm_layout),
+   (``GoLean.Crypto.Internal.Fips140.Aes.expandKeyAsm, ``GoLean.Crypto.Internal.Fips140.Aes.expandKeyAsm_omitDecryption),
+   (``GoLean.Crypto.Internal.Fips140.Aes.expandKeyGeneric, ``GoLean.Crypto.Internal.Fips140.Aes.expandKeyGeneric_aes128_firstRound),
+   (``GoLean.Crypto.Internal.Fips140.Aes.keySizeError, ``GoLean.Crypto.Internal.Fips140.Aes.keySizeError_minInt64),
+   (``GoLean.Crypto.Internal.Fips140.Aes.keySizeError, ``GoLean.Crypto.Internal.Fips140.Aes.keySizeError_negative),
+   (``GoLean.Crypto.Internal.Fips140.Aes.newBlock, ``GoLean.Crypto.Internal.Fips140.Aes.newBlock_assembly256),
+   (``GoLean.Crypto.Internal.Fips140.Aes.newBlock, ``GoLean.Crypto.Internal.Fips140.Aes.newBlock_generic),
+   (``GoLean.Crypto.Internal.Fips140.Aes.newBlockCipher, ``GoLean.Crypto.Internal.Fips140.Aes.newBlockCipher_accepted),
+   (``GoLean.Crypto.Internal.Fips140.Aes.newBlockCipher, ``GoLean.Crypto.Internal.Fips140.Aes.newBlockCipher_rejectsEmpty),
+   (``GoLean.Crypto.Internal.Fips140.Aes.newBlockExpanded, ``GoLean.Crypto.Internal.Fips140.Aes.newBlockExpanded_aes128),
+   (``GoLean.Crypto.Internal.Fips140.Aes.newBlockExpanded, ``GoLean.Crypto.Internal.Fips140.Aes.newBlockExpanded_aes192),
+   (``GoLean.Crypto.Internal.Fips140.Aes.newBlockExpanded, ``GoLean.Crypto.Internal.Fips140.Aes.newBlockExpanded_aes256),
+   (``GoLean.Crypto.Internal.Fips140.Aes.newCBCDecrypter, ``GoLean.Crypto.Internal.Fips140.Aes.newCBCDecrypter_nil),
+   (``GoLean.Crypto.Internal.Fips140.Aes.newCBCDecrypter, ``GoLean.Crypto.Internal.Fips140.Aes.newCBCDecrypter_snapshot),
+   (``GoLean.Crypto.Internal.Fips140.Aes.newCBCEncrypter, ``GoLean.Crypto.Internal.Fips140.Aes.newCBCEncrypter_nil),
+   (``GoLean.Crypto.Internal.Fips140.Aes.newCBCEncrypter, ``GoLean.Crypto.Internal.Fips140.Aes.newCBCEncrypter_snapshot),
+   (``GoLean.Crypto.Internal.Fips140.Aes.newCTR, ``GoLean.Crypto.Internal.Fips140.Aes.newCTR_badLength),
+   (``GoLean.Crypto.Internal.Fips140.Aes.newCTR, ``GoLean.Crypto.Internal.Fips140.Aes.newCTR_nil),
+   (``GoLean.Crypto.Internal.Fips140.Aes.newCTR, ``GoLean.Crypto.Internal.Fips140.Aes.newCTR_snapshot),
+   (``GoLean.Crypto.Internal.Fips140.Aes.newCTRRef, ``GoLean.Crypto.Internal.Fips140.Aes.newCTRRef_contents),
+   (``GoLean.Crypto.Internal.Fips140.Aes.newOutlined, ``GoLean.Crypto.Internal.Fips140.Aes.newOutlined_rejectsEmpty),
+   (``GoLean.Crypto.Internal.Fips140.Aes.newOutlined, ``GoLean.Crypto.Internal.Fips140.Aes.newOutlined_reuses),
+   (``GoLean.Crypto.Internal.Fips140.Aes.rotw, ``GoLean.Crypto.Internal.Fips140.Aes.rotw_rotateLeft),
+   (``GoLean.Crypto.Internal.Fips140.Aes.roundKeysSize, ``GoLean.Crypto.Internal.Fips140.Aes.roundKeysSize_standard),
+   (``GoLean.Crypto.Internal.Fips140.Aes.roundKeysSize, ``GoLean.Crypto.Internal.Fips140.Aes.roundKeysSize_wrap),
+   (``GoLean.Crypto.Internal.Fips140.Aes.roundToBlock, ``GoLean.Crypto.Internal.Fips140.Aes.roundToBlock_ceil),
+   (``GoLean.Crypto.Internal.Fips140.Aes.roundToBlock, ``GoLean.Crypto.Internal.Fips140.Aes.roundToBlock_nil),
+   (``GoLean.Crypto.Internal.Fips140.Aes.subw, ``GoLean.Crypto.Internal.Fips140.Aes.subw_referenceVectors),
    (``GoLean.Crypto.Internal.Fips140.Alias.anyOverlap, ``GoLean.Crypto.Internal.Fips140.Alias.anyOverlap_intersection),
    (``GoLean.Crypto.Internal.Fips140.Alias.inexactOverlap, ``GoLean.Crypto.Internal.Fips140.Alias.inexactOverlap_distinctStart),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.approvedExchange, ``GoLean.Crypto.Internal.Fips140.Ecdh.approvedExchange_marksUnset),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.approvedExchange, ``GoLean.Crypto.Internal.Fips140.Ecdh.approvedExchange_preservesNonApproved),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.exchange, ``GoLean.Crypto.Internal.Fips140.Ecdh.exchange_identity),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.exchange, ``GoLean.Crypto.Internal.Fips140.Ecdh.exchange_localMismatch),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.generateKey, ``GoLean.Crypto.Internal.Fips140.Ecdh.generateKey_readError),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.generateKey, ``GoLean.Crypto.Internal.Fips140.Ecdh.generateKey_retriesZero),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.isLess, ``GoLean.Crypto.Internal.Fips140.Ecdh.isLess_equal),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.isLess, ``GoLean.Crypto.Internal.Fips140.Ecdh.isLess_mismatch),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.newPrivateKey, ``GoLean.Crypto.Internal.Fips140.Ecdh.newPrivateKey_order),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.newPrivateKey, ``GoLean.Crypto.Internal.Fips140.Ecdh.newPrivateKey_wrongLength),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.newPublicKey, ``GoLean.Crypto.Internal.Fips140.Ecdh.newPublicKey_badMarker),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.newPublicKey, ``GoLean.Crypto.Internal.Fips140.Ecdh.newPublicKey_parseError),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.newPublicKey, ``GoLean.Crypto.Internal.Fips140.Ecdh.newPublicKey_valid),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.p224, ``GoLean.Crypto.Internal.Fips140.Ecdh.p224_nextAllocation),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.p224, ``GoLean.Crypto.Internal.Fips140.Ecdh.p224_orderShared),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.p256, ``GoLean.Crypto.Internal.Fips140.Ecdh.p256_nextAllocation),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.p256, ``GoLean.Crypto.Internal.Fips140.Ecdh.p256_orderShared),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.p384, ``GoLean.Crypto.Internal.Fips140.Ecdh.p384_nextAllocation),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.p384, ``GoLean.Crypto.Internal.Fips140.Ecdh.p384_orderShared),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.p521, ``GoLean.Crypto.Internal.Fips140.Ecdh.p521_nextAllocation),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.p521, ``GoLean.Crypto.Internal.Fips140.Ecdh.p521_orderShared),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.privateKeyBytes, ``GoLean.Crypto.Internal.Fips140.Ecdh.privateKeyBytes_nilReceiver),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.privateKeyBytes, ``GoLean.Crypto.Internal.Fips140.Ecdh.privateKeyBytes_preservesSlice),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.privateKeyPublicKey, ``GoLean.Crypto.Internal.Fips140.Ecdh.privateKeyPublicKey_embedded),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.privateKeyPublicKey, ``GoLean.Crypto.Internal.Fips140.Ecdh.privateKeyPublicKey_nilReceiver),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.publicKeyBytes, ``GoLean.Crypto.Internal.Fips140.Ecdh.publicKeyBytes_nilReceiver),
+   (``GoLean.Crypto.Internal.Fips140.Ecdh.publicKeyBytes, ``GoLean.Crypto.Internal.Fips140.Ecdh.publicKeyBytes_preservesSlice),
+   (``GoLean.Crypto.Internal.Fips140.Mldsa.sliceForAppend, ``GoLean.Crypto.Internal.Fips140.Mldsa.sliceForAppend_allocates),
+   (``GoLean.Crypto.Internal.Fips140.Mldsa.sliceForAppend, ``GoLean.Crypto.Internal.Fips140.Mldsa.sliceForAppend_negative),
+   (``GoLean.Crypto.Internal.Fips140.Mlkem.sliceForAppend, ``GoLean.Crypto.Internal.Fips140.Mlkem.sliceForAppend_allocates),
+   (``GoLean.Crypto.Internal.Fips140.Mlkem.sliceForAppend, ``GoLean.Crypto.Internal.Fips140.Mlkem.sliceForAppend_negative),
    (``GoLean.Crypto.Internal.Fips140.Sha256.appendBinary, ``GoLean.Crypto.Internal.Fips140.Sha256.appendBinary_prefix),
    (``GoLean.Crypto.Internal.Fips140.Sha256.blockGeneric, ``GoLean.Crypto.Internal.Fips140.Sha256.blockGeneric_empty),
    (``GoLean.Crypto.Internal.Fips140.Sha256.blockSize, ``GoLean.Crypto.Internal.Fips140.Sha256.blockSize_nil),
@@ -2408,8 +2884,10 @@ private def registeredTheoremsChunk8 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Crypto.Internal.SHA3Metadata.newLegacyKeccak512, ``GoLean.Crypto.Internal.SHA3Metadata.newLegacyKeccak512_separator),
    (``GoLean.Crypto.Internal.SHA3Metadata.publicBlockSize, ``GoLean.Crypto.Internal.SHA3Metadata.publicBlockSize_zero),
    (``GoLean.Crypto.Internal.SHA3Metadata.publicInit, ``GoLean.Crypto.Internal.SHA3Metadata.publicInit_zero),
-   (``GoLean.Crypto.Internal.SHA3Metadata.publicNew224, ``GoLean.Crypto.Internal.SHA3Metadata.publicNew224_size),
-   (``GoLean.Crypto.Internal.SHA3Metadata.publicNew256, ``GoLean.Crypto.Internal.SHA3Metadata.publicNew256_size),
+   (``GoLean.Crypto.Internal.SHA3Metadata.publicNew224, ``GoLean.Crypto.Internal.SHA3Metadata.publicNew224_size)]
+
+private def registeredTheoremsChunk11 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Crypto.Internal.SHA3Metadata.publicNew256, ``GoLean.Crypto.Internal.SHA3Metadata.publicNew256_size),
    (``GoLean.Crypto.Internal.SHA3Metadata.publicNew384, ``GoLean.Crypto.Internal.SHA3Metadata.publicNew384_size),
    (``GoLean.Crypto.Internal.SHA3Metadata.publicNew512, ``GoLean.Crypto.Internal.SHA3Metadata.publicNew512_size),
    (``GoLean.Crypto.Internal.SHA3Metadata.publicReset, ``GoLean.Crypto.Internal.SHA3Metadata.publicReset_clear),
@@ -2417,10 +2895,69 @@ private def registeredTheoremsChunk8 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Crypto.Internal.SHA3Metadata.publicUnwrap, ``GoLean.Crypto.Internal.SHA3Metadata.publicUnwrap_nil),
    (``GoLean.Crypto.Internal.SHA3Metadata.unwrap, ``GoLean.Crypto.Internal.SHA3Metadata.unwrap_other),
    (``GoLean.Crypto.Internal.SHA3Metadata.unwrapNew, ``GoLean.Crypto.Internal.SHA3Metadata.unwrapNew_failed),
+   (``GoLean.Crypto.Md5.blockGeneric, ``GoLean.Crypto.Md5.blockGeneric_paddedEmpty),
+   (``GoLean.Crypto.Md5.blockGeneric, ``GoLean.Crypto.Md5.blockGeneric_short),
+   (``GoLean.Crypto.Md5.consumeUint32, ``GoLean.Crypto.Md5.consumeUint32_short),
+   (``GoLean.Crypto.Md5.consumeUint32, ``GoLean.Crypto.Md5.consumeUint32_suffix),
+   (``GoLean.Crypto.Md5.consumeUint64, ``GoLean.Crypto.Md5.consumeUint64_short),
+   (``GoLean.Crypto.Md5.consumeUint64, ``GoLean.Crypto.Md5.consumeUint64_suffix),
+   (``GoLean.Crypto.Md5.digestAppendBinary, ``GoLean.Crypto.Md5.digestAppendBinary_preservesPrefix),
+   (``GoLean.Crypto.Md5.digestAppendBinary, ``GoLean.Crypto.Md5.digestAppendBinary_unbufferedIgnoresScratch),
    (``GoLean.Crypto.Md5.digestBlockSize, ``GoLean.Crypto.Md5.digestBlockSize_bytes),
+   (``GoLean.Crypto.Md5.digestCheckSum, ``GoLean.Crypto.Md5.digestCheckSum_paddingBoundary),
+   (``GoLean.Crypto.Md5.digestClone, ``GoLean.Crypto.Md5.digestClone_original),
+   (``GoLean.Crypto.Md5.digestClone, ``GoLean.Crypto.Md5.digestClone_snapshot),
+   (``GoLean.Crypto.Md5.digestMarshalBinary, ``GoLean.Crypto.Md5.digestMarshalBinary_emptyPrefix),
+   (``GoLean.Crypto.Md5.digestMarshalBinary, ``GoLean.Crypto.Md5.digestMarshalBinary_initialLength),
+   (``GoLean.Crypto.Md5.digestReset, ``GoLean.Crypto.Md5.digestReset_clearsCounters),
+   (``GoLean.Crypto.Md5.digestReset, ``GoLean.Crypto.Md5.digestReset_initialWords),
+   (``GoLean.Crypto.Md5.digestReset, ``GoLean.Crypto.Md5.digestReset_keepsScratch),
    (``GoLean.Crypto.Md5.digestSize, ``GoLean.Crypto.Md5.digestSize_bytes),
+   (``GoLean.Crypto.Md5.digestSum, ``GoLean.Crypto.Md5.digestSum_preservesPrefix),
+   (``GoLean.Crypto.Md5.digestSum, ``GoLean.Crypto.Md5.digestSum_preservesReceiver),
+   (``GoLean.Crypto.Md5.digestUnmarshalBinary, ``GoLean.Crypto.Md5.digestUnmarshalBinary_empty),
+   (``GoLean.Crypto.Md5.digestUnmarshalBinary, ``GoLean.Crypto.Md5.digestUnmarshalBinary_markerOnly),
+   (``GoLean.Crypto.Md5.digestWrite, ``GoLean.Crypto.Md5.digestWrite_count),
+   (``GoLean.Crypto.Md5.digestWrite, ``GoLean.Crypto.Md5.digestWrite_length),
+   (``GoLean.Crypto.Md5.md5Block, ``GoLean.Crypto.Md5.md5Block_aligned),
+   (``GoLean.Crypto.Md5.md5Block, ``GoLean.Crypto.Md5.md5Block_short),
+   (``GoLean.Crypto.Md5.md5New, ``GoLean.Crypto.Md5.md5New_initialState),
+   (``GoLean.Crypto.Md5.md5Sum, ``GoLean.Crypto.Md5.md5Sum_empty),
+   (``GoLean.Crypto.Md5.md5Sum, ``GoLean.Crypto.Md5.md5Sum_length),
+   (``GoLean.Crypto.Md5.registerMd5, ``GoLean.Crypto.Md5.registerMd5_other),
+   (``GoLean.Crypto.Md5.registerMd5, ``GoLean.Crypto.Md5.registerMd5_selected),
+   (``GoLean.Crypto.Sha1.blockGeneric, ``GoLean.Crypto.Sha1.blockGeneric_paddedEmpty),
+   (``GoLean.Crypto.Sha1.blockGeneric, ``GoLean.Crypto.Sha1.blockGeneric_short),
+   (``GoLean.Crypto.Sha1.consumeUint32, ``GoLean.Crypto.Sha1.consumeUint32_short),
+   (``GoLean.Crypto.Sha1.consumeUint32, ``GoLean.Crypto.Sha1.consumeUint32_suffix),
+   (``GoLean.Crypto.Sha1.consumeUint64, ``GoLean.Crypto.Sha1.consumeUint64_short),
+   (``GoLean.Crypto.Sha1.consumeUint64, ``GoLean.Crypto.Sha1.consumeUint64_suffix),
+   (``GoLean.Crypto.Sha1.digestAppendBinary, ``GoLean.Crypto.Sha1.digestAppendBinary_preservesPrefix),
+   (``GoLean.Crypto.Sha1.digestAppendBinary, ``GoLean.Crypto.Sha1.digestAppendBinary_unbufferedIgnoresScratch),
    (``GoLean.Crypto.Sha1.digestBlockSize, ``GoLean.Crypto.Sha1.digestBlockSize_bytes),
+   (``GoLean.Crypto.Sha1.digestCheckSum, ``GoLean.Crypto.Sha1.digestCheckSum_paddingBoundary),
+   (``GoLean.Crypto.Sha1.digestClone, ``GoLean.Crypto.Sha1.digestClone_original),
+   (``GoLean.Crypto.Sha1.digestClone, ``GoLean.Crypto.Sha1.digestClone_snapshot),
+   (``GoLean.Crypto.Sha1.digestConstSum, ``GoLean.Crypto.Sha1.digestConstSum_digestLength),
+   (``GoLean.Crypto.Sha1.digestConstantTimeSum, ``GoLean.Crypto.Sha1.digestConstantTimeSum_preservesPrefix),
+   (``GoLean.Crypto.Sha1.digestConstantTimeSum, ``GoLean.Crypto.Sha1.digestConstantTimeSum_preservesReceiver),
+   (``GoLean.Crypto.Sha1.digestMarshalBinary, ``GoLean.Crypto.Sha1.digestMarshalBinary_emptyPrefix),
+   (``GoLean.Crypto.Sha1.digestMarshalBinary, ``GoLean.Crypto.Sha1.digestMarshalBinary_initialLength),
+   (``GoLean.Crypto.Sha1.digestReset, ``GoLean.Crypto.Sha1.digestReset_clearsCounters),
+   (``GoLean.Crypto.Sha1.digestReset, ``GoLean.Crypto.Sha1.digestReset_initialWords),
+   (``GoLean.Crypto.Sha1.digestReset, ``GoLean.Crypto.Sha1.digestReset_keepsScratch),
    (``GoLean.Crypto.Sha1.digestSize, ``GoLean.Crypto.Sha1.digestSize_bytes),
+   (``GoLean.Crypto.Sha1.digestSum, ``GoLean.Crypto.Sha1.digestSum_preservesPrefix),
+   (``GoLean.Crypto.Sha1.digestSum, ``GoLean.Crypto.Sha1.digestSum_preservesReceiver),
+   (``GoLean.Crypto.Sha1.digestUnmarshalBinary, ``GoLean.Crypto.Sha1.digestUnmarshalBinary_empty),
+   (``GoLean.Crypto.Sha1.digestUnmarshalBinary, ``GoLean.Crypto.Sha1.digestUnmarshalBinary_markerOnly),
+   (``GoLean.Crypto.Sha1.digestWrite, ``GoLean.Crypto.Sha1.digestWrite_count),
+   (``GoLean.Crypto.Sha1.digestWrite, ``GoLean.Crypto.Sha1.digestWrite_length),
+   (``GoLean.Crypto.Sha1.registerSha1, ``GoLean.Crypto.Sha1.registerSha1_other),
+   (``GoLean.Crypto.Sha1.registerSha1, ``GoLean.Crypto.Sha1.registerSha1_selected),
+   (``GoLean.Crypto.Sha1.sha1New, ``GoLean.Crypto.Sha1.sha1New_initialState),
+   (``GoLean.Crypto.Sha1.sha1Sum, ``GoLean.Crypto.Sha1.sha1Sum_empty),
+   (``GoLean.Crypto.Sha1.sha1Sum, ``GoLean.Crypto.Sha1.sha1Sum_length),
    (``GoLean.Crypto.Sha256.new224, ``GoLean.Crypto.Sha256.new224_size),
    (``GoLean.Crypto.Sha256.newHash, ``GoLean.Crypto.Sha256.newHash_size),
    (``GoLean.Crypto.Sha256.register, ``GoLean.Crypto.Sha256.register_sha2),
@@ -2433,10 +2970,8 @@ private def registeredTheoremsChunk8 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Crypto.Sha3.shakeInternalSize, ``GoLean.Crypto.Sha3.shakeInternalSize_eq),
    (``GoLean.Crypto.SignMessage.hashUnavailableError, ``GoLean.Crypto.SignMessage.hashUnavailableError_unknown),
    (``GoLean.Crypto.SignMessage.signMessage, ``GoLean.Crypto.SignMessage.signMessage_direct_shortCircuit),
-   (``GoLean.Crypto.SignMessage.signMessage, ``GoLean.Crypto.SignMessage.signMessage_writeErrorContinues)]
-
-private def registeredTheoremsChunk9 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Crypto.Subtle.DataIndependentTiming.setDITDisabled, ``GoLean.Crypto.Subtle.DataIndependentTiming.setDITDisabled_clears),
+   (``GoLean.Crypto.SignMessage.signMessage, ``GoLean.Crypto.SignMessage.signMessage_writeErrorContinues),
+   (``GoLean.Crypto.Subtle.DataIndependentTiming.setDITDisabled, ``GoLean.Crypto.Subtle.DataIndependentTiming.setDITDisabled_clears),
    (``GoLean.Crypto.Subtle.DataIndependentTiming.setDITEnabled, ``GoLean.Crypto.Subtle.DataIndependentTiming.setDITEnabled_returnsPrevious),
    (``GoLean.Crypto.Subtle.DataIndependentTiming.withDataIndependentTiming, ``GoLean.Crypto.Subtle.DataIndependentTiming.withDataIndependentTiming_restores),
    (``GoLean.Crypto.Subtle.constantTimeByteEq, ``GoLean.Crypto.Subtle.constantTimeByteEq_one),
@@ -2448,6 +2983,8 @@ private def registeredTheoremsChunk9 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Crypto.Subtle.constantTimeSelect, ``GoLean.Crypto.Subtle.constantTimeSelect_zero),
    (``GoLean.Crypto.Subtle.xorBytes, ``GoLean.Crypto.Subtle.xorBytes_sameByte),
    (``GoLean.Crypto.Subtle.xorBytes, ``GoLean.Crypto.Subtle.xorBytes_short),
+   (``GoLean.Crypto.Tls.sliceForAppend, ``GoLean.Crypto.Tls.sliceForAppend_allocates),
+   (``GoLean.Crypto.Tls.sliceForAppend, ``GoLean.Crypto.Tls.sliceForAppend_negative),
    (``GoLean.Crypto.X509.Pkix.oidInAttributeTypeAndValue, ``GoLean.Crypto.X509.Pkix.oidInAttributeTypeAndValue_iff_mem),
    (``GoLean.Crypto.hashFunc, ``GoLean.Crypto.hashFunc_identity),
    (``GoLean.Crypto.hashSize, ``GoLean.Crypto.hashSize_mldsaMu),
@@ -2477,8 +3014,10 @@ private def registeredTheoremsChunk9 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Encoding.Binary.bigUint32, ``GoLean.Encoding.Binary.bigUint32_prefix),
    (``GoLean.Encoding.Binary.bigUint32, ``GoLean.Encoding.Binary.bigUint32_short),
    (``GoLean.Encoding.Binary.bigUint64, ``GoLean.Encoding.Binary.bigUint64_prefix),
-   (``GoLean.Encoding.Binary.bigUint64, ``GoLean.Encoding.Binary.bigUint64_short),
-   (``GoLean.Encoding.Binary.binaryAppend, ``GoLean.Encoding.Binary.binaryAppend_bad_type),
+   (``GoLean.Encoding.Binary.bigUint64, ``GoLean.Encoding.Binary.bigUint64_short)]
+
+private def registeredTheoremsChunk12 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Encoding.Binary.binaryAppend, ``GoLean.Encoding.Binary.binaryAppend_bad_type),
    (``GoLean.Encoding.Binary.binaryDecode, ``GoLean.Encoding.Binary.binaryDecode_short),
    (``GoLean.Encoding.Binary.binaryEncode, ``GoLean.Encoding.Binary.binaryEncode_short),
    (``GoLean.Encoding.Binary.binaryRead, ``GoLean.Encoding.Binary.binaryRead_bad_form),
@@ -2563,10 +3102,8 @@ private def registeredTheoremsChunk9 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Encoding.Json.BufferViews.decoderStateOptions, ``GoLean.Encoding.Json.BufferViews.decoderStateOptions_slot),
    (``GoLean.Encoding.Json.BufferViews.decoderUnreadBuffer, ``GoLean.Encoding.Json.BufferViews.decoderUnreadBuffer_same),
    (``GoLean.Encoding.Json.BufferViews.encodeOffsetAt, ``GoLean.Encoding.Json.BufferViews.encodeOffsetAt_zero),
-   (``GoLean.Encoding.Json.BufferViews.encodePreviousOffsetEnd, ``GoLean.Encoding.Json.BufferViews.encodePreviousOffsetEnd_sum)]
-
-private def registeredTheoremsChunk10 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Encoding.Json.BufferViews.encoderOptions, ``GoLean.Encoding.Json.BufferViews.encoderOptions_slot),
+   (``GoLean.Encoding.Json.BufferViews.encodePreviousOffsetEnd, ``GoLean.Encoding.Json.BufferViews.encodePreviousOffsetEnd_sum),
+   (``GoLean.Encoding.Json.BufferViews.encoderOptions, ``GoLean.Encoding.Json.BufferViews.encoderOptions_slot),
    (``GoLean.Encoding.Json.BufferViews.encoderStateOptions, ``GoLean.Encoding.Json.BufferViews.encoderStateOptions_slot),
    (``GoLean.Encoding.Json.BufferViews.inputOffset, ``GoLean.Encoding.Json.BufferViews.inputOffset_same),
    (``GoLean.Encoding.Json.BufferViews.invalidatePreviousRead, ``GoLean.Encoding.Json.BufferViews.invalidatePreviousRead_noReader),
@@ -2607,8 +3144,10 @@ private def registeredTheoremsChunk10 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Encoding.Json.ErrorStructures.newDuplicateNameError, ``GoLean.Encoding.Json.ErrorStructures.newDuplicateNameError_escaping),
    (``GoLean.Encoding.Json.ErrorStructures.unwrapSemanticError, ``GoLean.Encoding.Json.ErrorStructures.unwrapSemanticError_nilReceiver),
    (``GoLean.Encoding.Json.Indirect.fieldByIndex, ``GoLean.Encoding.Json.Indirect.fieldByIndex_empty),
-   (``GoLean.Encoding.Json.Indirect.indirect, ``GoLean.Encoding.Json.Indirect.indirect_nilCannotSet),
-   (``GoLean.Encoding.Json.Intern.hash64, ``GoLean.Encoding.Json.Intern.hash64_zero),
+   (``GoLean.Encoding.Json.Indirect.indirect, ``GoLean.Encoding.Json.Indirect.indirect_nilCannotSet)]
+
+private def registeredTheoremsChunk13 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Encoding.Json.Intern.hash64, ``GoLean.Encoding.Json.Intern.hash64_zero),
    (``GoLean.Encoding.Json.Intern.makeString, ``GoLean.Encoding.Json.Intern.makeString_empty),
    (``GoLean.Encoding.Json.Kinds.mapKeyWithUniqueRepresentation, ``GoLean.Encoding.Json.Kinds.uniqueStringKey),
    (``GoLean.Encoding.Json.Kinds.stringOrNumberKind, ``GoLean.Encoding.Json.Kinds.stringOrNumberKind_distinct),
@@ -2693,10 +3232,8 @@ private def registeredTheoremsChunk10 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Encoding.Json.StackPointer.encoderAppendStackPointer, ``GoLean.Encoding.Json.StackPointer.encoderAppendStackPointer_root),
    (``GoLean.Encoding.Json.StackPointer.encoderStackDepth, ``GoLean.Encoding.Json.StackPointer.encoderStackDepth_root),
    (``GoLean.Encoding.Json.StackPointer.encoderStackIndex, ``GoLean.Encoding.Json.StackPointer.encoderStackIndex_root),
-   (``GoLean.Encoding.Json.StackPointer.encoderStackPointer, ``GoLean.Encoding.Json.StackPointer.encoderStackPointer_root)]
-
-private def registeredTheoremsChunk11 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Encoding.Json.StackPointer.stateReset, ``GoLean.Encoding.Json.StackPointer.stateReset_root),
+   (``GoLean.Encoding.Json.StackPointer.encoderStackPointer, ``GoLean.Encoding.Json.StackPointer.encoderStackPointer_root),
+   (``GoLean.Encoding.Json.StackPointer.stateReset, ``GoLean.Encoding.Json.StackPointer.stateReset_root),
    (``GoLean.Encoding.Json.StateEntryFlags.decrement, ``GoLean.Encoding.Json.StateEntryFlags.decrement_wrap),
    (``GoLean.Encoding.Json.StateEntryFlags.disableNamespace, ``GoLean.Encoding.Json.StateEntryFlags.disableNamespace_bits),
    (``GoLean.Encoding.Json.StateEntryFlags.entryLength, ``GoLean.Encoding.Json.StateEntryFlags.entryLength_count),
@@ -2737,8 +3274,10 @@ private def registeredTheoremsChunk11 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Encoding.Json.TextOptions.spaceAfterComma, ``GoLean.Encoding.Json.TextOptions.spaceAfterComma_on),
    (``GoLean.Encoding.Json.TextOptions.withIndent, ``GoLean.Encoding.Json.TextOptions.withIndent_tab),
    (``GoLean.Encoding.Json.TextOptions.withIndentPrefix, ``GoLean.Encoding.Json.TextOptions.withIndentPrefix_invalid),
-   (``GoLean.Encoding.Json.TimeLexical.appendFracBase10, ``GoLean.Encoding.Json.TimeLexical.appendFracBase10_trim),
-   (``GoLean.Encoding.Json.TimeLexical.appendPaddedBase10, ``GoLean.Encoding.Json.TimeLexical.appendPaddedBase10_short),
+   (``GoLean.Encoding.Json.TimeLexical.appendFracBase10, ``GoLean.Encoding.Json.TimeLexical.appendFracBase10_trim)]
+
+private def registeredTheoremsChunk14 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Encoding.Json.TimeLexical.appendPaddedBase10, ``GoLean.Encoding.Json.TimeLexical.appendPaddedBase10_short),
    (``GoLean.Encoding.Json.TimeLexical.bytesCutByte, ``GoLean.Encoding.Json.TimeLexical.bytesCutByte_emptySuffix),
    (``GoLean.Encoding.Json.TimeLexical.consumeSign, ``GoLean.Encoding.Json.TimeLexical.consumeSign_plusDisabled),
    (``GoLean.Encoding.Json.TimeLexical.mayAppendDurationSign, ``GoLean.Encoding.Json.TimeLexical.duration_append_min),
@@ -2823,10 +3362,8 @@ private def registeredTheoremsChunk11 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Encoding.Json.Wire.consumeTrue, ``GoLean.Encoding.Json.Wire.consumeTrue_case),
    (``GoLean.Encoding.Json.Wire.consumeWhitespace, ``GoLean.Encoding.Json.Wire.consumeWhitespace_verticalTab),
    (``GoLean.Encoding.Json.Wire.hasSuffixByte, ``GoLean.Encoding.Json.Wire.hasSuffixByte_empty),
-   (``GoLean.Encoding.Json.Wire.invalidTextError, ``GoLean.Encoding.Json.Wire.invalidTextError_emptyWhat)]
-
-private def registeredTheoremsChunk12 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Encoding.Json.Wire.isCanonical, ``GoLean.Encoding.Json.Wire.isCanonical_otherBits),
+   (``GoLean.Encoding.Json.Wire.invalidTextError, ``GoLean.Encoding.Json.Wire.invalidTextError_emptyWhat),
+   (``GoLean.Encoding.Json.Wire.isCanonical, ``GoLean.Encoding.Json.Wire.isCanonical_otherBits),
    (``GoLean.Encoding.Json.Wire.isInvalidUTF8, ``GoLean.Encoding.Json.Wire.isInvalidUTF8_literalReplacement),
    (``GoLean.Encoding.Json.Wire.isVerbatim, ``GoLean.Encoding.Json.Wire.isVerbatim_otherBits),
    (``GoLean.Encoding.Json.Wire.joinValueFlags, ``GoLean.Encoding.Json.Wire.joinValueFlags_accumulates),
@@ -2854,8 +3391,12 @@ private def registeredTheoremsChunk12 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Encoding.Json.appendHTMLEscape, ``GoLean.Encoding.Json.appendHTMLEscape_partial),
    (``GoLean.Encoding.Json.appendIndent, ``GoLean.Encoding.Json.appendIndent_failure),
    (``GoLean.Encoding.Json.appendIndent, ``GoLean.Encoding.Json.appendIndent_partialPlaceholder),
+   (``GoLean.Encoding.Json.appendMarshaledDuration, ``GoLean.Encoding.Json.appendMarshaledDuration_microsecondUnits),
+   (``GoLean.Encoding.Json.appendMarshaledDuration, ``GoLean.Encoding.Json.appendMarshaledDuration_zeroISO),
    (``GoLean.Encoding.Json.appendPointerSuffix, ``GoLean.Encoding.Json.appendPointerSuffix_retainsBase),
    (``GoLean.Encoding.Json.appendPointerSuffix, ``GoLean.Encoding.Json.appendPointerSuffix_reversesTokens),
+   (``GoLean.Encoding.Json.appendTimeUnix, ``GoLean.Encoding.Json.appendTimeUnix_negativeNanosecond),
+   (``GoLean.Encoding.Json.appendTimeUnix, ``GoLean.Encoding.Json.appendTimeUnix_slowPathPads),
    (``GoLean.Encoding.Json.boolsJSONOptions, ``GoLean.Encoding.Json.boolsJSONOptions_unit),
    (``GoLean.Encoding.Json.callMethodsWithLegacySemantics, ``GoLean.Encoding.Json.callMethodsWithLegacySemantics_bits),
    (``GoLean.Encoding.Json.checkNextValue, ``GoLean.Encoding.Json.checkNextValue_peekError),
@@ -2863,10 +3404,20 @@ private def registeredTheoremsChunk12 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Encoding.Json.checkValid, ``GoLean.Encoding.Json.checkValid_eof),
    (``GoLean.Encoding.Json.checkValid, ``GoLean.Encoding.Json.checkValid_readError),
    (``GoLean.Encoding.Json.checkValid, ``GoLean.Encoding.Json.checkValid_value),
-   (``GoLean.Encoding.Json.compact, ``GoLean.Encoding.Json.compact_failure),
-   (``GoLean.Encoding.Json.compact, ``GoLean.Encoding.Json.compact_success),
+   (``GoLean.Encoding.Json.compact, ``GoLean.Encoding.Json.compact_failure)]
+
+private def registeredTheoremsChunk15 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Encoding.Json.compact, ``GoLean.Encoding.Json.compact_success),
    (``GoLean.Encoding.Json.compareObjectMember, ``GoLean.Encoding.Json.compareObjectMember_ignoresLeadingSeparators),
    (``GoLean.Encoding.Json.compareObjectMember, ``GoLean.Encoding.Json.compareObjectMember_prefersName),
+   (``GoLean.Encoding.Json.consumeArray, ``GoLean.Encoding.Json.consumeArray_maxDepth),
+   (``GoLean.Encoding.Json.consumeArray, ``GoLean.Encoding.Json.consumeArray_trailingComma),
+   (``GoLean.Encoding.Json.consumeDecoderValue, ``GoLean.Encoding.Json.consumeDecoderValue_incompleteTrue),
+   (``GoLean.Encoding.Json.consumeDecoderValue, ``GoLean.Encoding.Json.consumeDecoderValue_refilledTrue),
+   (``GoLean.Encoding.Json.consumeObject, ``GoLean.Encoding.Json.consumeObject_escapedDuplicate),
+   (``GoLean.Encoding.Json.consumeObject, ``GoLean.Encoding.Json.consumeObject_maxDepth),
+   (``GoLean.Encoding.Json.consumeTagOption, ``GoLean.Encoding.Json.consumeTagOption_disallowedQuote),
+   (``GoLean.Encoding.Json.consumeTagOption, ``GoLean.Encoding.Json.consumeTagOption_quotedComma),
    (``GoLean.Encoding.Json.countEncoderDelimWhitespace, ``GoLean.Encoding.Json.countEncoderDelimWhitespace_colon),
    (``GoLean.Encoding.Json.countNextDelimWhitespace, ``GoLean.Encoding.Json.countNextDelimWhitespace_comma),
    (``GoLean.Encoding.Json.countNextDelimWhitespace, ``GoLean.Encoding.Json.countNextDelimWhitespace_value),
@@ -2937,12 +3488,18 @@ private def registeredTheoremsChunk12 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Encoding.Json.htmlEscape, ``GoLean.Encoding.Json.htmlEscape_separator),
    (``GoLean.Encoding.Json.indent, ``GoLean.Encoding.Json.indent_legacyTrailing),
    (``GoLean.Encoding.Json.indent, ``GoLean.Encoding.Json.indent_preservesOnError),
+   (``GoLean.Encoding.Json.internalMarshalEncode, ``GoLean.Encoding.Json.internalMarshalEncode_nil),
+   (``GoLean.Encoding.Json.internalMarshalEncode, ``GoLean.Encoding.Json.internalMarshalEncode_pointerFailure),
+   (``GoLean.Encoding.Json.internalUnmarshalDecode, ``GoLean.Encoding.Json.internalUnmarshalDecode_finalLegacyEOF),
+   (``GoLean.Encoding.Json.internalUnmarshalDecode, ``GoLean.Encoding.Json.internalUnmarshalDecode_invalid),
    (``GoLean.Encoding.Json.invalidUTF8Error, ``GoLean.Encoding.Json.invalidUTF8Error_nil),
    (``GoLean.Encoding.Json.invalidUnmarshalError, ``GoLean.Encoding.Json.invalidUnmarshalError_missing),
    (``GoLean.Encoding.Json.isTagLetterOrDigit, ``GoLean.Encoding.Json.isTagLetterOrDigit_outside),
    (``GoLean.Encoding.Json.isTagLetterOrDigit, ``GoLean.Encoding.Json.isTagLetterOrDigit_underscore),
    (``GoLean.Encoding.Json.joinMarshalers, ``GoLean.Encoding.Json.joinMarshalers_empty),
+   (``GoLean.Encoding.Json.joinMarshalers, ``GoLean.Encoding.Json.joinMarshalers_emptyFlag),
    (``GoLean.Encoding.Json.joinMarshalers, ``GoLean.Encoding.Json.joinMarshalers_nested),
+   (``GoLean.Encoding.Json.joinMarshalers, ``GoLean.Encoding.Json.joinMarshalers_onlyEmptyFlag),
    (``GoLean.Encoding.Json.joinMarshalers, ``GoLean.Encoding.Json.joinMarshalers_order),
    (``GoLean.Encoding.Json.joinOptions, ``GoLean.Encoding.Json.joinOptions_empty),
    (``GoLean.Encoding.Json.joinOptions, ``GoLean.Encoding.Json.joinOptions_indentOverride),
@@ -2950,35 +3507,104 @@ private def registeredTheoremsChunk12 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Encoding.Json.joinUnmarshalers, ``GoLean.Encoding.Json.joinUnmarshalers_empty),
    (``GoLean.Encoding.Json.joinUnmarshalers, ``GoLean.Encoding.Json.joinUnmarshalers_nested),
    (``GoLean.Encoding.Json.joinUnmarshalers, ``GoLean.Encoding.Json.joinUnmarshalers_order),
+   (``GoLean.Encoding.Json.lookupArshaler, ``GoLean.Encoding.Json.lookupArshaler_builds),
+   (``GoLean.Encoding.Json.lookupArshaler, ``GoLean.Encoding.Json.lookupArshaler_cached),
+   (``GoLean.Encoding.Json.lookupArshaler, ``GoLean.Encoding.Json.lookupArshaler_concurrent),
+   (``GoLean.Encoding.Json.lookupByFoldedName, ``GoLean.Encoding.Json.lookupByFoldedName_delimiters),
+   (``GoLean.Encoding.Json.lookupByFoldedName, ``GoLean.Encoding.Json.lookupByFoldedName_emptyMap),
+   (``GoLean.Encoding.Json.makeArrayArshaler, ``GoLean.Encoding.Json.makeArrayArshaler_emptyClears),
+   (``GoLean.Encoding.Json.makeArrayArshaler, ``GoLean.Encoding.Json.makeArrayArshaler_modernStops),
+   (``GoLean.Encoding.Json.makeBoolArshaler, ``GoLean.Encoding.Json.makeBoolArshaler_invalidTagPrecedesFormat),
+   (``GoLean.Encoding.Json.makeBoolArshaler, ``GoLean.Encoding.Json.makeBoolArshaler_nullMerge),
+   (``GoLean.Encoding.Json.makeBytesArshaler, ``GoLean.Encoding.Json.makeBytesArshaler_newlineMutates),
+   (``GoLean.Encoding.Json.makeBytesArshaler, ``GoLean.Encoding.Json.makeBytesArshaler_shortArray),
+   (``GoLean.Encoding.Json.makeDefaultArshaler, ``GoLean.Encoding.Json.makeDefaultArshaler_byteContainers),
+   (``GoLean.Encoding.Json.makeDefaultArshaler, ``GoLean.Encoding.Json.makeDefaultArshaler_unsupported),
+   (``GoLean.Encoding.Json.makeFloatArshaler, ``GoLean.Encoding.Json.makeFloatArshaler_legacyRangePreserves),
+   (``GoLean.Encoding.Json.makeFloatArshaler, ``GoLean.Encoding.Json.makeFloatArshaler_rangeCommit),
+   (``GoLean.Encoding.Json.makeIntArshaler, ``GoLean.Encoding.Json.makeIntArshaler_format),
+   (``GoLean.Encoding.Json.makeIntArshaler, ``GoLean.Encoding.Json.makeIntArshaler_legacyQuotedNull),
+   (``GoLean.Encoding.Json.makeInterfaceArshaler, ``GoLean.Encoding.Json.makeInterfaceArshaler_commitsModernDecode),
+   (``GoLean.Encoding.Json.makeInterfaceArshaler, ``GoLean.Encoding.Json.makeInterfaceArshaler_legacyNullPointer),
+   (``GoLean.Encoding.Json.makeInvalidArshaler, ``GoLean.Encoding.Json.makeInvalidArshaler_legacyNull),
+   (``GoLean.Encoding.Json.makeInvalidArshaler, ``GoLean.Encoding.Json.makeInvalidArshaler_modern),
+   (``GoLean.Encoding.Json.makeMapArshaler, ``GoLean.Encoding.Json.makeMapArshaler_duplicate),
+   (``GoLean.Encoding.Json.makeMapArshaler, ``GoLean.Encoding.Json.makeMapArshaler_legacyErrorStoresZero),
+   (``GoLean.Encoding.Json.makeMethodArshaler, ``GoLean.Encoding.Json.makeMethodArshaler_unsupportedFallsBack),
+   (``GoLean.Encoding.Json.makeMethodArshaler, ``GoLean.Encoding.Json.makeMethodArshaler_unsupportedMutation),
+   (``GoLean.Encoding.Json.makePointerArshaler, ``GoLean.Encoding.Json.makePointerArshaler_null),
+   (``GoLean.Encoding.Json.makePointerArshaler, ``GoLean.Encoding.Json.makePointerArshaler_retainsAllocationOnError),
+   (``GoLean.Encoding.Json.makeSliceArshaler, ``GoLean.Encoding.Json.makeSliceArshaler_empty)]
+
+private def registeredTheoremsChunk16 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Encoding.Json.makeSliceArshaler, ``GoLean.Encoding.Json.makeSliceArshaler_modernError),
+   (``GoLean.Encoding.Json.makeStringArshaler, ``GoLean.Encoding.Json.makeStringArshaler_nullMerge),
+   (``GoLean.Encoding.Json.makeStringArshaler, ``GoLean.Encoding.Json.makeStringArshaler_tagPrecedesFormat),
+   (``GoLean.Encoding.Json.makeStructArshaler, ``GoLean.Encoding.Json.makeStructArshaler_omittedNameAvailable),
+   (``GoLean.Encoding.Json.makeStructArshaler, ``GoLean.Encoding.Json.makeStructArshaler_zeroNotJSONEmpty),
+   (``GoLean.Encoding.Json.makeStructFields, ``GoLean.Encoding.Json.makeStructFields_fallbackTie),
+   (``GoLean.Encoding.Json.makeStructFields, ``GoLean.Encoding.Json.makeStructFields_shallowerFallback),
+   (``GoLean.Encoding.Json.makeTimeArshaler, ``GoLean.Encoding.Json.makeTimeArshaler_durationDefault),
+   (``GoLean.Encoding.Json.makeTimeArshaler, ``GoLean.Encoding.Json.makeTimeArshaler_explicitOverridesNano),
+   (``GoLean.Encoding.Json.makeUintArshaler, ``GoLean.Encoding.Json.makeUintArshaler_legacyQuotedNull),
+   (``GoLean.Encoding.Json.makeUintArshaler, ``GoLean.Encoding.Json.makeUintArshaler_negativeZero),
    (``GoLean.Encoding.Json.marshal, ``GoLean.Encoding.Json.marshal_legacy),
+   (``GoLean.Encoding.Json.marshalArrayAny, ``GoLean.Encoding.Json.marshalArrayAny_emptyAsNull),
+   (``GoLean.Encoding.Json.marshalArrayAny, ``GoLean.Encoding.Json.marshalArrayAny_stopsBeforeClosing),
+   (``GoLean.Encoding.Json.marshalEmbeddedFallbackAll, ``GoLean.Encoding.Json.marshalEmbeddedFallbackAll_duplicateBeforeWrite),
+   (``GoLean.Encoding.Json.marshalEmbeddedFallbackAll, ``GoLean.Encoding.Json.marshalEmbeddedFallbackAll_valueErrorKeepsName),
    (``GoLean.Encoding.Json.marshalEncode, ``GoLean.Encoding.Json.marshalEncode_duplicatePriority),
    (``GoLean.Encoding.Json.marshalEncode, ``GoLean.Encoding.Json.marshalEncode_restores),
-   (``GoLean.Encoding.Json.marshalEncode, ``GoLean.Encoding.Json.marshalEncode_whitespace)]
-
-private def registeredTheoremsChunk13 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Encoding.Json.marshalFunc, ``GoLean.Encoding.Json.marshalFunc_success),
+   (``GoLean.Encoding.Json.marshalEncode, ``GoLean.Encoding.Json.marshalEncode_whitespace),
+   (``GoLean.Encoding.Json.marshalFunc, ``GoLean.Encoding.Json.marshalFunc_success),
    (``GoLean.Encoding.Json.marshalFunc, ``GoLean.Encoding.Json.marshalFunc_syntax),
    (``GoLean.Encoding.Json.marshalFunc, ``GoLean.Encoding.Json.marshalFunc_unsupported),
    (``GoLean.Encoding.Json.marshalIndent, ``GoLean.Encoding.Json.marshalIndent_encodeError),
    (``GoLean.Encoding.Json.marshalIndent, ``GoLean.Encoding.Json.marshalIndent_encoded),
+   (``GoLean.Encoding.Json.marshalObjectAny, ``GoLean.Encoding.Json.marshalObjectAny_deterministicErrorPrefix),
+   (``GoLean.Encoding.Json.marshalObjectAny, ``GoLean.Encoding.Json.marshalObjectAny_emptyAsNull),
    (``GoLean.Encoding.Json.marshalToFunc, ``GoLean.Encoding.Json.marshalToFunc_complete),
    (``GoLean.Encoding.Json.marshalToFunc, ``GoLean.Encoding.Json.marshalToFunc_unsupported),
    (``GoLean.Encoding.Json.marshalV2, ``GoLean.Encoding.Json.marshalV2_legacyError),
    (``GoLean.Encoding.Json.marshalV2, ``GoLean.Encoding.Json.marshalV2_partial),
    (``GoLean.Encoding.Json.marshalV2, ``GoLean.Encoding.Json.marshalV2_suppressesNewline),
+   (``GoLean.Encoding.Json.marshalValueAny, ``GoLean.Encoding.Json.marshalValueAny_finite),
+   (``GoLean.Encoding.Json.marshalValueAny, ``GoLean.Encoding.Json.marshalValueAny_nonfinite),
    (``GoLean.Encoding.Json.marshalWrite, ``GoLean.Encoding.Json.marshalWrite_legacyError),
    (``GoLean.Encoding.Json.marshalWrite, ``GoLean.Encoding.Json.marshalWrite_v2),
    (``GoLean.Encoding.Json.marshalerError, ``GoLean.Encoding.Json.marshalerError_default),
    (``GoLean.Encoding.Json.marshalerErrorUnwrap, ``GoLean.Encoding.Json.marshalerErrorUnwrap_identity),
    (``GoLean.Encoding.Json.matchCaseSensitiveDelimiter, ``GoLean.Encoding.Json.matchCaseSensitiveDelimiter_bits),
    (``GoLean.Encoding.Json.mergeWithLegacySemantics, ``GoLean.Encoding.Json.mergeWithLegacySemantics_bits),
+   (``GoLean.Encoding.Json.newInvalidFormatError, ``GoLean.Encoding.Json.newInvalidFormatError_legacySkipFailure),
+   (``GoLean.Encoding.Json.newInvalidFormatError, ``GoLean.Encoding.Json.newInvalidFormatError_modernDoesNotSkip),
+   (``GoLean.Encoding.Json.newMarshalErrorBefore, ``GoLean.Encoding.Json.newMarshalErrorBefore_eof),
+   (``GoLean.Encoding.Json.newMarshalErrorBefore, ``GoLean.Encoding.Json.newMarshalErrorBefore_wrappedEOF),
+   (``GoLean.Encoding.Json.newSemanticErrorWithPosition, ``GoLean.Encoding.Json.newSemanticErrorWithPosition_keepsOffset),
    (``GoLean.Encoding.Json.newTextDecoder, ``GoLean.Encoding.Json.newTextDecoder_fresh),
    (``GoLean.Encoding.Json.newTextDecoder, ``GoLean.Encoding.Json.newTextDecoder_nil),
    (``GoLean.Encoding.Json.newTextEncoder, ``GoLean.Encoding.Json.newTextEncoder_explicitColon),
    (``GoLean.Encoding.Json.newTextEncoder, ``GoLean.Encoding.Json.newTextEncoder_multilineDefaults),
+   (``GoLean.Encoding.Json.newUnmarshalErrorAfter, ``GoLean.Encoding.Json.newUnmarshalErrorAfter_legacyArrayOffset),
+   (``GoLean.Encoding.Json.newUnmarshalErrorAfter, ``GoLean.Encoding.Json.newUnmarshalErrorAfter_modernOffset),
+   (``GoLean.Encoding.Json.newUnmarshalErrorAfterWithSkipping, ``GoLean.Encoding.Json.newUnmarshalErrorAfterWithSkipping_modern),
+   (``GoLean.Encoding.Json.newUnmarshalErrorAfterWithSkipping, ``GoLean.Encoding.Json.newUnmarshalErrorAfterWithSkipping_partialFailure),
+   (``GoLean.Encoding.Json.newUnmarshalErrorAfterWithValue, ``GoLean.Encoding.Json.newUnmarshalErrorAfterWithValue_keepsDiagnostic),
+   (``GoLean.Encoding.Json.newUnmarshalErrorAfterWithValue, ``GoLean.Encoding.Json.newUnmarshalErrorAfterWithValue_number),
+   (``GoLean.Encoding.Json.newUnmarshalErrorBefore, ``GoLean.Encoding.Json.newUnmarshalErrorBefore_kind),
+   (``GoLean.Encoding.Json.newUnmarshalErrorBeforeWithSkipping, ``GoLean.Encoding.Json.newUnmarshalErrorBeforeWithSkipping_failure),
+   (``GoLean.Encoding.Json.newUnmarshalErrorBeforeWithSkipping, ``GoLean.Encoding.Json.newUnmarshalErrorBeforeWithSkipping_modern),
    (``GoLean.Encoding.Json.numberString, ``GoLean.Encoding.Json.numberString_preserves),
    (``GoLean.Encoding.Json.omitEmptyWithLegacySemantics, ``GoLean.Encoding.Json.omitEmptyWithLegacySemantics_bits),
    (``GoLean.Encoding.Json.parseBytesWithLooseRFC4648, ``GoLean.Encoding.Json.parseBytesWithLooseRFC4648_bits),
+   (``GoLean.Encoding.Json.parseDurationBase10, ``GoLean.Encoding.Json.parseDurationBase10_bareDot),
+   (``GoLean.Encoding.Json.parseDurationBase10, ``GoLean.Encoding.Json.parseDurationBase10_negativeZero),
+   (``GoLean.Encoding.Json.parseDurationISO8601, ``GoLean.Encoding.Json.parseDurationISO8601_negativeLimit),
+   (``GoLean.Encoding.Json.parseDurationISO8601, ``GoLean.Encoding.Json.parseDurationISO8601_nominal),
+   (``GoLean.Encoding.Json.parseFieldOptions, ``GoLean.Encoding.Json.parseFieldOptions_ignoredDash),
+   (``GoLean.Encoding.Json.parseFieldOptions, ``GoLean.Encoding.Json.parseFieldOptions_unexported),
+   (``GoLean.Encoding.Json.parseTimeUnix, ``GoLean.Encoding.Json.parseTimeUnix_negativeHalfSecond),
+   (``GoLean.Encoding.Json.parseTimeUnix, ``GoLean.Encoding.Json.parseTimeUnix_truncatedNegativeNanosecond),
    (``GoLean.Encoding.Json.parseTimeWithLooseRFC3339, ``GoLean.Encoding.Json.parseTimeWithLooseRFC3339_bits),
    (``GoLean.Encoding.Json.peekBufferedKind, ``GoLean.Encoding.Json.peekBufferedKind_usesPositiveCache),
    (``GoLean.Encoding.Json.peekTextKind, ``GoLean.Encoding.Json.peekTextKind_forwards),
@@ -2999,8 +3625,12 @@ private def registeredTheoremsChunk13 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Encoding.Json.readJsontextValue, ``GoLean.Encoding.Json.readJsontextValue_arrayPreservesInteriorWhitespace),
    (``GoLean.Encoding.Json.readJsontextValue, ``GoLean.Encoding.Json.readJsontextValue_errorPreservesOffset),
    (``GoLean.Encoding.Json.reformatArray, ``GoLean.Encoding.Json.reformatArray_empty),
+   (``GoLean.Encoding.Json.reformatObject, ``GoLean.Encoding.Json.reformatObject_depth),
+   (``GoLean.Encoding.Json.reformatObject, ``GoLean.Encoding.Json.reformatObject_empty),
    (``GoLean.Encoding.Json.reformatValue, ``GoLean.Encoding.Json.reformatValue_dispatchesArray),
    (``GoLean.Encoding.Json.reformatValue, ``GoLean.Encoding.Json.reformatValue_truncatedNull),
+   (``GoLean.Encoding.Json.reorderObjectMembers, ``GoLean.Encoding.Json.reorderObjectMembers_swap),
+   (``GoLean.Encoding.Json.reorderObjectsFromDecoder, ``GoLean.Encoding.Json.reorderObjectsFromDecoder_empty),
    (``GoLean.Encoding.Json.reportErrorsWithLegacySemantics, ``GoLean.Encoding.Json.reportErrorsWithLegacySemantics_bits),
    (``GoLean.Encoding.Json.resetDecoderState, ``GoLean.Encoding.Json.resetDecoderState_startsAtBuffer),
    (``GoLean.Encoding.Json.resetEncoderState, ``GoLean.Encoding.Json.resetEncoderState_keepsSuppliedBuffer),
@@ -3012,25 +3642,48 @@ private def registeredTheoremsChunk13 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Encoding.Json.semanticErrorText, ``GoLean.Encoding.Json.semanticErrorText_omitsLongValue),
    (``GoLean.Encoding.Json.semanticErrorText, ``GoLean.Encoding.Json.semanticErrorText_pointerPrecedence),
    (``GoLean.Encoding.Json.stringifyWithLegacySemantics, ``GoLean.Encoding.Json.stringifyWithLegacySemantics_bits),
+   (``GoLean.Encoding.Json.structFieldsReindex, ``GoLean.Encoding.Json.structFieldsReindex_fallbackTail),
+   (``GoLean.Encoding.Json.structFieldsReindex, ``GoLean.Encoding.Json.structFieldsReindex_singleton),
    (``GoLean.Encoding.Json.syntaxError, ``GoLean.Encoding.Json.syntaxError_value),
+   (``GoLean.Encoding.Json.timeAppendMarshal, ``GoLean.Encoding.Json.timeAppendMarshal_customKeepsPrefix),
+   (``GoLean.Encoding.Json.timeAppendMarshal, ``GoLean.Encoding.Json.timeAppendMarshal_yearErrorDropsPrefix),
+   (``GoLean.Encoding.Json.timeArshalerUnmarshal, ``GoLean.Encoding.Json.timeArshalerUnmarshal_looseSkipsChecks),
+   (``GoLean.Encoding.Json.timeArshalerUnmarshal, ``GoLean.Encoding.Json.timeArshalerUnmarshal_strictKeepsParsed),
    (``GoLean.Encoding.Json.timeHasCustomFormat, ``GoLean.Encoding.Json.timeHasCustomFormat_iff),
+   (``GoLean.Encoding.Json.timeInitFormat, ``GoLean.Encoding.Json.timeInitFormat_empty),
+   (``GoLean.Encoding.Json.timeInitFormat, ``GoLean.Encoding.Json.timeInitFormat_unixNano),
+   (``GoLean.Encoding.Json.timeInitFormat, ``GoLean.Encoding.Json.timeInitFormat_unknownIdentifier),
    (``GoLean.Encoding.Json.timeIsNumeric, ``GoLean.Encoding.Json.timeIsNumeric_iff),
+   (``GoLean.Encoding.Json.typedArshalersLookup, ``GoLean.Encoding.Json.typedArshalersLookup_cachedFallback),
+   (``GoLean.Encoding.Json.typedArshalersLookup, ``GoLean.Encoding.Json.typedArshalersLookup_missingFallback),
    (``GoLean.Encoding.Json.unmarshal, ``GoLean.Encoding.Json.unmarshal_legacy),
    (``GoLean.Encoding.Json.unmarshalAnyWithRawNumber, ``GoLean.Encoding.Json.unmarshalAnyWithRawNumber_bits),
+   (``GoLean.Encoding.Json.unmarshalArrayAny, ``GoLean.Encoding.Json.unmarshalArrayAny_legacyKeepsFirst),
+   (``GoLean.Encoding.Json.unmarshalArrayAny, ``GoLean.Encoding.Json.unmarshalArrayAny_modernStops),
    (``GoLean.Encoding.Json.unmarshalArrayFromAnyLength, ``GoLean.Encoding.Json.unmarshalArrayFromAnyLength_bits),
    (``GoLean.Encoding.Json.unmarshalDecode, ``GoLean.Encoding.Json.unmarshalDecode_duplicatePriority),
    (``GoLean.Encoding.Json.unmarshalDecode, ``GoLean.Encoding.Json.unmarshalDecode_invalidUTF8),
    (``GoLean.Encoding.Json.unmarshalDecode, ``GoLean.Encoding.Json.unmarshalDecode_restores),
+   (``GoLean.Encoding.Json.unmarshalDuration, ``GoLean.Encoding.Json.unmarshalDuration_decimalResult)]
+
+private def registeredTheoremsChunk17 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Encoding.Json.unmarshalDuration, ``GoLean.Encoding.Json.unmarshalDuration_isoFailure),
+   (``GoLean.Encoding.Json.unmarshalEmbeddedFallbackNext, ``GoLean.Encoding.Json.unmarshalEmbeddedFallbackNext_mapStoresResult),
+   (``GoLean.Encoding.Json.unmarshalEmbeddedFallbackNext, ``GoLean.Encoding.Json.unmarshalEmbeddedFallbackNext_rawReadError),
    (``GoLean.Encoding.Json.unmarshalFieldError, ``GoLean.Encoding.Json.unmarshalFieldError_missingType),
    (``GoLean.Encoding.Json.unmarshalFromFunc, ``GoLean.Encoding.Json.unmarshalFromFunc_earlyEOF),
    (``GoLean.Encoding.Json.unmarshalFromFunc, ``GoLean.Encoding.Json.unmarshalFromFunc_unsupported),
    (``GoLean.Encoding.Json.unmarshalFunc, ``GoLean.Encoding.Json.unmarshalFunc_callbackError),
    (``GoLean.Encoding.Json.unmarshalFunc, ``GoLean.Encoding.Json.unmarshalFunc_readError),
    (``GoLean.Encoding.Json.unmarshalFunc, ``GoLean.Encoding.Json.unmarshalFunc_unsupported),
+   (``GoLean.Encoding.Json.unmarshalObjectAny, ``GoLean.Encoding.Json.unmarshalObjectAny_duplicate),
+   (``GoLean.Encoding.Json.unmarshalObjectAny, ``GoLean.Encoding.Json.unmarshalObjectAny_legacyKeepsLast),
    (``GoLean.Encoding.Json.unmarshalRead, ``GoLean.Encoding.Json.unmarshalRead_legacyLookaheadPreservesDestination),
    (``GoLean.Encoding.Json.unmarshalRead, ``GoLean.Encoding.Json.unmarshalRead_tailErrorKeepsUpdate),
    (``GoLean.Encoding.Json.unmarshalTypeError, ``GoLean.Encoding.Json.unmarshalTypeError_missingType),
    (``GoLean.Encoding.Json.unmarshalTypeErrorUnwrap, ``GoLean.Encoding.Json.unmarshalTypeErrorUnwrap_identity),
+   (``GoLean.Encoding.Json.unmarshalValueAny, ``GoLean.Encoding.Json.unmarshalValueAny_range),
+   (``GoLean.Encoding.Json.unmarshalValueAny, ``GoLean.Encoding.Json.unmarshalValueAny_raw),
    (``GoLean.Encoding.Json.unsupportedTypeError, ``GoLean.Encoding.Json.unsupportedTypeError_missing),
    (``GoLean.Encoding.Json.unsupportedValueError, ``GoLean.Encoding.Json.unsupportedValueError_raw),
    (``GoLean.Encoding.Json.unwriteEmptyObjectMember, ``GoLean.Encoding.Json.unwriteEmptyObjectMember_keepsNonempty),
@@ -3083,10 +3736,8 @@ private def registeredTheoremsChunk13 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Go.Constant.constantSign, ``GoLean.Go.Constant.constantSign_mixed),
    (``GoLean.Go.Constant.constantSign, ``GoLean.Go.Constant.constantSign_unknown),
    (``GoLean.Go.Constant.constantSign, ``GoLean.Go.Constant.constantSign_wrongType),
-   (``GoLean.Go.Constant.constantVal, ``GoLean.Go.Constant.constantVal_bigFloat)]
-
-private def registeredTheoremsChunk14 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Go.Constant.constantVal, ``GoLean.Go.Constant.constantVal_bigInt),
+   (``GoLean.Go.Constant.constantVal, ``GoLean.Go.Constant.constantVal_bigFloat),
+   (``GoLean.Go.Constant.constantVal, ``GoLean.Go.Constant.constantVal_bigInt),
    (``GoLean.Go.Constant.constantVal, ``GoLean.Go.Constant.constantVal_bigRat),
    (``GoLean.Go.Constant.constantVal, ``GoLean.Go.Constant.constantVal_complex),
    (``GoLean.Go.Constant.constantVal, ``GoLean.Go.Constant.constantVal_string_nil),
@@ -3143,8 +3794,10 @@ private def registeredTheoremsChunk14 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Go.Constant.newNumericFloat, ``GoLean.Go.Constant.newNumericFloat_zero),
    (``GoLean.Go.Constant.newNumericInt, ``GoLean.Go.Constant.newNumericInt_zero),
    (``GoLean.Go.Constant.newNumericRat, ``GoLean.Go.Constant.newNumericRat_zero),
-   (``GoLean.Go.Constant.promoteIntToFloat, ``GoLean.Go.Constant.promoteIntToFloat_zero),
-   (``GoLean.Go.Constant.promoteRatToFloat, ``GoLean.Go.Constant.promoteRatToFloat_zero),
+   (``GoLean.Go.Constant.promoteIntToFloat, ``GoLean.Go.Constant.promoteIntToFloat_zero)]
+
+private def registeredTheoremsChunk18 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Go.Constant.promoteRatToFloat, ``GoLean.Go.Constant.promoteRatToFloat_zero),
    (``GoLean.Go.Constant.quoExact, ``GoLean.Go.Constant.quoExact_zero),
    (``GoLean.Go.Constant.ratExactDisplay, ``GoLean.Go.Constant.ratExactDisplay_integral),
    (``GoLean.Go.Constant.ratString, ``GoLean.Go.Constant.ratString_zero),
@@ -3213,10 +3866,8 @@ private def registeredTheoremsChunk14 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Go.Types.AliasResolution.unalias, ``GoLean.Go.Types.AliasResolution.unalias_typed_nil),
    (``GoLean.Go.Types.AllBasic.allBasic, ``GoLean.Go.Types.AllBasic.allBasic_no_specific),
    (``GoLean.Go.Types.AllBasic.allBasic, ``GoLean.Go.Types.AllBasic.allBasic_pair),
-   (``GoLean.Go.Types.AllBasic.allBasic, ``GoLean.Go.Types.AllBasic.allBasic_rejects_nonbasic)]
-
-private def registeredTheoremsChunk15 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Go.Types.AllBasic.allBoolean, ``GoLean.Go.Types.AllBasic.allBoolean_mask),
+   (``GoLean.Go.Types.AllBasic.allBasic, ``GoLean.Go.Types.AllBasic.allBasic_rejects_nonbasic),
+   (``GoLean.Go.Types.AllBasic.allBoolean, ``GoLean.Go.Types.AllBasic.allBoolean_mask),
    (``GoLean.Go.Types.AllBasic.allInteger, ``GoLean.Go.Types.AllBasic.allInteger_mask),
    (``GoLean.Go.Types.AllBasic.allNumeric, ``GoLean.Go.Types.AllBasic.allNumeric_mask),
    (``GoLean.Go.Types.AllBasic.allNumericOrString, ``GoLean.Go.Types.AllBasic.allNumericOrString_mask),
@@ -3273,8 +3924,10 @@ private def registeredTheoremsChunk15 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Go.Types.FunctionName.writeFuncName, ``GoLean.Go.Types.FunctionName.writeFuncName_interface),
    (``GoLean.Go.Types.FunctionName.writeFuncName, ``GoLean.Go.Types.FunctionName.writeFuncName_missing),
    (``GoLean.Go.Types.GenericState.hasEmptyTypeset, ``GoLean.Go.Types.GenericState.hasEmptyTypeset_computed),
-   (``GoLean.Go.Types.GenericState.hasEmptyTypeset, ``GoLean.Go.Types.GenericState.hasEmptyTypeset_uncomputed),
-   (``GoLean.Go.Types.GenericState.isGeneric, ``GoLean.Go.Types.GenericState.isGeneric_alias_shortCircuit),
+   (``GoLean.Go.Types.GenericState.hasEmptyTypeset, ``GoLean.Go.Types.GenericState.hasEmptyTypeset_uncomputed)]
+
+private def registeredTheoremsChunk19 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Go.Types.GenericState.isGeneric, ``GoLean.Go.Types.GenericState.isGeneric_alias_shortCircuit),
    (``GoLean.Go.Types.GenericState.isGeneric, ``GoLean.Go.Types.GenericState.isGeneric_named_instance),
    (``GoLean.Go.Types.InfoLookups.objectOf, ``GoLean.Go.Types.InfoLookups.objectOf_def),
    (``GoLean.Go.Types.InfoLookups.objectOf, ``GoLean.Go.Types.InfoLookups.objectOf_use),
@@ -3343,10 +3996,8 @@ private def registeredTheoremsChunk15 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Go.Types.NamedMetadata.namedUnderlying, ``GoLean.Go.Types.NamedMetadata.namedUnderlying_nil),
    (``GoLean.Go.Types.NamedMethods.addMethod, ``GoLean.Go.Types.NamedMethods.addMethod_blank),
    (``GoLean.Go.Types.NamedMethods.addMethod, ``GoLean.Go.Types.NamedMethods.addMethod_instance),
-   (``GoLean.Go.Types.NamedMethods.instanceMethod, ``GoLean.Go.Types.NamedMethods.instanceMethod_cached)]
-
-private def registeredTheoremsChunk16 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Go.Types.NamedMethods.iterateMethods, ``GoLean.Go.Types.NamedMethods.iterateMethods_early_instance),
+   (``GoLean.Go.Types.NamedMethods.instanceMethod, ``GoLean.Go.Types.NamedMethods.instanceMethod_cached),
+   (``GoLean.Go.Types.NamedMethods.iterateMethods, ``GoLean.Go.Types.NamedMethods.iterateMethods_early_instance),
    (``GoLean.Go.Types.NamedMethods.iterateMethods, ``GoLean.Go.Types.NamedMethods.iterateMethods_ordinary),
    (``GoLean.Go.Types.NamedMethods.methodIndex, ``GoLean.Go.Types.NamedMethods.methodIndex_blank),
    (``GoLean.Go.Types.NewNamed.checkerNewNamed, ``GoLean.Go.Types.NewNamed.checkerNewNamed_cleanup),
@@ -3403,8 +4054,10 @@ private def registeredTheoremsChunk16 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Go.Types.SignatureMetadata.results, ``GoLean.Go.Types.SignatureMetadata.results_identity),
    (``GoLean.Go.Types.SignatureMetadata.typeParams, ``GoLean.Go.Types.SignatureMetadata.typeParams_identity),
    (``GoLean.Go.Types.SignatureMetadata.underlying, ``GoLean.Go.Types.SignatureMetadata.underlying_identity),
-   (``GoLean.Go.Types.SignatureMetadata.variadic, ``GoLean.Go.Types.SignatureMetadata.variadic_value),
-   (``GoLean.Go.Types.SubstMap.empty, ``GoLean.Go.Types.SubstMap.empty_nil),
+   (``GoLean.Go.Types.SignatureMetadata.variadic, ``GoLean.Go.Types.SignatureMetadata.variadic_value)]
+
+private def registeredTheoremsChunk20 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Go.Types.SubstMap.empty, ``GoLean.Go.Types.SubstMap.empty_nil),
    (``GoLean.Go.Types.SubstMap.lookup, ``GoLean.Go.Types.SubstMap.lookup_absent),
    (``GoLean.Go.Types.SubstMap.lookup, ``GoLean.Go.Types.SubstMap.lookup_last_write),
    (``GoLean.Go.Types.SubstMap.makeRenameMap, ``GoLean.Go.Types.SubstMap.makeRenameMap_single),
@@ -3473,10 +4126,8 @@ private def registeredTheoremsChunk16 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Go.Types.UnionTerms.termString, ``GoLean.Go.Types.UnionTerms.termString_nil),
    (``GoLean.Go.Types.UnionTerms.termTilde, ``GoLean.Go.Types.UnionTerms.termTilde_true),
    (``GoLean.Go.Types.UnionTerms.termType, ``GoLean.Go.Types.UnionTerms.termType_identity),
-   (``GoLean.Go.Types.UnionTerms.unionLen, ``GoLean.Go.Types.UnionTerms.unionLen_single)]
-
-private def registeredTheoremsChunk17 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Go.Types.UnionTerms.unionString, ``GoLean.Go.Types.UnionTerms.unionString_order),
+   (``GoLean.Go.Types.UnionTerms.unionLen, ``GoLean.Go.Types.UnionTerms.unionLen_single),
+   (``GoLean.Go.Types.UnionTerms.unionString, ``GoLean.Go.Types.UnionTerms.unionString_order),
    (``GoLean.Go.Types.UnionTerms.unionTerm, ``GoLean.Go.Types.UnionTerms.unionTerm_negative),
    (``GoLean.Go.Types.UnionTerms.unionTerms, ``GoLean.Go.Types.UnionTerms.unionTerms_first),
    (``GoLean.Go.Types.UnionTerms.unionUnderlying, ``GoLean.Go.Types.UnionTerms.unionUnderlying_self),
@@ -3533,8 +4184,10 @@ private def registeredTheoremsChunk17 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Go.Types.objectPos, ``GoLean.Go.Types.objectPos_reads),
    (``GoLean.Go.Types.objectScopePos, ``GoLean.Go.Types.objectScopePos_reads),
    (``GoLean.Go.Types.objectSetOrder, ``GoLean.Go.Types.objectSetOrder_only),
-   (``GoLean.Go.Types.objectSetOrder, ``GoLean.Go.Types.objectSetOrder_rejectZero),
-   (``GoLean.Go.Types.objectSetParent, ``GoLean.Go.Types.objectSetParent_only),
+   (``GoLean.Go.Types.objectSetOrder, ``GoLean.Go.Types.objectSetOrder_rejectZero)]
+
+private def registeredTheoremsChunk21 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Go.Types.objectSetParent, ``GoLean.Go.Types.objectSetParent_only),
    (``GoLean.Go.Types.objectSetScopePos, ``GoLean.Go.Types.objectSetScopePos_only),
    (``GoLean.Go.Types.objectSetType, ``GoLean.Go.Types.objectSetType_only),
    (``GoLean.Go.Types.objectString, ``GoLean.Go.Types.objectString_abstract),
@@ -3603,10 +4256,8 @@ private def registeredTheoremsChunk17 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Html.Template.ContextMetadata.contextMangle, ``GoLean.Html.Template.ContextMetadata.contextMangle_text),
    (``GoLean.Html.Template.ContextMetadata.contextString, ``GoLean.Html.Template.ContextMetadata.contextString_zero),
    (``GoLean.Html.Template.ContextMetadata.delimString, ``GoLean.Html.Template.ContextMetadata.delimString_unknown),
-   (``GoLean.Html.Template.ContextMetadata.elementString, ``GoLean.Html.Template.ContextMetadata.elementString_unknown)]
-
-private def registeredTheoremsChunk18 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Html.Template.ContextMetadata.isComment, ``GoLean.Html.Template.ContextMetadata.isComment_jsComment),
+   (``GoLean.Html.Template.ContextMetadata.elementString, ``GoLean.Html.Template.ContextMetadata.elementString_unknown),
+   (``GoLean.Html.Template.ContextMetadata.isComment, ``GoLean.Html.Template.ContextMetadata.isComment_jsComment),
    (``GoLean.Html.Template.ContextMetadata.isInScriptLiteral, ``GoLean.Html.Template.ContextMetadata.isInScriptLiteral_regex),
    (``GoLean.Html.Template.ContextMetadata.isInTag, ``GoLean.Html.Template.ContextMetadata.isInTag_attrOnly),
    (``GoLean.Html.Template.ContextMetadata.stateString, ``GoLean.Html.Template.ContextMetadata.stateString_unknown),
@@ -3663,8 +4314,10 @@ private def registeredTheoremsChunk18 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Html.Template.ResourceEscaping.cssEscaper, ``GoLean.Html.Template.ResourceEscaping.cssEscaper_quote),
    (``GoLean.Html.Template.ResourceEscaping.cssValueFilter, ``GoLean.Html.Template.ResourceEscaping.cssValueFilter_trusted),
    (``GoLean.Html.Template.ResourceEscaping.filterSrcsetElement, ``GoLean.Html.Template.ResourceEscaping.filterSrcsetElement_nil),
-   (``GoLean.Html.Template.ResourceEscaping.srcsetFilterAndEscaper, ``GoLean.Html.Template.ResourceEscaping.srcsetFilterAndEscaper_trusted),
-   (``GoLean.Html.Template.ScriptStrings.jsRegexpEscaper, ``GoLean.Html.Template.ScriptStrings.jsRegexpEscaper_empty),
+   (``GoLean.Html.Template.ResourceEscaping.srcsetFilterAndEscaper, ``GoLean.Html.Template.ResourceEscaping.srcsetFilterAndEscaper_trusted)]
+
+private def registeredTheoremsChunk22 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Html.Template.ScriptStrings.jsRegexpEscaper, ``GoLean.Html.Template.ScriptStrings.jsRegexpEscaper_empty),
    (``GoLean.Html.Template.ScriptStrings.jsStrEscaper, ``GoLean.Html.Template.ScriptStrings.jsStrEscaper_existingEscape),
    (``GoLean.Html.Template.ScriptStrings.jsTmplLitEscaper, ``GoLean.Html.Template.ScriptStrings.jsTmplLitEscaper_dollar),
    (``GoLean.Html.Template.ScriptStrings.replace, ``GoLean.Html.Template.ScriptStrings.replace_controlPriority),
@@ -3733,10 +4386,8 @@ private def registeredTheoremsChunk18 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Html.Template.join, ``GoLean.Html.Template.join_urlAmbiguity),
    (``GoLean.Html.Template.joinRange, ``GoLean.Html.Template.joinRange_breakError),
    (``GoLean.Html.Template.joinRange, ``GoLean.Html.Template.joinRange_continueError),
-   (``GoLean.Html.Template.joinRange, ``GoLean.Html.Template.joinRange_empty)]
-
-private def registeredTheoremsChunk19 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Html.Template.jsEscapeString, ``GoLean.Html.Template.jsEscapeString_clean),
+   (``GoLean.Html.Template.joinRange, ``GoLean.Html.Template.joinRange_empty),
+   (``GoLean.Html.Template.jsEscapeString, ``GoLean.Html.Template.jsEscapeString_clean),
    (``GoLean.Html.Template.jsEscapeWrites, ``GoLean.Html.Template.jsEscapeWrites_null),
    (``GoLean.Html.Template.lookupAndEscapeTemplate, ``GoLean.Html.Template.lookupAndEscapeTemplate_cachedError),
    (``GoLean.Html.Template.lookupAndEscapeTemplate, ``GoLean.Html.Template.lookupAndEscapeTemplate_cachedSuccess),
@@ -3793,8 +4444,10 @@ private def registeredTheoremsChunk19 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Html.Template.templateFuncs, ``GoLean.Html.Template.templateFuncs_parseUnchangedOnError),
    (``GoLean.Html.Template.templateName, ``GoLean.Html.Template.templateName_missing_text),
    (``GoLean.Html.Template.templateName, ``GoLean.Html.Template.templateName_nil),
-   (``GoLean.Html.Template.templateName, ``GoLean.Html.Template.templateName_preserves_bytes),
-   (``GoLean.Html.Template.templateOption, ``GoLean.Html.Template.templateOption_empty),
+   (``GoLean.Html.Template.templateName, ``GoLean.Html.Template.templateName_preserves_bytes)]
+
+private def registeredTheoremsChunk23 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Html.Template.templateOption, ``GoLean.Html.Template.templateOption_empty),
    (``GoLean.Html.Template.templateOption, ``GoLean.Html.Template.templateOption_partial),
    (``GoLean.Html.Template.templateOption, ``GoLean.Html.Template.templateOption_stops),
    (``GoLean.Html.Template.templateParse, ``GoLean.Html.Template.templateParse_blocked),
@@ -3863,10 +4516,8 @@ private def registeredTheoremsChunk19 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Image.Color.rgba64Model, ``GoLean.Image.Color.rgba64Model_panic),
    (``GoLean.Image.Color.rgba64Model, ``GoLean.Image.Color.rgba64Model_return),
    (``GoLean.Image.Color.rgba64Model, ``GoLean.Image.Color.rgba64Model_same),
-   (``GoLean.Image.Color.rgba64RGBA, ``GoLean.Image.Color.rgba64RGBA_spec)]
-
-private def registeredTheoremsChunk20 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Image.Color.rgbaModel, ``GoLean.Image.Color.rgbaModel_panic),
+   (``GoLean.Image.Color.rgba64RGBA, ``GoLean.Image.Color.rgba64RGBA_spec),
+   (``GoLean.Image.Color.rgbaModel, ``GoLean.Image.Color.rgbaModel_panic),
    (``GoLean.Image.Color.rgbaModel, ``GoLean.Image.Color.rgbaModel_return),
    (``GoLean.Image.Color.rgbaModel, ``GoLean.Image.Color.rgbaModel_same),
    (``GoLean.Image.Color.rgbaRGBA, ``GoLean.Image.Color.rgbaRGBA_spec),
@@ -3923,8 +4574,10 @@ private def registeredTheoremsChunk20 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Index.Suffixarray.induceSubS64, ``GoLean.Index.Suffixarray.induceSubS64_alternating),
    (``GoLean.Index.Suffixarray.induceSubSByte32, ``GoLean.Index.Suffixarray.induceSubSByte32_alternating),
    (``GoLean.Index.Suffixarray.induceSubSByte64, ``GoLean.Index.Suffixarray.induceSubSByte64_alternating),
-   (``GoLean.Index.Suffixarray.intsGet, ``GoLean.Index.Suffixarray.intsGet_negative),
-   (``GoLean.Index.Suffixarray.intsLen, ``GoLean.Index.Suffixarray.intsLen_sum),
+   (``GoLean.Index.Suffixarray.intsGet, ``GoLean.Index.Suffixarray.intsGet_negative)]
+
+private def registeredTheoremsChunk24 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Index.Suffixarray.intsLen, ``GoLean.Index.Suffixarray.intsLen_sum),
    (``GoLean.Index.Suffixarray.intsSet, ``GoLean.Index.Suffixarray.intsSet_truncates),
    (``GoLean.Index.Suffixarray.intsSlice, ``GoLean.Index.Suffixarray.intsSlice_spare),
    (``GoLean.Index.Suffixarray.length32, ``GoLean.Index.Suffixarray.length32_terminal),
@@ -3993,10 +4646,8 @@ private def registeredTheoremsChunk20 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Internal.Bytealg.makeNoZero, ``GoLean.Internal.Bytealg.makeNoZero_roundsNine),
    (``GoLean.Internal.Bytealg.makeNoZero, ``GoLean.Internal.Bytealg.makeNoZero_zero),
    (``GoLean.Internal.Bytealg.runtimeCmpstring, ``GoLean.Internal.Bytealg.runtimeCmpstring_spec),
-   (``GoLean.Internal.Bytealg.runtimeMemequal, ``GoLean.Internal.Bytealg.runtimeMemequal_spec)]
-
-private def registeredTheoremsChunk21 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Internal.Bytealg.runtimeMemequal, ``GoLean.Internal.Bytealg.runtimeMemequal_zero),
+   (``GoLean.Internal.Bytealg.runtimeMemequal, ``GoLean.Internal.Bytealg.runtimeMemequal_spec),
+   (``GoLean.Internal.Bytealg.runtimeMemequal, ``GoLean.Internal.Bytealg.runtimeMemequal_zero),
    (``GoLean.Internal.Bytealg.runtimeMemequalVarlen, ``GoLean.Internal.Bytealg.runtimeMemequalVarlen_spec),
    (``GoLean.Internal.Bytealg.runtimeMemequalVarlen, ``GoLean.Internal.Bytealg.runtimeMemequalVarlen_zero),
    (``GoLean.Internal.Dag.addEdge, ``GoLean.Internal.Dag.addEdge_spec),
@@ -4053,8 +4704,10 @@ private def registeredTheoremsChunk21 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Internal.Strconv.FloatRead.atof64, ``GoLean.Internal.Strconv.FloatRead.atof64_empty),
    (``GoLean.Internal.Strconv.FloatRead.atof64exact, ``GoLean.Internal.Strconv.FloatRead.atof64exact_wide),
    (``GoLean.Internal.Strconv.FloatRead.atofHex, ``GoLean.Internal.Strconv.FloatRead.atofHex_zero),
-   (``GoLean.Internal.Strconv.FloatRead.decimalFloatBits, ``GoLean.Internal.Strconv.FloatRead.decimalFloatBits_zero),
-   (``GoLean.Internal.Strconv.FloatRead.parseFloat, ``GoLean.Internal.Strconv.FloatRead.parseFloat_empty),
+   (``GoLean.Internal.Strconv.FloatRead.decimalFloatBits, ``GoLean.Internal.Strconv.FloatRead.decimalFloatBits_zero)]
+
+private def registeredTheoremsChunk25 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Internal.Strconv.FloatRead.parseFloat, ``GoLean.Internal.Strconv.FloatRead.parseFloat_empty),
    (``GoLean.Internal.Strconv.FloatRead.parseFloat32, ``GoLean.Internal.Strconv.FloatRead.parseFloat32_underflow),
    (``GoLean.Internal.Strconv.FloatRead.parseFloat64, ``GoLean.Internal.Strconv.FloatRead.parseFloat64_underflow),
    (``GoLean.Internal.Strconv.FloatRead.parseFloatPrefix, ``GoLean.Internal.Strconv.FloatRead.parseFloatPrefix_empty),
@@ -4123,10 +4776,8 @@ private def registeredTheoremsChunk21 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Math.Big.FloatFormatter.format, ``GoLean.Math.Big.FloatFormatter.format_negative_zero),
    (``GoLean.Math.Big.FloatFormatter.format, ``GoLean.Math.Big.FloatFormatter.format_space_infinity),
    (``GoLean.Math.Big.FloatGobDecode.gobDecode, ``GoLean.Math.Big.FloatGobDecode.gobDecode_empty),
-   (``GoLean.Math.Big.FloatGobDecode.gobDecode, ``GoLean.Math.Big.FloatGobDecode.gobDecode_halfwayCarry)]
-
-private def registeredTheoremsChunk22 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Math.Big.FloatIEEE.float32, ``GoLean.Math.Big.FloatIEEE.float32_negative_zero),
+   (``GoLean.Math.Big.FloatGobDecode.gobDecode, ``GoLean.Math.Big.FloatGobDecode.gobDecode_halfwayCarry),
+   (``GoLean.Math.Big.FloatIEEE.float32, ``GoLean.Math.Big.FloatIEEE.float32_negative_zero),
    (``GoLean.Math.Big.FloatIEEE.float64, ``GoLean.Math.Big.FloatIEEE.float64_negative_inf),
    (``GoLean.Math.Big.FloatMantExp.mantExp, ``GoLean.Math.Big.FloatMantExp.mantExp_query),
    (``GoLean.Math.Big.FloatMantExp.setMantExp, ``GoLean.Math.Big.FloatMantExp.setMantExp_infinite),
@@ -4183,8 +4834,10 @@ private def registeredTheoremsChunk22 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Math.Big.FloatValidate.validate0, ``GoLean.Math.Big.FloatValidate.validate0_empty_before_precision),
    (``GoLean.Math.Big.FloatValidate.validate0, ``GoLean.Math.Big.FloatValidate.validate0_msb_before_precision),
    (``GoLean.Math.Big.GCD.gcd, ``GoLean.Math.Big.GCD.gcd_signed),
-   (``GoLean.Math.Big.GCD.gcd, ``GoLean.Math.Big.GCD.gcd_zeros),
-   (``GoLean.Math.Big.GCD.lehmerGCD, ``GoLean.Math.Big.GCD.lehmerGCD_swap),
+   (``GoLean.Math.Big.GCD.gcd, ``GoLean.Math.Big.GCD.gcd_zeros)]
+
+private def registeredTheoremsChunk26 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Math.Big.GCD.lehmerGCD, ``GoLean.Math.Big.GCD.lehmerGCD_swap),
    (``GoLean.Math.Big.GCDUpdates.euclidUpdate, ``GoLean.Math.Big.GCDUpdates.euclidUpdate_negative),
    (``GoLean.Math.Big.GCDUpdates.euclidUpdate, ``GoLean.Math.Big.GCDUpdates.euclidUpdate_zero),
    (``GoLean.Math.Big.GCDUpdates.lehmerUpdate, ``GoLean.Math.Big.GCDUpdates.lehmerUpdate_even),
@@ -4253,10 +4906,8 @@ private def registeredTheoremsChunk22 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Math.Big.Mod2.subMod2N, ``GoLean.Math.Big.Mod2.subMod2N_lt),
    (``GoLean.Math.Big.Mod2.trunc, ``GoLean.Math.Big.Mod2.trunc_lt),
    (``GoLean.Math.Big.ModInverse.intModInverse, ``GoLean.Math.Big.ModInverse.intModInverse_negativeModulus),
-   (``GoLean.Math.Big.ModInverse.intModInverse, ``GoLean.Math.Big.ModInverse.intModInverse_zeroModulus)]
-
-private def registeredTheoremsChunk23 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Math.Big.ModInverse.natModInverse, ``GoLean.Math.Big.ModInverse.natModInverse_notCoprime),
+   (``GoLean.Math.Big.ModInverse.intModInverse, ``GoLean.Math.Big.ModInverse.intModInverse_zeroModulus),
+   (``GoLean.Math.Big.ModInverse.natModInverse, ``GoLean.Math.Big.ModInverse.natModInverse_notCoprime),
    (``GoLean.Math.Big.ModSqrtShort.sqrt3Mod4, ``GoLean.Math.Big.ModSqrtShort.sqrt3Mod4_negative),
    (``GoLean.Math.Big.ModSqrtShort.sqrt5Mod8, ``GoLean.Math.Big.ModSqrtShort.sqrt5Mod8_larger),
    (``GoLean.Math.Big.ModSqrtShort.sqrt5Mod8, ``GoLean.Math.Big.ModSqrtShort.sqrt5Mod8_small),
@@ -4313,8 +4964,10 @@ private def registeredTheoremsChunk23 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Math.Big.NatStack.getStackInner, ``GoLean.Math.Big.NatStack.getStackInner_reuses),
    (``GoLean.Math.Big.NatStack.innerFree, ``GoLean.Math.Big.NatStack.innerFree_retainsBacking),
    (``GoLean.Math.Big.NatStack.innerNat, ``GoLean.Math.Big.NatStack.innerNat_rounds),
-   (``GoLean.Math.Big.NatStack.innerRestore, ``GoLean.Math.Big.NatStack.innerRestore_retainsBacking),
-   (``GoLean.Math.Big.NatStack.innerSave, ``GoLean.Math.Big.NatStack.innerSave_isTop),
+   (``GoLean.Math.Big.NatStack.innerRestore, ``GoLean.Math.Big.NatStack.innerRestore_retainsBacking)]
+
+private def registeredTheoremsChunk27 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Math.Big.NatStack.innerSave, ``GoLean.Math.Big.NatStack.innerSave_isTop),
    (``GoLean.Math.Big.NatStack.stackFree, ``GoLean.Math.Big.NatStack.stackFree_uninstalled),
    (``GoLean.Math.Big.NatStack.stackNat, ``GoLean.Math.Big.NatStack.stackNat_smallExample),
    (``GoLean.Math.Big.NatStack.stackRestore, ``GoLean.Math.Big.NatStack.stackRestore_uninstalled),
@@ -4383,10 +5036,8 @@ private def registeredTheoremsChunk23 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Math.Big.intBitLen, ``GoLean.Math.Big.intBitLen_min),
    (``GoLean.Math.Big.intCmp, ``GoLean.Math.Big.intCmp_order),
    (``GoLean.Math.Big.intCmpAbs, ``GoLean.Math.Big.intCmpAbs_sign),
-   (``GoLean.Math.Big.intDiv, ``GoLean.Math.Big.intDiv_negative_dividend)]
-
-private def registeredTheoremsChunk24 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Math.Big.intDivMod, ``GoLean.Math.Big.intDivMod_reconstruct),
+   (``GoLean.Math.Big.intDiv, ``GoLean.Math.Big.intDiv_negative_dividend),
+   (``GoLean.Math.Big.intDivMod, ``GoLean.Math.Big.intDivMod_reconstruct),
    (``GoLean.Math.Big.intIsInt64, ``GoLean.Math.Big.intIsInt64_min),
    (``GoLean.Math.Big.intIsUint64, ``GoLean.Math.Big.intIsUint64_negative),
    (``GoLean.Math.Big.intLsh, ``GoLean.Math.Big.intLsh_zero),
@@ -4443,8 +5094,10 @@ private def registeredTheoremsChunk24 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Math.Big.ratSetFrac, ``GoLean.Math.Big.ratSetFrac_zeroWritesSign),
    (``GoLean.Math.Big.ratSetFrac64, ``GoLean.Math.Big.ratSetFrac64_zeroPreserves),
    (``GoLean.Math.Big.ratSetInt, ``GoLean.Math.Big.ratSetInt_integral),
-   (``GoLean.Math.Big.ratSetInt64, ``GoLean.Math.Big.ratSetInt64_signed),
-   (``GoLean.Math.Big.ratSetUint64, ``GoLean.Math.Big.ratSetUint64_unsigned),
+   (``GoLean.Math.Big.ratSetInt64, ``GoLean.Math.Big.ratSetInt64_signed)]
+
+private def registeredTheoremsChunk28 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Math.Big.ratSetUint64, ``GoLean.Math.Big.ratSetUint64_unsigned),
    (``GoLean.Math.Big.ratSign, ``GoLean.Math.Big.ratSign_zero),
    (``GoLean.Math.Big.ratString, ``GoLean.Math.Big.ratString_zero),
    (``GoLean.Math.Big.ratSub, ``GoLean.Math.Big.ratSub_cancels),
@@ -4513,10 +5166,8 @@ private def registeredTheoremsChunk24 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Math.RandV2.chaCha8Uint64, ``GoLean.Math.RandV2.chaCha8Uint64_pending),
    (``GoLean.Math.RandV2.chaCha8UnmarshalBinary, ``GoLean.Math.RandV2.chaCha8UnmarshalBinary_bufferCommitted),
    (``GoLean.Math.RandV2.chaCha8UnmarshalBinary, ``GoLean.Math.RandV2.chaCha8UnmarshalBinary_empty),
-   (``GoLean.Math.RandV2.chaCha8UnmarshalBinary, ``GoLean.Math.RandV2.chaCha8UnmarshalBinary_missingBufferLength)]
-
-private def registeredTheoremsChunk25 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Math.RandV2.cutPrefix, ``GoLean.Math.RandV2.cutPrefix_spec),
+   (``GoLean.Math.RandV2.chaCha8UnmarshalBinary, ``GoLean.Math.RandV2.chaCha8UnmarshalBinary_missingBufferLength),
+   (``GoLean.Math.RandV2.cutPrefix, ``GoLean.Math.RandV2.cutPrefix_spec),
    (``GoLean.Math.RandV2.globalExpFloat64, ``GoLean.Math.RandV2.globalExpFloat64_delegates),
    (``GoLean.Math.RandV2.globalFloat32, ``GoLean.Math.RandV2.globalFloat32_delegates),
    (``GoLean.Math.RandV2.globalFloat64, ``GoLean.Math.RandV2.globalFloat64_delegates),
@@ -4573,8 +5224,10 @@ private def registeredTheoremsChunk25 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Math.RandV2.readUint8LengthPrefixed, ``GoLean.Math.RandV2.readLength_wrap),
    (``GoLean.Math.RandV2.runtimeRand, ``GoLean.Math.RandV2.runtimeRand_draw),
    (``GoLean.Math.RandV2.runtimeSourceUint64, ``GoLean.Math.RandV2.runtimeSourceUint64_delegates),
-   (``GoLean.Math.RandV2.zipfH, ``GoLean.Math.RandV2.zipfH_fields),
-   (``GoLean.Math.RandV2.zipfHinv, ``GoLean.Math.RandV2.zipfHinv_fields),
+   (``GoLean.Math.RandV2.zipfH, ``GoLean.Math.RandV2.zipfH_fields)]
+
+private def registeredTheoremsChunk29 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Math.RandV2.zipfHinv, ``GoLean.Math.RandV2.zipfHinv_fields),
    (``GoLean.Math.RandV2.zipfUint64, ``GoLean.Math.RandV2.zipfUint64_nil),
    (``GoLean.Math.abs, ``GoLean.Math.abs_spec),
    (``GoLean.Math.acosWord, ``GoLean.Math.acosWord_endpoints),
@@ -4643,10 +5296,8 @@ private def registeredTheoremsChunk25 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Math.atanhWord, ``GoLean.Math.atanhWord_outside),
    (``GoLean.Math.atanhWord, ``GoLean.Math.atanhWord_tiny),
    (``GoLean.Math.cbrtWords, ``GoLean.Math.cbrtWords_opposite),
-   (``GoLean.Math.cbrtWords, ``GoLean.Math.cbrtWords_special)]
-
-private def registeredTheoremsChunk26 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Math.ceilWord, ``GoLean.Math.ceilWord_spec),
+   (``GoLean.Math.cbrtWords, ``GoLean.Math.cbrtWords_special),
+   (``GoLean.Math.ceilWord, ``GoLean.Math.ceilWord_spec),
    (``GoLean.Math.copysign, ``GoLean.Math.copysign_spec),
    (``GoLean.Math.cosWord, ``GoLean.Math.cosWord_even),
    (``GoLean.Math.cosWord, ``GoLean.Math.cosWord_nonfinite),
@@ -4703,8 +5354,10 @@ private def registeredTheoremsChunk26 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Math.hypotWords, ``GoLean.Math.hypotWords_symm),
    (``GoLean.Math.hypotWords, ``GoLean.Math.hypotWords_zeros),
    (``GoLean.Math.ilogb, ``GoLean.Math.ilogb_spec),
-   (``GoLean.Math.ilogbFinite, ``GoLean.Math.ilogbFinite_spec),
-   (``GoLean.Math.inf, ``GoLean.Math.inf_spec),
+   (``GoLean.Math.ilogbFinite, ``GoLean.Math.ilogbFinite_spec)]
+
+private def registeredTheoremsChunk30 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Math.inf, ``GoLean.Math.inf_spec),
    (``GoLean.Math.isInf, ``GoLean.Math.isInf_spec),
    (``GoLean.Math.isNaN, ``GoLean.Math.isNaN_spec),
    (``GoLean.Math.isNegInt, ``GoLean.Math.isNegInt_spec),
@@ -4773,10 +5426,8 @@ private def registeredTheoremsChunk26 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Math.shrcompress, ``GoLean.Math.shrcompress_spec),
    (``GoLean.Math.signbit, ``GoLean.Math.signbit_spec),
    (``GoLean.Math.sinPiWord, ``GoLean.Math.sinPiWord_excluded),
-   (``GoLean.Math.sinPiWord, ``GoLean.Math.sinPiWord_integer_boundaries)]
-
-private def registeredTheoremsChunk27 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Math.sinPiWord, ``GoLean.Math.sinPiWord_zeros),
+   (``GoLean.Math.sinPiWord, ``GoLean.Math.sinPiWord_integer_boundaries),
+   (``GoLean.Math.sinPiWord, ``GoLean.Math.sinPiWord_zeros),
    (``GoLean.Math.sinWord, ``GoLean.Math.sinWord_nonfinite),
    (``GoLean.Math.sinWord, ``GoLean.Math.sinWord_opposite),
    (``GoLean.Math.sinWord, ``GoLean.Math.sinWord_zero),
@@ -4833,8 +5484,10 @@ private def registeredTheoremsChunk27 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Net.Netip.addrIsLinkLocalUnicast, ``GoLean.Net.Netip.addrIsLinkLocalUnicast_spec),
    (``GoLean.Net.Netip.addrIsLoopback, ``GoLean.Net.Netip.addrIsLoopback_spec),
    (``GoLean.Net.Netip.addrIsMulticast, ``GoLean.Net.Netip.addrIsMulticast_spec),
-   (``GoLean.Net.Netip.addrIsPrivate, ``GoLean.Net.Netip.addrIsPrivate_spec),
-   (``GoLean.Net.Netip.addrIsUnspecified, ``GoLean.Net.Netip.addrIsUnspecified_spec),
+   (``GoLean.Net.Netip.addrIsPrivate, ``GoLean.Net.Netip.addrIsPrivate_spec)]
+
+private def registeredTheoremsChunk31 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Net.Netip.addrIsUnspecified, ``GoLean.Net.Netip.addrIsUnspecified_spec),
    (``GoLean.Net.Netip.addrIsValid, ``GoLean.Net.Netip.addrIsValid_spec),
    (``GoLean.Net.Netip.addrIsZero, ``GoLean.Net.Netip.addrIsZero_ipv4),
    (``GoLean.Net.Netip.addrLess, ``GoLean.Net.Netip.addrLess_spec),
@@ -4903,10 +5556,8 @@ private def registeredTheoremsChunk27 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Net.Netip.prefixOverlaps, ``GoLean.Net.Netip.prefixOverlaps_invalid),
    (``GoLean.Net.Netip.prefixString, ``GoLean.Net.Netip.prefixString_invalid),
    (``GoLean.Net.Netip.prefixUnmarshalBinary, ``GoLean.Net.Netip.prefixUnmarshalBinary_empty),
-   (``GoLean.Net.Netip.prefixUnmarshalText, ``GoLean.Net.Netip.prefixUnmarshalText_empty)]
-
-private def registeredTheoremsChunk28 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Net.Netip.renderAddrError, ``GoLean.Net.Netip.renderAddrError_empty),
+   (``GoLean.Net.Netip.prefixUnmarshalText, ``GoLean.Net.Netip.prefixUnmarshalText_empty),
+   (``GoLean.Net.Netip.renderAddrError, ``GoLean.Net.Netip.renderAddrError_empty),
    (``GoLean.Net.Netip.renderPrefixError, ``GoLean.Net.Netip.renderPrefixError_empty),
    (``GoLean.Net.Netip.splitAddrPort, ``GoLean.Net.Netip.splitAddrPort_emptyHostBrackets),
    (``GoLean.Net.Netip.uint128AddOne, ``GoLean.Net.Netip.uint128AddOne_carry),
@@ -4963,8 +5614,10 @@ private def registeredTheoremsChunk28 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Net.Url.setPath, ``GoLean.Net.Url.setPath_nonCanonical),
    (``GoLean.Net.Url.shouldEscape, ``GoLean.Net.Url.shouldEscape_combined),
    (``GoLean.Net.Url.shouldEscape, ``GoLean.Net.Url.shouldEscape_zero),
-   (``GoLean.Net.Url.splitHostPort, ``GoLean.Net.Url.splitHostPort_badPort),
-   (``GoLean.Net.Url.splitHostPort, ``GoLean.Net.Url.splitHostPort_brackets),
+   (``GoLean.Net.Url.splitHostPort, ``GoLean.Net.Url.splitHostPort_badPort)]
+
+private def registeredTheoremsChunk32 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Net.Url.splitHostPort, ``GoLean.Net.Url.splitHostPort_brackets),
    (``GoLean.Net.Url.stringContainsCTLByte, ``GoLean.Net.Url.stringContainsCTLByte_del),
    (``GoLean.Net.Url.stringContainsCTLByte, ``GoLean.Net.Url.stringContainsCTLByte_high),
    (``GoLean.Net.Url.unescape, ``GoLean.Net.Url.unescape_host_errorPrefix),
@@ -5033,10 +5686,8 @@ private def registeredTheoremsChunk28 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Net.Url.valuesHas, ``GoLean.Net.Url.valuesHas_nil),
    (``GoLean.Net.Url.valuesHas, ``GoLean.Net.Url.valuesHas_nilEntry),
    (``GoLean.Net.Url.valuesSet, ``GoLean.Net.Url.valuesSet_nil),
-   (``GoLean.Net.Url.valuesSet, ``GoLean.Net.Url.valuesSet_overwrite)]
-
-private def registeredTheoremsChunk29 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Path.Filepath.absPath, ``GoLean.Path.Filepath.absPath_plan9),
+   (``GoLean.Net.Url.valuesSet, ``GoLean.Net.Url.valuesSet_overwrite),
+   (``GoLean.Path.Filepath.absPath, ``GoLean.Path.Filepath.absPath_plan9),
    (``GoLean.Path.Filepath.absPath, ``GoLean.Path.Filepath.absPath_unix),
    (``GoLean.Path.Filepath.absPath, ``GoLean.Path.Filepath.absPath_windowsEmpty),
    (``GoLean.Path.Filepath.absPath, ``GoLean.Path.Filepath.absPath_windowsError),
@@ -5093,8 +5744,10 @@ private def registeredTheoremsChunk29 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Path.Filepath.isAbs, ``GoLean.Path.Filepath.isAbs_plan9Device),
    (``GoLean.Path.Filepath.isAbs, ``GoLean.Path.Filepath.isAbs_unix),
    (``GoLean.Path.Filepath.isAbs, ``GoLean.Path.Filepath.isAbs_windowsDriveExample),
-   (``GoLean.Path.Filepath.isAbs, ``GoLean.Path.Filepath.isAbs_windowsRootWithoutVolume),
-   (``GoLean.Path.Filepath.isLocalPath, ``GoLean.Path.Filepath.isLocalPath_plan9Device),
+   (``GoLean.Path.Filepath.isAbs, ``GoLean.Path.Filepath.isAbs_windowsRootWithoutVolume)]
+
+private def registeredTheoremsChunk33 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Path.Filepath.isLocalPath, ``GoLean.Path.Filepath.isLocalPath_plan9Device),
    (``GoLean.Path.Filepath.isLocalPath, ``GoLean.Path.Filepath.isLocalPath_windowsDevice),
    (``GoLean.Path.Filepath.isLocalPath, ``GoLean.Path.Filepath.isLocalPath_windowsDeviceExtension),
    (``GoLean.Path.Filepath.joinPath, ``GoLean.Path.Filepath.joinPath_empty),
@@ -5163,10 +5816,8 @@ private def registeredTheoremsChunk29 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Regexp.Syntax.ClassExpansion.appendFoldedClass, ``GoLean.Regexp.Syntax.ClassExpansion.appendFoldedClass_empty),
    (``GoLean.Regexp.Syntax.ClassExpansion.appendFoldedRange, ``GoLean.Regexp.Syntax.ClassExpansion.appendFoldedRange_full),
    (``GoLean.Regexp.Syntax.ClassExpansion.appendLiteral, ``GoLean.Regexp.Syntax.ClassExpansion.appendLiteral_unfolded),
-   (``GoLean.Regexp.Syntax.ClassExpansion.appendNegatedTable, ``GoLean.Regexp.Syntax.ClassExpansion.appendNegatedTable_empty)]
-
-private def registeredTheoremsChunk30 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Regexp.Syntax.ClassExpansion.appendTable, ``GoLean.Regexp.Syntax.ClassExpansion.appendTable_empty),
+   (``GoLean.Regexp.Syntax.ClassExpansion.appendNegatedTable, ``GoLean.Regexp.Syntax.ClassExpansion.appendNegatedTable_empty),
+   (``GoLean.Regexp.Syntax.ClassExpansion.appendTable, ``GoLean.Regexp.Syntax.ClassExpansion.appendTable_empty),
    (``GoLean.Regexp.Syntax.ClassExpansion.cleanClass, ``GoLean.Regexp.Syntax.ClassExpansion.cleanClass_empty),
    (``GoLean.Regexp.Syntax.CompileTree.compile, ``GoLean.Regexp.Syntax.CompileTree.compile_noMatch),
    (``GoLean.Regexp.Syntax.CompileTree.compileFragment, ``GoLean.Regexp.Syntax.CompileTree.compileFragment_empty),
@@ -5223,8 +5874,10 @@ private def registeredTheoremsChunk30 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Regexp.Syntax.ProgramText.bw, ``GoLean.Regexp.Syntax.ProgramText.bw_empty),
    (``GoLean.Regexp.Syntax.ProgramText.dumpInst, ``GoLean.Regexp.Syntax.ProgramText.dumpInst_match),
    (``GoLean.Regexp.Syntax.ProgramText.dumpProg, ``GoLean.Regexp.Syntax.ProgramText.dumpProg_empty),
-   (``GoLean.Regexp.Syntax.ProgramText.errorCodeString, ``GoLean.Regexp.Syntax.ProgramText.errorCodeString_identity),
-   (``GoLean.Regexp.Syntax.ProgramText.errorString, ``GoLean.Regexp.Syntax.ProgramText.errorString_empty),
+   (``GoLean.Regexp.Syntax.ProgramText.errorCodeString, ``GoLean.Regexp.Syntax.ProgramText.errorCodeString_identity)]
+
+private def registeredTheoremsChunk34 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Regexp.Syntax.ProgramText.errorString, ``GoLean.Regexp.Syntax.ProgramText.errorString_empty),
    (``GoLean.Regexp.Syntax.ProgramText.instString, ``GoLean.Regexp.Syntax.ProgramText.instString_nil),
    (``GoLean.Regexp.Syntax.ProgramText.progString, ``GoLean.Regexp.Syntax.ProgramText.progString_single),
    (``GoLean.Regexp.Syntax.ProgramText.u32, ``GoLean.Regexp.Syntax.ProgramText.u32_max),
@@ -5293,10 +5946,8 @@ private def registeredTheoremsChunk30 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Runtime.AddressRange.lessThan, ``GoLean.Runtime.AddressRange.lessThan_offset),
    (``GoLean.Runtime.AddressRange.size, ``GoLean.Runtime.AddressRange.size_reversed),
    (``GoLean.Runtime.AddressRange.sub, ``GoLean.Runtime.AddressRange.sub_wrap),
-   (``GoLean.Runtime.AddressRangeList.contains, ``GoLean.Runtime.AddressRangeList.contains_limit)]
-
-private def registeredTheoremsChunk31 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Runtime.AddressRangeList.findAddrGreaterEqual, ``GoLean.Runtime.AddressRangeList.findAddrGreaterEqual_empty),
+   (``GoLean.Runtime.AddressRangeList.contains, ``GoLean.Runtime.AddressRangeList.contains_limit),
+   (``GoLean.Runtime.AddressRangeList.findAddrGreaterEqual, ``GoLean.Runtime.AddressRangeList.findAddrGreaterEqual_empty),
    (``GoLean.Runtime.AddressRangeList.findSucc, ``GoLean.Runtime.AddressRangeList.findSucc_empty),
    (``GoLean.Runtime.AddressRangeList.removeGreaterEqual, ``GoLean.Runtime.AddressRangeList.removeGreaterEqual_same_base),
    (``GoLean.Runtime.AddressRangeList.removeLast, ``GoLean.Runtime.AddressRangeList.removeLast_suffix),
@@ -5353,8 +6004,10 @@ private def registeredTheoremsChunk31 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Runtime.HeadTailIndex.load, ``GoLean.Runtime.HeadTailIndex.load_word),
    (``GoLean.Runtime.HeadTailIndex.makeHeadTailIndex, ``GoLean.Runtime.HeadTailIndex.pack_append),
    (``GoLean.Runtime.HeadTailIndex.reset, ``GoLean.Runtime.HeadTailIndex.reset_word),
-   (``GoLean.Runtime.HeadTailIndex.split, ``GoLean.Runtime.HeadTailIndex.split_pack),
-   (``GoLean.Runtime.HeadTailIndex.tail, ``GoLean.Runtime.HeadTailIndex.tail_pack),
+   (``GoLean.Runtime.HeadTailIndex.split, ``GoLean.Runtime.HeadTailIndex.split_pack)]
+
+private def registeredTheoremsChunk35 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Runtime.HeadTailIndex.tail, ``GoLean.Runtime.HeadTailIndex.tail_pack),
    (``GoLean.Runtime.HistogramExport.float64HistOrInit, ``GoLean.Runtime.HistogramExport.float64HistOrInit_empty_buckets),
    (``GoLean.Runtime.HistogramExport.float64HistOrInit, ``GoLean.Runtime.HistogramExport.float64HistOrInit_preserves_count_storage),
    (``GoLean.Runtime.HistogramExport.write, ``GoLean.Runtime.HistogramExport.write_order),
@@ -5423,10 +6076,8 @@ private def registeredTheoremsChunk31 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Runtime.PallocData.allocRange, ``GoLean.Runtime.PallocData.allocRange_cross),
    (``GoLean.Runtime.PointerStrings.findnull, ``GoLean.Runtime.PointerStrings.findnull_nil),
    (``GoLean.Runtime.PointerStrings.findnullw, ``GoLean.Runtime.PointerStrings.findnullw_nil),
-   (``GoLean.Runtime.PointerStrings.gobytes, ``GoLean.Runtime.PointerStrings.gobytes_negative)]
-
-private def registeredTheoremsChunk32 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Runtime.PointerStrings.gostring, ``GoLean.Runtime.PointerStrings.gostring_nil),
+   (``GoLean.Runtime.PointerStrings.gobytes, ``GoLean.Runtime.PointerStrings.gobytes_negative),
+   (``GoLean.Runtime.PointerStrings.gostring, ``GoLean.Runtime.PointerStrings.gostring_nil),
    (``GoLean.Runtime.PointerStrings.gostringn, ``GoLean.Runtime.PointerStrings.gostringn_zero),
    (``GoLean.Runtime.PointerStrings.gostringnocopy, ``GoLean.Runtime.PointerStrings.gostringnocopy_nonempty),
    (``GoLean.Runtime.PointerStrings.gostringw, ``GoLean.Runtime.PointerStrings.gostringw_surrogate),
@@ -5483,8 +6134,10 @@ private def registeredTheoremsChunk32 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Runtime.SpanList.isEmpty, ``GoLean.Runtime.SpanList.isEmpty_first),
    (``GoLean.Runtime.SpanList.remove, ``GoLean.Runtime.SpanList.remove_wrongOwner),
    (``GoLean.Runtime.SpanList.takeAll, ``GoLean.Runtime.SpanList.takeAll_empty),
-   (``GoLean.Runtime.SpanState.get, ``GoLean.Runtime.SpanState.get_after_set),
-   (``GoLean.Runtime.SpanState.set, ``GoLean.Runtime.SpanState.set_nil),
+   (``GoLean.Runtime.SpanState.get, ``GoLean.Runtime.SpanState.get_after_set)]
+
+private def registeredTheoremsChunk36 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Runtime.SpanState.set, ``GoLean.Runtime.SpanState.set_nil),
    (``GoLean.Runtime.StringOrder.strmax, ``GoLean.Runtime.StringOrder.strmax_second),
    (``GoLean.Runtime.StringOrder.strmax, ``GoLean.Runtime.StringOrder.strmax_tie),
    (``GoLean.Runtime.StringOrder.strmin, ``GoLean.Runtime.StringOrder.strmin_second),
@@ -5553,10 +6206,8 @@ private def registeredTheoremsChunk32 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Slices.rotateOrdered, ``GoLean.Slices.rotateOrdered_empty),
    (``GoLean.Slices.rotateOrdered, ``GoLean.Slices.rotateOrdered_unequal),
    (``GoLean.Slices.siftDownCmpFunc, ``GoLean.Slices.siftDownCmpFunc_childFirst),
-   (``GoLean.Slices.siftDownOrdered, ``GoLean.Slices.siftDownOrdered_leaf)]
-
-private def registeredTheoremsChunk33 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Slices.sliceAll, ``GoLean.Slices.sliceAll_firstStop),
+   (``GoLean.Slices.siftDownOrdered, ``GoLean.Slices.siftDownOrdered_leaf),
+   (``GoLean.Slices.sliceAll, ``GoLean.Slices.sliceAll_firstStop),
    (``GoLean.Slices.sliceAll, ``GoLean.Slices.sliceAll_full),
    (``GoLean.Slices.sliceAll, ``GoLean.Slices.sliceAll_nil),
    (``GoLean.Slices.sliceAppendSeq, ``GoLean.Slices.sliceAppendSeq_empty),
@@ -5613,8 +6264,10 @@ private def registeredTheoremsChunk33 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Slices.sliceReplace, ``GoLean.Slices.sliceReplace_allocate),
    (``GoLean.Slices.sliceReplace, ``GoLean.Slices.sliceReplace_bounds),
    (``GoLean.Slices.sliceReplace, ``GoLean.Slices.sliceReplace_clear),
-   (``GoLean.Slices.sliceReplace, ``GoLean.Slices.sliceReplace_insert),
-   (``GoLean.Slices.sliceReverse, ``GoLean.Slices.sliceReverse_spec),
+   (``GoLean.Slices.sliceReplace, ``GoLean.Slices.sliceReplace_insert)]
+
+private def registeredTheoremsChunk37 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Slices.sliceReverse, ``GoLean.Slices.sliceReverse_spec),
    (``GoLean.Slices.sliceRotateLeft, ``GoLean.Slices.sliceRotateLeft_firstPanic),
    (``GoLean.Slices.sliceRotateLeft, ``GoLean.Slices.sliceRotateLeft_secondPanic),
    (``GoLean.Slices.sliceRotateLeft, ``GoLean.Slices.sliceRotateLeft_spec),
@@ -5683,10 +6336,8 @@ private def registeredTheoremsChunk33 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Sort.medianFunc, ``GoLean.Sort.medianFunc_same),
    (``GoLean.Sort.nextPowerOfTwo, ``GoLean.Sort.nextPowerOfTwo_signedMin),
    (``GoLean.Sort.nextPowerOfTwo, ``GoLean.Sort.nextPowerOfTwo_strictAtEight),
-   (``GoLean.Sort.nextPowerOfTwo, ``GoLean.Sort.nextPowerOfTwo_zero)]
-
-private def registeredTheoremsChunk34 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Sort.order2, ``GoLean.Sort.order2_tie),
+   (``GoLean.Sort.nextPowerOfTwo, ``GoLean.Sort.nextPowerOfTwo_zero),
+   (``GoLean.Sort.order2, ``GoLean.Sort.order2_tie),
    (``GoLean.Sort.order2, ``GoLean.Sort.order2_wraps),
    (``GoLean.Sort.order2Func, ``GoLean.Sort.order2Func_same),
    (``GoLean.Sort.partialInsertionSort, ``GoLean.Sort.partialInsertionSort_empty),
@@ -5743,8 +6394,10 @@ private def registeredTheoremsChunk34 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Sort.xorshiftNext, ``GoLean.Sort.xorshiftNext_zero),
    (``GoLean.Strconv.FloatFormat.appendComplex, ``GoLean.Strconv.FloatFormat.appendComplex_badWidth),
    (``GoLean.Strconv.FloatFormat.appendFloat, ``GoLean.Strconv.FloatFormat.appendFloat_badWidth),
-   (``GoLean.Strconv.FloatFormat.fixedWidthFloat, ``GoLean.Strconv.FloatFormat.fixedWidthFloat_generalPrecision),
-   (``GoLean.Strconv.FloatFormat.formatComplex, ``GoLean.Strconv.FloatFormat.formatComplex_badWidth),
+   (``GoLean.Strconv.FloatFormat.fixedWidthFloat, ``GoLean.Strconv.FloatFormat.fixedWidthFloat_generalPrecision)]
+
+private def registeredTheoremsChunk38 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Strconv.FloatFormat.formatComplex, ``GoLean.Strconv.FloatFormat.formatComplex_badWidth),
    (``GoLean.Strconv.FloatFormat.formatFloat, ``GoLean.Strconv.FloatFormat.formatFloat_badWidth),
    (``GoLean.Strconv.FloatFormat.ftoa32, ``GoLean.Strconv.FloatFormat.ftoa32_nan),
    (``GoLean.Strconv.FloatFormat.ftoa64, ``GoLean.Strconv.FloatFormat.ftoa64_nan),
@@ -5813,10 +6466,8 @@ private def registeredTheoremsChunk34 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Strconv.ScaleHelpers.skewed, ``GoLean.Strconv.ScaleHelpers.skewed_zero),
    (``GoLean.Strconv.ScaleHelpers.unmin, ``GoLean.Strconv.ScaleHelpers.unmin_one),
    (``GoLean.Strconv.ScaleHelpers.uscale, ``GoLean.Strconv.ScaleHelpers.uscale_zero),
-   (``GoLean.Strconv.Unquote.quotedPrefix, ``GoLean.Strconv.Unquote.quotedPrefix_raw)]
-
-private def registeredTheoremsChunk35 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Strconv.Unquote.unquote, ``GoLean.Strconv.Unquote.unquote_rejectsTrailing),
+   (``GoLean.Strconv.Unquote.quotedPrefix, ``GoLean.Strconv.Unquote.quotedPrefix_raw),
+   (``GoLean.Strconv.Unquote.unquote, ``GoLean.Strconv.Unquote.unquote_rejectsTrailing),
    (``GoLean.Strconv.Unquote.unquoteChar, ``GoLean.Strconv.Unquote.unquoteChar_bareDelimiter),
    (``GoLean.Strconv.Unquote.unquotePrefix, ``GoLean.Strconv.Unquote.unquotePrefix_raw),
    (``GoLean.Strconv.appendBool, ``GoLean.Strconv.appendBool_spec),
@@ -5873,8 +6524,10 @@ private def registeredTheoremsChunk35 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Strings.builderReset, ``GoLean.Strings.builderReset_nil),
    (``GoLean.Strings.builderString, ``GoLean.Strings.builderString_live),
    (``GoLean.Strings.builderString, ``GoLean.Strings.builderString_nil),
-   (``GoLean.Strings.builderWrite, ``GoLean.Strings.builderWrite_copied),
-   (``GoLean.Strings.builderWrite, ``GoLean.Strings.builderWrite_nil),
+   (``GoLean.Strings.builderWrite, ``GoLean.Strings.builderWrite_copied)]
+
+private def registeredTheoremsChunk39 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Strings.builderWrite, ``GoLean.Strings.builderWrite_nil),
    (``GoLean.Strings.builderWrite, ``GoLean.Strings.builderWrite_nilSlice),
    (``GoLean.Strings.builderWrite, ``GoLean.Strings.builderWrite_success),
    (``GoLean.Strings.builderWriteByte, ``GoLean.Strings.builderWriteByte_copied),
@@ -5943,10 +6596,8 @@ private def registeredTheoremsChunk35 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Strings.genericReplacerLookup, ``GoLean.Strings.genericReplacerLookup_noPairs),
    (``GoLean.Strings.genericReplacerLookup, ``GoLean.Strings.genericReplacerLookup_shorterPriority),
    (``GoLean.Strings.genericReplacerReplace, ``GoLean.Strings.genericReplacerReplace_empty),
-   (``GoLean.Strings.genericReplacerReplace, ``GoLean.Strings.genericReplacerReplace_emptyKey)]
-
-private def registeredTheoremsChunk36 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Strings.genericReplacerReplace, ``GoLean.Strings.genericReplacerReplace_nonoverlap),
+   (``GoLean.Strings.genericReplacerReplace, ``GoLean.Strings.genericReplacerReplace_emptyKey),
+   (``GoLean.Strings.genericReplacerReplace, ``GoLean.Strings.genericReplacerReplace_nonoverlap),
    (``GoLean.Strings.genericReplacerReplace, ``GoLean.Strings.genericReplacerReplace_priority),
    (``GoLean.Strings.genericReplacerReplace, ``GoLean.Strings.genericReplacerReplace_rootThenKey),
    (``GoLean.Strings.genericReplacerWriteString, ``GoLean.Strings.genericReplacerWriteString_emptyReplacementError),
@@ -6003,8 +6654,10 @@ private def registeredTheoremsChunk36 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Strings.makeSingleStringReplacer, ``GoLean.Strings.makeSingleStringReplacer_fields),
    (``GoLean.Strings.makeStringFinder, ``GoLean.Strings.makeStringFinder_empty),
    (``GoLean.Strings.makeStringFinder, ``GoLean.Strings.makeStringFinder_shape),
-   (``GoLean.Strings.mapRunes, ``GoLean.Strings.mapRunes_drop),
-   (``GoLean.Strings.mapRunes, ``GoLean.Strings.mapRunes_trace),
+   (``GoLean.Strings.mapRunes, ``GoLean.Strings.mapRunes_drop)]
+
+private def registeredTheoremsChunk40 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Strings.mapRunes, ``GoLean.Strings.mapRunes_trace),
    (``GoLean.Strings.newReader, ``GoLean.Strings.newReader_spec),
    (``GoLean.Strings.newReplacer, ``GoLean.Strings.newReplacer_empty),
    (``GoLean.Strings.newReplacer, ``GoLean.Strings.newReplacer_even),
@@ -6073,10 +6726,8 @@ private def registeredTheoremsChunk36 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Strings.shouldUseASCIISet, ``GoLean.Strings.shouldUseASCIISet_iff),
    (``GoLean.Strings.singleStringReplacerReplace, ``GoLean.Strings.singleStringReplacerReplace_noMatch),
    (``GoLean.Strings.singleStringReplacerReplace, ``GoLean.Strings.singleStringReplacerReplace_overlap),
-   (``GoLean.Strings.singleStringReplacerReplace, ``GoLean.Strings.singleStringReplacerReplace_tooShort)]
-
-private def registeredTheoremsChunk37 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Strings.singleStringReplacerWriteString, ``GoLean.Strings.singleStringReplacerWriteString_firstError),
+   (``GoLean.Strings.singleStringReplacerReplace, ``GoLean.Strings.singleStringReplacerReplace_tooShort),
+   (``GoLean.Strings.singleStringReplacerWriteString, ``GoLean.Strings.singleStringReplacerWriteString_firstError),
    (``GoLean.Strings.singleStringReplacerWriteString, ``GoLean.Strings.singleStringReplacerWriteString_noMatch),
    (``GoLean.Strings.singleStringReplacerWriteString, ``GoLean.Strings.singleStringReplacerWriteString_shortSuccess),
    (``GoLean.Strings.split, ``GoLean.Strings.split_empty),
@@ -6133,8 +6784,10 @@ private def registeredTheoremsChunk37 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Strings.toUpperSpecial, ``GoLean.Strings.toUpperSpecial_midpoint),
    (``GoLean.Strings.toUpperSpecial, ``GoLean.Strings.toUpperSpecial_negativeDrop),
    (``GoLean.Strings.toValidUTF8, ``GoLean.Strings.toValidUTF8_ascii),
-   (``GoLean.Strings.toValidUTF8, ``GoLean.Strings.toValidUTF8_encodedRuneError),
-   (``GoLean.Strings.toValidUTF8, ``GoLean.Strings.toValidUTF8_invalidRun),
+   (``GoLean.Strings.toValidUTF8, ``GoLean.Strings.toValidUTF8_encodedRuneError)]
+
+private def registeredTheoremsChunk41 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Strings.toValidUTF8, ``GoLean.Strings.toValidUTF8_invalidRun),
    (``GoLean.Strings.trieNodeAdd, ``GoLean.Strings.trieNodeAdd_emptyExisting),
    (``GoLean.Strings.trieNodeAdd, ``GoLean.Strings.trieNodeAdd_leaf),
    (``GoLean.Strings.trieNodeAdd, ``GoLean.Strings.trieNodeAdd_split),
@@ -6203,10 +6856,8 @@ private def registeredTheoremsChunk37 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Time.appendRFC3339, ``GoLean.Time.appendRFC3339_epoch),
    (``GoLean.Time.appendStrictRFC3339, ``GoLean.Time.appendStrictRFC3339_epoch),
    (``GoLean.Time.byteString, ``GoLean.Time.byteString_firstNUL),
-   (``GoLean.Time.civilMonth, ``GoLean.Time.civilMonth_feb)]
-
-private def registeredTheoremsChunk38 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Time.civilYear, ``GoLean.Time.civilYear_rollover),
+   (``GoLean.Time.civilMonth, ``GoLean.Time.civilMonth_feb),
+   (``GoLean.Time.civilYear, ``GoLean.Time.civilYear_rollover),
    (``GoLean.Time.civilYearDay, ``GoLean.Time.civilYearDay_jan),
    (``GoLean.Time.clockAdd, ``GoLean.Time.clockAdd_borrow),
    (``GoLean.Time.clockAddSec, ``GoLean.Time.clockAddSec_exactMin),
@@ -6263,8 +6914,10 @@ private def registeredTheoremsChunk38 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Time.durationRound, ``GoLean.Time.durationRound_ties),
    (``GoLean.Time.durationSeconds, ``GoLean.Time.durationSeconds_split),
    (``GoLean.Time.durationString, ``GoLean.Time.durationString_micro),
-   (``GoLean.Time.durationString, ``GoLean.Time.durationString_zero),
-   (``GoLean.Time.durationTruncate, ``GoLean.Time.durationTruncate_nonpositive),
+   (``GoLean.Time.durationString, ``GoLean.Time.durationString_zero)]
+
+private def registeredTheoremsChunk42 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Time.durationTruncate, ``GoLean.Time.durationTruncate_nonpositive),
    (``GoLean.Time.fileSizeError, ``GoLean.Time.fileSizeError_empty),
    (``GoLean.Time.findZone, ``GoLean.Time.findZone_first),
    (``GoLean.Time.firstZoneUsed, ``GoLean.Time.firstZoneUsed_empty),
@@ -6333,10 +6986,8 @@ private def registeredTheoremsChunk38 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Time.parseStrictRFC3339, ``GoLean.Time.parseStrictRFC3339_empty),
    (``GoLean.Time.parseTimeZone, ``GoLean.Time.parseTimeZone_wita),
    (``GoLean.Time.preadn, ``GoLean.Time.preadn_seekEnd),
-   (``GoLean.Time.quoteTimeText, ``GoLean.Time.quoteTimeText_controls)]
-
-private def registeredTheoremsChunk39 : List (Lean.Name × Lean.Name) :=
-  [(``GoLean.Time.readFile, ``GoLean.Time.readFile_limit),
+   (``GoLean.Time.quoteTimeText, ``GoLean.Time.quoteTimeText_controls),
+   (``GoLean.Time.readFile, ``GoLean.Time.readFile_limit),
    (``GoLean.Time.readZoneFile, ``GoLean.Time.readZoneFile_afterEnd),
    (``GoLean.Time.registerLoadFromEmbeddedTZData, ``GoLean.Time.registerLoadFromEmbeddedTZData_overwrites),
    (``GoLean.Time.resetRuntimeTimer, ``GoLean.Time.resetRuntimeTimer_stopped),
@@ -6393,8 +7044,10 @@ private def registeredTheoremsChunk39 : List (Lean.Name × Lean.Name) :=
    (``GoLean.Time.timeUntil, ``GoLean.Time.timeUntil_same),
    (``GoLean.Time.timeWeekday, ``GoLean.Time.timeWeekday_epoch),
    (``GoLean.Time.timeYear, ``GoLean.Time.timeYear_epoch),
-   (``GoLean.Time.timeYearDay, ``GoLean.Time.timeYearDay_epoch),
-   (``GoLean.Time.timeZone, ``GoLean.Time.timeZone_utc),
+   (``GoLean.Time.timeYearDay, ``GoLean.Time.timeYearDay_epoch)]
+
+private def registeredTheoremsChunk43 : List (Lean.Name × Lean.Name) :=
+  [(``GoLean.Time.timeZone, ``GoLean.Time.timeZone_utc),
    (``GoLean.Time.timeZoneBounds, ``GoLean.Time.timeZoneBounds_unbounded),
    (``GoLean.Time.timerReset, ``GoLean.Time.timerReset_received),
    (``GoLean.Time.timerStop, ``GoLean.Time.timerStop_due),
@@ -6501,4 +7154,8 @@ def GoLean.registeredTheorems : List (Lean.Name × Lean.Name) :=
     registeredTheoremsChunk36,
     registeredTheoremsChunk37,
     registeredTheoremsChunk38,
-    registeredTheoremsChunk39]
+    registeredTheoremsChunk39,
+    registeredTheoremsChunk40,
+    registeredTheoremsChunk41,
+    registeredTheoremsChunk42,
+    registeredTheoremsChunk43]

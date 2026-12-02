@@ -1,0 +1,20 @@
+import GoLean.Crypto.Cipher.SliceForAppend
+
+namespace GoLean.Crypto.Tls
+
+/-- Go 1.27.0 crypto/tls/conn.go:466–475. This
+implementation matches the slice extension in crypto/cipher. -/
+def sliceForAppend := GoLean.Crypto.Cipher.sliceForAppend
+
+theorem sliceForAppend_negative (backing : List (BitVec 8)) (length : Nat) (extra : Int)
+    (negative : extra < 0) : sliceForAppend backing length extra = none :=
+  GoLean.Crypto.Cipher.sliceForAppend_negative backing length extra negative
+
+theorem sliceForAppend_allocates (backing : List (BitVec 8)) (length extra : Nat)
+    (short : backing.length < length + extra) :
+    sliceForAppend backing length extra =
+      some ⟨backing.take length ++ List.replicate extra 0,
+        (backing.take length ++ List.replicate extra 0).drop length, false⟩ :=
+  GoLean.Crypto.Cipher.sliceForAppend_allocates backing length extra short
+
+end GoLean.Crypto.Tls

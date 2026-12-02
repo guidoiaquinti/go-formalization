@@ -1,0 +1,227 @@
+{
+  "ECDH": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Ecdh/ApprovedExchange.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Ecdh.approvedExchange",
+    "claim": "After the self-test, records approval before delegating the exchange, without clearing a prior non-approved indicator.",
+    "limits": "Lean treats the self-test as a prerequisite and abstracts exchange outcomes. Go checks one fresh-process successful first call and subsequent success, error and panic outcomes. Forced self-test failure, once state, and point arithmetic are outside the comparison.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay with fips140=on. Nine deterministic P-256 profiles covering three prior indicator states and three delegate outcomes.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Ecdh.approvedExchange_marksUnset",
+      "GoLean.Crypto.Internal.Fips140.Ecdh.approvedExchange_preservesNonApproved"
+    ],
+    "check": "difftest/crypto/internal/fips140/ecdh/approved-exchange/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/ecdh/approved-exchange/testdata/exchange_test.go"
+    ]
+  },
+  "GenerateKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Ecdh/GenerateKey.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Ecdh.generateKey",
+    "claim": "Transforms candidate scalars, retries rejected candidates, preserves reader errors and returns an accepted key after the consistency check.",
+    "limits": "Lean consumes complete scripted reads and delegates point arithmetic and the consistency check. Go additionally checks read widths, point construction counts with FIPS on and off, and service indicators for custom and default readers. Entropy, partial reads, and forced PCT failure are outside the comparison.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Eight deterministic P-256 and P-521 profiles per FIPS mode, plus two Go-only default-reader checks per mode.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Ecdh.generateKey_readError",
+      "GoLean.Crypto.Internal.Fips140.Ecdh.generateKey_retriesZero"
+    ],
+    "check": "difftest/crypto/internal/fips140/ecdh/generate-key/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/ecdh/generate-key/testdata/generate_test.go"
+    ]
+  },
+  "NewPrivateKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Ecdh/NewPrivateKey.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Ecdh.newPrivateKey",
+    "claim": "Rejects incorrect width, zero, and scalars at or above the curve order before multiplication. On success it clones the scalar and stores the derived public encoding with the curve tag.",
+    "limits": "Lean delegates scalar base multiplication and point encoding. Go checks the derived point against a separate call to the curve primitive and verifies clone independence. Nil curves and internal panic paths outside the standard curve invariants were not exercised.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. P-224, P-256, P-384 and P-521 each exercise seven boundaries and 4,250 cases per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Ecdh.newPrivateKey_wrongLength",
+      "GoLean.Crypto.Internal.Fips140.Ecdh.newPrivateKey_order"
+    ],
+    "check": "difftest/crypto/internal/fips140/ecdh/new-private-key/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/ecdh/new-private-key/testdata/new_private_key_test.go"
+    ]
+  },
+  "NewPublicKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Ecdh/NewPublicKey.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Ecdh.newPublicKey",
+    "claim": "Rejects empty or non-uncompressed encodings before parsing, forwards the parser error, and on success tags and clones the input.",
+    "limits": "Point validation is delegated to SetBytes and its outcome is supplied to Lean. The Go fixture compares exact error messages, counts point construction calls, and checks input preservation and clone independence. Nil curves and malformed callbacks are outside the comparison.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. P-224, P-256, P-384 and P-521 each exercise seven boundaries and 4,250 cases per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Ecdh.newPublicKey_badMarker",
+      "GoLean.Crypto.Internal.Fips140.Ecdh.newPublicKey_valid",
+      "GoLean.Crypto.Internal.Fips140.Ecdh.newPublicKey_parseError"
+    ],
+    "check": "difftest/crypto/internal/fips140/ecdh/new-public-key/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/ecdh/new-public-key/testdata/new_public_key_test.go"
+    ]
+  },
+  "P224": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Ecdh/P256.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Ecdh.p224",
+    "claim": "Returns a fresh P-224 curve with the P-224 point constructor and a slice of the package order storage.",
+    "limits": "Models object and storage identity symbolically. Go also checks order capacity and the constructed point at infinity. Point arithmetic and allocator behavior are outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Two deterministic order profiles, package initialization and mutation visible through a second curve.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Ecdh.p224_nextAllocation",
+      "GoLean.Crypto.Internal.Fips140.Ecdh.p224_orderShared"
+    ],
+    "check": "difftest/crypto/internal/fips140/ecdh/p256/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/ecdh/p256/testdata/p256_test.go"
+    ]
+  },
+  "P256": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Ecdh/P256.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Ecdh.p256",
+    "claim": "Returns a fresh P-256 curve with the P-256 point constructor and a slice of the package order storage.",
+    "limits": "Models object and storage identity symbolically. Go also checks order capacity and the constructed point at infinity. Point arithmetic and allocator behavior are outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Two deterministic order profiles, package initialization and mutation visible through a second curve.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Ecdh.p256_nextAllocation",
+      "GoLean.Crypto.Internal.Fips140.Ecdh.p256_orderShared"
+    ],
+    "check": "difftest/crypto/internal/fips140/ecdh/p256/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/ecdh/p256/testdata/p256_test.go"
+    ]
+  },
+  "P384": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Ecdh/P256.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Ecdh.p384",
+    "claim": "Returns a fresh P-384 curve with the P-384 point constructor and a slice of the package order storage.",
+    "limits": "Models object and storage identity symbolically. Go also checks order capacity and the constructed point at infinity. Point arithmetic and allocator behavior are outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Two deterministic order profiles, package initialization and mutation visible through a second curve.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Ecdh.p384_nextAllocation",
+      "GoLean.Crypto.Internal.Fips140.Ecdh.p384_orderShared"
+    ],
+    "check": "difftest/crypto/internal/fips140/ecdh/p256/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/ecdh/p256/testdata/p256_test.go"
+    ]
+  },
+  "P521": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Ecdh/P256.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Ecdh.p521",
+    "claim": "Returns a fresh P-521 curve with the P-521 point constructor and a slice of the package order storage.",
+    "limits": "Models object and storage identity symbolically. Go also checks order capacity and the constructed point at infinity. Point arithmetic and allocator behavior are outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Two deterministic order profiles, package initialization and mutation visible through a second curve.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Ecdh.p521_nextAllocation",
+      "GoLean.Crypto.Internal.Fips140.Ecdh.p521_orderShared"
+    ],
+    "check": "difftest/crypto/internal/fips140/ecdh/p256/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/ecdh/p256/testdata/p256_test.go"
+    ]
+  },
+  "PrivateKey.Bytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Ecdh/PrivateKeyBytes.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Ecdh.privateKeyBytes",
+    "claim": "Returns the stored scalar slice with its contents, capacity, nilness and backing storage preserved, and panics on a nil receiver.",
+    "limits": "Lean uses abstract backing storage identifiers. Go tests address identity and mutation visibility where capacity is positive. Timing and allocation are outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 18 boundaries and 17,000 cases per seed (17, 2718, 65537), with varied scalar lengths, offsets and spare capacities.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Ecdh.privateKeyBytes_preservesSlice",
+      "GoLean.Crypto.Internal.Fips140.Ecdh.privateKeyBytes_nilReceiver"
+    ],
+    "check": "difftest/crypto/internal/fips140/ecdh/private-key-bytes/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/ecdh/private-key-bytes/testdata/bytes_test.go"
+    ]
+  },
+  "PrivateKey.PublicKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Ecdh/PrivateKeyPublicKey.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Ecdh.privateKeyPublicKey",
+    "claim": "Returns the address of the embedded public key for a nonnil receiver and panics for a nil receiver.",
+    "limits": "The model represents addresses by receiver identity and field. The Go fixture separately checks repeated access, write-through, visibility of field reassignment and distinct addresses for value copies. Allocation and timing are outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Four deterministic profiles: nil, zero-valued, populated and value-copied receivers.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Ecdh.privateKeyPublicKey_embedded",
+      "GoLean.Crypto.Internal.Fips140.Ecdh.privateKeyPublicKey_nilReceiver"
+    ],
+    "check": "difftest/crypto/internal/fips140/ecdh/private-key-public-key/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/ecdh/private-key-public-key/testdata/public_key_test.go"
+    ]
+  },
+  "PublicKey.Bytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Ecdh/PrivateKeyBytes.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Ecdh.publicKeyBytes",
+    "claim": "Returns the stored public encoding slice with its contents, capacity, nilness and backing storage preserved, and panics on a nil receiver.",
+    "limits": "Lean uses abstract backing storage identifiers. Go tests address identity and mutation visibility where capacity is positive. Timing and allocation are outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 18 boundaries and 17,000 cases per seed (17, 2718, 65537), with varied encoding lengths, offsets and spare capacities.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Ecdh.publicKeyBytes_preservesSlice",
+      "GoLean.Crypto.Internal.Fips140.Ecdh.publicKeyBytes_nilReceiver"
+    ],
+    "check": "difftest/crypto/internal/fips140/ecdh/private-key-bytes/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/ecdh/private-key-bytes/testdata/bytes_test.go"
+    ]
+  },
+  "ecdh": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Ecdh/Exchange.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Ecdh.exchange",
+    "claim": "Checks curve compatibility before rejecting a one-byte local public encoding, then parses the peer, multiplies by the local scalar and returns the x-coordinate or the first stage error.",
+    "limits": "Lean abstracts point operations as callbacks and compares stage outcomes using symbolic errors and a success token. Go checks the exact delegated error strings and scalar-one x-coordinate. Point arithmetic, nil internal pointers and timing are outside the comparison.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Seven deterministic P-256 profiles covering both mismatch guards, local identity, parse failure, multiplication failure, x-coordinate failure and success.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Ecdh.exchange_localMismatch",
+      "GoLean.Crypto.Internal.Fips140.Ecdh.exchange_identity"
+    ],
+    "check": "difftest/crypto/internal/fips140/ecdh/ecdh/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/ecdh/ecdh/testdata/exchange_test.go"
+    ]
+  },
+  "isLess": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Ecdh/IsLess.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Ecdh.isLess",
+    "claim": "Compares equal-length big-endian byte strings up to 72 bytes by final subtraction borrow. Length mismatches panic before the size check, and equal oversized lengths panic.",
+    "limits": "Lean proves irreflexivity on valid inputs and the mismatch guard. General agreement with unsigned ordering is tested against lexicographic byte comparison on equal-length inputs. Go also checks input preservation. Timing is outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay, with and without compiler intrinsics in the target package. 5,476 boundary cases and 17,000 cases per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Ecdh.isLess_equal",
+      "GoLean.Crypto.Internal.Fips140.Ecdh.isLess_mismatch"
+    ],
+    "check": "difftest/crypto/internal/fips140/ecdh/is-less/check.go",
+    "source_fallback": true,
+    "review_sources": [
+      "difftest/crypto/internal/fips140/ecdh/is-less/testdata/is_less_test.go"
+    ]
+  },
+  "isZero": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/IsZero.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.isZero",
+    "claim": "Returns true exactly when every input byte is zero, including an empty slice.",
+    "limits": "Value and input preservation only. Nil and empty slices are tested separately in Go. The model and differential driver are shared with crypto/ecdh.isZero, which has the identical reduction. Timing and allocation are outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay in crypto/internal/fips140/ecdh. 290 boundaries and 17,000 inputs per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.isZero_iff"
+    ],
+    "check": "difftest/crypto/ecdh/is-zero/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/is-zero/testdata/is_zero_test.go"
+    ]
+  }
+}

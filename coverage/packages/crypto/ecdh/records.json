@@ -1,0 +1,396 @@
+{
+  "P256": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/NistString.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.p256",
+    "claim": "Returns the nonnil P-256 singleton, with stable identity across calls.",
+    "limits": "Models object identity as a token. The check compares repeated calls with the stored package pointer and distinguishes the other public NIST singletons.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. One input-free identity profile compares two calls with the stored singleton and the two other NIST curves.",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.p256_returnsSingleton"
+    ],
+    "check": "difftest/crypto/ecdh/nist-string/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/nist-string/testdata/string_test.go"
+    ]
+  },
+  "P384": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/NistString.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.p384",
+    "claim": "Returns the nonnil P-384 singleton, with stable identity across calls.",
+    "limits": "Models object identity as a token. The check compares repeated calls with the stored package pointer and distinguishes the other public NIST singletons.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. One input-free identity profile compares two calls with the stored singleton and the two other NIST curves.",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.p384_returnsSingleton"
+    ],
+    "check": "difftest/crypto/ecdh/nist-string/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/nist-string/testdata/string_test.go"
+    ]
+  },
+  "P521": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/NistString.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.p521",
+    "claim": "Returns the nonnil P-521 singleton, with stable identity across calls.",
+    "limits": "Models object identity as a token. The check compares repeated calls with the stored package pointer and distinguishes the other public NIST singletons.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. One input-free identity profile compares two calls with the stored singleton and the two other NIST curves.",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.p521_returnsSingleton"
+    ],
+    "check": "difftest/crypto/ecdh/nist-string/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/nist-string/testdata/string_test.go"
+    ]
+  },
+  "PrivateKey.Bytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/PublicKeyBytes.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.privateKeyBytes",
+    "claim": "Returns a byte-for-byte copy of the stored encoding, and panics for a nil receiver.",
+    "limits": "Lean proves byte contents and nil behavior. Go additionally checks nonnil empty results and independent storage across calls and the receiver. Capacity and allocation placement are outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 15 boundary profiles including nil and lengths around 66 bytes, plus 17,000 random profiles per seed (17, 2718, 65537) through length 160.",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.privateKeyBytes_nil",
+      "GoLean.Crypto.Ecdh.privateKeyBytes_contents"
+    ],
+    "check": "difftest/crypto/ecdh/public-key-bytes/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/public-key-bytes/testdata/public_key_bytes_test.go"
+    ]
+  },
+  "PrivateKey.Curve": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/PublicKeyCurve.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.privateKeyCurve",
+    "claim": "Returns the stored curve interface with its identity and dynamic nil state intact, and panics for a nil key receiver.",
+    "limits": "Models interface states and symbolic object identities without modeling curve operations.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Nine profiles covering nil receiver, nil interface, both typed nil curves, four public singletons and a distinct same-name NIST object.",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.privateKeyCurve_nil",
+      "GoLean.Crypto.Ecdh.privateKeyCurve_stored"
+    ],
+    "check": "difftest/crypto/ecdh/public-key-curve/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/public-key-curve/testdata/curve_test.go"
+    ]
+  },
+  "PrivateKey.ECDH": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/PrivateKeyECDH.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.privateKeyECDH",
+    "claim": "Rejects mismatched curves without delegation and forwards matching key pointers, callback results and panics unchanged.",
+    "limits": "Models key presence and comparable curve identity. Go checks delegated pointer and slice identity. Lean abstracts callback outcomes as values. Scalar multiplication and concrete curve backends are outside this wrapper claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Exhaustive cross-product of eight dispatch profiles and five callback outcomes, including nil and empty secrets, simultaneous secret and error, and panic.",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.privateKeyECDH_mismatch",
+      "GoLean.Crypto.Ecdh.privateKeyECDH_forwards"
+    ],
+    "check": "difftest/crypto/ecdh/private-key-ecdh/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/private-key-ecdh/testdata/ecdh_test.go"
+    ]
+  },
+  "PrivateKey.Equal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/PublicKeyEqual.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.privateKeyEqual",
+    "claim": "Rejects other dynamic types before dereferencing either key. Equal private keys require the same curve interface identity and identical encoding bytes.",
+    "limits": "Models comparable curve identities, key pointer presence and private-key type assertion. Timing is outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 22 boundary profiles and 17,000 random profiles per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.privateKeyEqual_wrongType",
+      "GoLean.Crypto.Ecdh.privateKeyEqual_iff"
+    ],
+    "check": "difftest/crypto/ecdh/public-key-equal/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/public-key-equal/testdata/equal_test.go"
+    ]
+  },
+  "PrivateKey.Public": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/PublicKeyCurve.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.privateKeyPublic",
+    "claim": "Returns an interface containing the stored *PublicKey, including a typed nil, and panics for a nil receiver.",
+    "limits": "Models public key identity as a token and preserves the interface dynamic type. Go checks the asserted type and exact pointer on repeated calls.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Five profiles cover nil receiver, nil field, two distinct equal-content objects, and a constructed P-256 key.",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.privateKeyPublic_nil",
+      "GoLean.Crypto.Ecdh.privateKeyPublic_typed"
+    ],
+    "check": "difftest/crypto/ecdh/public-key-curve/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/public-key-curve/testdata/curve_test.go"
+    ]
+  },
+  "PrivateKey.PublicKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/PublicKeyCurve.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.privateKeyPublicKey",
+    "claim": "Returns the stored public key pointer unchanged, including nil, and panics for a nil receiver.",
+    "limits": "Models public key identity as a token. The check compares repeated calls with the stored pointer on both synthetic and constructed keys.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Five profiles cover nil receiver, nil field, two distinct equal-content objects, and a constructed P-256 key.",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.privateKeyPublicKey_nil",
+      "GoLean.Crypto.Ecdh.privateKeyPublicKey_stored"
+    ],
+    "check": "difftest/crypto/ecdh/public-key-curve/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/public-key-curve/testdata/curve_test.go"
+    ]
+  },
+  "PublicKey.Bytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/PublicKeyBytes.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.publicKeyBytes",
+    "claim": "Returns a byte-for-byte copy of the stored encoding, and panics for a nil receiver.",
+    "limits": "Lean proves byte contents and nil behavior. Go additionally checks nonnil empty results and independent storage across calls and the receiver. Capacity and allocation placement are outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 15 boundary profiles including nil and lengths around 133 bytes, plus 17,000 random profiles per seed (17, 2718, 65537) through length 160.",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.publicKeyBytes_nil",
+      "GoLean.Crypto.Ecdh.publicKeyBytes_contents"
+    ],
+    "check": "difftest/crypto/ecdh/public-key-bytes/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/public-key-bytes/testdata/public_key_bytes_test.go"
+    ]
+  },
+  "PublicKey.Curve": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/PublicKeyCurve.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.publicKeyCurve",
+    "claim": "Returns the stored curve interface with its identity and dynamic nil state intact, and panics for a nil key receiver.",
+    "limits": "Models interface states and symbolic object identities without modeling curve operations.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Nine profiles covering nil receiver, nil interface, both typed nil curves, four public singletons and a distinct same-name NIST object.",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.publicKeyCurve_nil",
+      "GoLean.Crypto.Ecdh.publicKeyCurve_stored"
+    ],
+    "check": "difftest/crypto/ecdh/public-key-curve/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/public-key-curve/testdata/curve_test.go"
+    ]
+  },
+  "PublicKey.Equal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/PublicKeyEqual.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.publicKeyEqual",
+    "claim": "Rejects other dynamic types before dereferencing either key. Equal public keys require the same curve interface identity and identical encoding bytes.",
+    "limits": "Models comparable curve identities, key pointer presence and public-key type assertion. Timing is outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 22 boundary profiles and 17,000 random profiles per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.publicKeyEqual_wrongType",
+      "GoLean.Crypto.Ecdh.publicKeyEqual_iff"
+    ],
+    "check": "difftest/crypto/ecdh/public-key-equal/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/public-key-equal/testdata/equal_test.go"
+    ]
+  },
+  "X25519": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/X25519String.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.x25519",
+    "claim": "Returns the nonnil package-level X25519 singleton, with stable identity across calls.",
+    "limits": "Models object identity as a token. The check compares repeated calls with the stored package pointer.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. One input-free identity profile compares two calls with the stored singleton.",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.x25519_returnsSingleton"
+    ],
+    "check": "difftest/crypto/ecdh/x25519-string/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/x25519-string/testdata/string_test.go"
+    ]
+  },
+  "isZero": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/IsZero.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.isZero",
+    "claim": "Returns true exactly when every input byte is zero, including an empty slice.",
+    "limits": "Models output for arbitrary byte lists. Go also checks source preservation. Timing is outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Nil, empty, every single-byte value, all 32 positions for a lone nonzero byte, and 17,000 random profiles per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.isZero_iff"
+    ],
+    "check": "difftest/crypto/ecdh/is-zero/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/is-zero/testdata/is_zero_test.go"
+    ]
+  },
+  "nistCurve.GenerateKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/NistGenerateKey.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.nistGenerateKey",
+    "claim": "Native generation selects the system or caller reader, rejects an unapproved selected reader before generation in FIPS-only mode, and either preserves the generator error or assembles the returned private and public keys.",
+    "limits": "Reader identities and key representations are abstract. The Go fixture separately checks receiver identity, key handles and encodings. Optional preliminary reads, malformed internal callbacks, entropy, delegated curve arithmetic and execution of the modeled BoringCrypto routes are outside the comparison.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Exhaustive 16-profile product of FIPS off or only, custom-reader setting, caller or default reader, and generation success or injected error. A fixed P-256 key makes assembly deterministic.",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.nistGenerateKey_rejectsCaller",
+      "GoLean.Crypto.Ecdh.nistGenerateKey_nativeSystem"
+    ],
+    "check": "difftest/crypto/ecdh/nist-generate-key/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/nist-generate-key/testdata/generate_test.go"
+    ]
+  },
+  "nistCurve.NewPrivateKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/NistNewPrivateKey.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.nistNewPrivateKey",
+    "claim": "Delegates parsing, propagates native parser errors, and constructs the private key from a post-parse copy of the input and the backend public key.",
+    "limits": "Models valid receiver and backend key objects, parsing and public extraction as supplied operations. Go checks pointer identity, parser argument aliasing and post-callback cloning. BoringSSL error normalization is modeled but not exercised.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 51,006 callback profiles including six boundaries and 17,000 per seed (17, 2718, 65537). Twelve additional Go cases exercise P-256, P-384 and P-521.",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.nistNewPrivateKey_forwardsParseError",
+      "GoLean.Crypto.Ecdh.nistNewPrivateKey_copiesAfterParsing"
+    ],
+    "check": "difftest/crypto/ecdh/nist-new-private-key/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/nist-new-private-key/testdata/new_private_key_test.go"
+    ]
+  },
+  "nistCurve.NewPublicKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/NistNewPublicKey.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.nistNewPublicKey",
+    "claim": "Rejects missing or non-uncompressed markers before delegation, retains a copy of the input, and forwards native backend errors.",
+    "limits": "Lean parameterizes point parsing and models cloned contents. Go checks the native backend path including callback argument aliasing, token identity and pre-callback copying. The modeled BoringSSL error normalization is outside the differential scope.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 51,006 callback profiles including six boundaries and 17,000 per seed (17, 2718, 65537). Twelve additional Go cases exercise the three public NIST curves.",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.nistNewPublicKey_badMarker",
+      "GoLean.Crypto.Ecdh.nistNewPublicKey_forwardsError"
+    ],
+    "check": "difftest/crypto/ecdh/nist-new-public-key/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/nist-new-public-key/testdata/new_public_key_test.go"
+    ]
+  },
+  "nistCurve.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/NistString.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.nistCurveString",
+    "claim": "Returns the stored name byte-for-byte, and panics for a nil receiver.",
+    "limits": "Models only the receiver name field and presence. Go also checks the three public NIST singleton labels and the nil panic type.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 261 boundary profiles, including all single-byte names and nil, plus 17,000 random profiles per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.nistCurveString_nil",
+      "GoLean.Crypto.Ecdh.nistCurveString_name"
+    ],
+    "check": "difftest/crypto/ecdh/nist-string/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/nist-string/testdata/string_test.go"
+    ]
+  },
+  "nistCurve.ecdh": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/NistECDH.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.nistECDH",
+    "claim": "Dispatches the stored key handles to the selected backend and propagates its outcome unchanged. In native mode, nil receiver, key, or callback pointers panic before delegation.",
+    "limits": "The model abstracts pointer identity as handles, callback outcomes as values and native runtime panics as a single outcome. The differential check exercises native dispatch with injected callbacks. BoringCrypto runtime and delegated curve arithmetic are outside the comparison.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Exhaustive cross product of three receiver/callback states, three local key states, three remote key states and five callback outcomes (135 deterministic profiles).",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.nistECDH_native",
+      "GoLean.Crypto.Ecdh.nistECDH_boring"
+    ],
+    "check": "difftest/crypto/ecdh/nist-ecdh/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/nist-ecdh/testdata/ecdh_test.go"
+    ]
+  },
+  "x25519Curve.GenerateKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/X25519GenerateKey.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.x25519GenerateKey",
+    "claim": "Checks strict FIPS policy before reading. Otherwise selects the configured reader, requests 32 bytes, forwards read errors and constructs the key from a complete read.",
+    "limits": "Models reader selection and delegates ReadFull and key construction. Go checks request sizes, reader bypass, error identity and output delegation. Optional one-byte reads and system entropy contents are outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 28 profiles per receiver across two policy modes, two reader modes and seven reader outcomes, checked with nil and nonnil receivers.",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.x25519GenerateKey_enforcement",
+      "GoLean.Crypto.Ecdh.x25519GenerateKey_readError"
+    ],
+    "check": "difftest/crypto/ecdh/x25519-generate-key/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/x25519-generate-key/testdata/generate_test.go"
+    ]
+  },
+  "x25519Curve.NewPrivateKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/X25519NewPublicKey.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.x25519NewPrivateKey",
+    "claim": "Checks strict FIPS policy before key length. Otherwise accepts exactly 32 bytes, retaining the curve, copying the private bytes and deriving the public key with the fixed X25519 basepoint.",
+    "limits": "Lean parameterizes scalar multiplication and checks the exact arguments with a tracing delegate. Go compares with direct scalar multiplication and checks exact curve pointers, including typed nil, and independent storage.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Both fips140=off and fips140=only, with 25,505 inputs per mode per receiver. Five boundaries and 8,500 profiles per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.x25519NewPrivateKey_enforced",
+      "GoLean.Crypto.Ecdh.x25519NewPrivateKey_derives"
+    ],
+    "check": "difftest/crypto/ecdh/x25519-new-public-key/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/x25519-new-public-key/testdata/new_public_key_test.go"
+    ]
+  },
+  "x25519Curve.NewPublicKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/X25519NewPublicKey.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.x25519NewPublicKey",
+    "claim": "Checks strict FIPS policy before key length. Otherwise accepts exactly 32 bytes, retaining the receiver and cloning the input.",
+    "limits": "Models receiver presence and encoding contents. Go checks the exact curve pointer, including typed nil, and storage independence. Key exchange is outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Both fips140=off and fips140=only, with 25,505 inputs per mode per receiver. Five boundaries and 8,500 profiles per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.x25519NewPublicKey_enforced",
+      "GoLean.Crypto.Ecdh.x25519NewPublicKey_accepts"
+    ],
+    "check": "difftest/crypto/ecdh/x25519-new-public-key/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/x25519-new-public-key/testdata/new_public_key_test.go"
+    ]
+  },
+  "x25519Curve.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/X25519String.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.x25519CurveString",
+    "claim": "Returns the exact label X25519 for nil and nonnil receivers.",
+    "limits": "The empty receiver has no fields. The model exhausts the two receiver-presence cases.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Nil, zero-valued and public singleton receiver profiles.",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.x25519CurveString_label"
+    ],
+    "check": "difftest/crypto/ecdh/x25519-string/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/x25519-string/testdata/string_test.go"
+    ]
+  },
+  "x25519Curve.ecdh": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/X25519ECDH.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.x25519ECDH",
+    "claim": "Delegates with the stored scalar and public point, rejects an all-zero result, and otherwise returns the shared secret unchanged.",
+    "limits": "Lean parameterizes scalar multiplication. Go compares with direct scalar multiplication on 32-byte encodings and checks the exact low-order error, nil key panics, input preservation and nil curve receiver behavior.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Six boundary profiles and 17,000 random profiles per seed (17, 2718, 65537), alternating zero and random public points.",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.x25519ECDH_rejectsZero",
+      "GoLean.Crypto.Ecdh.x25519ECDH_returnsNonzero"
+    ],
+    "check": "difftest/crypto/ecdh/x25519-ecdh/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/x25519-ecdh/testdata/ecdh_test.go"
+    ]
+  },
+  "x25519ScalarMult": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdh/X25519ScalarMult.lean",
+    "model_symbol": "GoLean.Crypto.Ecdh.x25519ScalarMult",
+    "claim": "Clamps the scalar, masks the point high bit, applies the X25519 ladder and writes the available prefix of the 32-byte result.",
+    "limits": "Models field arithmetic as residues, inversion by modular exponentiation, and the destination prefix. Go also checks suffix and input preservation and exact input/output aliasing. Field limb arithmetic and timing are outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 14 boundary profiles including a pinned reference vector, short and long buffers and invalid point lengths. 17,000 random profiles per seed (17, 2718, 65537), plus two Go alias cases.",
+    "theorems": [
+      "GoLean.Crypto.Ecdh.x25519ScalarMult_destinationLength",
+      "GoLean.Crypto.Ecdh.x25519ScalarMult_invalidPointLength"
+    ],
+    "check": "difftest/crypto/ecdh/x25519-scalar-mult/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdh/x25519-scalar-mult/testdata/scalar_mult_test.go"
+    ]
+  }
+}

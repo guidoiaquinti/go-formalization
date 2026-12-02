@@ -1,4 +1,383 @@
 {
+  "newGCMFallback": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/NewGCMFallback.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.newGCMFallback",
+    "claim": "Validates tag size before nonce size, then forwards valid parameters to a custom constructor or checks the block size and initializes fallback state.",
+    "limits": "Models validation, dispatch and stored size fields. Go tests exact errors, custom return and error identity, block identity and callback counts. AEAD operations and callback panics are outside scope.",
+    "configurations": "168 deterministic direct profiles on Go 1.27.0 darwin/arm64, crossing four block profiles, six nonce sizes including native integer extrema, and tag sizes 11 through 17. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.newGCMFallback_tagFirst",
+      "GoLean.Crypto.Cipher.newGCMFallback_custom"
+    ],
+    "check": "difftest/crypto/cipher/new-gcm-fallback/check.go",
+    "review_sources": [
+      "difftest/crypto/cipher/new-gcm-fallback/testdata/fallback_test.go"
+    ]
+  },
+  "sliceForAppend": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/SliceForAppend.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.sliceForAppend",
+    "claim": "Extends the slice by reusing capacity or allocating a zero-filled extension, and returns a tail alias. Negative extensions panic.",
+    "limits": "Models slice contents and the reuse decision. Go checks backing and tail aliases. Signed length overflow and allocation exhaustion are outside scope.",
+    "configurations": "495 deterministic direct profiles on Go 1.27.0 darwin/arm64, exhausting capacities 0\u20138, lengths through capacity, and extensions \u22122 through 8. Go also checks zero extension of nil. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.sliceForAppend_negative",
+      "GoLean.Crypto.Cipher.sliceForAppend_allocates"
+    ],
+    "check": "difftest/crypto/cipher/slice-for-append/check.go",
+    "review_sources": [
+      "difftest/crypto/cipher/slice-for-append/testdata/append_test.go"
+    ]
+  },
+  "gcmInc32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/GcmInc32.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.gcmInc32",
+    "claim": "Increments the final four bytes as a big-endian uint32, preserving the first twelve bytes even on wraparound.",
+    "limits": "Models a nonnil 16-byte counter block. Nil pointer panic is outside scope.",
+    "configurations": "51,000 direct comparisons on Go 1.27.0 darwin/arm64, with 17,000 inputs per seed 17, 2718 and 65537, including six carry and wrap boundaries per seed.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.gcmInc32_wrap"
+    ],
+    "check": "difftest/crypto/cipher/gcm-inc32/check.go",
+    "review_sources": [
+      "difftest/crypto/cipher/gcm-inc32/testdata/inc32_test.go"
+    ]
+  },
+  "gcmFallback.Overhead": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/GcmFallbackNonceSize.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.gcmFallbackOverhead",
+    "claim": "Returns the stored tag size for a nonnil receiver and panics on a nil receiver.",
+    "limits": "Models field access and nil panic without runtime panic text. Go exercises synthetic receiver states with a distinct nonce size.",
+    "configurations": "51,008 direct Go 1.27.0 darwin/arm64 comparisons against compiled Lean, including a nil receiver, seven boundary profiles, and 17,000 inputs per seed 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.gcmFallbackOverhead_stored",
+      "GoLean.Crypto.Cipher.gcmFallbackOverhead_nil"
+    ],
+    "check": "difftest/crypto/cipher/gcm-fallback-nonce-size/check.go",
+    "review_sources": [
+      "difftest/crypto/cipher/gcm-fallback-nonce-size/testdata/nonce_size_test.go"
+    ]
+  },
+  "gcmFallback.NonceSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/GcmFallbackNonceSize.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.gcmFallbackNonceSize",
+    "claim": "Returns the stored nonce size for a nonnil receiver and panics on a nil receiver.",
+    "limits": "Models field access and nil panic without runtime panic text. Go exercises synthetic receiver states with a distinct tag size.",
+    "configurations": "51,008 direct Go 1.27.0 darwin/arm64 comparisons against compiled Lean, including a nil receiver, seven boundary profiles, and 17,000 inputs per seed 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.gcmFallbackNonceSize_stored",
+      "GoLean.Crypto.Cipher.gcmFallbackNonceSize_nil"
+    ],
+    "check": "difftest/crypto/cipher/gcm-fallback-nonce-size/check.go",
+    "review_sources": [
+      "difftest/crypto/cipher/gcm-fallback-nonce-size/testdata/nonce_size_test.go"
+    ]
+  },
+  "NewGCMWithRandomNonce": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/NewGCMWithRandomNonce.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.newGCMWithRandomNonce",
+    "claim": "Rejects blocks other than the concrete AES type and wraps a valid AES block with nonce size zero and overhead 28.",
+    "limits": "Models dispatch, wrapper sizes and typed nil AES panic by kind. Go checks the exact error and wrapper type. Seal, Open and random generation are outside scope.",
+    "configurations": "12 deterministic profiles on Go 1.27.0 darwin/arm64. Nil interface, wrapped AES, typed nil AES and all three AES key sizes, in fresh processes with FIPS disabled and FIPS-only. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.newGCMWithRandomNonce_sizes",
+      "GoLean.Crypto.Cipher.newGCMWithRandomNonce_rejects"
+    ],
+    "check": "difftest/crypto/cipher/new-gcm-with-random-nonce/check.go"
+  },
+  "NewGCMWithTagSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/NewGCMWithTagSize.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.newGCMWithTagSize",
+    "claim": "Rejects arbitrary IVs in FIPS-only mode. Otherwise rejects tag sizes outside 12 through 16 before block callbacks and dispatches accepted sizes with a 12-byte nonce.",
+    "limits": "Models dispatch and parameter validation. Go also checks exact errors, custom return and error identity and callback counts. AEAD operations and callback panics are outside scope.",
+    "configurations": "90 deterministic profiles on Go 1.27.0 darwin/arm64, crossing nine tag sizes including all accepted sizes and native integer extrema, five AES or fallback block profiles, and FIPS disabled and FIPS-only in fresh processes. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.newGCMWithTagSize_fips",
+      "GoLean.Crypto.Cipher.newGCMWithTagSize_invalid"
+    ],
+    "check": "difftest/crypto/cipher/new-gcm/check.go"
+  },
+  "NewGCMWithNonceSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/NewGCMWithNonceSize.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.newGCMWithNonceSize",
+    "claim": "Rejects arbitrary IVs in FIPS-only mode. Otherwise rejects nonpositive nonce sizes before block callbacks and dispatches positive sizes with a 16-byte tag.",
+    "limits": "Models dispatch and parameter validation. Go also checks exact errors, custom return and error identity and callback counts. AEAD operations and callback panics are outside scope.",
+    "configurations": "80 deterministic profiles on Go 1.27.0 darwin/arm64, crossing eight nonce sizes from minimum through maximum native int, five AES or fallback block profiles, and FIPS disabled and FIPS-only in fresh processes. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.newGCMWithNonceSize_fips",
+      "GoLean.Crypto.Cipher.newGCMWithNonceSize_invalid"
+    ],
+    "check": "difftest/crypto/cipher/new-gcm/check.go"
+  },
+  "NewGCM": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/NewGCM.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.newGCM",
+    "claim": "Rejects arbitrary IVs in FIPS-only mode before consulting the block. Otherwise dispatches with a 12-byte nonce and a 16-byte tag.",
+    "limits": "Models dispatch, default parameters and fallback block size validation. Go also checks exact errors, custom return and error identity and callback counts. AEAD operations and callback panics are outside scope.",
+    "configurations": "10 deterministic profiles on Go 1.27.0 darwin/arm64, crossing AES, valid and invalid fallback blocks, and custom success and error with FIPS disabled and FIPS-only in fresh processes. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.newGCM_fips",
+      "GoLean.Crypto.Cipher.newGCM_custom"
+    ],
+    "check": "difftest/crypto/cipher/new-gcm/check.go"
+  },
+  "NewCTR": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/NewCTR.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.newCTR",
+    "claim": "Dispatches to AES first, rejects other ciphers in FIPS-only mode, then prefers a custom hook over generic IV validation.",
+    "limits": "Models dispatch and IV length rejection. Go also checks exact panic text, callback counts, custom IV forwarding, generic IV copying and an AES first-block known answer. Stream internals and variable BlockSize callback outcomes are outside scope.",
+    "configurations": "24 deterministic profiles on Go 1.27.0 darwin/arm64, crossing three block kinds and four IV lengths with FIPS disabled and FIPS-only in fresh processes. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.newCTR_aesFirst",
+      "GoLean.Crypto.Cipher.newCTR_customBeforeIV"
+    ],
+    "check": "difftest/crypto/cipher/new-ctr/check.go"
+  },
+  "NewOFB": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/NewOFB.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.newOFB",
+    "claim": "Rejects FIPS-only mode before consulting the block, otherwise validates IV length, copies the IV and reserves an empty output buffer of capacity max(512, block size).",
+    "limits": "Models callback panic by kind and initialized storage as values. Go also checks panic identity, retained block identity, IV independence and concrete slice capacity. Stream operation and allocation exhaustion are outside scope.",
+    "configurations": "176 deterministic profiles on Go 1.27.0 darwin/arm64, crossing eight BlockSize outcomes and eleven IV lengths with FIPS disabled and FIPS-only in fresh processes. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.newOFB_fips",
+      "GoLean.Crypto.Cipher.newOFB_initial"
+    ],
+    "check": "difftest/crypto/cipher/new-ofb/check.go",
+    "review_sources": [
+      "difftest/crypto/cipher/new-ofb/testdata/new_ofb_test.go"
+    ]
+  },
+  "newCFB": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/NewCFBEncrypter.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.newCFB",
+    "claim": "Calls BlockSize once, rejects mismatched IV lengths, and initializes independent IV and output storage in the requested feedback direction.",
+    "limits": "Models callback panic by kind and storage as values. Go also checks panic identity, retained block identity, buffer independence and concrete state. Stream operation and allocation exhaustion are outside scope.",
+    "configurations": "50 deterministic in-package profiles on Go 1.27.0 darwin/arm64, crossing five IV forms, five BlockSize outcomes and both directions. The shared driver also retains 100 public profiles. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.newCFB_initial",
+      "GoLean.Crypto.Cipher.newCFB_mismatch"
+    ],
+    "check": "difftest/crypto/cipher/new-cfb-encrypter/check.go",
+    "review_sources": [
+      "difftest/crypto/cipher/new-cfb-encrypter/testdata/new_cfb_test.go"
+    ]
+  },
+  "NewCFBDecrypter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/NewCFBEncrypter.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.newCFBDecrypter",
+    "claim": "Rejects FIPS-only mode before consulting the block, otherwise validates IV length and initializes decryption feedback with a copy of the IV.",
+    "limits": "Models callback panic by kind and successful initialization as values. Go checks panic identity, callback counts, IV independence and the first two blocks with an identity cipher. General stream behavior and allocation exhaustion are outside scope.",
+    "configurations": "50 deterministic profiles per constructor on Go 1.27.0 darwin/arm64. Five IV forms, five BlockSize outcomes and two FIPS settings in fresh processes. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.newCFBDecrypter_fips",
+      "GoLean.Crypto.Cipher.newCFBDecrypter_initial"
+    ],
+    "check": "difftest/crypto/cipher/new-cfb-encrypter/check.go"
+  },
+  "NewCFBEncrypter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/NewCFBEncrypter.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.newCFBEncrypter",
+    "claim": "Rejects FIPS-only mode before consulting the block, otherwise validates IV length and initializes encryption feedback with a copy of the IV.",
+    "limits": "Models callback panic by kind and successful initialization as values. Go checks panic identity, callback counts, IV independence and the first two blocks with an identity cipher. General stream behavior and allocation exhaustion are outside scope.",
+    "configurations": "50 deterministic profiles on Go 1.27.0 darwin/arm64. Five IV forms, five BlockSize outcomes and two FIPS settings in fresh processes. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.newCFBEncrypter_fips",
+      "GoLean.Crypto.Cipher.newCFBEncrypter_initial"
+    ],
+    "check": "difftest/crypto/cipher/new-cfb-encrypter/check.go"
+  },
+  "NewCBCDecrypter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/NewCBCDecrypter.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.newCBCDecrypter",
+    "claim": "Validates IV length before dispatching to AES, rejecting non-AES blocks in FIPS-only mode, using a custom decryption hook, or initializing the generic decrypter, in that order.",
+    "limits": "Models dispatch after a successful initial BlockSize call. Delegated implementations and callback panics are outside the model. Go checks the exact panic messages, custom hook forwarding, callback count, generic mode type and one AES decryption known answer.",
+    "configurations": "24 deterministic profiles for each CBC direction on Go 1.27.0 darwin/arm64, crossing three block kinds and four IV lengths with FIPS off and FIPS-only in fresh processes. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.newCBCDecrypter_checksIV",
+      "GoLean.Crypto.Cipher.newCBCDecrypter_fipsPrecedesCustom"
+    ],
+    "check": "difftest/crypto/cipher/new-cbc-encrypter/check.go"
+  },
+  "NewCBCEncrypter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/NewCBCEncrypter.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.newCBCEncrypter",
+    "claim": "Validates IV length before dispatching to AES, rejecting non-AES blocks in FIPS-only mode, using a custom hook, or initializing the generic mode, in that order.",
+    "limits": "Models dispatch after a successful initial BlockSize call. Delegated implementations and callback panics are outside the model. Go checks the exact panic messages, custom hook forwarding, callback count, generic mode type and one AES known answer.",
+    "configurations": "24 deterministic profiles on Go 1.27.0 darwin/arm64, crossing three block kinds and four IV lengths with FIPS off and FIPS-only in fresh processes. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.newCBCEncrypter_checksIV",
+      "GoLean.Crypto.Cipher.newCBCEncrypter_fipsPrecedesCustom"
+    ],
+    "check": "difftest/crypto/cipher/new-cbc-encrypter/check.go"
+  },
+  "newCBCGenericDecrypter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/NewCBCGenericDecrypter.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.newCBCGenericDecrypter",
+    "claim": "Validates the IV length with one BlockSize call and then constructs a generic CBC decrypter with two additional calls.",
+    "limits": "Models callback outcomes, including panics, and the IV snapshot. Go checks the exact mismatch panic, concrete mode type, block identity and callback mutations. Oversized allocations and allocation exhaustion are outside scope.",
+    "configurations": "300 deterministic Go 1.27.0 darwin/arm64 profiles, crossing three IV forms, four initial validation outcomes and five outcomes at each later BlockSize call. The same driver retains 300 encrypter and 75 newCBC profiles. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.newCBCGenericDecrypter_mismatch",
+      "GoLean.Crypto.Cipher.newCBCGenericDecrypter_valid"
+    ],
+    "check": "difftest/crypto/cipher/new-cbc/check.go",
+    "review_sources": [
+      "difftest/crypto/cipher/new-cbc/testdata/new_cbc_test.go"
+    ]
+  },
+  "newCBCGenericEncrypter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/NewCBCGenericEncrypter.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.newCBCGenericEncrypter",
+    "claim": "Validates the IV length with one BlockSize call and then constructs a generic CBC encrypter with two additional calls.",
+    "limits": "Models callback outcomes, including panics, and the IV snapshot. Go also checks the concrete mode type, block identity and callback mutations. Oversized allocations and allocation exhaustion are outside scope.",
+    "configurations": "300 deterministic Go 1.27.0 darwin/arm64 profiles, crossing three IV forms, four initial validation outcomes and five outcomes at each later BlockSize call. The same driver retains 75 newCBC profiles. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.newCBCGenericEncrypter_mismatch",
+      "GoLean.Crypto.Cipher.newCBCGenericEncrypter_valid"
+    ],
+    "check": "difftest/crypto/cipher/new-cbc/check.go",
+    "review_sources": [
+      "difftest/crypto/cipher/new-cbc/testdata/new_cbc_test.go"
+    ]
+  },
+  "newCBC": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/NewCBC.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.newCBC",
+    "claim": "Caches the first BlockSize result, clones the IV before the second call, and allocates zeroed scratch using the second result. Callback and negative allocation panics interrupt construction.",
+    "limits": "Models callback outcomes and takes the IV snapshot after the first callback. Go checks the retained block identity, clone aliasing, callback mutation and panic identity. Allocation exhaustion and oversized allocations are outside scope.",
+    "configurations": "75 deterministic Go 1.27.0 darwin/arm64 profiles, crossing nil, empty and populated IVs with normal, negative and panicking outcomes for both callbacks. No random seeds.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.newCBC_firstPanic",
+      "GoLean.Crypto.Cipher.newCBC_distinctSizes"
+    ],
+    "check": "difftest/crypto/cipher/new-cbc/check.go",
+    "review_sources": [
+      "difftest/crypto/cipher/new-cbc/testdata/new_cbc_test.go"
+    ]
+  },
+  "cbcDecrypter.SetIV": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/CbcEncrypterSetIV.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.cbcDecrypterSetIV",
+    "claim": "Copies a matching-length IV into existing storage and panics before mutation on a length mismatch.",
+    "limits": "Models nonnil receivers and the resulting IV bytes. Go also checks exact panic text, field preservation, backing array identity, and overlapping copy semantics.",
+    "configurations": "51,001 Go and Lean profiles for each CBC receiver on Go 1.27.0 darwin/arm64, with a nil-IV profile and IV lengths 0 through 32 at seeds 17, 2718 and 65537, plus three Go-only overlapping slice layouts per receiver.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.cbcDecrypterSetIV_copies",
+      "GoLean.Crypto.Cipher.cbcDecrypterSetIV_rejects"
+    ],
+    "check": "difftest/crypto/cipher/cbc-encrypter-set-iv/check.go",
+    "review_sources": [
+      "difftest/crypto/cipher/cbc-encrypter-set-iv/testdata/set_iv_test.go"
+    ]
+  },
+  "cbcEncrypter.SetIV": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/CbcEncrypterSetIV.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.cbcEncrypterSetIV",
+    "claim": "Copies a matching-length IV into existing storage and panics before mutation on a length mismatch.",
+    "limits": "Models nonnil receivers and the resulting IV bytes. Go also checks exact panic text, field preservation, backing array identity, and overlapping copy semantics.",
+    "configurations": "51,001 Go and Lean profiles on Go 1.27.0 darwin/arm64, with a nil-IV profile and IV lengths 0 through 32 at seeds 17, 2718 and 65537, plus three Go-only overlapping slice layouts.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.cbcEncrypterSetIV_copies",
+      "GoLean.Crypto.Cipher.cbcEncrypterSetIV_rejects"
+    ],
+    "check": "difftest/crypto/cipher/cbc-encrypter-set-iv/check.go",
+    "review_sources": [
+      "difftest/crypto/cipher/cbc-encrypter-set-iv/testdata/set_iv_test.go"
+    ]
+  },
+  "cbcDecrypter.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/CbcEncrypterBlockSize.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.cbcDecrypterBlockSize",
+    "claim": "Returns the cached native integer block size for every nonnil receiver and panics on a nil receiver.",
+    "limits": "Models the receiver pointer and cached field only. Go calls the concrete method on synthetic receivers with nil underlying blocks. The Lean model records a nil receiver panic without its runtime text.",
+    "configurations": "51,008 direct in-package Go 1.27.0 darwin/arm64 comparisons against compiled Lean, including one nil receiver, seven boundary profiles, and 17,000 native integer samples per seed 17, 2718 and 65537. Uses the same profiles as the CBC encrypter check.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.cbcDecrypterBlockSize_cached",
+      "GoLean.Crypto.Cipher.cbcDecrypterBlockSize_nil"
+    ],
+    "check": "difftest/crypto/cipher/cbc-encrypter-block-size/check.go",
+    "review_sources": [
+      "difftest/crypto/cipher/cbc-encrypter-block-size/testdata/block_size_test.go"
+    ]
+  },
+  "cbcEncrypter.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/CbcEncrypterBlockSize.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.cbcEncrypterBlockSize",
+    "claim": "Returns the cached native integer block size for every nonnil receiver and panics on a nil receiver.",
+    "limits": "Models the receiver pointer and cached field only. Go calls the concrete method on synthetic receivers with nil underlying blocks. The Lean model records a nil receiver panic without its runtime text.",
+    "configurations": "51,008 direct in-package Go 1.27.0 darwin/arm64 comparisons against compiled Lean, including one nil receiver, seven boundary profiles, and 17,000 native integer samples per seed 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.cbcEncrypterBlockSize_cached",
+      "GoLean.Crypto.Cipher.cbcEncrypterBlockSize_nil"
+    ],
+    "check": "difftest/crypto/cipher/cbc-encrypter-block-size/check.go",
+    "review_sources": [
+      "difftest/crypto/cipher/cbc-encrypter-block-size/testdata/block_size_test.go"
+    ]
+  },
+  "StreamReader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/StreamReaderRead.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.streamReaderRead",
+    "claim": "Calls the reader, transforms the returned count of bytes in place, and forwards the reader's count and error. The slice bounds use destination capacity.",
+    "limits": "Models callback outcomes, backing storage mutations and whether the stream ran. Runtime bounds panics are modeled by kind. The Go comparison also checks buffer aliasing and callback order and count. Concrete cipher algorithms are outside scope.",
+    "configurations": "250 deterministic profiles on Go 1.27.0 darwin/arm64. Every destination capacity from 0 to 3, length from 0 to capacity, returned count from -1 to capacity plus 1, and five callback outcomes. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.streamReaderRead_readerPanic",
+      "GoLean.Crypto.Cipher.streamReaderRead_fullResult"
+    ],
+    "check": "difftest/crypto/cipher/stream-reader-read/check.go"
+  },
+  "StreamWriter.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/StreamWriterWrite.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.streamWriterWrite",
+    "claim": "Transforms into a zeroed temporary buffer, writes the transformed bytes, and substitutes ErrShortWrite exactly when the count differs and the writer returns nil.",
+    "limits": "Models stream and writer callbacks as functions and tracks writer input and propagated panic payloads. Go also checks destination disjointness, source preservation, and callback order and count. Concrete cipher algorithms are outside scope.",
+    "configurations": "62 deterministic profiles on Go 1.27.0 darwin/arm64. Source lengths 0 through 3, counts from -1 through length plus 1, nil or sentinel or typed-nil writer errors, and panics in either callback. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.streamWriterWrite_short",
+      "GoLean.Crypto.Cipher.streamWriterWrite_streamPanic"
+    ],
+    "check": "difftest/crypto/cipher/stream-writer-write/check.go"
+  },
+  "StreamWriter.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Cipher/StreamWriterClose.lean",
+    "model_symbol": "GoLean.Crypto.Cipher.streamWriterClose",
+    "claim": "Returns nil without a closer, otherwise calls the underlying Close once and forwards its return or panic unchanged.",
+    "limits": "Models callback effects by their completion, identity token and call count. The Go comparison uses mutating callbacks and checks error and panic payload identity.",
+    "configurations": "Seven deterministic direct Go and Lean profiles on darwin/arm64. Nil writer, writer without Close, nil result, sentinel error, typed nil error, panic, and a typed nil writer with a callable Close. No random seeds.",
+    "theorems": [
+      "GoLean.Crypto.Cipher.streamWriterClose_noCloser",
+      "GoLean.Crypto.Cipher.streamWriterClose_forwards"
+    ],
+    "check": "difftest/crypto/cipher/stream-writer-close/check.go"
+  },
   "gcmWithRandomNonce.Overhead": {
     "go_version": "1.27.0",
     "model": "lean/GoLean/Crypto/Cipher/RandomNonceOverhead.lean",

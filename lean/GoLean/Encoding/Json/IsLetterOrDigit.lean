@@ -810,10 +810,12 @@ private def inRanges (n : Nat) (ranges : Array (Nat × Nat × Nat)) :
       else if n > last then inRanges n ranges fuel (mid + 1) hi
       else (n - first) % stride == 0
 
+def isTagLetter (r : Nat) : Bool := inRanges r letters 16 0 letters.size
+
 /-- Go 1.27.0 encoding/json/v2/fields.go:642–644. -/
 def isTagLetterOrDigit (r : Int) : Bool :=
   if r < 0 || r > 0x10FFFF then false
-  else r == 95 || inRanges r.toNat letters 16 0 letters.size ||
+  else r == 95 || isTagLetter r.toNat ||
     inRanges r.toNat numbers 16 0 numbers.size
 
 theorem isTagLetterOrDigit_underscore : isTagLetterOrDigit 95 = true := rfl

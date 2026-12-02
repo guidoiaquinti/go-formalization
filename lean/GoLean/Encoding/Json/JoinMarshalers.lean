@@ -23,4 +23,11 @@ theorem joinMarshalers_nested (a b c : α) :
       joinMarshalers [some ⟨[b], true⟩, some ⟨[c], false⟩]] =
       some ⟨[a, b, c], true⟩ := rfl
 
+theorem joinMarshalers_emptyFlag (a : α) :
+    joinMarshalers [some ⟨[], true⟩, some ⟨[a], false⟩] =
+      some ⟨[a], true⟩ := rfl
+
+theorem joinMarshalers_onlyEmptyFlag :
+    joinMarshalers (α := α) [some ⟨[], true⟩] = none := rfl
+
 end GoLean.Encoding.Json

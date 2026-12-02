@@ -1,11 +1,11 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io/fs"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -93,7 +93,7 @@ func syncLakeConfig(update bool) error {
 	return os.WriteFile(path, []byte(config), 0644)
 }
 
-func buildDifferentials(checks map[string]map[string]bool, all bool) error {
+func buildDifferentials(ctx context.Context, checks map[string]map[string]bool, all bool) error {
 	args := []string{"build"}
 	if !all {
 		targets := map[string]bool{}
@@ -109,7 +109,7 @@ func buildDifferentials(checks map[string]map[string]bool, all bool) error {
 		}
 		args = append(args, sortedKeys(targets)...)
 	}
-	cmd := exec.Command("lake", args...)
+	cmd := verificationCommand(ctx, "lake", args...)
 	cmd.Dir = "lean"
 	cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
 	if err := cmd.Run(); err != nil {

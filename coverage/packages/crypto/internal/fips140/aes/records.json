@@ -1,0 +1,600 @@
+{
+  "Block.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/BlockSize.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.blockSize",
+    "claim": "Returns the fixed AES block size of 16 bytes without reading the receiver.",
+    "limits": "Models the metadata query only. Key expansion and block operations are outside scope.",
+    "configurations": "Five direct profiles on Go 1.27.0 darwin/arm64, including nil and zero receivers and blocks initialized with each of the three AES key sizes. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.blockSize_bytes"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/block-size/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/block-size/testdata/block_size_test.go"
+    ]
+  },
+  "Block.Decrypt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/BlockEncrypt.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.blockDecrypt",
+    "claim": "Marks the FIPS service indicator non-approved, checks source size, destination size and inexact overlap in that order, then delegates one-block decryption.",
+    "limits": "Models overlap as an input predicate and parameterizes the backend. Go checks the exact panic messages, no writes on validation failure, and both disjoint and in-place decryption. Successful inputs use known-answer ciphertext and public crypto/aes-generated ciphertext. Valid buffers with a nil block and the AES rounds themselves remain outside scope.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64. 51,003 valid profiles per generic and Armv8.0 implementation, plus four rejection profiles. Three fixed AES vectors and 17,000 random key and block pairs per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.blockDecrypt_shortInput",
+      "GoLean.Crypto.Internal.Fips140.Aes.blockDecrypt_dispatch"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/encrypt-block-internal/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/encrypt-block-internal/testdata/encrypt_test.go"
+    ]
+  },
+  "Block.Encrypt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/BlockEncrypt.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.blockEncrypt",
+    "claim": "Marks the FIPS service indicator non-approved, checks source size, destination size and inexact overlap in that order, then delegates one-block encryption.",
+    "limits": "Models overlap as an input predicate and parameterizes the backend. Go checks the exact panic messages, no writes on validation failure, and both disjoint and in-place encryption. Valid buffers with a nil block and the AES rounds themselves remain outside scope.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64. 51,003 valid profiles per generic and Armv8.0 implementation, plus four rejection profiles. Three fixed AES vectors and 17,000 random key and block pairs per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.blockEncrypt_shortInput",
+      "GoLean.Crypto.Internal.Fips140.Aes.blockEncrypt_dispatch"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/encrypt-block-internal/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/encrypt-block-internal/testdata/encrypt_test.go"
+    ]
+  },
+  "CBCDecrypter.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/BlockSize.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.cbcDecrypterBlockSize",
+    "claim": "Returns the fixed AES block size of 16 bytes without reading the receiver.",
+    "limits": "Models the metadata query only. Key expansion and block operations are outside scope.",
+    "configurations": "Five direct profiles on Go 1.27.0 darwin/arm64, including nil and zero receivers and CBC decrypters initialized with each AES key size. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.cbcDecrypterBlockSize_bytes"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/block-size/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/block-size/testdata/block_size_test.go"
+    ]
+  },
+  "CBCDecrypter.CryptBlocks": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/CBCEncrypterCryptBlocks.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.cbcDecrypterCryptBlocks",
+    "claim": "Checks alignment, destination length and overlap before recording FIPS approval. Empty input returns immediately. Nonempty valid input decrypts the ciphertext and updates the IV to the last ciphertext block.",
+    "limits": "Models overlap as an input predicate and parameterizes AES. Go checks validation panic text, nil receiver behavior, indicator transitions, and disjoint or exactly overlapping buffers. Hardware-specific CBC internals remain outside scope.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64. 51,015 valid profiles with all AES key sizes and zero to four blocks, plus five validation and nil-receiver profiles. Includes 17,000 random pairs per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.cbcDecrypterCryptBlocks_empty",
+      "GoLean.Crypto.Internal.Fips140.Aes.cbcDecrypterCryptBlocks_partial"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/crypt-blocks-enc-generic/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/crypt-blocks-enc-generic/testdata/cbc_test.go"
+    ]
+  },
+  "CBCDecrypter.SetIV": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/CbcEncrypterSetIV.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.cbcDecrypterSetIV",
+    "claim": "Copies a matching-length IV into existing storage and panics before mutation on a length mismatch.",
+    "limits": "Models nonnil receivers and the resulting fixed-width IV bytes. Go also checks exact panic text, block preservation, independence from caller storage and self-copy.",
+    "configurations": "51,001 Go and Lean profiles on Go 1.27.0 darwin/arm64, with a nil input profile and input lengths 0 through 32 at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.cbcDecrypterSetIV_copies",
+      "GoLean.Crypto.Internal.Fips140.Aes.cbcDecrypterSetIV_rejects"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/cbc-encrypter-set-iv/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/cbc-encrypter-set-iv/testdata/set_iv_test.go"
+    ]
+  },
+  "CBCEncrypter.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/BlockSize.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.cbcEncrypterBlockSize",
+    "claim": "Returns the fixed AES block size of 16 bytes without reading the receiver.",
+    "limits": "Models the metadata query only. Key expansion and block operations are outside scope.",
+    "configurations": "Five direct profiles on Go 1.27.0 darwin/arm64, including nil and zero receivers and CBC encrypters initialized with each AES key size. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.cbcEncrypterBlockSize_bytes"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/block-size/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/block-size/testdata/block_size_test.go"
+    ]
+  },
+  "CBCEncrypter.CryptBlocks": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/CBCEncrypterCryptBlocks.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.cbcEncrypterCryptBlocks",
+    "claim": "Checks alignment, destination length and overlap before recording FIPS approval. Empty input returns immediately. Nonempty valid input uses CBC encryption and updates the IV.",
+    "limits": "Models overlap as an input predicate and parameterizes AES. Go checks validation panic text, nil receiver behavior, indicator transitions, and disjoint or exactly overlapping buffers. Hardware-specific CBC internals remain outside scope.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64. 51,015 valid profiles with all AES key sizes and zero to four blocks, plus five validation and nil-receiver profiles. Includes 17,000 random pairs per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.cbcEncrypterCryptBlocks_empty",
+      "GoLean.Crypto.Internal.Fips140.Aes.cbcEncrypterCryptBlocks_partial"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/crypt-blocks-enc-generic/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/crypt-blocks-enc-generic/testdata/cbc_test.go"
+    ]
+  },
+  "CBCEncrypter.SetIV": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/CbcEncrypterSetIV.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.cbcEncrypterSetIV",
+    "claim": "Copies a matching-length IV into existing storage and panics before mutation on a length mismatch.",
+    "limits": "Models nonnil receivers and the resulting fixed-width IV bytes. Go also checks exact panic text, block preservation, independence from caller storage and self-copy.",
+    "configurations": "51,001 Go and Lean profiles on Go 1.27.0 darwin/arm64, with a nil input profile and input lengths 0 through 32 at seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.cbcEncrypterSetIV_copies",
+      "GoLean.Crypto.Internal.Fips140.Aes.cbcEncrypterSetIV_rejects"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/cbc-encrypter-set-iv/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/cbc-encrypter-set-iv/testdata/set_iv_test.go"
+    ]
+  },
+  "EncryptBlockInternal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/EncryptBlockInternal.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.encryptBlockInternal",
+    "claim": "Forwards the block and buffers to the AES backend without changing the service indicator. On valid block buffers, encrypts the first 16 bytes and preserves the destination suffix.",
+    "limits": "Lean proves delegation and indicator preservation with encryption modeled as a backend parameter. The Go comparison uses public crypto/aes for random ciphertext expectations, which can share a backend, and three fixed known answers. Short buffers, nil blocks and partial overlap are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,003 profiles per selected generic or Armv8.0 implementation, each tested with disjoint and exactly overlapping buffers. Three AES key sizes, three fixed vectors, and 17,000 random key and block pairs per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.encryptBlockInternal_forward"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/encrypt-block-internal/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/encrypt-block-internal/testdata/encrypt_test.go"
+    ]
+  },
+  "EncryptionKeySchedule": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/EncryptionKeySchedule.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.encryptionKeySchedule",
+    "claim": "Returns a view of the encryption schedule prefix of native round-key size. Nil and out-of-bounds inputs panic.",
+    "limits": "Lean models the view contents and panic without text. Go also checks capacity 60 and aliasing into encryption rather than decryption storage. Key expansion and architectures without the declaration are outside scope.",
+    "configurations": "51,021 direct Go 1.27.0 darwin/arm64 comparisons, including a nil receiver, 20 boundary round counts and 17,000 inputs per seed 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.encryptionKeySchedule_aes128",
+      "GoLean.Crypto.Internal.Fips140.Aes.encryptionKeySchedule_nil"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/encryption-key-schedule/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/encryption-key-schedule/testdata/schedule_test.go"
+    ]
+  },
+  "KeySizeError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/KeySizeError.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.keySizeError",
+    "claim": "Returns the exact AES invalid-key-size prefix followed by the signed native-width receiver in decimal.",
+    "limits": "Models the error method for 32- and 64-bit int widths. The differential check exercises the host width and invokes the error method directly, including values that are valid AES key lengths.",
+    "configurations": "51,026 profiles on Go 1.27.0 darwin/arm64, with 26 signed endpoints and decimal or AES size boundaries, and 17,000 inputs per seed 17, 2718 and 65537. Go and Lean compare with decimal fmt formatting.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.keySizeError_minInt64",
+      "GoLean.Crypto.Internal.Fips140.Aes.keySizeError_negative"
+    ],
+    "check": "difftest/crypto/aes/key-size-error/check.go",
+    "review_sources": [
+      "difftest/crypto/aes/key-size-error/testdata/internal_error_test.go"
+    ]
+  },
+  "New": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/New.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.newBlockCipher",
+    "claim": "Accepts exactly 16-, 24- and 32-byte keys and initializes a 16-byte cipher block. Other lengths return a nil block and the corresponding KeySizeError.",
+    "limits": "Lean represents the initialized block by its supplied key and size. Key expansion and block operations are outside the model. Go checks round-trip behavior and independence from the input key storage.",
+    "configurations": "51,001 constructor profiles on Go 1.27.0 darwin/arm64, including a nil key, lengths 0 through 96, and 17,000 inputs per seed 17, 2718 and 65537. Direct in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.newBlockCipher_accepted",
+      "GoLean.Crypto.Internal.Fips140.Aes.newBlockCipher_rejectsEmpty"
+    ],
+    "check": "difftest/crypto/aes/new-cipher/check.go",
+    "review_sources": [
+      "difftest/crypto/aes/new-cipher/testdata/internal_new_test.go"
+    ]
+  },
+  "NewCBCDecrypter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/NewCBCEncrypter.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.newCBCDecrypter",
+    "claim": "Copies the supplied AES block and IV into the new CBC decrypter. A nil block panics.",
+    "limits": "Lean represents the expanded block as an opaque value. Go compares all stored fields and checks independence after mutating the source block and IV. Key expansion and cipher operations are outside scope.",
+    "configurations": "51,001 inputs on Go 1.27.0 darwin/arm64, including a nil block and 17,000 key and IV profiles per seed 17, 2718 and 65537 across all AES key sizes.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.newCBCDecrypter_snapshot",
+      "GoLean.Crypto.Internal.Fips140.Aes.newCBCDecrypter_nil"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/new-cbc-encrypter/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/new-cbc-encrypter/testdata/new_cbc_test.go"
+    ]
+  },
+  "NewCBCEncrypter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/NewCBCEncrypter.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.newCBCEncrypter",
+    "claim": "Copies the supplied AES block and IV into the new CBC encrypter. A nil block panics.",
+    "limits": "Lean represents the expanded block as an opaque value. Go compares all stored fields and checks independence after mutating the source block and IV. Key expansion and cipher operations are outside scope.",
+    "configurations": "51,001 inputs on Go 1.27.0 darwin/arm64, including a nil block and 17,000 key and IV profiles per seed 17, 2718 and 65537 across all AES key sizes.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.newCBCEncrypter_snapshot",
+      "GoLean.Crypto.Internal.Fips140.Aes.newCBCEncrypter_nil"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/new-cbc-encrypter/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/new-cbc-encrypter/testdata/new_cbc_test.go"
+    ]
+  },
+  "NewCTR": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/NewCTR.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.newCTRRef",
+    "claim": "Returns a pointer to a fresh CTR value holding the state from newCTR and propagates the same length and nil-block panics.",
+    "limits": "Lean proves the returned state projection and panic propagation. Distinct pointers and independent offsets across repeated calls are checked in Go. Stack and heap placement are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,066 cases, including lengths 0 through 32 with nil and non-nil blocks and 17,000 random key and IV pairs per seed (17, 2718, 65537) across all three AES key sizes.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.newCTRRef_contents"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/new-ctr/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/new-ctr/testdata/new_ctr_test.go"
+    ]
+  },
+  "RoundToBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/RoundToBlock.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.roundToBlock",
+    "claim": "Rounds the CTR byte offset up to a multiple of 16, retaining aligned offsets. On overflow it stores zero before panicking. A nil receiver panics before any write.",
+    "limits": "Theorems cover every uint64 offset and the nil case. Lean represents panic categories by a flag or none. The Go comparison checks the overflow message and nil runtime error category. Keystream generation is outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,065 cases: nil receiver, first and last 32 offsets, and 17,000 random offsets per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.roundToBlock_ceil",
+      "GoLean.Crypto.Internal.Fips140.Aes.roundToBlock_nil"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/round-to-block/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/round-to-block/testdata/round_test.go"
+    ]
+  },
+  "add128": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Add128.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.add128",
+    "claim": "Adds a 64-bit increment to the two-word counter modulo 2^128, returning the low word first and propagating any carry from the low word.",
+    "limits": "The theorem covers every triple of unsigned 64-bit words. Differential testing samples the full domain. The model uses the existing bits.Add64 model. CTR block generation is outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,216 cases including 216 boundary combinations and 17,000 random triples per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.add128_mod"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/add128/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/add128/testdata/add128_test.go"
+    ]
+  },
+  "blockExpanded.roundKeysSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/RoundKeysSize.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.roundKeysSize",
+    "claim": "Returns four words per round key including the initial key, with native int wraparound. A nil receiver panics.",
+    "limits": "Models the rounds field and nil panic without runtime panic text. Go exercises the host integer width and synthetic rounds values. Key expansion is outside scope.",
+    "configurations": "51,008 direct Go 1.27.0 darwin/arm64 comparisons, including a nil receiver, seven boundary profiles, and 17,000 native integer samples per seed 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.roundKeysSize_standard",
+      "GoLean.Crypto.Internal.Fips140.Aes.roundKeysSize_wrap"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/round-keys-size/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/round-keys-size/testdata/size_test.go"
+    ]
+  },
+  "checkGenericIsExpected": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/CheckGenericIsExpected.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.checkGenericIsExpected",
+    "claim": "Returns normally with generic AES selected and panics with the crypto/aes internal message if accelerated AES is enabled.",
+    "limits": "Models the enabled flag, with no-op builds represented by false. CPU feature detection and cryptographic operations are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. Both Boolean outcomes tested through generic and Armv8.0 selections. The driver also tests every registered implementation available on other hosts. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.checkGenericIsExpected_generic",
+      "GoLean.Crypto.Internal.Fips140.Aes.checkGenericIsExpected_accelerated"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/check-generic-is-expected/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/check-generic-is-expected/testdata/aes_guard_test.go"
+    ]
+  },
+  "cryptBlocksDec": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/CryptBlocksDecGeneric.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksDec",
+    "claim": "Forwards CBC decryption to the generic loop on the cbc_noasm.go build profile, preserving plaintext, next IV and empty-input panic behavior.",
+    "limits": "Covers the cbc_noasm.go wrapper and complete blocks in disjoint or exactly overlapping buffers, including empty input. The Lean proof shows forwarding for any modeled AES primitive. Platform-specific CBC assembly and other malformed buffers remain outside scope.",
+    "configurations": "Direct cbc_noasm.go entry point on Go 1.27.0 Darwin/arm64. 51,015 cases including zero through four complete blocks, 15 fixed profiles and 17,000 random profiles per seed (17, 2718, 65537). Uses all three key sizes and checks disjoint decryption and split in-place calls for nonempty input.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksDec_forward"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/crypt-blocks-enc-generic/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/crypt-blocks-enc-generic/testdata/cbc_test.go"
+    ]
+  },
+  "cryptBlocksDecGeneric": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/CryptBlocksDecGeneric.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksDecGeneric",
+    "claim": "Decrypts complete CBC blocks in reverse order, XORing each plaintext block with the preceding ciphertext or incoming IV. The final ciphertext becomes the next IV. Empty input panics before an output or IV write.",
+    "limits": "Models disjoint or exactly overlapping buffers of complete blocks and parameterizes AES. The comparison uses the inverse of the oracle AES input-output pairs. Lean proves empty and single-block cases. Other invalid buffers, aliased IV storage and a general AES equivalence proof remain outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,015 cases including zero through four complete blocks, 15 fixed profiles and 17,000 random profiles per seed (17, 2718, 65537). Uses all three key sizes and compares disjoint decryption with split in-place calls for nonempty input.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksDecGeneric_empty",
+      "GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksDecGeneric_single"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/crypt-blocks-enc-generic/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/crypt-blocks-enc-generic/testdata/cbc_test.go"
+    ]
+  },
+  "cryptBlocksEnc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/CryptBlocksEncGeneric.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksEnc",
+    "claim": "Forwards the CBC encryption call to the generic loop on the cbc_noasm.go build profile, preserving the ciphertext and next IV behavior.",
+    "limits": "Covers the cbc_noasm.go wrapper and valid disjoint or exactly overlapping buffers of complete blocks. The Lean proof shows forwarding for any modeled AES primitive. Platform-specific CBC assembly and malformed buffers remain outside scope.",
+    "configurations": "Direct cbc_noasm.go entry point on Go 1.27.0 Darwin/arm64. 51,015 cases including zero through four complete blocks, 15 fixed profiles and 17,000 random profiles per seed (17, 2718, 65537). Uses all three key sizes and checks disjoint encryption and split in-place calls.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksEnc_forward"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/crypt-blocks-enc-generic/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/crypt-blocks-enc-generic/testdata/cbc_test.go"
+    ]
+  },
+  "cryptBlocksEncGeneric": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/CryptBlocksEncGeneric.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksEncGeneric",
+    "claim": "Encrypts complete CBC blocks by XORing each plaintext block with the current IV and using the resulting ciphertext as the next IV. Empty input preserves the IV.",
+    "limits": "Models valid disjoint or exactly overlapping buffers and parameterizes AES. The comparison instantiates AES with a lookup keyed by the oracle encryption inputs. Lean proves empty and single-block cases. Invalid buffers, aliased IV storage and a general AES equivalence proof remain outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,015 cases including zero through four complete blocks, 15 fixed profiles and 17,000 random profiles per seed (17, 2718, 65537). Uses all three key sizes and compares disjoint encryption with split in-place calls.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksEncGeneric_empty",
+      "GoLean.Crypto.Internal.Fips140.Aes.cryptBlocksEncGeneric_single"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/crypt-blocks-enc-generic/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/crypt-blocks-enc-generic/testdata/cbc_test.go"
+    ]
+  },
+  "decryptBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/EncryptBlock.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.decryptBlock",
+    "claim": "Dispatches to the assembly backend with the round count and decryption schedule when acceleration is enabled, or to the generic decryption backend with the expanded block otherwise.",
+    "limits": "Lean parameterizes both backends and proves their argument forwarding. Go checks the valid-buffer output and distinguishes the branches using the empty-source bounds index on aes_asm.go profiles. AES rounds, schedule generation and other malformed buffers remain outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,003 valid disjoint-buffer profiles per generic and Armv8.0 implementation, plus one empty-source dispatch witness per implementation. Three fixed AES vectors and 17,000 random key and block pairs per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.decryptBlock_generic",
+      "GoLean.Crypto.Internal.Fips140.Aes.decryptBlock_assembly"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/encrypt-block-internal/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/encrypt-block-internal/testdata/encrypt_test.go"
+    ]
+  },
+  "decryptBlockAsm": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/EncryptBlockGeneric.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.decryptBlockAsm",
+    "claim": "Decrypts one block with the assembly-format decryption schedule and the supplied round count, writing exactly 16 bytes.",
+    "limits": "Models the ARM64 round ordering with combined inverse substitution and mixing tables, for supported round counts and valid pointers. Lean proves the four-word output shape. Go checks disjoint and in-place results, schedule preservation and untouched output suffixes. AMD64 instruction order and invalid pointers remain outside the model.",
+    "configurations": "Direct hardware AES on Go 1.27.0 Darwin/arm64, with an amd64 hardware profile also wired into the driver. 51,003 cases including three known-answer vectors and 17,000 random key and block pairs per seed (17, 2718, 65537). Ciphertext comes from public AES and plaintext is compared directly in generic Go and both Lean paths.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.decryptBlockAsm_size"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/encrypt-block-generic/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/encrypt-block-generic/testdata/encrypt_asm_test.go",
+      "difftest/crypto/internal/fips140/aes/encrypt-block-generic/testdata/encrypt_test.go"
+    ]
+  },
+  "decryptBlockGeneric": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/EncryptBlockGeneric.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.decryptBlockGeneric",
+    "claim": "Decrypts one AES block using the expanded decryption schedule, with an initial round-key XOR, table-driven inverse rounds, and a final inverse substitution and key XOR.",
+    "limits": "Models valid buffers and standard AES round counts and schedules. The theorem proves the four-word output shape. The test checks plaintext values, exact overlap and untouched output suffixes. Ciphertext comes from known answers and public crypto/aes, which can share a backend on generic-only hosts. Nil pointers, short buffers and a general inverse equivalence proof remain outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64 with generic AES selected via crypto/internal/impl. 51,003 profiles including three known-answer vectors and 17,000 random key and block pairs per seed (17, 2718, 65537). Each Go profile runs disjoint and in place.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.decryptBlockGeneric_size"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/encrypt-block-generic/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/encrypt-block-generic/testdata/encrypt_test.go"
+    ]
+  },
+  "encryptBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/EncryptBlock.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.encryptBlock",
+    "claim": "Dispatches to the assembly backend with the round count and encryption schedule when acceleration is enabled, or to the generic backend with the expanded block otherwise.",
+    "limits": "Lean parameterizes both backends and proves their argument forwarding. Go checks the valid-buffer output and distinguishes the branches using the empty-source bounds index on aes_asm.go profiles. AES rounds, schedule generation and other malformed buffers remain outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,003 valid disjoint-buffer profiles per generic and Armv8.0 implementation, plus one empty-source dispatch witness per implementation. Three fixed AES vectors and 17,000 random key and block pairs per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.encryptBlock_generic",
+      "GoLean.Crypto.Internal.Fips140.Aes.encryptBlock_assembly"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/encrypt-block-internal/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/encrypt-block-internal/testdata/encrypt_test.go"
+    ]
+  },
+  "encryptBlockAsm": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/EncryptBlockGeneric.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.encryptBlockAsm",
+    "claim": "Encrypts one block with the assembly-format encryption schedule and the supplied round count, writing exactly 16 bytes.",
+    "limits": "Models the ARM64 round ordering with combined substitution and mixing tables, for supported round counts and valid pointers. The theorem covers the four-word output shape. Go checks disjoint and in-place results, schedule preservation and untouched output suffixes. The AMD64 instruction order and invalid pointer profiles remain outside the model.",
+    "configurations": "Direct hardware AES on Go 1.27.0 Darwin/arm64, with an amd64 hardware profile also wired into the driver. 51,003 cases including three known-answer vectors and 17,000 random key and block pairs per seed (17, 2718, 65537). Random expectations use public AES and are cross-checked through generic Go and both Lean paths.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.encryptBlockAsm_size"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/encrypt-block-generic/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/encrypt-block-generic/testdata/encrypt_asm_test.go",
+      "difftest/crypto/internal/fips140/aes/encrypt-block-generic/testdata/encrypt_test.go"
+    ]
+  },
+  "encryptBlockGeneric": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/EncryptBlockGeneric.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.encryptBlockGeneric",
+    "claim": "Encrypts one AES block using the expanded encryption schedule, with an initial round-key XOR, table-driven middle rounds, and a final substitution and round-key XOR.",
+    "limits": "Models valid buffers and standard AES round counts and schedules. The theorem proves the four-word output shape. The test checks ciphertext values, exact overlap and untouched output suffixes. The random oracle is public crypto/aes, which can share a backend on generic-only hosts. Nil pointers, short buffers and a general AES equivalence proof remain outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64 with generic AES selected via crypto/internal/impl. 51,003 profiles including three known-answer vectors and 17,000 random key and block pairs per seed (17, 2718, 65537). Each Go profile runs disjoint and in place.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.encryptBlockGeneric_size"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/encrypt-block-generic/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/encrypt-block-generic/testdata/encrypt_test.go"
+    ]
+  },
+  "expandKeyAsm": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/ExpandKeyAsm.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.expandKeyAsm",
+    "claim": "Stores the expanded encryption and decryption words in the little-endian assembly layout. On ARM64 a nil decryption pointer omits that schedule.",
+    "limits": "Models the active schedule values for standard AES key sizes and valid matching round counts. Assembly instructions and unsupported pointer or overlap profiles are outside scope. Go checks source and unused destination preservation. The nil decryption profile applies only to ARM64.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64 with Armv8.0 AES. 51,009 keys with both outputs, repeated with a nil decryption destination. Uses 17,000 random keys per seed (17, 2718, 65537) plus sequential, zero and all-ones keys at each key size. The full-output check also runs on hardware AES amd64.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.expandKeyAsm_layout",
+      "GoLean.Crypto.Internal.Fips140.Aes.expandKeyAsm_omitDecryption"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/expand-key-generic/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/expand-key-generic/testdata/expand_asm_test.go",
+      "difftest/crypto/internal/fips140/aes/expand-key-generic/testdata/expand_test.go"
+    ]
+  },
+  "expandKeyGeneric": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/ExpandKeyGeneric.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.expandKeyGeneric",
+    "claim": "Expands a valid AES key into the active encryption schedule and builds the decryption schedule by reversing round keys and applying the inverse mix tables to the intermediate rounds.",
+    "limits": "Models valid AES key sizes with matching initialized round counts, on the generic path. The theorem covers the first derived word of a fixed AES-128 key. Go also checks preservation of the key, round count and inactive table suffixes. Nil receivers, invalid key shapes, and universal equivalence to the finite-field specification remain outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64 with generic AES selected via crypto/internal/impl. 51,009 cases including sequential, zero and all-ones keys at each key size, and 17,000 random keys per seed (17, 2718, 65537). Uses independently generated substitution and inverse-mix arithmetic in the oracle.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.expandKeyGeneric_aes128_firstRound"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/expand-key-generic/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/expand-key-generic/testdata/expand_test.go"
+    ]
+  },
+  "newBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/NewBlock.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.newBlock",
+    "claim": "Sets the standard AES round count, dispatches key expansion to the selected backend, and returns the supplied destination.",
+    "limits": "Models the active schedules for supported key lengths and a nonnil destination. Lean parameterizes assembly and the comparison instantiates it with little-endian schedule words. Go checks the exact active schedules, inactive zero words, unmodified key, and destination identity. Assembly instructions, unsupported key sizes and nil pointers remain outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,009 keys per generic and Armv8.0 implementation, using 17,000 random keys per seed (17, 2718, 65537) plus sequential, zero and all-ones keys at each key size. Raw newBlock layouts are exercised on amd64 and arm64 profiles.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.newBlock_generic",
+      "GoLean.Crypto.Internal.Fips140.Aes.newBlock_assembly256"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/expand-key-generic/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/expand-key-generic/testdata/expand_test.go"
+    ]
+  },
+  "newBlockExpanded": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/NewBlockExpanded.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.newBlockExpanded",
+    "claim": "Sets the round count to 10, 12, or 14 for AES-128, AES-192, or AES-256 respectively, then fills both schedules by generic expansion.",
+    "limits": "Models the supported key sizes with a nonnil destination. Lean proves the round count and expansion call for each standard size. Go checks the round count overwrite, both active schedules and preservation of the key and inactive words. Other key lengths, nil destinations, and acceleration guard failures remain outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64 with generic AES selected via crypto/internal/impl. 51,009 cases including sequential, zero and all-ones keys at each key size, and 17,000 random keys per seed (17, 2718, 65537). Uses independently generated substitution and inverse-mix arithmetic in the oracle.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.newBlockExpanded_aes128",
+      "GoLean.Crypto.Internal.Fips140.Aes.newBlockExpanded_aes192",
+      "GoLean.Crypto.Internal.Fips140.Aes.newBlockExpanded_aes256"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/expand-key-generic/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/expand-key-generic/testdata/expand_test.go"
+    ]
+  },
+  "newCTR": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/NewCTR.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.newCTR",
+    "claim": "Rejects IV lengths other than 16 before accessing the block. With a valid IV, panics for a nil block or copies the block, decodes two big-endian counter limbs, and initializes the offset to zero.",
+    "limits": "Lean treats the expanded block as an opaque value and represents the nil dereference by an error category. The direct Go check compares the entire copied block and checks that later input mutations do not alter the state. Key expansion and keystream generation are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,066 cases, including lengths 0 through 32 with nil and non-nil blocks and 17,000 random key and IV pairs per seed (17, 2718, 65537) across all three AES key sizes.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.newCTR_badLength",
+      "GoLean.Crypto.Internal.Fips140.Aes.newCTR_nil",
+      "GoLean.Crypto.Internal.Fips140.Aes.newCTR_snapshot"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/new-ctr/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/new-ctr/testdata/new_ctr_test.go"
+    ]
+  },
+  "newOutlined": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/NewOutlined.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.newOutlined",
+    "claim": "Validates key length before initialization, returns the supplied storage on success, and returns nil with the matching KeySizeError without changing storage on rejection.",
+    "limits": "Models nonnil storage by an identity token and initialized state by the supplied key and size. Go checks pointer identity, rejected storage preservation and first-block agreement with New. Key expansion and cipher operations are outside the model.",
+    "configurations": "51,001 constructor profiles on Go 1.27.0 darwin/arm64, including a nil key, lengths 0 through 96, and 17,000 inputs per seed 17, 2718 and 65537. Direct in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.newOutlined_reuses",
+      "GoLean.Crypto.Internal.Fips140.Aes.newOutlined_rejectsEmpty"
+    ],
+    "check": "difftest/crypto/aes/new-cipher/check.go",
+    "review_sources": [
+      "difftest/crypto/aes/new-cipher/testdata/internal_new_test.go"
+    ]
+  },
+  "rotw": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Rotw.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.rotw",
+    "claim": "Rotates a 32-bit AES word left by eight bits, moving its most significant byte to the least significant position.",
+    "limits": "The theorem covers every 32-bit word. Differential testing samples the full word domain and exhausts each individual byte position with the other bytes zero. Key expansion is outside the claim.",
+    "configurations": "Direct in-package Go 1.27.0 check on darwin/arm64. 52,028 cases including four fixed words, 1,024 single-byte position cases, and 17,000 random words per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.rotw_rotateLeft"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/rotw/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/rotw/testdata/rotw_test.go"
+    ]
+  },
+  "subw": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Subw.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.subw",
+    "claim": "Applies the forward AES S-box independently to the four bytes of a word and preserves their positions.",
+    "limits": "The kernel proof checks two reference words. The Go and Lean differential comparison exhausts each byte position with the other bytes zero and samples mixed-byte words against a finite-field and affine-transform oracle. Universal equivalence to the algebraic specification is unproved.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 52,028 cases including four fixed words, 1,024 single-byte position cases, and 17,000 random words per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.subw_referenceVectors"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/subw/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/subw/testdata/subw_test.go"
+    ]
+  }
+}

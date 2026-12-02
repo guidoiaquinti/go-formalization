@@ -1,4 +1,811 @@
 {
+  "makeStructArshaler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MakeStructArshaler.lean",
+    "model_symbol": "GoLean.Encoding.Json.makeStructArshaler",
+    "claim": "In struct encoding, applies zero-value and legacy or JSON-based emptiness rules. An omitted field does not reserve its name against an embedded fallback member.",
+    "limits": "Supplies flattened fields, zero predicates, encoded JSON tokens and ordered fallback members. Compares compact output, including custom string values and partial output on exact-name collisions. Unmarshal, folded name collisions, field traversal, format flags and I/O failures are outside the tested domain.",
+    "configurations": "96 deterministic profiles crossing two struct values, eight option masks, three custom codec settings and two fallback states. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.makeStructArshaler_zeroNotJSONEmpty",
+      "GoLean.Encoding.Json.makeStructArshaler_omittedNameAvailable"
+    ],
+    "check": "difftest/encoding/json/v2/make-struct-arshaler/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/make-struct-arshaler/testdata/struct_test.go"
+    ]
+  },
+  "makeStructFields": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MakeStructFields.lean",
+    "model_symbol": "GoLean.Encoding.Json.makeStructFields",
+    "claim": "Selects dominant fields by depth and explicit JSON name, numbers the survivors in breadth-first order, and emits them in depth-first order. Embedded fallback selection requires a unique shallowest candidate.",
+    "limits": "Supplies breadth-first reflection candidates and fallback paths. Compares field names, IDs, paths and selected fallback presence. Go fixtures also check exact-name indexing and conflict errors. Recursive traversal, folded lookup, validation details, and method or zero hooks are outside the model.",
+    "configurations": "Seven deterministic reflect.Type layouts covering tagged, shallow and ambiguous fields, plus shallow and ambiguous fallback fields. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.makeStructFields_fallbackTie",
+      "GoLean.Encoding.Json.makeStructFields_shallowerFallback"
+    ],
+    "check": "difftest/encoding/json/v2/make-struct-fields/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/make-struct-fields/testdata/fields_test.go"
+    ]
+  },
+  "unmarshalEmbeddedFallbackNext": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/UnmarshalEmbeddedFallbackNext.lean",
+    "model_symbol": "GoLean.Encoding.Json.unmarshalEmbeddedFallbackNext",
+    "claim": "Appends the quoted name before reading a raw fallback value, leaving a partial object on read failure. Map fallback uses the unquoted name and stores the delegated value even on error.",
+    "limits": "Supplies raw token reads and map element results. Compares raw bytes, allocated raw pointers, named string map keys and selected errors. Nested field traversal, general token parsing, custom decoders and I/O failures are outside scope.",
+    "configurations": "21 deterministic cases crossing six raw states with two value inputs and three map states with three value inputs. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.unmarshalEmbeddedFallbackNext_rawReadError",
+      "GoLean.Encoding.Json.unmarshalEmbeddedFallbackNext_mapStoresResult"
+    ],
+    "check": "difftest/encoding/json/v2/unmarshal-embedded-fallback-next/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/unmarshal-embedded-fallback-next/testdata/embedded_test.go"
+    ]
+  },
+  "marshalEmbeddedFallbackAll": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MarshalEmbeddedFallbackAll.lean",
+    "model_symbol": "GoLean.Encoding.Json.marshalEmbeddedFallbackAll",
+    "claim": "Emits raw fallback members in input order and deterministic map members in lexical order. The duplicate callback rejects a name before it is written, while a malformed raw value can leave its name in the output buffer.",
+    "limits": "Supplies raw token parsing and member encoding, starting after one explicit member. Compares compact output bytes and selected errors. Nested field traversal, UTF-8 recovery, custom marshalers, I/O failures and nondeterministic map order are outside scope.",
+    "configurations": "20 deterministic cases across ten raw or map fixtures and both duplicate callback settings. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.marshalEmbeddedFallbackAll_duplicateBeforeWrite",
+      "GoLean.Encoding.Json.marshalEmbeddedFallbackAll_valueErrorKeepsName"
+    ],
+    "check": "difftest/encoding/json/v2/marshal-embedded-fallback-all/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/marshal-embedded-fallback-all/testdata/embedded_test.go"
+    ]
+  },
+  "makeMapArshaler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MakeMapArshaler.lean",
+    "model_symbol": "GoLean.Encoding.Json.makeMapArshaler",
+    "claim": "In map decoding, duplicate checks use decoded key identity and distinguish existing destination entries from repeated input keys. Value errors commit the decoded slot, with legacy merge starting that slot at zero.",
+    "limits": "Supplies key and value decoding outcomes with successful token reads and skips. Compares map[int]int contents, nilness and selected errors. Encoding, custom or incomparable keys, nested values, tag validation and reader failures are outside the tested domain.",
+    "configurations": "128 deterministic cases crossing eight root inputs, two initial map states and eight option masks. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.makeMapArshaler_duplicate",
+      "GoLean.Encoding.Json.makeMapArshaler_legacyErrorStoresZero"
+    ],
+    "check": "difftest/encoding/json/v2/make-map-arshaler/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/make-map-arshaler/testdata/map_test.go"
+    ]
+  },
+  "makeBytesArshaler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MakeBytesArshaler.lean",
+    "model_symbol": "GoLean.Encoding.Json.makeBytesArshaler",
+    "claim": "In base64 decoding, fixed arrays copy or zero-fill before reporting a length mismatch. A strict newline error can leave decoded bytes in reused backing storage.",
+    "limits": "Supplies underlying base64 decoder results and backing reuse. Compares [2]byte and []byte values, nilness, and selected error classes. Encoding, alternate formats, named byte types, other array lengths, and reader failures are outside the tested domain.",
+    "configurations": "128 deterministic cases crossing eight inputs, two destination kinds and eight option masks. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.makeBytesArshaler_shortArray",
+      "GoLean.Encoding.Json.makeBytesArshaler_newlineMutates"
+    ],
+    "check": "difftest/encoding/json/v2/make-bytes-arshaler/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/make-bytes-arshaler/testdata/bytes_test.go"
+    ]
+  },
+  "makeInterfaceArshaler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MakeInterfaceArshaler.lean",
+    "model_symbol": "GoLean.Encoding.Json.makeInterfaceArshaler",
+    "claim": "In any decoding, modern mode reuses the dynamic type and stores the delegated result even on error. Legacy merge discards scalar and typed-nil dynamic values, and null clears the pointee of a nonnil pointer-to-pointer.",
+    "limits": "Models successful token reads and supplied delegated codec results for the tested any destinations. Encoding, nonempty interface types, tag validation, failed reads, and broader custom decoder behavior are outside scope.",
+    "configurations": "31 deterministic cases from five initial states, three inputs and two merge modes, plus a custom decoder mutation followed by an error. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.makeInterfaceArshaler_legacyNullPointer",
+      "GoLean.Encoding.Json.makeInterfaceArshaler_commitsModernDecode"
+    ],
+    "check": "difftest/encoding/json/v2/make-interface-arshaler/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/make-interface-arshaler/testdata/interface_test.go"
+    ]
+  },
+  "makeMethodArshaler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MakeMethodArshaler.lean",
+    "model_symbol": "GoLean.Encoding.Json.makeMethodArshaler",
+    "claim": "Installs marshal method wrappers in precedence order for value kinds. Legacy forced-address calls skip pointer-only methods. Streaming unsupported results fall back only if the encoder token position is unchanged.",
+    "limits": "Supplies method-set and callback observations in root value contexts. Tests JSON and text wrapper precedence, constructor identity, streaming mutation and non-singular errors. Unmarshal, map names, error wrapping, and bytes emitted on failure are outside the tested domain.",
+    "configurations": "80 deterministic cases crossing five types, four streaming outcomes, two legacy settings and two addressability settings. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.makeMethodArshaler_unsupportedFallsBack",
+      "GoLean.Encoding.Json.makeMethodArshaler_unsupportedMutation"
+    ],
+    "check": "difftest/encoding/json/v2/make-method-arshaler/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/make-method-arshaler/testdata/method_test.go"
+    ]
+  },
+  "makeTimeArshaler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MakeTimeArshaler.lean",
+    "model_symbol": "GoLean.Encoding.Json.makeTimeArshaler",
+    "claim": "Installs time-specific wrappers only for the exact time and duration types. An explicit duration format overrides the legacy nanosecond fallback, and a duration without either choice returns a default-format error.",
+    "limits": "Models constructor routing with supplied format classifications. Checks root output, destination value, original arshaler identity and selected errors. General calendar and duration parsing, string-tag handling, writer failures and legacy wrapping of errors are outside the tested domain.",
+    "configurations": "90 deterministic cases crossing three types, five format profiles, three decode inputs and both merge settings. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.makeTimeArshaler_durationDefault",
+      "GoLean.Encoding.Json.makeTimeArshaler_explicitOverridesNano"
+    ],
+    "check": "difftest/encoding/json/v2/make-time-arshaler/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/make-time-arshaler/testdata/time_test.go"
+    ]
+  },
+  "parseFieldOptions": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ParseFieldOptions.lean",
+    "model_symbol": "GoLean.Encoding.Json.parseFieldOptions",
+    "claim": "Recognizes explicit field omission and diagnoses JSON tags on nonembedded unexported fields. Models named fields, option flags, casing, format, and selected tag validation.",
+    "limits": "Supplies the reflection tag lookup result. Compares option metadata and error presence for an ASCII fixture domain. Unicode normalization, invalid UTF-8 recovery, and exact diagnostics are outside scope.",
+    "configurations": "80 deterministic cases crossing 20 tag fixtures with the four export and anonymity profiles. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.parseFieldOptions_ignoredDash",
+      "GoLean.Encoding.Json.parseFieldOptions_unexported"
+    ],
+    "check": "difftest/encoding/json/v2/parse-field-options/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/parse-field-options/testdata/fields_test.go"
+    ]
+  },
+  "timeArshaler.unmarshal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TimeArshalerUnmarshal.lean",
+    "model_symbol": "GoLean.Encoding.Json.timeArshalerUnmarshal",
+    "claim": "Dispatches RFC 3339, custom layout and Unix decoding. Strict RFC checks run after storing the parsed time, while loose mode accepts that result without those checks.",
+    "limits": "Supplies calendar parser outcomes and reuses the Unix number model. Compares normalized seconds, nanoseconds, zero time and selected diagnostic classes. General calendar parsing, timezone identity and full diagnostic fields are outside scope.",
+    "configurations": "26 deterministic cases across strict and loose RFC, custom calendar and four Unix scales. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.timeArshalerUnmarshal_strictKeepsParsed",
+      "GoLean.Encoding.Json.timeArshalerUnmarshal_looseSkipsChecks"
+    ],
+    "check": "difftest/encoding/json/v2/time-unmarshal/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/time-unmarshal/testdata/time_test.go"
+    ]
+  },
+  "timeArshaler.appendMarshal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TimeAppendMarshal.lean",
+    "model_symbol": "GoLean.Encoding.Json.timeAppendMarshal",
+    "claim": "Dispatches RFC, custom and Unix formatting. RFC year-width and zone-hour errors return the formatted suffix without the original prefix, while successful formatting preserves it.",
+    "limits": "Supplies calendar and custom layout formatting, and reuses the Unix number model. Tests selected initialized RFC, custom and Unix profiles and exact returned bytes. General calendar formatting, unsupported layout states, and numeric boundaries beyond the dispatch fixture are outside this check.",
+    "configurations": "44 deterministic profiles across six calendar fixtures, three textual layouts, four Unix scales and two prefixes. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.timeAppendMarshal_yearErrorDropsPrefix",
+      "GoLean.Encoding.Json.timeAppendMarshal_customKeepsPrefix"
+    ],
+    "check": "difftest/encoding/json/v2/time-append-marshal/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/time-append-marshal/testdata/time_test.go"
+    ]
+  },
+  "parseDurationISO8601": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ParseDurationISO8601.lean",
+    "model_symbol": "GoLean.Encoding.Json.parseDurationISO8601",
+    "claim": "Parses ordered date and time components, applies fraction rounding or truncation by unit, and distinguishes syntax, overflow, and inaccurate nominal date units while preserving the nominal duration.",
+    "limits": "Compares duration values and diagnostic classes. Random samples cover accurate hour, minute and fractional-second components, with selected nominal and fractional hour-minute boundaries. General binary64 rounding and exact diagnostic wording are outside the proved properties.",
+    "configurations": "60025 cases: 25 boundary cases and 20000 samples each from seeds 17, 2718 and 65537. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.parseDurationISO8601_nominal",
+      "GoLean.Encoding.Json.parseDurationISO8601_negativeLimit"
+    ],
+    "check": "difftest/encoding/json/v2/parse-duration-iso8601/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/parse-duration-iso8601/testdata/parse_test.go"
+    ]
+  },
+  "parseTimeUnix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ParseTimeUnix.lean",
+    "model_symbol": "GoLean.Encoding.Json.parseTimeUnix",
+    "claim": "Parses scaled decimal Unix timestamps, normalizes negative fractional times, truncates subnanosecond precision and distinguishes syntax from range errors, including negative values that truncate to zero.",
+    "limits": "Models seconds and normalized nanoseconds with signed 64-bit wrapping, for power-of-ten scales through 10^9. Go checks scales 1, 10^3, 10^6 and 10^9, UTC and error classes. Exact diagnostic wording and other scales are outside the tested domain.",
+    "configurations": "60148 cases: 148 boundaries and 20000 samples each from seeds 17, 2718 and 65537. Direct pinned Go in-package overlay against compiled Lean and an exact big-integer expectation.",
+    "theorems": [
+      "GoLean.Encoding.Json.parseTimeUnix_negativeHalfSecond",
+      "GoLean.Encoding.Json.parseTimeUnix_truncatedNegativeNanosecond"
+    ],
+    "check": "difftest/encoding/json/v2/parse-time-unix/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/parse-time-unix/testdata/parse_test.go"
+    ]
+  },
+  "makeSliceArshaler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MakeSliceArshaler.lean",
+    "model_symbol": "GoLean.Encoding.Json.makeSliceArshaler",
+    "claim": "Slice decoding distinguishes null and empty arrays, clears reused slots unless legacy merge applies, and retains the failing element in the visible slice before stopping in modern mode.",
+    "limits": "Models successful token reads and supplied element outcomes, including semantic errors. Go checks final []int contents and nilness with reused capacity or growth. Encoding, tag validation, failed reads, backing aliases, capacity size, and custom callbacks are outside scope.",
+    "configurations": "84 deterministic profiles from seven inputs, three initial slice states and four option masks. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.makeSliceArshaler_empty",
+      "GoLean.Encoding.Json.makeSliceArshaler_modernError"
+    ],
+    "check": "difftest/encoding/json/v2/make-slice-arshaler/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/make-slice-arshaler/testdata/slice_test.go"
+    ]
+  },
+  "makeArrayArshaler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MakeArrayArshaler.lean",
+    "model_symbol": "GoLean.Encoding.Json.makeArrayArshaler",
+    "claim": "In fixed-array decoding, clears missing positions, skips excess elements, and reports length mismatches unless the any-length option is set. Modern element errors stop decoding immediately, while legacy mode continues and may report a length error instead.",
+    "limits": "Models the decoder with successful token reads and skips and supplied semantic element outcomes. Go comparison checks fixed-length integer array mutations and selected errors. Encoding, tag validation, failed reads or skips, nested values, and custom callbacks are outside scope.",
+    "configurations": "72 deterministic profiles across nine inputs and eight option masks for a [2]int initially containing 7 and 8. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.makeArrayArshaler_emptyClears",
+      "GoLean.Encoding.Json.makeArrayArshaler_modernStops"
+    ],
+    "check": "difftest/encoding/json/v2/make-array-arshaler/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/make-array-arshaler/testdata/array_test.go"
+    ]
+  },
+  "typedArshalers.lookup": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TypedArshalersLookup.lean",
+    "model_symbol": "GoLean.Encoding.Json.typedArshalersLookup",
+    "claim": "Selects applicable callbacks in registration order and skips wrapped unsupported results. A positive cache entry retains the initial fallback, while a nil table or cached miss uses the current fallback.",
+    "limits": "Models one reflection type and sequential cache use, with supplied callback results. Direct comparison uses an exact bool match or string mismatch, tests callback trace and error identity, and does not exercise pointer or interface matching, concurrent cache races, or callback encoder mutations.",
+    "configurations": "217 deterministic profiles, including all 216 three-callback combinations and a nil table, with two lookups each. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.typedArshalersLookup_cachedFallback",
+      "GoLean.Encoding.Json.typedArshalersLookup_missingFallback"
+    ],
+    "check": "difftest/encoding/json/v2/typed-arshalers-lookup/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/typed-arshalers-lookup/testdata/lookup_test.go"
+    ]
+  },
+  "makeFloatArshaler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MakeFloatArshaler.lean",
+    "model_symbol": "GoLean.Encoding.Json.makeFloatArshaler",
+    "claim": "Applies float formatting and nonfinite policy, commits a normal numeric conversion even on range error, and preserves the destination on legacy quoted range errors.",
+    "limits": "Supplies number parsing, formatted decimal spelling, JSON number validation and outer tokens. Compares root token bytes, destination values and error classes. Object names, writer and reader failures, general rounding and NaN payload identity are outside scope.",
+    "configurations": "2640 exhaustive profiles in a finite domain of two widths, three formats, eight option masks, five initial values and eleven tokens. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.makeFloatArshaler_rangeCommit",
+      "GoLean.Encoding.Json.makeFloatArshaler_legacyRangePreserves"
+    ],
+    "check": "difftest/encoding/json/v2/make-float-arshaler/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/make-float-arshaler/testdata/float_test.go"
+    ]
+  },
+  "makeUintArshaler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MakeUintArshaler.lean",
+    "model_symbol": "GoLean.Encoding.Json.makeUintArshaler",
+    "claim": "Encodes unsigned integers as decimal tokens or quoted decimals, applies width-specific range checks, rejects negative zero, and accepts quoted null and leading zeros in legacy string mode. Decode errors preserve the destination.",
+    "limits": "Models compact root tokens for fixed-width unsigned integers with outer validation and unquoting supplied. Tests boundary inputs and selected error classes. Object names, writer and reader failures, malformed outer tokens, and general integer inputs are outside the tested domain.",
+    "configurations": "2304 exhaustive profiles in a finite domain of four integer widths, 32 option masks and 18 width-dependent input forms. Initial value 7. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.makeUintArshaler_negativeZero",
+      "GoLean.Encoding.Json.makeUintArshaler_legacyQuotedNull"
+    ],
+    "check": "difftest/encoding/json/v2/make-uint-arshaler/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/make-uint-arshaler/testdata/uint_test.go"
+    ]
+  },
+  "makeIntArshaler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MakeIntArshaler.lean",
+    "model_symbol": "GoLean.Encoding.Json.makeIntArshaler",
+    "claim": "Encodes signed integers as compact decimal tokens or quoted decimals, applies width-specific range checks, and accepts quoted null and Go decimal syntax only in legacy string mode. Errors preserve the destination.",
+    "limits": "Models compact root tokens for fixed-width signed integers, with outer validation and unquoting supplied. Tests boundary inputs and selected error classes. Object names, writer and reader failures, malformed outer tokens, and general integer inputs are outside the tested domain.",
+    "configurations": "2304 exhaustive profiles in a finite domain of four integer widths, 32 option masks and 18 width-dependent input forms. Initial value -7. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.makeIntArshaler_format",
+      "GoLean.Encoding.Json.makeIntArshaler_legacyQuotedNull"
+    ],
+    "check": "difftest/encoding/json/v2/make-int-arshaler/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/make-int-arshaler/testdata/int_test.go"
+    ]
+  },
+  "makeStringArshaler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MakeStringArshaler.lean",
+    "model_symbol": "GoLean.Encoding.Json.makeStringArshaler",
+    "claim": "Applies string-tag validation before format validation, performs a second quote or unquote in legacy string mode, and preserves or clears the destination on null according to the merge flag.",
+    "limits": "Uses normalized outer tokens and models compact output with default escaping via the existing quote and unquote operations. Tests valid UTF-8 string inputs and selected error classes. Invalid UTF-8, malformed outer token reads, decoder state, writer failures and caching are outside scope.",
+    "configurations": "320 deterministic profiles across 32 option masks, two initial strings and five input tokens. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.makeStringArshaler_tagPrecedesFormat",
+      "GoLean.Encoding.Json.makeStringArshaler_nullMerge"
+    ],
+    "check": "difftest/encoding/json/v2/make-string-arshaler/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/make-string-arshaler/testdata/string_test.go"
+    ]
+  },
+  "makePointerArshaler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MakePointerArshaler.lean",
+    "model_symbol": "GoLean.Encoding.Json.makePointerArshaler",
+    "claim": "Encodes nil as null. Decoding null clears the pointer after a successful token read. Other input reuses an existing pointee or allocates one before delegation, retaining that allocation if the delegate fails.",
+    "limits": "Models single-level root pointers with supplied token reads and pointee operations. Go checks pointer identity, values and selected errors for *bool. Custom codecs, special options, cycle handling and lazy cache timing are outside scope.",
+    "configurations": "10 deterministic profiles from five inputs and nil or existing pointers. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.makePointerArshaler_null",
+      "GoLean.Encoding.Json.makePointerArshaler_retainsAllocationOnError"
+    ],
+    "check": "difftest/encoding/json/v2/make-pointer-arshaler/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/make-pointer-arshaler/testdata/pointer_test.go"
+    ]
+  },
+  "makeDefaultArshaler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MakeDefaultArshaler.lean",
+    "model_symbol": "GoLean.Encoding.Json.makeDefaultArshaler",
+    "claim": "Selects the default arshaler family by reflection kind, adds byte handling to arrays and slices with uint8 elements, and uses the invalid arshaler for unsupported kinds.",
+    "limits": "Models constructor dispatch only. The Go comparison exercises representative root marshal behavior and checks that both functions are present. Unmarshal behavior, additional options, recursive values and general per-family encoding are outside scope.",
+    "configurations": "30 deterministic profiles covering every valid reflect.Kind plus byte and named-byte slices and arrays. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.makeDefaultArshaler_byteContainers",
+      "GoLean.Encoding.Json.makeDefaultArshaler_unsupported"
+    ],
+    "check": "difftest/encoding/json/v2/make-default-arshaler/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/make-default-arshaler/testdata/default_test.go"
+    ]
+  },
+  "lookupArshaler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LookupArshaler.lean",
+    "model_symbol": "GoLean.Encoding.Json.lookupArshaler",
+    "claim": "Returns an existing cache entry directly. On a miss, builds an arshaler by injecting methods and then time handling into the default, and returns the entry selected by LoadOrStore.",
+    "limits": "Models one type at a time with supplied constructor stages and concurrent winner. Checks pointer identity, marshal behavior, function availability and nonDefault for three types. Unmarshal behavior, full reflect type dispatch and scheduling guarantees are outside scope. Starting lookups together does not guarantee simultaneous cache misses.",
+    "configurations": "Nine deterministic profiles from three types with cold, prepopulated and eight-goroutine cache access. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.lookupArshaler_cached",
+      "GoLean.Encoding.Json.lookupArshaler_builds",
+      "GoLean.Encoding.Json.lookupArshaler_concurrent"
+    ],
+    "check": "difftest/encoding/json/v2/lookup-arshaler/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/lookup-arshaler/testdata/lookup_test.go"
+    ]
+  },
+  "marshalObjectAny": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MarshalObjectAny.lean",
+    "model_symbol": "GoLean.Encoding.Json.marshalObjectAny",
+    "claim": "In compact deterministic mode, sorts members lexically, distinguishes nil and allocated empty maps when nil-as-null is set, and stops after the name of a member whose value fails before writing.",
+    "limits": "Supplies quoted names and element encodings or zero-write errors. Checks compact root output and buffered prefixes. Go map traversal without deterministic mode, UTF-8 policy, cycles, nested containers, whitespace, writer failures and partially writing callbacks are outside scope.",
+    "configurations": "10 deterministic profiles from five maps and both nil-as-null settings. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.marshalObjectAny_emptyAsNull",
+      "GoLean.Encoding.Json.marshalObjectAny_deterministicErrorPrefix"
+    ],
+    "check": "difftest/encoding/json/v2/marshal-object-any/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/marshal-object-any/testdata/any_test.go"
+    ]
+  },
+  "marshalArrayAny": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MarshalArrayAny.lean",
+    "model_symbol": "GoLean.Encoding.Json.marshalArrayAny",
+    "claim": "The nil-as-null option distinguishes nil from allocated empty slices. A failing element that emits no bytes leaves the preceding compact array prefix buffered and prevents the trailing elements and closing bracket from being emitted.",
+    "limits": "Supplies compact element encodings and zero-write element errors. Checks root output or buffered prefix. Whitespace, cycles, nested arrays, write failures and partially writing callbacks are outside scope.",
+    "configurations": "16 deterministic profiles from four input slices, both nil-as-null settings and custom marshaler availability. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.marshalArrayAny_emptyAsNull",
+      "GoLean.Encoding.Json.marshalArrayAny_stopsBeforeClosing"
+    ],
+    "check": "difftest/encoding/json/v2/marshal-array-any/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/marshal-array-any/testdata/any_test.go"
+    ]
+  },
+  "unmarshalObjectAny": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/UnmarshalObjectAny.lean",
+    "model_symbol": "GoLean.Encoding.Json.unmarshalObjectAny",
+    "claim": "Rejects duplicate decoded names before replacing their values. Modern mode stops after storing the first failing value, while legacy mode continues after semantic errors and retains the most recent one.",
+    "limits": "Supplies token reads, decoded names, value decoding and error classification. Checks nil and partial maps, duplicate names and selected error classes and pointers. Namespace state, invalid UTF-8 policy, wrong-kind panics, reader failures and nested containers are outside scope.",
+    "configurations": "16 deterministic profiles from eight root inputs under both error modes. Direct pinned Go in-package overlay against compiled Lean, with decoder-level duplicate checking disabled to exercise the declaration’s own duplicate check.",
+    "theorems": [
+      "GoLean.Encoding.Json.unmarshalObjectAny_duplicate",
+      "GoLean.Encoding.Json.unmarshalObjectAny_legacyKeepsLast"
+    ],
+    "check": "difftest/encoding/json/v2/unmarshal-object-any/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/unmarshal-object-any/testdata/any_test.go"
+    ]
+  },
+  "unmarshalArrayAny": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/UnmarshalArrayAny.lean",
+    "model_symbol": "GoLean.Encoding.Json.unmarshalArrayAny",
+    "claim": "Appends each decoded element before checking its error. Modern mode stops on the first error. Legacy mode continues after semantic errors and retains the first one unless a fatal error intervenes.",
+    "limits": "Supplies token reads, element results and error classification. Checks nil and partial slices, selected diagnostics and first range-error pointer. Wrong-kind panics, reader failures during closing, nested arrays and decoder state are outside scope.",
+    "configurations": "12 deterministic profiles from six root inputs under both error modes. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.unmarshalArrayAny_modernStops",
+      "GoLean.Encoding.Json.unmarshalArrayAny_legacyKeepsFirst"
+    ],
+    "check": "difftest/encoding/json/v2/unmarshal-array-any/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/unmarshal-array-any/testdata/any_test.go"
+    ]
+  },
+  "unmarshalValueAny": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/UnmarshalValueAny.lean",
+    "model_symbol": "GoLean.Encoding.Json.unmarshalValueAny",
+    "claim": "Dispatches JSON by value kind. Raw-number mode preserves the numeric spelling and bypasses float conversion. Float mode returns the converted value even on range errors.",
+    "limits": "Supplies container results, token reads, string unquoting and numeric conversion. Checks root result types, values and selected error classes. Nonempty containers, cache behavior, decoder state and detailed diagnostics are outside scope.",
+    "configurations": "24 deterministic profiles across 12 root inputs and both raw-number settings. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.unmarshalValueAny_raw",
+      "GoLean.Encoding.Json.unmarshalValueAny_range"
+    ],
+    "check": "difftest/encoding/json/v2/unmarshal-value-any/check.go",
+    "review_sources": [
+      "difftest/encoding/json/v2/unmarshal-value-any/testdata/any_test.go"
+    ]
+  },
+  "marshalValueAny": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MarshalValueAny.lean",
+    "model_symbol": "GoLean.Encoding.Json.marshalValueAny",
+    "claim": "Known JSON representation types take specialized paths. Nonfinite floats and other types use reflective encoding, where a matching custom marshaler can override the default.",
+    "limits": "Models dispatch with supplied token, container and reflective output. Go comparison checks root bytes, callback invocation and nil-container options. Nonempty containers, numeric formatting and writer failures are outside scope.",
+    "configurations": "52 exhaustive profiles across 13 input shapes, custom marshaler availability and nil-container formatting. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.marshalValueAny_finite",
+      "GoLean.Encoding.Json.marshalValueAny_nonfinite"
+    ],
+    "check": "difftest/encoding/json/v2/marshal-value-any/check.go",
+    "review_sources": ["difftest/encoding/json/v2/marshal-value-any/testdata/any_test.go"]
+  },
+  "unmarshalDecode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/InternalUnmarshalDecode.lean",
+    "model_symbol": "GoLean.Encoding.Json.internalUnmarshalDecode",
+    "claim": "Rejects invalid destinations before decoding. Legacy final-value validation rejects trailing input before mutation, while modern final-value checking occurs after decoding. Final EOF becomes unexpected EOF.",
+    "limits": "Models dispatch using supplied lookahead, decoder and EOF-check results. Covers typed nil and integer pointers, custom dispatch, committed offsets and selected diagnostic classes. Nested inputs, namespace invalidation and other callback outcomes are outside scope.",
+    "configurations": "64 exhaustive profiles across four inputs, destination validity, legacy mode, final-value mode and custom decoder availability. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.internalUnmarshalDecode_invalid",
+      "GoLean.Encoding.Json.internalUnmarshalDecode_finalLegacyEOF"
+    ],
+    "check": "difftest/encoding/json/v2/internal-unmarshal-decode/check.go",
+    "review_sources": ["difftest/encoding/json/v2/internal-unmarshal-decode/testdata/decode_test.go"]
+  },
+  "marshalEncode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/InternalMarshalEncode.lean",
+    "model_symbol": "GoLean.Encoding.Json.internalMarshalEncode",
+    "claim": "Marshals nil inputs directly as null, uses an addressable copy for a non-pointer scalar, and preserves mutations to a caller pointer even on callback error. A declining callback falls back to default marshaling.",
+    "limits": "Covers integer scalars and pointers, supplied callback outcomes and root output. Namespace invalidation, nested values, writer failures and mutations inside shared references are outside scope.",
+    "configurations": "48 exhaustive profiles across four input shapes, four callback modes and three initial values. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.internalMarshalEncode_nil",
+      "GoLean.Encoding.Json.internalMarshalEncode_pointerFailure"
+    ],
+    "check": "difftest/encoding/json/v2/internal-marshal-encode/check.go",
+    "review_sources": ["difftest/encoding/json/v2/internal-marshal-encode/testdata/encode_test.go"]
+  },
+  "structFields.lookupByFoldedName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/LookupByFoldedName.lean",
+    "model_symbol": "GoLean.Encoding.Json.lookupByFoldedName",
+    "claim": "Looks up the folded name, ignoring dashes and underscores and honoring Unicode simple fold. Retains bucket order and distinguishes a nonnil empty bucket from nil.",
+    "limits": "Models preconstructed maps with unique keys. Tests include nil maps, long names, invalid UTF-8, and selected Unicode fold classes. Map construction and downstream field selection are outside scope.",
+    "configurations": "60024 cases, including 24 directed cases and 60000 generated from seeds 17, 2718, and 65537. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.lookupByFoldedName_emptyMap",
+      "GoLean.Encoding.Json.lookupByFoldedName_delimiters"
+    ],
+    "check": "difftest/encoding/json/v2/lookup-by-folded-name/check.go",
+    "review_sources": ["difftest/encoding/json/v2/lookup-by-folded-name/testdata/lookup_test.go"]
+  },
+  "structFields.reindex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/StructFieldsReindex.lean",
+    "model_symbol": "GoLean.Encoding.Json.structFieldsReindex",
+    "claim": "Moves the first path index to index0 for each flattened field and the optional fallback, using a nil slice when no tail remains.",
+    "limits": "Models nonempty field paths. The Go comparison additionally checks field IDs, name-index references and aliasing of nonempty tails. Empty input paths and overlapping field objects are outside scope.",
+    "configurations": "150 exhaustive combinations of two flattened path profiles and an optional fallback, with lengths one through four. Direct pinned Go in-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.structFieldsReindex_singleton",
+      "GoLean.Encoding.Json.structFieldsReindex_fallbackTail"
+    ],
+    "check": "difftest/encoding/json/v2/struct-fields-reindex/check.go",
+    "review_sources": ["difftest/encoding/json/v2/struct-fields-reindex/testdata/reindex_test.go"]
+  },
+  "consumeTagOption": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ConsumeTagOption.lean",
+    "model_symbol": "GoLean.Encoding.Json.consumeTagOption",
+    "claim": "Consumes Unicode identifier options or allowed single-quoted options and returns the decoded bytes and consumed byte count. Invalid options fall back to the prefix before the first comma.",
+    "limits": "Compares error categories without exact diagnostic wording. The generator covers identifier and quote shapes with directed escape and malformed cases. Full struct-tag parsing is outside scope.",
+    "configurations": "60014 cases, including 14 directed and 60000 generated cases, 20000 per seed (17, 2718, 65537). Direct pinned Go in-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.consumeTagOption_quotedComma",
+      "GoLean.Encoding.Json.consumeTagOption_disallowedQuote"
+    ],
+    "check": "difftest/encoding/json/v2/consume-tag-option/check.go",
+    "review_sources": ["difftest/encoding/json/v2/consume-tag-option/testdata/tag_test.go"]
+  },
+  "makeInvalidArshaler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MakeInvalidArshaler.lean",
+    "model_symbol": "GoLean.Encoding.Json.makeInvalidArshaler",
+    "claim": "Marshaling unsupported types fails before writing. Modern unmarshal reports a semantic error without consuming the value. Legacy unmarshal consumes a valid value, permits null, and propagates a read error.",
+    "limits": "Models dispatch using read observations supplied by the existing root decoder model in the comparison. Go also checks destination preservation and semantic error fields. Rendered diagnostics, nested positions and other token kinds are outside scope.",
+    "configurations": "24 combinations of three unsupported types, two semantic modes, and four inputs. Direct pinned Go in-package overlay runs both returned callbacks against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.makeInvalidArshaler_modern",
+      "GoLean.Encoding.Json.makeInvalidArshaler_legacyNull"
+    ],
+    "check": "difftest/encoding/json/v2/make-invalid-arshaler/check.go",
+    "review_sources": ["difftest/encoding/json/v2/make-invalid-arshaler/testdata/invalid_test.go"]
+  },
+  "makeBoolArshaler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MakeBoolArshaler.lean",
+    "model_symbol": "GoLean.Encoding.Json.makeBoolArshaler",
+    "claim": "Boolean callbacks check tag precedence, apply legacy stringification only when enabled, and clear or preserve the destination on null according to the merge option.",
+    "limits": "Models normalized tokens, encoder bytes before the stream newline, and coarse diagnostic classes. Exact offsets, token scanning, writer failures, and non-bool types are outside scope.",
+    "configurations": "576 exhaustive combinations of five Boolean flags, two initial values, and nine input tokens or values. Direct pinned Go in-package overlay runs both returned callbacks against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.makeBoolArshaler_nullMerge",
+      "GoLean.Encoding.Json.makeBoolArshaler_invalidTagPrecedesFormat"
+    ],
+    "check": "difftest/encoding/json/v2/make-bool-arshaler/check.go",
+    "review_sources": ["difftest/encoding/json/v2/make-bool-arshaler/testdata/bool_test.go"]
+  },
+  "newUnmarshalers": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/JoinMarshalers.lean",
+    "model_symbol": "GoLean.Encoding.Json.joinMarshalers",
+    "claim": "Combines unmarshaler descriptors in order, ORs fromAny across nonnil inputs, and returns nil when no descriptors remain.",
+    "limits": "Models callback identities and the fromAny flag. The comparison also checks the Go descriptor type and maySkip metadata. Cache allocation and storage aliasing are outside scope.",
+    "configurations": "216 exhaustive three-input profiles, using a direct pinned Go in-package overlay against the shared compiled Lean model.",
+    "theorems": [
+      "GoLean.Encoding.Json.joinMarshalers_order",
+      "GoLean.Encoding.Json.joinMarshalers_emptyFlag",
+      "GoLean.Encoding.Json.joinMarshalers_onlyEmptyFlag"
+    ],
+    "check": "difftest/encoding/json/v2/new-unmarshalers/check.go",
+    "review_sources": [
+      "difftest/internal/typedjoin/check.go",
+      "difftest/encoding/json/v2/new-typed-arshalers/testdata/join_test.go",
+      "difftest/encoding/json/v2/new-unmarshalers/testdata/unmarshalers_test.go"
+    ]
+  },
+  "newMarshalers": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/JoinMarshalers.lean",
+    "model_symbol": "GoLean.Encoding.Json.joinMarshalers",
+    "claim": "Combines marshaler descriptors in order, ORs fromAny across nonnil inputs, and returns nil when no descriptors remain.",
+    "limits": "Models callback identities and the fromAny flag. The comparison also checks the Go descriptor type and maySkip metadata. Cache allocation and storage aliasing are outside scope.",
+    "configurations": "216 exhaustive three-input profiles, using a direct pinned Go in-package overlay against the shared compiled Lean model.",
+    "theorems": [
+      "GoLean.Encoding.Json.joinMarshalers_order",
+      "GoLean.Encoding.Json.joinMarshalers_emptyFlag",
+      "GoLean.Encoding.Json.joinMarshalers_onlyEmptyFlag"
+    ],
+    "check": "difftest/encoding/json/v2/new-marshalers/check.go",
+    "review_sources": [
+      "difftest/internal/typedjoin/check.go",
+      "difftest/encoding/json/v2/new-typed-arshalers/testdata/join_test.go",
+      "difftest/encoding/json/v2/new-marshalers/testdata/marshalers_test.go"
+    ]
+  },
+  "newTypedArshalers": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/JoinMarshalers.lean",
+    "model_symbol": "GoLean.Encoding.Json.joinMarshalers",
+    "claim": "Drops nil inputs, concatenates descriptors in input order, ORs fromAny even for empty nonnil inputs, and returns nil when no descriptors remain.",
+    "limits": "Models descriptor identities and the fromAny flag. The comparison also checks Go descriptor type and maySkip metadata. Cache allocation and storage aliasing are outside scope.",
+    "configurations": "216 exhaustive three-input profiles, each executed for encoder and decoder instantiations with a direct pinned Go in-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.joinMarshalers_order",
+      "GoLean.Encoding.Json.joinMarshalers_emptyFlag",
+      "GoLean.Encoding.Json.joinMarshalers_onlyEmptyFlag"
+    ],
+    "check": "difftest/encoding/json/v2/new-typed-arshalers/check.go",
+    "review_sources": ["difftest/internal/typedjoin/check.go", "difftest/encoding/json/v2/new-typed-arshalers/testdata/join_test.go"]
+  },
+  "newSemanticErrorWithPosition": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/SemanticErrorWithPosition.lean",
+    "model_symbol": "GoLean.Encoding.Json.newSemanticErrorWithPosition",
+    "claim": "Fills missing diagnostic fields from coder position, preserves populated fields and existing semantic error identity, and converts direct EOF while preserving wrapped EOF.",
+    "limits": "Models candidate position using coder observations and a copied name stack. Direct comparisons cover an array encoder and three array decoder positions, including a peek after a read. Other nesting transitions and rendered error messages remain outside scope.",
+    "configurations": "16 exhaustive combinations of four coder scenarios and four error inputs. Direct pinned Go in-package overlay and compiled Lean.",
+    "theorems": ["GoLean.Encoding.Json.newSemanticErrorWithPosition_keepsOffset"],
+    "check": "difftest/encoding/json/v2/semantic-error-with-position/check.go",
+    "review_sources": ["difftest/encoding/json/v2/semantic-error-with-position/testdata/error_test.go"]
+  },
+  "newUnmarshalErrorAfterWithSkipping": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/UnmarshalErrorAfterSkipping.lean",
+    "model_symbol": "GoLean.Encoding.Json.newUnmarshalErrorAfterWithSkipping",
+    "claim": "Modern mode preserves the decoder position. Legacy mode preserves the semantic diagnostic after a successful remainder skip, or returns the skip error and retains progress on failure.",
+    "limits": "Models dispatch with supplied diagnostic and remainder operation. The comparison uses a compiled token scan for the tested Boolean, null and array grammar and checks diagnostic fields, offsets and follow-up reads. Other JSON kinds and exact skip error messages remain outside scope.",
+    "configurations": "10 cases covering five decoder traces under both legacy settings. Direct pinned Go in-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.newUnmarshalErrorAfterWithSkipping_modern",
+      "GoLean.Encoding.Json.newUnmarshalErrorAfterWithSkipping_partialFailure"
+    ],
+    "check": "difftest/encoding/json/v2/unmarshal-error-after-skipping/check.go",
+    "review_sources": ["difftest/encoding/json/v2/unmarshal-error-after-skipping/testdata/error_test.go"]
+  },
+  "newUnmarshalErrorAfterWithValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/UnmarshalErrorAfterWithValue.lean",
+    "model_symbol": "GoLean.Encoding.Json.newUnmarshalErrorAfterWithValue",
+    "claim": "Copies the original bytes of strings and numbers into the diagnostic, omits other kinds, and preserves the previous-value diagnostic fields.",
+    "limits": "Lean models retained bytes as immutable lists. The Go comparison checks for non-aliasing and verifies the copy after another decoder read. Object-member pointers and individual token reads are outside scope.",
+    "configurations": "96 exhaustive combinations of two decoder positions, two whitespace prefixes, six values, two legacy settings and two EOF causes. Direct pinned Go in-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.newUnmarshalErrorAfterWithValue_keepsDiagnostic",
+      "GoLean.Encoding.Json.newUnmarshalErrorAfterWithValue_number"
+    ],
+    "check": "difftest/encoding/json/v2/unmarshal-error-after-with-value/check.go",
+    "review_sources": ["difftest/encoding/json/v2/unmarshal-error-after-with-value/testdata/error_test.go"]
+  },
+  "newUnmarshalErrorAfter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/UnmarshalErrorAfter.lean",
+    "model_symbol": "GoLean.Encoding.Json.newUnmarshalErrorAfter",
+    "claim": "Reports the previous value's kind and pointer. The modern offset points to its start. The legacy offset points past a scalar or just past the opening delimiter of a container.",
+    "limits": "Models diagnostic construction given the previous raw bytes and copied name stack. Direct comparisons cover complete values at root or in an array. Object-member pointer construction and individual token reads are outside scope.",
+    "configurations": "96 exhaustive combinations of two decoder positions, two whitespace prefixes, six values, two legacy settings and two EOF causes. Direct pinned Go in-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.newUnmarshalErrorAfter_modernOffset",
+      "GoLean.Encoding.Json.newUnmarshalErrorAfter_legacyArrayOffset"
+    ],
+    "check": "difftest/encoding/json/v2/unmarshal-error-after/check.go",
+    "review_sources": ["difftest/encoding/json/v2/unmarshal-error-after/testdata/error_test.go"]
+  },
+  "newUnmarshalErrorBeforeWithSkipping": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/UnmarshalErrorBeforeSkipping.lean",
+    "model_symbol": "GoLean.Encoding.Json.newUnmarshalErrorBeforeWithSkipping",
+    "claim": "Modern mode leaves the next value unread. Legacy mode skips it and preserves the original semantic diagnostic on success, or returns the skip error on failure.",
+    "limits": "Models dispatch and state propagation with a supplied skip operation. Direct comparisons cover root and array input, successful literal and nested-array skips, and one malformed literal. Other malformed input and exact skip error messages remain outside scope.",
+    "configurations": "32 exhaustive combinations of two decoder positions, two whitespace prefixes, four input shapes and two legacy settings. Direct pinned Go in-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.newUnmarshalErrorBeforeWithSkipping_modern",
+      "GoLean.Encoding.Json.newUnmarshalErrorBeforeWithSkipping_failure"
+    ],
+    "check": "difftest/encoding/json/v2/unmarshal-error-before-skipping/check.go",
+    "review_sources": ["difftest/encoding/json/v2/unmarshal-error-before-skipping/testdata/error_test.go"]
+  },
+  "newUnmarshalErrorBefore": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/UnmarshalErrorBefore.lean",
+    "model_symbol": "GoLean.Encoding.Json.newUnmarshalErrorBefore",
+    "claim": "Reports the next value offset and JSON pointer, records the peeked kind under legacy semantics, and converts direct EOF while preserving wrapped EOF. The next value remains readable.",
+    "limits": "Models diagnostic fields from the unread suffix after peeking and a copied name stack. Direct comparisons cover root and array positions with valid upcoming tokens. Object-name copying, reader errors during peeking and rendered messages are outside scope.",
+    "configurations": "144 exhaustive combinations of three decoder positions, two whitespace prefixes, three next kinds, two legacy settings and four causes. Direct pinned Go in-package overlay and compiled Lean.",
+    "theorems": ["GoLean.Encoding.Json.newUnmarshalErrorBefore_kind"],
+    "check": "difftest/encoding/json/v2/unmarshal-error-before/check.go",
+    "review_sources": ["difftest/encoding/json/v2/unmarshal-error-before/testdata/error_test.go"]
+  },
+  "newMarshalErrorBefore": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/MarshalErrorBefore.lean",
+    "model_symbol": "GoLean.Encoding.Json.newMarshalErrorBefore",
+    "claim": "Reports the next value position and JSON pointer, including implicit delimiter and indentation bytes, and converts direct EOF without changing wrapped EOF.",
+    "limits": "Models diagnostic fields using a copied name stack. Direct comparisons cover root and array positions, a bool Go type, and four causes. Object-name copying, rendered message text and very large offsets are outside scope.",
+    "configurations": "64 exhaustive combinations of four positions, two comma-spacing settings, two multiline settings, and four causes. Direct pinned Go in-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.newMarshalErrorBefore_eof",
+      "GoLean.Encoding.Json.newMarshalErrorBefore_wrappedEOF"
+    ],
+    "check": "difftest/encoding/json/v2/marshal-error-before/check.go",
+    "review_sources": ["difftest/encoding/json/v2/marshal-error-before/testdata/error_test.go"]
+  },
+  "newInvalidFormatError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/InvalidFormatError.lean",
+    "model_symbol": "GoLean.Encoding.Json.newInvalidFormatError",
+    "claim": "Quotes the invalid format and constructs a coder-specific semantic error. A legacy decoder skips the next value, replacing the semantic error with the skip error on failure.",
+    "limits": "Models root diagnostics with supplied coder position, kind, pointer and skip results. The comparison covers semantic fields and committed offsets. Nested pointer construction and exact syntax error text are outside scope.",
+    "configurations": "20 exhaustive combinations of five format strings and four coder scenarios. Direct pinned Go in-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.newInvalidFormatError_legacySkipFailure",
+      "GoLean.Encoding.Json.newInvalidFormatError_modernDoesNotSkip"
+    ],
+    "check": "difftest/encoding/json/v2/invalid-format-error/check.go",
+    "review_sources": ["difftest/encoding/json/v2/invalid-format-error/testdata/error_test.go"]
+  },
+  "timeArshaler.initFormat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/TimeInitFormat.lean",
+    "model_symbol": "GoLean.Encoding.Json.timeInitFormat",
+    "claim": "Selects built-in layouts and Unix scales, preserves the prior layout for numeric formats, and distinguishes rejected identifiers from literal custom layouts. Empty input preserves both fields, while an unknown identifier sets the custom base before rejection.",
+    "limits": "Covers valid UTF-8 input and models the platform-dependent custom marker as an input. Invalid UTF-8 and interpretation of the resulting layout by time parsing or formatting are outside scope.",
+    "configurations": "60066 cases including all recognized names, empty and custom layouts, and 60000 generated identifier or punctuation cases, 20000 per seed (17, 2718, 65537). Direct pinned Go in-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.timeInitFormat_empty",
+      "GoLean.Encoding.Json.timeInitFormat_unknownIdentifier",
+      "GoLean.Encoding.Json.timeInitFormat_unixNano"
+    ],
+    "check": "difftest/encoding/json/v2/time-init-format/check.go",
+    "review_sources": ["difftest/encoding/json/v2/time-init-format/testdata/format_test.go"]
+  },
+  "parseDurationBase10": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ParseDurationBase10.lean",
+    "model_symbol": "GoLean.Encoding.Json.parseDurationBase10",
+    "claim": "Decodes exact decimal durations and distinguishes syntax from range failures, returning zero on failure. Negative zero is a range error.",
+    "limits": "Covers the four caller scales, generated canonical input, and directed malformed or overflowing values. Error message text is outside scope.",
+    "configurations": "60064 cases including 64 directed and 60000 generated cases, 20000 per seed (17, 2718, 65537). Direct pinned Go in-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.parseDurationBase10_negativeZero",
+      "GoLean.Encoding.Json.parseDurationBase10_bareDot"
+    ],
+    "check": "difftest/encoding/json/v2/parse-duration-base10/check.go",
+    "review_sources": ["difftest/encoding/json/v2/parse-duration-base10/testdata/parse_test.go"]
+  },
+  "durationArshaler.unmarshal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/DurationUnmarshal.lean",
+    "model_symbol": "GoLean.Encoding.Json.unmarshalDuration",
+    "claim": "Selects the parser for the configured duration representation and stores the returned duration while reporting the returned error. The tested malformed input overwrites the prior duration with zero.",
+    "limits": "Models dispatch and assignment with parser results as inputs. The comparison executes the units and decimal parser models and supplies ISO parser results from the generated fixtures. Error details, parser grammars outside generated canonical strings and the malformed sentinel, and undocumented bases are outside scope.",
+    "configurations": "60066 cases across all six documented bases, including 66 directed cases and 60000 generated cases, 20000 per seed (17, 2718, 65537). Direct pinned Go in-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.unmarshalDuration_decimalResult",
+      "GoLean.Encoding.Json.unmarshalDuration_isoFailure"
+    ],
+    "check": "difftest/encoding/json/v2/duration-unmarshal/check.go",
+    "review_sources": ["difftest/encoding/json/v2/duration-unmarshal/testdata/unmarshal_test.go"]
+  },
+  "appendTimeUnix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/AppendTimeUnix.lean",
+    "model_symbol": "GoLean.Encoding.Json.appendTimeUnix",
+    "claim": "Appends the exact scaled Unix timestamp with a trimmed decimal fraction, preserving the existing prefix across the seconds, intermediate, and padded large-seconds branches.",
+    "limits": "Covers normalized nanoseconds, signed int64 seconds, and the four caller scales. Allocation and backing-array aliasing are outside scope.",
+    "configurations": "60220 cases: 220 directed combinations and 60000 generated cases, 20000 per seed (17, 2718, 65537). Direct pinned Go in-package overlay and compiled Lean against an exact rational specification.",
+    "theorems": [
+      "GoLean.Encoding.Json.appendTimeUnix_negativeNanosecond",
+      "GoLean.Encoding.Json.appendTimeUnix_slowPathPads"
+    ],
+    "check": "difftest/encoding/json/v2/append-time-unix/check.go",
+    "review_sources": ["difftest/encoding/json/v2/append-time-unix/testdata/append_time_unix_test.go"]
+  },
+  "durationArshaler.appendMarshal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/DurationAppendMarshal.lean",
+    "model_symbol": "GoLean.Encoding.Json.appendMarshaledDuration",
+    "claim": "Appends the units, ISO 8601, or selected decimal representation while preserving the original byte prefix. The pinned Go method returns nil error for supported bases.",
+    "limits": "Covers the six documented bases. Reuses the existing duration formatters. Allocation, backing-array aliasing, and manually constructed bases outside the documented set are outside the comparison. The directed negative microsecond case guards a draft-model discrepancy where U+00B5 was emitted as one byte instead of UTF-8 C2 B5.",
+    "configurations": "60270 cases including 270 directed combinations and 60000 generated cases, 20000 per seed (17, 2718, 65537). Direct Go 1.27.0 in-package overlay and compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.appendMarshaledDuration_microsecondUnits",
+      "GoLean.Encoding.Json.appendMarshaledDuration_zeroISO"
+    ],
+    "check": "difftest/encoding/json/v2/duration-append-marshal/check.go",
+    "review_sources": ["difftest/encoding/json/v2/duration-append-marshal/testdata/append_marshal_test.go"]
+  },
   "isLetterOrDigit": {
     "go_version": "1.27.0",
     "model": "lean/GoLean/Encoding/Json/IsLetterOrDigit.lean",

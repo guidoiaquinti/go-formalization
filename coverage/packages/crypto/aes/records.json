@@ -1,0 +1,28 @@
+{
+  "NewCipher": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Aes/NewCipher.lean",
+    "model_symbol": "GoLean.Crypto.Aes.newCipher",
+    "claim": "Accepts exactly 16-, 24- and 32-byte keys and initializes a 16-byte cipher block. Other lengths return a nil block and the corresponding KeySizeError.",
+    "limits": "Lean represents an initialized block by its key and size. Key expansion, encryption, decryption and BoringCrypto dispatch are outside the model. The Go check additionally exercises known-answer vectors and verifies that changing the input key after construction leaves ciphertext unchanged.",
+    "configurations": "51,001 constructor profiles on Go 1.27.0 darwin/arm64, including a nil key, lengths 0 through 96, and 17,000 inputs per seed 17, 2718 and 65537. Three separate Go known-answer vectors cover the three accepted key sizes.",
+    "theorems": [
+      "GoLean.Crypto.Aes.newCipher_accepted",
+      "GoLean.Crypto.Aes.newCipher_rejectsEmpty"
+    ],
+    "check": "difftest/crypto/aes/new-cipher/check.go"
+  },
+  "KeySizeError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Aes/KeySizeError.lean",
+    "model_symbol": "GoLean.Crypto.Aes.keySizeError",
+    "claim": "Returns the exact AES invalid-key-size prefix followed by the signed native-width receiver in decimal.",
+    "limits": "Models the error method for 32- and 64-bit int widths. The differential check exercises the host width and invokes the error method directly, including values that are valid AES key lengths.",
+    "configurations": "51,026 profiles on Go 1.27.0 darwin/arm64, with 26 signed endpoints and decimal or AES size boundaries, and 17,000 inputs per seed 17, 2718 and 65537. Go and Lean compare with decimal fmt formatting.",
+    "theorems": [
+      "GoLean.Crypto.Aes.keySizeError_minInt64",
+      "GoLean.Crypto.Aes.keySizeError_negative"
+    ],
+    "check": "difftest/crypto/aes/key-size-error/check.go"
+  }
+}

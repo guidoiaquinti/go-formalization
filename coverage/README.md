@@ -10,7 +10,7 @@ Started counts functions with a recorded model. Reviewed progress counts declara
 | [slices](https://github.com/golang/go/tree/go1.27.0/src/slices) | Sorting, searching and boundary conditions | 81 | 81 | 0 | 0.000% |
 | [sort](https://github.com/golang/go/tree/go1.27.0/src/sort) | Ordering and permutation guarantees | 71 | 71 | 0 | 0.000% |
 | [strconv](https://github.com/golang/go/tree/go1.27.0/src/strconv) | Numeric parsing and round-trip correctness | 136 | 136 | 0 | 0.000% |
-| [encoding/json](https://github.com/golang/go/tree/go1.27.0/src/encoding/json) | Parsing and serialization properties | 469 | 410 | 0 | 0.000% |
+| [encoding/json](https://github.com/golang/go/tree/go1.27.0/src/encoding/json) | Parsing and serialization properties | 469 | 469 | 0 | 0.000% |
 | [net/netip](https://github.com/golang/go/tree/go1.27.0/src/net/netip) | IP address representation and arithmetic | 108 | 108 | 0 | 0.000% |
 | [sync](https://github.com/golang/go/tree/go1.27.0/src/sync) | Synchronization invariants | 114 | 5 | 0 | 0.000% |
 | [runtime](https://github.com/golang/go/tree/go1.27.0/src/runtime) | Maps, channels and scheduler invariants | 2,819 | 200 | 0 | 0.000% |
@@ -36,10 +36,10 @@ Started counts functions with a recorded model. Reviewed progress counts declara
 | [index/suffixarray](https://github.com/golang/go/tree/go1.27.0/src/index/suffixarray) | Suffix ordering and substring lookup | 74 | 74 | 0 | 0.000% |
 | [internal/bytealg](https://github.com/golang/go/tree/go1.27.0/src/internal/bytealg) | Byte search and comparison | 23 | 23 | 0 | 0.000% |
 | [internal/dag](https://github.com/golang/go/tree/go1.27.0/src/internal/dag) | Graph ordering and cycle detection | 15 | 15 | 0 | 0.000% |
-| [crypto](https://github.com/golang/go/tree/go1.27.0/src/crypto) | Cryptographic primitives, protocols and supporting implementations | 2,446 | 125 | 0 | 0.000% |
+| [crypto](https://github.com/golang/go/tree/go1.27.0/src/crypto) | Cryptographic primitives, protocols and supporting implementations | 2,446 | 312 | 0 | 0.000% |
 | [html/template](https://github.com/golang/go/tree/go1.27.0/src/html/template) | Contextual escaping and template execution | 148 | 148 | 0 | 0.000% |
 | [cmd/compile](https://github.com/golang/go/tree/go1.27.0/src/cmd/compile) | Compiler optimization equivalence | 10,458 | 390 | 0 | 0.000% |
-| **Selected standard library total** | | 9,057 | 3,436 | 0 | 0.000% |
+| **Selected standard library total** | | 9,057 | 3,682 | 0 | 0.000% |
 | **Selected compiler toolchain total** | | 10,458 | 390 | 0 | 0.000% |
 
 ## Package scope
@@ -7513,6 +7513,182 @@ Formats identifiers at native uint width. Checks every known hash label and samp
 
 Direct Go SignMessage call and private formatter via same-package overlay, compiled Lean, and a callback-trace or prefix oracle. 60,129 rows including 129 boundaries and 20,000 per seed 17, 2718, and 65537.
 
+### crypto/aes.KeySizeError.Error (AWAITING_REVIEW)
+
+Returns the exact AES invalid-key-size prefix followed by the signed native-width receiver in decimal.
+
+Models the error method for 32- and 64-bit int widths. The differential check exercises the host width and invokes the error method directly, including values that are valid AES key lengths.
+
+51,026 profiles on Go 1.27.0 darwin/arm64, with 26 signed endpoints and decimal or AES size boundaries, and 17,000 inputs per seed 17, 2718 and 65537. Go and Lean compare with decimal fmt formatting.
+
+### crypto/aes.NewCipher (AWAITING_REVIEW)
+
+Accepts exactly 16-, 24- and 32-byte keys and initializes a 16-byte cipher block. Other lengths return a nil block and the corresponding KeySizeError.
+
+Lean represents an initialized block by its key and size. Key expansion, encryption, decryption and BoringCrypto dispatch are outside the model. The Go check additionally exercises known-answer vectors and verifies that changing the input key after construction leaves ciphertext unchanged.
+
+51,001 constructor profiles on Go 1.27.0 darwin/arm64, including a nil key, lengths 0 through 96, and 17,000 inputs per seed 17, 2718 and 65537. Three separate Go known-answer vectors cover the three accepted key sizes.
+
+### crypto/cipher.NewCBCDecrypter (AWAITING_REVIEW)
+
+Validates IV length before dispatching to AES, rejecting non-AES blocks in FIPS-only mode, using a custom decryption hook, or initializing the generic decrypter, in that order.
+
+Models dispatch after a successful initial BlockSize call. Delegated implementations and callback panics are outside the model. Go checks the exact panic messages, custom hook forwarding, callback count, generic mode type and one AES decryption known answer.
+
+24 deterministic profiles for each CBC direction on Go 1.27.0 darwin/arm64, crossing three block kinds and four IV lengths with FIPS off and FIPS-only in fresh processes. No seeds.
+
+### crypto/cipher.NewCBCEncrypter (AWAITING_REVIEW)
+
+Validates IV length before dispatching to AES, rejecting non-AES blocks in FIPS-only mode, using a custom hook, or initializing the generic mode, in that order.
+
+Models dispatch after a successful initial BlockSize call. Delegated implementations and callback panics are outside the model. Go checks the exact panic messages, custom hook forwarding, callback count, generic mode type and one AES known answer.
+
+24 deterministic profiles on Go 1.27.0 darwin/arm64, crossing three block kinds and four IV lengths with FIPS off and FIPS-only in fresh processes. No seeds.
+
+### crypto/cipher.NewCFBDecrypter (AWAITING_REVIEW)
+
+Rejects FIPS-only mode before consulting the block, otherwise validates IV length and initializes decryption feedback with a copy of the IV.
+
+Models callback panic by kind and successful initialization as values. Go checks panic identity, callback counts, IV independence and the first two blocks with an identity cipher. General stream behavior and allocation exhaustion are outside scope.
+
+50 deterministic profiles per constructor on Go 1.27.0 darwin/arm64. Five IV forms, five BlockSize outcomes and two FIPS settings in fresh processes. No seeds.
+
+### crypto/cipher.NewCFBEncrypter (AWAITING_REVIEW)
+
+Rejects FIPS-only mode before consulting the block, otherwise validates IV length and initializes encryption feedback with a copy of the IV.
+
+Models callback panic by kind and successful initialization as values. Go checks panic identity, callback counts, IV independence and the first two blocks with an identity cipher. General stream behavior and allocation exhaustion are outside scope.
+
+50 deterministic profiles on Go 1.27.0 darwin/arm64. Five IV forms, five BlockSize outcomes and two FIPS settings in fresh processes. No seeds.
+
+### crypto/cipher.NewCTR (AWAITING_REVIEW)
+
+Dispatches to AES first, rejects other ciphers in FIPS-only mode, then prefers a custom hook over generic IV validation.
+
+Models dispatch and IV length rejection. Go also checks exact panic text, callback counts, custom IV forwarding, generic IV copying and an AES first-block known answer. Stream internals and variable BlockSize callback outcomes are outside scope.
+
+24 deterministic profiles on Go 1.27.0 darwin/arm64, crossing three block kinds and four IV lengths with FIPS disabled and FIPS-only in fresh processes. No seeds.
+
+### crypto/cipher.NewGCM (AWAITING_REVIEW)
+
+Rejects arbitrary IVs in FIPS-only mode before consulting the block. Otherwise dispatches with a 12-byte nonce and a 16-byte tag.
+
+Models dispatch, default parameters and fallback block size validation. Go also checks exact errors, custom return and error identity and callback counts. AEAD operations and callback panics are outside scope.
+
+10 deterministic profiles on Go 1.27.0 darwin/arm64, crossing AES, valid and invalid fallback blocks, and custom success and error with FIPS disabled and FIPS-only in fresh processes. No seeds.
+
+### crypto/cipher.NewGCMWithNonceSize (AWAITING_REVIEW)
+
+Rejects arbitrary IVs in FIPS-only mode. Otherwise rejects nonpositive nonce sizes before block callbacks and dispatches positive sizes with a 16-byte tag.
+
+Models dispatch and parameter validation. Go also checks exact errors, custom return and error identity and callback counts. AEAD operations and callback panics are outside scope.
+
+80 deterministic profiles on Go 1.27.0 darwin/arm64, crossing eight nonce sizes from minimum through maximum native int, five AES or fallback block profiles, and FIPS disabled and FIPS-only in fresh processes. No seeds.
+
+### crypto/cipher.NewGCMWithRandomNonce (AWAITING_REVIEW)
+
+Rejects blocks other than the concrete AES type and wraps a valid AES block with nonce size zero and overhead 28.
+
+Models dispatch, wrapper sizes and typed nil AES panic by kind. Go checks the exact error and wrapper type. Seal, Open and random generation are outside scope.
+
+12 deterministic profiles on Go 1.27.0 darwin/arm64. Nil interface, wrapped AES, typed nil AES and all three AES key sizes, in fresh processes with FIPS disabled and FIPS-only. No seeds.
+
+### crypto/cipher.NewGCMWithTagSize (AWAITING_REVIEW)
+
+Rejects arbitrary IVs in FIPS-only mode. Otherwise rejects tag sizes outside 12 through 16 before block callbacks and dispatches accepted sizes with a 12-byte nonce.
+
+Models dispatch and parameter validation. Go also checks exact errors, custom return and error identity and callback counts. AEAD operations and callback panics are outside scope.
+
+90 deterministic profiles on Go 1.27.0 darwin/arm64, crossing nine tag sizes including all accepted sizes and native integer extrema, five AES or fallback block profiles, and FIPS disabled and FIPS-only in fresh processes. No seeds.
+
+### crypto/cipher.NewOFB (AWAITING_REVIEW)
+
+Rejects FIPS-only mode before consulting the block, otherwise validates IV length, copies the IV and reserves an empty output buffer of capacity max(512, block size).
+
+Models callback panic by kind and initialized storage as values. Go also checks panic identity, retained block identity, IV independence and concrete slice capacity. Stream operation and allocation exhaustion are outside scope.
+
+176 deterministic profiles on Go 1.27.0 darwin/arm64, crossing eight BlockSize outcomes and eleven IV lengths with FIPS disabled and FIPS-only in fresh processes. No seeds.
+
+### crypto/cipher.StreamReader.Read (AWAITING_REVIEW)
+
+Calls the reader, transforms the returned count of bytes in place, and forwards the reader's count and error. The slice bounds use destination capacity.
+
+Models callback outcomes, backing storage mutations and whether the stream ran. Runtime bounds panics are modeled by kind. The Go comparison also checks buffer aliasing and callback order and count. Concrete cipher algorithms are outside scope.
+
+250 deterministic profiles on Go 1.27.0 darwin/arm64. Every destination capacity from 0 to 3, length from 0 to capacity, returned count from -1 to capacity plus 1, and five callback outcomes. No seeds.
+
+### crypto/cipher.StreamWriter.Close (AWAITING_REVIEW)
+
+Returns nil without a closer, otherwise calls the underlying Close once and forwards its return or panic unchanged.
+
+Models callback effects by their completion, identity token and call count. The Go comparison uses mutating callbacks and checks error and panic payload identity.
+
+Seven deterministic direct Go and Lean profiles on darwin/arm64. Nil writer, writer without Close, nil result, sentinel error, typed nil error, panic, and a typed nil writer with a callable Close. No random seeds.
+
+### crypto/cipher.StreamWriter.Write (AWAITING_REVIEW)
+
+Transforms into a zeroed temporary buffer, writes the transformed bytes, and substitutes ErrShortWrite exactly when the count differs and the writer returns nil.
+
+Models stream and writer callbacks as functions and tracks writer input and propagated panic payloads. Go also checks destination disjointness, source preservation, and callback order and count. Concrete cipher algorithms are outside scope.
+
+62 deterministic profiles on Go 1.27.0 darwin/arm64. Source lengths 0 through 3, counts from -1 through length plus 1, nil or sentinel or typed-nil writer errors, and panics in either callback. No seeds.
+
+### crypto/cipher.cbcDecrypter.BlockSize (AWAITING_REVIEW)
+
+Returns the cached native integer block size for every nonnil receiver and panics on a nil receiver.
+
+Models the receiver pointer and cached field only. Go calls the concrete method on synthetic receivers with nil underlying blocks. The Lean model records a nil receiver panic without its runtime text.
+
+51,008 direct in-package Go 1.27.0 darwin/arm64 comparisons against compiled Lean, including one nil receiver, seven boundary profiles, and 17,000 native integer samples per seed 17, 2718 and 65537. Uses the same profiles as the CBC encrypter check.
+
+### crypto/cipher.cbcDecrypter.SetIV (AWAITING_REVIEW)
+
+Copies a matching-length IV into existing storage and panics before mutation on a length mismatch.
+
+Models nonnil receivers and the resulting IV bytes. Go also checks exact panic text, field preservation, backing array identity, and overlapping copy semantics.
+
+51,001 Go and Lean profiles for each CBC receiver on Go 1.27.0 darwin/arm64, with a nil-IV profile and IV lengths 0 through 32 at seeds 17, 2718 and 65537, plus three Go-only overlapping slice layouts per receiver.
+
+### crypto/cipher.cbcEncrypter.BlockSize (AWAITING_REVIEW)
+
+Returns the cached native integer block size for every nonnil receiver and panics on a nil receiver.
+
+Models the receiver pointer and cached field only. Go calls the concrete method on synthetic receivers with nil underlying blocks. The Lean model records a nil receiver panic without its runtime text.
+
+51,008 direct in-package Go 1.27.0 darwin/arm64 comparisons against compiled Lean, including one nil receiver, seven boundary profiles, and 17,000 native integer samples per seed 17, 2718 and 65537.
+
+### crypto/cipher.cbcEncrypter.SetIV (AWAITING_REVIEW)
+
+Copies a matching-length IV into existing storage and panics before mutation on a length mismatch.
+
+Models nonnil receivers and the resulting IV bytes. Go also checks exact panic text, field preservation, backing array identity, and overlapping copy semantics.
+
+51,001 Go and Lean profiles on Go 1.27.0 darwin/arm64, with a nil-IV profile and IV lengths 0 through 32 at seeds 17, 2718 and 65537, plus three Go-only overlapping slice layouts.
+
+### crypto/cipher.gcmFallback.NonceSize (AWAITING_REVIEW)
+
+Returns the stored nonce size for a nonnil receiver and panics on a nil receiver.
+
+Models field access and nil panic without runtime panic text. Go exercises synthetic receiver states with a distinct tag size.
+
+51,008 direct Go 1.27.0 darwin/arm64 comparisons against compiled Lean, including a nil receiver, seven boundary profiles, and 17,000 inputs per seed 17, 2718 and 65537.
+
+### crypto/cipher.gcmFallback.Overhead (AWAITING_REVIEW)
+
+Returns the stored tag size for a nonnil receiver and panics on a nil receiver.
+
+Models field access and nil panic without runtime panic text. Go exercises synthetic receiver states with a distinct nonce size.
+
+51,008 direct Go 1.27.0 darwin/arm64 comparisons against compiled Lean, including a nil receiver, seven boundary profiles, and 17,000 inputs per seed 17, 2718 and 65537.
+
+### crypto/cipher.gcmInc32 (AWAITING_REVIEW)
+
+Increments the final four bytes as a big-endian uint32, preserving the first twelve bytes even on wraparound.
+
+Models a nonnil 16-byte counter block. Nil pointer panic is outside scope.
+
+51,000 direct comparisons on Go 1.27.0 darwin/arm64, with 17,000 inputs per seed 17, 2718 and 65537, including six carry and wrap boundaries per seed.
+
 ### crypto/cipher.gcmWithRandomNonce.NonceSize (AWAITING_REVIEW)
 
 Reports zero bytes of caller-supplied nonce.
@@ -7528,6 +7704,398 @@ Reports 28 bytes of overhead, comprising a 12-byte nonce and a 16-byte tag.
 The method does not read the embedded GCM. The model covers the constant return value. Encryption and decryption are outside scope.
 
 Go 1.27.0 on darwin/arm64 dispatches the exact method through the AEAD returned by NewGCMWithRandomNonce for AES-128, AES-192 and AES-256. Compiled Lean and Go are compared with the documented overhead.
+
+### crypto/cipher.newCBC (AWAITING_REVIEW)
+
+Caches the first BlockSize result, clones the IV before the second call, and allocates zeroed scratch using the second result. Callback and negative allocation panics interrupt construction.
+
+Models callback outcomes and takes the IV snapshot after the first callback. Go checks the retained block identity, clone aliasing, callback mutation and panic identity. Allocation exhaustion and oversized allocations are outside scope.
+
+75 deterministic Go 1.27.0 darwin/arm64 profiles, crossing nil, empty and populated IVs with normal, negative and panicking outcomes for both callbacks. No random seeds.
+
+### crypto/cipher.newCBCGenericDecrypter (AWAITING_REVIEW)
+
+Validates the IV length with one BlockSize call and then constructs a generic CBC decrypter with two additional calls.
+
+Models callback outcomes, including panics, and the IV snapshot. Go checks the exact mismatch panic, concrete mode type, block identity and callback mutations. Oversized allocations and allocation exhaustion are outside scope.
+
+300 deterministic Go 1.27.0 darwin/arm64 profiles, crossing three IV forms, four initial validation outcomes and five outcomes at each later BlockSize call. The same driver retains 300 encrypter and 75 newCBC profiles. No seeds.
+
+### crypto/cipher.newCBCGenericEncrypter (AWAITING_REVIEW)
+
+Validates the IV length with one BlockSize call and then constructs a generic CBC encrypter with two additional calls.
+
+Models callback outcomes, including panics, and the IV snapshot. Go also checks the concrete mode type, block identity and callback mutations. Oversized allocations and allocation exhaustion are outside scope.
+
+300 deterministic Go 1.27.0 darwin/arm64 profiles, crossing three IV forms, four initial validation outcomes and five outcomes at each later BlockSize call. The same driver retains 75 newCBC profiles. No seeds.
+
+### crypto/cipher.newCFB (AWAITING_REVIEW)
+
+Calls BlockSize once, rejects mismatched IV lengths, and initializes independent IV and output storage in the requested feedback direction.
+
+Models callback panic by kind and storage as values. Go also checks panic identity, retained block identity, buffer independence and concrete state. Stream operation and allocation exhaustion are outside scope.
+
+50 deterministic in-package profiles on Go 1.27.0 darwin/arm64, crossing five IV forms, five BlockSize outcomes and both directions. The shared driver also retains 100 public profiles. No seeds.
+
+### crypto/cipher.newGCMFallback (AWAITING_REVIEW)
+
+Validates tag size before nonce size, then forwards valid parameters to a custom constructor or checks the block size and initializes fallback state.
+
+Models validation, dispatch and stored size fields. Go tests exact errors, custom return and error identity, block identity and callback counts. AEAD operations and callback panics are outside scope.
+
+168 deterministic direct profiles on Go 1.27.0 darwin/arm64, crossing four block profiles, six nonce sizes including native integer extrema, and tag sizes 11 through 17. No seeds.
+
+### crypto/cipher.sliceForAppend (AWAITING_REVIEW)
+
+Extends the slice by reusing capacity or allocating a zero-filled extension, and returns a tail alias. Negative extensions panic.
+
+Models slice contents and the reuse decision. Go checks backing and tail aliases. Signed length overflow and allocation exhaustion are outside scope.
+
+495 deterministic direct profiles on Go 1.27.0 darwin/arm64, exhausting capacities 0–8, lengths through capacity, and extensions −2 through 8. Go also checks zero extension of nil. No seeds.
+
+### crypto/des.KeySizeError.Error (AWAITING_REVIEW)
+
+Returns the DES key-size diagnostic followed by the signed decimal value of the receiver, including native-width extrema.
+
+Models the Error method on representable native-width integers. The check samples the signed domain and exercises the method independently of cipher construction.
+
+Direct Go 1.27.0 on Darwin/arm64. 22 boundary and 51,000 sampled cases with 17,000 per seed (17, 2718, 65537). The 32-bit minimum is checked by Lean and is replayed by the differential driver on 32-bit Go.
+
+### crypto/des.NewCipher (AWAITING_REVIEW)
+
+Checks strict FIPS enforcement before key length, rejects other lengths with KeySizeError, and initializes a DES cipher from an eight-byte key.
+
+Models effective enforcement and represents delegated subkey generation by its input key. Go checks the concrete block type and subkeys against direct generation, and the precise restriction error.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay in fips140=off and fips140=only processes. Each mode uses nine boundary profiles and 8,500 inputs per seed (17, 2718, 65537).
+
+### crypto/des.NewTripleDESCipher (AWAITING_REVIEW)
+
+Checks strict FIPS enforcement before key length, rejects other lengths with KeySizeError, and initializes three DES ciphers from successive eight-byte key segments.
+
+Models effective enforcement and represents delegated subkey generation by its three ordered inputs. Go checks the concrete block type and subkeys against direct generation, and the precise restriction error.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay in fips140=off and fips140=only processes. Each mode uses nine boundary profiles and 8,500 inputs per seed (17, 2718, 65537).
+
+### crypto/des.cryptBlock (AWAITING_REVIEW)
+
+Applies both DES permutations and eight paired Feistel steps, reversing the sixteen round subkeys for decryption.
+
+Models valid-length buffers and subkey schedules with an initialized table. Go checks disjoint and in-place buffers, preserved destination suffix, source and keys, and round trips. Short-buffer and short-key panics are outside the claim.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. 128 single-bit boundary profiles and 17,000 random profiles per seed (17, 2718, 65537), split evenly by direction.
+
+### crypto/des.desCipher.BlockSize (AWAITING_REVIEW)
+
+Returns the DES block size of eight bytes for nil and nonnil receivers.
+
+The method reads no receiver fields. The model exhausts receiver presence and the Go check exercises nil, zero and initialized receivers.
+
+Direct Go 1.27.0 on Darwin/arm64 via an in-package overlay. Three profiles cover both receiver-presence cases.
+
+### crypto/des.desCipher.Decrypt (AWAITING_REVIEW)
+
+Validates source length, destination length and inexact overlap in order before applying the DES decryption block transform.
+
+Models a nonnil receiver, the first source word and a supplied overlap predicate. Go checks disjoint and in-place results, preserved destination suffix and three exact validation panics without buffer mutation.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. 51,128 valid fixtures with synthetic schedules, including 128 boundary profiles, plus three validation fixtures. Seeds: 17, 2718, 65537.
+
+### crypto/des.desCipher.Encrypt (AWAITING_REVIEW)
+
+Validates source length, destination length and inexact overlap in order before applying the DES encryption block transform.
+
+Models a nonnil receiver, the first source word and a supplied overlap predicate. Go checks disjoint and in-place results, preserved destination suffix and three exact validation panics without buffer mutation.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. 51,128 valid fixtures with synthetic schedules, including 128 boundary profiles, plus three validation fixtures. Seeds: 17, 2718, 65537.
+
+### crypto/des.desCipher.generateSubkeys (AWAITING_REVIEW)
+
+Overwrites sixteen round subkeys from the first eight key bytes in big-endian order. Short keys panic before overwriting subkeys.
+
+Models a nonnil receiver and the subkey words. The one-time Feistel table initialization is outside the model. The Go comparison checks reused receiver state and a table-based reference for all rounds.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. 76 boundary profiles and 17,000 random profiles per seed (17, 2718, 65537), with key lengths through 12 bytes.
+
+### crypto/des.feistel (AWAITING_REVIEW)
+
+Applies two DES Feistel rounds to the input halves, using the updated left half to compute the second round.
+
+Models uint32 halves and uint64 subkeys with an initialized Feistel table supplied by the caller. The comparison checks the model-generated table against Go’s table and also checks Go against direct S-box substitution and permutation.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. 66 boundary profiles and 17,000 random profiles per seed (17, 2718, 65537).
+
+### crypto/des.initFeistelBox (AWAITING_REVIEW)
+
+Overwrites all 512 Feistel lookup entries with S-box values permuted and rotated into the round representation.
+
+Models the final table indexed by box and six-bit input. The Go comparison directly calls the initializer on a table filled with sentinel values.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. Exhaustive comparison of eight boxes by 64 indices, with no sampling.
+
+### crypto/des.ksRotate (AWAITING_REVIEW)
+
+Returns sixteen successive rotations of the low 28 input bits using the DES key schedule.
+
+Models the returned words for all uint32 inputs. The comparison checks each intermediate word against direct rotations by independently listed cumulative offsets.
+
+Direct Go 1.27.0 on Darwin/arm64 via an in-package overlay. 36 boundary words, including every single-bit word, and 17,000 random words per seed (17, 2718, 65537).
+
+### crypto/des.permuteBlock (AWAITING_REVIEW)
+
+Places selected bits in reverse table order, with out-of-range source positions and destination shifts contributing zero.
+
+Models uint64 output for byte-valued indices and finite permutation lists, including repeated positions and tables longer than 64. The differential uses a left-fold specification and samples tables through length 128.
+
+Direct Go 1.27.0 on Darwin/arm64 via an in-package overlay. 589 boundary profiles and 17,000 random profiles per seed (17, 2718, 65537).
+
+### crypto/des.permuteFinalBlock (AWAITING_REVIEW)
+
+Applies the fixed DES final bit permutation using the five initial permutation exchanges in reverse order.
+
+Models uint64 output. The comparison checks the Go and Lean bit swaps and the pinned final permutation table against a separately indexed inverse transpose.
+
+Direct Go 1.27.0 on Darwin/arm64 via an in-package overlay. 589 boundary profiles include all 64 single-bit words and the reference word. 17,000 random profiles per seed (17, 2718, 65537).
+
+### crypto/des.permuteInitialBlock (AWAITING_REVIEW)
+
+Applies the fixed DES initial bit permutation using five masked XOR steps.
+
+Models uint64 output. The comparison checks the Go bit swaps against the pinned permutation table and the Lean bit swaps against an independently indexed byte transpose.
+
+Direct Go 1.27.0 on Darwin/arm64 via an in-package overlay. 589 boundary profiles include all 64 single-bit words and the reference word. 17,000 random profiles per seed (17, 2718, 65537).
+
+### crypto/des.tripleDESCipher.BlockSize (AWAITING_REVIEW)
+
+Returns the Triple DES block size of eight bytes for nil and nonnil receivers.
+
+The method reads none of the three DES cipher states. The model exhausts receiver presence and the Go check exercises nil, zero and initialized receivers.
+
+Direct Go 1.27.0 on Darwin/arm64 via an in-package overlay. Three profiles cover both receiver-presence cases.
+
+### crypto/des.tripleDESCipher.Decrypt (AWAITING_REVIEW)
+
+Validates source length, destination length and overlap in order, then applies the third, second and first schedules in reverse, forward and reverse order, with the middle halves swapped.
+
+Models a nonnil receiver, the first source word, supplied overlap and initialized round tables. The Go comparison uses synthetic schedules and checks an independent composition of three single-block DES calls, exact panics, and buffer and receiver preservation.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. 65 boundary and 51,000 sampled profiles, with 17,000 per seed (17, 2718, 65537), plus three validation cases.
+
+### crypto/des.tripleDESCipher.Encrypt (AWAITING_REVIEW)
+
+Validates source length, destination length and overlap in order, then applies forward, reverse and forward round schedules with the middle halves swapped.
+
+Models a nonnil receiver, the first source word, supplied overlap and initialized round tables. The Go comparison uses synthetic schedules and checks an independent composition of three single-block DES calls, exact panics, and buffer and receiver preservation.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. 65 boundary and 51,000 sampled profiles, with 17,000 per seed (17, 2718, 65537), plus three validation cases.
+
+### crypto/des.unpack (AWAITING_REVIEW)
+
+Reorders eight overlapping eight-bit extractions at six-bit intervals into byte lanes. Input bits 50 through 63 are ignored.
+
+Models the full uint64 input domain, including the two bits above the nominal 48-bit subkey. The comparison samples multi-bit words and exercises every single-bit input.
+
+Direct Go 1.27.0 on Darwin/arm64 via an in-package overlay. 68 boundary profiles and 17,000 random words per seed (17, 2718, 65537).
+
+### crypto/ecdh.P256 (AWAITING_REVIEW)
+
+Returns the nonnil P-256 singleton, with stable identity across calls.
+
+Models object identity as a token. The check compares repeated calls with the stored package pointer and distinguishes the other public NIST singletons.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. One input-free identity profile compares two calls with the stored singleton and the two other NIST curves.
+
+### crypto/ecdh.P384 (AWAITING_REVIEW)
+
+Returns the nonnil P-384 singleton, with stable identity across calls.
+
+Models object identity as a token. The check compares repeated calls with the stored package pointer and distinguishes the other public NIST singletons.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. One input-free identity profile compares two calls with the stored singleton and the two other NIST curves.
+
+### crypto/ecdh.P521 (AWAITING_REVIEW)
+
+Returns the nonnil P-521 singleton, with stable identity across calls.
+
+Models object identity as a token. The check compares repeated calls with the stored package pointer and distinguishes the other public NIST singletons.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. One input-free identity profile compares two calls with the stored singleton and the two other NIST curves.
+
+### crypto/ecdh.PrivateKey.Bytes (AWAITING_REVIEW)
+
+Returns a byte-for-byte copy of the stored encoding, and panics for a nil receiver.
+
+Lean proves byte contents and nil behavior. Go additionally checks nonnil empty results and independent storage across calls and the receiver. Capacity and allocation placement are outside the claim.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. 15 boundary profiles including nil and lengths around 66 bytes, plus 17,000 random profiles per seed (17, 2718, 65537) through length 160.
+
+### crypto/ecdh.PrivateKey.Curve (AWAITING_REVIEW)
+
+Returns the stored curve interface with its identity and dynamic nil state intact, and panics for a nil key receiver.
+
+Models interface states and symbolic object identities without modeling curve operations.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. Nine profiles covering nil receiver, nil interface, both typed nil curves, four public singletons and a distinct same-name NIST object.
+
+### crypto/ecdh.PrivateKey.ECDH (AWAITING_REVIEW)
+
+Rejects mismatched curves without delegation and forwards matching key pointers, callback results and panics unchanged.
+
+Models key presence and comparable curve identity. Go checks delegated pointer and slice identity. Lean abstracts callback outcomes as values. Scalar multiplication and concrete curve backends are outside this wrapper claim.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. Exhaustive cross-product of eight dispatch profiles and five callback outcomes, including nil and empty secrets, simultaneous secret and error, and panic.
+
+### crypto/ecdh.PrivateKey.Equal (AWAITING_REVIEW)
+
+Rejects other dynamic types before dereferencing either key. Equal private keys require the same curve interface identity and identical encoding bytes.
+
+Models comparable curve identities, key pointer presence and private-key type assertion. Timing is outside the claim.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. 22 boundary profiles and 17,000 random profiles per seed (17, 2718, 65537).
+
+### crypto/ecdh.PrivateKey.Public (AWAITING_REVIEW)
+
+Returns an interface containing the stored *PublicKey, including a typed nil, and panics for a nil receiver.
+
+Models public key identity as a token and preserves the interface dynamic type. Go checks the asserted type and exact pointer on repeated calls.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. Five profiles cover nil receiver, nil field, two distinct equal-content objects, and a constructed P-256 key.
+
+### crypto/ecdh.PrivateKey.PublicKey (AWAITING_REVIEW)
+
+Returns the stored public key pointer unchanged, including nil, and panics for a nil receiver.
+
+Models public key identity as a token. The check compares repeated calls with the stored pointer on both synthetic and constructed keys.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. Five profiles cover nil receiver, nil field, two distinct equal-content objects, and a constructed P-256 key.
+
+### crypto/ecdh.PublicKey.Bytes (AWAITING_REVIEW)
+
+Returns a byte-for-byte copy of the stored encoding, and panics for a nil receiver.
+
+Lean proves byte contents and nil behavior. Go additionally checks nonnil empty results and independent storage across calls and the receiver. Capacity and allocation placement are outside the claim.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. 15 boundary profiles including nil and lengths around 133 bytes, plus 17,000 random profiles per seed (17, 2718, 65537) through length 160.
+
+### crypto/ecdh.PublicKey.Curve (AWAITING_REVIEW)
+
+Returns the stored curve interface with its identity and dynamic nil state intact, and panics for a nil key receiver.
+
+Models interface states and symbolic object identities without modeling curve operations.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. Nine profiles covering nil receiver, nil interface, both typed nil curves, four public singletons and a distinct same-name NIST object.
+
+### crypto/ecdh.PublicKey.Equal (AWAITING_REVIEW)
+
+Rejects other dynamic types before dereferencing either key. Equal public keys require the same curve interface identity and identical encoding bytes.
+
+Models comparable curve identities, key pointer presence and public-key type assertion. Timing is outside the claim.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. 22 boundary profiles and 17,000 random profiles per seed (17, 2718, 65537).
+
+### crypto/ecdh.X25519 (AWAITING_REVIEW)
+
+Returns the nonnil package-level X25519 singleton, with stable identity across calls.
+
+Models object identity as a token. The check compares repeated calls with the stored package pointer.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. One input-free identity profile compares two calls with the stored singleton.
+
+### crypto/ecdh.isZero (AWAITING_REVIEW)
+
+Returns true exactly when every input byte is zero, including an empty slice.
+
+Models output for arbitrary byte lists. Go also checks source preservation. Timing is outside the claim.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. Nil, empty, every single-byte value, all 32 positions for a lone nonzero byte, and 17,000 random profiles per seed (17, 2718, 65537).
+
+### crypto/ecdh.nistCurve.GenerateKey (AWAITING_REVIEW)
+
+Native generation selects the system or caller reader, rejects an unapproved selected reader before generation in FIPS-only mode, and either preserves the generator error or assembles the returned private and public keys.
+
+Reader identities and key representations are abstract. The Go fixture separately checks receiver identity, key handles and encodings. Optional preliminary reads, malformed internal callbacks, entropy, delegated curve arithmetic and execution of the modeled BoringCrypto routes are outside the comparison.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. Exhaustive 16-profile product of FIPS off or only, custom-reader setting, caller or default reader, and generation success or injected error. A fixed P-256 key makes assembly deterministic.
+
+### crypto/ecdh.nistCurve.NewPrivateKey (AWAITING_REVIEW)
+
+Delegates parsing, propagates native parser errors, and constructs the private key from a post-parse copy of the input and the backend public key.
+
+Models valid receiver and backend key objects, parsing and public extraction as supplied operations. Go checks pointer identity, parser argument aliasing and post-callback cloning. BoringSSL error normalization is modeled but not exercised.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. 51,006 callback profiles including six boundaries and 17,000 per seed (17, 2718, 65537). Twelve additional Go cases exercise P-256, P-384 and P-521.
+
+### crypto/ecdh.nistCurve.NewPublicKey (AWAITING_REVIEW)
+
+Rejects missing or non-uncompressed markers before delegation, retains a copy of the input, and forwards native backend errors.
+
+Lean parameterizes point parsing and models cloned contents. Go checks the native backend path including callback argument aliasing, token identity and pre-callback copying. The modeled BoringSSL error normalization is outside the differential scope.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. 51,006 callback profiles including six boundaries and 17,000 per seed (17, 2718, 65537). Twelve additional Go cases exercise the three public NIST curves.
+
+### crypto/ecdh.nistCurve.String (AWAITING_REVIEW)
+
+Returns the stored name byte-for-byte, and panics for a nil receiver.
+
+Models only the receiver name field and presence. Go also checks the three public NIST singleton labels and the nil panic type.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. 261 boundary profiles, including all single-byte names and nil, plus 17,000 random profiles per seed (17, 2718, 65537).
+
+### crypto/ecdh.nistCurve.ecdh (AWAITING_REVIEW)
+
+Dispatches the stored key handles to the selected backend and propagates its outcome unchanged. In native mode, nil receiver, key, or callback pointers panic before delegation.
+
+The model abstracts pointer identity as handles, callback outcomes as values and native runtime panics as a single outcome. The differential check exercises native dispatch with injected callbacks. BoringCrypto runtime and delegated curve arithmetic are outside the comparison.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. Exhaustive cross product of three receiver/callback states, three local key states, three remote key states and five callback outcomes (135 deterministic profiles).
+
+### crypto/ecdh.x25519Curve.GenerateKey (AWAITING_REVIEW)
+
+Checks strict FIPS policy before reading. Otherwise selects the configured reader, requests 32 bytes, forwards read errors and constructs the key from a complete read.
+
+Models reader selection and delegates ReadFull and key construction. Go checks request sizes, reader bypass, error identity and output delegation. Optional one-byte reads and system entropy contents are outside the claim.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. 28 profiles per receiver across two policy modes, two reader modes and seven reader outcomes, checked with nil and nonnil receivers.
+
+### crypto/ecdh.x25519Curve.NewPrivateKey (AWAITING_REVIEW)
+
+Checks strict FIPS policy before key length. Otherwise accepts exactly 32 bytes, retaining the curve, copying the private bytes and deriving the public key with the fixed X25519 basepoint.
+
+Lean parameterizes scalar multiplication and checks the exact arguments with a tracing delegate. Go compares with direct scalar multiplication and checks exact curve pointers, including typed nil, and independent storage.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. Both fips140=off and fips140=only, with 25,505 inputs per mode per receiver. Five boundaries and 8,500 profiles per seed (17, 2718, 65537).
+
+### crypto/ecdh.x25519Curve.NewPublicKey (AWAITING_REVIEW)
+
+Checks strict FIPS policy before key length. Otherwise accepts exactly 32 bytes, retaining the receiver and cloning the input.
+
+Models receiver presence and encoding contents. Go checks the exact curve pointer, including typed nil, and storage independence. Key exchange is outside the claim.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. Both fips140=off and fips140=only, with 25,505 inputs per mode per receiver. Five boundaries and 8,500 profiles per seed (17, 2718, 65537).
+
+### crypto/ecdh.x25519Curve.String (AWAITING_REVIEW)
+
+Returns the exact label X25519 for nil and nonnil receivers.
+
+The empty receiver has no fields. The model exhausts the two receiver-presence cases.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. Nil, zero-valued and public singleton receiver profiles.
+
+### crypto/ecdh.x25519Curve.ecdh (AWAITING_REVIEW)
+
+Delegates with the stored scalar and public point, rejects an all-zero result, and otherwise returns the shared secret unchanged.
+
+Lean parameterizes scalar multiplication. Go compares with direct scalar multiplication on 32-byte encodings and checks the exact low-order error, nil key panics, input preservation and nil curve receiver behavior.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. Six boundary profiles and 17,000 random profiles per seed (17, 2718, 65537), alternating zero and random public points.
+
+### crypto/ecdh.x25519ScalarMult (AWAITING_REVIEW)
+
+Clamps the scalar, masks the point high bit, applies the X25519 ladder and writes the available prefix of the 32-byte result.
+
+Models field arithmetic as residues, inversion by modular exponentiation, and the destination prefix. Go also checks suffix and input preservation and exact input/output aliasing. Field limb arithmetic and timing are outside the claim.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. 14 boundary profiles including a pinned reference vector, short and long buffers and invalid point lengths. 17,000 random profiles per seed (17, 2718, 65537), plus two Go alias cases.
 
 ### crypto/fips140.Enabled (AWAITING_REVIEW)
 
@@ -7689,6 +8257,550 @@ Each supported startup value in an isolated process, one invalid setting, and th
 
 Pinned Go darwin/arm64 isolated startup processes and compiled Lean agree on 600 cases spanning five settings, 12 hash types or identity variants, five reader variants and two integrity states. No random seed applies.
 
+### crypto/internal/fips140/aes.Block.BlockSize (AWAITING_REVIEW)
+
+Returns the fixed AES block size of 16 bytes without reading the receiver.
+
+Models the metadata query only. Key expansion and block operations are outside scope.
+
+Five direct profiles on Go 1.27.0 darwin/arm64, including nil and zero receivers and blocks initialized with each of the three AES key sizes. No seeds.
+
+### crypto/internal/fips140/aes.Block.Decrypt (AWAITING_REVIEW)
+
+Marks the FIPS service indicator non-approved, checks source size, destination size and inexact overlap in that order, then delegates one-block decryption.
+
+Models overlap as an input predicate and parameterizes the backend. Go checks the exact panic messages, no writes on validation failure, and both disjoint and in-place decryption. Successful inputs use known-answer ciphertext and public crypto/aes-generated ciphertext. Valid buffers with a nil block and the AES rounds themselves remain outside scope.
+
+Direct Go 1.27.0 on Darwin/arm64. 51,003 valid profiles per generic and Armv8.0 implementation, plus four rejection profiles. Three fixed AES vectors and 17,000 random key and block pairs per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes.Block.Encrypt (AWAITING_REVIEW)
+
+Marks the FIPS service indicator non-approved, checks source size, destination size and inexact overlap in that order, then delegates one-block encryption.
+
+Models overlap as an input predicate and parameterizes the backend. Go checks the exact panic messages, no writes on validation failure, and both disjoint and in-place encryption. Valid buffers with a nil block and the AES rounds themselves remain outside scope.
+
+Direct Go 1.27.0 on Darwin/arm64. 51,003 valid profiles per generic and Armv8.0 implementation, plus four rejection profiles. Three fixed AES vectors and 17,000 random key and block pairs per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes.CBCDecrypter.BlockSize (AWAITING_REVIEW)
+
+Returns the fixed AES block size of 16 bytes without reading the receiver.
+
+Models the metadata query only. Key expansion and block operations are outside scope.
+
+Five direct profiles on Go 1.27.0 darwin/arm64, including nil and zero receivers and CBC decrypters initialized with each AES key size. No seeds.
+
+### crypto/internal/fips140/aes.CBCDecrypter.CryptBlocks (AWAITING_REVIEW)
+
+Checks alignment, destination length and overlap before recording FIPS approval. Empty input returns immediately. Nonempty valid input decrypts the ciphertext and updates the IV to the last ciphertext block.
+
+Models overlap as an input predicate and parameterizes AES. Go checks validation panic text, nil receiver behavior, indicator transitions, and disjoint or exactly overlapping buffers. Hardware-specific CBC internals remain outside scope.
+
+Direct Go 1.27.0 on Darwin/arm64. 51,015 valid profiles with all AES key sizes and zero to four blocks, plus five validation and nil-receiver profiles. Includes 17,000 random pairs per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes.CBCDecrypter.SetIV (AWAITING_REVIEW)
+
+Copies a matching-length IV into existing storage and panics before mutation on a length mismatch.
+
+Models nonnil receivers and the resulting fixed-width IV bytes. Go also checks exact panic text, block preservation, independence from caller storage and self-copy.
+
+51,001 Go and Lean profiles on Go 1.27.0 darwin/arm64, with a nil input profile and input lengths 0 through 32 at seeds 17, 2718 and 65537.
+
+### crypto/internal/fips140/aes.CBCEncrypter.BlockSize (AWAITING_REVIEW)
+
+Returns the fixed AES block size of 16 bytes without reading the receiver.
+
+Models the metadata query only. Key expansion and block operations are outside scope.
+
+Five direct profiles on Go 1.27.0 darwin/arm64, including nil and zero receivers and CBC encrypters initialized with each AES key size. No seeds.
+
+### crypto/internal/fips140/aes.CBCEncrypter.CryptBlocks (AWAITING_REVIEW)
+
+Checks alignment, destination length and overlap before recording FIPS approval. Empty input returns immediately. Nonempty valid input uses CBC encryption and updates the IV.
+
+Models overlap as an input predicate and parameterizes AES. Go checks validation panic text, nil receiver behavior, indicator transitions, and disjoint or exactly overlapping buffers. Hardware-specific CBC internals remain outside scope.
+
+Direct Go 1.27.0 on Darwin/arm64. 51,015 valid profiles with all AES key sizes and zero to four blocks, plus five validation and nil-receiver profiles. Includes 17,000 random pairs per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes.CBCEncrypter.SetIV (AWAITING_REVIEW)
+
+Copies a matching-length IV into existing storage and panics before mutation on a length mismatch.
+
+Models nonnil receivers and the resulting fixed-width IV bytes. Go also checks exact panic text, block preservation, independence from caller storage and self-copy.
+
+51,001 Go and Lean profiles on Go 1.27.0 darwin/arm64, with a nil input profile and input lengths 0 through 32 at seeds 17, 2718 and 65537.
+
+### crypto/internal/fips140/aes.EncryptBlockInternal (AWAITING_REVIEW)
+
+Forwards the block and buffers to the AES backend without changing the service indicator. On valid block buffers, encrypts the first 16 bytes and preserves the destination suffix.
+
+Lean proves delegation and indicator preservation with encryption modeled as a backend parameter. The Go comparison uses public crypto/aes for random ciphertext expectations, which can share a backend, and three fixed known answers. Short buffers, nil blocks and partial overlap are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,003 profiles per selected generic or Armv8.0 implementation, each tested with disjoint and exactly overlapping buffers. Three AES key sizes, three fixed vectors, and 17,000 random key and block pairs per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes.EncryptionKeySchedule (AWAITING_REVIEW)
+
+Returns a view of the encryption schedule prefix of native round-key size. Nil and out-of-bounds inputs panic.
+
+Lean models the view contents and panic without text. Go also checks capacity 60 and aliasing into encryption rather than decryption storage. Key expansion and architectures without the declaration are outside scope.
+
+51,021 direct Go 1.27.0 darwin/arm64 comparisons, including a nil receiver, 20 boundary round counts and 17,000 inputs per seed 17, 2718 and 65537.
+
+### crypto/internal/fips140/aes.KeySizeError.Error (AWAITING_REVIEW)
+
+Returns the exact AES invalid-key-size prefix followed by the signed native-width receiver in decimal.
+
+Models the error method for 32- and 64-bit int widths. The differential check exercises the host width and invokes the error method directly, including values that are valid AES key lengths.
+
+51,026 profiles on Go 1.27.0 darwin/arm64, with 26 signed endpoints and decimal or AES size boundaries, and 17,000 inputs per seed 17, 2718 and 65537. Go and Lean compare with decimal fmt formatting.
+
+### crypto/internal/fips140/aes.New (AWAITING_REVIEW)
+
+Accepts exactly 16-, 24- and 32-byte keys and initializes a 16-byte cipher block. Other lengths return a nil block and the corresponding KeySizeError.
+
+Lean represents the initialized block by its supplied key and size. Key expansion and block operations are outside the model. Go checks round-trip behavior and independence from the input key storage.
+
+51,001 constructor profiles on Go 1.27.0 darwin/arm64, including a nil key, lengths 0 through 96, and 17,000 inputs per seed 17, 2718 and 65537. Direct in-package overlay against compiled Lean.
+
+### crypto/internal/fips140/aes.NewCBCDecrypter (AWAITING_REVIEW)
+
+Copies the supplied AES block and IV into the new CBC decrypter. A nil block panics.
+
+Lean represents the expanded block as an opaque value. Go compares all stored fields and checks independence after mutating the source block and IV. Key expansion and cipher operations are outside scope.
+
+51,001 inputs on Go 1.27.0 darwin/arm64, including a nil block and 17,000 key and IV profiles per seed 17, 2718 and 65537 across all AES key sizes.
+
+### crypto/internal/fips140/aes.NewCBCEncrypter (AWAITING_REVIEW)
+
+Copies the supplied AES block and IV into the new CBC encrypter. A nil block panics.
+
+Lean represents the expanded block as an opaque value. Go compares all stored fields and checks independence after mutating the source block and IV. Key expansion and cipher operations are outside scope.
+
+51,001 inputs on Go 1.27.0 darwin/arm64, including a nil block and 17,000 key and IV profiles per seed 17, 2718 and 65537 across all AES key sizes.
+
+### crypto/internal/fips140/aes.NewCTR (AWAITING_REVIEW)
+
+Returns a pointer to a fresh CTR value holding the state from newCTR and propagates the same length and nil-block panics.
+
+Lean proves the returned state projection and panic propagation. Distinct pointers and independent offsets across repeated calls are checked in Go. Stack and heap placement are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,066 cases, including lengths 0 through 32 with nil and non-nil blocks and 17,000 random key and IV pairs per seed (17, 2718, 65537) across all three AES key sizes.
+
+### crypto/internal/fips140/aes.RoundToBlock (AWAITING_REVIEW)
+
+Rounds the CTR byte offset up to a multiple of 16, retaining aligned offsets. On overflow it stores zero before panicking. A nil receiver panics before any write.
+
+Theorems cover every uint64 offset and the nil case. Lean represents panic categories by a flag or none. The Go comparison checks the overflow message and nil runtime error category. Keystream generation is outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,065 cases: nil receiver, first and last 32 offsets, and 17,000 random offsets per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes.add128 (AWAITING_REVIEW)
+
+Adds a 64-bit increment to the two-word counter modulo 2^128, returning the low word first and propagating any carry from the low word.
+
+The theorem covers every triple of unsigned 64-bit words. Differential testing samples the full domain. The model uses the existing bits.Add64 model. CTR block generation is outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,216 cases including 216 boundary combinations and 17,000 random triples per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes.blockExpanded.roundKeysSize (AWAITING_REVIEW)
+
+Returns four words per round key including the initial key, with native int wraparound. A nil receiver panics.
+
+Models the rounds field and nil panic without runtime panic text. Go exercises the host integer width and synthetic rounds values. Key expansion is outside scope.
+
+51,008 direct Go 1.27.0 darwin/arm64 comparisons, including a nil receiver, seven boundary profiles, and 17,000 native integer samples per seed 17, 2718 and 65537.
+
+### crypto/internal/fips140/aes.checkGenericIsExpected (AWAITING_REVIEW)
+
+Returns normally with generic AES selected and panics with the crypto/aes internal message if accelerated AES is enabled.
+
+Models the enabled flag, with no-op builds represented by false. CPU feature detection and cryptographic operations are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. Both Boolean outcomes tested through generic and Armv8.0 selections. The driver also tests every registered implementation available on other hosts. No seeds.
+
+### crypto/internal/fips140/aes.cryptBlocksDec (AWAITING_REVIEW)
+
+Forwards CBC decryption to the generic loop on the cbc_noasm.go build profile, preserving plaintext, next IV and empty-input panic behavior.
+
+Covers the cbc_noasm.go wrapper and complete blocks in disjoint or exactly overlapping buffers, including empty input. The Lean proof shows forwarding for any modeled AES primitive. Platform-specific CBC assembly and other malformed buffers remain outside scope.
+
+Direct cbc_noasm.go entry point on Go 1.27.0 Darwin/arm64. 51,015 cases including zero through four complete blocks, 15 fixed profiles and 17,000 random profiles per seed (17, 2718, 65537). Uses all three key sizes and checks disjoint decryption and split in-place calls for nonempty input.
+
+### crypto/internal/fips140/aes.cryptBlocksDecGeneric (AWAITING_REVIEW)
+
+Decrypts complete CBC blocks in reverse order, XORing each plaintext block with the preceding ciphertext or incoming IV. The final ciphertext becomes the next IV. Empty input panics before an output or IV write.
+
+Models disjoint or exactly overlapping buffers of complete blocks and parameterizes AES. The comparison uses the inverse of the oracle AES input-output pairs. Lean proves empty and single-block cases. Other invalid buffers, aliased IV storage and a general AES equivalence proof remain outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,015 cases including zero through four complete blocks, 15 fixed profiles and 17,000 random profiles per seed (17, 2718, 65537). Uses all three key sizes and compares disjoint decryption with split in-place calls for nonempty input.
+
+### crypto/internal/fips140/aes.cryptBlocksEnc (AWAITING_REVIEW)
+
+Forwards the CBC encryption call to the generic loop on the cbc_noasm.go build profile, preserving the ciphertext and next IV behavior.
+
+Covers the cbc_noasm.go wrapper and valid disjoint or exactly overlapping buffers of complete blocks. The Lean proof shows forwarding for any modeled AES primitive. Platform-specific CBC assembly and malformed buffers remain outside scope.
+
+Direct cbc_noasm.go entry point on Go 1.27.0 Darwin/arm64. 51,015 cases including zero through four complete blocks, 15 fixed profiles and 17,000 random profiles per seed (17, 2718, 65537). Uses all three key sizes and checks disjoint encryption and split in-place calls.
+
+### crypto/internal/fips140/aes.cryptBlocksEncGeneric (AWAITING_REVIEW)
+
+Encrypts complete CBC blocks by XORing each plaintext block with the current IV and using the resulting ciphertext as the next IV. Empty input preserves the IV.
+
+Models valid disjoint or exactly overlapping buffers and parameterizes AES. The comparison instantiates AES with a lookup keyed by the oracle encryption inputs. Lean proves empty and single-block cases. Invalid buffers, aliased IV storage and a general AES equivalence proof remain outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,015 cases including zero through four complete blocks, 15 fixed profiles and 17,000 random profiles per seed (17, 2718, 65537). Uses all three key sizes and compares disjoint encryption with split in-place calls.
+
+### crypto/internal/fips140/aes.decryptBlock (AWAITING_REVIEW)
+
+Dispatches to the assembly backend with the round count and decryption schedule when acceleration is enabled, or to the generic decryption backend with the expanded block otherwise.
+
+Lean parameterizes both backends and proves their argument forwarding. Go checks the valid-buffer output and distinguishes the branches using the empty-source bounds index on aes_asm.go profiles. AES rounds, schedule generation and other malformed buffers remain outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,003 valid disjoint-buffer profiles per generic and Armv8.0 implementation, plus one empty-source dispatch witness per implementation. Three fixed AES vectors and 17,000 random key and block pairs per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes.decryptBlockAsm (AWAITING_REVIEW)
+
+Decrypts one block with the assembly-format decryption schedule and the supplied round count, writing exactly 16 bytes.
+
+Models the ARM64 round ordering with combined inverse substitution and mixing tables, for supported round counts and valid pointers. Lean proves the four-word output shape. Go checks disjoint and in-place results, schedule preservation and untouched output suffixes. AMD64 instruction order and invalid pointers remain outside the model.
+
+Direct hardware AES on Go 1.27.0 Darwin/arm64, with an amd64 hardware profile also wired into the driver. 51,003 cases including three known-answer vectors and 17,000 random key and block pairs per seed (17, 2718, 65537). Ciphertext comes from public AES and plaintext is compared directly in generic Go and both Lean paths.
+
+### crypto/internal/fips140/aes.decryptBlockGeneric (AWAITING_REVIEW)
+
+Decrypts one AES block using the expanded decryption schedule, with an initial round-key XOR, table-driven inverse rounds, and a final inverse substitution and key XOR.
+
+Models valid buffers and standard AES round counts and schedules. The theorem proves the four-word output shape. The test checks plaintext values, exact overlap and untouched output suffixes. Ciphertext comes from known answers and public crypto/aes, which can share a backend on generic-only hosts. Nil pointers, short buffers and a general inverse equivalence proof remain outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64 with generic AES selected via crypto/internal/impl. 51,003 profiles including three known-answer vectors and 17,000 random key and block pairs per seed (17, 2718, 65537). Each Go profile runs disjoint and in place.
+
+### crypto/internal/fips140/aes.encryptBlock (AWAITING_REVIEW)
+
+Dispatches to the assembly backend with the round count and encryption schedule when acceleration is enabled, or to the generic backend with the expanded block otherwise.
+
+Lean parameterizes both backends and proves their argument forwarding. Go checks the valid-buffer output and distinguishes the branches using the empty-source bounds index on aes_asm.go profiles. AES rounds, schedule generation and other malformed buffers remain outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,003 valid disjoint-buffer profiles per generic and Armv8.0 implementation, plus one empty-source dispatch witness per implementation. Three fixed AES vectors and 17,000 random key and block pairs per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes.encryptBlockAsm (AWAITING_REVIEW)
+
+Encrypts one block with the assembly-format encryption schedule and the supplied round count, writing exactly 16 bytes.
+
+Models the ARM64 round ordering with combined substitution and mixing tables, for supported round counts and valid pointers. The theorem covers the four-word output shape. Go checks disjoint and in-place results, schedule preservation and untouched output suffixes. The AMD64 instruction order and invalid pointer profiles remain outside the model.
+
+Direct hardware AES on Go 1.27.0 Darwin/arm64, with an amd64 hardware profile also wired into the driver. 51,003 cases including three known-answer vectors and 17,000 random key and block pairs per seed (17, 2718, 65537). Random expectations use public AES and are cross-checked through generic Go and both Lean paths.
+
+### crypto/internal/fips140/aes.encryptBlockGeneric (AWAITING_REVIEW)
+
+Encrypts one AES block using the expanded encryption schedule, with an initial round-key XOR, table-driven middle rounds, and a final substitution and round-key XOR.
+
+Models valid buffers and standard AES round counts and schedules. The theorem proves the four-word output shape. The test checks ciphertext values, exact overlap and untouched output suffixes. The random oracle is public crypto/aes, which can share a backend on generic-only hosts. Nil pointers, short buffers and a general AES equivalence proof remain outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64 with generic AES selected via crypto/internal/impl. 51,003 profiles including three known-answer vectors and 17,000 random key and block pairs per seed (17, 2718, 65537). Each Go profile runs disjoint and in place.
+
+### crypto/internal/fips140/aes.expandKeyAsm (AWAITING_REVIEW)
+
+Stores the expanded encryption and decryption words in the little-endian assembly layout. On ARM64 a nil decryption pointer omits that schedule.
+
+Models the active schedule values for standard AES key sizes and valid matching round counts. Assembly instructions and unsupported pointer or overlap profiles are outside scope. Go checks source and unused destination preservation. The nil decryption profile applies only to ARM64.
+
+Direct in-package Go 1.27.0 on Darwin/arm64 with Armv8.0 AES. 51,009 keys with both outputs, repeated with a nil decryption destination. Uses 17,000 random keys per seed (17, 2718, 65537) plus sequential, zero and all-ones keys at each key size. The full-output check also runs on hardware AES amd64.
+
+### crypto/internal/fips140/aes.expandKeyGeneric (AWAITING_REVIEW)
+
+Expands a valid AES key into the active encryption schedule and builds the decryption schedule by reversing round keys and applying the inverse mix tables to the intermediate rounds.
+
+Models valid AES key sizes with matching initialized round counts, on the generic path. The theorem covers the first derived word of a fixed AES-128 key. Go also checks preservation of the key, round count and inactive table suffixes. Nil receivers, invalid key shapes, and universal equivalence to the finite-field specification remain outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64 with generic AES selected via crypto/internal/impl. 51,009 cases including sequential, zero and all-ones keys at each key size, and 17,000 random keys per seed (17, 2718, 65537). Uses independently generated substitution and inverse-mix arithmetic in the oracle.
+
+### crypto/internal/fips140/aes.newBlock (AWAITING_REVIEW)
+
+Sets the standard AES round count, dispatches key expansion to the selected backend, and returns the supplied destination.
+
+Models the active schedules for supported key lengths and a nonnil destination. Lean parameterizes assembly and the comparison instantiates it with little-endian schedule words. Go checks the exact active schedules, inactive zero words, unmodified key, and destination identity. Assembly instructions, unsupported key sizes and nil pointers remain outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,009 keys per generic and Armv8.0 implementation, using 17,000 random keys per seed (17, 2718, 65537) plus sequential, zero and all-ones keys at each key size. Raw newBlock layouts are exercised on amd64 and arm64 profiles.
+
+### crypto/internal/fips140/aes.newBlockExpanded (AWAITING_REVIEW)
+
+Sets the round count to 10, 12, or 14 for AES-128, AES-192, or AES-256 respectively, then fills both schedules by generic expansion.
+
+Models the supported key sizes with a nonnil destination. Lean proves the round count and expansion call for each standard size. Go checks the round count overwrite, both active schedules and preservation of the key and inactive words. Other key lengths, nil destinations, and acceleration guard failures remain outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64 with generic AES selected via crypto/internal/impl. 51,009 cases including sequential, zero and all-ones keys at each key size, and 17,000 random keys per seed (17, 2718, 65537). Uses independently generated substitution and inverse-mix arithmetic in the oracle.
+
+### crypto/internal/fips140/aes.newCTR (AWAITING_REVIEW)
+
+Rejects IV lengths other than 16 before accessing the block. With a valid IV, panics for a nil block or copies the block, decodes two big-endian counter limbs, and initializes the offset to zero.
+
+Lean treats the expanded block as an opaque value and represents the nil dereference by an error category. The direct Go check compares the entire copied block and checks that later input mutations do not alter the state. Key expansion and keystream generation are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,066 cases, including lengths 0 through 32 with nil and non-nil blocks and 17,000 random key and IV pairs per seed (17, 2718, 65537) across all three AES key sizes.
+
+### crypto/internal/fips140/aes.newOutlined (AWAITING_REVIEW)
+
+Validates key length before initialization, returns the supplied storage on success, and returns nil with the matching KeySizeError without changing storage on rejection.
+
+Models nonnil storage by an identity token and initialized state by the supplied key and size. Go checks pointer identity, rejected storage preservation and first-block agreement with New. Key expansion and cipher operations are outside the model.
+
+51,001 constructor profiles on Go 1.27.0 darwin/arm64, including a nil key, lengths 0 through 96, and 17,000 inputs per seed 17, 2718 and 65537. Direct in-package overlay against compiled Lean.
+
+### crypto/internal/fips140/aes.rotw (AWAITING_REVIEW)
+
+Rotates a 32-bit AES word left by eight bits, moving its most significant byte to the least significant position.
+
+The theorem covers every 32-bit word. Differential testing samples the full word domain and exhausts each individual byte position with the other bytes zero. Key expansion is outside the claim.
+
+Direct in-package Go 1.27.0 check on darwin/arm64. 52,028 cases including four fixed words, 1,024 single-byte position cases, and 17,000 random words per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes.subw (AWAITING_REVIEW)
+
+Applies the forward AES S-box independently to the four bytes of a word and preserves their positions.
+
+The kernel proof checks two reference words. The Go and Lean differential comparison exhausts each byte position with the other bytes zero and samples mixed-byte words against a finite-field and affine-transform oracle. Universal equivalence to the algebraic specification is unproved.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 52,028 cases including four fixed words, 1,024 single-byte position cases, and 17,000 random words per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes/gcm.CMAC.MAC (AWAITING_REVIEW)
+
+Computes the CMAC tag by chaining AES over message blocks, mixing the first subkey into a complete final block or the second subkey into an incomplete final block padded with 0x80 and zeros.
+
+Models initialized nonnil receivers. Lean supplies AES through a lookup keyed by the oracle encryption inputs. The oracle uses public crypto/aes, which can share the implementation backend. Theorems cover the empty and one-full-block cases. FIPS indicator effects, nil receivers and a universal multiblock equivalence proof are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,195 cases including every message length from 0 through 64 with a zero key at all three AES key sizes, and 17,000 random key and message pairs per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes/gcm.CMAC.deriveSubkeys (AWAITING_REVIEW)
+
+Encrypts the original first subkey, doubles the resulting block with CMAC reduction to obtain the first subkey, and doubles it again to obtain the second.
+
+Lean parameterizes AES encryption. The oracle uses public crypto/aes for that step, which can share the Go backend, and independent big-integer arithmetic for CMAC doubling. Lean proves the second-subkey relationship and a reduction example. The comparison uses initialized AES blocks and nonnil receivers.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,003 cases including zero keys and first subkeys at all three key sizes and 17,000 random key and previous-first-subkey pairs per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes/gcm.CounterKDF.DeriveKey (AWAITING_REVIEW)
+
+Constructs two complete CMAC blocks with counters 1 and 2, the given label and 12-byte context. Concatenates the resulting tags in counter order.
+
+Models initialized nonnil receivers. The theorem covers message layout and tag order. The comparison instantiates the CMAC model with AES input-output pairs from public crypto/aes, which can share the implementation backend. FIPS indicator effects and nil receiver behavior are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,768 cases including all byte labels at each AES key size with zero keys and contexts and 17,000 random key, label and context triples per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes/gcm.GCM.NonceSize (AWAITING_REVIEW)
+
+Returns the stored nonce size for a nonnil receiver and panics on a nil receiver.
+
+Models field access and nil panic without runtime panic text. Go exercises synthetic receiver states with a distinct tag size.
+
+51,008 direct Go 1.27.0 darwin/arm64 comparisons against compiled Lean, including a nil receiver, seven boundary profiles, and 17,000 inputs per seed 17, 2718 and 65537.
+
+### crypto/internal/fips140/aes/gcm.GCM.Overhead (AWAITING_REVIEW)
+
+Returns the stored tag size for a nonnil receiver and panics on a nil receiver.
+
+Models field access and nil panic without runtime panic text. Go exercises synthetic receiver states with a distinct nonce size.
+
+51,008 direct Go 1.27.0 darwin/arm64 comparisons against compiled Lean, including a nil receiver, seven boundary profiles, and 17,000 inputs per seed 17, 2718 and 65537.
+
+### crypto/internal/fips140/aes/gcm.GCMWithCounterNonce.NonceSize (AWAITING_REVIEW)
+
+Returns 12 bytes for every receiver, including nil, without consulting the embedded GCM or counter state.
+
+The theorem covers any receiver value. The comparison exercises six representative receiver profiles. Nonce enforcement and cryptographic operations are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. Nil, zero-value, populated synthetic receiver with a different embedded nonce size, and NewGCMForSSH receivers initialized with 16-, 24-, and 32-byte AES keys. No seeds.
+
+### crypto/internal/fips140/aes/gcm.GCMWithCounterNonce.Overhead (AWAITING_REVIEW)
+
+Returns the fixed 16-byte tag overhead for every receiver, including nil, without consulting the embedded GCM or counter state.
+
+The theorem covers any receiver value. The comparison exercises six representative receiver profiles. Nonce enforcement and cryptographic operations are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. Nil, zero-value, populated synthetic receiver with a 12-byte embedded tag size, and NewGCMForSSH receivers initialized with 16-, 24-, and 32-byte AES keys. No seeds.
+
+### crypto/internal/fips140/aes/gcm.GCMWithXORCounterNonce.NonceSize (AWAITING_REVIEW)
+
+Returns 12 bytes for every receiver, including nil, without consulting the embedded GCM or counter state.
+
+The theorem covers any receiver value. The comparison exercises six representative receiver profiles. Nonce enforcement and cryptographic operations are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. Nil, zero-value, populated synthetic receiver with a different embedded nonce size, and NewGCMForQUIC receivers initialized with 16-, 24-, and 32-byte AES keys. No seeds.
+
+### crypto/internal/fips140/aes/gcm.GCMWithXORCounterNonce.Overhead (AWAITING_REVIEW)
+
+Returns the fixed 16-byte tag overhead for every receiver, including nil, without consulting the embedded GCM or counter state.
+
+The theorem covers any receiver value. The comparison exercises six representative receiver profiles. Nonce enforcement and cryptographic operations are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. Nil, zero-value, populated synthetic receiver with a 12-byte embedded tag size, and NewGCMForQUIC receivers initialized with 16-, 24-, and 32-byte AES keys. No seeds.
+
+### crypto/internal/fips140/aes/gcm.GCMWithXORCounterNonce.SetNoncePrefixAndMask (AWAITING_REVIEW)
+
+Rejects incorrect nonce length before receiver access. A valid nonce panics on a nil receiver, returns an error on an already-ready receiver, or decodes the big-endian prefix and mask and marks the receiver ready without changing the counter.
+
+Lean represents errors and panic by outcome labels. Go checks the exact error text, nil panic category, and full receiver state including unchanged fields. Seal and subsequent nonce enforcement are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,075 cases including lengths 0 through 24 for nil, ready, and unready receivers and 17,000 random valid nonces per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes/gcm.GHASH (AWAITING_REVIEW)
+
+Returns the 16-byte GHASH in fresh storage and records the operation as non-approved in the FIPS service indicator.
+
+Models nonnil keys. Lean proves the fresh-output GHASH projection and the resulting false indicator. Go checks slice length and capacity, independent backing storage and the service indicator after an approved operation. Nil-key panics remain outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,004 cases including four fixed profiles and 17,000 random profiles per seed (17, 2718, 65537). Uses zero to three input slices of length 0 through 32.
+
+### crypto/internal/fips140/aes/gcm.New (AWAITING_REVIEW)
+
+Supplies a fresh destination to newGCM and returns its result, preserving constructor validation and the copied AES block and sizes.
+
+Lean projects the returned state and errors. The Go comparison checks distinct pointers and independent state on repeated successful calls. Platform-specific initGCM state, malformed AES blocks and stack or heap placement are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,432 fixture rows including 432 boundary rows and 17,000 random profiles per seed (17, 2718, 65537). Uses nil and initialized blocks of all three AES key sizes.
+
+### crypto/internal/fips140/aes/gcm.NewCMAC (AWAITING_REVIEW)
+
+Copies the AES block into fresh CMAC state and derives two subkeys from encryption of the all-zero block. A nil block panics.
+
+Lean projects the copied block and parameterizes AES encryption. Go checks pointer freshness and the nil panic. The oracle uses public crypto/aes, which can share the implementation backend, and independent big-integer arithmetic for CMAC doubling.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,004 cases including nil, one zero key per AES key size, and 17,000 random keys per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes/gcm.NewCounterKDF (AWAITING_REVIEW)
+
+Returns fresh CounterKDF state holding the CMAC value initialized with the supplied AES block. A nil block panics.
+
+Lean proves the embedded state projection and parameterizes AES encryption. Go checks pointer freshness and the nil panic. The oracle uses public crypto/aes and independent big-integer arithmetic for CMAC doubling. Derived key output is outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,004 cases including nil, one zero key per AES key size, and 17,000 random keys per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes/gcm.NewGCMForHPKE (AWAITING_REVIEW)
+
+Constructs HPKE GCM with a copied AES block, a 12-byte nonce, a 16-byte tag, and an unset ready flag with zero prefix, mask and counter. A nil block panics.
+
+Models the initialized wrapper fields and the nil panic category. The AES block is opaque to Lean and compared as a concrete value in Go. Platform-specific authentication tables and later counter enforcement are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,007 cases including nil, all-zero and all-ones keys at each AES key size, and 17,000 random keys per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes/gcm.NewGCMForQUIC (AWAITING_REVIEW)
+
+A nil AES block panics before IV validation. An initialized block and a bad IV length return an error. A 12-byte IV initializes the big-endian prefix and XOR mask, with zero counter and a copied AES block.
+
+Models validation and wrapper fields. The AES block is opaque to Lean and compared as a concrete value in Go. Platform-specific authentication tables and later counter enforcement are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,100 cases including IV lengths 0 through 24 for nil and all three AES key sizes and 17,000 random key and IV pairs per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes/gcm.NewGCMForSSH (AWAITING_REVIEW)
+
+Constructs SSH GCM with a copied AES block, a 12-byte nonce, a 16-byte tag, and zero initial counter and prefix state. A nil block panics.
+
+Models the initialized wrapper fields and the nil panic category. The AES block is opaque to Lean and compared as a concrete value in Go. Platform-specific authentication tables and later counter enforcement are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,007 cases including nil, all-zero and all-ones keys at each AES key size, and 17,000 random keys per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes/gcm.NewGCMForTLS12 (AWAITING_REVIEW)
+
+Constructs TLS 1.2 GCM with a copied AES block, a 12-byte nonce, a 16-byte tag, and an established zero counter origin. Leaves the nonce prefix uninitialized. A nil block panics.
+
+Models the initialized wrapper fields and the nil panic category. The AES block is opaque to Lean and compared as a concrete value in Go. Platform-specific authentication tables and later counter enforcement are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,007 cases including nil, all-zero and all-ones keys at each AES key size, and 17,000 random keys per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes/gcm.NewGCMForTLS13 (AWAITING_REVIEW)
+
+Constructs TLS 1.3 GCM with a copied AES block, a 12-byte nonce, a 16-byte tag, and an unset ready flag with zero prefix, mask and counter. A nil block panics.
+
+Models the initialized wrapper fields and the nil panic category. The AES block is opaque to Lean and compared as a concrete value in Go. Platform-specific authentication tables and later counter enforcement are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,007 cases including nil, all-zero and all-ones keys at each AES key size, and 17,000 random keys per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes/gcm.NewGCMWithCounterNonce (AWAITING_REVIEW)
+
+Constructs counter-nonce GCM with a copied AES block, a 12-byte nonce, a 16-byte tag, and unset prefix and counter-origin flags with zero numeric fields. A nil block panics.
+
+Models the initialized wrapper fields and the nil panic category. The AES block is opaque to Lean and compared as a concrete value in Go. Platform-specific authentication tables and later counter enforcement are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,007 cases including nil, all-zero and all-ones keys at each AES key size, and 17,000 random keys per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes/gcm.NewGCMWithXORCounterNonce (AWAITING_REVIEW)
+
+Constructs XOR-counter GCM with a copied AES block, a 12-byte nonce, a 16-byte tag, and an unset ready flag with zero prefix, mask and counter. A nil block panics.
+
+Models the initialized wrapper fields and the nil panic category. The AES block is opaque to Lean and compared as a concrete value in Go. Platform-specific authentication tables and later counter enforcement are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,007 cases including nil, all-zero and all-ones keys at each AES key size, and 17,000 random keys per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes/gcm.checkGenericIsExpected (AWAITING_REVIEW)
+
+Returns normally with generic GCM selected and panics with the documented internal message if accelerated GCM is enabled.
+
+Models the enabled flag, with no-op builds represented by false. CPU feature detection and cryptographic operations are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. Both Boolean outcomes tested through generic and Armv8.0 selections. The driver also tests every registered implementation available on other hosts. No seeds.
+
+### crypto/internal/fips140/aes/gcm.deriveCounterGeneric (AWAITING_REVIEW)
+
+Produces the nonce followed by the big-endian word one for 12-byte nonces. Otherwise produces GHASH of the padded nonce blocks followed by the block encoding the nonce bit length.
+
+Assumes a zeroed counter and nonnil hash key and counter pointers. Models GHASH through bit-serial field multiplication. Equivalence to Go’s delegated Karatsuba arithmetic is tested and remains unproved. Theorems cover the standard-sized and empty nonce cases.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,033 cases including every length from 0 to 32 at zero key and nonce and 17,000 random key and nonce pairs per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes/gcm.gcmAuthGeneric (AWAITING_REVIEW)
+
+Hashes AAD, ciphertext and their ordered big-endian bit lengths, then XORs the result with the tag mask. Writes the first 16 output bytes only. A shorter destination panics without a write.
+
+Models the generic path with nonnil key and mask and a disjoint destination. Theorems cover short output and suffix preservation. The bit-serial oracle tests tag values. Hardware guard and invalid overlap or nil behavior are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64 with the generic GCM implementation selected via crypto/internal/impl. 51,064 cases including 64 boundary combinations and 17,000 random profiles per seed (17, 2718, 65537). Random AAD and ciphertext lengths 0–32 and output lengths 16–18.
+
+### crypto/internal/fips140/aes/gcm.gcmInc32 (AWAITING_REVIEW)
+
+Increments the final four bytes as a big-endian uint32, preserving the first twelve bytes even on wraparound.
+
+Models a nonnil 16-byte counter block. Nil pointer panic is outside scope.
+
+51,000 direct comparisons on Go 1.27.0 darwin/arm64, with 17,000 inputs per seed 17, 2718 and 65537, including six carry and wrap boundaries per seed. The shared driver exercises both Go packages.
+
+### crypto/internal/fips140/aes/gcm.ghash (AWAITING_REVIEW)
+
+Replaces the destination with the GHASH of the input slices, padding each partial slice independently. If the destination aliases the key, clearing it makes the effective key zero.
+
+Models nonnil pointers and inputs disjoint from the destination. The source-shaped model follows Go’s Karatsuba multiplication and field reduction. Theorems cover no inputs and an empty leading slice. General equivalence to the bit-serial oracle is sampled.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,004 cases including four fixed profiles and 17,000 random profiles per seed (17, 2718, 65537). Uses zero to three input slices of length 0 through 32 and both disjoint and aliased key pointers.
+
+### crypto/internal/fips140/aes/gcm.ghashMul (AWAITING_REVIEW)
+
+Computes the 64-bit carry-less product of two 32-bit words.
+
+Models four masked lanes and their circulant multiplication. Lean proves the zero-operand identities and the high-bit example. General equivalence to carry-less multiplication is sampled against a shift-and-XOR oracle. Timing and GHASH field reduction are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 52,027 cases including all 1,024 ordered single-bit operand pairs, three zero or all-ones boundary pairs, and 17,000 random pairs per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/aes/gcm.newGCM (AWAITING_REVIEW)
+
+Validates tag size before nonce size. With valid sizes and nonnil pointers, writes a copy of the AES block and the requested sizes into the supplied destination and returns it. Nil destination or cipher panics after size validation.
+
+Models validation and the copied block and sizes. The concrete block is opaque to Lean. The Go comparison checks pointer identity, exact validation errors and state preservation on failure. Platform-specific initGCM state and its behavior with structurally invalid AES blocks are outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 51,432 cases, including 432 boundary combinations and 17,000 random profiles per seed (17, 2718, 65537). Uses initialized AES blocks with each of the three supported key sizes, as well as nil block and destination profiles.
+
+### crypto/internal/fips140/aes/gcm.shiftLeft (AWAITING_REVIEW)
+
+On a nonnil block pointer, shifts the big-endian 128-bit block left by one in place and returns the original most significant bit.
+
+Theorems prove length preservation, the returned carry, and a cross-byte example. Universal equivalence of the mutated block to integer shifting remains unproved. Nil pointer panic is outside scope.
+
+Direct in-package Go 1.27.0 on Darwin/arm64. 55,097 cases including all byte values at each position with other bytes zero, the all-ones block, and 17,000 random blocks per seed (17, 2718, 65537). Independent big-integer oracle.
+
+### crypto/internal/fips140/aes/gcm.sliceForAppend (AWAITING_REVIEW)
+
+Extends the slice by reusing capacity or allocating a zero-filled extension, and returns a tail alias. Negative extensions panic.
+
+Models slice contents and the reuse decision. Go checks backing and tail aliases. Signed length overflow and allocation exhaustion are outside scope.
+
+495 deterministic direct profiles on Go 1.27.0 darwin/arm64, exhausting capacities 0–8, lengths through capacity, and extensions −2 through 8. Go also checks zero extension of nil. No seeds.
+
 ### crypto/internal/fips140/alias.AnyOverlap (AWAITING_REVIEW)
 
 Reports whether the active byte intervals have a shared address. Empty slices never overlap.
@@ -7712,6 +8824,134 @@ Reports whether a reader carries the module’s default-reader marker.
 The standard randomness reader, an interface wrapper, typed-nil plain reader, plain reader and nil interface.
 
 Pinned Go darwin/arm64 isolated startup processes and compiled Lean agree on 600 cases spanning five settings, 12 hash types or identity variants, five reader variants and two integrity states. No random seed applies.
+
+### crypto/internal/fips140/ecdh.ECDH (AWAITING_REVIEW)
+
+After the self-test, records approval before delegating the exchange, without clearing a prior non-approved indicator.
+
+Lean treats the self-test as a prerequisite and abstracts exchange outcomes. Go checks one fresh-process successful first call and subsequent success, error and panic outcomes. Forced self-test failure, once state, and point arithmetic are outside the comparison.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay with fips140=on. Nine deterministic P-256 profiles covering three prior indicator states and three delegate outcomes.
+
+### crypto/internal/fips140/ecdh.GenerateKey (AWAITING_REVIEW)
+
+Transforms candidate scalars, retries rejected candidates, preserves reader errors and returns an accepted key after the consistency check.
+
+Lean consumes complete scripted reads and delegates point arithmetic and the consistency check. Go additionally checks read widths, point construction counts with FIPS on and off, and service indicators for custom and default readers. Entropy, partial reads, and forced PCT failure are outside the comparison.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. Eight deterministic P-256 and P-521 profiles per FIPS mode, plus two Go-only default-reader checks per mode.
+
+### crypto/internal/fips140/ecdh.NewPrivateKey (AWAITING_REVIEW)
+
+Rejects incorrect width, zero, and scalars at or above the curve order before multiplication. On success it clones the scalar and stores the derived public encoding with the curve tag.
+
+Lean delegates scalar base multiplication and point encoding. Go checks the derived point against a separate call to the curve primitive and verifies clone independence. Nil curves and internal panic paths outside the standard curve invariants were not exercised.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. P-224, P-256, P-384 and P-521 each exercise seven boundaries and 4,250 cases per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/ecdh.NewPublicKey (AWAITING_REVIEW)
+
+Rejects empty or non-uncompressed encodings before parsing, forwards the parser error, and on success tags and clones the input.
+
+Point validation is delegated to SetBytes and its outcome is supplied to Lean. The Go fixture compares exact error messages, counts point construction calls, and checks input preservation and clone independence. Nil curves and malformed callbacks are outside the comparison.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. P-224, P-256, P-384 and P-521 each exercise seven boundaries and 4,250 cases per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/ecdh.P224 (AWAITING_REVIEW)
+
+Returns a fresh P-224 curve with the P-224 point constructor and a slice of the package order storage.
+
+Models object and storage identity symbolically. Go also checks order capacity and the constructed point at infinity. Point arithmetic and allocator behavior are outside the claim.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. Two deterministic order profiles, package initialization and mutation visible through a second curve.
+
+### crypto/internal/fips140/ecdh.P256 (AWAITING_REVIEW)
+
+Returns a fresh P-256 curve with the P-256 point constructor and a slice of the package order storage.
+
+Models object and storage identity symbolically. Go also checks order capacity and the constructed point at infinity. Point arithmetic and allocator behavior are outside the claim.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. Two deterministic order profiles, package initialization and mutation visible through a second curve.
+
+### crypto/internal/fips140/ecdh.P384 (AWAITING_REVIEW)
+
+Returns a fresh P-384 curve with the P-384 point constructor and a slice of the package order storage.
+
+Models object and storage identity symbolically. Go also checks order capacity and the constructed point at infinity. Point arithmetic and allocator behavior are outside the claim.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. Two deterministic order profiles, package initialization and mutation visible through a second curve.
+
+### crypto/internal/fips140/ecdh.P521 (AWAITING_REVIEW)
+
+Returns a fresh P-521 curve with the P-521 point constructor and a slice of the package order storage.
+
+Models object and storage identity symbolically. Go also checks order capacity and the constructed point at infinity. Point arithmetic and allocator behavior are outside the claim.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. Two deterministic order profiles, package initialization and mutation visible through a second curve.
+
+### crypto/internal/fips140/ecdh.PrivateKey.Bytes (AWAITING_REVIEW)
+
+Returns the stored scalar slice with its contents, capacity, nilness and backing storage preserved, and panics on a nil receiver.
+
+Lean uses abstract backing storage identifiers. Go tests address identity and mutation visibility where capacity is positive. Timing and allocation are outside the claim.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. 18 boundaries and 17,000 cases per seed (17, 2718, 65537), with varied scalar lengths, offsets and spare capacities.
+
+### crypto/internal/fips140/ecdh.PrivateKey.PublicKey (AWAITING_REVIEW)
+
+Returns the address of the embedded public key for a nonnil receiver and panics for a nil receiver.
+
+The model represents addresses by receiver identity and field. The Go fixture separately checks repeated access, write-through, visibility of field reassignment and distinct addresses for value copies. Allocation and timing are outside the claim.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. Four deterministic profiles: nil, zero-valued, populated and value-copied receivers.
+
+### crypto/internal/fips140/ecdh.PublicKey.Bytes (AWAITING_REVIEW)
+
+Returns the stored public encoding slice with its contents, capacity, nilness and backing storage preserved, and panics on a nil receiver.
+
+Lean uses abstract backing storage identifiers. Go tests address identity and mutation visibility where capacity is positive. Timing and allocation are outside the claim.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. 18 boundaries and 17,000 cases per seed (17, 2718, 65537), with varied encoding lengths, offsets and spare capacities.
+
+### crypto/internal/fips140/ecdh.ecdh (AWAITING_REVIEW)
+
+Checks curve compatibility before rejecting a one-byte local public encoding, then parses the peer, multiplies by the local scalar and returns the x-coordinate or the first stage error.
+
+Lean abstracts point operations as callbacks and compares stage outcomes using symbolic errors and a success token. Go checks the exact delegated error strings and scalar-one x-coordinate. Point arithmetic, nil internal pointers and timing are outside the comparison.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay. Seven deterministic P-256 profiles covering both mismatch guards, local identity, parse failure, multiplication failure, x-coordinate failure and success.
+
+### crypto/internal/fips140/ecdh.isLess (AWAITING_REVIEW)
+
+Compares equal-length big-endian byte strings up to 72 bytes by final subtraction borrow. Length mismatches panic before the size check, and equal oversized lengths panic.
+
+Lean proves irreflexivity on valid inputs and the mismatch guard. General agreement with unsigned ordering is tested against lexicographic byte comparison on equal-length inputs. Go also checks input preservation. Timing is outside the claim.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay, with and without compiler intrinsics in the target package. 5,476 boundary cases and 17,000 cases per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/ecdh.isZero (AWAITING_REVIEW)
+
+Returns true exactly when every input byte is zero, including an empty slice.
+
+Value and input preservation only. Nil and empty slices are tested separately in Go. The model and differential driver are shared with crypto/ecdh.isZero, which has the identical reduction. Timing and allocation are outside the claim.
+
+Direct Go 1.27.0 on Darwin/arm64 via overlay in crypto/internal/fips140/ecdh. 290 boundaries and 17,000 inputs per seed (17, 2718, 65537).
+
+### crypto/internal/fips140/mldsa.sliceForAppend (AWAITING_REVIEW)
+
+Extends the slice by reusing capacity or allocating a zero-filled extension, and returns a tail alias. Negative extensions panic.
+
+Models slice contents and the reuse decision. Go checks backing and tail aliases. Signed length overflow and allocation exhaustion are outside scope.
+
+495 deterministic direct profiles on Go 1.27.0 darwin/arm64, exhausting capacities 0–8, lengths through capacity, and extensions −2 through 8. Go also checks zero extension of nil. No seeds.
+
+### crypto/internal/fips140/mlkem.sliceForAppend (AWAITING_REVIEW)
+
+Extends the slice by reusing capacity or allocating a zero-filled extension, and returns a tail alias. Negative extensions panic.
+
+Models slice contents and the reuse decision. Go checks backing and tail aliases. Signed length overflow and allocation exhaustion are outside scope.
+
+495 deterministic direct profiles on Go 1.27.0 darwin/arm64, exhausting capacities 0–8, lengths through capacity, and extensions −2 through 8. Go also checks zero extension of nil. No seeds.
 
 ### crypto/internal/fips140/sha256.Digest.AppendBinary (AWAITING_REVIEW)
 
@@ -8201,6 +9441,62 @@ Sequential operations on a fresh registry. Bounded raw package and name strings,
 
 Pinned Go darwin/arm64 same-package overlay, compiled Lean and an ordered registry and cell oracle agree on 62,048 command sequences, including 2,048 boundaries and 60,000 samples at seeds 17, 2718 and 65537.
 
+### crypto/md5.New (AWAITING_REVIEW)
+
+Constructs a fresh digest with the MD5 initialization words, zero counters and a zero-filled scratch buffer.
+
+Models the constructor state. Go observes the concrete digest and checks independence across allocations. Subsequent hashing and allocation internals are outside scope.
+
+One initial-state contract checked against compiled Lean and three pinned Go in-package constructor calls, including a call after mutating an earlier digest.
+
+### crypto/md5.Sum (AWAITING_REVIEW)
+
+Initializes the digest, processes the message and final padding, and returns the four MD5 chaining words serialized in little-endian order as 16 bytes.
+
+FIPS-only mode is outside scope. Lean models portable compression and samples agreement with the public Go entry point, which uses assembly on the tested architecture.
+
+51,005 cases on Go 1.27.0 darwin/arm64. Four fixed vectors plus a separate nil input and 17,000 random inputs per seed 17, 2718 and 65537 covering lengths 0 through 130. The public Sum and compiled Lean both compare with fixed digests or the Go streaming API fed in two writes.
+
+### crypto/md5.block (AWAITING_REVIEW)
+
+The ARM64 entry compresses the complete prefix of the input and leaves the chaining words unchanged when no complete block exists.
+
+Models a nonnil receiver and represents compression using the portable MD5 round schedule. The Go overlay also checks preservation of other receiver fields and input bytes. Unaligned lengths are only exercised on ARM64 and the generic fallback.
+
+51,001 cases on Go 1.27.0 darwin/arm64, with a padded-empty known answer and 17,000 inputs per seed 17, 2718 and 65537. Lengths 0 through 383 and arbitrary starting words compare the private block entry and compiled Lean with blockGeneric.
+
+### crypto/md5.blockGeneric (AWAITING_REVIEW)
+
+Compresses each complete 64-byte block in order with the MD5 round schedule and feed-forward additions, and ignores a partial block at the end.
+
+Models the four chaining words of a nonnil receiver. The Go overlay also checks preservation of the input and other receiver fields. The independent Go implementation oracle is the architecture-specific block function on darwin/arm64.
+
+51,001 cases, including a known answer for the padded empty message and 17,000 inputs per seed 17, 2718 and 65537. Lengths 0 through 383 include boundaries around complete blocks, with arbitrary initial chaining words and message bytes. Direct pinned Go in-package overlay against compiled Lean.
+
+### crypto/md5.consumeUint32 (AWAITING_REVIEW)
+
+Reads a four-byte big-endian word and returns the suffix, or panics on a short input.
+
+The model represents suffix bytes and the panic category. Go additionally checks backing storage identity for a nonempty suffix and input preservation. Exact panic wording is outside scope.
+
+60012 cases: 12 boundaries and 20000 samples each from PCG seed pairs (17,1), (2718,1) and (65537,1). Direct pinned Go in-package overlay against compiled Lean.
+
+### crypto/md5.consumeUint64 (AWAITING_REVIEW)
+
+Reads a eight-byte big-endian word and returns the suffix, or panics on a short input.
+
+The model represents suffix bytes and the panic category. Go additionally checks backing storage identity for a nonempty suffix and input preservation. Exact panic wording is outside scope.
+
+60016 cases: 16 boundaries and 20000 samples each from PCG seed pairs (17,1), (2718,1) and (65537,1). Direct pinned Go in-package overlay against compiled Lean.
+
+### crypto/md5.digest.AppendBinary (AWAITING_REVIEW)
+
+Preserves the destination prefix and serializes the marker, big-endian chaining words and length, and the active scratch bytes followed by zero padding.
+
+Models byte contents for a nonnil receiver with valid buffered length. Go checks receiver preservation and paths with and without spare destination capacity. Allocation identity and invalid receiver states are outside scope.
+
+128 deterministic states, covering all valid buffered lengths at two total-length ranges, with 256 Go calls across two destination capacities. Direct pinned Go in-package overlay against compiled Lean.
+
 ### crypto/md5.digest.BlockSize (AWAITING_REVIEW)
 
 Returns the block size of 64 bytes.
@@ -8208,6 +9504,30 @@ Returns the block size of 64 bytes.
 The source ignores the receiver. The model covers the constant query result.
 
 Direct Go 1.27.0 darwin/arm64 same-package overlay compares nil, zero and reset receivers and receivers after writing 63, 64 and 65 bytes. Compiled Lean is compared to the same bit-width contract.
+
+### crypto/md5.digest.Clone (AWAITING_REVIEW)
+
+Returns a separate digest with a copy of every state field and no error.
+
+Models a nonnil receiver as values. Go additionally checks concrete return type, pointer identity and isolation after mutating the clone. Nil receiver panic and digest computation are outside scope.
+
+128 deterministic profiles across all valid buffered lengths at zero and maximum complete-block counts. Direct pinned Go in-package overlay against compiled Lean.
+
+### crypto/md5.digest.MarshalBinary (AWAITING_REVIEW)
+
+Returns a fresh 92-byte encoding of the digest state without a prefix and without modifying the receiver.
+
+Reuses the AppendBinary model with an empty prefix. Go also checks snapshot independence. Invalid receiver states and allocation capacity are outside scope.
+
+128 deterministic digest states covering all valid buffered lengths in two total-length ranges, with two direct pinned Go calls per state and a compiled Lean byte comparison.
+
+### crypto/md5.digest.Reset (AWAITING_REVIEW)
+
+Restores the four MD5 initialization words and clears both counters while preserving the scratch bytes.
+
+Models nonnil receiver state only. The comparison uses synthetic digest states and observes the four words, both counters and all scratch bytes. Digest computation and nil receiver panic are outside scope.
+
+128 deterministic profiles covering every valid buffered length with zero and maximum complete-block counts. Direct Go 1.27.0 darwin/arm64 in-package overlay against compiled Lean.
 
 ### crypto/md5.digest.Size (AWAITING_REVIEW)
 
@@ -8217,6 +9537,94 @@ The source ignores the receiver. The model covers the constant query result.
 
 Direct Go 1.27.0 darwin/arm64 same-package overlay compares nil, zero and reset receivers and receivers after writing 63, 64 and 65 bytes. Compiled Lean is compared to the same bit-width contract.
 
+### crypto/md5.digest.Sum (AWAITING_REVIEW)
+
+Appends the checksum of a copy of the digest to the input bytes and leaves the original receiver intact.
+
+The Lean model supplies checksum computation as a function and uses list append for the result. The Go overlay checks concrete digest state, nil input and backing array reuse at sufficient capacity. Nil receivers and FIPS-only behavior are outside scope.
+
+51,000 profiles against four fixed digest vectors and prefix lengths 0 through 78, with 17,000 profiles for each seed 17, 2718 and 65537. Pinned Go darwin/arm64 overlay checks spare capacities 0, 15 and 16 for each profile. Compiled Lean uses the same prefix bytes and expected checksums.
+
+### crypto/md5.digest.UnmarshalBinary (AWAITING_REVIEW)
+
+Checks the identifier before size, preserves the receiver on either error, and restores the four words, full scratch array, and length from a valid encoding. The buffered count is length modulo 64.
+
+Models state decoding into a nonnil receiver, including nonzero unused scratch bytes. Nil receivers and downstream digest computation are outside scope.
+
+514 deterministic cases across all buffered lengths in two total-length ranges, with valid, identifier, and size variants plus empty and marker-only inputs. Direct pinned Go in-package overlay against compiled Lean.
+
+### crypto/md5.digest.Write (AWAITING_REVIEW)
+
+In ordinary mode, counts all input bytes, dispatches complete blocks in order and buffers the remainder while the length counter wraps modulo 2^64.
+
+Models buffering and the ordered bytes dispatched to compression. Go checks resulting words against the generic compressor on the expected blocks. Compression correctness, FIPS-only rejection and very large assembly batches are outside scope.
+
+1152 deterministic cases crossing every valid buffered length, nine input sizes and two total-length ranges. Direct pinned Go in-package overlay against compiled Lean.
+
+### crypto/md5.digest.checkSum (AWAITING_REVIEW)
+
+Appends MD5 padding with a wrapped little-endian bit length and dispatches the final complete blocks.
+
+Models consistent receiver state on the non-FIPS-only path. Compression and digest serialization are checked against the generic Go compressor and explicit encoding in the overlay but are outside the Lean model.
+
+128 deterministic profiles cover every valid buffered length at zero and maximum complete-block counts. Direct pinned Go in-package overlay against compiled Lean.
+
+### crypto/md5.init@md5.go:21 (AWAITING_REVIEW)
+
+Registers the MD5 constructor in the crypto.MD5 slot without changing any other slot.
+
+Models constructors by their initialized state. Go observes other slots through availability and checks the concrete MD5 constructor type, initial serialized state words and message length, sizes, and allocation of distinct receivers.
+
+Two fresh Go 1.27.0 darwin/arm64 processes using the same probe with and without the MD5 import, checking all 21 registry indices. Compiled Lean receives the baseline availability profile. No random seeds.
+
+### crypto/sha1.New (AWAITING_REVIEW)
+
+Constructs a fresh digest with the SHA-1 initialization words, zero counters and a zero-filled scratch buffer.
+
+Models the constructor state. Go observes the concrete digest and checks independence across allocations. Subsequent hashing and allocation internals are outside scope. The runner uses the default pure-Go backend, with BoringCrypto disabled.
+
+One initial-state contract checked against compiled Lean and three pinned Go in-package constructor calls, including a call after mutating an earlier digest.
+
+### crypto/sha1.Sum (AWAITING_REVIEW)
+
+Initializes the digest, processes the message and final padding, and returns the five SHA-1 chaining words serialized in big-endian order as 20 bytes.
+
+FIPS-only mode and BoringCrypto are outside scope. Lean models portable compression and samples agreement with the public Go entry point, which can select architecture-specific compression.
+
+51,005 cases on Go 1.27.0 darwin/arm64. Four fixed vectors plus a separate nil input and 17,000 random inputs per seed 17, 2718 and 65537 covering lengths 0 through 130. The public Sum and compiled Lean both compare with fixed digests or the Go streaming API fed in two writes.
+
+### crypto/sha1.blockGeneric (AWAITING_REVIEW)
+
+Compresses the complete 64-byte blocks in order with the SHA-1 rolling schedule, rounds and feed-forward additions, and ignores a partial block at the end.
+
+Models the five chaining words of a nonnil receiver. The Go overlay checks preservation of other receiver fields and input. It uses Go's architecture-dispatched block on the complete prefix, which can select the same portable implementation if hardware acceleration is unavailable.
+
+51,001 cases on Go 1.27.0 darwin/arm64, including a padded-empty known answer and 17,000 inputs per seed 17, 2718 and 65537. Lengths 0 through 383 and arbitrary starting words compare the private Go declaration and compiled Lean.
+
+### crypto/sha1.consumeUint32 (AWAITING_REVIEW)
+
+Reads a four-byte big-endian word and returns the suffix, or panics on a short input.
+
+The model represents suffix bytes and the panic category. Go additionally checks backing storage identity for a nonempty suffix and input preservation. Exact panic wording is outside scope.
+
+60012 cases: 12 boundaries and 20000 samples each from PCG seed pairs (17,1), (2718,1) and (65537,1). Direct pinned Go in-package overlay against compiled Lean.
+
+### crypto/sha1.consumeUint64 (AWAITING_REVIEW)
+
+Reads a eight-byte big-endian word and returns the suffix, or panics on a short input.
+
+The model represents suffix bytes and the panic category. Go additionally checks backing storage identity for a nonempty suffix and input preservation. Exact panic wording is outside scope.
+
+60016 cases: 16 boundaries and 20000 samples each from PCG seed pairs (17,1), (2718,1) and (65537,1). Direct pinned Go in-package overlay against compiled Lean.
+
+### crypto/sha1.digest.AppendBinary (AWAITING_REVIEW)
+
+Preserves the destination prefix and serializes the marker, big-endian chaining words and length, and the active scratch bytes followed by zero padding.
+
+Models byte contents for a nonnil receiver with valid buffered length. Go checks receiver preservation and paths with and without spare destination capacity. Allocation identity and invalid receiver states are outside scope.
+
+128 deterministic states, covering all valid buffered lengths at two total-length ranges, with 256 Go calls across two destination capacities. Direct pinned Go in-package overlay against compiled Lean.
+
 ### crypto/sha1.digest.BlockSize (AWAITING_REVIEW)
 
 Returns the block size of 64 bytes.
@@ -8225,6 +9633,38 @@ The source ignores the receiver. The model covers the constant query result.
 
 Direct Go 1.27.0 darwin/arm64 same-package overlay compares nil, zero and reset receivers and receivers after writing 63, 64 and 65 bytes. Compiled Lean is compared to the same bit-width contract.
 
+### crypto/sha1.digest.Clone (AWAITING_REVIEW)
+
+Returns a separate digest with a copy of every state field and no error.
+
+Models a nonnil receiver as values. Go additionally checks concrete return type, pointer identity and isolation after mutating the clone. Nil receiver panic and digest computation are outside scope.
+
+128 deterministic profiles across all valid buffered lengths at zero and maximum complete-block counts. Direct pinned Go in-package overlay against compiled Lean.
+
+### crypto/sha1.digest.ConstantTimeSum (AWAITING_REVIEW)
+
+Appends the digest produced by constSum on a copy, preserving the prefix and all original receiver state.
+
+Models normal nonnil receiver behavior with FIPS-only mode disabled. Lean models the resulting bytes and receiver values. Go also checks nil prefixes and backing array reuse at sufficient capacity. Execution timing is outside scope.
+
+51,000 profiles against six known digest vectors including 55- and 56-byte messages, and prefix lengths 0 through 78, with 17,000 profiles per seed 17, 2718 and 65537. Pinned Go darwin/arm64 overlay checks spare capacities 0, 19 and 20. Lean builds the digest state and runs the modeled finalizer.
+
+### crypto/sha1.digest.MarshalBinary (AWAITING_REVIEW)
+
+Returns a fresh 96-byte encoding of the digest state without a prefix and without modifying the receiver.
+
+Reuses the AppendBinary model with an empty prefix. Go also checks snapshot independence. Invalid receiver states and allocation capacity are outside scope.
+
+128 deterministic digest states covering all valid buffered lengths in two total-length ranges, with two direct pinned Go calls per state and a compiled Lean byte comparison.
+
+### crypto/sha1.digest.Reset (AWAITING_REVIEW)
+
+Restores the five SHA-1 initialization words and clears both counters while preserving the scratch bytes.
+
+Models nonnil receiver state only. The comparison uses synthetic digest states and observes the five words, both counters and all scratch bytes. Digest computation and nil receiver panic are outside scope.
+
+128 deterministic profiles covering every valid buffered length with zero and maximum complete-block counts. Direct Go 1.27.0 darwin/arm64 in-package overlay against compiled Lean.
+
 ### crypto/sha1.digest.Size (AWAITING_REVIEW)
 
 Returns the digest size of 20 bytes.
@@ -8232,6 +9672,54 @@ Returns the digest size of 20 bytes.
 The source ignores the receiver. The model covers the constant query result.
 
 Direct Go 1.27.0 darwin/arm64 same-package overlay compares nil, zero and reset receivers and receivers after writing 63, 64 and 65 bytes. Compiled Lean is compared to the same bit-width contract.
+
+### crypto/sha1.digest.Sum (AWAITING_REVIEW)
+
+Appends the checksum of a copy of the digest to the input bytes and leaves the original receiver intact.
+
+The Lean model supplies checksum computation as a function and uses list append for the result. The Go overlay checks concrete digest state, nil input and backing array reuse at sufficient capacity. Nil receivers, FIPS-only behavior and BoringCrypto are outside scope.
+
+51,000 profiles against six fixed digest vectors including 55- and 56-byte messages, and prefix lengths 0 through 78, with 17,000 profiles for each seed 17, 2718 and 65537. Pinned Go darwin/arm64 overlay checks spare capacities 0, 19 and 20 for each profile. Compiled Lean uses the same prefix bytes and expected checksums.
+
+### crypto/sha1.digest.UnmarshalBinary (AWAITING_REVIEW)
+
+Checks the identifier before size, preserves the receiver on either error, and restores the five words, full scratch array, and length from a valid encoding. The buffered count is length modulo 64.
+
+Models state decoding into a nonnil receiver, including nonzero unused scratch bytes. Nil receivers and downstream digest computation are outside scope.
+
+514 deterministic cases across all buffered lengths in two total-length ranges, with valid, identifier, and size variants plus empty and marker-only inputs. Direct pinned Go in-package overlay against compiled Lean.
+
+### crypto/sha1.digest.Write (AWAITING_REVIEW)
+
+In ordinary mode, counts all input bytes, dispatches complete blocks in order and buffers the remainder while the length counter wraps modulo 2^64.
+
+Reuses the MD5 buffering model to track ordered complete blocks. Go checks resulting SHA-1 words against its generic compressor on the expected blocks. Compression correctness, FIPS-only rejection and the BoringCrypto backend are outside scope.
+
+1152 deterministic cases crossing every valid buffered length, nine input sizes and two total-length ranges. Direct pinned Go in-package overlay against compiled Lean.
+
+### crypto/sha1.digest.checkSum (AWAITING_REVIEW)
+
+Appends SHA-1 padding with a wrapped big-endian bit length and dispatches the final complete blocks.
+
+Models consistent receiver state with FIPS-only mode and BoringCrypto disabled. Compression and digest serialization are checked against the generic Go compressor and explicit encoding in the overlay but are outside the Lean model.
+
+128 deterministic profiles cover every valid buffered length at zero and maximum complete-block counts. Direct Go 1.27.0 darwin/arm64 in-package overlay against compiled Lean.
+
+### crypto/sha1.digest.constSum (AWAITING_REVIEW)
+
+Builds and compresses both final blocks, selects the returned SHA-1 digest with a byte mask, and retains the second block and its chaining words in the receiver.
+
+Models a nonnil consistent receiver with FIPS-only mode disabled. Does not assert execution timing. The Go overlay also checks that the receiver counters are unchanged.
+
+51,000 profiles on Go 1.27.0 darwin/arm64, with 17,000 per seed 17, 2718 and 65537. All buffered lengths, zero and maximum complete-block counts, random full lengths, chaining words and scratch bytes. The in-package Go overlay compares the digest with ordinary finalization and the receiver state with independently padded blocks fed to the portable compressor.
+
+### crypto/sha1.init@sha1.go:20 (AWAITING_REVIEW)
+
+Registers the SHA-1 constructor in the crypto.SHA1 slot without changing any other slot.
+
+Models constructors by their initialized state with BoringCrypto disabled. Go observes other slots through availability and checks the concrete SHA-1 constructor type, initial serialized state words and message length, sizes, and allocation of distinct receivers.
+
+Two fresh Go 1.27.0 darwin/arm64 processes using the same probe with and without the SHA-1 import, checking all 21 registry indices. Compiled Lean receives the baseline availability profile. No random seeds.
 
 ### crypto/sha256.New (AWAITING_REVIEW)
 
@@ -8440,6 +9928,14 @@ Enables DIT and returns whether it was already enabled.
 Direct runtime hook calls with both initial states on DIT-capable arm64 hardware, observing the hardware flag.
 
 Compiled Lean evaluates all 144 bounded fixtures. Pinned darwin/arm64 with FEAT_DIT compares the 96 supported fixtures directly. The 48 unsupported cases require a non-DIT host for direct replay. Three pinned stock DIT tests passed.
+
+### crypto/tls.sliceForAppend (AWAITING_REVIEW)
+
+Extends the slice by reusing capacity or allocating a zero-filled extension, and returns a tail alias. Negative extensions panic.
+
+Models slice contents and the reuse decision. Go checks backing and tail aliases. Signed length overflow and allocation exhaustion are outside scope.
+
+495 deterministic direct profiles on Go 1.27.0 darwin/arm64, exhausting capacities 0–8, lengths through capacity, and extensions −2 through 8. Go also checks zero extension of nil. No seeds.
 
 ### crypto/x509/pkix.oidInAttributeTypeAndValue (AWAITING_REVIEW)
 
@@ -10951,6 +12447,14 @@ Valid starting buffer positions. Models the error class and absolute offset. Mes
 
 Same-package Go overlay on darwin/arm64 and compiled Lean. 2,570 cases cross every buffered byte and the empty suffix with ten reader profiles, using an explicit starting position distinct from prevEnd and a nonzero base offset.
 
+### encoding/json/jsontext.decoderState.consumeArray (AWAITING_REVIEW)
+
+Scans a buffered literal array through its closing bracket, reports missing delimiters at the offending byte, and attaches the element index to element errors. Rejects an array at the nesting limit.
+
+Covers Boolean and null elements, buffered input and the opening-bracket precondition. Other value kinds, reader refills, value flags, invalid caller positions and exact error wording are outside scope.
+
+60007 cases, including 7 directed and 60000 generated from seeds 17, 2718, and 65537. Direct pinned Go in-package overlay against compiled Lean.
+
 ### encoding/json/jsontext.decoderState.consumeLiteral (AWAITING_REVIEW)
 
 Retries after fetching a truncated prefix, then returns the matched-byte position with success, mismatch, EOF or a reader error.
@@ -10967,6 +12471,14 @@ Valid buffer positions and scripted reader input. Delegates numeric syntax to th
 
 Same-package Go overlay on darwin/arm64 and compiled Lean. 5,558 cases cross integer, fraction, exponent and terminator fixtures with every initial buffer split and both terminal reader outcomes. The reader delivers one byte at a time.
 
+### encoding/json/jsontext.decoderState.consumeObject (AWAITING_REVIEW)
+
+Scans buffered objects, detects duplicate decoded names unless permitted, and reports member pointer suffixes for duplicate names, missing colons and bad literal values.
+
+Comparison covers strict UTF-8 names and Boolean/null member values, coarse diagnostic categories and positions. Reader refills, value flags, nested values, and exact error wording are outside scope.
+
+60008 cases, including 8 directed and 60000 generated from seeds 17, 2718, and 65537. Direct pinned Go in-package overlay against compiled Lean.
+
 ### encoding/json/jsontext.decoderState.consumeString (AWAITING_REVIEW)
 
 Resumes JSON string scanning after incomplete input and preserves the scan position and flags when fetching ends with an error.
@@ -10974,6 +12486,14 @@ Resumes JSON string scanning after incomplete input and preserves the scan posit
 Models valid buffer positions and scripted byte chunks. Delegates string syntax to the existing resumable byte scanner. Compares error classes and flags. Allocation and error text are outside scope.
 
 Same-package Go overlay on darwin/arm64 and compiled Lean. 10,920 cases at every buffered split with one-byte reads, both UTF-8 modes and both terminal outcomes. Covers all single bytes in raw and escape positions plus Unicode, surrogate and truncation fixtures.
+
+### encoding/json/jsontext.decoderState.consumeValue (AWAITING_REVIEW)
+
+Scans literals across reader refills, preserving the absolute matched position after compaction and distinguishing a terminal reader error from EOF. Dispatches buffered simple strings and literal arrays to their scanners.
+
+Covers a buffered first byte, literal refills, buffered simple strings and flat Boolean/null arrays. Other value kinds, string and array refills, flags, and exact diagnostics are outside scope.
+
+22550 cases covering all one-byte mutations after each literal's first byte and all valid split positions, plus directed nonliteral cases. Direct pinned Go in-package overlay against compiled Lean.
 
 ### encoding/json/jsontext.decoderState.consumeWhitespace (AWAITING_REVIEW)
 
@@ -11142,6 +12662,14 @@ Formats an array prefix with optional indentation and comma spacing. Returns par
 Models nonnegative depths and uses a supplied element formatter. The differential check exercises scalar elements and empty arrays. Nested element formatting and full diagnostic payloads are outside this check.
 
 Same-package Go overlay on darwin/arm64 and compiled Lean. 40 boundary cases, including panic and depth limits, and 20,000 generated cases each at seeds 17, 2718 and 65537.
+
+### encoding/json/jsontext.encoderState.reformatObject (AWAITING_REVIEW)
+
+Reformats object members according to indentation and separator options, reports consumed bytes, and returns partial formatted bytes on duplicate names, missing colons and bad values.
+
+Covers simple and escaped names, literal values, and default UTF-8/escaping policies. Nested objects, alternate indentation strings, pointer suffixes and exact error text are outside scope.
+
+496 exhaustive profiles across four option flags and a finite set of empty, truncated, depth-limit and two-member object shapes. Direct pinned Go in-package overlay against compiled Lean.
 
 ### encoding/json/jsontext.encoderState.reformatValue (AWAITING_REVIEW)
 
@@ -11326,6 +12854,22 @@ Returns the exact stored error interface without invoking its Error method. A ni
 Models arbitrary string bytes, nil receiver and error interfaces, typed nil, and callback panic. Error identity is opaque; Go compares pointer and incomparable slice-backed identities.
 
 Pinned direct Go declarations through a same-package overlay, compiled Lean, and byte, identity, and callback oracles. 60,600 inputs including 600 boundaries and 20,000 per seed 17, 2718, and 65537.
+
+### encoding/json/jsontext.mustReorderObjects (AWAITING_REVIEW)
+
+Reorders object members by decoded UTF-16 names and then raw member bytes, while preserving the original leading whitespace and comma-prefix placement.
+
+Models local member ordering with scanner-provided spans, projected scratch storage and immutable output bytes. Go comparison covers two-member objects at root and inside arrays, and checks a second in-place pass. Arbitrary recursive shapes, invalid UTF-8 conversion and pooled buffers are outside scope.
+
+2560 exhaustive combinations of five key pairs, four whitespace choices at each member, four values per member and two container contexts. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/jsontext.mustReorderObjectsFromDecoder (AWAITING_REVIEW)
+
+Reorders a buffered object's members and advances to the end of one value. Scratch length grows only when a reordered body exceeds the previous length.
+
+The object model receives completed member spans. Go comparison covers root and single-array contexts and reads a following value. Arbitrary recursive shapes, scratch contents, aliasing and malformed input are outside scope.
+
+24 exhaustive combinations of four object-order profiles, three starting scratch lengths and two container contexts. Direct pinned Go in-package overlay against compiled Lean.
 
 ### encoding/json/jsontext.numError.Error (AWAITING_REVIEW)
 
@@ -12171,6 +13715,14 @@ Pinned darwin/arm64 same-package Go overlay invokes all ten declarations directl
 
 [Review history](../coverage/packages/encoding/json/v2/appendPaddedBase10.md)
 
+### encoding/json/v2.appendTimeUnix (AWAITING_REVIEW)
+
+Appends the exact scaled Unix timestamp with a trimmed decimal fraction, preserving the existing prefix across the seconds, intermediate, and padded large-seconds branches.
+
+Covers normalized nanoseconds, signed int64 seconds, and the four caller scales. Allocation and backing-array aliasing are outside scope.
+
+60220 cases: 220 directed combinations and 60000 generated cases, 20000 per seed (17, 2718, 65537). Direct pinned Go in-package overlay and compiled Lean against an exact rational specification.
+
 ### encoding/json/v2.assertCastableTo (AWAITING_REVIEW)
 
 Allows interface targets and unnamed pointer targets in both modes and permits other non-pointer targets for marshaling.
@@ -12241,6 +13793,22 @@ Pinned darwin/arm64 same-package Go overlay invokes all ten declarations directl
 
 [Review history](../coverage/packages/encoding/json/v2/consumeSign.md)
 
+### encoding/json/v2.consumeTagOption (AWAITING_REVIEW)
+
+Consumes Unicode identifier options or allowed single-quoted options and returns the decoded bytes and consumed byte count. Invalid options fall back to the prefix before the first comma.
+
+Compares error categories without exact diagnostic wording. The generator covers identifier and quote shapes with directed escape and malformed cases. Full struct-tag parsing is outside scope.
+
+60014 cases, including 14 directed and 60000 generated cases, 20000 per seed (17, 2718, 65537). Direct pinned Go in-package overlay and compiled Lean.
+
+### encoding/json/v2.durationArshaler.appendMarshal (AWAITING_REVIEW)
+
+Appends the units, ISO 8601, or selected decimal representation while preserving the original byte prefix. The pinned Go method returns nil error for supported bases.
+
+Covers the six documented bases. Reuses the existing duration formatters. Allocation, backing-array aliasing, and manually constructed bases outside the documented set are outside the comparison. The directed negative microsecond case guards a draft-model discrepancy where U+00B5 was emitted as one byte instead of UTF-8 C2 B5.
+
+60270 cases including 270 directed combinations and 60000 generated cases, 20000 per seed (17, 2718, 65537). Direct Go 1.27.0 in-package overlay and compiled Lean.
+
 ### encoding/json/v2.durationArshaler.initFormat (AWAITING_REVIEW)
 
 Recognizes exactly six format names and sets their respective bases. Rejected names return false and preserve the base.
@@ -12256,6 +13824,14 @@ Returns false exactly for the units and ISO 8601 bases (0 and 8601).
 Models the uint64 base field. Format initialization and duration serialization are outside scope.
 
 Direct same-package Go overlay on darwin/arm64 and compiled Lean against an exclusion-set oracle. Ten boundaries and 20,000 uint64 samples each from seeds 17, 2718 and 65537.
+
+### encoding/json/v2.durationArshaler.unmarshal (AWAITING_REVIEW)
+
+Selects the parser for the configured duration representation and stores the returned duration while reporting the returned error. The tested malformed input overwrites the prior duration with zero.
+
+Models dispatch and assignment with parser results as inputs. The comparison executes the units and decimal parser models and supplies ISO parser results from the generated fixtures. Error details, parser grammars outside generated canonical strings and the malformed sentinel, and undocumented bases are outside scope.
+
+60066 cases across all six documented bases, including 66 directed cases and 60000 generated cases, 20000 per seed (17, 2718, 65537). Direct pinned Go in-package overlay and compiled Lean.
 
 ### encoding/json/v2.foldName (AWAITING_REVIEW)
 
@@ -12415,6 +13991,110 @@ Pinned darwin/arm64 same-package Go overlay invokes all five declarations direct
 
 [Review history](../coverage/packages/encoding/json/v2/len64.md)
 
+### encoding/json/v2.lookupArshaler (AWAITING_REVIEW)
+
+Returns an existing cache entry directly. On a miss, builds an arshaler by injecting methods and then time handling into the default, and returns the entry selected by LoadOrStore.
+
+Models one type at a time with supplied constructor stages and concurrent winner. Checks pointer identity, marshal behavior, function availability and nonDefault for three types. Unmarshal behavior, full reflect type dispatch and scheduling guarantees are outside scope. Starting lookups together does not guarantee simultaneous cache misses.
+
+Nine deterministic profiles from three types with cold, prepopulated and eight-goroutine cache access. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.makeArrayArshaler (AWAITING_REVIEW)
+
+In fixed-array decoding, clears missing positions, skips excess elements, and reports length mismatches unless the any-length option is set. Modern element errors stop decoding immediately, while legacy mode continues and may report a length error instead.
+
+Models the decoder with successful token reads and skips and supplied semantic element outcomes. Go comparison checks fixed-length integer array mutations and selected errors. Encoding, tag validation, failed reads or skips, nested values, and custom callbacks are outside scope.
+
+72 deterministic profiles across nine inputs and eight option masks for a [2]int initially containing 7 and 8. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.makeBoolArshaler (AWAITING_REVIEW)
+
+Boolean callbacks check tag precedence, apply legacy stringification only when enabled, and clear or preserve the destination on null according to the merge option.
+
+Models normalized tokens, encoder bytes before the stream newline, and coarse diagnostic classes. Exact offsets, token scanning, writer failures, and non-bool types are outside scope.
+
+576 exhaustive combinations of five Boolean flags, two initial values, and nine input tokens or values. Direct pinned Go in-package overlay runs both returned callbacks against compiled Lean.
+
+### encoding/json/v2.makeBytesArshaler (AWAITING_REVIEW)
+
+In base64 decoding, fixed arrays copy or zero-fill before reporting a length mismatch. A strict newline error can leave decoded bytes in reused backing storage.
+
+Supplies underlying base64 decoder results and backing reuse. Compares [2]byte and []byte values, nilness, and selected error classes. Encoding, alternate formats, named byte types, other array lengths, and reader failures are outside the tested domain.
+
+128 deterministic cases crossing eight inputs, two destination kinds and eight option masks. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.makeDefaultArshaler (AWAITING_REVIEW)
+
+Selects the default arshaler family by reflection kind, adds byte handling to arrays and slices with uint8 elements, and uses the invalid arshaler for unsupported kinds.
+
+Models constructor dispatch only. The Go comparison exercises representative root marshal behavior and checks that both functions are present. Unmarshal behavior, additional options, recursive values and general per-family encoding are outside scope.
+
+30 deterministic profiles covering every valid reflect.Kind plus byte and named-byte slices and arrays. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.makeFloatArshaler (AWAITING_REVIEW)
+
+Applies float formatting and nonfinite policy, commits a normal numeric conversion even on range error, and preserves the destination on legacy quoted range errors.
+
+Supplies number parsing, formatted decimal spelling, JSON number validation and outer tokens. Compares root token bytes, destination values and error classes. Object names, writer and reader failures, general rounding and NaN payload identity are outside scope.
+
+2640 exhaustive profiles in a finite domain of two widths, three formats, eight option masks, five initial values and eleven tokens. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.makeIntArshaler (AWAITING_REVIEW)
+
+Encodes signed integers as compact decimal tokens or quoted decimals, applies width-specific range checks, and accepts quoted null and Go decimal syntax only in legacy string mode. Errors preserve the destination.
+
+Models compact root tokens for fixed-width signed integers, with outer validation and unquoting supplied. Tests boundary inputs and selected error classes. Object names, writer and reader failures, malformed outer tokens, and general integer inputs are outside the tested domain.
+
+2304 exhaustive profiles in a finite domain of four integer widths, 32 option masks and 18 width-dependent input forms. Initial value -7. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.makeInterfaceArshaler (AWAITING_REVIEW)
+
+In any decoding, modern mode reuses the dynamic type and stores the delegated result even on error. Legacy merge discards scalar and typed-nil dynamic values, and null clears the pointee of a nonnil pointer-to-pointer.
+
+Models successful token reads and supplied delegated codec results for the tested any destinations. Encoding, nonempty interface types, tag validation, failed reads, and broader custom decoder behavior are outside scope.
+
+31 deterministic cases from five initial states, three inputs and two merge modes, plus a custom decoder mutation followed by an error. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.makeInvalidArshaler (AWAITING_REVIEW)
+
+Marshaling unsupported types fails before writing. Modern unmarshal reports a semantic error without consuming the value. Legacy unmarshal consumes a valid value, permits null, and propagates a read error.
+
+Models dispatch using read observations supplied by the existing root decoder model in the comparison. Go also checks destination preservation and semantic error fields. Rendered diagnostics, nested positions and other token kinds are outside scope.
+
+24 combinations of three unsupported types, two semantic modes, and four inputs. Direct pinned Go in-package overlay runs both returned callbacks against compiled Lean.
+
+### encoding/json/v2.makeMapArshaler (AWAITING_REVIEW)
+
+In map decoding, duplicate checks use decoded key identity and distinguish existing destination entries from repeated input keys. Value errors commit the decoded slot, with legacy merge starting that slot at zero.
+
+Supplies key and value decoding outcomes with successful token reads and skips. Compares map[int]int contents, nilness and selected errors. Encoding, custom or incomparable keys, nested values, tag validation and reader failures are outside the tested domain.
+
+128 deterministic cases crossing eight root inputs, two initial map states and eight option masks. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.makeMethodArshaler (AWAITING_REVIEW)
+
+Installs marshal method wrappers in precedence order for value kinds. Legacy forced-address calls skip pointer-only methods. Streaming unsupported results fall back only if the encoder token position is unchanged.
+
+Supplies method-set and callback observations in root value contexts. Tests JSON and text wrapper precedence, constructor identity, streaming mutation and non-singular errors. Unmarshal, map names, error wrapping, and bytes emitted on failure are outside the tested domain.
+
+80 deterministic cases crossing five types, four streaming outcomes, two legacy settings and two addressability settings. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.makePointerArshaler (AWAITING_REVIEW)
+
+Encodes nil as null. Decoding null clears the pointer after a successful token read. Other input reuses an existing pointee or allocates one before delegation, retaining that allocation if the delegate fails.
+
+Models single-level root pointers with supplied token reads and pointee operations. Go checks pointer identity, values and selected errors for *bool. Custom codecs, special options, cycle handling and lazy cache timing are outside scope.
+
+10 deterministic profiles from five inputs and nil or existing pointers. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.makeSliceArshaler (AWAITING_REVIEW)
+
+Slice decoding distinguishes null and empty arrays, clears reused slots unless legacy merge applies, and retains the failing element in the visible slice before stopping in modern mode.
+
+Models successful token reads and supplied element outcomes, including semantic errors. Go checks final []int contents and nilness with reused capacity or growth. Encoding, tag validation, failed reads, backing aliases, capacity size, and custom callbacks are outside scope.
+
+84 deterministic profiles from seven inputs, three initial slice states and four option masks. Direct pinned Go in-package overlay against compiled Lean.
+
 ### encoding/json/v2.makeString (AWAITING_REVIEW)
 
 Converts bytes to the same string and uses the hash-selected intern slot when a cache exists and the length is within two through 256 bytes.
@@ -12425,6 +14105,46 @@ Pinned darwin/arm64 same-package Go overlay invokes both declarations directly a
 
 [Review history](../coverage/packages/encoding/json/v2/makeString.md)
 
+### encoding/json/v2.makeStringArshaler (AWAITING_REVIEW)
+
+Applies string-tag validation before format validation, performs a second quote or unquote in legacy string mode, and preserves or clears the destination on null according to the merge flag.
+
+Uses normalized outer tokens and models compact output with default escaping via the existing quote and unquote operations. Tests valid UTF-8 string inputs and selected error classes. Invalid UTF-8, malformed outer token reads, decoder state, writer failures and caching are outside scope.
+
+320 deterministic profiles across 32 option masks, two initial strings and five input tokens. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.makeStructArshaler (AWAITING_REVIEW)
+
+In struct encoding, applies zero-value and legacy or JSON-based emptiness rules. An omitted field does not reserve its name against an embedded fallback member.
+
+Supplies flattened fields, zero predicates, encoded JSON tokens and ordered fallback members. Compares compact output, including custom string values and partial output on exact-name collisions. Unmarshal, folded name collisions, field traversal, format flags and I/O failures are outside the tested domain.
+
+96 deterministic profiles crossing two struct values, eight option masks, three custom codec settings and two fallback states. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.makeStructFields (AWAITING_REVIEW)
+
+Selects dominant fields by depth and explicit JSON name, numbers the survivors in breadth-first order, and emits them in depth-first order. Embedded fallback selection requires a unique shallowest candidate.
+
+Supplies breadth-first reflection candidates and fallback paths. Compares field names, IDs, paths and selected fallback presence. Go fixtures also check exact-name indexing and conflict errors. Recursive traversal, folded lookup, validation details, and method or zero hooks are outside the model.
+
+Seven deterministic reflect.Type layouts covering tagged, shallow and ambiguous fields, plus shallow and ambiguous fallback fields. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.makeTimeArshaler (AWAITING_REVIEW)
+
+Installs time-specific wrappers only for the exact time and duration types. An explicit duration format overrides the legacy nanosecond fallback, and a duration without either choice returns a default-format error.
+
+Models constructor routing with supplied format classifications. Checks root output, destination value, original arshaler identity and selected errors. General calendar and duration parsing, string-tag handling, writer failures and legacy wrapping of errors are outside the tested domain.
+
+90 deterministic cases crossing three types, five format profiles, three decode inputs and both merge settings. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.makeUintArshaler (AWAITING_REVIEW)
+
+Encodes unsigned integers as decimal tokens or quoted decimals, applies width-specific range checks, rejects negative zero, and accepts quoted null and leading zeros in legacy string mode. Decode errors preserve the destination.
+
+Models compact root tokens for fixed-width unsigned integers with outer validation and unquoting supplied. Tests boundary inputs and selected error classes. Object names, writer and reader failures, malformed outer tokens, and general integer inputs are outside the tested domain.
+
+2304 exhaustive profiles in a finite domain of four integer widths, 32 option masks and 18 width-dependent input forms. Initial value 7. Direct pinned Go in-package overlay against compiled Lean.
+
 ### encoding/json/v2.mapKeyWithUniqueRepresentation (AWAITING_REVIEW)
 
 Selects boolean and integer key kinds, plus string keys when invalid UTF-8 is rejected, as having unique JSON representation.
@@ -12434,6 +14154,46 @@ The input is the pinned reflect.Kind discriminant and option flag. Native tests 
 Pinned darwin/arm64 same-package Go overlay invokes both declarations directly and compares compiled Lean on 256 boundaries and 60,000 samples at seeds 17, 2718 and 65537.
 
 [Review history](../coverage/packages/encoding/json/v2/mapKeyWithUniqueRepresentation.md)
+
+### encoding/json/v2.marshalArrayAny (AWAITING_REVIEW)
+
+The nil-as-null option distinguishes nil from allocated empty slices. A failing element that emits no bytes leaves the preceding compact array prefix buffered and prevents the trailing elements and closing bracket from being emitted.
+
+Supplies compact element encodings and zero-write element errors. Checks root output or buffered prefix. Whitespace, cycles, nested arrays, write failures and partially writing callbacks are outside scope.
+
+16 deterministic profiles from four input slices, both nil-as-null settings and custom marshaler availability. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.marshalEmbeddedFallbackAll (AWAITING_REVIEW)
+
+Emits raw fallback members in input order and deterministic map members in lexical order. The duplicate callback rejects a name before it is written, while a malformed raw value can leave its name in the output buffer.
+
+Supplies raw token parsing and member encoding, starting after one explicit member. Compares compact output bytes and selected errors. Nested field traversal, UTF-8 recovery, custom marshalers, I/O failures and nondeterministic map order are outside scope.
+
+20 deterministic cases across ten raw or map fixtures and both duplicate callback settings. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.marshalEncode (AWAITING_REVIEW)
+
+Marshals nil inputs directly as null, uses an addressable copy for a non-pointer scalar, and preserves mutations to a caller pointer even on callback error. A declining callback falls back to default marshaling.
+
+Covers integer scalars and pointers, supplied callback outcomes and root output. Namespace invalidation, nested values, writer failures and mutations inside shared references are outside scope.
+
+48 exhaustive profiles across four input shapes, four callback modes and three initial values. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.marshalObjectAny (AWAITING_REVIEW)
+
+In compact deterministic mode, sorts members lexically, distinguishes nil and allocated empty maps when nil-as-null is set, and stops after the name of a member whose value fails before writing.
+
+Supplies quoted names and element encodings or zero-write errors. Checks compact root output and buffered prefixes. Go map traversal without deterministic mode, UTF-8 policy, cycles, nested containers, whitespace, writer failures and partially writing callbacks are outside scope.
+
+10 deterministic profiles from five maps and both nil-as-null settings. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.marshalValueAny (AWAITING_REVIEW)
+
+Known JSON representation types take specialized paths. Nonfinite floats and other types use reflective encoding, where a matching custom marshaler can override the default.
+
+Models dispatch with supplied token, container and reflective output. Go comparison checks root bytes, callback invocation and nil-container options. Nonempty containers, numeric formatting and writer failures are outside scope.
+
+52 exhaustive profiles across 13 input shapes, custom marshaler availability and nil-container formatting. Direct pinned Go in-package overlay against compiled Lean.
 
 ### encoding/json/v2.marshalersOption.JSONOptions (AWAITING_REVIEW)
 
@@ -12495,6 +14255,94 @@ Pinned darwin/arm64 same-package Go overlay invokes all three declarations direc
 
 [Review history](../coverage/packages/encoding/json/v2/newDuplicateNameError.md)
 
+### encoding/json/v2.newInvalidFormatError (AWAITING_REVIEW)
+
+Quotes the invalid format and constructs a coder-specific semantic error. A legacy decoder skips the next value, replacing the semantic error with the skip error on failure.
+
+Models root diagnostics with supplied coder position, kind, pointer and skip results. The comparison covers semantic fields and committed offsets. Nested pointer construction and exact syntax error text are outside scope.
+
+20 exhaustive combinations of five format strings and four coder scenarios. Direct pinned Go in-package overlay and compiled Lean.
+
+### encoding/json/v2.newMarshalErrorBefore (AWAITING_REVIEW)
+
+Reports the next value position and JSON pointer, including implicit delimiter and indentation bytes, and converts direct EOF without changing wrapped EOF.
+
+Models diagnostic fields using a copied name stack. Direct comparisons cover root and array positions, a bool Go type, and four causes. Object-name copying, rendered message text and very large offsets are outside scope.
+
+64 exhaustive combinations of four positions, two comma-spacing settings, two multiline settings, and four causes. Direct pinned Go in-package overlay and compiled Lean.
+
+### encoding/json/v2.newMarshalers (AWAITING_REVIEW)
+
+Combines marshaler descriptors in order, ORs fromAny across nonnil inputs, and returns nil when no descriptors remain.
+
+Models callback identities and the fromAny flag. The comparison also checks the Go descriptor type and maySkip metadata. Cache allocation and storage aliasing are outside scope.
+
+216 exhaustive three-input profiles, using a direct pinned Go in-package overlay against the shared compiled Lean model.
+
+### encoding/json/v2.newSemanticErrorWithPosition (AWAITING_REVIEW)
+
+Fills missing diagnostic fields from coder position, preserves populated fields and existing semantic error identity, and converts direct EOF while preserving wrapped EOF.
+
+Models candidate position using coder observations and a copied name stack. Direct comparisons cover an array encoder and three array decoder positions, including a peek after a read. Other nesting transitions and rendered error messages remain outside scope.
+
+16 exhaustive combinations of four coder scenarios and four error inputs. Direct pinned Go in-package overlay and compiled Lean.
+
+### encoding/json/v2.newTypedArshalers (AWAITING_REVIEW)
+
+Drops nil inputs, concatenates descriptors in input order, ORs fromAny even for empty nonnil inputs, and returns nil when no descriptors remain.
+
+Models descriptor identities and the fromAny flag. The comparison also checks Go descriptor type and maySkip metadata. Cache allocation and storage aliasing are outside scope.
+
+216 exhaustive three-input profiles, each executed for encoder and decoder instantiations with a direct pinned Go in-package overlay and compiled Lean.
+
+### encoding/json/v2.newUnmarshalErrorAfter (AWAITING_REVIEW)
+
+Reports the previous value's kind and pointer. The modern offset points to its start. The legacy offset points past a scalar or just past the opening delimiter of a container.
+
+Models diagnostic construction given the previous raw bytes and copied name stack. Direct comparisons cover complete values at root or in an array. Object-member pointer construction and individual token reads are outside scope.
+
+96 exhaustive combinations of two decoder positions, two whitespace prefixes, six values, two legacy settings and two EOF causes. Direct pinned Go in-package overlay and compiled Lean.
+
+### encoding/json/v2.newUnmarshalErrorAfterWithSkipping (AWAITING_REVIEW)
+
+Modern mode preserves the decoder position. Legacy mode preserves the semantic diagnostic after a successful remainder skip, or returns the skip error and retains progress on failure.
+
+Models dispatch with supplied diagnostic and remainder operation. The comparison uses a compiled token scan for the tested Boolean, null and array grammar and checks diagnostic fields, offsets and follow-up reads. Other JSON kinds and exact skip error messages remain outside scope.
+
+10 cases covering five decoder traces under both legacy settings. Direct pinned Go in-package overlay and compiled Lean.
+
+### encoding/json/v2.newUnmarshalErrorAfterWithValue (AWAITING_REVIEW)
+
+Copies the original bytes of strings and numbers into the diagnostic, omits other kinds, and preserves the previous-value diagnostic fields.
+
+Lean models retained bytes as immutable lists. The Go comparison checks for non-aliasing and verifies the copy after another decoder read. Object-member pointers and individual token reads are outside scope.
+
+96 exhaustive combinations of two decoder positions, two whitespace prefixes, six values, two legacy settings and two EOF causes. Direct pinned Go in-package overlay and compiled Lean.
+
+### encoding/json/v2.newUnmarshalErrorBefore (AWAITING_REVIEW)
+
+Reports the next value offset and JSON pointer, records the peeked kind under legacy semantics, and converts direct EOF while preserving wrapped EOF. The next value remains readable.
+
+Models diagnostic fields from the unread suffix after peeking and a copied name stack. Direct comparisons cover root and array positions with valid upcoming tokens. Object-name copying, reader errors during peeking and rendered messages are outside scope.
+
+144 exhaustive combinations of three decoder positions, two whitespace prefixes, three next kinds, two legacy settings and four causes. Direct pinned Go in-package overlay and compiled Lean.
+
+### encoding/json/v2.newUnmarshalErrorBeforeWithSkipping (AWAITING_REVIEW)
+
+Modern mode leaves the next value unread. Legacy mode skips it and preserves the original semantic diagnostic on success, or returns the skip error on failure.
+
+Models dispatch and state propagation with a supplied skip operation. Direct comparisons cover root and array input, successful literal and nested-array skips, and one malformed literal. Other malformed input and exact skip error messages remain outside scope.
+
+32 exhaustive combinations of two decoder positions, two whitespace prefixes, four input shapes and two legacy settings. Direct pinned Go in-package overlay and compiled Lean.
+
+### encoding/json/v2.newUnmarshalers (AWAITING_REVIEW)
+
+Combines unmarshaler descriptors in order, ORs fromAny across nonnil inputs, and returns nil when no descriptors remain.
+
+Models callback identities and the fromAny flag. The comparison also checks the Go descriptor type and maySkip metadata. Cache allocation and storage aliasing are outside scope.
+
+216 exhaustive three-input profiles, using a direct pinned Go in-package overlay against the shared compiled Lean model.
+
 ### encoding/json/v2.parseDec2 (AWAITING_REVIEW)
 
 Returns zero for fewer than two bytes and evaluates the first two bytes with pinned byte-width arithmetic.
@@ -12504,6 +14352,30 @@ The contract assumes decimal digits for meaningful numeric results. The native f
 Pinned darwin/arm64 same-package Go overlay invokes all ten declarations directly and compares compiled Lean on 2,200 boundaries and 60,000 samples at seeds 17, 2718 and 65537.
 
 [Review history](../coverage/packages/encoding/json/v2/parseDec2.md)
+
+### encoding/json/v2.parseDurationBase10 (AWAITING_REVIEW)
+
+Decodes exact decimal durations and distinguishes syntax from range failures, returning zero on failure. Negative zero is a range error.
+
+Covers the four caller scales, generated canonical input, and directed malformed or overflowing values. Error message text is outside scope.
+
+60064 cases including 64 directed and 60000 generated cases, 20000 per seed (17, 2718, 65537). Direct pinned Go in-package overlay and compiled Lean.
+
+### encoding/json/v2.parseDurationISO8601 (AWAITING_REVIEW)
+
+Parses ordered date and time components, applies fraction rounding or truncation by unit, and distinguishes syntax, overflow, and inaccurate nominal date units while preserving the nominal duration.
+
+Compares duration values and diagnostic classes. Random samples cover accurate hour, minute and fractional-second components, with selected nominal and fractional hour-minute boundaries. General binary64 rounding and exact diagnostic wording are outside the proved properties.
+
+60025 cases: 25 boundary cases and 20000 samples each from seeds 17, 2718 and 65537. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.parseFieldOptions (AWAITING_REVIEW)
+
+Recognizes explicit field omission and diagnoses JSON tags on nonembedded unexported fields. Models named fields, option flags, casing, format, and selected tag validation.
+
+Supplies the reflection tag lookup result. Compares option metadata and error presence for an ASCII fixture domain. Unicode normalization, invalid UTF-8 recovery, and exact diagnostics are outside scope.
+
+80 deterministic cases crossing 20 tag fixtures with the four export and anonymity profiles. Direct pinned Go in-package overlay against compiled Lean.
 
 ### encoding/json/v2.parseFracBase10 (AWAITING_REVIEW)
 
@@ -12524,6 +14396,14 @@ Powers of ten through 10^19 and arbitrary byte strings.
 Pinned darwin/arm64 same-package Go overlay invokes all ten declarations directly and compares compiled Lean on 2,200 boundaries and 60,000 samples at seeds 17, 2718 and 65537.
 
 [Review history](../coverage/packages/encoding/json/v2/parsePaddedBase10.md)
+
+### encoding/json/v2.parseTimeUnix (AWAITING_REVIEW)
+
+Parses scaled decimal Unix timestamps, normalizes negative fractional times, truncates subnanosecond precision and distinguishes syntax from range errors, including negative values that truncate to zero.
+
+Models seconds and normalized nanoseconds with signed 64-bit wrapping, for power-of-ten scales through 10^9. Go checks scales 1, 10^3, 10^6 and 10^9, UTC and error classes. Exact diagnostic wording and other scales are outside the tested domain.
+
+60148 cases: 148 boundaries and 20000 samples each from seeds 17, 2718 and 65537. Direct pinned Go in-package overlay against compiled Lean and an exact big-integer expectation.
 
 ### encoding/json/v2.putStrings (AWAITING_REVIEW)
 
@@ -12565,6 +14445,30 @@ Pinned darwin/arm64 same-package Go overlay invokes all five declarations direct
 
 [Review history](../coverage/packages/encoding/json/v2/structField.matchFoldedName.md)
 
+### encoding/json/v2.structFields.lookupByFoldedName (AWAITING_REVIEW)
+
+Looks up the folded name, ignoring dashes and underscores and honoring Unicode simple fold. Retains bucket order and distinguishes a nonnil empty bucket from nil.
+
+Models preconstructed maps with unique keys. Tests include nil maps, long names, invalid UTF-8, and selected Unicode fold classes. Map construction and downstream field selection are outside scope.
+
+60024 cases, including 24 directed cases and 60000 generated from seeds 17, 2718, and 65537. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.structFields.reindex (AWAITING_REVIEW)
+
+Moves the first path index to index0 for each flattened field and the optional fallback, using a nil slice when no tail remains.
+
+Models nonempty field paths. The Go comparison additionally checks field IDs, name-index references and aliasing of nonempty tails. Empty input paths and overlapping field objects are outside scope.
+
+150 exhaustive combinations of two flattened path profiles and an optional fallback, with lengths one through four. Direct pinned Go in-package overlay and compiled Lean.
+
+### encoding/json/v2.timeArshaler.appendMarshal (AWAITING_REVIEW)
+
+Dispatches RFC, custom and Unix formatting. RFC year-width and zone-hour errors return the formatted suffix without the original prefix, while successful formatting preserves it.
+
+Supplies calendar and custom layout formatting, and reuses the Unix number model. Tests selected initialized RFC, custom and Unix profiles and exact returned bytes. General calendar formatting, unsupported layout states, and numeric boundaries beyond the dispatch fixture are outside this check.
+
+44 deterministic profiles across six calendar fixtures, three textual layouts, four Unix scales and two prefixes. Direct pinned Go in-package overlay against compiled Lean.
+
 ### encoding/json/v2.timeArshaler.hasCustomFormat (AWAITING_REVIEW)
 
 Returns true exactly when the full uint64 base equals the maximum unsigned native word.
@@ -12573,6 +14477,14 @@ Models only the base sentinel test. The theorem covers arbitrary native widths a
 
 Direct same-package overlay on darwin/arm64 and compiled Lean against a native-word sentinel oracle. Nine boundaries and 20,000 uint64 samples each at seeds 17, 2718 and 65537.
 
+### encoding/json/v2.timeArshaler.initFormat (AWAITING_REVIEW)
+
+Selects built-in layouts and Unix scales, preserves the prior layout for numeric formats, and distinguishes rejected identifiers from literal custom layouts. Empty input preserves both fields, while an unknown identifier sets the custom base before rejection.
+
+Covers valid UTF-8 input and models the platform-dependent custom marker as an input. Invalid UTF-8 and interpretation of the resulting layout by time parsing or formatting are outside scope.
+
+60066 cases including all recognized names, empty and custom layouts, and 60000 generated identifier or punctuation cases, 20000 per seed (17, 2718, 65537). Direct pinned Go in-package overlay and compiled Lean.
+
 ### encoding/json/v2.timeArshaler.isNumeric (AWAITING_REVIEW)
 
 Returns true exactly when the native int bits of the uint64 base are nonzero with the sign bit clear.
@@ -12580,6 +14492,14 @@ Returns true exactly when the native int bits of the uint64 base are nonzero wit
 The driver projects the base to the native word width before passing it to Lean. The model proves the signed test for arbitrary word widths. Native Go replay is darwin/arm64.
 
 Direct same-package overlay and compiled Lean against a sign-bit oracle. Nine boundaries and 20,000 uint64 samples each from seeds 17, 2718 and 65537.
+
+### encoding/json/v2.timeArshaler.unmarshal (AWAITING_REVIEW)
+
+Dispatches RFC 3339, custom layout and Unix decoding. Strict RFC checks run after storing the parsed time, while loose mode accepts that result without those checks.
+
+Supplies calendar parser outcomes and reuses the Unix number model. Compares normalized seconds, nanoseconds, zero time and selected diagnostic classes. General calendar parsing, timezone identity and full diagnostic fields are outside scope.
+
+26 deterministic cases across strict and loose RFC, custom calendar and four Unix scales. Direct pinned Go in-package overlay against compiled Lean.
 
 ### encoding/json/v2.toUnexpectedEOF (AWAITING_REVIEW)
 
@@ -12590,6 +14510,14 @@ Errors have comparable dynamic types in the fixture. The Go bridge verifies erro
 Pinned darwin/arm64 same-package Go overlay invokes all five declarations directly and compares compiled Lean on 180 boundaries and 60,000 samples at seeds 17, 2718 and 65537.
 
 [Review history](../coverage/packages/encoding/json/v2/toUnexpectedEOF.md)
+
+### encoding/json/v2.typedArshalers.lookup (AWAITING_REVIEW)
+
+Selects applicable callbacks in registration order and skips wrapped unsupported results. A positive cache entry retains the initial fallback, while a nil table or cached miss uses the current fallback.
+
+Models one reflection type and sequential cache use, with supplied callback results. Direct comparison uses an exact bool match or string mismatch, tests callback trace and error identity, and does not exercise pointer or interface matching, concurrent cache races, or callback encoder mutations.
+
+217 deterministic profiles, including all 216 three-callback combinations and a nil table, with two lookups each. Direct pinned Go in-package overlay against compiled Lean.
 
 ### encoding/json/v2.uintSet.has (AWAITING_REVIEW)
 
@@ -12630,6 +14558,46 @@ Native unsigned indices and arbitrary scalar word bits.
 Pinned darwin/arm64 same-package Go overlay invokes all four declarations directly and compares compiled Lean on 3,456 boundaries and 60,000 samples at seeds 17, 2718 and 65537.
 
 [Review history](../coverage/packages/encoding/json/v2/uintSet64.set.md)
+
+### encoding/json/v2.unmarshalArrayAny (AWAITING_REVIEW)
+
+Appends each decoded element before checking its error. Modern mode stops on the first error. Legacy mode continues after semantic errors and retains the first one unless a fatal error intervenes.
+
+Supplies token reads, element results and error classification. Checks nil and partial slices, selected diagnostics and first range-error pointer. Wrong-kind panics, reader failures during closing, nested arrays and decoder state are outside scope.
+
+12 deterministic profiles from six root inputs under both error modes. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.unmarshalDecode (AWAITING_REVIEW)
+
+Rejects invalid destinations before decoding. Legacy final-value validation rejects trailing input before mutation, while modern final-value checking occurs after decoding. Final EOF becomes unexpected EOF.
+
+Models dispatch using supplied lookahead, decoder and EOF-check results. Covers typed nil and integer pointers, custom dispatch, committed offsets and selected diagnostic classes. Nested inputs, namespace invalidation and other callback outcomes are outside scope.
+
+64 exhaustive profiles across four inputs, destination validity, legacy mode, final-value mode and custom decoder availability. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.unmarshalEmbeddedFallbackNext (AWAITING_REVIEW)
+
+Appends the quoted name before reading a raw fallback value, leaving a partial object on read failure. Map fallback uses the unquoted name and stores the delegated value even on error.
+
+Supplies raw token reads and map element results. Compares raw bytes, allocated raw pointers, named string map keys and selected errors. Nested field traversal, general token parsing, custom decoders and I/O failures are outside scope.
+
+21 deterministic cases crossing six raw states with two value inputs and three map states with three value inputs. Direct pinned Go in-package overlay against compiled Lean.
+
+### encoding/json/v2.unmarshalObjectAny (AWAITING_REVIEW)
+
+Rejects duplicate decoded names before replacing their values. Modern mode stops after storing the first failing value, while legacy mode continues after semantic errors and retains the most recent one.
+
+Supplies token reads, decoded names, value decoding and error classification. Checks nil and partial maps, duplicate names and selected error classes and pointers. Namespace state, invalid UTF-8 policy, wrong-kind panics, reader failures and nested containers are outside scope.
+
+16 deterministic profiles from eight root inputs under both error modes. Direct pinned Go in-package overlay against compiled Lean, with decoder-level duplicate checking disabled to exercise the declaration’s own duplicate check.
+
+### encoding/json/v2.unmarshalValueAny (AWAITING_REVIEW)
+
+Dispatches JSON by value kind. Raw-number mode preserves the numeric spelling and bypasses float conversion. Float mode returns the converted value even on range errors.
+
+Supplies container results, token reads, string unquoting and numeric conversion. Checks root result types, values and selected error classes. Nonempty containers, cache behavior, decoder state and detailed diagnostics are outside scope.
+
+24 deterministic profiles across 12 root inputs and both raw-number settings. Direct pinned Go in-package overlay against compiled Lean.
 
 ### encoding/json/v2.unmarshalersOption.JSONOptions (AWAITING_REVIEW)
 

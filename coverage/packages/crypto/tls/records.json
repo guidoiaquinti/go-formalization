@@ -1,0 +1,18 @@
+{
+  "sliceForAppend": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Tls/SliceForAppend.lean",
+    "model_symbol": "GoLean.Crypto.Tls.sliceForAppend",
+    "claim": "Extends the slice by reusing capacity or allocating a zero-filled extension, and returns a tail alias. Negative extensions panic.",
+    "limits": "Models slice contents and the reuse decision. Go checks backing and tail aliases. Signed length overflow and allocation exhaustion are outside scope.",
+    "configurations": "495 deterministic direct profiles on Go 1.27.0 darwin/arm64, exhausting capacities 0–8, lengths through capacity, and extensions −2 through 8. Go also checks zero extension of nil. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Tls.sliceForAppend_negative",
+      "GoLean.Crypto.Tls.sliceForAppend_allocates"
+    ],
+    "check": "difftest/crypto/cipher/slice-for-append/check.go",
+    "review_sources": [
+      "difftest/crypto/cipher/slice-for-append/testdata/tls_append_test.go"
+    ]
+  }
+}

@@ -1,0 +1,481 @@
+{
+  "CMAC.MAC": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/CMACMAC.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.cmacMAC",
+    "claim": "Computes the CMAC tag by chaining AES over message blocks, mixing the first subkey into a complete final block or the second subkey into an incomplete final block padded with 0x80 and zeros.",
+    "limits": "Models initialized nonnil receivers. Lean supplies AES through a lookup keyed by the oracle encryption inputs. The oracle uses public crypto/aes, which can share the implementation backend. Theorems cover the empty and one-full-block cases. FIPS indicator effects, nil receivers and a universal multiblock equivalence proof are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,195 cases including every message length from 0 through 64 with a zero key at all three AES key sizes, and 17,000 random key and message pairs per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.cmacMAC_empty",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.cmacMAC_complete"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/cmac-mac/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/cmac-mac/testdata/mac_test.go"
+    ]
+  },
+  "CMAC.deriveSubkeys": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/DeriveSubkeys.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.deriveSubkeys",
+    "claim": "Encrypts the original first subkey, doubles the resulting block with CMAC reduction to obtain the first subkey, and doubles it again to obtain the second.",
+    "limits": "Lean parameterizes AES encryption. The oracle uses public crypto/aes for that step, which can share the Go backend, and independent big-integer arithmetic for CMAC doubling. Lean proves the second-subkey relationship and a reduction example. The comparison uses initialized AES blocks and nonnil receivers.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,003 cases including zero keys and first subkeys at all three key sizes and 17,000 random key and previous-first-subkey pairs per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.deriveSubkeys_second",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.deriveSubkeys_reduction"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/derive-subkeys/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/derive-subkeys/testdata/subkeys_test.go"
+    ]
+  },
+  "CounterKDF.DeriveKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/DeriveKey.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.deriveKey",
+    "claim": "Constructs two complete CMAC blocks with counters 1 and 2, the given label and 12-byte context. Concatenates the resulting tags in counter order.",
+    "limits": "Models initialized nonnil receivers. The theorem covers message layout and tag order. The comparison instantiates the CMAC model with AES input-output pairs from public crypto/aes, which can share the implementation backend. FIPS indicator effects and nil receiver behavior are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,768 cases including all byte labels at each AES key size with zero keys and contexts and 17,000 random key, label and context triples per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.deriveKey_order"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/derive-key/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/derive-key/testdata/derive_key_test.go"
+    ]
+  },
+  "GCM.NonceSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/NonceSize.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmNonceSize",
+    "claim": "Returns the stored nonce size for a nonnil receiver and panics on a nil receiver.",
+    "limits": "Models field access and nil panic without runtime panic text. Go exercises synthetic receiver states with a distinct tag size.",
+    "configurations": "51,008 direct Go 1.27.0 darwin/arm64 comparisons against compiled Lean, including a nil receiver, seven boundary profiles, and 17,000 inputs per seed 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmNonceSize_stored",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmNonceSize_nil"
+    ],
+    "check": "difftest/crypto/cipher/gcm-fallback-nonce-size/check.go",
+    "review_sources": [
+      "difftest/crypto/cipher/gcm-fallback-nonce-size/testdata/internal_nonce_size_test.go"
+    ]
+  },
+  "GCM.Overhead": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/NonceSize.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmOverhead",
+    "claim": "Returns the stored tag size for a nonnil receiver and panics on a nil receiver.",
+    "limits": "Models field access and nil panic without runtime panic text. Go exercises synthetic receiver states with a distinct nonce size.",
+    "configurations": "51,008 direct Go 1.27.0 darwin/arm64 comparisons against compiled Lean, including a nil receiver, seven boundary profiles, and 17,000 inputs per seed 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmOverhead_stored",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmOverhead_nil"
+    ],
+    "check": "difftest/crypto/cipher/gcm-fallback-nonce-size/check.go",
+    "review_sources": [
+      "difftest/crypto/cipher/gcm-fallback-nonce-size/testdata/internal_nonce_size_test.go"
+    ]
+  },
+  "GCMWithCounterNonce.NonceSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/CounterNonceSize.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.counterNonceSize",
+    "claim": "Returns 12 bytes for every receiver, including nil, without consulting the embedded GCM or counter state.",
+    "limits": "The theorem covers any receiver value. The comparison exercises six representative receiver profiles. Nonce enforcement and cryptographic operations are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. Nil, zero-value, populated synthetic receiver with a different embedded nonce size, and NewGCMForSSH receivers initialized with 16-, 24-, and 32-byte AES keys. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.counterNonceSize_bytes"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/counter-nonce-size/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/counter-nonce-size/testdata/size_test.go"
+    ]
+  },
+  "GCMWithCounterNonce.Overhead": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/CounterNonceSize.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.counterNonceOverhead",
+    "claim": "Returns the fixed 16-byte tag overhead for every receiver, including nil, without consulting the embedded GCM or counter state.",
+    "limits": "The theorem covers any receiver value. The comparison exercises six representative receiver profiles. Nonce enforcement and cryptographic operations are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. Nil, zero-value, populated synthetic receiver with a 12-byte embedded tag size, and NewGCMForSSH receivers initialized with 16-, 24-, and 32-byte AES keys. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.counterNonceOverhead_bytes"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/counter-nonce-size/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/counter-nonce-size/testdata/size_test.go"
+    ]
+  },
+  "GCMWithXORCounterNonce.NonceSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/CounterNonceSize.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.xorCounterNonceSize",
+    "claim": "Returns 12 bytes for every receiver, including nil, without consulting the embedded GCM or counter state.",
+    "limits": "The theorem covers any receiver value. The comparison exercises six representative receiver profiles. Nonce enforcement and cryptographic operations are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. Nil, zero-value, populated synthetic receiver with a different embedded nonce size, and NewGCMForQUIC receivers initialized with 16-, 24-, and 32-byte AES keys. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.xorCounterNonceSize_bytes"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/counter-nonce-size/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/counter-nonce-size/testdata/size_test.go"
+    ]
+  },
+  "GCMWithXORCounterNonce.Overhead": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/CounterNonceSize.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.xorCounterNonceOverhead",
+    "claim": "Returns the fixed 16-byte tag overhead for every receiver, including nil, without consulting the embedded GCM or counter state.",
+    "limits": "The theorem covers any receiver value. The comparison exercises six representative receiver profiles. Nonce enforcement and cryptographic operations are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. Nil, zero-value, populated synthetic receiver with a 12-byte embedded tag size, and NewGCMForQUIC receivers initialized with 16-, 24-, and 32-byte AES keys. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.xorCounterNonceOverhead_bytes"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/counter-nonce-size/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/counter-nonce-size/testdata/size_test.go"
+    ]
+  },
+  "GCMWithXORCounterNonce.SetNoncePrefixAndMask": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/SetNoncePrefixAndMask.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.setNoncePrefixAndMask",
+    "claim": "Rejects incorrect nonce length before receiver access. A valid nonce panics on a nil receiver, returns an error on an already-ready receiver, or decodes the big-endian prefix and mask and marks the receiver ready without changing the counter.",
+    "limits": "Lean represents errors and panic by outcome labels. Go checks the exact error text, nil panic category, and full receiver state including unchanged fields. Seal and subsequent nonce enforcement are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,075 cases including lengths 0 through 24 for nil, ready, and unready receivers and 17,000 random valid nonces per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.setNoncePrefixAndMask_length",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.setNoncePrefixAndMask_nil",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.setNoncePrefixAndMask_ready",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.setNoncePrefixAndMask_update"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/set-nonce-prefix-and-mask/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/set-nonce-prefix-and-mask/testdata/set_nonce_test.go"
+    ]
+  },
+  "GHASH": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/Ghash.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.ghashPublic",
+    "claim": "Returns the 16-byte GHASH in fresh storage and records the operation as non-approved in the FIPS service indicator.",
+    "limits": "Models nonnil keys. Lean proves the fresh-output GHASH projection and the resulting false indicator. Go checks slice length and capacity, independent backing storage and the service indicator after an approved operation. Nil-key panics remain outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,004 cases including four fixed profiles and 17,000 random profiles per seed (17, 2718, 65537). Uses zero to three input slices of length 0 through 32.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.ghashPublic_result"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/ghash/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/ghash/testdata/ghash_test.go",
+      "difftest/internal/gcmref/ghash.go"
+    ]
+  },
+  "New": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/NewGCM.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMPublic",
+    "claim": "Supplies a fresh destination to newGCM and returns its result, preserving constructor validation and the copied AES block and sizes.",
+    "limits": "Lean projects the returned state and errors. The Go comparison checks distinct pointers and independent state on repeated successful calls. Platform-specific initGCM state, malformed AES blocks and stack or heap placement are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,432 fixture rows including 432 boundary rows and 17,000 random profiles per seed (17, 2718, 65537). Uses nil and initialized blocks of all three AES key sizes.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMPublic_freshDestination"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/new-gcm/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/new-gcm/testdata/new_gcm_test.go"
+    ]
+  },
+  "NewCMAC": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/DeriveSubkeys.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newCMAC",
+    "claim": "Copies the AES block into fresh CMAC state and derives two subkeys from encryption of the all-zero block. A nil block panics.",
+    "limits": "Lean projects the copied block and parameterizes AES encryption. Go checks pointer freshness and the nil panic. The oracle uses public crypto/aes, which can share the implementation backend, and independent big-integer arithmetic for CMAC doubling.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,004 cases including nil, one zero key per AES key size, and 17,000 random keys per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newCMAC_nil",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newCMAC_initialized"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/derive-subkeys/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/derive-subkeys/testdata/subkeys_test.go"
+    ]
+  },
+  "NewCounterKDF": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/DeriveSubkeys.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newCounterKDF",
+    "claim": "Returns fresh CounterKDF state holding the CMAC value initialized with the supplied AES block. A nil block panics.",
+    "limits": "Lean proves the embedded state projection and parameterizes AES encryption. Go checks pointer freshness and the nil panic. The oracle uses public crypto/aes and independent big-integer arithmetic for CMAC doubling. Derived key output is outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,004 cases including nil, one zero key per AES key size, and 17,000 random keys per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newCounterKDF_mac"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/derive-subkeys/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/derive-subkeys/testdata/subkeys_test.go"
+    ]
+  },
+  "NewGCMForHPKE": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/NewGCMForSSH.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForHPKE",
+    "claim": "Constructs HPKE GCM with a copied AES block, a 12-byte nonce, a 16-byte tag, and an unset ready flag with zero prefix, mask and counter. A nil block panics.",
+    "limits": "Models the initialized wrapper fields and the nil panic category. The AES block is opaque to Lean and compared as a concrete value in Go. Platform-specific authentication tables and later counter enforcement are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,007 cases including nil, all-zero and all-ones keys at each AES key size, and 17,000 random keys per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForHPKE_nil",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForHPKE_initialized"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/new-gcm-for-ssh/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/new-gcm-for-ssh/testdata/ssh_test.go"
+    ]
+  },
+  "NewGCMForQUIC": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/NewGCMForQUIC.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForQUIC",
+    "claim": "A nil AES block panics before IV validation. An initialized block and a bad IV length return an error. A 12-byte IV initializes the big-endian prefix and XOR mask, with zero counter and a copied AES block.",
+    "limits": "Models validation and wrapper fields. The AES block is opaque to Lean and compared as a concrete value in Go. Platform-specific authentication tables and later counter enforcement are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,100 cases including IV lengths 0 through 24 for nil and all three AES key sizes and 17,000 random key and IV pairs per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForQUIC_nil",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForQUIC_length",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForQUIC_initialized"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/new-gcm-for-quic/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/new-gcm-for-quic/testdata/quic_test.go"
+    ]
+  },
+  "NewGCMForSSH": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/NewGCMForSSH.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForSSH",
+    "claim": "Constructs SSH GCM with a copied AES block, a 12-byte nonce, a 16-byte tag, and zero initial counter and prefix state. A nil block panics.",
+    "limits": "Models the initialized wrapper fields and the nil panic category. The AES block is opaque to Lean and compared as a concrete value in Go. Platform-specific authentication tables and later counter enforcement are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,007 cases including nil, all-zero and all-ones keys at each AES key size, and 17,000 random keys per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForSSH_nil",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForSSH_initialized"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/new-gcm-for-ssh/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/new-gcm-for-ssh/testdata/ssh_test.go"
+    ]
+  },
+  "NewGCMForTLS12": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/NewGCMForSSH.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForTLS12",
+    "claim": "Constructs TLS 1.2 GCM with a copied AES block, a 12-byte nonce, a 16-byte tag, and an established zero counter origin. Leaves the nonce prefix uninitialized. A nil block panics.",
+    "limits": "Models the initialized wrapper fields and the nil panic category. The AES block is opaque to Lean and compared as a concrete value in Go. Platform-specific authentication tables and later counter enforcement are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,007 cases including nil, all-zero and all-ones keys at each AES key size, and 17,000 random keys per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForTLS12_nil",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForTLS12_initialized"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/new-gcm-for-ssh/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/new-gcm-for-ssh/testdata/ssh_test.go"
+    ]
+  },
+  "NewGCMForTLS13": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/NewGCMForSSH.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForTLS13",
+    "claim": "Constructs TLS 1.3 GCM with a copied AES block, a 12-byte nonce, a 16-byte tag, and an unset ready flag with zero prefix, mask and counter. A nil block panics.",
+    "limits": "Models the initialized wrapper fields and the nil panic category. The AES block is opaque to Lean and compared as a concrete value in Go. Platform-specific authentication tables and later counter enforcement are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,007 cases including nil, all-zero and all-ones keys at each AES key size, and 17,000 random keys per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForTLS13_nil",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMForTLS13_initialized"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/new-gcm-for-ssh/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/new-gcm-for-ssh/testdata/ssh_test.go"
+    ]
+  },
+  "NewGCMWithCounterNonce": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/NewGCMForSSH.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMWithCounterNonce",
+    "claim": "Constructs counter-nonce GCM with a copied AES block, a 12-byte nonce, a 16-byte tag, and unset prefix and counter-origin flags with zero numeric fields. A nil block panics.",
+    "limits": "Models the initialized wrapper fields and the nil panic category. The AES block is opaque to Lean and compared as a concrete value in Go. Platform-specific authentication tables and later counter enforcement are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,007 cases including nil, all-zero and all-ones keys at each AES key size, and 17,000 random keys per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMWithCounterNonce_nil",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMWithCounterNonce_initialized"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/new-gcm-for-ssh/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/new-gcm-for-ssh/testdata/ssh_test.go"
+    ]
+  },
+  "NewGCMWithXORCounterNonce": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/NewGCMForSSH.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMWithXORCounterNonce",
+    "claim": "Constructs XOR-counter GCM with a copied AES block, a 12-byte nonce, a 16-byte tag, and an unset ready flag with zero prefix, mask and counter. A nil block panics.",
+    "limits": "Models the initialized wrapper fields and the nil panic category. The AES block is opaque to Lean and compared as a concrete value in Go. Platform-specific authentication tables and later counter enforcement are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,007 cases including nil, all-zero and all-ones keys at each AES key size, and 17,000 random keys per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMWithXORCounterNonce_nil",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCMWithXORCounterNonce_initialized"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/new-gcm-for-ssh/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/new-gcm-for-ssh/testdata/ssh_test.go"
+    ]
+  },
+  "checkGenericIsExpected": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/CheckGenericIsExpected.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.checkGenericIsExpected",
+    "claim": "Returns normally with generic GCM selected and panics with the documented internal message if accelerated GCM is enabled.",
+    "limits": "Models the enabled flag, with no-op builds represented by false. CPU feature detection and cryptographic operations are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. Both Boolean outcomes tested through generic and Armv8.0 selections. The driver also tests every registered implementation available on other hosts. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.checkGenericIsExpected_generic",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.checkGenericIsExpected_accelerated"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/check-generic-is-expected/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/check-generic-is-expected/testdata/guard_test.go"
+    ]
+  },
+  "deriveCounterGeneric": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/DeriveCounterGeneric.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.deriveCounterGeneric",
+    "claim": "Produces the nonce followed by the big-endian word one for 12-byte nonces. Otherwise produces GHASH of the padded nonce blocks followed by the block encoding the nonce bit length.",
+    "limits": "Assumes a zeroed counter and nonnil hash key and counter pointers. Models GHASH through bit-serial field multiplication. Equivalence to Go’s delegated Karatsuba arithmetic is tested and remains unproved. Theorems cover the standard-sized and empty nonce cases.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,033 cases including every length from 0 to 32 at zero key and nonce and 17,000 random key and nonce pairs per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.deriveCounterGeneric_standard",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.deriveCounterGeneric_empty"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/derive-counter-generic/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/derive-counter-generic/testdata/counter_test.go"
+    ]
+  },
+  "gcmAuthGeneric": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/GcmAuthGeneric.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmAuthGeneric",
+    "claim": "Hashes AAD, ciphertext and their ordered big-endian bit lengths, then XORs the result with the tag mask. Writes the first 16 output bytes only. A shorter destination panics without a write.",
+    "limits": "Models the generic path with nonnil key and mask and a disjoint destination. Theorems cover short output and suffix preservation. The bit-serial oracle tests tag values. Hardware guard and invalid overlap or nil behavior are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64 with the generic GCM implementation selected via crypto/internal/impl. 51,064 cases including 64 boundary combinations and 17,000 random profiles per seed (17, 2718, 65537). Random AAD and ciphertext lengths 0–32 and output lengths 16–18.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmAuthGeneric_short",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmAuthGeneric_suffix"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/gcm-auth-generic/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/gcm-auth-generic/testdata/auth_test.go",
+      "difftest/internal/gcmref/ghash.go"
+    ]
+  },
+  "gcmInc32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/Inc32.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmInc32",
+    "claim": "Increments the final four bytes as a big-endian uint32, preserving the first twelve bytes even on wraparound.",
+    "limits": "Models a nonnil 16-byte counter block. Nil pointer panic is outside scope.",
+    "configurations": "51,000 direct comparisons on Go 1.27.0 darwin/arm64, with 17,000 inputs per seed 17, 2718 and 65537, including six carry and wrap boundaries per seed. The shared driver exercises both Go packages.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.gcmInc32_wrap"
+    ],
+    "check": "difftest/crypto/cipher/gcm-inc32/check.go",
+    "review_sources": [
+      "difftest/crypto/cipher/gcm-inc32/testdata/internal_inc32_test.go"
+    ]
+  },
+  "ghash": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/Ghash.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.ghash",
+    "claim": "Replaces the destination with the GHASH of the input slices, padding each partial slice independently. If the destination aliases the key, clearing it makes the effective key zero.",
+    "limits": "Models nonnil pointers and inputs disjoint from the destination. The source-shaped model follows Go’s Karatsuba multiplication and field reduction. Theorems cover no inputs and an empty leading slice. General equivalence to the bit-serial oracle is sampled.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,004 cases including four fixed profiles and 17,000 random profiles per seed (17, 2718, 65537). Uses zero to three input slices of length 0 through 32 and both disjoint and aliased key pointers.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.ghash_noInputs",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.ghash_emptyInput"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/ghash/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/ghash/testdata/ghash_test.go",
+      "difftest/internal/gcmref/ghash.go"
+    ]
+  },
+  "ghashMul": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/GhashMul.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.ghashMul",
+    "claim": "Computes the 64-bit carry-less product of two 32-bit words.",
+    "limits": "Models four masked lanes and their circulant multiplication. Lean proves the zero-operand identities and the high-bit example. General equivalence to carry-less multiplication is sampled against a shift-and-XOR oracle. Timing and GHASH field reduction are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 52,027 cases including all 1,024 ordered single-bit operand pairs, three zero or all-ones boundary pairs, and 17,000 random pairs per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.ghashMul_zero",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.ghashMul_highBit"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/ghash-mul/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/ghash-mul/testdata/mul_test.go"
+    ]
+  },
+  "newGCM": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/NewGCM.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCM",
+    "claim": "Validates tag size before nonce size. With valid sizes and nonnil pointers, writes a copy of the AES block and the requested sizes into the supplied destination and returns it. Nil destination or cipher panics after size validation.",
+    "limits": "Models validation and the copied block and sizes. The concrete block is opaque to Lean. The Go comparison checks pointer identity, exact validation errors and state preservation on failure. Platform-specific initGCM state and its behavior with structurally invalid AES blocks are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 51,432 cases, including 432 boundary combinations and 17,000 random profiles per seed (17, 2718, 65537). Uses initialized AES blocks with each of the three supported key sizes, as well as nil block and destination profiles.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCM_tag_first",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCM_valid",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.newGCM_invalidNonce"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/new-gcm/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/new-gcm/testdata/new_gcm_test.go"
+    ]
+  },
+  "shiftLeft": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/ShiftLeft.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.shiftLeft",
+    "claim": "On a nonnil block pointer, shifts the big-endian 128-bit block left by one in place and returns the original most significant bit.",
+    "limits": "Theorems prove length preservation, the returned carry, and a cross-byte example. Universal equivalence of the mutated block to integer shifting remains unproved. Nil pointer panic is outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on Darwin/arm64. 55,097 cases including all byte values at each position with other bytes zero, the all-ones block, and 17,000 random blocks per seed (17, 2718, 65537). Independent big-integer oracle.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.shiftLeft_length",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.shiftLeft_carry",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.shiftLeft_reference"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/shift-left/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/shift-left/testdata/shift_test.go"
+    ]
+  },
+  "sliceForAppend": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/SliceForAppend.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.sliceForAppend",
+    "claim": "Extends the slice by reusing capacity or allocating a zero-filled extension, and returns a tail alias. Negative extensions panic.",
+    "limits": "Models slice contents and the reuse decision. Go checks backing and tail aliases. Signed length overflow and allocation exhaustion are outside scope.",
+    "configurations": "495 deterministic direct profiles on Go 1.27.0 darwin/arm64, exhausting capacities 0–8, lengths through capacity, and extensions −2 through 8. Go also checks zero extension of nil. No seeds.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.sliceForAppend_negative",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.sliceForAppend_allocates"
+    ],
+    "check": "difftest/crypto/cipher/slice-for-append/check.go",
+    "review_sources": [
+      "difftest/crypto/cipher/slice-for-append/testdata/internal_append_test.go"
+    ]
+  }
+}

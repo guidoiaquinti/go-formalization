@@ -26,7 +26,7 @@ func main() {
 		t.Fatal(err)
 	}
 	version := strings.TrimPrefix(runtime.Version(), "go")
-	err := runDifferentials(version, [][]string{{"run", fixture}, {"run", fixture, "fail"}})
+	err := runDifferentials(t.Context(), version, [][]string{{"run", fixture}, {"run", fixture, "fail"}})
 	if err == nil || !strings.Contains(err.Error(), "exit status 1") {
 		t.Fatalf("expected failed driver, got %v", err)
 	}

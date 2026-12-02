@@ -1,0 +1,283 @@
+{
+  "KeySizeError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Des/KeySizeError.lean",
+    "model_symbol": "GoLean.Crypto.Des.keySizeError",
+    "claim": "Returns the DES key-size diagnostic followed by the signed decimal value of the receiver, including native-width extrema.",
+    "limits": "Models the Error method on representable native-width integers. The check samples the signed domain and exercises the method independently of cipher construction.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64. 22 boundary and 51,000 sampled cases with 17,000 per seed (17, 2718, 65537). The 32-bit minimum is checked by Lean and is replayed by the differential driver on 32-bit Go.",
+    "theorems": [
+      "GoLean.Crypto.Des.keySizeError_minInt64",
+      "GoLean.Crypto.Des.keySizeError_minInt32"
+    ],
+    "check": "difftest/crypto/des/key-size-error/check.go"
+  },
+  "NewCipher": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Des/NewCipher.lean",
+    "model_symbol": "GoLean.Crypto.Des.newCipher",
+    "claim": "Checks strict FIPS enforcement before key length, rejects other lengths with KeySizeError, and initializes a DES cipher from an eight-byte key.",
+    "limits": "Models effective enforcement and represents delegated subkey generation by its input key. Go checks the concrete block type and subkeys against direct generation, and the precise restriction error.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay in fips140=off and fips140=only processes. Each mode uses nine boundary profiles and 8,500 inputs per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Des.newCipher_enforcement_first",
+      "GoLean.Crypto.Des.newCipher_accepts_eight",
+      "GoLean.Crypto.Des.newCipher_rejects_other_sizes"
+    ],
+    "check": "difftest/crypto/des/new-cipher/check.go",
+    "review_sources": [
+      "difftest/crypto/des/new-cipher/testdata/new_cipher_test.go"
+    ]
+  },
+  "NewTripleDESCipher": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Des/NewCipher.lean",
+    "model_symbol": "GoLean.Crypto.Des.newTripleDESCipher",
+    "claim": "Checks strict FIPS enforcement before key length, rejects other lengths with KeySizeError, and initializes three DES ciphers from successive eight-byte key segments.",
+    "limits": "Models effective enforcement and represents delegated subkey generation by its three ordered inputs. Go checks the concrete block type and subkeys against direct generation, and the precise restriction error.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay in fips140=off and fips140=only processes. Each mode uses nine boundary profiles and 8,500 inputs per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Des.newTripleDESCipher_enforcement_first",
+      "GoLean.Crypto.Des.newTripleDESCipher_splits",
+      "GoLean.Crypto.Des.newTripleDESCipher_rejects_other_sizes"
+    ],
+    "check": "difftest/crypto/des/new-cipher/check.go",
+    "review_sources": [
+      "difftest/crypto/des/new-cipher/testdata/new_cipher_test.go"
+    ]
+  },
+  "cryptBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Des/CryptBlock.lean",
+    "model_symbol": "GoLean.Crypto.Des.cryptBlock",
+    "claim": "Applies both DES permutations and eight paired Feistel steps, reversing the sixteen round subkeys for decryption.",
+    "limits": "Models valid-length buffers and subkey schedules with an initialized table. Go checks disjoint and in-place buffers, preserved destination suffix, source and keys, and round trips. Short-buffer and short-key panics are outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 128 single-bit boundary profiles and 17,000 random profiles per seed (17, 2718, 65537), split evenly by direction.",
+    "theorems": [
+      "GoLean.Crypto.Des.cryptBlock_decrypt_reverses"
+    ],
+    "check": "difftest/crypto/des/crypt-block/check.go",
+    "review_sources": [
+      "difftest/crypto/des/crypt-block/testdata/block_test.go"
+    ]
+  },
+  "desCipher.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Des/BlockSize.lean",
+    "model_symbol": "GoLean.Crypto.Des.desCipherBlockSize",
+    "claim": "Returns the DES block size of eight bytes for nil and nonnil receivers.",
+    "limits": "The method reads no receiver fields. The model exhausts receiver presence and the Go check exercises nil, zero and initialized receivers.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via an in-package overlay. Three profiles cover both receiver-presence cases.",
+    "theorems": [
+      "GoLean.Crypto.Des.desCipherBlockSize_bytes"
+    ],
+    "check": "difftest/crypto/des/block-size/check.go",
+    "review_sources": [
+      "difftest/crypto/des/block-size/testdata/block_size_test.go"
+    ]
+  },
+  "desCipher.Decrypt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Des/Encrypt.lean",
+    "model_symbol": "GoLean.Crypto.Des.desCipherDecrypt",
+    "claim": "Validates source length, destination length and inexact overlap in order before applying the DES decryption block transform.",
+    "limits": "Models a nonnil receiver, the first source word and a supplied overlap predicate. Go checks disjoint and in-place results, preserved destination suffix and three exact validation panics without buffer mutation.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 51,128 valid fixtures with synthetic schedules, including 128 boundary profiles, plus three validation fixtures. Seeds: 17, 2718, 65537.",
+    "theorems": [
+      "GoLean.Crypto.Des.desCipherDecrypt_shortSource",
+      "GoLean.Crypto.Des.desCipherDecrypt_exactBlock"
+    ],
+    "check": "difftest/crypto/des/crypt-block/check.go",
+    "review_sources": [
+      "difftest/crypto/des/crypt-block/testdata/block_test.go"
+    ]
+  },
+  "desCipher.Encrypt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Des/Encrypt.lean",
+    "model_symbol": "GoLean.Crypto.Des.desCipherEncrypt",
+    "claim": "Validates source length, destination length and inexact overlap in order before applying the DES encryption block transform.",
+    "limits": "Models a nonnil receiver, the first source word and a supplied overlap predicate. Go checks disjoint and in-place results, preserved destination suffix and three exact validation panics without buffer mutation.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 51,128 valid fixtures with synthetic schedules, including 128 boundary profiles, plus three validation fixtures. Seeds: 17, 2718, 65537.",
+    "theorems": [
+      "GoLean.Crypto.Des.desCipherEncrypt_shortSource",
+      "GoLean.Crypto.Des.desCipherEncrypt_exactBlock"
+    ],
+    "check": "difftest/crypto/des/crypt-block/check.go",
+    "review_sources": [
+      "difftest/crypto/des/crypt-block/testdata/block_test.go"
+    ]
+  },
+  "desCipher.generateSubkeys": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Des/GenerateSubkeys.lean",
+    "model_symbol": "GoLean.Crypto.Des.generateSubkeys",
+    "claim": "Overwrites sixteen round subkeys from the first eight key bytes in big-endian order. Short keys panic before overwriting subkeys.",
+    "limits": "Models a nonnil receiver and the subkey words. The one-time Feistel table initialization is outside the model. The Go comparison checks reused receiver state and a table-based reference for all rounds.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 76 boundary profiles and 17,000 random profiles per seed (17, 2718, 65537), with key lengths through 12 bytes.",
+    "theorems": [
+      "GoLean.Crypto.Des.generateSubkeys_short",
+      "GoLean.Crypto.Des.generateSubkeys_first_round"
+    ],
+    "check": "difftest/crypto/des/generate-subkeys/check.go",
+    "review_sources": [
+      "difftest/crypto/des/generate-subkeys/testdata/subkeys_test.go"
+    ]
+  },
+  "feistel": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Des/Feistel.lean",
+    "model_symbol": "GoLean.Crypto.Des.feistel",
+    "claim": "Applies two DES Feistel rounds to the input halves, using the updated left half to compute the second round.",
+    "limits": "Models uint32 halves and uint64 subkeys with an initialized Feistel table supplied by the caller. The comparison checks the model-generated table against Go\u2019s table and also checks Go against direct S-box substitution and permutation.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 66 boundary profiles and 17,000 random profiles per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Des.feistel_zero_table",
+      "GoLean.Crypto.Des.feistel_second_round_uses_updated_left"
+    ],
+    "check": "difftest/crypto/des/feistel/check.go",
+    "review_sources": [
+      "difftest/crypto/des/feistel/testdata/feistel_test.go"
+    ]
+  },
+  "initFeistelBox": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Des/InitFeistelBox.lean",
+    "model_symbol": "GoLean.Crypto.Des.initFeistelBox",
+    "claim": "Overwrites all 512 Feistel lookup entries with S-box values permuted and rotated into the round representation.",
+    "limits": "Models the final table indexed by box and six-bit input. The Go comparison directly calls the initializer on a table filled with sentinel values.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Exhaustive comparison of eight boxes by 64 indices, with no sampling.",
+    "theorems": [
+      "GoLean.Crypto.Des.initFeistelBox_first_entry"
+    ],
+    "check": "difftest/crypto/des/feistel/check.go",
+    "review_sources": [
+      "difftest/crypto/des/feistel/testdata/feistel_test.go"
+    ]
+  },
+  "ksRotate": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Des/KsRotate.lean",
+    "model_symbol": "GoLean.Crypto.Des.ksRotate",
+    "claim": "Returns sixteen successive rotations of the low 28 input bits using the DES key schedule.",
+    "limits": "Models the returned words for all uint32 inputs. The comparison checks each intermediate word against direct rotations by independently listed cumulative offsets.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via an in-package overlay. 36 boundary words, including every single-bit word, and 17,000 random words per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Des.ksRotate_length",
+      "GoLean.Crypto.Des.ksRotate_wrap_and_discard"
+    ],
+    "check": "difftest/crypto/des/ks-rotate/check.go",
+    "review_sources": [
+      "difftest/crypto/des/ks-rotate/testdata/ks_rotate_test.go"
+    ]
+  },
+  "permuteBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Des/PermuteBlock.lean",
+    "model_symbol": "GoLean.Crypto.Des.permuteBlock",
+    "claim": "Places selected bits in reverse table order, with out-of-range source positions and destination shifts contributing zero.",
+    "limits": "Models uint64 output for byte-valued indices and finite permutation lists, including repeated positions and tables longer than 64. The differential uses a left-fold specification and samples tables through length 128.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via an in-package overlay. 589 boundary profiles and 17,000 random profiles per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Des.permuteBlock_empty",
+      "GoLean.Crypto.Des.permuteBlock_repeated_and_out_of_range"
+    ],
+    "check": "difftest/crypto/des/permute-block/check.go",
+    "review_sources": [
+      "difftest/crypto/des/permute-block/testdata/permute_block_test.go"
+    ]
+  },
+  "permuteFinalBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Des/PermuteBlock.lean",
+    "model_symbol": "GoLean.Crypto.Des.permuteFinalBlock",
+    "claim": "Applies the fixed DES final bit permutation using the five initial permutation exchanges in reverse order.",
+    "limits": "Models uint64 output. The comparison checks the Go and Lean bit swaps and the pinned final permutation table against a separately indexed inverse transpose.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via an in-package overlay. 589 boundary profiles include all 64 single-bit words and the reference word. 17,000 random profiles per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Des.permuteFinalBlock_referenceWord"
+    ],
+    "check": "difftest/crypto/des/permute-block/check.go",
+    "review_sources": [
+      "difftest/crypto/des/permute-block/testdata/permute_block_test.go"
+    ]
+  },
+  "permuteInitialBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Des/PermuteBlock.lean",
+    "model_symbol": "GoLean.Crypto.Des.permuteInitialBlock",
+    "claim": "Applies the fixed DES initial bit permutation using five masked XOR steps.",
+    "limits": "Models uint64 output. The comparison checks the Go bit swaps against the pinned permutation table and the Lean bit swaps against an independently indexed byte transpose.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via an in-package overlay. 589 boundary profiles include all 64 single-bit words and the reference word. 17,000 random profiles per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Des.permuteInitialBlock_referenceWord"
+    ],
+    "check": "difftest/crypto/des/permute-block/check.go",
+    "review_sources": [
+      "difftest/crypto/des/permute-block/testdata/permute_block_test.go"
+    ]
+  },
+  "tripleDESCipher.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Des/BlockSize.lean",
+    "model_symbol": "GoLean.Crypto.Des.tripleDESCipherBlockSize",
+    "claim": "Returns the Triple DES block size of eight bytes for nil and nonnil receivers.",
+    "limits": "The method reads none of the three DES cipher states. The model exhausts receiver presence and the Go check exercises nil, zero and initialized receivers.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via an in-package overlay. Three profiles cover both receiver-presence cases.",
+    "theorems": [
+      "GoLean.Crypto.Des.tripleDESCipherBlockSize_bytes"
+    ],
+    "check": "difftest/crypto/des/block-size/check.go",
+    "review_sources": [
+      "difftest/crypto/des/block-size/testdata/block_size_test.go"
+    ]
+  },
+  "tripleDESCipher.Decrypt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Des/TripleEncrypt.lean",
+    "model_symbol": "GoLean.Crypto.Des.tripleDESCipherDecrypt",
+    "claim": "Validates source length, destination length and overlap in order, then applies the third, second and first schedules in reverse, forward and reverse order, with the middle halves swapped.",
+    "limits": "Models a nonnil receiver, the first source word, supplied overlap and initialized round tables. The Go comparison uses synthetic schedules and checks an independent composition of three single-block DES calls, exact panics, and buffer and receiver preservation.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 65 boundary and 51,000 sampled profiles, with 17,000 per seed (17, 2718, 65537), plus three validation cases.",
+    "theorems": [
+      "GoLean.Crypto.Des.tripleDESCipherDecrypt_shortSource",
+      "GoLean.Crypto.Des.tripleDESCipherDecrypt_exactBlock"
+    ],
+    "check": "difftest/crypto/des/triple-encrypt/check.go",
+    "review_sources": [
+      "difftest/crypto/des/triple-encrypt/testdata/triple_encrypt_test.go"
+    ]
+  },
+  "tripleDESCipher.Encrypt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Des/TripleEncrypt.lean",
+    "model_symbol": "GoLean.Crypto.Des.tripleDESCipherEncrypt",
+    "claim": "Validates source length, destination length and overlap in order, then applies forward, reverse and forward round schedules with the middle halves swapped.",
+    "limits": "Models a nonnil receiver, the first source word, supplied overlap and initialized round tables. The Go comparison uses synthetic schedules and checks an independent composition of three single-block DES calls, exact panics, and buffer and receiver preservation.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 65 boundary and 51,000 sampled profiles, with 17,000 per seed (17, 2718, 65537), plus three validation cases.",
+    "theorems": [
+      "GoLean.Crypto.Des.tripleDESCipherEncrypt_shortSource",
+      "GoLean.Crypto.Des.tripleDESCipherEncrypt_exactBlock"
+    ],
+    "check": "difftest/crypto/des/triple-encrypt/check.go",
+    "review_sources": [
+      "difftest/crypto/des/triple-encrypt/testdata/triple_encrypt_test.go"
+    ]
+  },
+  "unpack": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Des/Unpack.lean",
+    "model_symbol": "GoLean.Crypto.Des.unpack",
+    "claim": "Reorders eight overlapping eight-bit extractions at six-bit intervals into byte lanes. Input bits 50 through 63 are ignored.",
+    "limits": "Models the full uint64 input domain, including the two bits above the nominal 48-bit subkey. The comparison samples multi-bit words and exercises every single-bit input.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via an in-package overlay. 68 boundary profiles and 17,000 random words per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Des.unpack_ignores_high_bits",
+      "GoLean.Crypto.Des.unpack_last_group"
+    ],
+    "check": "difftest/crypto/des/unpack/check.go",
+    "review_sources": [
+      "difftest/crypto/des/unpack/testdata/unpack_test.go"
+    ]
+  }
+}

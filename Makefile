@@ -1,4 +1,4 @@
-.PHONY: verify build proof diff contracts coverage coverage-update coverage-check inventory lake-update
+.PHONY: verify verify-preflight build proof diff contracts coverage coverage-update coverage-check inventory lake-update
 
 PINNED_GO = GOWORK=off GOTOOLCHAIN=go$(shell cat .go-version) go
 # Build repository tools for the host even in a cross-compilation shell.
@@ -6,9 +6,11 @@ NATIVE_GO = GOOS= GOARCH= GOENV=off GOEXPERIMENT= GOFLAGS= CGO_ENABLED=0 GO386= 
 COVERAGE = $(NATIVE_GO) run ./scripts/coverage
 TARGET_FLAG = $(if $(TARGET),--target "$(TARGET)")
 
-verify: coverage-check proof $(if $(filter-out math,$(TARGET)),,contracts)
+verify:
+	@$(COVERAGE) verify $(TARGET_FLAG)
+
+verify-preflight: coverage-check proof $(if $(filter-out math,$(TARGET)),,contracts)
 	@$(NATIVE_GO) test ./scripts/coverage
-	@$(COVERAGE) diff $(TARGET_FLAG)
 
 build:
 	cd lean && lake build

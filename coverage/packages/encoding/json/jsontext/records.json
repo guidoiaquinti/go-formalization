@@ -1,4 +1,82 @@
 {
+  "encoderState.reformatObject": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ReformatObject.lean",
+    "model_symbol": "GoLean.Encoding.Json.reformatObject",
+    "claim": "Reformats object members according to indentation and separator options, reports consumed bytes, and returns partial formatted bytes on duplicate names, missing colons and bad values.",
+    "limits": "Covers simple and escaped names, literal values, and default UTF-8/escaping policies. Nested objects, alternate indentation strings, pointer suffixes and exact error text are outside scope.",
+    "configurations": "496 exhaustive profiles across four option flags and a finite set of empty, truncated, depth-limit and two-member object shapes. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.reformatObject_depth",
+      "GoLean.Encoding.Json.reformatObject_empty"
+    ],
+    "check": "difftest/encoding/json/jsontext/reformat-object/check.go",
+    "review_sources": ["difftest/encoding/json/jsontext/reformat-object/testdata/object_test.go"]
+  },
+  "mustReorderObjectsFromDecoder": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ReorderObjectsFromDecoder.lean",
+    "model_symbol": "GoLean.Encoding.Json.reorderObjectsFromDecoder",
+    "claim": "Reorders a buffered object's members and advances to the end of one value. Scratch length grows only when a reordered body exceeds the previous length.",
+    "limits": "The object model receives completed member spans. Go comparison covers root and single-array contexts and reads a following value. Arbitrary recursive shapes, scratch contents, aliasing and malformed input are outside scope.",
+    "configurations": "24 exhaustive combinations of four object-order profiles, three starting scratch lengths and two container contexts. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": ["GoLean.Encoding.Json.reorderObjectsFromDecoder_empty"],
+    "check": "difftest/encoding/json/jsontext/reorder-objects-from-decoder/check.go",
+    "review_sources": ["difftest/encoding/json/jsontext/reorder-objects-from-decoder/testdata/decoder_test.go"]
+  },
+  "mustReorderObjects": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ReorderObjects.lean",
+    "model_symbol": "GoLean.Encoding.Json.reorderObjectMembers",
+    "claim": "Reorders object members by decoded UTF-16 names and then raw member bytes, while preserving the original leading whitespace and comma-prefix placement.",
+    "limits": "Models local member ordering with scanner-provided spans, projected scratch storage and immutable output bytes. Go comparison covers two-member objects at root and inside arrays, and checks a second in-place pass. Arbitrary recursive shapes, invalid UTF-8 conversion and pooled buffers are outside scope.",
+    "configurations": "2560 exhaustive combinations of five key pairs, four whitespace choices at each member, four values per member and two container contexts. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": ["GoLean.Encoding.Json.reorderObjectMembers_swap"],
+    "check": "difftest/encoding/json/jsontext/reorder-objects/check.go",
+    "review_sources": ["difftest/encoding/json/jsontext/reorder-objects/testdata/reorder_test.go"]
+  },
+  "decoderState.consumeObject": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ConsumeObject.lean",
+    "model_symbol": "GoLean.Encoding.Json.consumeObject",
+    "claim": "Scans buffered objects, detects duplicate decoded names unless permitted, and reports member pointer suffixes for duplicate names, missing colons and bad literal values.",
+    "limits": "Comparison covers strict UTF-8 names and Boolean/null member values, coarse diagnostic categories and positions. Reader refills, value flags, nested values, and exact error wording are outside scope.",
+    "configurations": "60008 cases, including 8 directed and 60000 generated from seeds 17, 2718, and 65537. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.consumeObject_maxDepth",
+      "GoLean.Encoding.Json.consumeObject_escapedDuplicate"
+    ],
+    "check": "difftest/encoding/json/jsontext/consume-object/check.go",
+    "review_sources": ["difftest/encoding/json/jsontext/consume-object/testdata/object_test.go"]
+  },
+  "decoderState.consumeValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ConsumeValue.lean",
+    "model_symbol": "GoLean.Encoding.Json.consumeDecoderValue",
+    "claim": "Scans literals across reader refills, preserving the absolute matched position after compaction and distinguishing a terminal reader error from EOF. Dispatches buffered simple strings and literal arrays to their scanners.",
+    "limits": "Covers a buffered first byte, literal refills, buffered simple strings and flat Boolean/null arrays. Other value kinds, string and array refills, flags, and exact diagnostics are outside scope.",
+    "configurations": "22550 cases covering all one-byte mutations after each literal's first byte and all valid split positions, plus directed nonliteral cases. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.consumeDecoderValue_refilledTrue",
+      "GoLean.Encoding.Json.consumeDecoderValue_incompleteTrue"
+    ],
+    "check": "difftest/encoding/json/jsontext/consume-value/check.go",
+    "review_sources": ["difftest/encoding/json/jsontext/consume-value/testdata/value_test.go"]
+  },
+  "decoderState.consumeArray": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Json/ConsumeArray.lean",
+    "model_symbol": "GoLean.Encoding.Json.consumeArray",
+    "claim": "Scans a buffered literal array through its closing bracket, reports missing delimiters at the offending byte, and attaches the element index to element errors. Rejects an array at the nesting limit.",
+    "limits": "Covers Boolean and null elements, buffered input and the opening-bracket precondition. Other value kinds, reader refills, value flags, invalid caller positions and exact error wording are outside scope.",
+    "configurations": "60007 cases, including 7 directed and 60000 generated from seeds 17, 2718, and 65537. Direct pinned Go in-package overlay against compiled Lean.",
+    "theorems": [
+      "GoLean.Encoding.Json.consumeArray_maxDepth",
+      "GoLean.Encoding.Json.consumeArray_trailingComma"
+    ],
+    "check": "difftest/encoding/json/jsontext/consume-array/check.go",
+    "review_sources": ["difftest/encoding/json/jsontext/consume-array/testdata/array_test.go"]
+  },
   "encoderState.WriteValue": {
     "go_version": "1.27.0",
     "model": "lean/GoLean/Encoding/Json/EncoderStateWriteValue.lean",
