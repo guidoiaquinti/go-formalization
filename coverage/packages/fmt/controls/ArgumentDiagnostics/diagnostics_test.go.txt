@@ -1,0 +1,55 @@
+package fmt_test
+
+import (
+	"fmt"
+	"slices"
+	"testing"
+)
+
+var goLeanControlPrefix = []byte{0xff, ':'}
+
+const goLeanControlStart = "\xff:%!界"
+
+func TestGoLeanDiagnosticsControlBadArgNum(t *testing.T) {
+	bad, _ := fmt.GoLeanFmtArgumentDiagnostics(goLeanControlPrefix, '界')
+	if bad != goLeanControlStart+"(BADINDEX)" {
+		t.Errorf("property mismatch: bad argument number = %q", bad)
+	}
+}
+
+func TestGoLeanDiagnosticsControlMissingArg(t *testing.T) {
+	_, missing := fmt.GoLeanFmtArgumentDiagnostics(goLeanControlPrefix, '界')
+	if missing != goLeanControlStart+"(MISSING)" {
+		t.Errorf("property mismatch: missing argument = %q", missing)
+	}
+}
+
+func TestGoLeanDiagnosticsControlUnknownType(t *testing.T) {
+	got := fmt.GoLeanFmtUnknownTypes(goLeanControlPrefix, 2)
+	want := []string{"\xff:<nil>", "\xff:?int?", "\xff:?*int?", "\xff:?interface {}?", "\xff:?map[string]int?", "\xff:?[2]uint8?"}
+	if !slices.Equal(got, want) {
+		t.Errorf("property mismatch: unknown types = %q", got)
+	}
+}
+
+func TestGoLeanDiagnosticsControlBadVerb(t *testing.T) {
+	got, flags := fmt.GoLeanFmtBadVerb(goLeanControlPrefix, '界')
+	want := []string{goLeanControlStart + "(<nil>)", goLeanControlStart + "(int=42)",
+		goLeanControlStart + "(bool=true)", goLeanControlStart + "(fmt.goLeanDiagnosticString=raw)"}
+	if !slices.Equal(got, want) || !slices.Equal(flags, []bool{false, false, false, false}) {
+		t.Errorf("property mismatch: bad verbs = %q, erroring = %v", got, flags)
+	}
+}
+
+func TestGoLeanDiagnosticsControlCatchPanic(t *testing.T) {
+	got := fmt.GoLeanFmtCatchPanic(goLeanControlPrefix, '界', "String")
+	want := []string{
+		"ff3a,false,false,11,7",
+		fmt.Sprintf("%x,false,false,0,0", goLeanControlStart+"(PANIC=String method: boom)"),
+		"ff3a3c6e696c3e,false,true,11,7",
+		"ff3a,true,true,11,7",
+	}
+	if !slices.Equal(got, want) {
+		t.Errorf("property mismatch: recovered panic states = %q", got)
+	}
+}

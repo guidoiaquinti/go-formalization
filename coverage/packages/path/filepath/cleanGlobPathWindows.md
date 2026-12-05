@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `a83e25fe851fe9835d10724c3d24977b4fd8b428515dd8fd52ba06e3cdd75c23`
+## Current revalidation
+
+The model computes retained byte length and cleaned prefix, preserving the root and two-byte volume branches. Windows is modeled locally. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `bd7f8e3a283fde088e155608d54c0b357cd7f5c684753b5b9c4ed26e78b86558`
+
+Previous evidence digest `a83e25fe851fe9835d10724c3d24977b4fd8b428515dd8fd52ba06e3cdd75c23`.
 
 ## Independent revalidation, 2026-11-28
 

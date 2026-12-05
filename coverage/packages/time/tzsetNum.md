@@ -7,7 +7,13 @@ Reviewed author commit `53c6eaf` against pinned Go 1.27.0. The decimal token 018
 Pinned Go and Lean agree on 1,324 fixed and 60,000 sampled inputs at seeds 17, 2718 and 65537. Eleven independent literal fixtures reject twelve incorrect observations across the six declarations. The comparison uses raw bytes and the host integer width. The direct bounds observations track panic occurrence.
 
 Run the [reviewer control](../../../difftest/time/zone-lexical/review/main.go) with `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/time/zone-lexical/review`.
-Evidence SHA-256: `38f462b9117f360337401ad270847f2e723668baebf229141341ca1b41ff1816`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/ZoneLexical.lean) · [Comparison](../../../difftest/time/zone-lexical/check.go)
+
+Evidence SHA-256: `4b1ea5d74ba1c8a60b371a63aebadbb1de89c50d56100d1002f99afb5df75bd6`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `eda40f14a887f4c2043fb7aa15423ee8268b202ef57f5b463128da09472c7fb0`.
 

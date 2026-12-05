@@ -1,0 +1,512 @@
+{
+  "log2": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/ColorTable.lean",
+    "model_symbol": "GoLean.Image.Gif.log2",
+    "claim": "Returns zero below two and otherwise the floor of log2 of the input minus one.",
+    "limits": "Comparison uses RGBA, RGBA64 and nil palette entries, adequately sized destinations and in-range table indices. Model receives returned channels for general color implementations.",
+    "configurations": "110 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), checking output bytes, error and write progress, transparent-entry comparisons and native integers.",
+    "theorems": [
+      "GoLean.Image.Gif.log2_small"
+    ],
+    "check": "difftest/image/gif/color-table/check.go",
+    "review_sources": [
+      "difftest/image/gif/color-table/testdata/color_table_test.go"
+    ]
+  },
+  "encodeColorTable": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/ColorTable.lean",
+    "model_symbol": "GoLean.Image.Gif.encodeColorTable",
+    "claim": "Writes RGB triples with black padding, preserving writes before a nil entry and rejecting invalid table sizes before writing.",
+    "limits": "Comparison uses RGBA, RGBA64 and nil palette entries, adequately sized destinations and in-range table indices. Model receives returned channels for general color implementations.",
+    "configurations": "110 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), checking output bytes, error and write progress, transparent-entry comparisons and native integers.",
+    "theorems": [
+      "GoLean.Image.Gif.encodeColorTable_tooLarge"
+    ],
+    "check": "difftest/image/gif/color-table/check.go",
+    "review_sources": [
+      "difftest/image/gif/color-table/testdata/color_table_test.go"
+    ]
+  },
+  "encoder.colorTablesMatch": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/ColorTable.lean",
+    "model_symbol": "GoLean.Image.Gif.colorTablesMatch",
+    "claim": "Compares the selected color table prefixes, skipping the transparent entry when supplied.",
+    "limits": "Comparison uses RGBA, RGBA64 and nil palette entries, adequately sized destinations and in-range table indices. Model receives returned channels for general color implementations.",
+    "configurations": "110 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), checking output bytes, error and write progress, transparent-entry comparisons and native integers.",
+    "theorems": [
+      "GoLean.Image.Gif.colorTablesMatch_reflexive"
+    ],
+    "check": "difftest/image/gif/color-table/check.go",
+    "review_sources": [
+      "difftest/image/gif/color-table/testdata/color_table_test.go"
+    ]
+  },
+  "blockWriter.setup": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/BlockWriter.lean",
+    "model_symbol": "GoLean.Image.Gif.blockWriterSetup",
+    "claim": "Resets the pending sub-block length.",
+    "limits": "The sink either accepts the entire operation or fails before accepting bytes. Encoder helper entry points are exercised via block writer operations; scratch bytes beyond the pending count are abstracted.",
+    "configurations": "45 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering full blocks, residual blocks, preexisting and injected errors.",
+    "theorems": [
+      "GoLean.Image.Gif.blockWriterSetup_empty"
+    ],
+    "check": "difftest/image/gif/block-writer/check.go",
+    "review_sources": [
+      "difftest/image/gif/block-writer/testdata/block_writer_test.go"
+    ]
+  },
+  "blockWriter.Flush": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/BlockWriter.lean",
+    "model_symbol": "GoLean.Image.Gif.blockWriterFlush",
+    "claim": "Returns the existing encoder error without emitting buffered data.",
+    "limits": "The sink either accepts the entire operation or fails before accepting bytes. Encoder helper entry points are exercised via block writer operations; scratch bytes beyond the pending count are abstracted.",
+    "configurations": "45 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering full blocks, residual blocks, preexisting and injected errors.",
+    "theorems": [
+      "GoLean.Image.Gif.blockWriterFlush_error"
+    ],
+    "check": "difftest/image/gif/block-writer/check.go",
+    "review_sources": [
+      "difftest/image/gif/block-writer/testdata/block_writer_test.go"
+    ]
+  },
+  "blockWriter.WriteByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/BlockWriter.lean",
+    "model_symbol": "GoLean.Image.Gif.blockWriterWriteByte",
+    "claim": "Buffers a byte and writes a length-prefixed sub-block when it reaches 255 bytes.",
+    "limits": "The sink either accepts the entire operation or fails before accepting bytes. Encoder helper entry points are exercised via block writer operations; scratch bytes beyond the pending count are abstracted.",
+    "configurations": "45 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering full blocks, residual blocks, preexisting and injected errors.",
+    "theorems": [
+      "GoLean.Image.Gif.blockWriterWriteByte_sticky"
+    ],
+    "check": "difftest/image/gif/block-writer/check.go",
+    "review_sources": [
+      "difftest/image/gif/block-writer/testdata/block_writer_test.go"
+    ]
+  },
+  "blockWriter.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/BlockWriter.lean",
+    "model_symbol": "GoLean.Image.Gif.blockWriterWrite",
+    "claim": "Writes bytes in order, returning the index of the first write failure or the full length.",
+    "limits": "The sink either accepts the entire operation or fails before accepting bytes. Encoder helper entry points are exercised via block writer operations; scratch bytes beyond the pending count are abstracted.",
+    "configurations": "45 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering full blocks, residual blocks, preexisting and injected errors.",
+    "theorems": [
+      "GoLean.Image.Gif.blockWriterWrite_empty"
+    ],
+    "check": "difftest/image/gif/block-writer/check.go",
+    "review_sources": [
+      "difftest/image/gif/block-writer/testdata/block_writer_test.go"
+    ]
+  },
+  "blockWriter.close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/BlockWriter.lean",
+    "model_symbol": "GoLean.Image.Gif.blockWriterClose",
+    "claim": "Emits the last pending sub-block if any, a zero terminator, and flushes unless a sink error prevents progress.",
+    "limits": "The sink either accepts the entire operation or fails before accepting bytes. Encoder helper entry points are exercised via block writer operations; scratch bytes beyond the pending count are abstracted.",
+    "configurations": "45 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering full blocks, residual blocks, preexisting and injected errors.",
+    "theorems": [
+      "GoLean.Image.Gif.blockWriterClose_sticky"
+    ],
+    "check": "difftest/image/gif/block-writer/check.go",
+    "review_sources": [
+      "difftest/image/gif/block-writer/testdata/block_writer_test.go"
+    ]
+  },
+  "encoder.write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/BlockWriter.lean",
+    "model_symbol": "GoLean.Image.Gif.encoderWrite",
+    "claim": "Forwards a byte slice and stores the first sink error.",
+    "limits": "The sink either accepts the entire operation or fails before accepting bytes. Encoder helper entry points are exercised via block writer operations; scratch bytes beyond the pending count are abstracted.",
+    "configurations": "45 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering full blocks, residual blocks, preexisting and injected errors.",
+    "theorems": [
+      "GoLean.Image.Gif.encoderWrite_sticky"
+    ],
+    "check": "difftest/image/gif/block-writer/check.go",
+    "review_sources": [
+      "difftest/image/gif/block-writer/testdata/block_writer_test.go"
+    ]
+  },
+  "encoder.writeByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/BlockWriter.lean",
+    "model_symbol": "GoLean.Image.Gif.encoderWriteByte",
+    "claim": "Forwards one byte and stores the first sink error.",
+    "limits": "The sink either accepts the entire operation or fails before accepting bytes. Encoder helper entry points are exercised via block writer operations; scratch bytes beyond the pending count are abstracted.",
+    "configurations": "45 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering full blocks, residual blocks, preexisting and injected errors.",
+    "theorems": [
+      "GoLean.Image.Gif.encoderWriteByte_sticky"
+    ],
+    "check": "difftest/image/gif/block-writer/check.go",
+    "review_sources": [
+      "difftest/image/gif/block-writer/testdata/block_writer_test.go"
+    ]
+  },
+  "encoder.flush": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/BlockWriter.lean",
+    "model_symbol": "GoLean.Image.Gif.encoderFlush",
+    "claim": "Flushes the sink unless it has already failed.",
+    "limits": "The sink either accepts the entire operation or fails before accepting bytes. Encoder helper entry points are exercised via block writer operations; scratch bytes beyond the pending count are abstracted.",
+    "configurations": "45 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering full blocks, residual blocks, preexisting and injected errors.",
+    "theorems": [
+      "GoLean.Image.Gif.encoderFlush_sticky"
+    ],
+    "check": "difftest/image/gif/block-writer/check.go",
+    "review_sources": [
+      "difftest/image/gif/block-writer/testdata/block_writer_test.go"
+    ]
+  },
+  "readFull": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/BlockReader.lean",
+    "model_symbol": "GoLean.Image.Gif.readFull",
+    "claim": "Reads the requested prefix or maps exhausted finite input to unexpected EOF.",
+    "limits": "The input is a finite byte source ending at EOF. Other source errors and LZW integration are outside this comparison.",
+    "configurations": "45 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering empty input, truncation, terminators, direct helpers and partial reads.",
+    "theorems": [
+      "GoLean.Image.Gif.readFull_zero"
+    ],
+    "check": "difftest/image/gif/block-reader/check.go",
+    "review_sources": [
+      "difftest/image/gif/block-reader/testdata/block_reader_test.go"
+    ]
+  },
+  "readByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/BlockReader.lean",
+    "model_symbol": "GoLean.Image.Gif.readByte",
+    "claim": "Returns the next byte or translates EOF to unexpected EOF.",
+    "limits": "The input is a finite byte source ending at EOF. Other source errors and LZW integration are outside this comparison.",
+    "configurations": "45 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering empty input, truncation, terminators, direct helpers and partial reads.",
+    "theorems": [
+      "GoLean.Image.Gif.readByte_empty"
+    ],
+    "check": "difftest/image/gif/block-reader/check.go",
+    "review_sources": [
+      "difftest/image/gif/block-reader/testdata/block_reader_test.go"
+    ]
+  },
+  "blockReader.fill": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/BlockReader.lean",
+    "model_symbol": "GoLean.Image.Gif.blockReaderFill",
+    "claim": "Loads one length-prefixed sub-block, recognizes the zero terminator, and retains read errors.",
+    "limits": "The input is a finite byte source ending at EOF. Other source errors and LZW integration are outside this comparison.",
+    "configurations": "45 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering empty input, truncation, terminators, direct helpers and partial reads.",
+    "theorems": [
+      "GoLean.Image.Gif.blockReaderFill_sticky"
+    ],
+    "check": "difftest/image/gif/block-reader/check.go",
+    "review_sources": [
+      "difftest/image/gif/block-reader/testdata/block_reader_test.go"
+    ]
+  },
+  "blockReader.ReadByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/BlockReader.lean",
+    "model_symbol": "GoLean.Image.Gif.blockReaderReadByte",
+    "claim": "Returns one byte from the current sub-block, refilling when exhausted and reporting refill errors.",
+    "limits": "The input is a finite byte source ending at EOF. Other source errors and LZW integration are outside this comparison.",
+    "configurations": "45 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering empty input, truncation, terminators, direct helpers and partial reads.",
+    "theorems": [
+      "GoLean.Image.Gif.blockReaderReadByte_exhausted"
+    ],
+    "check": "difftest/image/gif/block-reader/check.go",
+    "review_sources": [
+      "difftest/image/gif/block-reader/testdata/block_reader_test.go"
+    ]
+  },
+  "blockReader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/BlockReader.lean",
+    "model_symbol": "GoLean.Image.Gif.blockReaderRead",
+    "claim": "Copies at most the remaining bytes of one sub-block and preserves the unused destination suffix.",
+    "limits": "The input is a finite byte source ending at EOF. Other source errors and LZW integration are outside this comparison.",
+    "configurations": "45 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering empty input, truncation, terminators, direct helpers and partial reads.",
+    "theorems": [
+      "GoLean.Image.Gif.blockReaderRead_zero"
+    ],
+    "check": "difftest/image/gif/block-reader/check.go",
+    "review_sources": [
+      "difftest/image/gif/block-reader/testdata/block_reader_test.go"
+    ]
+  },
+  "blockReader.close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/BlockReader.lean",
+    "model_symbol": "GoLean.Image.Gif.blockReaderClose",
+    "claim": "Checks the terminator and allows at most the source-defined trailing sub-block data.",
+    "limits": "The input is a finite byte source ending at EOF. Other source errors and LZW integration are outside this comparison.",
+    "configurations": "45 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering empty input, truncation, terminators, direct helpers and partial reads.",
+    "theorems": [
+      "GoLean.Image.Gif.blockReaderClose_emptyTerminator"
+    ],
+    "check": "difftest/image/gif/block-reader/check.go",
+    "review_sources": [
+      "difftest/image/gif/block-reader/testdata/block_reader_test.go"
+    ]
+  },
+  "decoder.readHeaderAndScreenDescriptor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/Screen.lean",
+    "model_symbol": "GoLean.Image.Gif.readHeaderAndScreenDescriptor",
+    "claim": "Accepts GIF87a and GIF89a, decodes little-endian dimensions, and reads the global table and background index when present.",
+    "limits": "Finite EOF sources. The comparison groups error text by stage and checks image.DecodeConfig registry dispatch. Full frame decoding and non-EOF source errors are outside the comparison.",
+    "configurations": "192 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), including both versions, invalid signatures, all table sizes, and truncation.",
+    "theorems": [
+      "GoLean.Image.Gif.readHeaderAndScreenDescriptor_empty"
+    ],
+    "check": "difftest/image/gif/screen/check.go",
+    "review_sources": [
+      "difftest/image/gif/screen/testdata/screen_test.go"
+    ]
+  },
+  "decoder.readColorTable": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/Screen.lean",
+    "model_symbol": "GoLean.Image.Gif.readColorTable",
+    "claim": "Reads the field-selected number of RGB triples and returns an opaque palette, reporting truncated input.",
+    "limits": "Finite EOF sources. The comparison groups error text by stage and checks image.DecodeConfig registry dispatch. Full frame decoding and non-EOF source errors are outside the comparison.",
+    "configurations": "192 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), including both versions, invalid signatures, all table sizes, and truncation.",
+    "theorems": [
+      "GoLean.Image.Gif.readColorTable_empty"
+    ],
+    "check": "difftest/image/gif/screen/check.go",
+    "review_sources": [
+      "difftest/image/gif/screen/testdata/screen_test.go"
+    ]
+  },
+  "DecodeConfig": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/Screen.lean",
+    "model_symbol": "GoLean.Image.Gif.decodeConfig",
+    "claim": "Returns the screen dimensions and global palette without reading frame data, or a zero configuration on error.",
+    "limits": "Finite EOF sources. The comparison groups error text by stage and checks image.DecodeConfig registry dispatch. Full frame decoding and non-EOF source errors are outside the comparison.",
+    "configurations": "192 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), including both versions, invalid signatures, all table sizes, and truncation.",
+    "theorems": [
+      "GoLean.Image.Gif.decodeConfig_empty"
+    ],
+    "check": "difftest/image/gif/screen/check.go",
+    "review_sources": [
+      "difftest/image/gif/screen/testdata/screen_test.go"
+    ]
+  },
+  "init@reader.go:657": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/Screen.lean",
+    "model_symbol": "GoLean.Image.Gif.registeredGIF",
+    "claim": "Registers the GIF8?a wildcard pattern for image format recognition.",
+    "limits": "Finite EOF sources. The comparison groups error text by stage and checks image.DecodeConfig registry dispatch. Full frame decoding and non-EOF source errors are outside the comparison.",
+    "configurations": "192 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), including both versions, invalid signatures, all table sizes, and truncation.",
+    "theorems": [
+      "GoLean.Image.Gif.registeredGIF_wildcard"
+    ],
+    "check": "difftest/image/gif/screen/check.go",
+    "review_sources": [
+      "difftest/image/gif/screen/testdata/screen_test.go"
+    ]
+  },
+  "decoder.readBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/Extensions.lean",
+    "model_symbol": "GoLean.Image.Gif.decoderReadBlock",
+    "claim": "Consumes a length-prefixed data sub-block, recognizes a zero terminator, and reports truncated input.",
+    "limits": "Finite byte inputs ending at EOF. Errors are compared by stage. Underlying non-EOF errors and frame integration are outside the comparison.",
+    "configurations": "29 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering all extension branches, truncated inputs and metadata changes.",
+    "theorems": [
+      "GoLean.Image.Gif.decoderReadBlock_terminator"
+    ],
+    "check": "difftest/image/gif/extensions/check.go",
+    "review_sources": [
+      "difftest/image/gif/extensions/testdata/extensions_test.go"
+    ]
+  },
+  "decoder.readGraphicControl": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/Extensions.lean",
+    "model_symbol": "GoLean.Image.Gif.readGraphicControl",
+    "claim": "Validates the graphics control size and terminator and updates disposal, delay and transparency fields in source order.",
+    "limits": "Finite byte inputs ending at EOF. Errors are compared by stage. Underlying non-EOF errors and frame integration are outside the comparison.",
+    "configurations": "29 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering all extension branches, truncated inputs and metadata changes.",
+    "theorems": [
+      "GoLean.Image.Gif.readGraphicControl_empty"
+    ],
+    "check": "difftest/image/gif/extensions/check.go",
+    "review_sources": [
+      "difftest/image/gif/extensions/testdata/extensions_test.go"
+    ]
+  },
+  "decoder.readExtension": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/Extensions.lean",
+    "model_symbol": "GoLean.Image.Gif.readExtension",
+    "claim": "Dispatches extension labels, skips data sub-blocks and extracts a Netscape loop count when present.",
+    "limits": "Finite byte inputs ending at EOF. Errors are compared by stage. Underlying non-EOF errors and frame integration are outside the comparison.",
+    "configurations": "29 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering all extension branches, truncated inputs and metadata changes.",
+    "theorems": [
+      "GoLean.Image.Gif.readExtension_empty"
+    ],
+    "check": "difftest/image/gif/extensions/check.go",
+    "review_sources": [
+      "difftest/image/gif/extensions/testdata/extensions_test.go"
+    ]
+  },
+  "decoder.newImageFromDescriptor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/FrameLayout.lean",
+    "model_symbol": "GoLean.Image.Gif.newImageFromDescriptor",
+    "claim": "Reads the frame rectangle and image fields and rejects frames whose maximum coordinates exceed the logical screen, including empty frames outside it.",
+    "limits": "Finite sources ending at EOF and contiguous pixel buffers. Lean compares bounds and allocated length rather than mutable image storage; Go additionally checks stride and zero initialization.",
+    "configurations": "13 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), including empty, out-of-bounds and truncated descriptors and incomplete interlace passes.",
+    "theorems": [
+      "GoLean.Image.Gif.newImageFromDescriptor_empty"
+    ],
+    "check": "difftest/image/gif/frame-layout/check.go",
+    "review_sources": [
+      "difftest/image/gif/frame-layout/testdata/frame_layout_test.go"
+    ]
+  },
+  "uninterlace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/FrameLayout.lean",
+    "model_symbol": "GoLean.Image.Gif.uninterlace",
+    "claim": "Reorders contiguous rows from the four GIF interlace passes into normal row order.",
+    "limits": "Finite sources ending at EOF and contiguous pixel buffers. Lean compares bounds and allocated length rather than mutable image storage; Go additionally checks stride and zero initialization.",
+    "configurations": "13 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), including empty, out-of-bounds and truncated descriptors and incomplete interlace passes.",
+    "theorems": [
+      "GoLean.Image.Gif.uninterlace_fiveRows"
+    ],
+    "check": "difftest/image/gif/frame-layout/check.go",
+    "review_sources": [
+      "difftest/image/gif/frame-layout/testdata/frame_layout_test.go"
+    ]
+  },
+  "encoder.writeHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/WriteHeader.lean",
+    "model_symbol": "GoLean.Image.Gif.writeHeader",
+    "claim": "Writes the GIF89a screen header, optional padded global table and optional Netscape animation extension, retaining the first write error.",
+    "limits": "Tests byte palettes including nil and oversized palettes, and sinks that either accept all bytes or fail before writing. Partial sink writes and frame output are outside the model.",
+    "configurations": "56 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), plus a native public EncodeAll replay of a write after the sink error.",
+    "theorems": [
+      "GoLean.Image.Gif.writeHeader_existingError"
+    ],
+    "check": "difftest/image/gif/write-header/check.go",
+    "review_sources": [
+      "difftest/image/gif/write-header/testdata/write_header_test.go"
+    ]
+  },
+  "decoder.readImageDescriptor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/DecodeFrames.lean",
+    "model_symbol": "GoLean.Image.Gif.readImageDescriptor",
+    "claim": "Validates frame bounds and palette, decodes pixel indexes, resolves transparency and interlacing, and captures frame timing metadata.",
+    "limits": "The comparison uses small GIFs with LZW literal width two, explicit LZW end codes, finite input and at most two frames. Multiple LZW output-buffer fills, permissive absent end codes and general malformed compressed streams are outside the comparison.",
+    "configurations": "Five fixed and 60,000 randomized streams using PCG seed pairs (17,0), (103,0), and (2027,0), covering global and local palettes, transparency, interlace, animation metadata, frame bounds and selected errors.",
+    "theorems": [
+      "GoLean.Image.Gif.readImageDescriptor_empty"
+    ],
+    "check": "difftest/image/gif/decode-frames/check.go",
+    "review_sources": [
+      "difftest/image/gif/decode-frames/testdata/decode_frames_test.go"
+    ]
+  },
+  "decoder.decode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/DecodeFrames.lean",
+    "model_symbol": "GoLean.Image.Gif.decoderDecode",
+    "claim": "Dispatches extensions and image frames after the screen header and terminates on the first frame or a valid trailer.",
+    "limits": "The comparison uses small GIFs with LZW literal width two, explicit LZW end codes, finite input and at most two frames. Multiple LZW output-buffer fills, permissive absent end codes and general malformed compressed streams are outside the comparison.",
+    "configurations": "Five fixed and 60,000 randomized streams using PCG seed pairs (17,0), (103,0), and (2027,0), covering global and local palettes, transparency, interlace, animation metadata, frame bounds and selected errors.",
+    "theorems": [
+      "GoLean.Image.Gif.decoderDecode_empty"
+    ],
+    "check": "difftest/image/gif/decode-frames/check.go",
+    "review_sources": [
+      "difftest/image/gif/decode-frames/testdata/decode_frames_test.go"
+    ]
+  },
+  "Decode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/DecodeFrames.lean",
+    "model_symbol": "GoLean.Image.Gif.decode",
+    "claim": "Returns the first embedded paletted frame or a decode error.",
+    "limits": "The comparison uses small GIFs with LZW literal width two, explicit LZW end codes, finite input and at most two frames. Multiple LZW output-buffer fills, permissive absent end codes and general malformed compressed streams are outside the comparison.",
+    "configurations": "Five fixed and 60,000 randomized streams using PCG seed pairs (17,0), (103,0), and (2027,0), covering global and local palettes, transparency, interlace, animation metadata, frame bounds and selected errors.",
+    "theorems": [
+      "GoLean.Image.Gif.decode_empty"
+    ],
+    "check": "difftest/image/gif/decode-frames/check.go",
+    "review_sources": [
+      "difftest/image/gif/decode-frames/testdata/decode_frames_test.go"
+    ]
+  },
+  "DecodeAll": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/DecodeFrames.lean",
+    "model_symbol": "GoLean.Image.Gif.decodeAll",
+    "claim": "Returns all frames and their metadata with the screen configuration and loop count, or a decode error.",
+    "limits": "The comparison uses small GIFs with LZW literal width two, explicit LZW end codes, finite input and at most two frames. Multiple LZW output-buffer fills, permissive absent end codes and general malformed compressed streams are outside the comparison.",
+    "configurations": "Five fixed and 60,000 randomized streams using PCG seed pairs (17,0), (103,0), and (2027,0), covering global and local palettes, transparency, interlace, animation metadata, frame bounds and selected errors.",
+    "theorems": [
+      "GoLean.Image.Gif.decodeAll_empty"
+    ],
+    "check": "difftest/image/gif/decode-frames/check.go",
+    "review_sources": [
+      "difftest/image/gif/decode-frames/testdata/decode_frames_test.go"
+    ]
+  },
+  "encoder.writeImageBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/EncodeFrames.lean",
+    "model_symbol": "GoLean.Image.Gif.writeImageBlock",
+    "claim": "Validates frame bounds and palette, emits graphics control and image descriptor fields, chooses the color table, and writes LZW sub-blocks.",
+    "limits": "Comparison uses small paletted images and successful sinks, including padded strides. Quantization, configurable drawers, arbitrary palette sizes and sink failures are outside the comparison.",
+    "configurations": "28 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering exact output, frame bounds, metadata mismatches, transparency and multiple frames.",
+    "theorems": [
+      "GoLean.Image.Gif.writeImageBlock_emptyPalette"
+    ],
+    "check": "difftest/image/gif/encode-frames/check.go",
+    "review_sources": [
+      "difftest/image/gif/encode-frames/testdata/encode_frames_test.go"
+    ]
+  },
+  "EncodeAll": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/EncodeFrames.lean",
+    "model_symbol": "GoLean.Image.Gif.encodeAll",
+    "claim": "Checks frame metadata counts, writes the screen and frames in order, and appends the trailer on success.",
+    "limits": "Comparison uses small paletted images and successful sinks, including padded strides. Quantization, configurable drawers, arbitrary palette sizes and sink failures are outside the comparison.",
+    "configurations": "28 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering exact output, frame bounds, metadata mismatches, transparency and multiple frames.",
+    "theorems": [
+      "GoLean.Image.Gif.encodeAll_empty"
+    ],
+    "check": "difftest/image/gif/encode-frames/check.go",
+    "review_sources": [
+      "difftest/image/gif/encode-frames/testdata/encode_frames_test.go"
+    ]
+  },
+  "Encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gif/EncodeFrames.lean",
+    "model_symbol": "GoLean.Image.Gif.encode",
+    "claim": "For an already-paletted image within the color budget, translates the frame to the origin and uses its dimensions and palette for a one-frame GIF.",
+    "limits": "Comparison uses small paletted images and successful sinks, including padded strides. Quantization, configurable drawers, arbitrary palette sizes and sink failures are outside the comparison.",
+    "configurations": "28 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering exact output, frame bounds, metadata mismatches, transparency and multiple frames.",
+    "theorems": [
+      "GoLean.Image.Gif.encode_largeWidth"
+    ],
+    "check": "difftest/image/gif/encode-frames/check.go",
+    "review_sources": [
+      "difftest/image/gif/encode-frames/testdata/encode_frames_test.go"
+    ]
+  }
+}

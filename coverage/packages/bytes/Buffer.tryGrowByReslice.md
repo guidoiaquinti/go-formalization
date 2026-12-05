@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `ca094f5d9aa0796e6818a01ac7985cf57870cdc29c8419f64dce63f3e6a97e7f`
+## Pinned replay
+
+The full `bytes` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Bytes/BufferTryGrowByReslice.lean) · [Comparison](../../../difftest/bytes/buffer-try-grow-by-reslice/check.go)
+
+Evidence SHA-256: `f7dfab7b2d70c49e8959b826e9fce3375e941a462c2b7eb509274b8e25e0d71d`
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `c0516ecca02a6911bab6f8bace8c119b86bfb5344d381a1d1c78ed0d76e83ddc`.
 

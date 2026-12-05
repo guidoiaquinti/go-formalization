@@ -2,7 +2,23 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `e0508e425f1addb4d7119547a1eaa67c3c556d12f0a5ab74732c2e100bdaaf2e`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=math/bits` passed 49 differential comparisons with normal lowering and with intrinsics disabled, plus all 17 registered reviewer controls, on Go 1.27.0, darwin/arm64. The theorem characterizes the high-end zero run, including the full width at zero. The native fixtures distinguish the result from measuring the opposite end.
+
+Evidence SHA-256: `1203a0af0bcb11b62432d91079e95fb6e6d835fba38649c469e82251a3624a80`
+
+## Pinned replay
+
+The full `math/bits` verification on Go 1.27.0 darwin/arm64 passed this declaration's comparison with normal compilation and with intrinsics disabled, along with its registered reviewer control. The verdict applies to the recorded claim and execution configurations.
+
+[Model](../../../../lean/GoLean/Math/Bits/Length.lean) · [Comparison](../../../../difftest/math/bits/leadingzeros64/check.go)
+
+I checked the pinned source and the registered theorem for the scoped result. All 49 registered comparisons, including configured source fallback runs, and all 17 reviewer controls passed on Go 1.27.0, darwin/arm64.
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Previous evidence digest `c2fd6e6a5ff40f967485aef6e0777c105b9cce5907d8bc383803e7e7eed60c5d`.
 
 ## Independent revalidation, 2026-11-28
 

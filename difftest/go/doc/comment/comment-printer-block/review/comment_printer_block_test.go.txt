@@ -1,0 +1,63 @@
+package comment
+
+import (
+	"bytes"
+	"testing"
+)
+
+func TestGoLeanCommentPrinterBlockReview(t *testing.T) {
+	var p *commentPrinter
+	para := func(text string) *Paragraph { return &Paragraph{Text: []Text{Plain(text)}} }
+	cases := []struct {
+		name  string
+		block Block
+		want  string
+	}{
+		{"heading", &Heading{Text: []Text{Plain("Title"), Italic(" here")}}, "# Title here\n"},
+		{"paragraph", &Paragraph{Text: []Text{&Link{Text: []Text{Plain("label")}}}}, "[label]\n"},
+		{"code blank line", &Code{Text: "first \t\n\nlast"}, "\tfirst \t\n\n\tlast\n"},
+		{"code final newline", &Code{Text: "one\n"}, "\tone\n"},
+		{"loose items", &List{ForceBlankBetween: true, Items: []*ListItem{
+			{Content: []Block{para("one")}}, {Number: "02", Content: []Block{para("two")}},
+		}}, "  - one\n\n 02. two\n"},
+		{"continuation paragraph", &List{Items: []*ListItem{
+			{Content: []Block{para("first"), para("next\nline")}},
+		}}, "  - first\n\n    next\n    line\n"},
+		{"nil interface", nil, "?<nil>"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			var out bytes.Buffer
+			p.block(&out, c.block)
+			if got := out.String(); got != c.want {
+				t.Fatalf("got %q, want %q", got, c.want)
+			}
+		})
+	}
+	t.Run("nil heading retains marker", func(t *testing.T) {
+		out := bytes.NewBufferString("prefix:")
+		defer func() {
+			if recover() == nil || out.String() != "prefix:# " {
+				t.Fatalf("want panic with the marker retained, got %q", out.String())
+			}
+		}()
+		p.block(out, (*Heading)(nil))
+	})
+	t.Run("wrong content retains marker", func(t *testing.T) {
+		var out bytes.Buffer
+		defer func() {
+			if recover() == nil || out.String() != "  - " {
+				t.Fatalf("want panic with the marker retained, got %q", out.String())
+			}
+		}()
+		p.block(&out, &List{Items: []*ListItem{{Content: []Block{&Code{Text: "unexpected"}}}}})
+	})
+	t.Run("empty code preserves unread", func(t *testing.T) {
+		out := bytes.NewBufferString("x")
+		out.ReadByte()
+		p.block(out, &Code{})
+		if err := out.UnreadByte(); err != nil || out.String() != "x" {
+			t.Fatalf("UnreadByte=%v, got %q", err, out.String())
+		}
+	})
+}

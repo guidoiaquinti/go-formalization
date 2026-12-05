@@ -2,7 +2,23 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `da379f7d60b7ad42634bdd48a9def12e0b0a59962cfbe8eb07aa4b85035894c9`
+## Independent proof revalidation
+
+The general theorem proves the tail consists of the original positive LMS IDs through the inclusive midpoint, decreased by one, with all other visible and spare cells unchanged. Skipping the midpoint failed the general proof. The count argument is irrelevant.
+
+The exact Go 1.27.0 darwin/arm64 comparison and paired reviewer control passed. Pinned native exact private declaration via same-package overlay. Independent filter and tail-copy oracle observes all visible and spare cells. 27,308 boundaries and 60,000 cases at seeds 17, 2718 and 65537.
+
+Finite feasible slices of signed 64-bit words with valid backing geometry, including empty/nil, spare capacity, and arbitrary ID contents. Scoped to sequential calls and the bounds panic class.
+
+## Prior review history
+
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/MapLms.lean) · [Comparison](../../../../difftest/index/suffixarray/map-lms/check.go)
+
+Evidence SHA-256: `d701d019a4e98c8243bb5e1931c41d4aad8e9bb7c136517504ab3dae03952f61`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `db2325260de9b4c5cd982b7872acd54a0b7ef934cceb6313bf31d570bd057f0f`.
 

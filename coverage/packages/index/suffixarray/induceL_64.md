@@ -7,7 +7,13 @@ Reviewed author commit `00f00f2` against pinned Go 1.27.0. The left pass seeds t
 Pinned Go and compiled Lean matched the suffix-order and cursor oracle on 9,840 fixed and 60,000 generated cases, with seeds 17, 2718 and 65537 on darwin/arm64. Twelve independent fixtures reject eight incorrect state observations and check prepared queues, sign markers, nil or cached frequency, last-cursor behavior, and spare backing. The scope covers valid prepared work for texts of length 2 to 44 with sufficient bucket storage. Substring induction and invalid work layouts remain outside scope.
 
 Run the [reviewer control](../../../../difftest/index/suffixarray/induce-final/review/main.go) with `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/index/suffixarray/induce-final/review`.
-Evidence SHA-256: `486aadbd675d0ebdc2fb41d792e4b7bb9685213dafa39ebfeb02cc5c1f109b5d`
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/InduceFinal.lean) · [Comparison](../../../../difftest/index/suffixarray/induce-final/check.go)
+
+Evidence SHA-256: `9e846738cc7d6ab6c931dfd0a1618c26573a72392c5b687ed133cc0424e4fbc2`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `a6624dd4ffb49d9f82db10a7b40d76c0e3bdc0095e5a0a550a72f2a5ce62d9f3`.
 

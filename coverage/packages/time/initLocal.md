@@ -8,4 +8,10 @@ Pinned Go 1.27.0 and compiled Lean matched 57 fixed and 60,000 sampled cases at 
 
 Run the [review control](../../../difftest/time/init-local/review/main.go) with `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/time/init-local/review`.
 
-Evidence SHA-256: `fa36b22b6e7dc657c2ad7b554069aadd309656c2da1635a7e3492a7f0a959c86`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/InitLocal.lean) · [Comparison](../../../difftest/time/init-local/check.go)
+
+Evidence SHA-256: `37c293d26dae6d1f9bf22d29b91371c67e7c20f9ffc574f503f32dd7510a1297`

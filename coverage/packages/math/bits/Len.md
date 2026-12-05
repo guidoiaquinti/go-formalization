@@ -2,7 +2,23 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `78cac0c59b6ba31299983746331a462c2177825e491a019e0ad544cbe21da906`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=math/bits` passed 49 differential comparisons with normal lowering and with intrinsics disabled, plus all 17 registered reviewer controls, on Go 1.27.0, darwin/arm64. The theorem characterizes the least unsigned width using powers of two, with width zero for input zero. The native evidence distinguishes width from the population and checks high-word boundaries where applicable.
+
+Evidence SHA-256: `78ba1dd9c18ca62aea230848e5252915e1cc6abb4673148d5eaced3cb5d6e3c8`
+
+## Pinned replay
+
+The full `math/bits` verification on Go 1.27.0 darwin/arm64 passed this declaration's comparison with normal compilation and with intrinsics disabled, along with its registered reviewer control. The verdict applies to the recorded claim and execution configurations.
+
+[Model](../../../../lean/GoLean/Math/Bits/Length.lean) · [Comparison](../../../../difftest/math/bits/len/check.go)
+
+I checked the pinned source and the registered theorem for the scoped result. All 49 registered comparisons, including configured source fallback runs, and all 17 reviewer controls passed on Go 1.27.0, darwin/arm64.
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Previous evidence digest `4351a73b1593ae7a5b43ffc641967c1463a6f12fc70bc38324f9643fd140d083`.
 
 ## Independent revalidation, 2026-11-28
 

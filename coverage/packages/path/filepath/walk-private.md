@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `e1c8863f6b2a5026c8287b448d367d0d39c5b5609a411b3b02a5557814018cfe`
+## Current revalidation
+
+The pinned helper lists a directory before invoking its callback and propagates the callback result. Existing controls distinguish missing child information and the file and directory skip cases. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `b1881df54afb94281e95eb1d24504d1aa02b85aa4188aab786699393ca96c029`
+
+Previous evidence digest `e1c8863f6b2a5026c8287b448d367d0d39c5b5609a411b3b02a5557814018cfe`.
 
 ## Independent review, 2026-11-28
 

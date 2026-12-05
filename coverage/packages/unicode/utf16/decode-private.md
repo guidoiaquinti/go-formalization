@@ -2,7 +2,21 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `bfd11fa29ac4456cc6000304e5e854dba42c7f96132c1cc5a1ab4b04b1cb66f7`
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison passed 120 boundary cases and 60,000 samples using seeds 17, 2718, and 65537. The registered independent control passed and rejected the altered outcome described below. Checked the pinned branch behavior against the registered Lean theorem.
+
+[Model](../../../../lean/GoLean/Unicode/Utf16/DecodeAppend.lean) · [Comparison](../../../../difftest/unicode/utf16/decode-append/check.go)
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Evidence SHA-256: `2c57db770f4ab5419bf4125d7bd5399779f9c3ffef9cb7dbcf7f59738d40b656`
+
+## Current revalidation
+
+The proof preserves the caller prefix before decoded output. The private overlay and discard-prefix control directly exercise that behavior. Go 1.27.0 darwin/arm64 matched Lean and the oracle on 120 boundary cases and 60,000 scenarios using seeds 17, 2718, and 65537. The reviewer control passed.
+
+Previous fingerprint `f65f4591b58f93f24b3e0721e1918851338c62f1cf7cdbe24d08362b832e0947`.
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `48d3d2e932b6a4c548d547da292688911896bd539ccdc7bdd8e8ad60c5886940`.
 
@@ -307,3 +321,13 @@ Reviewed the pinned Go source, Lean model and theorem, differential oracle, and 
 Previous evidence fingerprint `ea544b65fff108aa85ff12d9720ee6d3e443c8c927bccac22f2439646f96be98`.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent re-review on 2026-12-03
+
+The pinned loop appends to the destination and consumes both words only for a valid pair. The prefix theorem composes with the underlying decoder recurrence covering BMP words and malformed surrogates. The exact private overlay replay passed 120 boundary states and 60,000 sampled states. The separate in-package control still rejects starting with an empty destination.
+
+The isolated replay used the integrated Lean 4.35.0 executable and pinned Go 1.27.0 on darwin/arm64. The sampled cases used seeds 17, 2718 and 65537.
+
+## Exact independent replay
+
+The pinned Go and compiled Lean comparison passed 120 boundary cases and 20,000 each from seeds 17, 2718 and 65537 on darwin/arm64. The registered reviewer control passed. A temporary Lean mutation that modeled discarding the destination rune prefix failed the proof. [Comparison](../../../../difftest/unicode/utf16/decode-append/check.go) · [Reviewer control](../../../../difftest/unicode/utf16/decode-append/control/main.go)

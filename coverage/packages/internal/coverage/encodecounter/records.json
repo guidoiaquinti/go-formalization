@@ -1,0 +1,153 @@
+{
+  "CoverageDataWriter.AppendSegment": {
+    "check": "difftest/internal/coverage/encodecounter/segments/check.go",
+    "claim": "Appends a patched segment and new footer or discards staged bytes on a visitor error. The model preserves the observed cumulative Go function count.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 profiles across seeds 17, 103 and 2027, comparing both counter flavors and two segment attempts.",
+    "go_version": "1.27.0",
+    "limits": "Models successful underlying writes, or visitor failure after one emitted function. Differential byte comparison uses zero or one argument pair to avoid unspecified map iteration changing string-table order. Underlying writer failures are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeCounterSegments.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeCounter.appendSegment",
+    "review_sources": [
+      "difftest/internal/coverage/encodecounter/segments/testdata/segments_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeCounter.appendSegment_error"
+    ]
+  },
+  "CoverageDataWriter.Write": {
+    "check": "difftest/internal/coverage/encodecounter/segments/check.go",
+    "claim": "Writes the file header and first encoded segment, including footer.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 profiles across seeds 17, 103 and 2027, comparing both counter flavors and two segment attempts.",
+    "go_version": "1.27.0",
+    "limits": "Models successful output and visitor calls. Differential byte comparison uses zero or one argument pair to avoid unspecified map iteration changing string-table order. Underlying writer failures are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeCounterSegments.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeCounter.write",
+    "review_sources": [
+      "difftest/internal/coverage/encodecounter/segments/testdata/segments_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeCounter.write_success"
+    ]
+  },
+  "CoverageDataWriter.patchSegmentHeader": {
+    "check": "difftest/internal/coverage/encodecounter/parts/check.go",
+    "claim": "Overwrites the header in little-endian order and restores the original cursor.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 component profiles across seeds 17, 103 and 2027, including both flavors, bounds, wraparound and visitor errors.",
+    "go_version": "1.27.0",
+    "limits": "Models valid seeker offsets and representable backing sizes; debug output is excluded.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeCounterParts.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeCounter.patchSegmentHeader",
+    "review_sources": [
+      "difftest/internal/coverage/encodecounter/parts/testdata/parts_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeCounter.patchSegmentHeader_offset"
+    ]
+  },
+  "CoverageDataWriter.writeBytes": {
+    "check": "difftest/internal/coverage/encodecounter/writebytes/check.go",
+    "claim": "Skips empty input, delegates nonempty writes to bufio, and reports write errors with the counter-data context.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,060 profiles across seeds 17, 103 and 2027, including existing sticky errors, direct and buffered writes, partial writes and flush errors.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded sequential buffers and scripted progressing sinks. Error codes in Lean correspond to exact wrapper strings checked in Go; the comparison observes downstream calls and buffered counts, including a subsequent flush. The wrapper short-count guard is modeled; supported bufio scripts do not return a short count with nil error.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeCounterWriteBytes.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeCounter.writeBytes",
+    "review_sources": [
+      "difftest/internal/coverage/encodecounter/writebytes/testdata/writebytes_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeCounter.writeBytes_empty",
+      "GoLean.Internal.Coverage.EncodeCounter.writeBytes_sticky"
+    ]
+  },
+  "CoverageDataWriter.writeCounters": {
+    "check": "difftest/internal/coverage/encodecounter/parts/check.go",
+    "claim": "Encodes function clauses in raw or ULEB128 form, increments the function count, and reports the visitor error after any emitted bytes.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 component profiles across seeds 17, 103 and 2027, including both flavors, bounds, wraparound and visitor errors.",
+    "go_version": "1.27.0",
+    "limits": "Checks empty and single-function visitor profiles. The model accepts lists of functions; invalid flavor, scratch capacity and resource failures are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeCounterParts.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeCounter.writeCounters",
+    "review_sources": [
+      "difftest/internal/coverage/encodecounter/parts/testdata/parts_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeCounter.writeCounters_empty"
+    ]
+  },
+  "CoverageDataWriter.writeFooter": {
+    "check": "difftest/internal/coverage/encodecounter/parts/check.go",
+    "claim": "Increments the uint32 segment count and emits it in the footer, including wraparound.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 component profiles across seeds 17, 103 and 2027, including both flavors, bounds, wraparound and visitor errors.",
+    "go_version": "1.27.0",
+    "limits": "Compares bytes and state on a successful buffered writer.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeCounterParts.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeCounter.writeFooter",
+    "review_sources": [
+      "difftest/internal/coverage/encodecounter/parts/testdata/parts_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeCounter.writeFooter_count"
+    ]
+  },
+  "CoverageDataWriter.writeHeader": {
+    "check": "difftest/internal/coverage/encodecounter/parts/check.go",
+    "claim": "Emits the magic, little-endian version, hash, flavor, endianness flag, and padding.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 component profiles across seeds 17, 103 and 2027, including both flavors, bounds, wraparound and visitor errors.",
+    "go_version": "1.27.0",
+    "limits": "Compares bytes on a successful buffered writer.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeCounterParts.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeCounter.writeHeader",
+    "review_sources": [
+      "difftest/internal/coverage/encodecounter/parts/testdata/parts_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeCounter.writeHeader_size"
+    ]
+  },
+  "CoverageDataWriter.writeSegmentPreamble": {
+    "check": "difftest/internal/coverage/encodecounter/segments/check.go",
+    "claim": "Writes the placeholder header, frozen string table and sorted indexed arguments with padding, updating their recorded lengths.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 profiles across seeds 17, 103 and 2027, comparing both counter flavors and two segment attempts.",
+    "go_version": "1.27.0",
+    "limits": "Models preseeded string tables, bounded data and valid seeker writes. Differential byte comparison uses zero or one argument pair to avoid unspecified map iteration changing string-table order. Underlying writer failures are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeCounterSegments.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeCounter.writeSegmentPreamble",
+    "review_sources": [
+      "difftest/internal/coverage/encodecounter/segments/testdata/segments_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeCounter.writeSegmentPreamble_preservesEntries"
+    ]
+  },
+  "NewCoverageDataWriter": {
+    "check": "difftest/internal/coverage/encodecounter/parts/check.go",
+    "claim": "Initializes flavor, scratch, zero segments and the empty string-table entry.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 component profiles across seeds 17, 103 and 2027, including both flavors, bounds, wraparound and visitor errors.",
+    "go_version": "1.27.0",
+    "limits": "Checks initial logical state. Allocation identity and bufio implementation internals are excluded.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeCounterParts.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeCounter.newWriter",
+    "review_sources": [
+      "difftest/internal/coverage/encodecounter/parts/testdata/parts_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeCounter.newWriter_empty"
+    ]
+  },
+  "padToFourByteBoundary": {
+    "check": "difftest/internal/coverage/encodecounter/parts/check.go",
+    "claim": "Writes zero padding at the cursor based on backing length modulo four and leaves aligned backing unchanged.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 component profiles across seeds 17, 103 and 2027, including both flavors, bounds, wraparound and visitor errors.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded valid seeker offsets and backing sizes below uint32 overflow.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeCounterParts.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeCounter.padToFourByteBoundary",
+    "review_sources": [
+      "difftest/internal/coverage/encodecounter/parts/testdata/parts_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeCounter.padToFourByteBoundary_aligned"
+    ]
+  }
+}

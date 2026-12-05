@@ -29,4 +29,13 @@ theorem remove_repair (index length decisions value : Nat) (other : index ≠ le
         ((fix index (length - 1) decisions).tail.map .repair ++ [.pop]) := by
   simp [remove, other]
 
+theorem remove_repair_still (index length decisions value : Nat) (calls : List Call)
+    (other : index ≠ length - 1)
+    (still : down index (length - 1) decisions = (false, calls)) :
+    remove index length decisions value =
+      (value, .len :: .initialSwap index (length - 1) ::
+        ((calls ++ up index (remainingReplies decisions calls)).map
+          (fun call => .repair (.sift call)) ++ [.pop])) := by
+  simp [remove, other, fix_still _ _ _ _ still, List.map_map, Function.comp_def]
+
 end GoLean.Container.Heap

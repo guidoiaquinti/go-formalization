@@ -2,7 +2,24 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `d83172a1397e18fc148052acf161338be2a22311d393bead0980712e5d7cba86`
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 19 comparisons and 17 controls passed. RuneStart exhausted all byte inputs. The word check compares both Lean widths and executes the eight-byte Go path on this host.
+
+Evidence SHA-256: `b0dcf9b606237caea727a0acab40d9eed73b66259ac935b81e0a43fde1d074b3`
+
+
+## Independent replay
+
+The first Go switch arm includes direct ASCII calls and produces two bytes. Every arm checks its final destination index before writing. The short and written theorems preserve the original bytes on a bounds panic and describe the correct prefix, suffix and width on success. Nine native overlay fixtures passed. Substituting the public ASCII fast path failed three, and partial writes failed four. [Pinned source](https://github.com/golang/go/blob/go1.27.0/src/unicode/utf8/utf8.go#L377) · [Lean model](../../../../lean/GoLean/Unicode/Utf8/EncodeRuneNonASCII.lean)
+
+The comparison passed 1,001 boundary cases and 60,000 cases across seeds 17, 2718 and 65537 on Go 1.27.0 darwin/arm64. The registered reviewer control passed. [Comparison](../../../../difftest/unicode/utf8/encode-rune-non-ascii/check.go) · [Reviewer control](../../../../difftest/unicode/utf8/encode-rune-non-ascii/review/main.go)
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control rejected its altered behavior. The registered model and evidence continue to support the scoped claim.
+
+[Model](../../../../lean/GoLean/Unicode/Utf8/EncodeRuneNonASCII.lean) · [Comparison](../../../../difftest/unicode/utf8/encode-rune-non-ascii/check.go)
 
 ## Independent revalidation, 2026-11-28
 
@@ -237,3 +254,5 @@ The direct same-package overlay on darwin/arm64 matched Go, Lean, and the byte o
 The independent control passed nine literal fixtures. Using the public ASCII fast path failed three and writing the bytes that fit before panicking failed four. Run `go run difftest/unicode/utf8/encode-rune-non-ascii/review/main.go`.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `c4e35ed2728f0c63cc040c665055a4f600ce30e96523d093b671bf7f40abc61e`.

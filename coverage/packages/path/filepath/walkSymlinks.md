@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `d73df03201240f4255fd828d9888c69c1d33a61baa86ae371bb5a9ecda656f57`
+## Current revalidation
+
+The empty-path theorem constrains the base case. Component lookup, relative targets, absolute targets and nondirectory outcomes are covered by the native and modeled fixtures. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `49cc7eb873a1e4e2e81ab753e210420f21335a0a48a25b5cf84a9923e3352fb3`
+
+Previous evidence digest `d73df03201240f4255fd828d9888c69c1d33a61baa86ae371bb5a9ecda656f57`.
 
 ## Independent review, 2026-11-28
 

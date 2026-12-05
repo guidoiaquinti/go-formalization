@@ -69,7 +69,11 @@ func run() error {
 		"difftest/crypto/internal/fips140/ecdh/private-key-bytes/testdata/bytes_test.go"); err != nil {
 		return err
 	}
-	fmt.Printf("%d Go and Lean FIPS ECDH slice profiles matched per accessor\n", len(want))
+	if err := check.TestInPackage("crypto/internal/fips140/ecdsa", "TestGoLeanKeyBytes",
+		"difftest/crypto/internal/fips140/ecdh/private-key-bytes/testdata/ecdsa_bytes_test.go"); err != nil {
+		return err
+	}
+	fmt.Printf("%d Go and Lean FIPS key slice profiles matched per accessor\n", len(want))
 	return nil
 }
 

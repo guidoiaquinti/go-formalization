@@ -2,7 +2,32 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `08633e4330b5252b90de6f88e2038af043dba88ee9eb4dab3a50a6158fd0199c`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The controls distinguish channel order, opacity and exact integer premultiplication from the relevant alternate behavior for this declaration.
+
+Evidence SHA-256: `b57ebb2ca2eef77b5c43f1a4680cb6b3cd7bfc00dc2ac40ba53cca0a3fbf3ae5`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `781d1c35c5b72fa29c72cf248f8780be9029188576c738c948abe949bc1a93b8`.
+
+
+## Current independent review
+
+The four Go assignments widen and replicate the bytes independently. The kernel result applies the multiplication-by-257 identity in original channel order, including values exceeding alpha. The oracle matched all 1,296 boundary tuples and 60,000 sampled tuples, including premultiplied and unrestricted fields. Applying an extra premultiplication failed two of three control tuples.
+
+The differential and registered control replay passed on Go 1.27.0 darwin/arm64 against the pinned compiled Lean executable. Sampled tuples used 20,000 cases each from seeds 17, 2718, and 65537. [Model](../../../../lean/GoLean/Image/Color/RGBA.lean) · [Comparison](../../../../difftest/image/color/rgba-rgba/check.go) · [Reviewer control](controls/RGBAConversions/main.go)
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. The kernel rejected swapping red and green.
+
+[Model](../../../../lean/GoLean/Image/Color/RGBA.lean) · [Comparison](../../../../difftest/image/color/rgba-rgba/check.go)
+
+Previous evidence SHA-256: `be6f015359ee93cf37b4ecc7216ed812eac258ec80cc2ce6b8071f4c3618a47f`
 
 ## Independent revalidation, 2026-11-28
 
@@ -277,3 +302,5 @@ The registered comparison passed the Cartesian product of six boundary bytes, 1,
 The control passed three fixtures. Premultiplying the RGB values again failed two. For example, the red input 2 with alpha 128 still returns red 0x0202. Run `go run coverage/packages/image/color/controls/RGBAConversions/main.go`. [Reviewer control](controls/RGBAConversions/main.go)
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `c5aa24a098ad8b11cefce50cf4db375adf2b7a83775bd171870389faf3147ccc`.

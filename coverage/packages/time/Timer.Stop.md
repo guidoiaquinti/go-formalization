@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `aa25dc694a24531ea0c12a015d8e8078f91c30c612a19871e14f621f9140b539`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/TimerMethods.lean) · [Comparison](../../../difftest/time/timer-methods/check.go)
+
+Evidence SHA-256: `8f1526310fd6d01b897a62d54bd6a6041be612ddaf768c784fe87ce71fe5d0c7`
 
 The wrapper rejects an uninitialized timer before delegating. The overdue, unread fixture rejects returning false in that phase and confirms that a later probe sees neither a stale value nor channel closure.
 

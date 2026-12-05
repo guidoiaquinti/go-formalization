@@ -1,0 +1,635 @@
+{
+  "GoVersion": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/MinVersion.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.goVersion",
+    "claim": "Computes the structural bound with positive polarity and returns the empty string for a negative bound, go1 for zero, or go1. followed by the decimal bound.",
+    "limits": "Shares the finite-tree minVersion model. The harness resolves tag suffixes with native-width strconv.ParseInt before sending the tree to Lean. Typed nils, cycles and SAT reasoning are outside the claim.",
+    "configurations": "Direct Go 1.27.0 calls from a same-package overlay on Darwin/arm64. The shared driver checks 174 fixed rows and 17,000 bounded random trees per seed (17, 2718, 65537). Fixed trees repeat across the companion minVersion polarity profiles.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.goVersion_negative",
+      "GoLean.Go.Build.Constraint.goVersion_zero",
+      "GoLean.Go.Build.Constraint.goVersion_positive"
+    ],
+    "check": "difftest/go/build/constraint/min-version/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/min-version/testdata/version_test.go"
+    ]
+  },
+  "AndExpr.Eval": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/AndEval.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.andEval",
+    "claim": "Evaluates both children from left to right even when the left returns false, unless a child panics; otherwise returns their conjunction.",
+    "limits": "The model represents callback observations as a trace and panic as a single outcome. Go checks callback panic identity. Nil receivers and nil children are outside the comparison.",
+    "configurations": "Public Go 1.27.0 on Darwin/arm64. Nine deterministic pairs of Boolean or panic outcomes with two distinct TagExpr children.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.andEval_falseEvaluatesRight",
+      "GoLean.Go.Build.Constraint.andEval_leftPanic",
+      "GoLean.Go.Build.Constraint.andEval_trueEvaluatesRight"
+    ],
+    "check": "difftest/go/build/constraint/and-eval/check.go",
+    "control": "difftest/go/build/constraint/eval-review/main.go",
+    "review": "coverage/packages/go/build/constraint/AndExpr.Eval.md"
+  },
+  "AndExpr.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/AndString.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.andString",
+    "claim": "Renders operands in order, joins them with a spaced conjunction, and wraps exactly the disjunction operands in parentheses.",
+    "limits": "The model takes operand renderings and type flags as inputs. Models operand panics as a single outcome. Nil conjunction receivers and deeper trees are outside the comparison.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64. 180 fixed cases and 17,000 per seed (17, 2718, 65537) including arbitrary tag bytes.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.andString_wrapBoth",
+      "GoLean.Go.Build.Constraint.andString_plain"
+    ],
+    "check": "difftest/go/build/constraint/and-string/check.go"
+  },
+  "IsGoBuild": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/IsGoBuild.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.isGoBuild",
+    "claim": "Recognizes a //go:build directive at byte zero, followed by whitespace or the end of the line, with at most one final LF.",
+    "limits": "Recognition only. The expression is not parsed. The differential domain samples arbitrary bytes, including malformed UTF-8.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64. 144 fixed cases and 17,000 per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.isGoBuild_bare",
+      "GoLean.Go.Build.Constraint.isGoBuild_doubleLF",
+      "GoLean.Go.Build.Constraint.isGoBuild_requiresByteZero"
+    ],
+    "check": "difftest/go/build/constraint/is-go-build/check.go",
+    "control": "difftest/go/build/constraint/directive-review/main.go",
+    "review": "coverage/packages/go/build/constraint/IsGoBuild.md",
+    "review_sources": [
+      "difftest/go/build/constraint/directive-review/testdata/review_test.go"
+    ]
+  },
+  "IsPlusBuild": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/IsPlusBuild.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.isPlusBuild",
+    "claim": "Recognizes a // comment at byte zero followed by optional whitespace and +build, then whitespace or end of line, with at most one final LF.",
+    "limits": "Recognition only. The expression is not parsed. The differential domain samples arbitrary bytes, including malformed UTF-8.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64. 216 fixed cases and 17,000 per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.isPlusBuild_bare",
+      "GoLean.Go.Build.Constraint.isPlusBuild_doubleLF",
+      "GoLean.Go.Build.Constraint.isPlusBuild_withoutSpaceAfterComment"
+    ],
+    "check": "difftest/go/build/constraint/is-plus-build/check.go",
+    "control": "difftest/go/build/constraint/directive-review/main.go",
+    "review": "coverage/packages/go/build/constraint/IsPlusBuild.md",
+    "review_sources": [
+      "difftest/go/build/constraint/directive-review/testdata/review_test.go"
+    ]
+  },
+  "NotExpr.Eval": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/TagEval.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.notEval",
+    "claim": "Evaluates the child with the original predicate, negates a normal Boolean result, and propagates a panic.",
+    "limits": "Models panic as one outcome, including an absent receiver or child. Go comparison exercises a TagExpr child, nil negation receivers, nil predicates and callback panics. The native control additionally checks a nil child and a nested disjunction.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64. 40 fixed profiles and 17,000 per seed (17, 2718, 65537), including invalid UTF-8.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.notEval_result",
+      "GoLean.Go.Build.Constraint.notEval_panic",
+      "GoLean.Go.Build.Constraint.notEval_missingChild"
+    ],
+    "check": "difftest/go/build/constraint/tag-eval/check.go",
+    "control": "difftest/go/build/constraint/eval-review/main.go",
+    "review": "coverage/packages/go/build/constraint/NotExpr.Eval.md"
+  },
+  "NotExpr.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/NotString.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.notString",
+    "claim": "Prefixes ! to the child rendering and adds parentheses exactly for conjunction or disjunction children. Propagates rendering panics.",
+    "limits": "The child rendering and dynamic type category are supplied to the model. Panics are represented by a single outcome.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64. 35 fixed cases and 17,000 per seed (17, 2718, 65537) across all child types, nil cases and arbitrary tag bytes.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.notString_binary",
+      "GoLean.Go.Build.Constraint.notString_unary"
+    ],
+    "check": "difftest/go/build/constraint/not-string/check.go"
+  },
+  "OrExpr.Eval": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/AndEval.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.orEval",
+    "claim": "Evaluates both children from left to right even when the left returns true, unless a child panics; otherwise returns their disjunction.",
+    "limits": "The model represents callback observations as a trace and panic as a single outcome. Go checks callback panic identity. Nil receivers and nil children are outside the comparison.",
+    "configurations": "Public Go 1.27.0 on Darwin/arm64. Nine deterministic pairs of Boolean or panic outcomes with two distinct TagExpr children.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.orEval_trueEvaluatesRight",
+      "GoLean.Go.Build.Constraint.orEval_leftPanic",
+      "GoLean.Go.Build.Constraint.orEval_falseEvaluatesRight"
+    ],
+    "check": "difftest/go/build/constraint/and-eval/check.go",
+    "control": "difftest/go/build/constraint/eval-review/main.go",
+    "review": "coverage/packages/go/build/constraint/OrExpr.Eval.md"
+  },
+  "OrExpr.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/AndString.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.orString",
+    "claim": "Joins operand renderings in left-to-right order with a spaced disjunction and wraps exactly the conjunction operands in parentheses. Propagates operand panics.",
+    "limits": "The model takes operand renderings and type flags as inputs and represents panics as a single outcome. Nil disjunction receivers and deeper trees are outside the comparison.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64. 180 fixed cases across operand type pairs, including nil interfaces and typed nils, plus 17,000 arbitrary-byte cases per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.orString_render",
+      "GoLean.Go.Build.Constraint.orString_operandPanic"
+    ],
+    "check": "difftest/go/build/constraint/and-string/check.go"
+  },
+  "SyntaxError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/SyntaxError.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.syntaxError",
+    "claim": "Returns the exact Err bytes independently of Offset and panics on a nil receiver.",
+    "limits": "Models panic as a single outcome and takes the receiver fields as inputs. Parser construction of SyntaxError is outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64. 26 fixed cases including a nil receiver and signed int boundaries, plus 17,000 arbitrary-byte and native-int cases per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.syntaxError_message",
+      "GoLean.Go.Build.Constraint.syntaxError_nil"
+    ],
+    "check": "difftest/go/build/constraint/syntax-error/check.go"
+  },
+  "TagExpr.Eval": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/TagEval.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.tagEval",
+    "claim": "Calls the supplied predicate once with the exact tag bytes and propagates its result or panic. Nil receiver or predicate panics without invoking a callback.",
+    "limits": "The model represents panic as one outcome. Go also checks call counts and callback panic identity.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64. 40 fixed profiles and 17,000 per seed (17, 2718, 65537), including invalid UTF-8.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.tagEval_forwards",
+      "GoLean.Go.Build.Constraint.tagEval_nilReceiver",
+      "GoLean.Go.Build.Constraint.tagEval_nilCallback"
+    ],
+    "check": "difftest/go/build/constraint/tag-eval/check.go",
+    "control": "difftest/go/build/constraint/eval-review/main.go",
+    "review": "coverage/packages/go/build/constraint/TagExpr.Eval.md"
+  },
+  "TagExpr.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/TagEval.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.tagString",
+    "claim": "Returns the stored tag bytes verbatim and panics for a nil receiver.",
+    "limits": "Models nil receiver panic as a single outcome. Arbitrary tag bytes are preserved without validation.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64. 40 fixed profiles and 17,000 per seed (17, 2718, 65537), including invalid UTF-8.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.tagString_verbatim",
+      "GoLean.Go.Build.Constraint.tagString_nil"
+    ],
+    "check": "difftest/go/build/constraint/tag-eval/check.go"
+  },
+  "splitGoBuild": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/IsGoBuild.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.splitGoBuild",
+    "claim": "Returns the trimmed expression and success for a recognized single-line build directive, distinguishing an empty expression from rejection.",
+    "limits": "Models byte strings, including malformed UTF-8. Expression parsing is outside the declaration.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 144 fixed cases and 17,000 per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.splitGoBuild_bare",
+      "GoLean.Go.Build.Constraint.splitGoBuild_separators",
+      "GoLean.Go.Build.Constraint.splitGoBuild_preservesMalformedPayload"
+    ],
+    "check": "difftest/go/build/constraint/is-go-build/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/is-go-build/testdata/split_test.go",
+      "difftest/go/build/constraint/directive-review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/build/constraint/directive-review/main.go",
+    "review": "coverage/packages/go/build/constraint/splitGoBuild.md"
+  },
+  "splitPlusBuild": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/IsPlusBuild.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.splitPlusBuild",
+    "claim": "Returns the trimmed expression and success for a recognized legacy +build directive, distinguishing an empty expression from rejection.",
+    "limits": "Models byte strings, including malformed UTF-8. Expression parsing is outside the declaration.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 216 fixed cases and 17,000 per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.splitPlusBuild_bare",
+      "GoLean.Go.Build.Constraint.splitPlusBuild_separators",
+      "GoLean.Go.Build.Constraint.splitPlusBuild_preservesInternalWhitespace"
+    ],
+    "check": "difftest/go/build/constraint/is-plus-build/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/is-plus-build/testdata/split_test.go",
+      "difftest/go/build/constraint/directive-review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/build/constraint/directive-review/main.go",
+    "review": "coverage/packages/go/build/constraint/splitPlusBuild.md"
+  },
+  "andArg": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/OrArg.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.andArg",
+    "claim": "Wraps only disjunction operand renderings in parentheses, preserves the other renderings byte-for-byte, and propagates operand panics.",
+    "limits": "The model takes the operand rendering and dynamic type category as inputs and represents panic as one outcome. The comparison uses shallow trees.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 45 fixed cases across all operand kinds and nil forms, plus 17,000 arbitrary-byte cases per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.andArg_wrap",
+      "GoLean.Go.Build.Constraint.andArg_plain",
+      "GoLean.Go.Build.Constraint.andArg_panic"
+    ],
+    "check": "difftest/go/build/constraint/or-arg/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/or-arg/testdata/or_arg_test.go"
+    ]
+  },
+  "orArg": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/OrArg.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.orArg",
+    "claim": "Wraps only conjunction operand renderings in parentheses, preserves the other renderings byte-for-byte, and propagates operand panics.",
+    "limits": "The model takes the operand rendering and dynamic type category as inputs and represents panic as one outcome. The comparison uses shallow trees.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 45 fixed cases across all operand kinds and nil forms, plus 17,000 arbitrary-byte cases per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.orArg_wrap",
+      "GoLean.Go.Build.Constraint.orArg_plain",
+      "GoLean.Go.Build.Constraint.orArg_panic"
+    ],
+    "check": "difftest/go/build/constraint/or-arg/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/or-arg/testdata/or_arg_test.go"
+    ]
+  },
+  "andVersion": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/OrVersion.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.andVersion",
+    "claim": "Returns the signed maximum of its two inputs, including the no-version sentinel -1.",
+    "limits": "Models signed values as Lean integers. The helper does no arithmetic. The comparison samples native int pairs. Expression traversal is outside the claim.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 81 fixed boundary pairs and 17,000 native int pairs per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.andVersion_max"
+    ],
+    "check": "difftest/go/build/constraint/or-version/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/or-version/testdata/or_version_test.go"
+    ]
+  },
+  "orVersion": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/OrVersion.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.orVersion",
+    "claim": "Returns the signed minimum of its two inputs, including the no-version sentinel -1.",
+    "limits": "Models signed values as Lean integers. The helper does no arithmetic. The comparison samples native int pairs. Expression traversal is outside the claim.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 81 fixed boundary pairs and 17,000 native int pairs per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.orVersion_min"
+    ],
+    "check": "difftest/go/build/constraint/or-version/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/or-version/testdata/or_version_test.go"
+    ]
+  },
+  "AndExpr.isExpr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/TagIsExpr.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.andIsExpr",
+    "claim": "Returns normally for nil and non-nil AndExpr receivers and preserves both child references.",
+    "limits": "Models direct calls with receiver presence and opaque child identities. Interface method-set rules are outside the claim.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Six fixed receivers and 17,000 pairs of distinct TagExpr children (arbitrary-byte left tag and empty right tag) per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.andIsExpr_unchanged"
+    ],
+    "check": "difftest/go/build/constraint/tag-is-expr/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/tag-is-expr/testdata/tag_is_expr_test.go"
+    ]
+  },
+  "OrExpr.isExpr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/TagIsExpr.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.orIsExpr",
+    "claim": "Returns normally for nil and non-nil OrExpr receivers and preserves both child references.",
+    "limits": "Models direct calls with receiver presence and opaque child identities. Interface method-set rules are outside the claim.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Six fixed receivers and 17,000 pairs of distinct TagExpr children (arbitrary-byte left tag and empty right tag) per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.orIsExpr_unchanged"
+    ],
+    "check": "difftest/go/build/constraint/tag-is-expr/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/tag-is-expr/testdata/tag_is_expr_test.go"
+    ]
+  },
+  "NotExpr.isExpr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/TagIsExpr.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.notIsExpr",
+    "claim": "Returns normally for nil and non-nil NotExpr receivers and preserves the child.",
+    "limits": "Models direct calls with receiver presence and opaque child identity. Interface method-set rules are outside the claim.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Six fixed receivers and 17,000 TagExpr children with arbitrary-byte tags per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.notIsExpr_unchanged"
+    ],
+    "check": "difftest/go/build/constraint/tag-is-expr/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/tag-is-expr/testdata/tag_is_expr_test.go"
+    ]
+  },
+  "TagExpr.isExpr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/TagIsExpr.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.tagIsExpr",
+    "claim": "Returns normally for nil and non-nil TagExpr receivers and leaves the tag bytes unchanged.",
+    "limits": "Models direct calls with receiver presence and tag bytes. Interface method-set rules are outside the claim.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Six fixed receivers and 17,000 arbitrary-byte tags per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.tagIsExpr_unchanged"
+    ],
+    "check": "difftest/go/build/constraint/tag-is-expr/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/tag-is-expr/testdata/tag_is_expr_test.go"
+    ]
+  },
+  "isValidTag": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/IsValidTag.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.isValidTag",
+    "claim": "Accepts a nonempty tag exactly when each decoded rune is a Unicode letter, a decimal digit, an underscore, or a period.",
+    "limits": "The Lean model consumes decoded runes and supplied Unicode letter-or-decimal-digit classifications. Go range and Unicode category tables supply those inputs. The comparison samples multi-byte strings and exhausts one-byte strings.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 269 fixed cases and 17,000 cases per seed (17, 2718, 65537), including invalid UTF-8, sampled Unicode scalars and valid tag strings.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.isValidTag_nonempty",
+      "GoLean.Go.Build.Constraint.isValidTag_empty"
+    ],
+    "check": "difftest/go/build/constraint/is-valid-tag/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/is-valid-tag/testdata/tag_test.go"
+    ]
+  },
+  "tag": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/TagIsExpr.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.makeTag",
+    "claim": "Constructs a non-nil TagExpr containing the exact input bytes.",
+    "limits": "The Lean value type represents the non-nil concrete result and omits pointer identity. The Go fixture separately checks that repeated calls return distinct pointers.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Five fixed tags including empty and malformed UTF-8, plus 17,000 arbitrary-byte tags per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.makeTag_bytes"
+    ],
+    "check": "difftest/go/build/constraint/tag-is-expr/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/tag-is-expr/testdata/tag_is_expr_test.go"
+    ]
+  },
+  "not": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/TagIsExpr.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.makeNot",
+    "claim": "Constructs a non-nil NotExpr whose child equals the input, including a nil child.",
+    "limits": "The model treats the child as opaque and omits the returned pointer identity. The Go comparison checks that repeated calls return distinct pointers.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Six fixed children including a nil interface, plus 17,000 TagExpr children per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.makeNot_child"
+    ],
+    "check": "difftest/go/build/constraint/tag-is-expr/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/tag-is-expr/testdata/tag_is_expr_test.go"
+    ]
+  },
+  "and": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/TagIsExpr.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.makeAnd",
+    "claim": "Constructs a non-nil AndExpr with the supplied left and right children in order.",
+    "limits": "The model treats the children as opaque and omits the returned pointer identity. The Go comparison checks that repeated calls return distinct pointers.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Six fixed left children including a nil interface, plus 17,000 TagExpr left children per seed (17, 2718, 65537). The right child is a distinct TagExpr with an empty tag.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.makeAnd_children"
+    ],
+    "check": "difftest/go/build/constraint/tag-is-expr/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/tag-is-expr/testdata/tag_is_expr_test.go"
+    ]
+  },
+  "or": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/TagIsExpr.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.makeOr",
+    "claim": "Constructs a non-nil OrExpr with the supplied left and right children in order.",
+    "limits": "The model treats the children as opaque and omits the returned pointer identity. The Go comparison checks that repeated calls return distinct pointers.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Six fixed right children including a nil interface, plus 17,000 TagExpr right children per seed (17, 2718, 65537). The left child is a distinct TagExpr with an empty tag.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.makeOr_children"
+    ],
+    "check": "difftest/go/build/constraint/tag-is-expr/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/tag-is-expr/testdata/tag_is_expr_test.go"
+    ]
+  },
+  "appendSplitAnd": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/AppendSplitAnd.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.appendSplitAnd",
+    "claim": "Preserves the input prefix and appends the non-conjunction operands of the top-level conjunction tree in left-to-right order.",
+    "limits": "Models returned slice contents with opaque leaf references and a finite tree. Cycles, typed nil conjunction pointers, and backing-array aliasing are outside the claim.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 21 fixed prefix/tree combinations and 17,000 bounded random trees per seed (17, 2718, 65537). Includes nil interface leaves and non-conjunctions that contain nested conjunctions.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.appendSplitAnd_leaves"
+    ],
+    "check": "difftest/go/build/constraint/append-split-and/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/append-split-and/testdata/split_test.go"
+    ]
+  },
+  "appendSplitOr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/AppendSplitAnd.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.appendSplitOr",
+    "claim": "Preserves the input prefix and appends the non-disjunction operands of the top-level disjunction tree in left-to-right order.",
+    "limits": "Models returned slice contents with opaque leaf references and a finite tree. Cycles, typed nil disjunction pointers, and backing-array aliasing are outside the claim.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 21 fixed prefix/tree combinations and 17,000 bounded random trees per seed (17, 2718, 65537). Includes nil interface leaves and non-disjunctions that contain nested disjunctions.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.appendSplitOr_leaves"
+    ],
+    "check": "difftest/go/build/constraint/append-split-and/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/append-split-and/testdata/split_test.go"
+    ]
+  },
+  "pushNot": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/PushNot.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.pushNot",
+    "claim": "Moves all negations to tags and preserves the truth value of the input or its negation, according to the polarity argument.",
+    "limits": "Models tree shape and pure tag predicates on finite non-nil expressions. Pointer reuse, cyclic trees, and nil inputs are outside the claim.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Fourteen fixed cases and 17,000 bounded random trees per seed (17, 2718, 65537). Each case compares tree shape and checks all 16 assignments over four tags.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.pushNot_tagsOnly",
+      "GoLean.Go.Build.Constraint.pushNot_eval"
+    ],
+    "check": "difftest/go/build/constraint/push-not/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/push-not/testdata/push_not_test.go"
+    ]
+  },
+  "exprParser.lex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/Lex.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.lexExpr",
+    "claim": "Skips spaces and tabs, identifies the next token and its byte span, or reports the offset and offending rune of an invalid token.",
+    "limits": "Models one call at a valid byte cursor. Go supplies decoded runes, widths and Unicode category classifications. The fixture checks the token slice, end cursor, tag flag, error text and untouched state against the model and source expectations.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 296 fixed cases and 17,000 inputs per seed (17, 2718, 65537), including nonzero byte cursors, malformed UTF-8 and Unicode tags.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.lexExpr_end",
+      "GoLean.Go.Build.Constraint.lexExpr_loneAmpersand",
+      "GoLean.Go.Build.Constraint.lexExpr_doublePipe"
+    ],
+    "check": "difftest/go/build/constraint/lex/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/lex/testdata/lex_test.go"
+    ]
+  },
+  "parsePlusBuildExpr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/ParsePlusBuildExpr.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.parsePlusBuildExpr",
+    "claim": "Builds left-associated conjunctions from comma-separated literals and left-associated disjunctions from whitespace-separated clauses. Handles invalid literals and empty input with ignore tags and rejects expressions with more than 100 binary operators.",
+    "limits": "Go supplies whitespace and comma splitting and Unicode tag classifications to Lean. The model counts operators in aggregate because a complexity error returns no partial tree. The fixture compares exact tree shapes and the Go error identity.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 25 fixed cases including complexity boundaries plus 17,000 generated inputs per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.parsePlusBuildExpr_complex",
+      "GoLean.Go.Build.Constraint.parsePlusBuildExpr_empty"
+    ],
+    "check": "difftest/go/build/constraint/parse-plus-build-expr/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/parse-plus-build-expr/testdata/legacy_test.go"
+    ]
+  },
+  "minVersion": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/MinVersion.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.minVersion",
+    "claim": "Computes the structural version bound using max for positive conjunctions and min for positive disjunctions, exchanging those operators under negative polarity and flipping polarity at negation with native signed wraparound.",
+    "limits": "Models finite trees with nil interface leaves. The harness resolves tag suffixes with native-width strconv.ParseInt before sending the tree to Lean. Typed nils, cycles and SAT reasoning are outside the claim.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 174 fixed cases and 17,000 bounded random trees per seed (17, 2718, 65537). Uses six signed polarity values including zero and the native signed limits.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.minVersion_negatedTag",
+      "GoLean.Go.Build.Constraint.minVersion_conjunction",
+      "GoLean.Go.Build.Constraint.minVersion_minIntNegation"
+    ],
+    "check": "difftest/go/build/constraint/min-version/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/min-version/testdata/version_test.go"
+    ]
+  },
+  "PlusBuildLines": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/PlusBuildLines.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.plusBuildLines",
+    "claim": "Converts expressions by pushing down negations and splitting conjunction, disjunction and conjunction layers in order. Combines pure conjunctions into one line and rejects a deeper disjunction.",
+    "limits": "Models finite trees with non-nil nodes and supplied tag renderings. The comparison uses four valid numeric tag names and bounded trees. It checks exact lines or error identity, then checks the semantics of accepted output by reparsing each line.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. Fourteen fixed rows and 17,000 generated rows per seed (17, 2718, 65537), sharing cases with pushNot. Accepted output is checked over all 16 tag assignments.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.plusBuildLines_tag",
+      "GoLean.Go.Build.Constraint.plusBuildLines_conjoinedTags"
+    ],
+    "check": "difftest/go/build/constraint/push-not/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/push-not/testdata/push_not_test.go"
+    ]
+  },
+  "exprParser.atom": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/Atom.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.parseAtom",
+    "claim": "Consumes a tag or parenthesized expression, rejects other tokens, and reports a missing close parenthesis at the opening offset or the nested unexpected-end offset as appropriate.",
+    "limits": "Models atom control flow with supplied recursive parse and lexer outcomes. Compares single-tag nested results, exact error messages and offsets, and successful lookahead. General nested parsing and full parser-state equivalence remain outside this check.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 24 fixed profiles and 17,000 inputs per seed (17, 2718, 65537) varying offsets and tag lengths.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.parseAtom_relabelsEnd",
+      "GoLean.Go.Build.Constraint.parseAtom_missingClose"
+    ],
+    "check": "difftest/go/build/constraint/atom/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/atom/testdata/atom_test.go"
+    ]
+  },
+  "exprParser.not": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/ParseNot.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.parseNot",
+    "claim": "Checks the incremented parser budget before lexing, rejects a second consecutive negation at its token offset, and otherwise returns the atom with or without a negation wrapper.",
+    "limits": "Models nonnegative bounded initial size and supplies lexer and atom outcomes. The fixture checks size, over-limit parser state, successful lookahead, and exact syntax errors, with single tags as successful atom results.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 35 fixed branch and size combinations and 17,000 inputs per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.parseNot_tooLarge",
+      "GoLean.Go.Build.Constraint.parseNot_double"
+    ],
+    "check": "difftest/go/build/constraint/not-parser/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/not-parser/testdata/not_test.go"
+    ]
+  },
+  "exprParser.and": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/ParseAnd.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.parseAnd",
+    "claim": "Combines operands following consecutive conjunction tokens into a left-associated expression and propagates an operand failure.",
+    "limits": "The model takes the results of calls to exprParser.not selected by lookahead. The direct Go fixture checks exact tree, syntax error offsets and successful parser lookahead for tag-only operands.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 18 fixed cases and 17,000 generated chains per seed (17, 2718, 65537). Includes missing operands and four lookahead kinds.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.parseAnd_leftAssociation",
+      "GoLean.Go.Build.Constraint.parseAnd_operandFailure"
+    ],
+    "check": "difftest/go/build/constraint/and-parser/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/and-parser/testdata/and_test.go"
+    ]
+  },
+  "exprParser.or": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/ParseAnd.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.parseOr",
+    "claim": "Combines operands following consecutive disjunction tokens into a left-associated expression and propagates an operand failure.",
+    "limits": "The model takes the results of calls to exprParser.and selected by lookahead. The direct Go fixture checks exact tree, syntax error offsets and successful parser lookahead for tags or conjunctions as operands.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 11 fixed cases and 17,000 generated chains per seed (17, 2718, 65537). Includes missing operands and three lookahead kinds.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.parseOr_leftAssociation",
+      "GoLean.Go.Build.Constraint.parseOr_operandFailure"
+    ],
+    "check": "difftest/go/build/constraint/and-parser/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/and-parser/testdata/and_test.go"
+    ]
+  },
+  "parseExpr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/ParseAnd.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.parseExpr",
+    "claim": "Returns the expression when lookahead is empty, preserves the parsed expression when reporting a trailing token, and returns a nil expression on delegated syntax failure.",
+    "limits": "Models the wrapper over a supplied parse result and lookahead. The comparison uses flat mixed-operator chains and does not inject internal non-syntax panics.",
+    "configurations": "Direct same-package overlay on Go 1.27.0 Darwin/arm64. 11 fixed cases and 17,000 generated chains per seed (17, 2718, 65537), sharing cases with exprParser.or.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.parseExpr_trailing",
+      "GoLean.Go.Build.Constraint.parseExpr_syntaxFailure"
+    ],
+    "check": "difftest/go/build/constraint/and-parser/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/and-parser/testdata/and_test.go"
+    ]
+  },
+  "Parse": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Build/Constraint/Parse.lean",
+    "model_symbol": "GoLean.Go.Build.Constraint.parseConstraint",
+    "claim": "Selects the modern parser first, otherwise the legacy parser, and returns the selected result unchanged. Unrecognized lines return the not-a-constraint error.",
+    "limits": "Models dispatch and directive payload extraction. The delegated parse results are supplied by Go; the fixture compares exact trees, syntax error fields and sentinel identities at the public entry point.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. 218 fixed inputs and 17,000 generated directive lines per seed (17, 2718, 65537), including invalid UTF-8, trailing tokens and both complexity limits.",
+    "theorems": [
+      "GoLean.Go.Build.Constraint.parseConstraint_modern",
+      "GoLean.Go.Build.Constraint.parseConstraint_legacy",
+      "GoLean.Go.Build.Constraint.parseConstraint_reject"
+    ],
+    "check": "difftest/go/build/constraint/parse/check.go",
+    "review_sources": [
+      "difftest/go/build/constraint/parse/testdata/parse_test.go"
+    ]
+  }
+}

@@ -2,7 +2,23 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `fb9d7bc06948fcaba4c6e5ae6a74e3d78487e85483d6de8837326371f4d10837`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=math/bits` passed 49 differential comparisons with normal lowering and with intrinsics disabled, plus all 17 registered reviewer controls, on Go 1.27.0, darwin/arm64. The theorem requires Euclidean reconstruction and a remainder smaller than the divisor, including cases with oversized quotients. The native control distinguishes a zero-divisor panic and the high-word contribution.
+
+Evidence SHA-256: `c76cd68e70a50d4ab52c6a59e383dcf0518f8e08e91dbec473f7a3580b74e549`
+
+## Pinned replay
+
+The full `math/bits` verification on Go 1.27.0 darwin/arm64 passed this declaration's comparison with normal compilation and with intrinsics disabled, along with its registered reviewer control. The verdict applies to the recorded claim and execution configurations.
+
+[Model](../../../../lean/GoLean/Math/Bits/Division.lean) · [Comparison](../../../../difftest/math/bits/rem64/check.go)
+
+I checked the pinned source and the registered theorem for the scoped result. All 49 registered comparisons, including configured source fallback runs, and all 17 reviewer controls passed on Go 1.27.0, darwin/arm64.
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Previous evidence digest `b4cbab1f1e7af017622544ce6785104134d72e0eb161adcbed053668af6363a0`.
 
 ## Independent revalidation, 2026-11-28
 

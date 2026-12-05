@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `2c8ea52dd557dda1bc789680d2d8891a66af7e5c6eb11805190de7d8f4c4369f`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/ZoneDispatch.lean) · [Comparison](../../../difftest/time/zone-dispatch/check.go)
+
+Evidence SHA-256: `55fe5d85956019dd42d55a0bca8f040d9ec7b0d444769043c63311c91635d365`
 
 The ZIP guard requires strictly more than four bytes and the exact lowercase suffix. Literal cases distinguish a bare .zip directory, an uppercase extension, and genuine ZIP dispatch. The empty source uses the name alone and directory-only dispatch bypasses the tzdata callback.
 

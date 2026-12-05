@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `b91d02a855a357389470aff074f3516bb5774caeaaf8a2c79a5a3234714b1009`
+## Current revalidation
+
+The model's backward search stops at the last recognized separator and returns the suffix beginning at the final dot within the component. The fixtures include trailing separators and bare dots. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `81ab512ce36eaa75691a96c800606bfe76e49e01fb24b0138a6d25d6eeca23dc`
+
+Previous evidence digest `b91d02a855a357389470aff074f3516bb5774caeaaf8a2c79a5a3234714b1009`.
 
 ## Independent revalidation, 2026-11-28
 

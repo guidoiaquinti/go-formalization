@@ -7,7 +7,13 @@ Reviewed author commit `e5ea889` against pinned Go 1.27.0. The binary64 exponent
 The native overlay and Lean comparison agree on 2,688 fixed rows and 60,000 sampled rows at seeds 17, 2718 and 65537. Nine independently chosen fixtures reject thirteen incorrect observations shared across the six declarations. The Lean theorem proves the stated local equation, while the comparison checks the other branches within the registered scope.
 
 Run the [reviewer control](../../../../difftest/go/constant/fraction-parts/review/main.go) with `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/go/constant/fraction-parts/review`.
-Evidence SHA-256: `706a606b3f64d1b7d92ac48ad22242a241da446eff68be219c81d758cc4146e4`
+## Pinned replay
+
+The full `go/constant` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the recorded carrier, value, and error observations.
+
+[Model](../../../../lean/GoLean/Go/Constant/FractionParts.lean) · [Comparison](../../../../difftest/go/constant/fraction-parts/check.go)
+
+Evidence SHA-256: `519c05344728efe66610bd00e396393e35f0a04cc38ec71d2245b8a5a83a540d`
 
 I compared the integrated ToInt and URL reference-resolution changes with the scoped evidence. The previously reviewed model, Go comparison and reviewer control are unchanged. The test counts and mutation outcomes recorded in this note still apply.
 

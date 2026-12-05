@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `3bba8115aa0fe2ad444056018694f4dbb47ba78a3c9f20c893a7eb0fc2c74f41`
+## Pinned replay
+
+The full `math/rand/v2` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../../lean/GoLean/Math/RandV2/Zipf.lean) · [Comparison](../../../../../difftest/math/rand/v2/zipf/check.go)
+
+Evidence SHA-256: `5b5e3d1832b9c41b1b8a93731dab1da69ab90b5accf23ec4f9c8df2fca6ff578`
 
 Go rejects s at or below one and v below one, then initializes the fields without drawing from the supplied source. The control independently exercises both rejection gates and compares the eight stored fields and source identity on a valid initialized state.
 

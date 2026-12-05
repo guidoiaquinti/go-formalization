@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `c6db84e79269249df700ab5637d330448fb5cd189d8c7671dc25fa00c2c636e5`
+## Pinned replay
+
+The full `bytes` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Bytes/TrimLeftUnicode.lean) · [Comparison](../../../difftest/bytes/trim-left-unicode/check.go)
+
+Evidence SHA-256: `246176ba72bad71458e1c994cd4b5011cdeb578678ea382a530643cfc61913ef`
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `f831d66d8661ff5e0c72f18d79029f32c17bac7d62445a0164e40b434f74dc58`.
 

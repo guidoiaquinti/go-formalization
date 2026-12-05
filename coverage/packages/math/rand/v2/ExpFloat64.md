@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `63152e634c72c82466205d16e37886240ab392195f2d9519e456a079617edfbe`
+## Pinned replay
+
+The full `math/rand/v2` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../../lean/GoLean/Math/RandV2/Ziggurat.lean) · [Comparison](../../../../../difftest/math/rand/v2/ziggurat/check.go)
+
+Evidence SHA-256: `3f0eee6da53b92932d1a7436592119483a352ba3e58b4a200836a40524919a7d`
 
 Go delegates to the active global Rand method. The overlay separately calls the actual global function with each scripted source. The control distinguishes selecting the normal sampler instead, omitting the strip-zero tail and terminating before a retry.
 

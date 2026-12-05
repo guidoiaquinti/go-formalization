@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `24cc5f8af9ba1ffd2696fe907eda474626df1b31e5f6a2edf8dbcc730559e63c`
+## Pinned replay
+
+The full `math/rand/v2` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../../lean/GoLean/Math/RandV2/Bounded.lean) · [Comparison](../../../../../difftest/math/rand/v2/bounded/check.go)
+
+Evidence SHA-256: `4193e43e72976b0b5d3b91df5e51f31c4f2d99205447f6b6957729af7bb66536`
 
 ## Independent review, 2026-11-28
 

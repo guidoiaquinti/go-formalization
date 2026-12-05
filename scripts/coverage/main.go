@@ -4,6 +4,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
@@ -26,8 +27,8 @@ func run(ctx context.Context, args []string) error {
 	flags := flag.NewFlagSet(action, flag.ContinueOnError)
 	filter := flags.String("target", "", "target to inventory or compare")
 	externalBlockers := flags.Bool("external-blockers", false, "list unstarted declarations inaccessible to external Go drivers")
-	pkg := flags.String("package", "", "package containing the review")
-	name := flags.String("symbol", "", "exact inventory symbol")
+	pkg := flags.String("package", "", "package import path for exact selection")
+	name := flags.String("symbol", "", "exact inventory symbol, including receiver")
 	if err := flags.Parse(args[1:]); err != nil {
 		return err
 	}
@@ -36,6 +37,13 @@ func run(ctx context.Context, args []string) error {
 	}
 	if *externalBlockers && action != "inventory" {
 		return fmt.Errorf("--external-blockers requires inventory")
+	}
+	exact := *pkg != "" || *name != ""
+	if exact && action != "fingerprint" && action != "diff-build" && action != "diff" {
+		return fmt.Errorf("--package and --symbol are supported by fingerprint, diff and diff-build")
+	}
+	if exact && (*pkg == "" || *name == "") {
+		return fmt.Errorf("--package and --symbol must be supplied together")
 	}
 	if action == "lake-update" || action == "update" || action == "check" {
 		if err := syncLakeConfig(action != "check"); err != nil || action == "lake-update" {
@@ -94,10 +102,22 @@ func run(ctx context.Context, args []string) error {
 		}
 	}
 	if action == "diff" || action == "diff-build" || action == "verify" {
+		selected := symbol{*pkg, *name}
+		if exact {
+			record, ok := records[selected]
+			switch {
+			case !ok:
+				return fmt.Errorf("unknown record %s.%s", selected.Package, selected.Name)
+			case *filter != "" && record.target != *filter:
+				return fmt.Errorf("%s.%s belongs to target %q", selected.Package, selected.Name, record.target)
+			case record.Check == "":
+				return fmt.Errorf("%s.%s has no registered differential check", selected.Package, selected.Name)
+			}
+		}
 		checks := map[string]map[string]bool{}
 		controls := map[string]bool{}
 		for key, r := range records {
-			if r.Check != "" && (*filter == "" || r.target == *filter) {
+			if r.Check != "" && (!exact || key == selected) && (*filter == "" || r.target == *filter) {
 				if checks[r.Check] == nil {
 					checks[r.Check] = map[string]bool{}
 				}
@@ -110,15 +130,35 @@ func run(ctx context.Context, args []string) error {
 			}
 		}
 		if action == "diff-build" {
-			if err := buildDifferentials(ctx, checks, *filter == ""); err != nil {
+			if err := buildDifferentials(ctx, checks, *filter == "" && !exact); err != nil {
 				return err
 			}
 		}
+		if exact {
+			// A shared driver still needs its registered fallback flags.
+			for key, r := range records {
+				if pkgs, ok := checks[r.Check]; ok && r.SourceFallback {
+					pkgs[key.Package] = true
+				}
+			}
+		}
+		var goroot string
 		if len(checks) != 0 {
-			if err := runGo(ctx, version, "env", "-json", "GOVERSION", "GOOS", "GOARCH", "GO386", "GOAMD64", "GOARM", "GOARM64", "GOMIPS", "GOMIPS64",
+			var output bytes.Buffer
+			if err := runGoWithOutput(ctx, version, &output, os.Stderr, nil,
+				"env", "-json", "GOROOT", "GOVERSION", "GOOS", "GOARCH", "GO386", "GOAMD64", "GOARM", "GOARM64", "GOMIPS", "GOMIPS64",
 				"GOPPC64", "GORISCV64", "GOWASM", "CGO_ENABLED", "GOEXPERIMENT", "GOFLAGS"); err != nil {
 				return err
 			}
+			var settings struct{ GOROOT string }
+			if err := json.Unmarshal(output.Bytes(), &settings); err != nil {
+				return fmt.Errorf("decode pinned Go environment: %w", err)
+			}
+			if !filepath.IsAbs(settings.GOROOT) {
+				return fmt.Errorf("expected absolute pinned GOROOT, got %q", settings.GOROOT)
+			}
+			goroot = settings.GOROOT
+			fmt.Print(output.String())
 		}
 		var jobs [][]string
 		for _, path := range sortedKeys(checks) {
@@ -134,7 +174,7 @@ func run(ctx context.Context, args []string) error {
 		for _, path := range sortedKeys(controls) {
 			jobs = append(jobs, []string{"run", path})
 		}
-		if err := runDifferentials(ctx, version, jobs); err != nil {
+		if err := runDifferentials(ctx, version, goroot, jobs); err != nil {
 			return err
 		}
 		fmt.Printf("Ran %d registered differential checks and %d reviewer controls.\n", len(checks), len(controls))
@@ -204,15 +244,18 @@ func run(ctx context.Context, args []string) error {
 		return nil
 	}
 	for _, file := range []struct{ path, text string }{{"coverage/README.md", md}, {"lean/GoLean.lean", leanRegistry(records)}} {
-		if action == "update" {
-			if err := os.WriteFile(file.path, []byte(file.text), 0644); err != nil {
-				return err
-			}
-		} else {
-			data, err := os.ReadFile(file.path)
-			if err != nil || string(data) != file.text {
-				return fmt.Errorf("stale %s. Run make coverage-update", file.path)
-			}
+		data, err := os.ReadFile(file.path)
+		if err == nil && string(data) == file.text {
+			continue
+		}
+		if action == "check" {
+			return fmt.Errorf("stale %s. Run make coverage-update", file.path)
+		}
+		if err != nil && !errors.Is(err, os.ErrNotExist) {
+			return err
+		}
+		if err := os.WriteFile(file.path, []byte(file.text), 0644); err != nil {
+			return err
 		}
 	}
 	if action == "check" {
@@ -223,7 +266,7 @@ func run(ctx context.Context, args []string) error {
 
 // Keep the number of simultaneous Go builds bounded and print each
 // command's output together so failures and seeds are easy to attribute.
-func runDifferentials(ctx context.Context, version string, jobs [][]string) (err error) {
+func runDifferentials(ctx context.Context, version, goroot string, jobs [][]string) (err error) {
 	if len(jobs) == 0 {
 		return nil
 	}
@@ -249,7 +292,7 @@ func runDifferentials(ctx context.Context, version string, jobs [][]string) (err
 				}
 				var output bytes.Buffer
 				fmt.Fprintf(&output, "go %s\n", strings.Join(jobs[i], " "))
-				err := runDifferentialJob(ctx, version, dir, &output, jobs[i])
+				err := runDifferentialJob(ctx, version, goroot, dir, &output, jobs[i])
 				printMu.Lock()
 				_, printErr := output.WriteTo(os.Stdout)
 				printMu.Unlock()
@@ -270,19 +313,15 @@ schedule:
 	return errors.Join(errors.Join(failures...), ctx.Err())
 }
 
-func runDifferentialJob(ctx context.Context, version, dir string, output io.Writer, args []string) (err error) {
+func runDifferentialJob(ctx context.Context, version, goroot, dir string, output io.Writer, args []string) (err error) {
 	tmp, err := os.MkdirTemp(dir, "check-")
 	if err != nil {
 		return err
 	}
 	// A driver can exit without running its own deferred cleanup.
 	defer func() { err = errors.Join(err, os.RemoveAll(tmp)) }()
-	env := append(scratchEnv(tmp), "GOCACHEPROG=")
+	env := append(scratchEnv(tmp), "GOCACHEPROG=", "GOLEAN_PINNED_GOROOT="+goroot)
 	return runGoWithOutput(ctx, version, output, output, env, args...)
-}
-
-func runGo(ctx context.Context, version string, args ...string) error {
-	return runGoWithOutput(ctx, version, os.Stdout, os.Stderr, nil, args...)
 }
 
 func runGoWithOutput(ctx context.Context, version string, stdout, stderr io.Writer, env []string, args ...string) error {

@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `4cc9b1e046ad446f003824b96d3f06dc728b6d9506e48d8b859c417b53357ea5`
+## Current revalidation
+
+The source strips trailing separators before dropping the volume and isolating the last component. The review covers empty, root, drive and UNC profile cases. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `52cfc94d66e68c92cde5b681b9c487c9958eb575d02c9a36b188d0e7d09195d5`
+
+Previous evidence digest `4cc9b1e046ad446f003824b96d3f06dc728b6d9506e48d8b859c417b53357ea5`.
 
 ## Independent revalidation, 2026-11-28
 

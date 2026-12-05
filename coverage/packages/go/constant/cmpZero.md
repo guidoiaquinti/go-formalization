@@ -7,7 +7,13 @@ Reviewed author commit `bd7bdba` against pinned Go 1.27.0. The independent cases
 The pinned comparison passed 5,292 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Eight independent literal fixtures reject nine incorrect observations. The scopes cover canonical integer and Unknown shifts and signed comparison inputs representable on both 32- and 64-bit hosts.
 
 Run the [reviewer control](../../../../difftest/go/constant/integer-orders/review/main.go) with `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/go/constant/integer-orders/review`.
-Evidence SHA-256: `81db96d54dc1c74b83be3e40278f752c580f47cb0a3af035b77a6240ad6a23c7`
+## Pinned replay
+
+The full `go/constant` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the recorded carrier, value, and error observations.
+
+[Model](../../../../lean/GoLean/Go/Constant/IntegerOrders.lean) · [Comparison](../../../../difftest/go/constant/integer-orders/check.go)
+
+Evidence SHA-256: `7d6e950df485c74ce8cd24441f5df5a6b2eadf11ba66124d82b9e2458d3f0216`
 
 I compared the integrated ToInt and URL reference-resolution changes with the scoped evidence. The previously reviewed model, Go comparison and reviewer control are unchanged. The test counts and mutation outcomes recorded in this note still apply.
 

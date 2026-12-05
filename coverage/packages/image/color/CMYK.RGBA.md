@@ -2,7 +2,33 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `70b1bb621f325accf46d924afa8605bf2073edba13b012195de78c5ae56b3260`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The control distinguishes native precision from byte narrowing and checks the order of saturation and alpha multiplication where applicable.
+
+Evidence SHA-256: `988c251fc1dfec322709345ca7e01478b496fbdd2060d4bf23ebbd5745f4eb51`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `e6a80bd11114c537bd68a2557ae1c4ee9dafbd788d71269bbdad023fff3cb489`.
+
+
+## Current independent review
+
+The pinned source complements the replicated ink and black bytes before multiplying and dividing by 65535. The theorem proves the simplified channel expression and opaque alpha for every byte tuple. The comparison exhausts every ink and black pair in each channel. Ignoring black disagreed on three of four native fixtures.
+
+Pinned Go 1.27.0 on darwin/arm64 and compiled Lean agreed on 65,536 boundary rows and 20,000 each from seeds 17, 2718, and 65537. The registered comparison and reviewer control both passed. [Model](../../../../lean/GoLean/Image/Color/CMYK.lean) · [Comparison](../../../../difftest/image/color/cmyk-rgba/check.go) · [Reviewer control](controls/WideRGBA/main.go)
+
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. The kernel rejected dropping the black component.
+
+[Model](../../../../lean/GoLean/Image/Color/CMYK.lean) · [Comparison](../../../../difftest/image/color/cmyk-rgba/check.go)
+
+Previous evidence digest `ab8c55421e9c4007f4c65940b5a8e37a8f3130e91d38d43de52ea384a38a42ae`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -275,3 +301,5 @@ The comparison passed 65,536 tuples exhausting all 256×256 ink–black pairs on
 The control passed four explicit fixtures. Ignoring black failed three, including K = 255, where the RGB output is all zero. Run `go run coverage/packages/image/color/controls/WideRGBA/main.go`. [Reviewer control](controls/WideRGBA/main.go)
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `afa77a98b254b741454563f2de238b2fe4e18a07c29cee3999f10fee3cba31fc`.

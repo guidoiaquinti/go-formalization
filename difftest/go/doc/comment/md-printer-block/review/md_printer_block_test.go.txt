@@ -1,0 +1,69 @@
+package comment
+
+import (
+	"bytes"
+	"testing"
+)
+
+func TestGoLeanMDPrinterBlockReview(t *testing.T) {
+	para := func(text string) *Paragraph { return &Paragraph{Text: []Text{Plain(text)}} }
+	cases := []struct {
+		name  string
+		block Block
+		want  string
+	}{
+		{"paragraph", para("  12) item "), "12\\) item\n"},
+		{"code blank line", &Code{Text: "first \t\n\nlast"}, "\tfirst \t\n\n\tlast\n"},
+		{"loose items", &List{ForceBlankBetween: true, Items: []*ListItem{
+			{Content: []Block{para("one")}}, {Number: "02", Content: []Block{para("two")}},
+		}}, "  - one\n\n 02. two\n"},
+		{"continuation paragraph", &List{Items: []*ListItem{
+			{Content: []Block{para("first"), para("next\nline")}},
+		}}, "  - first\n\n    next line\n"},
+		{"nil fallback", nil, "?<nil>"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			p := &mdPrinter{Printer: &Printer{}}
+			var out bytes.Buffer
+			p.block(&out, c.block)
+			if got := out.String(); got != c.want {
+				t.Fatalf("got %q, want %q", got, c.want)
+			}
+		})
+	}
+	t.Run("heading ID placement", func(t *testing.T) {
+		heading := &Heading{Text: []Text{Plain("Title")}}
+		out := bytes.NewBufferString("prefix:")
+		calls := 0
+		p := &mdPrinter{headingPrefix: "### ", Printer: &Printer{HeadingID: func(got *Heading) string {
+			calls++
+			if got != heading || out.String() != "prefix:### Title" {
+				t.Fatalf("ID callback heading=%p, out=%q", got, out.String())
+			}
+			return "guide"
+		}}}
+		p.block(out, heading)
+		if got := out.String(); got != "prefix:### Title {#guide}\n" || calls != 1 {
+			t.Fatalf("got %q, ID callback called %d times", got, calls)
+		}
+	})
+	t.Run("heading callback panic", func(t *testing.T) {
+		p := &mdPrinter{headingPrefix: "## ", Printer: &Printer{HeadingID: func(*Heading) string { panic("heading sentinel") }}}
+		var out bytes.Buffer
+		defer func() {
+			if recover() == nil || out.String() != "## Title" || p.raw.String() != "Title" {
+				t.Fatalf("expected partial rendering after panic: out=%q scratch=%q", out.String(), p.raw.String())
+			}
+		}()
+		p.block(&out, &Heading{Text: []Text{Plain("Title")}})
+	})
+	t.Run("aliased heading scratch", func(t *testing.T) {
+		p := &mdPrinter{headingPrefix: "## ", Printer: &Printer{HeadingID: func(*Heading) string { return "guide" }}}
+		p.raw.WriteString("discarded")
+		p.block(&p.raw, &Heading{Text: []Text{Plain("  Title  ")}})
+		if got := p.raw.String(); got != "  Title  Title {#guide}\n" {
+			t.Fatalf("aliased heading output %q", got)
+		}
+	})
+}

@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `21c4ce4698151ce4b8c98c8dd6820c487f0479249a36b8ace6a21b5a8951d376`
+## Current revalidation
+
+The wrapper reports a failed root lookup with a nil entry and normalizes only the two skip sentinels. The callback-table replay checks ordered traversal on the fixed native tree. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `5cbf1b4db657ba9e1e4b9f8ba5af0457d02f00882493798c1e601d91e8038fd0`
+
+Previous evidence digest `21c4ce4698151ce4b8c98c8dd6820c487f0479249a36b8ace6a21b5a8951d376`.
 
 ## Independent review, 2026-11-28
 

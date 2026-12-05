@@ -2,7 +2,15 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `756584c0eac0bb1123be230ae71c1aa1ffe075bcd1dd2e549a6143faacbb3f58`
+## Pinned replay
+
+The registered comparison and independent control passed on the current tree with Go 1.27.0 darwin/arm64. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Internal/Strconv/Bool.lean) · [Comparison](../../../../difftest/internal/strconv/bool/check.go)
+
+Evidence SHA-256: `058f7dcef42d52b1767e75fa1b4222af9b2e2ca1f9c85eaf08ba16d78875aa55`
+
+Independent revalidation confirmed the general theorem against the pinned source. All 64,416 profiles and the registered reviewer control passed. Lean rejected a corresponding mutation of each model.
 
 ## Independent review, 2026-11-28
 

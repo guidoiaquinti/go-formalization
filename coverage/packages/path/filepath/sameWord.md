@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `d63a89db4f559eaea33b20dccf8cefe95df53a9e838291d00a56fff8c6380374`
+## Current revalidation
+
+The model separates Unix byte equality from Windows simple folding and preserves decoding behavior for malformed bytes. Windows comparison is modeled locally. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `d931fde3b873d48bc9d923e0bf37c81d782bce1742171126ed1413634d69618d`
+
+Previous evidence digest `d63a89db4f559eaea33b20dccf8cefe95df53a9e838291d00a56fff8c6380374`.
 
 ## Independent revalidation, 2026-11-28
 

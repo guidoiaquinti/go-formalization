@@ -2,7 +2,35 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `4d7e6599a0023fe24558dab0e5715f67f0c85afd990992b19467462cbde1c493`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The control distinguishes ignoring alpha, selecting the correct RGB bytes and invoking RGBA once.
+
+Evidence SHA-256: `b626bb7061cdcaf259cb926b89abaf26afcc896c141436554e82c0fe505aec19`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `d95d36593734e673fa11fbe5d5fdafd23423cf9127bcda2edfbcb17445e097d3`.
+
+
+## Current independent review
+
+The theorem preserves CMYK values and otherwise calls RGBA once before applying RGBToCMYK to the second byte of each RGB word. Alpha does not enter the conversion. Using the low bytes disagreed on all three custom-color fixtures and applying alpha scaling disagreed on one. Go separately checks panic identity and nil Color.
+
+Go 1.27.0 darwin/arm64 and compiled Lean agreed on 1,282 boundary cases and 20,000 each from seeds 17, 2718, and 65537. The registered control passed in the same scoped run via `make diff TARGET=image/color PACKAGE=image/color SYMBOL=cmykModel`. [Model](../../../../lean/GoLean/Image/Color/CMYKModel.lean) · [Comparison](../../../../difftest/image/color/cmyk-model/check.go) · [Reviewer control](controls/CMYKModel/main.go)
+
+Previous evidence digest `e4f0dc9f5a848a6bbbd947af5aa4c64f4c58c7e962a3d7a1f0582c218f4f3832`.
+
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. Checked second-byte extraction and that the conversion ignores alpha.
+
+[Model](../../../../lean/GoLean/Image/Color/CMYKModel.lean) · [Comparison](../../../../difftest/image/color/cmyk-model/check.go)
+
+Previous evidence digest `626d55eff28d61e3212349c0f8fe731261e017c64818eed0a7cb3c72267187e9`.
 
 ## Independent revalidation, 2026-11-28
 

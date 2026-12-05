@@ -1,0 +1,42 @@
+package comment
+
+import (
+	"reflect"
+	"testing"
+)
+
+func TestGoLeanParseTextReview(t *testing.T) {
+	parser := &parseDoc{Parser: &Parser{Words: map[string]string{
+		"Go": "", "Guide": "https://example.test/guide",
+		"https://example.test/chapter": "https://example.test/index",
+	}}}
+	const fiveTicks = "\x60\x60\x60\x60\x60"
+	cases := []struct {
+		name, input  string
+		d            *parseDoc
+		prefix, want []Text
+		auto         bool
+	}{
+		{"zero offset", fiveTicks + " suffix", nil, nil, []Text{Plain(fiveTicks + " suffix")}, false},
+		{"nonzero offset", "x " + fiveTicks + " suffix", nil, nil, []Text{Plain("x \x60\x60\x60“ suffix")}, false},
+		{"smart quotes", "a \x60\x60word'' b", nil, nil, []Text{Plain("a “word” b")}, false},
+		{"word map", "Read Go or Guide.", parser, []Text{Italic("earlier")},
+			[]Text{Italic("earlier"), Plain("Read "), Italic("Go"), Plain(" or "),
+				&Link{Auto: true, Text: []Text{Italic("Guide")}, URL: "https://example.test/guide"}, Plain(".")}, true},
+		{"matched URL", "https://example.test/chapter.", parser, nil,
+			[]Text{&Link{Auto: true, Text: []Text{Plain("https://example.test/chapter")}, URL: "https://example.test/chapter"}, Plain(".")}, true},
+		{"disabled word map", "Go and Guide", parser, []Text{Plain("prefix")},
+			[]Text{Plain("prefix"), Plain("Go and Guide")}, false},
+		{"explicit link syntax", "[Go manual]", parser, nil, []Text{Plain("[Go manual]")}, false},
+		{"nil slice", "", nil, nil, nil, true},
+		{"allocated empty slice", "", nil, []Text{}, []Text{}, true},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			got := c.d.parseText(c.prefix, c.input, c.auto)
+			if !reflect.DeepEqual(got, c.want) {
+				t.Fatalf("got %#v, want %#v", got, c.want)
+			}
+		})
+	}
+}

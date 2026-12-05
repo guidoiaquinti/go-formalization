@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `922054d117c2e1a7f539ca1d19640b26712ea6fa6cd46990caf742b63e1f390c`
+## Pinned replay
+
+The full `strings` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Strings/ShouldUseASCIISet.lean) · [Comparison](../../../difftest/strings/should-use-ascii-set/check.go)
+
+Evidence SHA-256: `1749dccb335dc66a91d1c53da6c8e8b82b58faaf16a2009b645fa46bb0de8dca`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `82ed279de9601cac7a48ec368ec435c4055d9164a7e70cd56af73007ee0e40cf`.
 

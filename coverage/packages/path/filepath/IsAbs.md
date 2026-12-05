@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `9b6bf5b4c03e6b4e997af09c276b601893893cd3c6a266dd991880c7ea8466de`
+## Current revalidation
+
+The model distinguishes Unix slash, the Plan 9 device marker and Windows volumes and separators. Only the Unix profile is native in this replay. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `ba7fc20da2bcb67d140fa1d1e1e323e12a7a7268f0ec852e8a95265834c9e826`
+
+Previous evidence digest `9b6bf5b4c03e6b4e997af09c276b601893893cd3c6a266dd991880c7ea8466de`.
 
 ## Independent revalidation, 2026-11-28
 

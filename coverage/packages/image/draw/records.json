@@ -1,0 +1,397 @@
+{
+  "clamp": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/Helpers.lean",
+    "model_symbol": "GoLean.Image.Draw.clamp",
+    "claim": "Saturates signed int32 inputs to the inclusive 16-bit channel range.",
+    "limits": "The model operates on mathematical integers and the fixture supplies native int32 values.",
+    "configurations": "Native Go 1.27.0 direct fixture. 11 boundary profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,011 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.clamp_bounds",
+      "GoLean.Image.Draw.clamp_saturates"
+    ],
+    "check": "difftest/image/draw/helpers/check.go",
+    "review": "coverage/packages/image/draw/clamp.md",
+    "control": "difftest/image/draw/helpers/review-geometry/main.go",
+    "review_sources": [
+      "difftest/image/draw/helpers/review-geometry/testdata/geometry_test.go"
+    ]
+  },
+  "sqDiff": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/Helpers.lean",
+    "model_symbol": "GoLean.Image.Draw.sqDiff",
+    "claim": "Squares the signed channel difference with uint32 wrap and shifts right by two; for two 16-bit channels this equals the exact squared difference divided by four and rounded down.",
+    "limits": "The proof covers documented channel inputs. Go also checks the pinned arithmetic for full int32 endpoints and random pairs.",
+    "configurations": "Native Go 1.27.0 direct fixture. 121 boundary profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,121 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.sqDiff_spec"
+    ],
+    "check": "difftest/image/draw/helpers/check.go",
+    "review": "coverage/packages/image/draw/sqDiff.md",
+    "control": "difftest/image/draw/helpers/review-sqdiff/main.go",
+    "review_sources": [
+      "difftest/image/draw/helpers/review-sqdiff/testdata/sqdiff_test.go"
+    ]
+  },
+  "processBackward": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/Helpers.lean",
+    "model_symbol": "GoLean.Image.Draw.processBackward",
+    "claim": "Returns true only for equal comparable image interfaces whose regions overlap and whose source origin precedes the destination origin. Pinned interface equality panics for matching noncomparable dynamic types.",
+    "limits": "The model abstracts interface equality as distinct, equal or panic. Go tests the private function and publicly replays a noncomparable-image discrepancy.",
+    "configurations": "Native Go 1.27.0 direct fixture. 120 boundary profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,120 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.processBackward_distinct",
+      "GoLean.Image.Draw.processBackward_incomparable",
+      "GoLean.Image.Draw.processBackward_equal"
+    ],
+    "check": "difftest/image/draw/helpers/check.go",
+    "review_sources": [
+      "difftest/image/draw/helpers/testdata/incomparable_test.go",
+      "difftest/image/draw/helpers/review-geometry/testdata/geometry_test.go"
+    ],
+    "review": "coverage/packages/image/draw/processBackward.md",
+    "control": "difftest/image/draw/helpers/review-geometry/main.go"
+  },
+  "clip": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/Helpers.lean",
+    "model_symbol": "GoLean.Image.Draw.clip",
+    "claim": "Intersects destination bounds with original-origin-aligned source and optional mask bounds, then shifts input origins by the minimum-coordinate change.",
+    "limits": "The model assumes nonaliased input pointers and a nonnil mask origin when a mask is present. Go exercises native integer wrapping, reversed and empty rectangles, and all three supported mask-origin modes.",
+    "configurations": "Native Go 1.27.0 direct fixture. 960 boundary profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,960 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.clip_noMaskOrigin",
+      "GoLean.Image.Draw.clip_withoutMask",
+      "GoLean.Image.Draw.clip_withMask"
+    ],
+    "check": "difftest/image/draw/helpers/check.go",
+    "review": "coverage/packages/image/draw/clip.md",
+    "control": "difftest/image/draw/helpers/review-clip/main.go",
+    "review_sources": [
+      "difftest/image/draw/helpers/review-clip/testdata/clip_test.go"
+    ]
+  },
+  "drawFillOver": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/FillCopy.lean",
+    "model_symbol": "GoLean.Image.Draw.drawFillOver",
+    "claim": "Composites a uniform premultiplied 16-bit color over every covered RGBA pixel with the pinned flooring and byte conversion.",
+    "limits": "Valid pixel regions and 16-bit source channels. The comparison checks the full Go backing buffer against a single-rational compositing specification. The compiled comparison checks every destination byte and a whole-buffer checksum.",
+    "configurations": "Native Go 1.27.0 direct fixture. 288 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,288 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.drawFillOver_zeroRows",
+      "GoLean.Image.Draw.drawFillOver_region"
+    ],
+    "check": "difftest/image/draw/fill-copy/check.go",
+    "review": "coverage/packages/image/draw/drawFillOver.md",
+    "control": "difftest/image/draw/fill-copy/review-over/main.go",
+    "review_sources": [
+      "difftest/image/draw/fill-copy/review-over/testdata/over_test.go"
+    ]
+  },
+  "drawFillSrc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/FillCopy.lean",
+    "model_symbol": "GoLean.Image.Draw.drawFillSrc",
+    "claim": "Fills the first strided RGBA row with the high channel bytes, then copies that row to the remaining rows.",
+    "limits": "Valid nonempty rectangles and 16-bit source channels. The comparison checks full Go backing bytes including padding. The compiled comparison checks every destination byte and a whole-buffer checksum.",
+    "configurations": "Native Go 1.27.0 direct fixture. 288 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,288 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.drawFillSrc_pixel",
+      "GoLean.Image.Draw.drawFillSrc_rows"
+    ],
+    "check": "difftest/image/draw/fill-copy/check.go",
+    "review": "coverage/packages/image/draw/drawFillSrc.md",
+    "control": "difftest/image/draw/fill-copy/review-src/main.go",
+    "review_sources": [
+      "difftest/image/draw/fill-copy/review-src/testdata/src_test.go"
+    ]
+  },
+  "drawCopyOver": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/FillCopy.lean",
+    "model_symbol": "GoLean.Image.Draw.drawCopyOver",
+    "claim": "Composites aligned source pixels over the destination and traverses backward when the destination begins after the source.",
+    "limits": "Valid strided RGBA buffers with shared coordinate origins when backing overlaps. It does not cover differently based aliased buffers. The compiled comparison checks every destination byte and a whole-buffer checksum.",
+    "configurations": "Native Go 1.27.0 direct fixture. 288 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,288 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.drawCopyOver_zeroRows",
+      "GoLean.Image.Draw.drawCopyOver_region"
+    ],
+    "check": "difftest/image/draw/fill-copy/check.go",
+    "review": "coverage/packages/image/draw/drawCopyOver.md",
+    "control": "difftest/image/draw/fill-copy/review-over/main.go",
+    "review_sources": [
+      "difftest/image/draw/fill-copy/review-over/testdata/over_test.go"
+    ]
+  },
+  "drawCopySrc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/FillCopy.lean",
+    "model_symbol": "GoLean.Image.Draw.drawCopySrc",
+    "claim": "Copies the requested bytes per row using overlap-safe row snapshots, visiting rows bottom-up when destination is below source.",
+    "limits": "Valid strided buffers with shared coordinate origins when backing overlaps. Covers one-, two-, four- and eight-byte pixels. The compiled comparison checks every destination byte and a whole-buffer checksum.",
+    "configurations": "Native Go 1.27.0 direct fixture. 1,152 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 52,152 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.drawCopySrc_zeroRows",
+      "GoLean.Image.Draw.drawCopySrc_rows"
+    ],
+    "check": "difftest/image/draw/fill-copy/check.go",
+    "review": "coverage/packages/image/draw/drawCopySrc.md",
+    "control": "difftest/image/draw/fill-copy/review-src/main.go",
+    "review_sources": [
+      "difftest/image/draw/fill-copy/review-src/testdata/src_test.go"
+    ]
+  },
+  "drawNRGBAOver": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/Convert.lean",
+    "model_symbol": "GoLean.Image.Draw.drawNRGBAOver",
+    "claim": "Premultiplies widened NRGBA source channels and applies source-over composition to each aligned RGBA pixel.",
+    "limits": "The comparison uses valid disjoint buffers, independent stride and coordinate origins, 1\u20133 row/column regions, and checks every destination byte and a whole-buffer checksum. Aliased and malformed buffers are outside scope.",
+    "configurations": "Native Go 1.27.0 direct fixture. 192 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), totaling 51,192 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.drawNRGBAOver_transparent",
+      "GoLean.Image.Draw.drawNRGBAOver_region"
+    ],
+    "check": "difftest/image/draw/convert/check.go",
+    "review": "coverage/packages/image/draw/drawNRGBAOver.md",
+    "control": "difftest/image/draw/convert/review-nrgba/main.go",
+    "review_sources": [
+      "difftest/image/draw/convert/review-nrgba/testdata/nrgba_review_test.go"
+    ]
+  },
+  "drawNRGBASrc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/Convert.lean",
+    "model_symbol": "GoLean.Image.Draw.drawNRGBASrc",
+    "claim": "Premultiplies widened NRGBA channels and overwrites each aligned RGBA pixel with their high bytes.",
+    "limits": "The comparison uses valid disjoint buffers, independent stride and coordinate origins, 1\u20133 row/column regions, and checks every destination byte and a whole-buffer checksum. Aliased and malformed buffers are outside scope.",
+    "configurations": "Native Go 1.27.0 direct fixture. 192 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), totaling 51,192 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.drawNRGBASrc_transparent",
+      "GoLean.Image.Draw.drawNRGBASrc_region"
+    ],
+    "check": "difftest/image/draw/convert/check.go",
+    "review": "coverage/packages/image/draw/drawNRGBASrc.md",
+    "control": "difftest/image/draw/convert/review-nrgba/main.go",
+    "review_sources": [
+      "difftest/image/draw/convert/review-nrgba/testdata/nrgba_review_test.go"
+    ]
+  },
+  "drawGray": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/Convert.lean",
+    "model_symbol": "GoLean.Image.Draw.drawGray",
+    "claim": "Copies each gray source byte into all three RGB destination channels and sets alpha to 255.",
+    "limits": "The comparison uses valid disjoint buffers, independent stride and coordinate origins, 1\u20133 row/column regions, and checks every destination byte and a whole-buffer checksum. Aliased and malformed buffers are outside scope.",
+    "configurations": "Native Go 1.27.0 direct fixture. 192 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), totaling 51,192 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.drawGray_gray",
+      "GoLean.Image.Draw.drawGray_region"
+    ],
+    "check": "difftest/image/draw/convert/check.go",
+    "review": "coverage/packages/image/draw/drawGray.md",
+    "control": "difftest/image/draw/convert/review-cmyk-gray/main.go",
+    "review_sources": [
+      "difftest/image/draw/convert/review-cmyk-gray/testdata/convert_test.go"
+    ]
+  },
+  "drawCMYK": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/Convert.lean",
+    "model_symbol": "GoLean.Image.Draw.drawCMYK",
+    "claim": "Converts each CMYK source pixel to RGB and writes it with opaque alpha.",
+    "limits": "The comparison uses valid disjoint buffers, independent stride and coordinate origins, 1\u20133 row/column regions, and checks every destination byte and a whole-buffer checksum. Aliased and malformed buffers are outside scope.",
+    "configurations": "Native Go 1.27.0 direct fixture. 192 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), totaling 51,192 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.drawCMYK_black",
+      "GoLean.Image.Draw.drawCMYK_region"
+    ],
+    "check": "difftest/image/draw/convert/check.go",
+    "review": "coverage/packages/image/draw/drawCMYK.md",
+    "control": "difftest/image/draw/convert/review-cmyk-gray/main.go",
+    "review_sources": [
+      "difftest/image/draw/convert/review-cmyk-gray/testdata/convert_test.go"
+    ]
+  },
+  "drawGlyphOver": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/MaskOver.lean",
+    "model_symbol": "GoLean.Image.Draw.drawGlyphOver",
+    "claim": "Applies uniform premultiplied source-over composition through an 8-bit alpha mask, with no writes for zero mask.",
+    "limits": "Valid, disjoint destination and mask buffers. The compiled comparison checks every destination byte and a whole-buffer checksum.",
+    "configurations": "Native Go 1.27.0 direct fixture. 120 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,120 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.drawGlyphOver_zeroMask",
+      "GoLean.Image.Draw.drawGlyphOver_strided"
+    ],
+    "check": "difftest/image/draw/mask-over/check.go",
+    "review": "coverage/packages/image/draw/drawGlyphOver.md",
+    "control": "difftest/image/draw/mask-over/review-glyph-gray/main.go",
+    "review_sources": [
+      "difftest/image/draw/mask-over/review-glyph-gray/testdata/glyph_gray_test.go"
+    ]
+  },
+  "drawGrayMaskOver": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/MaskOver.lean",
+    "model_symbol": "GoLean.Image.Draw.drawGrayMaskOver",
+    "claim": "Composites an opaque gray source through an alpha mask and reverses the traversal when the translated source overlaps and starts earlier.",
+    "limits": "Valid, disjoint gray, RGBA and mask buffers. The Go comparison observes pixel results across overlapping coordinates. The compiled comparison checks every destination byte and a whole-buffer checksum.",
+    "configurations": "Native Go 1.27.0 direct fixture. 120 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,120 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.drawGrayMaskOver_opaque",
+      "GoLean.Image.Draw.drawGrayMaskOver_strided",
+      "GoLean.Image.Draw.drawGrayMaskOver_empty"
+    ],
+    "check": "difftest/image/draw/mask-over/check.go",
+    "review": "coverage/packages/image/draw/drawGrayMaskOver.md",
+    "control": "difftest/image/draw/mask-over/review-glyph-gray/main.go",
+    "review_sources": [
+      "difftest/image/draw/mask-over/review-glyph-gray/testdata/glyph_gray_test.go"
+    ]
+  },
+  "drawRGBAMaskOver": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/MaskOver.lean",
+    "model_symbol": "GoLean.Image.Draw.drawRGBAMaskOver",
+    "claim": "Composites widened RGBA source pixels and mask alpha, preserving the original source for overlapping copies on the same image.",
+    "limits": "Distinct source/destination buffers or the exact same RGBA pointer. Different objects with aliased buffers are outside scope. The compiled comparison checks every destination byte and a whole-buffer checksum.",
+    "configurations": "Native Go 1.27.0 direct fixture. 240 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,240 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.drawRGBAMaskOver_opaque",
+      "GoLean.Image.Draw.drawRGBAMaskOver_strided",
+      "GoLean.Image.Draw.drawRGBAMaskOver_empty"
+    ],
+    "check": "difftest/image/draw/mask-over/check.go",
+    "review": "coverage/packages/image/draw/drawRGBAMaskOver.md",
+    "control": "difftest/image/draw/mask-over/review/main.go",
+    "review_sources": [
+      "difftest/image/draw/mask-over/review/testdata/review_mask_test.go"
+    ]
+  },
+  "drawRGBA64ImageMaskOver": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/MaskOver.lean",
+    "model_symbol": "GoLean.Image.Draw.drawRGBA64ImageMaskOver",
+    "claim": "Reads source channels through RGBA64At, performs masked source-over and handles overlap when the source is the destination.",
+    "limits": "Compares a distinct RGBA64 callback and a shared RGBA image through the interface. Callback side effects and malformed buffers are outside scope. The compiled comparison checks every destination byte and a whole-buffer checksum.",
+    "configurations": "Native Go 1.27.0 direct fixture. 240 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,240 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.drawRGBA64ImageMaskOver_opaque",
+      "GoLean.Image.Draw.drawRGBA64ImageMaskOver_strided",
+      "GoLean.Image.Draw.drawRGBA64ImageMaskOver_empty"
+    ],
+    "check": "difftest/image/draw/mask-over/check.go",
+    "review": "coverage/packages/image/draw/drawRGBA64ImageMaskOver.md",
+    "control": "difftest/image/draw/mask-over/review/main.go",
+    "review_sources": [
+      "difftest/image/draw/mask-over/review/testdata/review_mask_test.go"
+    ]
+  },
+  "Draw": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/Composite.lean",
+    "model_symbol": "GoLean.Image.Draw.draw",
+    "claim": "Draws the clipped source region with an implicit opaque mask and the selected Porter-Duff operation.",
+    "limits": "Checks RGBA64 and generic interface routes. The model abstracts image storage and callbacks. Source/destination are distinct or the exact same object. Arbitrary custom callbacks and other image storage formats are outside scope. Go checks every pixel directly; the model comparison uses whole-image checksum and a sampled pixel.",
+    "configurations": "Native Go 1.27.0 direct fixture. 360 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,360 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.draw_noMask",
+      "GoLean.Image.Draw.draw_opaqueComposite"
+    ],
+    "check": "difftest/image/draw/composite/check.go",
+    "review": "coverage/packages/image/draw/Draw.md",
+    "control": "difftest/image/draw/composite/review-wrappers/main.go"
+  },
+  "DrawMask": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/Composite.lean",
+    "model_symbol": "GoLean.Image.Draw.drawMask",
+    "claim": "Clips and aligns the operands, then applies Src or Over with the given mask opacity or an implicit opaque mask.",
+    "limits": "Checks RGBA64 and generic interface routes, off-bound source/mask anchors, and overlap on the same image. The model abstracts image storage and callbacks. Source/destination are distinct or the exact same object. Arbitrary custom callbacks and other image storage formats are outside scope. Go checks every pixel directly; the model comparison uses whole-image checksum and a sampled pixel.",
+    "configurations": "Native Go 1.27.0 direct fixture. 360 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,360 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.drawMask_clippedEmpty",
+      "GoLean.Image.Draw.drawMask_composite"
+    ],
+    "check": "difftest/image/draw/composite/check.go",
+    "review": "coverage/packages/image/draw/DrawMask.md",
+    "control": "difftest/image/draw/composite/review-mask/main.go",
+    "review_sources": [
+      "difftest/image/draw/composite/review-mask/testdata/mask_review_test.go"
+    ]
+  },
+  "Op.Draw": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/Composite.lean",
+    "model_symbol": "GoLean.Image.Draw.opDraw",
+    "claim": "Draws using the receiver operation and an implicit opaque mask.",
+    "limits": "Checks the two named operations through RGBA64 and generic interface routes. The model abstracts image storage and callbacks. Source/destination are distinct or the exact same object. Arbitrary custom callbacks and other image storage formats are outside scope. Go checks every pixel directly; the model comparison uses whole-image checksum and a sampled pixel.",
+    "configurations": "Native Go 1.27.0 direct fixture. 360 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,360 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.opDraw_noMask",
+      "GoLean.Image.Draw.opDraw_opaqueComposite"
+    ],
+    "check": "difftest/image/draw/composite/check.go",
+    "review": "coverage/packages/image/draw/Op.Draw.md",
+    "control": "difftest/image/draw/composite/review-wrappers/main.go"
+  },
+  "drawRGBA": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/Composite.lean",
+    "model_symbol": "GoLean.Image.Draw.drawRGBA",
+    "claim": "Composites a clipped region into 8-bit RGBA with native channel conversion, opaque or supplied mask, and backward traversal for same-image overlap.",
+    "limits": "Checks direct Go implementation with typed RGBA64 and generic At/RGBA access. The model abstracts image storage and callbacks. Source/destination are distinct or the exact same object. Arbitrary custom callbacks and other image storage formats are outside scope. Go checks every pixel directly; the model comparison uses whole-image checksum and a sampled pixel.",
+    "configurations": "Native Go 1.27.0 direct fixture. 200 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,200 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.drawRGBA_noArea",
+      "GoLean.Image.Draw.drawRGBA_composite"
+    ],
+    "check": "difftest/image/draw/composite/check.go",
+    "review": "coverage/packages/image/draw/drawRGBA.md",
+    "control": "difftest/image/draw/composite/review-mask/main.go",
+    "review_sources": [
+      "difftest/image/draw/composite/review-mask/testdata/mask_review_test.go"
+    ]
+  },
+  "drawPaletted": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/Palette.lean",
+    "model_symbol": "GoLean.Image.Draw.drawPaletted",
+    "claim": "Selects the first closest palette color in RGBA space, optionally diffusing signed quantization error to subsequent pixels.",
+    "limits": "Compares concrete palette storage and a generic destination applying the same palette. Valid palettes with 1 to 256 entries and distinct storage only. The model samples normalized source colors and logical indices. Different quantization callbacks, overlapping storage and YCbCr-specific access are outside scope.",
+    "configurations": "Native Go 1.27.0 direct fixture. 192 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,192 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.drawPaletted_white",
+      "GoLean.Image.Draw.drawPaletted_raster"
+    ],
+    "check": "difftest/image/draw/palette/check.go",
+    "review": "coverage/packages/image/draw/drawPaletted.md",
+    "control": "difftest/image/draw/palette/review/main.go",
+    "review_sources": [
+      "difftest/image/draw/palette/review/testdata/palette_review_test.go"
+    ]
+  },
+  "floydSteinberg.Draw": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Draw/Palette.lean",
+    "model_symbol": "GoLean.Image.Draw.floydSteinbergDraw",
+    "claim": "Clips and aligns the drawing region, then applies Floyd-Steinberg quantization without changing pixels outside the region.",
+    "limits": "Compares clipped and disjoint regions, concrete and generic palette storage. Valid palettes with 1 to 256 entries and distinct storage only. The model samples normalized source colors and logical indices. Different quantization callbacks, overlapping storage and YCbCr-specific access are outside scope.",
+    "configurations": "Native Go 1.27.0 direct fixture. 384 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,384 profiles.",
+    "theorems": [
+      "GoLean.Image.Draw.floydSteinbergDraw_white",
+      "GoLean.Image.Draw.floydSteinbergDraw_raster"
+    ],
+    "check": "difftest/image/draw/palette/check.go",
+    "review": "coverage/packages/image/draw/floydSteinberg.Draw.md",
+    "control": "difftest/image/draw/palette/review/main.go",
+    "review_sources": [
+      "difftest/image/draw/palette/review/testdata/palette_review_test.go"
+    ]
+  }
+}

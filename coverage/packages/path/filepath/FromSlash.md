@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `d7bae4323042cbbcb91a49ecd5e0826545da4b7bd898afe98aa8045f0ff5aebf`
+## Current revalidation
+
+The byte equations preserve length and replace each slash independently under the supplied separator. The backslash profile is modeled locally. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `1d9466e95667e225e5b54ceeca92776bc021999b667332f3ef6d3c57fa026c07`
+
+Previous evidence digest `d7bae4323042cbbcb91a49ecd5e0826545da4b7bd898afe98aa8045f0ff5aebf`.
 
 ## Independent revalidation, 2026-11-28
 

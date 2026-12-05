@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `4bf693b3434cac1155e8ad2b0c66ff1dd7d3eae2d1d880d95b3c553118c12dda`
+## Pinned replay
+
+The registered comparison and independent control passed on the current tree with Go 1.27.0 darwin/arm64. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Strconv/ByteSearch.lean) · [Comparison](../../../difftest/strconv/byte-search/check.go)
+
+Evidence SHA-256: `69e60a2952fe8a5c247b025c182944262cdf7c5f89c05427207cfe3115ad87c4`
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `094d402fce33eab83ca9ce92f749b5706238238aca8d8675440b6421df35ccfd`.
 

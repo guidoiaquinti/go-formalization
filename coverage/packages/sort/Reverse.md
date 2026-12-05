@@ -2,7 +2,18 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `1194591f8b4c8d4a56f395365267d506669701446613c93460482d2c5a886fe2`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=sort` passed 34 differential comparisons and 19 reviewer controls on Go 1.27.0, darwin/arm64. The wrapper preserves Len and Swap dispatch and reverses the Less arguments. The native control distinguishes reversed comparator order from mistakes in those other callbacks.
+
+Evidence SHA-256: `eec7166137280ee963038a9cb0f901c85a4a6a4d11271939f6771b30f3647f34`
+
+## Pinned replay
+
+The full `sort` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Sort/Reverse.lean) · [Comparison](../../../difftest/sort/reverse/check.go)
+
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `bc6960b8916778d2e29a49c8ee6f300ae60c91688c234cf21d984c3c221cf68c`.
 
@@ -282,3 +293,13 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off CGO_ENABLED=0 go run coverage/packages/sort/cont
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent pinned replay
+
+I checked the pinned Go 1.27.0 source and the registered Lean theorem for the scoped claim. The comparison passed 4 fixed cases and 60,000 sampled cases with seeds 17, 2718 and 65537 on darwin/arm64. The registered independent control passed and rejected its mutations. [Model](../../../lean/GoLean/Sort/Reverse.lean) · [Comparison](../../../difftest/sort/reverse/check.go) · [Control](../../../coverage/packages/sort/controls/Interface/main.go)
+
+The theorem checks all three method results under the scoped interface abstraction. The control rejected a wrapper calling Len during construction on all four fixtures.
+
+Previous evidence SHA-256 `3887a363e23f31e1469c854e40cb20726d45dc2b7fd5278de146a38e16fa05d2`.
+
+Previous evidence digest `c7b105b717260b27a950a68229c4766d85c8eb5b355b8e393bcf8251a0ced2b9`.

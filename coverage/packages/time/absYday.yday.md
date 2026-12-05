@@ -12,7 +12,13 @@ Pinned Go 1.27.0 and Lean passed 6,954 fixed and 60,000 sampled cases at seeds 1
 GOTOOLCHAIN=go1.27.0 go run ./difftest/time/calendar-conversion/review
 ```
 
-Evidence SHA-256: `ffe042680102e1b1f37cb4ba757ee978c2125eec3c57cab255a1790162c0809b`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/CalendarConversion.lean) · [Comparison](../../../difftest/time/calendar-conversion/check.go)
+
+Evidence SHA-256: `b95621c17f8185dd62c4e2492b040d74aa146cd9f9bf143d45dd2a1d2338e06e`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `da8350379c4414e8fce6d1faa07a14b3ce736ac41c6a757ed7193e9ed7706b2e`.
 

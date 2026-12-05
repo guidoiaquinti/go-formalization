@@ -11,7 +11,13 @@ The six registered layouts are DateOnly, TimeOnly, DateTime, padded 12-hour time
 ```sh
 GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/time/civil-parse/review
 ```
-Evidence SHA-256: `4eba3e86e5655b2291489cfeb503f642cf9ca4a2e19edf67bde273d52ea294a3`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/CivilParse.lean) · [Comparison](../../../difftest/time/civil-parse/check.go)
+
+Evidence SHA-256: `6ceea8a4ea0e9b2a609a8dca37a55bb806d56836369e844762b1ee88e98e9a68`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `0c931c5c409c902547bc8bcc74931189878563e01251e56b0d34f3bdd4d0d355`.
 

@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `c35f8b7571cea2b3d4765cebcea502f5e8a9ea227250168a3474d9b7b2f4a375`
+## Current revalidation
+
+The model preserves the raw chunk and remaining pattern while tracking leading stars, escapes and bracket classes. The fixtures distinguish stars inside and outside classes. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `cf6108748633c06a82fd3be9baa3bc871cc3a918641ac06978bb23156f366568`
+
+Previous evidence digest `c35f8b7571cea2b3d4765cebcea502f5e8a9ea227250168a3474d9b7b2f4a375`.
 
 ## Independent revalidation, 2026-11-28
 

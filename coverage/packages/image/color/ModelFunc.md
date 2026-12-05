@@ -2,7 +2,32 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `cdabb8786c7d1471fd7b2fd55b232677afa375fb5747acf74212ef5ae33f7829`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The control detects reuse of a wrapper, eager invocation, and replacing the stored callback. The proof expresses distinct identity through the allocation supply.
+
+Evidence SHA-256: `1e0a54c59f78edb3330d8c4627f3c4100f1ea8749badf3f827d19f3863262a19`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `7849cce4b03c211f3eeb40e00e7d3121da81f80305ad0b52927396af27a35266`.
+
+
+## Current independent review
+
+The pinned implementation allocates a pointer wrapper containing the original opaque callback and makes no callback during construction. The equations retain the stored callback and advance the abstract identity supply. Go and Lean agreed on 75 boundaries and 60,000 samples observing comparable distinct pointer wrappers and callback behavior, including nil and panicking callbacks. All three native controls passed. Reusing the wrapper failed all three, and eagerly invoking a supplied callback failed two.
+
+The comparison and control passed on Go 1.27.0 darwin/arm64. Sampled checks used seeds 17, 2718, and 65537. The replay ran `go run ./difftest/image/color/model-func/check.go` and `go run ./coverage/packages/image/color/controls/ModelFunc/main.go`. [Model](../../../../lean/GoLean/Image/Color/ModelFunc.lean) · [Comparison](../../../../difftest/image/color/model-func/check.go) · [Reviewer control](controls/ModelFunc/main.go)
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. Checked distinct wrapper identity and no callback invocation, including a nil callback.
+
+[Model](../../../../lean/GoLean/Image/Color/ModelFunc.lean) · [Comparison](../../../../difftest/image/color/model-func/check.go)
+
+Previous evidence digest `a9ae80011dc645dfa1410aded5c05eb638af078d6bc5b2bf1141a7d7ab6f7d0d`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -288,3 +313,5 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off CGO_ENABLED=0 go run coverage/packages/image/col
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `fd3c2e7b3a22836cf41eaa1fd3794905bd49b932710b8bfb5c9532bceae5b84b`.

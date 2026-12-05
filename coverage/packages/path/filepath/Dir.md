@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `0dead98775463e6bd383f44691568299408f7663bf99dd7d94de6f57d43d9063`
+## Current revalidation
+
+The source locates the last path separator before cleanup and restores the volume. The fixtures cover ordinary paths, drive roots and UNC roots in their respective profiles. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `b4b7d9b6be4a7ef04dac0b16fc57f6ea3df88646e3adb25cbf656724d6b82784`
+
+Previous evidence digest `0dead98775463e6bd383f44691568299408f7663bf99dd7d94de6f57d43d9063`.
 
 ## Independent revalidation, 2026-11-28
 

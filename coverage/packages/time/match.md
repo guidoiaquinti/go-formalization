@@ -12,7 +12,13 @@ Pinned Go 1.27.0 and Lean passed 65,536 ordered byte pairs, 1,287 fixed cases an
 GOTOOLCHAIN=go1.27.0 go run ./difftest/time/format-text/review
 ```
 
-Evidence SHA-256: `086d5107b737bbbe6b46a43ccdc77d0926ad0aa1e6480465fd293948d053525d`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/FormatText.lean) · [Comparison](../../../difftest/time/format-text/check.go)
+
+Evidence SHA-256: `c8bebf6e37ef39398b1ae24f50b56df5211931aa69f9a8804bc96b16925eeaec`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `2d92c9bbbd05110538513fdf274736abb9b3805497ef93ccff3933b2d299f1e6`.
 

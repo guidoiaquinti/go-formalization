@@ -2,7 +2,18 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `d6bc59556386f86cf07e8ec34c48d431ab40a6d426c191548461e3d5023b4896`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=sort` passed 34 differential comparisons and 19 reviewer controls on Go 1.27.0, darwin/arm64. The adjacent-order theorem was checked against an all-pairs native reference, including empty inputs and the type-specific ordering cases.
+
+Evidence SHA-256: `12ab09cca4f9a1dce2d4b1451999c0a065c5b574f20af8520da69cd9d0455738`
+
+## Pinned replay
+
+The full `sort` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Sort/IntsAreSorted.lean) · [Comparison](../../../difftest/sort/ints-are-sorted/check.go)
+
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `8f1086dce34a5a578e4456a53d3d7d4c23d4cf40dac24bb6eb5e0ca517350538`.
 
@@ -296,3 +307,11 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off CGO_ENABLED=0 go run coverage/packages/sort/cont
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent pinned replay
+
+I checked the pinned Go 1.27.0 source and the registered Lean theorem for the scoped claim. The comparison passed 9 fixed cases and 60,000 sampled cases with seeds 17, 2718 and 65537 on darwin/arm64. The registered independent control passed and rejected its mutations. [Model](../../../lean/GoLean/Sort/IntsAreSorted.lean) · [Comparison](../../../difftest/sort/ints-are-sorted/check.go) · [Control](../../../coverage/packages/sort/controls/IntSlice/main.go)
+
+Previous evidence SHA-256 `5fb0e8a408083a56c08f6d1fae82495d92a587f52be8d44fc11b494dc03f6522`.
+
+Previous evidence digest `6d6b138f5a1123209bbfab8e9eb6dc60f72e20de0ea9da9e8edc547902cca8be`.

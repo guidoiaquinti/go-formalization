@@ -8,7 +8,13 @@ Pinned Go and Lean matched 500 fixed rows and 60,000 sampled rows at seeds 17, 2
 
 The scope covers sequential acyclic trees and shared subtrees, with representable byte counts. Native snapshots check immutable descendants and exact root rewrites. The model abstracts synchronization and takes the formatted argument as an input for wrong-kind errors.
 
-Evidence SHA-256: `50bc5613edd6029c6d1558e3be2c76f6e53fc6281bb82bf49217db957adb3b44`
+## Pinned replay
+
+The full `go/constant` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the recorded carrier, value, and error observations.
+
+[Model](../../../../lean/GoLean/Go/Constant/StringValues.lean) · [Comparison](../../../../difftest/go/constant/string-values/check.go)
+
+Evidence SHA-256: `22fe314c147941a6038138e706894cb9b4f5fa9c515db075a5e4a8b1c05622c7`
 
 I compared the integrated ToInt and URL reference-resolution changes with the scoped evidence. The previously reviewed model, Go comparison and reviewer control are unchanged. The test counts and mutation outcomes recorded in this note still apply.
 

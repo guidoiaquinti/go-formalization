@@ -1,0 +1,547 @@
+{
+  "IsDigit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/Classification.lean",
+    "model_symbol": "GoLean.Unicode.Classification.isDigit",
+    "claim": "Classifies a rune as a decimal digit from Unicode category Nd, with only ASCII digits in Latin-1.",
+    "limits": "The theorem characterizes the ASCII-only Latin-1 branch and stride membership in the pinned Unicode 17.0.0 Nd ranges for all other valid runes. Signed int32 values outside the Unicode range are included.",
+    "configurations": "Direct Go and compiled Lean compared with expanded Unicode category ranges on 68,671 signed rune inputs each, including 8,671 boundary cases and 20,000 each from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.Classification.isDigit_latin",
+      "GoLean.Unicode.Classification.isDigit_outside",
+      "GoLean.Unicode.Classification.isDigit_categories",
+      "GoLean.Unicode.Classification.isDigit_spec"
+    ],
+    "check": "difftest/unicode/classification/check.go",
+    "control": "difftest/unicode/classification/review/main.go",
+    "review": "coverage/packages/unicode/IsDigit.md"
+  },
+  "IsLetter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/Classification.lean",
+    "model_symbol": "GoLean.Unicode.Classification.isLetter",
+    "claim": "Classifies a rune as a Unicode letter, including titlecase and uncased letters.",
+    "limits": "The theorem characterizes Latin-1 by uppercase, lowercase and the two uncased exceptions. For larger valid runes, the kernel proves the reused binary search equivalent to stride membership in the pinned Unicode 17.0.0 Letter ranges. Signed int32 values outside the Unicode range are included.",
+    "configurations": "Direct Go and compiled Lean compared with expanded Unicode category ranges on 68,671 signed rune inputs each, including 8,671 boundary cases and 20,000 each from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.Classification.isLetter_latin",
+      "GoLean.Unicode.Classification.isLetter_outside",
+      "GoLean.Unicode.Classification.isLetter_categories",
+      "GoLean.Unicode.Classification.isLetter_spec"
+    ],
+    "check": "difftest/unicode/classification/check.go",
+    "control": "difftest/unicode/classification/review/main.go",
+    "review": "coverage/packages/unicode/IsLetter.md"
+  },
+  "IsLower": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/Classification.lean",
+    "model_symbol": "GoLean.Unicode.Classification.isLower",
+    "claim": "Classifies a rune as a lowercase letter from Unicode category Ll.",
+    "limits": "The theorem characterizes the Latin-1 intervals and micro sign and stride membership in the pinned Unicode 17.0.0 Ll ranges for every applicable rune. Signed int32 values outside the Unicode range are included.",
+    "configurations": "Direct Go and compiled Lean compared with expanded Unicode category ranges on 68,671 signed rune inputs each, including 8,671 boundary cases and 20,000 each from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.Classification.isLower_outside",
+      "GoLean.Unicode.Classification.isLower_categories",
+      "GoLean.Unicode.Classification.isLower_spec"
+    ],
+    "check": "difftest/unicode/classification/check.go",
+    "control": "difftest/unicode/classification/review/main.go",
+    "review": "coverage/packages/unicode/IsLower.md"
+  },
+  "IsUpper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/Classification.lean",
+    "model_symbol": "GoLean.Unicode.Classification.isUpper",
+    "claim": "Classifies a rune as an uppercase letter from Unicode category Lu.",
+    "limits": "The theorem characterizes the Latin-1 intervals and stride membership in the pinned Unicode 17.0.0 Lu ranges for every applicable rune. Signed int32 values outside the Unicode range are included.",
+    "configurations": "Direct Go and compiled Lean compared with expanded Unicode category ranges on 68,671 signed rune inputs each, including 8,671 boundary cases and 20,000 each from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.Classification.isUpper_outside",
+      "GoLean.Unicode.Classification.isUpper_categories",
+      "GoLean.Unicode.Classification.isUpper_spec"
+    ],
+    "check": "difftest/unicode/classification/check.go",
+    "control": "difftest/unicode/classification/review/main.go",
+    "review": "coverage/packages/unicode/IsUpper.md"
+  },
+  "IsTitle": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/Classification.lean",
+    "model_symbol": "GoLean.Unicode.Classification.isTitle",
+    "claim": "Reports membership in Unicode titlecase category Lt, rejecting all Latin-1 and out-of-range values.",
+    "limits": "The theorem characterizes stride membership in the pinned Unicode 17.0.0 Lt ranges and rejects Latin-1 and out-of-range values. The native range-search strategy is outside scope.",
+    "configurations": "Direct Go and compiled Lean compared with expanded Unicode category ranges on 68,671 signed rune inputs each, including 8,671 boundary cases and 20,000 each from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.Classification.isTitle_outside",
+      "GoLean.Unicode.Classification.isTitle_categories",
+      "GoLean.Unicode.Classification.isTitle_spec"
+    ],
+    "check": "difftest/unicode/classification/check.go",
+    "control": "difftest/unicode/classification/review-membership/main.go",
+    "review": "coverage/packages/unicode/IsTitle.md"
+  },
+  "IsSpace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/Classification.lean",
+    "model_symbol": "GoLean.Unicode.Classification.isSpace",
+    "claim": "Reports Unicode White_Space membership, including the eight Latin-1 code points and the non-Latin spaces and separators.",
+    "limits": "Covers default Unicode 17.0.0 membership. The model abstracts the table lookup and accepts signed rune inputs.",
+    "configurations": "Direct Go and compiled Lean compared with expanded Unicode category ranges on 68,671 signed rune inputs each, including 8,671 boundary cases and 20,000 each from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.Classification.isSpace_latin",
+      "GoLean.Unicode.Classification.isSpace_nonLatin"
+    ],
+    "check": "difftest/unicode/classification/check.go",
+    "control": "difftest/unicode/classification/review-membership/main.go",
+    "review": "coverage/packages/unicode/IsSpace.md"
+  },
+  "IsControl": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/Classification.lean",
+    "model_symbol": "GoLean.Unicode.Classification.isControl",
+    "claim": "Reports Unicode Cc membership, exactly the C0 and C1 controls.",
+    "limits": "Covers default Unicode 17.0.0 membership. The model abstracts the table lookup and accepts signed rune inputs.",
+    "configurations": "Direct Go and compiled Lean compared with expanded Unicode category ranges on 68,671 signed rune inputs each, including 8,671 boundary cases and 20,000 each from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.Classification.isControl_spec"
+    ],
+    "check": "difftest/unicode/classification/check.go",
+    "control": "difftest/unicode/classification/review-membership/main.go",
+    "review": "coverage/packages/unicode/IsControl.md"
+  },
+  "IsMark": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/Classification.lean",
+    "model_symbol": "GoLean.Unicode.Classification.isMark",
+    "claim": "Reports membership in Unicode general category M.",
+    "limits": "The theorem characterizes stride membership in the pinned Unicode 17.0.0 M ranges and rejects out-of-range values. The native range search and Latin-1 property table are outside scope.",
+    "configurations": "Direct Go and compiled Lean compared with expanded Unicode category ranges on 68,671 signed rune inputs each, including 8,671 boundary cases and 20,000 each from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.Classification.isMark_outside",
+      "GoLean.Unicode.Classification.isMark_examples",
+      "GoLean.Unicode.Classification.isMark_spec"
+    ],
+    "check": "difftest/unicode/classification/check.go",
+    "control": "difftest/unicode/classification/review-categories/main.go",
+    "review": "coverage/packages/unicode/IsMark.md"
+  },
+  "IsNumber": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/Classification.lean",
+    "model_symbol": "GoLean.Unicode.Classification.isNumber",
+    "claim": "Reports membership in Unicode general category N.",
+    "limits": "The theorem characterizes stride membership in the pinned Unicode 17.0.0 N ranges and rejects out-of-range values. The native range search and Latin-1 property table are outside scope.",
+    "configurations": "Direct Go and compiled Lean compared with expanded Unicode category ranges on 68,671 signed rune inputs each, including 8,671 boundary cases and 20,000 each from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.Classification.isNumber_outside",
+      "GoLean.Unicode.Classification.isNumber_examples",
+      "GoLean.Unicode.Classification.isNumber_spec"
+    ],
+    "check": "difftest/unicode/classification/check.go",
+    "control": "difftest/unicode/classification/review-categories/main.go",
+    "review": "coverage/packages/unicode/IsNumber.md"
+  },
+  "IsPunct": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/Classification.lean",
+    "model_symbol": "GoLean.Unicode.Classification.isPunct",
+    "claim": "Reports membership in Unicode general category P.",
+    "limits": "The theorem characterizes stride membership in the pinned Unicode 17.0.0 P ranges and rejects out-of-range values. The native range search and Latin-1 property table are outside scope.",
+    "configurations": "Direct Go and compiled Lean compared with expanded Unicode category ranges on 68,671 signed rune inputs each, including 8,671 boundary cases and 20,000 each from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.Classification.isPunct_outside",
+      "GoLean.Unicode.Classification.isPunct_examples",
+      "GoLean.Unicode.Classification.isPunct_spec"
+    ],
+    "check": "difftest/unicode/classification/check.go",
+    "control": "difftest/unicode/classification/review-categories/main.go",
+    "review": "coverage/packages/unicode/IsPunct.md"
+  },
+  "IsSymbol": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/Classification.lean",
+    "model_symbol": "GoLean.Unicode.Classification.isSymbol",
+    "claim": "Reports membership in Unicode general category S.",
+    "limits": "The theorem characterizes stride membership in the pinned Unicode 17.0.0 S ranges and rejects out-of-range values. The native range search and Latin-1 property table are outside scope.",
+    "configurations": "Direct Go and compiled Lean compared with expanded Unicode category ranges on 68,671 signed rune inputs each, including 8,671 boundary cases and 20,000 each from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.Classification.isSymbol_outside",
+      "GoLean.Unicode.Classification.isSymbol_examples",
+      "GoLean.Unicode.Classification.isSymbol_spec"
+    ],
+    "check": "difftest/unicode/classification/check.go",
+    "control": "difftest/unicode/classification/review-categories/main.go",
+    "review": "coverage/packages/unicode/IsSymbol.md"
+  },
+  "IsGraphic": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/Classification.lean",
+    "model_symbol": "GoLean.Unicode.Classification.isGraphic",
+    "claim": "Reports membership in Unicode categories L, M, N, P, S, or Zs.",
+    "limits": "Models the default Unicode 17.0.0 categories; native Latin-1 dispatch and table search are abstracted.",
+    "configurations": "Direct Go and compiled Lean compared with expanded Unicode category ranges on 68,671 signed rune inputs each, including 8,671 boundary cases and 20,000 each from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.Classification.isGraphic_categories"
+    ],
+    "check": "difftest/unicode/classification/check.go",
+    "control": "difftest/unicode/classification/review-print/main.go",
+    "review": "coverage/packages/unicode/IsGraphic.md"
+  },
+  "IsPrint": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/Classification.lean",
+    "model_symbol": "GoLean.Unicode.Classification.isPrint",
+    "claim": "Reports membership in Unicode categories L, M, N, P, or S, and accepts ASCII space.",
+    "limits": "Models the default Unicode 17.0.0 categories; native Latin-1 dispatch and table search are abstracted.",
+    "configurations": "Direct Go and compiled Lean compared with expanded Unicode category ranges on 68,671 signed rune inputs each, including 8,671 boundary cases and 20,000 each from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.Classification.isPrint_categories"
+    ],
+    "check": "difftest/unicode/classification/check.go",
+    "control": "difftest/unicode/classification/review-print/main.go",
+    "review": "coverage/packages/unicode/IsPrint.md"
+  },
+  "Is": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/RangeIs.lean",
+    "model_symbol": "GoLean.Unicode.RangeIs.is",
+    "claim": "Reports membership in the selected range table for signed runes, honoring each stride. A nil table panics.",
+    "limits": "Sorted disjoint ranges with positive strides. R16 is confined to the BMP and R32 to supplementary Unicode code points. Linear and binary search are compared by result, with panic payload and timing outside the claim.",
+    "configurations": "Direct pinned Go, compiled Lean and member enumeration on 114 boundaries and 60,000 cases using PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.RangeIs.is_nil",
+      "GoLean.Unicode.RangeIs.is_negative",
+      "GoLean.Unicode.RangeIs.is_bmp",
+      "GoLean.Unicode.RangeIs.is_supplementary",
+      "GoLean.Unicode.RangeIs.is_bmp_stride",
+      "GoLean.Unicode.RangeIs.is_supplementary_stride"
+    ],
+    "check": "difftest/unicode/range-is/check.go",
+    "control": "difftest/unicode/range-is/review/main.go",
+    "review": "coverage/packages/unicode/Is.md"
+  },
+  "ToUpper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/CaseConversion.lean",
+    "model_symbol": "GoLean.Unicode.CaseConversion.toUpper",
+    "claim": "Maps a signed rune to its simple uppercase result using the ASCII branch and the pinned default Unicode 17.0.0 case ranges. Leaves an unmapped rune unchanged.",
+    "limits": "The model uses signed integers for int32 rune inputs and models the default case table. It bounds the binary search by the number of ranges, uses pair parity for alternating ranges and handles above-Unicode values directly. Table changes, SpecialCase overrides and multi-rune mappings are outside the claim. Lean proves the ASCII branch, exact binary-search hit or miss on the sorted disjoint pinned ranges, and the ordinary and alternating mappings for every modeled input. The differential check exercises every code point contained in a case range and samples unmapped inputs.",
+    "configurations": "Native direct Go 1.27.0 on Darwin/arm64. 63,308 cases including every ASCII rune, all 2,989 code points contained in case table ranges, range neighbors, signed extremes, surrogates, and 60,000 cases across PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.CaseConversion.toUpper_ascii",
+      "GoLean.Unicode.CaseConversion.toUpper_examples",
+      "GoLean.Unicode.CaseConversion.toUpper_spec"
+    ],
+    "check": "difftest/unicode/case-conversion/check.go",
+    "review_sources": [
+      "difftest/unicode/case-conversion/generate.go"
+    ],
+    "control": "difftest/unicode/case-conversion/review/main.go",
+    "review": "coverage/packages/unicode/ToUpper.md"
+  },
+  "ToLower": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/CaseConversion.lean",
+    "model_symbol": "GoLean.Unicode.CaseConversion.toLower",
+    "claim": "Maps a signed rune to its simple lowercase result using the ASCII branch and the pinned default Unicode 17.0.0 case ranges. Leaves an unmapped rune unchanged.",
+    "limits": "The model uses signed integers for int32 rune inputs and models the default case table. It bounds the binary search by the number of ranges, uses pair parity for alternating ranges and handles above-Unicode values directly. Table changes, SpecialCase overrides and multi-rune mappings are outside the claim. Lean proves the ASCII branch, exact binary-search hit or miss on the sorted disjoint pinned ranges, and the ordinary and alternating mappings for every modeled input. The differential check exercises every code point contained in a case range and samples unmapped inputs.",
+    "configurations": "Native direct Go 1.27.0 on Darwin/arm64. 63,308 cases including every ASCII rune, all 2,989 code points contained in case table ranges, range neighbors, signed extremes, surrogates, and 60,000 cases across PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.CaseConversion.toLower_ascii",
+      "GoLean.Unicode.CaseConversion.toLower_examples",
+      "GoLean.Unicode.CaseConversion.toLower_spec"
+    ],
+    "check": "difftest/unicode/case-conversion/check.go",
+    "review_sources": [
+      "difftest/unicode/case-conversion/generate.go"
+    ],
+    "control": "difftest/unicode/case-conversion/review/main.go",
+    "review": "coverage/packages/unicode/ToLower.md"
+  },
+  "ToTitle": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/CaseConversion.lean",
+    "model_symbol": "GoLean.Unicode.CaseConversion.toTitle",
+    "claim": "Maps a signed rune to its simple titlecase result using the ASCII branch and the pinned default Unicode 17.0.0 case ranges. Leaves an unmapped rune unchanged.",
+    "limits": "The model uses signed integers for int32 rune inputs and models the default case table. It bounds the binary search by the number of ranges, uses pair parity for alternating ranges and handles above-Unicode values directly. Table changes, SpecialCase overrides and multi-rune mappings are outside the claim. Lean proves the ASCII branch, exact binary-search hit or miss on the sorted disjoint pinned ranges, and the ordinary and alternating mappings for every modeled input. The differential check exercises every code point contained in a case range and samples unmapped inputs.",
+    "configurations": "Native direct Go 1.27.0 on Darwin/arm64. 63,308 cases including every ASCII rune, all 2,989 code points contained in case table ranges, range neighbors, signed extremes, surrogates, and 60,000 cases across PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.CaseConversion.toTitle_ascii",
+      "GoLean.Unicode.CaseConversion.toTitle_examples",
+      "GoLean.Unicode.CaseConversion.toTitle_spec"
+    ],
+    "check": "difftest/unicode/case-conversion/check.go",
+    "review_sources": [
+      "difftest/unicode/case-conversion/generate.go"
+    ],
+    "control": "difftest/unicode/case-conversion/review/main.go",
+    "review": "coverage/packages/unicode/ToTitle.md"
+  },
+  "In": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/RangeIs.lean",
+    "model_symbol": "GoLean.Unicode.RangeIs.inTables",
+    "claim": "Tests tables in order. Returns true at the first match, false for an empty or fully missing list, and panics if a nil table is reached.",
+    "limits": "Sorted disjoint ranges with positive strides. R16 is confined to the BMP and R32 to supplementary Unicode code points. Linear and binary search are compared by result, with panic payload and timing outside the claim. Nil and empty table lists are equivalent.",
+    "configurations": "Pinned Go, compiled Lean and member enumeration on 200 ordered table-list boundaries and 60,000 cases using PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.RangeIs.inTables_empty",
+      "GoLean.Unicode.RangeIs.inTables_step"
+    ],
+    "check": "difftest/unicode/range-is/check.go",
+    "control": "difftest/unicode/range-is/review/main.go",
+    "review": "coverage/packages/unicode/In.md"
+  },
+  "IsOneOf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/RangeIs.lean",
+    "model_symbol": "GoLean.Unicode.RangeIs.isOneOf",
+    "claim": "Tests tables in order. Returns true at the first match, false for an empty or fully missing list, and panics if a nil table is reached.",
+    "limits": "Sorted disjoint ranges with positive strides. R16 is confined to the BMP and R32 to supplementary Unicode code points. Linear and binary search are compared by result, with panic payload and timing outside the claim. Nil and empty table lists are equivalent.",
+    "configurations": "Pinned Go, compiled Lean and member enumeration on 200 ordered table-list boundaries and 60,000 cases using PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.RangeIs.isOneOf_empty",
+      "GoLean.Unicode.RangeIs.isOneOf_step"
+    ],
+    "check": "difftest/unicode/range-is/check.go",
+    "control": "difftest/unicode/range-is/review/main.go",
+    "review": "coverage/packages/unicode/IsOneOf.md"
+  },
+  "is16": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/RangeHelpers.lean",
+    "model_symbol": "GoLean.Unicode.RangeIs.is16",
+    "claim": "Reports membership in a sorted, disjoint list of unsigned 16-bit spans, honoring the stride.",
+    "limits": "Sorted disjoint positive-stride ranges and valid offsets. Observes the result, with search path, timing, and panic payload outside scope. For isExcludingLatin, BMP and supplementary entries stay in their respective Unicode planes.",
+    "configurations": "Pinned Go same-package overlay, compiled Lean and enumeration. 45 boundary cases and 60,000 cases using PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.RangeIs.is16_spec"
+    ],
+    "check": "difftest/unicode/range-helpers/check.go",
+    "review_sources": [
+      "difftest/unicode/range-helpers/testdata/export_test.go",
+      "difftest/unicode/range-helpers/testdata/ranges_test.go",
+      "difftest/unicode/range-helpers/review/testdata/helpers_test.go"
+    ],
+    "control": "difftest/unicode/range-helpers/review/main.go",
+    "review": "coverage/packages/unicode/is16.md"
+  },
+  "is32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/RangeHelpers.lean",
+    "model_symbol": "GoLean.Unicode.RangeIs.is32",
+    "claim": "Reports membership in a sorted, disjoint list of unsigned 32-bit spans, honoring the stride.",
+    "limits": "Sorted disjoint positive-stride ranges and valid offsets. Observes the result, with search path, timing, and panic payload outside scope. For isExcludingLatin, BMP and supplementary entries stay in their respective Unicode planes.",
+    "configurations": "Pinned Go same-package overlay, compiled Lean and enumeration. 45 boundary cases and 60,000 cases using PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.RangeIs.is32_spec"
+    ],
+    "check": "difftest/unicode/range-helpers/check.go",
+    "review_sources": [
+      "difftest/unicode/range-helpers/testdata/export_test.go",
+      "difftest/unicode/range-helpers/testdata/ranges_test.go",
+      "difftest/unicode/range-helpers/review/testdata/helpers_test.go"
+    ],
+    "control": "difftest/unicode/range-helpers/review/main.go",
+    "review": "coverage/packages/unicode/is32.md"
+  },
+  "isExcludingLatin": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/RangeHelpers.lean",
+    "model_symbol": "GoLean.Unicode.RangeIs.isExcludingLatin",
+    "claim": "Checks membership after dropping the LatinOffset prefix of the BMP ranges and preserving all supplementary ranges. A nil table panics.",
+    "limits": "Sorted disjoint positive-stride ranges and valid offsets. Observes the result, with search path, timing, and panic payload outside scope. For isExcludingLatin, BMP and supplementary entries stay in their respective Unicode planes.",
+    "configurations": "Pinned Go same-package overlay, compiled Lean and enumeration. 46 boundary cases and 60,000 cases using PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.RangeIs.isExcludingLatin_spec",
+      "GoLean.Unicode.RangeIs.isExcludingLatin_nil"
+    ],
+    "check": "difftest/unicode/range-helpers/check.go",
+    "review_sources": [
+      "difftest/unicode/range-helpers/testdata/export_test.go",
+      "difftest/unicode/range-helpers/testdata/ranges_test.go",
+      "difftest/unicode/range-helpers/review/testdata/helpers_test.go"
+    ],
+    "control": "difftest/unicode/range-helpers/review/main.go",
+    "review": "coverage/packages/unicode/isExcludingLatin.md"
+  },
+  "To": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/CaseConversion.lean",
+    "model_symbol": "GoLean.Unicode.CaseConversion.to",
+    "claim": "Applies the selected default upper, lower, or title case mapping, preserves unmapped runes for valid selectors, and returns U+FFFD for invalid selectors.",
+    "limits": "Default Go 1.27.0 Unicode 17.0.0 simple case table only. Arbitrary custom tables are outside this declaration. The native comparison samples invalid selectors -1 and 3. Lean proves every valid mapping against a linear lookup over the sorted disjoint pinned table and the invalid-selector rule for all signed values.",
+    "configurations": "63,308 signed rune cases per selector, including 3,308 deterministic cases and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.CaseConversion.to_invalid",
+      "GoLean.Unicode.CaseConversion.to_selectors",
+      "GoLean.Unicode.CaseConversion.to_examples",
+      "GoLean.Unicode.CaseConversion.to_spec"
+    ],
+    "check": "difftest/unicode/case-conversion/check.go",
+    "control": "difftest/unicode/custom-case/review/main.go",
+    "review": "coverage/packages/unicode/To.md",
+    "review_sources": [
+      "difftest/unicode/custom-case/testdata/export_test.go",
+      "difftest/unicode/custom-case/review/testdata/export_test.go",
+      "difftest/unicode/custom-case/review/testdata/case_test.go"
+    ]
+  },
+  "lookupCaseRange": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/CustomCase.lean",
+    "model_symbol": "GoLean.Unicode.CaseConversion.lookupCaseRange",
+    "claim": "Returns the matching entry of a sorted, disjoint custom case table, or nil.",
+    "limits": "Sorted disjoint case ranges with valid Unicode endpoints and representable rune arithmetic. Models alternating markers and missing mappings. Native lookup observes range fields and returned entry identity. Panic payload and timing are outside scope.",
+    "configurations": "Pinned Go direct public and private calls using a same-package overlay. Compares 280 boundaries and 60,000 sampled profiles from PCG seed pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.CaseConversion.lookupCaseRange_spec"
+    ],
+    "check": "difftest/unicode/custom-case/check.go",
+    "review_sources": [
+      "difftest/unicode/custom-case/testdata/export_test.go",
+      "difftest/unicode/custom-case/testdata/probe_test.go",
+      "difftest/unicode/custom-case/review/testdata/export_test.go",
+      "difftest/unicode/custom-case/review/testdata/case_test.go"
+    ],
+    "control": "difftest/unicode/custom-case/review/main.go",
+    "review": "coverage/packages/unicode/lookupCaseRange.md"
+  },
+  "convertCase": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/CustomCase.lean",
+    "model_symbol": "GoLean.Unicode.CaseConversion.convertCase",
+    "claim": "Applies the selected delta or alternating upper-lower offset and panics on a nil range or invalid selector.",
+    "limits": "Sorted disjoint case ranges with valid Unicode endpoints and representable rune arithmetic. Models alternating markers and missing mappings. Native lookup observes range fields and returned entry identity. Panic payload and timing are outside scope.",
+    "configurations": "Pinned Go direct public and private calls using a same-package overlay. Compares 280 boundaries and 60,000 sampled profiles from PCG seed pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.CaseConversion.convertCase_examples",
+      "GoLean.Unicode.CaseConversion.convertCase_selected",
+      "GoLean.Unicode.CaseConversion.convertCase_nil",
+      "GoLean.Unicode.CaseConversion.convertCase_invalid"
+    ],
+    "check": "difftest/unicode/custom-case/check.go",
+    "review_sources": [
+      "difftest/unicode/custom-case/testdata/export_test.go",
+      "difftest/unicode/custom-case/testdata/probe_test.go",
+      "difftest/unicode/custom-case/review/testdata/export_test.go",
+      "difftest/unicode/custom-case/review/testdata/case_test.go"
+    ],
+    "control": "difftest/unicode/custom-case/review/main.go",
+    "review": "coverage/packages/unicode/convertCase.md"
+  },
+  "to": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/CustomCase.lean",
+    "model_symbol": "GoLean.Unicode.CaseConversion.toWithRanges",
+    "claim": "Returns the custom mapped rune and a presence flag, preserving an unmapped rune and returning U+FFFD with false for an invalid selector.",
+    "limits": "Sorted disjoint case ranges with valid Unicode endpoints and representable rune arithmetic. Models alternating markers and missing mappings. Native lookup observes range fields and returned entry identity. Panic payload and timing are outside scope.",
+    "configurations": "Pinned Go direct public and private calls using a same-package overlay. Compares 280 boundaries and 60,000 sampled profiles from PCG seed pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.CaseConversion.toWithRanges_invalid",
+      "GoLean.Unicode.CaseConversion.toWithRanges_valid"
+    ],
+    "check": "difftest/unicode/custom-case/check.go",
+    "review_sources": [
+      "difftest/unicode/custom-case/testdata/export_test.go",
+      "difftest/unicode/custom-case/testdata/probe_test.go",
+      "difftest/unicode/custom-case/review/testdata/export_test.go",
+      "difftest/unicode/custom-case/review/testdata/case_test.go"
+    ],
+    "control": "difftest/unicode/custom-case/review/main.go",
+    "review": "coverage/packages/unicode/to-private.md"
+  },
+  "SpecialCase.ToUpper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/CustomCase.lean",
+    "model_symbol": "GoLean.Unicode.CaseConversion.specialToUpper",
+    "claim": "Uses the custom mapping whenever present, including a zero delta, and falls back to default conversion on a miss.",
+    "limits": "Sorted disjoint case ranges with valid Unicode endpoints and representable rune arithmetic. Models alternating markers and missing mappings. Native lookup observes range fields and returned entry identity. Panic payload and timing are outside scope.",
+    "configurations": "Pinned Go direct public and private calls using a same-package overlay. Compares 280 boundaries and 60,000 sampled profiles from PCG seed pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.CaseConversion.specialToUpper_empty",
+      "GoLean.Unicode.CaseConversion.specialToUpper_identity",
+      "GoLean.Unicode.CaseConversion.specialToUpper_outcome"
+    ],
+    "check": "difftest/unicode/custom-case/check.go",
+    "review_sources": [
+      "difftest/unicode/custom-case/testdata/export_test.go",
+      "difftest/unicode/custom-case/testdata/probe_test.go",
+      "difftest/unicode/custom-case/review/testdata/export_test.go",
+      "difftest/unicode/custom-case/review/testdata/case_test.go"
+    ],
+    "control": "difftest/unicode/custom-case/review/main.go",
+    "review": "coverage/packages/unicode/SpecialCase.ToUpper.md"
+  },
+  "SpecialCase.ToLower": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/CustomCase.lean",
+    "model_symbol": "GoLean.Unicode.CaseConversion.specialToLower",
+    "claim": "Uses the custom mapping whenever present, including a zero delta, and falls back to default conversion on a miss.",
+    "limits": "Sorted disjoint case ranges with valid Unicode endpoints and representable rune arithmetic. Models alternating markers and missing mappings. Native lookup observes range fields and returned entry identity. Panic payload and timing are outside scope.",
+    "configurations": "Pinned Go direct public and private calls using a same-package overlay. Compares 280 boundaries and 60,000 sampled profiles from PCG seed pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.CaseConversion.specialToLower_empty",
+      "GoLean.Unicode.CaseConversion.specialToLower_identity",
+      "GoLean.Unicode.CaseConversion.specialToLower_outcome"
+    ],
+    "check": "difftest/unicode/custom-case/check.go",
+    "review_sources": [
+      "difftest/unicode/custom-case/testdata/export_test.go",
+      "difftest/unicode/custom-case/testdata/probe_test.go",
+      "difftest/unicode/custom-case/review/testdata/export_test.go",
+      "difftest/unicode/custom-case/review/testdata/case_test.go"
+    ],
+    "control": "difftest/unicode/custom-case/review/main.go",
+    "review": "coverage/packages/unicode/SpecialCase.ToLower.md"
+  },
+  "SpecialCase.ToTitle": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/CustomCase.lean",
+    "model_symbol": "GoLean.Unicode.CaseConversion.specialToTitle",
+    "claim": "Uses the custom mapping whenever present, including a zero delta, and falls back to default conversion on a miss.",
+    "limits": "Sorted disjoint case ranges with valid Unicode endpoints and representable rune arithmetic. Models alternating markers and missing mappings. Native lookup observes range fields and returned entry identity. Panic payload and timing are outside scope.",
+    "configurations": "Pinned Go direct public and private calls using a same-package overlay. Compares 280 boundaries and 60,000 sampled profiles from PCG seed pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.CaseConversion.specialToTitle_empty",
+      "GoLean.Unicode.CaseConversion.specialToTitle_identity",
+      "GoLean.Unicode.CaseConversion.specialToTitle_outcome"
+    ],
+    "check": "difftest/unicode/custom-case/check.go",
+    "review_sources": [
+      "difftest/unicode/custom-case/testdata/export_test.go",
+      "difftest/unicode/custom-case/testdata/probe_test.go",
+      "difftest/unicode/custom-case/review/testdata/export_test.go",
+      "difftest/unicode/custom-case/review/testdata/case_test.go"
+    ],
+    "control": "difftest/unicode/custom-case/review/main.go",
+    "review": "coverage/packages/unicode/SpecialCase.ToTitle.md"
+  },
+  "SimpleFold": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unicode/SimpleFold.lean",
+    "model_symbol": "GoLean.Unicode.simpleFold",
+    "claim": "Returns the next rune in the pinned Unicode 17.0.0 simple folding orbit, wrapping at its end. Returns the input if the orbit is a singleton or the input is outside the Unicode range.",
+    "limits": "The model uses signed integers for int32 rune inputs and the pinned half-open lower-bound search on the special orbit table. It delegates the fallback to the uppercase and lowercase models. Lean proves the table priority, identity outside the table domains, and that every modeled cycle closes within four steps and its edges pick the least greater member or wrap to the minimum. Cycle membership comes from the modeled pinned successor graph, without assertion of an independent Unicode data standard. The differential also checks the packed Go-derived model. Unmapped Unicode runes are sampled in the differential comparison.",
+    "configurations": "Native direct Go 1.27.0 on Darwin/arm64. 63,312 inputs include every ASCII rune, every code point contained in a case range, all 2,994 nonidentity orbit members, range neighbors, surrogates, and signed extremes. Includes 60,000 cases across PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Unicode.simpleFold_outside",
+      "GoLean.Unicode.simpleFold_KelvinCycle",
+      "GoLean.Unicode.simpleFold_orbitOverrides",
+      "GoLean.Unicode.simpleFold_defaultPair",
+      "GoLean.Unicode.simpleFold_ascii",
+      "GoLean.Unicode.simpleFold_special",
+      "GoLean.Unicode.simpleFold_default",
+      "GoLean.Unicode.simpleFold_default_identity",
+      "GoLean.Unicode.simpleFold_orderedOrbit",
+      "GoLean.Unicode.simpleFold_singleton"
+    ],
+    "check": "difftest/unicode/simple-fold/check.go",
+    "review_sources": [
+      "difftest/unicode/simple-fold/generate.go"
+    ],
+    "control": "difftest/unicode/simple-fold/review/main.go",
+    "review": "coverage/packages/unicode/SimpleFold.md"
+  }
+}

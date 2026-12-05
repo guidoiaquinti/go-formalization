@@ -7,7 +7,13 @@ Reviewed author commit `b42b924` against pinned Go 1.27.0. A signed second offse
 Pinned Go and Lean passed 2,048 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Seven independent literal fixtures reject ten incorrect observations. The decoder scope uses ordinary valid records and malformed headers. The Local fixture uses a fixed offset, and allocation growth capacity is outside scope.
 
 Run the [reviewer control](../../../difftest/time/binary-format/review/main.go) with `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/time/binary-format/review`.
-Evidence SHA-256: `d08c4e296e391b68abdc99caffb53642ab2eb2a609254b97879b46ea72ffea30`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/BinaryFormat.lean) · [Comparison](../../../difftest/time/binary-format/check.go)
+
+Evidence SHA-256: `0599d9c8f943d0f1201eabf278e9c3e4fdede54e263602fad5dedc4de92fe79e`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `d7015338f5b0add7826bdad97fec24d1f25534f1a4308bf7c9bbe73c92c8cd73`.
 

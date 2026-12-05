@@ -1,0 +1,1598 @@
+{
+  "QuoteMeta": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Text.lean",
+    "check": "difftest/regexp/text/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 public calls. 416 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering all byte values, regexp modes, and nil, empty and spare-capacity destinations.",
+    "model_symbol": "GoLean.Regexp.quoteMeta",
+    "claim": "Escapes the fourteen metacharacter bytes and preserves every other byte in order, including invalid UTF-8.",
+    "limits": "Uses an abstract stored expression rather than modeling compilation. Growth capacity and backing identity for zero-capacity slices are outside scope. QuoteMeta is verified on arbitrary bytes, with compilability and literal matching checked on valid UTF-8 only.",
+    "theorems": [
+      "GoLean.Regexp.quoteMeta_plain"
+    ]
+  },
+  "Regexp.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Text.lean",
+    "check": "difftest/regexp/text/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 public calls. 416 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering all byte values, regexp modes, and nil, empty and spare-capacity destinations.",
+    "model_symbol": "GoLean.Regexp.regexpString",
+    "claim": "Returns the stored expression byte-for-byte, including on the zero value. A nil receiver panics.",
+    "limits": "Uses an abstract stored expression rather than modeling compilation. Growth capacity and backing identity for zero-capacity slices are outside scope. QuoteMeta is verified on arbitrary bytes, with compilability and literal matching checked on valid UTF-8 only.",
+    "theorems": [
+      "GoLean.Regexp.regexpString_stored"
+    ]
+  },
+  "Regexp.AppendText": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Text.lean",
+    "check": "difftest/regexp/text/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 public calls. 416 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering all byte values, regexp modes, and nil, empty and spare-capacity destinations.",
+    "model_symbol": "GoLean.Regexp.regexpAppendText",
+    "claim": "Appends the stored expression bytes to the supplied prefix and reuses positive backing capacity when sufficient. A nil receiver panics.",
+    "limits": "Uses an abstract stored expression rather than modeling compilation. Growth capacity and backing identity for zero-capacity slices are outside scope. QuoteMeta is verified on arbitrary bytes, with compilability and literal matching checked on valid UTF-8 only.",
+    "theorems": [
+      "GoLean.Regexp.regexpAppendText_nilPrefix"
+    ]
+  },
+  "Regexp.MarshalText": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Text.lean",
+    "check": "difftest/regexp/text/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 public calls. 416 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering all byte values, regexp modes, and nil, empty and spare-capacity destinations.",
+    "model_symbol": "GoLean.Regexp.regexpMarshalText",
+    "claim": "Returns the same bytes and nil-slice behavior as AppendText with a nil prefix. A nil receiver panics.",
+    "limits": "Uses an abstract stored expression rather than modeling compilation. Growth capacity and backing identity for zero-capacity slices are outside scope. QuoteMeta is verified on arbitrary bytes, with compilability and literal matching checked on valid UTF-8 only.",
+    "theorems": [
+      "GoLean.Regexp.regexpMarshalText_appendNil"
+    ]
+  },
+  "Regexp.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Metadata.lean",
+    "check": "difftest/regexp/metadata/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 576 boundary rows and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including duplicate and empty names, nil receivers and copy isolation.",
+    "model_symbol": "GoLean.Regexp.regexpCopy",
+    "claim": "Returns a distinct shallow copy with equivalent fields and independently changeable longest preference.",
+    "limits": "Projects compiled metadata and models prefix/name equality via exact string tokens. Go additionally checks backing storage and fresh copy identity and uses compiled examples for observable selection behavior. Engine and compiler internals outside the selected declarations are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.regexpCopy_preserves"
+    ]
+  },
+  "Regexp.Longest": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Metadata.lean",
+    "check": "difftest/regexp/metadata/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 576 boundary rows and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including duplicate and empty names, nil receivers and copy isolation.",
+    "model_symbol": "GoLean.Regexp.regexpLongest",
+    "claim": "Sets leftmost-longest preference without changing other fields.",
+    "limits": "Projects compiled metadata and models prefix/name equality via exact string tokens. Go additionally checks backing storage and fresh copy identity and uses compiled examples for observable selection behavior. Engine and compiler internals outside the selected declarations are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.regexpLongest_sets"
+    ]
+  },
+  "Regexp.NumSubexp": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Metadata.lean",
+    "check": "difftest/regexp/metadata/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 576 boundary rows and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including duplicate and empty names, nil receivers and copy isolation.",
+    "model_symbol": "GoLean.Regexp.regexpNumSubexp",
+    "claim": "Returns the stored capture count.",
+    "limits": "Projects compiled metadata and models prefix/name equality via exact string tokens. Go additionally checks backing storage and fresh copy identity and uses compiled examples for observable selection behavior. Engine and compiler internals outside the selected declarations are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.regexpNumSubexp_stored"
+    ]
+  },
+  "Regexp.SubexpNames": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Metadata.lean",
+    "check": "difftest/regexp/metadata/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 576 boundary rows and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including duplicate and empty names, nil receivers and copy isolation.",
+    "model_symbol": "GoLean.Regexp.regexpSubexpNames",
+    "claim": "Returns the stored names slice, preserving names, capacity, nil state and backing storage.",
+    "limits": "Projects compiled metadata and models prefix/name equality via exact string tokens. Go additionally checks backing storage and fresh copy identity and uses compiled examples for observable selection behavior. Engine and compiler internals outside the selected declarations are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.regexpSubexpNames_stored"
+    ]
+  },
+  "Regexp.SubexpIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Metadata.lean",
+    "check": "difftest/regexp/metadata/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 576 boundary rows and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including duplicate and empty names, nil receivers and copy isolation.",
+    "model_symbol": "GoLean.Regexp.regexpSubexpIndex",
+    "claim": "Finds the first occurrence of a nonempty name, or returns minus one for empty or absent names.",
+    "limits": "Projects compiled metadata and models prefix/name equality via exact string tokens. Go additionally checks backing storage and fresh copy identity and uses compiled examples for observable selection behavior. Engine and compiler internals outside the selected declarations are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.regexpSubexpIndex_empty"
+    ]
+  },
+  "Regexp.LiteralPrefix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Metadata.lean",
+    "check": "difftest/regexp/metadata/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 576 boundary rows and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including duplicate and empty names, nil receivers and copy isolation.",
+    "model_symbol": "GoLean.Regexp.regexpLiteralPrefix",
+    "claim": "Returns the exact stored literal prefix and completeness flag.",
+    "limits": "Projects compiled metadata and models prefix/name equality via exact string tokens. Go additionally checks backing storage and fresh copy identity and uses compiled examples for observable selection behavior. Engine and compiler internals outside the selected declarations are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.regexpLiteralPrefix_stored"
+    ]
+  },
+  "Regexp.Expand": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Expansion.lean",
+    "check": "difftest/regexp/expand/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. Explicit malformed and Unicode boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering raw byte templates, duplicates and valid capture ranges.",
+    "model_symbol": "GoLean.Regexp.regexpExpand",
+    "claim": "Appends byte-source capture substitutions, preserving an existing destination prefix and literal bytes.",
+    "limits": "Valid regexp receivers and capture coordinates with disjoint destination/source storage. Unicode letter/digit membership for non-ASCII input is supplied by the pinned Go classifier. Models byte output, excluding allocation capacity, overlap and invalid capture indices.",
+    "theorems": [
+      "GoLean.Regexp.regexpExpand_empty"
+    ]
+  },
+  "Regexp.ExpandString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Expansion.lean",
+    "check": "difftest/regexp/expand/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. Explicit malformed and Unicode boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering raw byte templates, duplicates and valid capture ranges.",
+    "model_symbol": "GoLean.Regexp.regexpExpandString",
+    "claim": "Appends string-source capture substitutions at byte offsets with the same template rules.",
+    "limits": "Valid regexp receivers and capture coordinates with disjoint destination/source storage. Unicode letter/digit membership for non-ASCII input is supplied by the pinned Go classifier. Models byte output, excluding allocation capacity, overlap and invalid capture indices.",
+    "theorems": [
+      "GoLean.Regexp.regexpExpandString_empty"
+    ]
+  },
+  "Regexp.expand": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Expansion.lean",
+    "check": "difftest/regexp/expand/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. Explicit malformed and Unicode boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering raw byte templates, duplicates and valid capture ranges.",
+    "model_symbol": "GoLean.Regexp.expand",
+    "claim": "Expands numeric and named captures, chooses the first participating duplicate name, and handles escaped or malformed dollar references.",
+    "limits": "Valid regexp receivers and capture coordinates with disjoint destination/source storage. Unicode letter/digit membership for non-ASCII input is supplied by the pinned Go classifier. Models byte output, excluding allocation capacity, overlap and invalid capture indices.",
+    "theorems": [
+      "GoLean.Regexp.expand_empty"
+    ]
+  },
+  "extract": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Expansion.lean",
+    "check": "difftest/regexp/expand/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. Explicit malformed and Unicode boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering raw byte templates, duplicates and valid capture ranges.",
+    "model_symbol": "GoLean.Regexp.extract",
+    "claim": "Recognizes maximal letter, digit and underscore references, handles braces, and parses decimal capture numbers with the pinned bound.",
+    "limits": "Valid regexp receivers and capture coordinates with disjoint destination/source storage. Unicode letter/digit membership for non-ASCII input is supplied by the pinned Go classifier. Models byte output, excluding allocation capacity, overlap and invalid capture indices.",
+    "theorems": [
+      "GoLean.Regexp.extract_empty"
+    ]
+  },
+  "inputBytes.canCheckPrefix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/InputMemory.lean",
+    "check": "difftest/regexp/input-memory/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. Explicit valid and malformed UTF-8, range and prefix boundaries, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Regexp.InputBytes.canCheckPrefix",
+    "claim": "Reports that the in-memory input supports non-consuming prefix checks.",
+    "limits": "Valid byte-slice receivers and bounded input/needle bytes. Tracks byte positions, runtime bounds failures and exact packed rune words. Does not cover nil receivers, compiled prefix inference or engine execution.",
+    "theorems": [
+      "GoLean.Regexp.InputBytes.canCheckPrefix_true"
+    ]
+  },
+  "inputBytes.context": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/InputMemory.lean",
+    "check": "difftest/regexp/input-memory/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. Explicit valid and malformed UTF-8, range and prefix boundaries, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Regexp.InputBytes.context",
+    "claim": "Packs the previous and next decoded runes at a byte position, using the end sentinel outside input.",
+    "limits": "Valid byte-slice receivers and bounded input/needle bytes. Tracks byte positions, runtime bounds failures and exact packed rune words. Does not cover nil receivers, compiled prefix inference or engine execution.",
+    "theorems": [
+      "GoLean.Regexp.InputBytes.context_negative"
+    ]
+  },
+  "inputBytes.hasPrefix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/InputMemory.lean",
+    "check": "difftest/regexp/input-memory/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. Explicit valid and malformed UTF-8, range and prefix boundaries, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Regexp.InputBytes.hasPrefix",
+    "claim": "Checks the corresponding stored prefix against the start of the input bytes.",
+    "limits": "Valid byte-slice receivers and bounded input/needle bytes. Tracks byte positions, runtime bounds failures and exact packed rune words. Does not cover nil receivers, compiled prefix inference or engine execution.",
+    "theorems": [
+      "GoLean.Regexp.InputBytes.hasPrefix_empty"
+    ]
+  },
+  "inputBytes.index": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/InputMemory.lean",
+    "check": "difftest/regexp/input-memory/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. Explicit valid and malformed UTF-8, range and prefix boundaries, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Regexp.InputBytes.index",
+    "claim": "Finds the corresponding stored prefix at a suffix-relative byte index, or reports absence. Out-of-bounds positions panic.",
+    "limits": "Valid byte-slice receivers and bounded input/needle bytes. Tracks byte positions, runtime bounds failures and exact packed rune words. Does not cover nil receivers, compiled prefix inference or engine execution.",
+    "theorems": [
+      "GoLean.Regexp.InputBytes.index_negative"
+    ]
+  },
+  "inputBytes.step": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/InputMemory.lean",
+    "check": "difftest/regexp/input-memory/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. Explicit valid and malformed UTF-8, range and prefix boundaries, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Regexp.InputBytes.step",
+    "claim": "Decodes one rune with its width at a byte position, or returns the end sentinel at and beyond the input length.",
+    "limits": "Valid byte-slice receivers and bounded input/needle bytes. Tracks byte positions, runtime bounds failures and exact packed rune words. Does not cover nil receivers, compiled prefix inference or engine execution.",
+    "theorems": [
+      "GoLean.Regexp.InputBytes.step_end"
+    ]
+  },
+  "inputString.canCheckPrefix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/InputMemory.lean",
+    "check": "difftest/regexp/input-memory/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. Explicit valid and malformed UTF-8, range and prefix boundaries, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Regexp.InputString.canCheckPrefix",
+    "claim": "Reports that the in-memory input supports non-consuming prefix checks.",
+    "limits": "Valid string receivers and bounded input/needle bytes. Tracks byte positions, runtime bounds failures and exact packed rune words. Does not cover nil receivers, compiled prefix inference or engine execution.",
+    "theorems": [
+      "GoLean.Regexp.InputString.canCheckPrefix_true"
+    ]
+  },
+  "inputString.context": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/InputMemory.lean",
+    "check": "difftest/regexp/input-memory/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. Explicit valid and malformed UTF-8, range and prefix boundaries, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Regexp.InputString.context",
+    "claim": "Packs the previous and next decoded runes at a byte position, using the end sentinel outside input.",
+    "limits": "Valid string receivers and bounded input/needle bytes. Tracks byte positions, runtime bounds failures and exact packed rune words. Does not cover nil receivers, compiled prefix inference or engine execution.",
+    "theorems": [
+      "GoLean.Regexp.InputString.context_sameBytes"
+    ]
+  },
+  "inputString.hasPrefix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/InputMemory.lean",
+    "check": "difftest/regexp/input-memory/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. Explicit valid and malformed UTF-8, range and prefix boundaries, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Regexp.InputString.hasPrefix",
+    "claim": "Checks the corresponding stored prefix against the start of the input bytes.",
+    "limits": "Valid string receivers and bounded input/needle bytes. Tracks byte positions, runtime bounds failures and exact packed rune words. Does not cover nil receivers, compiled prefix inference or engine execution.",
+    "theorems": [
+      "GoLean.Regexp.InputString.hasPrefix_empty"
+    ]
+  },
+  "inputString.index": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/InputMemory.lean",
+    "check": "difftest/regexp/input-memory/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. Explicit valid and malformed UTF-8, range and prefix boundaries, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Regexp.InputString.index",
+    "claim": "Finds the corresponding stored prefix at a suffix-relative byte index, or reports absence. Out-of-bounds positions panic.",
+    "limits": "Valid string receivers and bounded input/needle bytes. Tracks byte positions, runtime bounds failures and exact packed rune words. Does not cover nil receivers, compiled prefix inference or engine execution.",
+    "theorems": [
+      "GoLean.Regexp.InputString.index_negative"
+    ]
+  },
+  "inputString.step": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/InputMemory.lean",
+    "check": "difftest/regexp/input-memory/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. Explicit valid and malformed UTF-8, range and prefix boundaries, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Regexp.InputString.step",
+    "claim": "Decodes one rune with its width at a byte position, or returns the end sentinel at and beyond the input length.",
+    "limits": "Valid string receivers and bounded input/needle bytes. Tracks byte positions, runtime bounds failures and exact packed rune words. Does not cover nil receivers, compiled prefix inference or engine execution.",
+    "theorems": [
+      "GoLean.Regexp.InputString.step_end"
+    ]
+  },
+  "inputReader.step": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/InputReader.lean",
+    "check": "difftest/regexp/input-reader/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 192 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), testing three consecutive positions, EOF and custom errors, multibyte widths and nil prefix operands.",
+    "model_symbol": "GoLean.Regexp.InputReader.step",
+    "claim": "Rejects a wrong position before end of text without reading, advances by successful read widths, and sets end of text on callback errors.",
+    "limits": "Bounded positions and scripted RuneReader replies. Includes nil receivers for the four constant methods. Nil step receiver, native integer overflow, callback panics and regexp engine integration are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.InputReader.step_wrongPosition"
+    ]
+  },
+  "inputReader.canCheckPrefix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/InputReader.lean",
+    "check": "difftest/regexp/input-reader/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 192 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), testing three consecutive positions, EOF and custom errors, multibyte widths and nil prefix operands.",
+    "model_symbol": "GoLean.Regexp.InputReader.canCheckPrefix",
+    "claim": "Reports that a rune stream cannot check prefixes without consuming input.",
+    "limits": "Bounded positions and scripted RuneReader replies. Includes nil receivers for the four constant methods. Nil step receiver, native integer overflow, callback panics and regexp engine integration are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.InputReader.canCheckPrefix_false"
+    ]
+  },
+  "inputReader.hasPrefix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/InputReader.lean",
+    "check": "difftest/regexp/input-reader/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 192 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), testing three consecutive positions, EOF and custom errors, multibyte widths and nil prefix operands.",
+    "model_symbol": "GoLean.Regexp.InputReader.hasPrefix",
+    "claim": "Returns false without looking at the prefix or consuming input.",
+    "limits": "Bounded positions and scripted RuneReader replies. Includes nil receivers for the four constant methods. Nil step receiver, native integer overflow, callback panics and regexp engine integration are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.InputReader.hasPrefix_false"
+    ]
+  },
+  "inputReader.index": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/InputReader.lean",
+    "check": "difftest/regexp/input-reader/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 192 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), testing three consecutive positions, EOF and custom errors, multibyte widths and nil prefix operands.",
+    "model_symbol": "GoLean.Regexp.InputReader.index",
+    "claim": "Returns minus one without searching or consuming input.",
+    "limits": "Bounded positions and scripted RuneReader replies. Includes nil receivers for the four constant methods. Nil step receiver, native integer overflow, callback panics and regexp engine integration are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.InputReader.index_absent"
+    ]
+  },
+  "inputReader.context": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/InputReader.lean",
+    "check": "difftest/regexp/input-reader/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 192 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), testing three consecutive positions, EOF and custom errors, multibyte widths and nil prefix operands.",
+    "model_symbol": "GoLean.Regexp.InputReader.context",
+    "claim": "Returns the unused zero context without reading.",
+    "limits": "Bounded positions and scripted RuneReader replies. Includes nil receivers for the four constant methods. Nil step receiver, native integer overflow, callback panics and regexp engine integration are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.InputReader.context_zero"
+    ]
+  },
+  "inputs.clear": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Inputs.lean",
+    "check": "difftest/regexp/inputs/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 288 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including simultaneous fields, nil and empty views, typed nil interfaces and multibyte string lengths.",
+    "model_symbol": "GoLean.Regexp.Inputs.clear",
+    "claim": "Clears only one stored input reference, preferring nonnil bytes, then a nonnil RuneReader, then the string.",
+    "limits": "Valid inputs receivers and bounded input views. Models references as fixture tokens and Go separately checks object and backing identity. Later match execution and nil inputs receivers are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Inputs.clear_bytesFirst"
+    ]
+  },
+  "inputs.init": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Inputs.lean",
+    "check": "difftest/regexp/inputs/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 288 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including simultaneous fields, nil and empty views, typed nil interfaces and multibyte string lengths.",
+    "model_symbol": "GoLean.Regexp.Inputs.init",
+    "claim": "Initializes an embedded input in RuneReader, byte, then string priority and reports the in-memory byte length, or zero for a reader.",
+    "limits": "Valid inputs receivers and bounded input views. Models references as fixture tokens and Go separately checks object and backing identity. Later match execution and nil inputs receivers are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Inputs.init_readerFirst"
+    ]
+  },
+  "inputs.newBytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Inputs.lean",
+    "check": "difftest/regexp/inputs/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 288 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including simultaneous fields, nil and empty views, typed nil interfaces and multibyte string lengths.",
+    "model_symbol": "GoLean.Regexp.Inputs.newBytes",
+    "claim": "Stores the supplied byte view without copying and returns the embedded byte input.",
+    "limits": "Valid inputs receivers and bounded input views. Models references as fixture tokens and Go separately checks object and backing identity. Later match execution and nil inputs receivers are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Inputs.newBytes_preservesReader"
+    ]
+  },
+  "inputs.newReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Inputs.lean",
+    "check": "difftest/regexp/inputs/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 288 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including simultaneous fields, nil and empty views, typed nil interfaces and multibyte string lengths.",
+    "model_symbol": "GoLean.Regexp.Inputs.newReader",
+    "claim": "Stores the exact RuneReader interface, clears end-of-text state and resets the position to zero.",
+    "limits": "Valid inputs receivers and bounded input views. Models references as fixture tokens and Go separately checks object and backing identity. Later match execution and nil inputs receivers are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Inputs.newReader_resets"
+    ]
+  },
+  "inputs.newString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Inputs.lean",
+    "check": "difftest/regexp/inputs/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 288 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including simultaneous fields, nil and empty views, typed nil interfaces and multibyte string lengths.",
+    "model_symbol": "GoLean.Regexp.Inputs.newString",
+    "claim": "Stores the supplied string and returns the embedded string input.",
+    "limits": "Valid inputs receivers and bounded input views. Models references as fixture tokens and Go separately checks object and backing identity. Later match execution and nil inputs receivers are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Inputs.newString_preservesBytes"
+    ]
+  },
+  "lazyFlag.match": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/MachineState.lean",
+    "check": "difftest/regexp/machine-state/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. All 256 masks crossed with representative rune classes and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering nil, empty and occupied pools and captures.",
+    "model_symbol": "GoLean.Regexp.lazyFlagMatch",
+    "claim": "Reports whether every requested empty-width flag matches neighboring rune context, including negative sentinels and unknown flag bits.",
+    "limits": "Models bounded slice shapes and thread identities. Go checks capture backing values and queue allocation identity. Allocation failures, invalid nil pool entries and matcher integration are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.lazyFlagMatch_zero"
+    ]
+  },
+  "machine.alloc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/MachineState.lean",
+    "check": "difftest/regexp/machine-state/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. All 256 masks crossed with representative rune classes and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering nil, empty and occupied pools and captures.",
+    "model_symbol": "GoLean.Regexp.machineAlloc",
+    "claim": "Pops the most recent pooled thread or allocates fresh zeroed captures of the machine shape, then installs the supplied instruction.",
+    "limits": "Models bounded slice shapes and thread identities. Go checks capture backing values and queue allocation identity. Allocation failures, invalid nil pool entries and matcher integration are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.machineAlloc_empty"
+    ]
+  },
+  "machine.init": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/MachineState.lean",
+    "check": "difftest/regexp/machine-state/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. All 256 masks crossed with representative rune classes and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering nil, empty and occupied pools and captures.",
+    "model_symbol": "GoLean.Regexp.machineInit",
+    "claim": "Reslices pooled thread captures and then the machine capture slice. Bounds failure preserves completed earlier reslices.",
+    "limits": "Models bounded slice shapes and thread identities. Go checks capture backing values and queue allocation identity. Allocation failures, invalid nil pool entries and matcher integration are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.machineInit_negative_empty"
+    ]
+  },
+  "machine.clear": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/MachineState.lean",
+    "check": "difftest/regexp/machine-state/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. All 256 masks crossed with representative rune classes and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering nil, empty and occupied pools and captures.",
+    "model_symbol": "GoLean.Regexp.machineClear",
+    "claim": "Moves nonnil dense queue threads to the pool in queue order and resets the dense length.",
+    "limits": "Models bounded slice shapes and thread identities. Go checks capture backing values and queue allocation identity. Allocation failures, invalid nil pool entries and matcher integration are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.machineClear_empty"
+    ]
+  },
+  "Regexp.get": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/MachineCache.lean",
+    "check": "difftest/regexp/machine-cache/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. All five pool slots, 120 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Regexp.regexpGet",
+    "claim": "Installs regexp and program references on a pooled or fresh machine and grows captures and queues only at their respective thresholds.",
+    "limits": "Models a staged pool hit or miss, bounded capacities and stored reference presence. Go checks exact machine/program identity and capture values. Concurrent sync.Pool retention, garbage collection during a fixture, invalid slot values and allocation failures are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.regexpGet_reuse"
+    ]
+  },
+  "Regexp.put": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/MachineCache.lean",
+    "check": "difftest/regexp/machine-cache/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. All five pool slots, 120 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Regexp.regexpPut",
+    "claim": "Clears regexp and program references, clears the selected input field, and deposits the machine in the regexp’s selected pool.",
+    "limits": "Models a staged pool hit or miss, bounded capacities and stored reference presence. Go checks exact machine/program identity and capture values. Concurrent sync.Pool retention, garbage collection during a fixture, invalid slot values and allocation failures are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.regexpPut_clears"
+    ]
+  },
+  "newQueue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/OnePassQueue.lean",
+    "check": "difftest/regexp/onepass-queue/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 1,248 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full storage, stale slots, out-of-range keys and exhausted cursors.",
+    "model_symbol": "GoLean.Regexp.OnePassQueue.newQueue",
+    "claim": "Creates distinct zeroed sparse and dense arrays and empty cursors, or panics on negative sizes.",
+    "limits": "Bounded arrays of equal length and logical size within their backing. Go independently checks backing identity. Allocation failures, invalid nil receivers, oversized storage and uint32 wraparound are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.OnePassQueue.newQueue_zero"
+    ]
+  },
+  "queueOnePass.clear": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/OnePassQueue.lean",
+    "check": "difftest/regexp/onepass-queue/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 1,248 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full storage, stale slots, out-of-range keys and exhausted cursors.",
+    "model_symbol": "GoLean.Regexp.OnePassQueue.clear",
+    "claim": "Resets both cursors while retaining the two backing arrays.",
+    "limits": "Bounded arrays of equal length and logical size within their backing. Go independently checks backing identity. Allocation failures, invalid nil receivers, oversized storage and uint32 wraparound are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.OnePassQueue.clear_storage"
+    ]
+  },
+  "queueOnePass.contains": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/OnePassQueue.lean",
+    "check": "difftest/regexp/onepass-queue/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 1,248 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full storage, stale slots, out-of-range keys and exhausted cursors.",
+    "model_symbol": "GoLean.Regexp.OnePassQueue.contains",
+    "claim": "Validates the key through the sparse slot and occupied dense prefix.",
+    "limits": "Bounded arrays of equal length and logical size within their backing. Go independently checks backing identity. Allocation failures, invalid nil receivers, oversized storage and uint32 wraparound are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.OnePassQueue.contains_oob"
+    ]
+  },
+  "queueOnePass.empty": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/OnePassQueue.lean",
+    "check": "difftest/regexp/onepass-queue/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 1,248 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full storage, stale slots, out-of-range keys and exhausted cursors.",
+    "model_symbol": "GoLean.Regexp.OnePassQueue.empty",
+    "claim": "Tests whether the traversal cursor has reached the logical size.",
+    "limits": "Bounded arrays of equal length and logical size within their backing. Go independently checks backing identity. Allocation failures, invalid nil receivers, oversized storage and uint32 wraparound are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.OnePassQueue.empty_atSize"
+    ]
+  },
+  "queueOnePass.insert": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/OnePassQueue.lean",
+    "check": "difftest/regexp/onepass-queue/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 1,248 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full storage, stale slots, out-of-range keys and exhausted cursors.",
+    "model_symbol": "GoLean.Regexp.OnePassQueue.insert",
+    "claim": "Leaves an already present key unchanged and otherwise inserts into the queue.",
+    "limits": "Bounded arrays of equal length and logical size within their backing. Go independently checks backing identity. Allocation failures, invalid nil receivers, oversized storage and uint32 wraparound are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.OnePassQueue.insert_duplicate"
+    ]
+  },
+  "queueOnePass.insertNew": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/OnePassQueue.lean",
+    "check": "difftest/regexp/onepass-queue/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 1,248 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full storage, stale slots, out-of-range keys and exhausted cursors.",
+    "model_symbol": "GoLean.Regexp.OnePassQueue.insertNew",
+    "claim": "Writes the sparse slot before the dense slot, advances size on success and ignores out-of-range keys.",
+    "limits": "Bounded arrays of equal length and logical size within their backing. Go independently checks backing identity. Allocation failures, invalid nil receivers, oversized storage and uint32 wraparound are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.OnePassQueue.insertNew_oob"
+    ]
+  },
+  "queueOnePass.next": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/OnePassQueue.lean",
+    "check": "difftest/regexp/onepass-queue/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 1,248 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full storage, stale slots, out-of-range keys and exhausted cursors.",
+    "model_symbol": "GoLean.Regexp.OnePassQueue.next",
+    "claim": "Returns the indexed dense value and advances the cursor, or panics before advancement if it is out of backing bounds.",
+    "limits": "Bounded arrays of equal length and logical size within their backing. Go independently checks backing identity. Allocation failures, invalid nil receivers, oversized storage and uint32 wraparound are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.OnePassQueue.next_oob"
+    ]
+  },
+  "special": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Support.lean",
+    "check": "difftest/regexp/support/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls and package initialization. Exhausts all 256 byte values, plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with signed rune patterns, capture bounds and syntax trees.",
+    "model_symbol": "GoLean.Regexp.special",
+    "claim": "Checks ASCII metacharacters against the initialized bitmap and rejects all non-ASCII bytes.",
+    "limits": "Observes the bitmap after ordinary package initialization. Capture allocation identity and failure, arithmetic overflow, and malformed or cyclic syntax trees are outside scope. The syntax comparison uses bounded constructed trees.",
+    "theorems": [
+      "GoLean.Regexp.special_nonASCII"
+    ]
+  },
+  "init@regexp.go:692": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Support.lean",
+    "check": "difftest/regexp/support/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls and package initialization. Exhausts all 256 byte values, plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with signed rune patterns, capture bounds and syntax trees.",
+    "model_symbol": "GoLean.Regexp.specialInit",
+    "claim": "Initializes the complete 16-byte metacharacter bitmap by setting the known ASCII positions.",
+    "limits": "Observes the bitmap after ordinary package initialization. Capture allocation identity and failure, arithmetic overflow, and malformed or cyclic syntax trees are outside scope. The syntax comparison uses bounded constructed trees.",
+    "theorems": [
+      "GoLean.Regexp.specialInit_length"
+    ]
+  },
+  "newLazyFlag": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Support.lean",
+    "check": "difftest/regexp/support/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls and package initialization. Exhausts all 256 byte values, plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with signed rune patterns, capture bounds and syntax trees.",
+    "model_symbol": "GoLean.Regexp.newLazyFlag",
+    "claim": "Packs two exact signed rune bit patterns into high and low 32-bit words.",
+    "limits": "Observes the bitmap after ordinary package initialization. Capture allocation identity and failure, arithmetic overflow, and malformed or cyclic syntax trees are outside scope. The syntax comparison uses bounded constructed trees.",
+    "theorems": [
+      "GoLean.Regexp.newLazyFlag_bothEnds"
+    ]
+  },
+  "Regexp.pad": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Support.lean",
+    "check": "difftest/regexp/support/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls and package initialization. Exhausts all 256 byte values, plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with signed rune patterns, capture bounds and syntax trees.",
+    "model_symbol": "GoLean.Regexp.regexpPad",
+    "claim": "Preserves a nil match and fills short nonnil capture lists with minus-one markers without truncating existing indices.",
+    "limits": "Observes the bitmap after ordinary package initialization. Capture allocation identity and failure, arithmetic overflow, and malformed or cyclic syntax trees are outside scope. The syntax comparison uses bounded constructed trees.",
+    "theorems": [
+      "GoLean.Regexp.regexpPad_nil"
+    ]
+  },
+  "minInputLen": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Support.lean",
+    "check": "difftest/regexp/support/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls and package initialization. Exhausts all 256 byte values, plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with signed rune patterns, capture bounds and syntax trees.",
+    "model_symbol": "GoLean.Regexp.minInputLen",
+    "claim": "Computes minimum byte length through literals, repeats, concatenation and alternation, treating RuneError as a possible single invalid byte.",
+    "limits": "Observes the bitmap after ordinary package initialization. Capture allocation identity and failure, arithmetic overflow, and malformed or cyclic syntax trees are outside scope. The syntax comparison uses bounded constructed trees.",
+    "theorems": [
+      "GoLean.Regexp.minInputLen_any"
+    ]
+  },
+  "newBitState": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/BitState.lean",
+    "check": "difftest/regexp/bit-state/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 288 boundary rows and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering pool hits, zero and near-threshold programs, reset growth, continuations and repeated visits.",
+    "model_symbol": "GoLean.Regexp.BitState.newBitState",
+    "claim": "Reuses a staged pool entry or allocates fresh zero state on a cache miss.",
+    "limits": "Bounded valid instruction addresses, positions, and allocation sizes. Go checks pool and capture/visited contents directly; Lean tracks reset shapes and exact visited bits for visit/push. Concurrent pool retention, allocation failures and overflow are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.BitState.newBitState_hit"
+    ]
+  },
+  "freeBitState": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/BitState.lean",
+    "check": "difftest/regexp/bit-state/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 288 boundary rows and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering pool hits, zero and near-threshold programs, reset growth, continuations and repeated visits.",
+    "model_symbol": "GoLean.Regexp.BitState.freeBitState",
+    "claim": "Clears the active input reference before returning the same state to its pool.",
+    "limits": "Bounded valid instruction addresses, positions, and allocation sizes. Go checks pool and capture/visited contents directly; Lean tracks reset shapes and exact visited bits for visit/push. Concurrent pool retention, allocation failures and overflow are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.BitState.freeBitState_clearsBytes"
+    ]
+  },
+  "maxBitStateLen": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/BitState.lean",
+    "check": "difftest/regexp/bit-state/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 288 boundary rows and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering pool hits, zero and near-threshold programs, reset growth, continuations and repeated visits.",
+    "model_symbol": "GoLean.Regexp.BitState.maxBitStateLen",
+    "claim": "Computes the backtracking input size limit, returns zero above the program bound, and observes division by zero for an empty program.",
+    "limits": "Bounded valid instruction addresses, positions, and allocation sizes. Go checks pool and capture/visited contents directly; Lean tracks reset shapes and exact visited bits for visit/push. Concurrent pool retention, allocation failures and overflow are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.BitState.maxBitStateLen_above"
+    ]
+  },
+  "shouldBacktrack": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/BitState.lean",
+    "check": "difftest/regexp/bit-state/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 288 boundary rows and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering pool hits, zero and near-threshold programs, reset growth, continuations and repeated visits.",
+    "model_symbol": "GoLean.Regexp.BitState.shouldBacktrack",
+    "claim": "Allows programs with at most 500 instructions.",
+    "limits": "Bounded valid instruction addresses, positions, and allocation sizes. Go checks pool and capture/visited contents directly; Lean tracks reset shapes and exact visited bits for visit/push. Concurrent pool retention, allocation failures and overflow are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.BitState.shouldBacktrack_limit"
+    ]
+  },
+  "bitState.push": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/BitState.lean",
+    "check": "difftest/regexp/bit-state/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 288 boundary rows and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering pool hits, zero and near-threshold programs, reset growth, continuations and repeated visits.",
+    "model_symbol": "GoLean.Regexp.BitState.push",
+    "claim": "Skips failed instructions and appends continuations without testing the visited bit. A first visit appends a new job.",
+    "limits": "Bounded valid instruction addresses, positions, and allocation sizes. Go checks pool and capture/visited contents directly; Lean tracks reset shapes and exact visited bits for visit/push. Concurrent pool retention, allocation failures and overflow are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.BitState.push_failed"
+    ]
+  },
+  "bitState.reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/BitState.lean",
+    "check": "difftest/regexp/bit-state/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 288 boundary rows and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering pool hits, zero and near-threshold programs, reset growth, continuations and repeated visits.",
+    "model_symbol": "GoLean.Regexp.BitState.reset",
+    "claim": "Resets job length, visited bits, capture sentinels and the input end position, allocating when the old storage is insufficient.",
+    "limits": "Bounded valid instruction addresses, positions, and allocation sizes. Go checks pool and capture/visited contents directly; Lean tracks reset shapes and exact visited bits for visit/push. Concurrent pool retention, allocation failures and overflow are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.BitState.reset_jobsEmpty"
+    ]
+  },
+  "bitState.shouldVisit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/BitState.lean",
+    "check": "difftest/regexp/bit-state/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 288 boundary rows and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering pool hits, zero and near-threshold programs, reset growth, continuations and repeated visits.",
+    "model_symbol": "GoLean.Regexp.BitState.shouldVisit",
+    "claim": "Sets the visited bit for the instruction and position on its first visit and reports whether the bit was previously clear.",
+    "limits": "Bounded valid instruction addresses, positions, and allocation sizes. Go checks pool and capture/visited contents directly; Lean tracks reset shapes and exact visited bits for visit/push. Concurrent pool retention, allocation failures and overflow are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.BitState.shouldVisit_keepsJobs"
+    ]
+  },
+  "iop": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/OnePassInsts.lean",
+    "check": "difftest/regexp/onepass-insts/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 4,097 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering every opcode, empty targets, specialized runes, fold gates and Alt rewrites.",
+    "model_symbol": "GoLean.Regexp.OnePass.iop",
+    "claim": "Normalizes the three specialized rune opcodes to InstRune and preserves other opcodes.",
+    "limits": "Bounded programs with valid referenced addresses, valid target mapping and terminating prefix walks. Lean projects instruction arrays, while Go additionally checks program metadata and preservation of the original. Allocation behavior and engine execution are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.OnePass.iop_rune1"
+    ]
+  },
+  "onePassNext": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/OnePassInsts.lean",
+    "check": "difftest/regexp/onepass-insts/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 4,097 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering every opcode, empty targets, specialized runes, fold gates and Alt rewrites.",
+    "model_symbol": "GoLean.Regexp.OnePass.onePassNext",
+    "claim": "Selects the corresponding rune target or the AltMatch fallback when no rune matches.",
+    "limits": "Bounded programs with valid referenced addresses, valid target mapping and terminating prefix walks. Lean projects instruction arrays, while Go additionally checks program metadata and preservation of the original. Allocation behavior and engine execution are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.OnePass.onePassNext_fallback"
+    ]
+  },
+  "onePassPrefix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/OnePassInsts.lean",
+    "check": "difftest/regexp/onepass-insts/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 4,097 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering every opcode, empty targets, specialized runes, fold gates and Alt rewrites.",
+    "model_symbol": "GoLean.Regexp.OnePass.onePassPrefix",
+    "claim": "Finds an anchored exact literal prefix, the stopping instruction, and the complete-match flag.",
+    "limits": "Bounded programs with valid referenced addresses, valid target mapping and terminating prefix walks. Lean projects instruction arrays, while Go additionally checks program metadata and preservation of the original. Allocation behavior and engine execution are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.OnePass.onePassPrefix_withoutBegin"
+    ]
+  },
+  "onePassCopy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/OnePassInsts.lean",
+    "check": "difftest/regexp/onepass-insts/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 4,097 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering every opcode, empty targets, specialized runes, fold gates and Alt rewrites.",
+    "model_symbol": "GoLean.Regexp.OnePass.onePassCopy",
+    "claim": "Copies the program and rewrites eligible cyclic and converging Alt transitions in instruction order.",
+    "limits": "Bounded programs with valid referenced addresses, valid target mapping and terminating prefix walks. Lean projects instruction arrays, while Go additionally checks program metadata and preservation of the original. Allocation behavior and engine execution are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.OnePass.onePassCopy_empty"
+    ]
+  },
+  "cleanupOnePass": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/OnePassInsts.lean",
+    "check": "difftest/regexp/onepass-insts/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 4,097 boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering every opcode, empty targets, specialized runes, fold gates and Alt rewrites.",
+    "model_symbol": "GoLean.Regexp.OnePass.cleanupOnePass",
+    "claim": "Clears unnecessary Next slices and restores the original specialized rune instructions.",
+    "limits": "Bounded programs with valid referenced addresses, valid target mapping and terminating prefix walks. Lean projects instruction arrays, while Go additionally checks program metadata and preservation of the original. Allocation behavior and engine execution are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.OnePass.cleanupOnePass_empty"
+    ]
+  },
+  "mergeRuneSets": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/OnePassSupport.lean",
+    "check": "difftest/regexp/onepass-support/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 200 boundary rows and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including empty, odd and overlapping ranges, pool states, and malformed bytes.",
+    "model_symbol": "GoLean.Regexp.OnePassSupport.mergeRuneSets",
+    "claim": "Merges ordered rune intervals with corresponding target PCs, uses the overlap sentinel, and panics on odd input lengths.",
+    "limits": "Bounded ordered intervals within each input, exact byte quoting, and staged pool hit or miss. Concurrent sync.Pool retention, allocation failure and nil input pointers are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.OnePassSupport.mergeRuneSets_empty"
+    ]
+  },
+  "newOnePassMachine": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/OnePassSupport.lean",
+    "check": "difftest/regexp/onepass-support/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 200 boundary rows and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including empty, odd and overlapping ranges, pool states, and malformed bytes.",
+    "model_symbol": "GoLean.Regexp.OnePassSupport.newOnePassMachine",
+    "claim": "Returns an existing one-pass machine on a staged hit or zero state on a cache miss.",
+    "limits": "Bounded ordered intervals within each input, exact byte quoting, and staged pool hit or miss. Concurrent sync.Pool retention, allocation failure and nil input pointers are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.OnePassSupport.newOnePassMachine_hit"
+    ]
+  },
+  "freeOnePassMachine": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/OnePassSupport.lean",
+    "check": "difftest/regexp/onepass-support/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 200 boundary rows and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including empty, odd and overlapping ranges, pool states, and malformed bytes.",
+    "model_symbol": "GoLean.Regexp.OnePassSupport.freeOnePassMachine",
+    "claim": "Clears the active input, preserves captures, and returns the same machine to the pool.",
+    "limits": "Bounded ordered intervals within each input, exact byte quoting, and staged pool hit or miss. Concurrent sync.Pool retention, allocation failure and nil input pointers are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.OnePassSupport.freeOnePassMachine_captures"
+    ]
+  },
+  "quote": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/OnePassSupport.lean",
+    "check": "difftest/regexp/onepass-support/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls. 200 boundary rows and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including empty, odd and overlapping ranges, pool states, and malformed bytes.",
+    "model_symbol": "GoLean.Regexp.OnePassSupport.quote",
+    "claim": "Chooses raw string quoting when allowed, otherwise uses interpreted Go string quoting.",
+    "limits": "Bounded ordered intervals within each input, exact byte quoting, and staged pool hit or miss. Concurrent sync.Pool retention, allocation failure and nil input pointers are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.OnePassSupport.quote_empty"
+    ]
+  },
+  "compileOnePass": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/CompileOnePass.lean",
+    "check": "difftest/regexp/compile-onepass/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls on compiled patterns. 22 explicit boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), exercising anchors, alternatives, Unicode folding, loops and instruction limits.",
+    "model_symbol": "GoLean.Regexp.OnePass.compileOnePass",
+    "claim": "Rejects programs without the required start and match edges, then copies, builds and cleans a successful one-pass program.",
+    "limits": "Uses Go’s compiled syntax program as the comparison input. Checks success or rejection and exact instruction and rune/Next output, and Go independently checks retained program metadata. Partial mutations on rejected makeOnePass inputs, malformed synthetic programs, and runtime engine execution are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.OnePass.compileOnePass_noStart"
+    ]
+  },
+  "makeOnePass": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/CompileOnePass.lean",
+    "check": "difftest/regexp/compile-onepass/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls on compiled patterns. 22 explicit boundaries and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), exercising anchors, alternatives, Unicode folding, loops and instruction limits.",
+    "model_symbol": "GoLean.Regexp.OnePass.makeOnePass",
+    "claim": "Checks ambiguity, rewrites empty-match branches, and assigns per-rune dispatch targets to a bounded one-pass program.",
+    "limits": "Uses Go’s compiled syntax program as the comparison input. Checks success or rejection and exact instruction and rune/Next output, and Go independently checks retained program metadata. Partial mutations on rejected makeOnePass inputs, malformed synthetic programs, and runtime engine execution are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.OnePass.makeOnePass_long"
+    ]
+  },
+  "compile": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Compile.lean",
+    "check": "difftest/regexp/compile-metadata/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 public and same-package calls. Explicit valid and malformed patterns plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), using ordinary bounded expressions in Perl and POSIX modes.",
+    "model_symbol": "GoLean.Regexp.Compilation.compile",
+    "claim": "Builds regexp evaluation metadata from the parsed and simplified program, preserving parser errors.",
+    "limits": "Checks compiled metadata, exact error text, exact panic strings and receiver assignment. Uses existing bounded parser/compiler and one-pass helpers. Unicode property catalogs, resource limits, program execution and alias identity are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Compilation.compile_error"
+    ]
+  },
+  "Compile": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Compile.lean",
+    "check": "difftest/regexp/compile-metadata/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 public and same-package calls. Explicit valid and malformed patterns plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), using ordinary bounded expressions in Perl and POSIX modes.",
+    "model_symbol": "GoLean.Regexp.Compilation.regexpCompile",
+    "claim": "Compiles in Perl syntax mode with leftmost-first preference.",
+    "limits": "Checks compiled metadata, exact error text, exact panic strings and receiver assignment. Uses existing bounded parser/compiler and one-pass helpers. Unicode property catalogs, resource limits, program execution and alias identity are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Compilation.regexpCompile_mode"
+    ]
+  },
+  "CompilePOSIX": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Compile.lean",
+    "check": "difftest/regexp/compile-metadata/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 public and same-package calls. Explicit valid and malformed patterns plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), using ordinary bounded expressions in Perl and POSIX modes.",
+    "model_symbol": "GoLean.Regexp.Compilation.regexpCompilePOSIX",
+    "claim": "Compiles in POSIX syntax mode with leftmost-longest preference.",
+    "limits": "Checks compiled metadata, exact error text, exact panic strings and receiver assignment. Uses existing bounded parser/compiler and one-pass helpers. Unicode property catalogs, resource limits, program execution and alias identity are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Compilation.regexpCompilePOSIX_mode"
+    ]
+  },
+  "MustCompile": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Compile.lean",
+    "check": "difftest/regexp/compile-metadata/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 public and same-package calls. Explicit valid and malformed patterns plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), using ordinary bounded expressions in Perl and POSIX modes.",
+    "model_symbol": "GoLean.Regexp.Compilation.mustCompile",
+    "claim": "Returns the ordinary compiled metadata or panics with the exact quoted parse error.",
+    "limits": "Checks compiled metadata, exact error text, exact panic strings and receiver assignment. Uses existing bounded parser/compiler and one-pass helpers. Unicode property catalogs, resource limits, program execution and alias identity are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Compilation.mustCompile_success"
+    ]
+  },
+  "MustCompilePOSIX": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Compile.lean",
+    "check": "difftest/regexp/compile-metadata/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 public and same-package calls. Explicit valid and malformed patterns plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), using ordinary bounded expressions in Perl and POSIX modes.",
+    "model_symbol": "GoLean.Regexp.Compilation.mustCompilePOSIX",
+    "claim": "Returns the POSIX compiled metadata or panics with the exact quoted parse error.",
+    "limits": "Checks compiled metadata, exact error text, exact panic strings and receiver assignment. Uses existing bounded parser/compiler and one-pass helpers. Unicode property catalogs, resource limits, program execution and alias identity are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Compilation.mustCompilePOSIX_success"
+    ]
+  },
+  "Regexp.UnmarshalText": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Compile.lean",
+    "check": "difftest/regexp/compile-metadata/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 public and same-package calls. Explicit valid and malformed patterns plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), using ordinary bounded expressions in Perl and POSIX modes.",
+    "model_symbol": "GoLean.Regexp.Compilation.unmarshalText",
+    "claim": "Compiles text in ordinary mode, replaces the receiver on success and preserves it on parse failure.",
+    "limits": "Checks compiled metadata, exact error text, exact panic strings and receiver assignment. Uses existing bounded parser/compiler and one-pass helpers. Unicode property catalogs, resource limits, program execution and alias identity are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Compilation.unmarshalText_error"
+    ]
+  },
+  "machine.add": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/MachineMatch.lean",
+    "check": "difftest/regexp/machine-match/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls and public matching control. 640 explicit cases and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), exercising anchors, alternation, repetition, empty matches, and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.MachineMatch.add",
+    "claim": "Adds epsilon-reachable queue entries in priority order, preserving capture values and suppressing revisits.",
+    "limits": "Bounded compiled programs and string inputs. Compares ordered queue entries, match policy and capture coordinates. Prefix optimization, pool identity, reader callbacks, malformed instruction operands and concurrent execution are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.MachineMatch.add_zero"
+    ]
+  },
+  "machine.step": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/MachineMatch.lean",
+    "check": "difftest/regexp/machine-match/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls and public matching control. 640 explicit cases and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), exercising anchors, alternation, repetition, empty matches, and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.MachineMatch.step",
+    "claim": "Advances ready threads to their next queue or records a selected match under first or longest preference.",
+    "limits": "Bounded compiled programs and string inputs. Compares ordered queue entries, match policy and capture coordinates. Prefix optimization, pool identity, reader callbacks, malformed instruction operands and concurrent execution are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.MachineMatch.step_empty"
+    ]
+  },
+  "machine.match": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/MachineMatch.lean",
+    "check": "difftest/regexp/machine-match/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls and public matching control. 640 explicit cases and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), exercising anchors, alternation, repetition, empty matches, and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.MachineMatch.runMatch",
+    "claim": "Runs the NFA from a byte position and reports match and capture coordinates with prefix acceleration disabled.",
+    "limits": "Bounded compiled programs and string inputs. Compares ordered queue entries, match policy and capture coordinates. Prefix optimization, pool identity, reader callbacks, malformed instruction operands and concurrent execution are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.MachineMatch.runMatch_impossible"
+    ]
+  },
+  "Regexp.doOnePass": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Execute.lean",
+    "check": "difftest/regexp/execute/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact same-package calls and public index controls. 528 explicit cases and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with strings, byte slices, malformed UTF-8, captures and destination prefixes.",
+    "model_symbol": "GoLean.Regexp.Execution.doOnePass",
+    "claim": "Executes a compiled one-pass program on in-memory input and returns the destination with capture byte coordinates appended on a match.",
+    "limits": "Bounded compiled programs and in-memory inputs. The Boolean non-one-pass path models the equivalent ordinary NFA result. Reader callbacks, engine and pool selection, allocation, malformed internal programs and concurrent execution are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Execution.doOnePass_impossible"
+    ]
+  },
+  "Regexp.doMatch": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Execute.lean",
+    "check": "difftest/regexp/execute/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact same-package calls and public index controls. 528 explicit cases and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with strings, byte slices, malformed UTF-8, captures and destination prefixes.",
+    "model_symbol": "GoLean.Regexp.Execution.doMatch",
+    "claim": "Reports whether bounded in-memory input contains a match, with a minimum input length shortcut.",
+    "limits": "Bounded compiled programs and in-memory inputs. The Boolean non-one-pass path models the equivalent ordinary NFA result. Reader callbacks, engine and pool selection, allocation, malformed internal programs and concurrent execution are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Execution.doMatch_short"
+    ]
+  },
+  "Match": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Match.lean",
+    "check": "difftest/regexp/match/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 24,000 each from PCG seeds (17,0), (103,0), (2027,0). Tests six public entry points, literal substring controls, ordinary strings, bytes and rune readers, malformed UTF-8, and selected syntax errors.",
+    "model_symbol": "GoLean.Regexp.Match.packageMatch",
+    "claim": "Compiles the pattern, propagates compilation errors with a false result, and otherwise reports whether ordinary input contains a match.",
+    "limits": "Bounded patterns and inputs. Compilation results and programs are fixture inputs to the model. The Boolean match uses the ordinary NFA. Rune readers use standard UTF-8 decoding and terminate at EOF. Reader call counts, custom widths and errors, and engine selection are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Match.packageMatch_error"
+    ]
+  },
+  "MatchReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Match.lean",
+    "check": "difftest/regexp/match/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 24,000 each from PCG seeds (17,0), (103,0), (2027,0). Tests six public entry points, literal substring controls, ordinary strings, bytes and rune readers, malformed UTF-8, and selected syntax errors.",
+    "model_symbol": "GoLean.Regexp.Match.packageMatch",
+    "claim": "Compiles the pattern, propagates compilation errors with a false result, and otherwise reports whether ordinary input contains a match.",
+    "limits": "Bounded patterns and inputs. Compilation results and programs are fixture inputs to the model. The Boolean match uses the ordinary NFA. Rune readers use standard UTF-8 decoding and terminate at EOF. Reader call counts, custom widths and errors, and engine selection are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Match.packageMatch_error"
+    ]
+  },
+  "MatchString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Match.lean",
+    "check": "difftest/regexp/match/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 24,000 each from PCG seeds (17,0), (103,0), (2027,0). Tests six public entry points, literal substring controls, ordinary strings, bytes and rune readers, malformed UTF-8, and selected syntax errors.",
+    "model_symbol": "GoLean.Regexp.Match.packageMatch",
+    "claim": "Compiles the pattern, propagates compilation errors with a false result, and otherwise reports whether ordinary input contains a match.",
+    "limits": "Bounded patterns and inputs. Compilation results and programs are fixture inputs to the model. The Boolean match uses the ordinary NFA. Rune readers use standard UTF-8 decoding and terminate at EOF. Reader call counts, custom widths and errors, and engine selection are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Match.packageMatch_error"
+    ]
+  },
+  "Regexp.Match": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Match.lean",
+    "check": "difftest/regexp/match/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 24,000 each from PCG seeds (17,0), (103,0), (2027,0). Tests six public entry points, literal substring controls, ordinary strings, bytes and rune readers, malformed UTF-8, and selected syntax errors.",
+    "model_symbol": "GoLean.Regexp.Match.methodMatch",
+    "claim": "Reports whether ordinary input contains a match of the compiled regular expression.",
+    "limits": "Bounded patterns and inputs. Compilation results and programs are fixture inputs to the model. The Boolean match uses the ordinary NFA. Rune readers use standard UTF-8 decoding and terminate at EOF. Reader call counts, custom widths and errors, and engine selection are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Match.methodMatch_short"
+    ]
+  },
+  "Regexp.MatchReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Match.lean",
+    "check": "difftest/regexp/match/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 24,000 each from PCG seeds (17,0), (103,0), (2027,0). Tests six public entry points, literal substring controls, ordinary strings, bytes and rune readers, malformed UTF-8, and selected syntax errors.",
+    "model_symbol": "GoLean.Regexp.Match.methodMatch",
+    "claim": "Reports whether ordinary input contains a match of the compiled regular expression.",
+    "limits": "Bounded patterns and inputs. Compilation results and programs are fixture inputs to the model. The Boolean match uses the ordinary NFA. Rune readers use standard UTF-8 decoding and terminate at EOF. Reader call counts, custom widths and errors, and engine selection are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Match.methodMatch_short"
+    ]
+  },
+  "Regexp.MatchString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Match.lean",
+    "check": "difftest/regexp/match/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 24,000 each from PCG seeds (17,0), (103,0), (2027,0). Tests six public entry points, literal substring controls, ordinary strings, bytes and rune readers, malformed UTF-8, and selected syntax errors.",
+    "model_symbol": "GoLean.Regexp.Match.methodMatch",
+    "claim": "Reports whether ordinary input contains a match of the compiled regular expression.",
+    "limits": "Bounded patterns and inputs. Compilation results and programs are fixture inputs to the model. The Boolean match uses the ordinary NFA. Rune readers use standard UTF-8 decoding and terminate at EOF. Reader call counts, custom widths and errors, and engine selection are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Match.methodMatch_short"
+    ]
+  },
+  "Regexp.Find": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Find.lean",
+    "check": "difftest/regexp/find/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering first and longest matching, absent and empty captures, malformed UTF-8, and literal index controls.",
+    "model_symbol": "GoLean.Regexp.Find.findBytes",
+    "claim": "Returns the bytes of the selected leftmost match or nil when absent.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. Go supplies compiled instructions. The ordinary NFA models results without engine choice and pool behavior. Byte slice storage aliasing and capacity, nil byte input, and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Find.findBytes_short"
+    ]
+  },
+  "Regexp.FindIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Find.lean",
+    "check": "difftest/regexp/find/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering first and longest matching, absent and empty captures, malformed UTF-8, and literal index controls.",
+    "model_symbol": "GoLean.Regexp.Find.findIndex",
+    "claim": "Returns the byte index pair of the selected leftmost match or nil when absent.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. Go supplies compiled instructions. The ordinary NFA models results without engine choice and pool behavior. Byte slice storage aliasing and capacity, nil byte input, and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Find.findIndex_short"
+    ]
+  },
+  "Regexp.FindString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Find.lean",
+    "check": "difftest/regexp/find/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering first and longest matching, absent and empty captures, malformed UTF-8, and literal index controls.",
+    "model_symbol": "GoLean.Regexp.Find.findString",
+    "claim": "Returns the selected leftmost match as a string, with empty string on absence.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. Go supplies compiled instructions. The ordinary NFA models results without engine choice and pool behavior. Byte slice storage aliasing and capacity, nil byte input, and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Find.findString_short"
+    ]
+  },
+  "Regexp.FindStringIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Find.lean",
+    "check": "difftest/regexp/find/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering first and longest matching, absent and empty captures, malformed UTF-8, and literal index controls.",
+    "model_symbol": "GoLean.Regexp.Find.findIndex",
+    "claim": "Returns the byte index pair of the selected leftmost string match or nil when absent.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. Go supplies compiled instructions. The ordinary NFA models results without engine choice and pool behavior. Byte slice storage aliasing and capacity, nil byte input, and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Find.findIndex_short"
+    ]
+  },
+  "Regexp.FindSubmatch": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Find.lean",
+    "check": "difftest/regexp/find/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering first and longest matching, absent and empty captures, malformed UTF-8, and literal index controls.",
+    "model_symbol": "GoLean.Regexp.Find.findSubmatch",
+    "claim": "Returns the leftmost match and its captures, with nil slices for absent captures.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. Go supplies compiled instructions. The ordinary NFA models results without engine choice and pool behavior. Byte slice storage aliasing and capacity, nil byte input, and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Find.findSubmatch_short"
+    ]
+  },
+  "Regexp.FindSubmatchIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Find.lean",
+    "check": "difftest/regexp/find/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering first and longest matching, absent and empty captures, malformed UTF-8, and literal index controls.",
+    "model_symbol": "GoLean.Regexp.Find.findSubmatchIndex",
+    "claim": "Returns the leftmost match and capture byte indexes, with negative pairs for absent captures.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. Go supplies compiled instructions. The ordinary NFA models results without engine choice and pool behavior. Byte slice storage aliasing and capacity, nil byte input, and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Find.findSubmatchIndex_short"
+    ]
+  },
+  "Regexp.FindStringSubmatch": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Find.lean",
+    "check": "difftest/regexp/find/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering first and longest matching, absent and empty captures, malformed UTF-8, and literal index controls.",
+    "model_symbol": "GoLean.Regexp.Find.findStringSubmatch",
+    "claim": "Returns the leftmost match and its string captures, with empty strings for absent captures.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. Go supplies compiled instructions. The ordinary NFA models results without engine choice and pool behavior. Byte slice storage aliasing and capacity, nil byte input, and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Find.findStringSubmatch_short"
+    ]
+  },
+  "Regexp.FindStringSubmatchIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Find.lean",
+    "check": "difftest/regexp/find/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering first and longest matching, absent and empty captures, malformed UTF-8, and literal index controls.",
+    "model_symbol": "GoLean.Regexp.Find.findSubmatchIndex",
+    "claim": "Returns the leftmost string match and capture byte indexes, with negative pairs for absent captures.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. Go supplies compiled instructions. The ordinary NFA models results without engine choice and pool behavior. Byte slice storage aliasing and capacity, nil byte input, and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Find.findSubmatchIndex_short"
+    ]
+  },
+  "Regexp.find": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/FindIteration.lean",
+    "check": "difftest/regexp/find-iteration/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including streams, first and longest, malformed UTF-8, captures, destinations, and iteration limits.",
+    "model_symbol": "GoLean.Regexp.FindIteration.find",
+    "claim": "Finds a match from the given byte position and appends capture coordinates to the supplied destination.",
+    "limits": "Bounded compiled programs, strings, byte slices and UTF-8 readers starting at their first rune. Ordinary NFA computes captures. Reader consumption timing, custom widths and errors, engine selection, capture-slice reuse, and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.FindIteration.find_short"
+    ]
+  },
+  "Regexp.matches": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/FindIteration.lean",
+    "check": "difftest/regexp/find-iteration/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including streams, first and longest, malformed UTF-8, captures, destinations, and iteration limits.",
+    "model_symbol": "GoLean.Regexp.FindIteration.collectMatches",
+    "claim": "Yields successive padded capture indexes, skipping adjacent empty matches and honoring the match limit and cancellation.",
+    "limits": "Bounded compiled programs, strings, byte slices and UTF-8 readers starting at their first rune. Ordinary NFA computes captures. Reader consumption timing, custom widths and errors, engine selection, capture-slice reuse, and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.FindIteration.matches_zero"
+    ]
+  },
+  "Regexp.FindReaderIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/FindIteration.lean",
+    "check": "difftest/regexp/find-iteration/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including streams, first and longest, malformed UTF-8, captures, destinations, and iteration limits.",
+    "model_symbol": "GoLean.Regexp.FindIteration.findReaderIndex",
+    "claim": "Returns the first match byte interval in an ordinary UTF-8 rune reader, or nil.",
+    "limits": "Bounded compiled programs, strings, byte slices and UTF-8 readers starting at their first rune. Ordinary NFA computes captures. Reader consumption timing, custom widths and errors, engine selection, capture-slice reuse, and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.FindIteration.findReaderIndex_impossible"
+    ]
+  },
+  "Regexp.FindReaderSubmatchIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/FindIteration.lean",
+    "check": "difftest/regexp/find-iteration/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including streams, first and longest, malformed UTF-8, captures, destinations, and iteration limits.",
+    "model_symbol": "GoLean.Regexp.FindIteration.findReaderSubmatchIndex",
+    "claim": "Returns the first match and padded capture indexes in an ordinary UTF-8 rune reader, or nil.",
+    "limits": "Bounded compiled programs, strings, byte slices and UTF-8 readers starting at their first rune. Ordinary NFA computes captures. Reader consumption timing, custom widths and errors, engine selection, capture-slice reuse, and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.FindIteration.findReaderSubmatchIndex_impossible"
+    ]
+  },
+  "Regexp.FindAll": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/FindAll.lean",
+    "check": "difftest/regexp/find-all/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with negative, zero and positive limits, malformed UTF-8, captures, zero-width matches and literal index controls.",
+    "model_symbol": "GoLean.Regexp.FindAll.findAll",
+    "claim": "Collects matching byte slices with the requested limit.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Storage aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.FindAll.findAll_zero"
+    ]
+  },
+  "Regexp.FindAllIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/FindAll.lean",
+    "check": "difftest/regexp/find-all/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with negative, zero and positive limits, malformed UTF-8, captures, zero-width matches and literal index controls.",
+    "model_symbol": "GoLean.Regexp.FindAll.findAllIndex",
+    "claim": "Collects overall match byte intervals with the requested limit.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Storage aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.FindAll.findAllIndex_zero"
+    ]
+  },
+  "Regexp.FindAllString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/FindAll.lean",
+    "check": "difftest/regexp/find-all/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with negative, zero and positive limits, malformed UTF-8, captures, zero-width matches and literal index controls.",
+    "model_symbol": "GoLean.Regexp.FindAll.findAll",
+    "claim": "Collects matching strings with the requested limit.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Storage aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.FindAll.findAll_zero"
+    ]
+  },
+  "Regexp.FindAllStringIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/FindAll.lean",
+    "check": "difftest/regexp/find-all/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with negative, zero and positive limits, malformed UTF-8, captures, zero-width matches and literal index controls.",
+    "model_symbol": "GoLean.Regexp.FindAll.findAllIndex",
+    "claim": "Collects overall string match byte intervals with the requested limit.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Storage aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.FindAll.findAllIndex_zero"
+    ]
+  },
+  "Regexp.FindAllSubmatch": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/FindAll.lean",
+    "check": "difftest/regexp/find-all/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with negative, zero and positive limits, malformed UTF-8, captures, zero-width matches and literal index controls.",
+    "model_symbol": "GoLean.Regexp.FindAll.findAllSubmatch",
+    "claim": "Collects matches and captures as byte slices, preserving nil absent captures.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Storage aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.FindAll.findAllSubmatch_zero"
+    ]
+  },
+  "Regexp.FindAllSubmatchIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/FindAll.lean",
+    "check": "difftest/regexp/find-all/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with negative, zero and positive limits, malformed UTF-8, captures, zero-width matches and literal index controls.",
+    "model_symbol": "GoLean.Regexp.FindAll.findAllSubmatchIndex",
+    "claim": "Collects padded byte index pairs for matches and captures.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Storage aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.FindAll.findAllSubmatchIndex_zero"
+    ]
+  },
+  "Regexp.FindAllStringSubmatch": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/FindAll.lean",
+    "check": "difftest/regexp/find-all/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with negative, zero and positive limits, malformed UTF-8, captures, zero-width matches and literal index controls.",
+    "model_symbol": "GoLean.Regexp.FindAll.findAllStringSubmatch",
+    "claim": "Collects matches and captures as strings, with empty strings for absent captures.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Storage aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.FindAll.findAllStringSubmatch_zero"
+    ]
+  },
+  "Regexp.FindAllStringSubmatchIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/FindAll.lean",
+    "check": "difftest/regexp/find-all/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with negative, zero and positive limits, malformed UTF-8, captures, zero-width matches and literal index controls.",
+    "model_symbol": "GoLean.Regexp.FindAll.findAllSubmatchIndex",
+    "claim": "Collects padded byte index pairs for string matches and captures.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Storage aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.FindAll.findAllSubmatchIndex_zero"
+    ]
+  },
+  "Regexp.all": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/AllIterators.lean",
+    "check": "difftest/regexp/all-iterators/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact same-package calls. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including limits, callback refusal, independently expected literal indexes, empty captures and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.AllIterators.allText",
+    "claim": "Yields matched byte slices, stopping at the match limit or callback refusal.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks record immutable values and may stop iteration. Callback mutations, aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.AllIterators.allText_zero"
+    ]
+  },
+  "Regexp.allIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/AllIterators.lean",
+    "check": "difftest/regexp/all-iterators/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact same-package calls. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including limits, callback refusal, independently expected literal indexes, empty captures and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.AllIterators.allIndex",
+    "claim": "Yields overall match byte intervals, stopping at the match limit or callback refusal.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks record immutable values and may stop iteration. Callback mutations, aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.AllIterators.allIndex_zero"
+    ]
+  },
+  "Regexp.allString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/AllIterators.lean",
+    "check": "difftest/regexp/all-iterators/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact same-package calls. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including limits, callback refusal, independently expected literal indexes, empty captures and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.AllIterators.allText",
+    "claim": "Yields matched strings, stopping at the match limit or callback refusal.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks record immutable values and may stop iteration. Callback mutations, aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.AllIterators.allText_zero"
+    ]
+  },
+  "Regexp.allStringIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/AllIterators.lean",
+    "check": "difftest/regexp/all-iterators/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact same-package calls. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including limits, callback refusal, independently expected literal indexes, empty captures and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.AllIterators.allIndex",
+    "claim": "Yields overall string match byte intervals, stopping at the match limit or callback refusal.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks record immutable values and may stop iteration. Callback mutations, aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.AllIterators.allIndex_zero"
+    ]
+  },
+  "Regexp.allSubmatch": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/AllIterators.lean",
+    "check": "difftest/regexp/all-iterators/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact same-package calls. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including limits, callback refusal, independently expected literal indexes, empty captures and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.AllIterators.allSubmatch",
+    "claim": "Yields matches and byte captures, preserving nil absent captures and honoring callback refusal.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks record immutable values and may stop iteration. Callback mutations, aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.AllIterators.allSubmatch_zero"
+    ]
+  },
+  "Regexp.allSubmatchIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/AllIterators.lean",
+    "check": "difftest/regexp/all-iterators/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact same-package calls. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including limits, callback refusal, independently expected literal indexes, empty captures and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.AllIterators.allSubmatchIndex",
+    "claim": "Yields padded match and capture byte indexes, honoring callback refusal.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks record immutable values and may stop iteration. Callback mutations, aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.AllIterators.allSubmatchIndex_zero"
+    ]
+  },
+  "Regexp.allStringSubmatch": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/AllIterators.lean",
+    "check": "difftest/regexp/all-iterators/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact same-package calls. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including limits, callback refusal, independently expected literal indexes, empty captures and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.AllIterators.allStringSubmatch",
+    "claim": "Yields matches and string captures, using empty strings for absent captures and honoring callback refusal.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks record immutable values and may stop iteration. Callback mutations, aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.AllIterators.allStringSubmatch_zero"
+    ]
+  },
+  "Regexp.allStringSubmatchIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/AllIterators.lean",
+    "check": "difftest/regexp/all-iterators/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact same-package calls. 418 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including limits, callback refusal, independently expected literal indexes, empty captures and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.AllIterators.allSubmatchIndex",
+    "claim": "Yields padded string match and capture byte indexes, honoring callback refusal.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks record immutable values and may stop iteration. Callback mutations, aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.AllIterators.allSubmatchIndex_zero"
+    ]
+  },
+  "Regexp._All": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/UnlimitedIterators.lean",
+    "check": "difftest/regexp/unlimited-iterators/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact same-package calls. 427 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including 64 consecutive matches, cancellation, literal index controls, empty captures and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.UnlimitedIterators.text",
+    "claim": "Yields all matched byte slices unless the callback stops.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks record immutable values and may stop iteration. Callback mutations, aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.UnlimitedIterators.text_unlimited"
+    ]
+  },
+  "Regexp._AllIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/UnlimitedIterators.lean",
+    "check": "difftest/regexp/unlimited-iterators/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact same-package calls. 427 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including 64 consecutive matches, cancellation, literal index controls, empty captures and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.UnlimitedIterators.indexes",
+    "claim": "Yields all overall match byte intervals unless the callback stops.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks record immutable values and may stop iteration. Callback mutations, aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.UnlimitedIterators.indexes_unlimited"
+    ]
+  },
+  "Regexp._AllString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/UnlimitedIterators.lean",
+    "check": "difftest/regexp/unlimited-iterators/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact same-package calls. 427 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including 64 consecutive matches, cancellation, literal index controls, empty captures and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.UnlimitedIterators.text",
+    "claim": "Yields all matched strings unless the callback stops.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks record immutable values and may stop iteration. Callback mutations, aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.UnlimitedIterators.text_unlimited"
+    ]
+  },
+  "Regexp._AllStringIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/UnlimitedIterators.lean",
+    "check": "difftest/regexp/unlimited-iterators/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact same-package calls. 427 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including 64 consecutive matches, cancellation, literal index controls, empty captures and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.UnlimitedIterators.indexes",
+    "claim": "Yields all overall string match byte intervals unless the callback stops.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks record immutable values and may stop iteration. Callback mutations, aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.UnlimitedIterators.indexes_unlimited"
+    ]
+  },
+  "Regexp._AllSubmatch": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/UnlimitedIterators.lean",
+    "check": "difftest/regexp/unlimited-iterators/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact same-package calls. 427 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including 64 consecutive matches, cancellation, literal index controls, empty captures and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.UnlimitedIterators.byteSubmatches",
+    "claim": "Yields all matches and byte captures, preserving nil absent captures and honoring callback refusal.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks record immutable values and may stop iteration. Callback mutations, aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.UnlimitedIterators.byteSubmatches_unlimited"
+    ]
+  },
+  "Regexp._AllSubmatchIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/UnlimitedIterators.lean",
+    "check": "difftest/regexp/unlimited-iterators/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact same-package calls. 427 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including 64 consecutive matches, cancellation, literal index controls, empty captures and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.UnlimitedIterators.submatchIndexes",
+    "claim": "Yields all padded match and capture byte indexes unless the callback stops.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks record immutable values and may stop iteration. Callback mutations, aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.UnlimitedIterators.submatchIndexes_unlimited"
+    ]
+  },
+  "Regexp._AllStringSubmatch": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/UnlimitedIterators.lean",
+    "check": "difftest/regexp/unlimited-iterators/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact same-package calls. 427 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including 64 consecutive matches, cancellation, literal index controls, empty captures and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.UnlimitedIterators.stringSubmatches",
+    "claim": "Yields all matches and string captures, using empty strings for absent captures and honoring callback refusal.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks record immutable values and may stop iteration. Callback mutations, aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.UnlimitedIterators.stringSubmatches_unlimited"
+    ]
+  },
+  "Regexp._AllStringSubmatchIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/UnlimitedIterators.lean",
+    "check": "difftest/regexp/unlimited-iterators/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact same-package calls. 427 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including 64 consecutive matches, cancellation, literal index controls, empty captures and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.UnlimitedIterators.submatchIndexes",
+    "claim": "Yields all padded string match and capture byte indexes unless the callback stops.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks record immutable values and may stop iteration. Callback mutations, aliasing and capacity, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.UnlimitedIterators.submatchIndexes_unlimited"
+    ]
+  },
+  "Regexp.ReplaceAll": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/ReplaceSplit.lean",
+    "check": "difftest/regexp/replace-split/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 5,280 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Covers patterned and literal templates, callbacks, split limits, zero-width matches, and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.ReplaceSplit.replaceTemplate",
+    "claim": "Replaces accepted matches with template expansion over their byte captures.",
+    "limits": "Bounded compiled programs, templates and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks return deterministic bytes and do not mutate inputs. Byte storage and capacity, arbitrary Unicode name classification, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.ReplaceSplit.replaceTemplate_short"
+    ]
+  },
+  "Regexp.ReplaceAllString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/ReplaceSplit.lean",
+    "check": "difftest/regexp/replace-split/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 5,280 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Covers patterned and literal templates, callbacks, split limits, zero-width matches, and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.ReplaceSplit.replaceTemplate",
+    "claim": "Replaces accepted matches with template expansion over string captures.",
+    "limits": "Bounded compiled programs, templates and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks return deterministic bytes and do not mutate inputs. Byte storage and capacity, arbitrary Unicode name classification, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.ReplaceSplit.replaceTemplate_short"
+    ]
+  },
+  "Regexp.ReplaceAllLiteral": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/ReplaceSplit.lean",
+    "check": "difftest/regexp/replace-split/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 5,280 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Covers patterned and literal templates, callbacks, split limits, zero-width matches, and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.ReplaceSplit.replaceLiteral",
+    "claim": "Replaces accepted matches with literal replacement bytes.",
+    "limits": "Bounded compiled programs, templates and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks return deterministic bytes and do not mutate inputs. Byte storage and capacity, arbitrary Unicode name classification, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.ReplaceSplit.replaceLiteral_short"
+    ]
+  },
+  "Regexp.ReplaceAllLiteralString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/ReplaceSplit.lean",
+    "check": "difftest/regexp/replace-split/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 5,280 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Covers patterned and literal templates, callbacks, split limits, zero-width matches, and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.ReplaceSplit.replaceLiteral",
+    "claim": "Replaces accepted matches with literal replacement strings.",
+    "limits": "Bounded compiled programs, templates and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks return deterministic bytes and do not mutate inputs. Byte storage and capacity, arbitrary Unicode name classification, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.ReplaceSplit.replaceLiteral_short"
+    ]
+  },
+  "Regexp.ReplaceAllFunc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/ReplaceSplit.lean",
+    "check": "difftest/regexp/replace-split/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 5,280 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Covers patterned and literal templates, callbacks, split limits, zero-width matches, and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.ReplaceSplit.replaceFunc",
+    "claim": "Passes each accepted matched byte slice to a callback and inserts its returned bytes.",
+    "limits": "Bounded compiled programs, templates and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks return deterministic bytes and do not mutate inputs. Byte storage and capacity, arbitrary Unicode name classification, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.ReplaceSplit.replaceFunc_short"
+    ]
+  },
+  "Regexp.ReplaceAllStringFunc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/ReplaceSplit.lean",
+    "check": "difftest/regexp/replace-split/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 5,280 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Covers patterned and literal templates, callbacks, split limits, zero-width matches, and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.ReplaceSplit.replaceFunc",
+    "claim": "Passes each accepted matched string to a callback and inserts its return value.",
+    "limits": "Bounded compiled programs, templates and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks return deterministic bytes and do not mutate inputs. Byte storage and capacity, arbitrary Unicode name classification, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.ReplaceSplit.replaceFunc_short"
+    ]
+  },
+  "Regexp.Split": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/ReplaceSplit.lean",
+    "check": "difftest/regexp/replace-split/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 5,280 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Covers patterned and literal templates, callbacks, split limits, zero-width matches, and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.ReplaceSplit.split",
+    "claim": "Splits a string at match boundaries with the requested maximum number of fields.",
+    "limits": "Bounded compiled programs, templates and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks return deterministic bytes and do not mutate inputs. Byte storage and capacity, arbitrary Unicode name classification, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.ReplaceSplit.split_zero"
+    ]
+  },
+  "Regexp.replaceAll": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/ReplaceSplit.lean",
+    "check": "difftest/regexp/replace-split/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 5,280 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Covers patterned and literal templates, callbacks, split limits, zero-width matches, and malformed UTF-8.",
+    "model_symbol": "GoLean.Regexp.ReplaceSplit.replaceAll",
+    "claim": "Copies unmatched bytes and invokes the replacement callback for accepted matches with clamped capture count.",
+    "limits": "Bounded compiled programs, templates and string or nonnil byte inputs. The ordinary NFA computes captures. Callbacks return deterministic bytes and do not mutate inputs. Byte storage and capacity, arbitrary Unicode name classification, nil byte input, engine choice and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.ReplaceSplit.replaceAll_short"
+    ]
+  },
+  "Regexp.backtrack": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Backtrack.lean",
+    "check": "difftest/regexp/backtrack/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact same-package calls. 880 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering first and longest, anchors, malformed UTF-8, captures and destinations.",
+    "model_symbol": "GoLean.Regexp.Backtrack.backtrack",
+    "claim": "Selects a leftmost match by backtracking and appends capture coordinates to the supplied destination.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The check disables literal-prefix acceleration for direct backtrack and resets bit state for direct tryBacktrack. The model tracks logical jobs, captures and visits. Pool identity, optimized job ordering, storage layout, malformed internal programs and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Backtrack.backtrack_impossible"
+    ]
+  },
+  "Regexp.tryBacktrack": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Regexp/Backtrack.lean",
+    "check": "difftest/regexp/backtrack/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact same-package calls. 880 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering first and longest, anchors, malformed UTF-8, captures and destinations.",
+    "model_symbol": "GoLean.Regexp.Backtrack.tryBacktrack",
+    "claim": "Selects captures for a backtracking search starting at one input position on a fresh bit state.",
+    "limits": "Bounded compiled programs and string or nonnil byte inputs. The check disables literal-prefix acceleration for direct backtrack and resets bit state for direct tryBacktrack. The model tracks logical jobs, captures and visits. Pool identity, optimized job ordering, storage layout, malformed internal programs and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Regexp.Backtrack.tryBacktrack_match"
+    ]
+  }
+}

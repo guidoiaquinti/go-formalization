@@ -7,7 +7,13 @@ Reviewed author commit `b6f7aa5` against pinned Go 1.27.0. The fixtures distingu
 Pinned Go and compiled Lean agree on 1,028 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Seven independent literal fixtures reject seven incorrect desktop observations. Evidence concerns in-memory strings. The zone source suffix claim uses the non-iOS and non-Android variant.
 
 Run the [reviewer control](../../../difftest/time/zone-source/review/main.go) with `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/time/zone-source/review`.
-Evidence SHA-256: `67cf9f4d0c624192d30a4eeb7d1938d6eaa19479f0120752578d1248724bb7b2`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/ZoneSource.lean) · [Comparison](../../../difftest/time/zone-source/check.go)
+
+Evidence SHA-256: `808e8a7aec48dd2ba147d69a79773a12d2408c83ee0b15815a35c7d7be31da59`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `43ad895154e10e8cc0fa239acd38fc5a7be016ea7aa5aecd831c2340c8908f07`.
 

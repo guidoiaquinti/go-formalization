@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `91b0fee8147b3224efe7ab3a24e95f47ef8dcb9f44a37ace6c38fe626dffc654`
+## Pinned replay
+
+The full `math` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Math/Ldexp.lean) · [Comparison](../../../difftest/math/ldexp/check.go)
+
+Evidence SHA-256: `48297b23de062e30028de0596eac7b75703c720504ced90b41bbe1f6ff8efb9d`
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `c7627dae027a3130c51cfac645366cd10d79a551491a52b8ac6618fc5ce54fdc`.
 

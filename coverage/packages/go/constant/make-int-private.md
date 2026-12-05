@@ -7,7 +7,13 @@ Reviewed author commit `56599df` against Go 1.27.0 `src/go/constant/value.go:285
 Nine independent literal fixtures passed against the pinned native declarations and compiled Lean. Forcing the signed low word into compact storage changed three fixtures. The control runs all eight altered rules and checks the exact rejection counts. Replay using `GOTOOLCHAIN=go1.27.0 go run ./difftest/go/constant/integer/review` from the repository root.
 
 Author evidence passed 3,024 boundaries and 60,000 sampled rows at seeds 17, 2718, and 65537. Scope covers canonical integers, Unknown, and concrete Boolean wrong-kind checks. Inexact low-word results record the pinned implementation. Incidental allocation capacity and allocation failure remain outside scope.
-Evidence SHA-256: `a3f9e186a103f7158fd1756ba9004e4480391f3466d21c10568d752bade02239`
+## Pinned replay
+
+The full `go/constant` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the recorded carrier, value, and error observations.
+
+[Model](../../../../lean/GoLean/Go/Constant/Integer.lean) · [Comparison](../../../../difftest/go/constant/integer/check.go)
+
+Evidence SHA-256: `1f625c447276d67d7e1a82e2541ad997526f086c3dbbf22dbdd8974ab894e5f7`
 
 I compared the integrated ToInt and URL reference-resolution changes with the scoped evidence. The previously reviewed model, Go comparison and reviewer control are unchanged. The test counts and mutation outcomes recorded in this note still apply.
 

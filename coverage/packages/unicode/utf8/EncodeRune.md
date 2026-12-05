@@ -2,7 +2,24 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `c1cb447c06f19f0b71861b7c5855ad57085c58aded551266cf2761bba4f3e7b1`
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 19 comparisons and 17 controls passed. RuneStart exhausted all byte inputs. The word check compares both Lean widths and executes the eight-byte Go path on this host.
+
+Evidence SHA-256: `79c005c506be18f3148048f240b120245d0bc1b699737db3a58baa12433abec3`
+
+
+## Independent replay
+
+Go writes ASCII at index zero and checks the final required index before the multibyte stores. The Lean short and written theorems characterize the same bounds panic, untouched destination on failure, encoded prefix, retained suffix, and width. The control covered nine fixtures. Writing before the bounds check failed four, and returning destination length failed two. [Pinned source](https://github.com/golang/go/blob/go1.27.0/src/unicode/utf8/utf8.go#L368) · [Lean model](../../../../lean/GoLean/Unicode/Utf8/EncodeRune.lean)
+
+The comparison passed 170 boundary cases and 60,000 cases across seeds 17, 2718 and 65537 on Go 1.27.0 darwin/arm64. The registered reviewer control passed. [Comparison](../../../../difftest/unicode/utf8/encode-rune/check.go) · [Reviewer control](../../../../coverage/packages/unicode/utf8/controls/EncodeRune/main.go)
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control rejected its altered behavior. The registered model and evidence continue to support the scoped claim.
+
+[Model](../../../../lean/GoLean/Unicode/Utf8/EncodeRune.lean) · [Comparison](../../../../difftest/unicode/utf8/encode-rune/check.go)
 
 ## Independent revalidation, 2026-11-28
 
@@ -249,3 +266,5 @@ The direct darwin/arm64 run matched Go, Lean, and the rune-to-string conversion 
 The independent control passed nine literal fixtures. Writing as many bytes as fit before panicking failed four. Returning the destination length on a successful write failed two. Run `go run coverage/packages/unicode/utf8/controls/EncodeRune/main.go`.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `b636a8229717b3937770b0cce9dd0146437745c092de51c1caf0b447a86ddb1e`.

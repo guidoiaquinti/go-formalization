@@ -1,4 +1,961 @@
 {
+  "throw": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/Fatal.lean",
+    "model_symbol": "GoLean.Sync.throw",
+    "claim": "Prints the tab-indented fatal diagnostic, includes runtime frames even at GOTRACEBACK=none, and exits with status 2 without unwinding the caller.",
+    "limits": "Models an ordinary call without an active panic or concurrent fatal reports, with GOTRACEBACK=none and default crash settings. Go checks the exact diagnostic prefix and the presence of a runtime frame; it does not prescribe variable stack contents.",
+    "configurations": "Native Go 1.27.0 package overlay. Eight timeout-bound deterministic subprocess profiles spanning empty, ASCII, newline, trailing newline, repeated newline, control bytes, non-ASCII and arbitrary bytes. Shares the fatal comparison. No seeds.",
+    "theorems": [
+      "GoLean.Sync.throw_diagnostic",
+      "GoLean.Sync.throw_termination"
+    ],
+    "check": "difftest/sync/fatal/check.go"
+  },
+  "fatal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/Fatal.lean",
+    "model_symbol": "GoLean.Sync.fatal",
+    "claim": "Prints the fatal diagnostic with tab-indented continuation lines and exits with status 2 without unwinding the caller.",
+    "limits": "Models an ordinary call without an active panic or concurrent fatal reports, with GOTRACEBACK=none and default crash settings. Go checks the exact diagnostic bytes, including invalid UTF-8. Runtime stack rendering and alternate crash modes are outside scope.",
+    "configurations": "Native Go 1.27.0 package overlay. Eight timeout-bound deterministic subprocess profiles spanning empty, ASCII, newline, trailing newline, repeated newline, control bytes, non-ASCII and arbitrary bytes. No seeds.",
+    "theorems": [
+      "GoLean.Sync.fatal_noUnwind",
+      "GoLean.Sync.fatal_indent"
+    ],
+    "check": "difftest/sync/fatal/check.go"
+  },
+  "runtime_SemacquireRWMutex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/RuntimeSemacquireRWMutexR.lean",
+    "model_symbol": "GoLean.Sync.runtimeSemacquireRWMutex",
+    "claim": "Consumes one available permit regardless of flags. With no permit, forwards the selected queue policy and parks with the RWMutex writer reason.",
+    "limits": "Lean models the permit decision, queue flag and reason; it does not model the queue internals. Go checks preloaded permits and verifies three truly parked waiters per policy, with handoff releases to observe dequeue order. Skipframe profiling, CAS retries and general scheduler interleavings are outside scope.",
+    "configurations": "Native Go 1.27.0 package overlay. Thirty positive boundary triples and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), plus FIFO and LIFO parked-queue profiles. Reader and writer share a comparison.",
+    "theorems": [
+      "GoLean.Sync.runtimeSemacquireRWMutex_wait",
+      "GoLean.Sync.runtimeSemacquireRWMutex_consumes"
+    ],
+    "check": "difftest/sync/runtime-semacquire-rwmutex-r/check.go"
+  },
+  "runtime_SemacquireRWMutexR": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/RuntimeSemacquireRWMutexR.lean",
+    "model_symbol": "GoLean.Sync.runtimeSemacquireRWMutexR",
+    "claim": "Consumes one available permit regardless of flags. With no permit, forwards the selected queue policy and parks with the RWMutex reader reason.",
+    "limits": "Lean models the permit decision, queue flag and reason; it does not model the queue internals. Go checks preloaded permits and verifies three truly parked waiters per policy, with handoff releases to observe dequeue order. Skipframe profiling, CAS retries and general scheduler interleavings are outside scope.",
+    "configurations": "Native Go 1.27.0 package overlay. Thirty positive boundary triples and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), plus FIFO and LIFO parked-queue profiles.",
+    "theorems": [
+      "GoLean.Sync.runtimeSemacquireRWMutexR_wait",
+      "GoLean.Sync.runtimeSemacquireRWMutexR_consumes"
+    ],
+    "check": "difftest/sync/runtime-semacquire-rwmutex-r/check.go"
+  },
+  "runtime_SemacquireWaitGroup": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/RuntimeSemacquireWaitGroup.lean",
+    "model_symbol": "GoLean.Sync.runtimeSemacquireWaitGroup",
+    "claim": "Consumes one available permit for either flag. Without a permit the flag selects the ordinary or durable WaitGroup park reason.",
+    "limits": "Lean models the successful permit probe or selected park reason under a stable count. Go checks preloaded permits and verifies the parked goroutine's stack reason before a release. CAS retries, contention, profiling, and synctest scheduling are outside scope.",
+    "configurations": "Native Go 1.27.0 package overlay. Ten positive boundary profiles and 20,000 pairs each from PCG seeds (17,0), (103,0), (2027,0), plus two parked acquisitions from zero.",
+    "theorems": [
+      "GoLean.Sync.runtimeSemacquireWaitGroup_reason",
+      "GoLean.Sync.runtimeSemacquireWaitGroup_consumes"
+    ],
+    "check": "difftest/sync/runtime-semacquire-waitgroup/check.go"
+  },
+  "runtime_Semacquire": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/RuntimeSemacquire.lean",
+    "model_symbol": "GoLean.Sync.runtimeSemacquire",
+    "claim": "Consumes one available permit. A zero count cannot satisfy the immediate acquisition and requires a release.",
+    "limits": "Lean models the permit decision at a successful CAS snapshot. Go checks preloaded permits and one release from an initially zero semaphore. The live test does not force the waiter to park before release. CAS retries, waiter ordering and profiling are outside scope.",
+    "configurations": "Native Go 1.27.0 package overlay. Five positive boundary counts, 20,000 each from PCG seeds (17,0), (103,0), (2027,0), and one initially empty profile.",
+    "theorems": [
+      "GoLean.Sync.runtimeSemacquire_zero",
+      "GoLean.Sync.runtimeSemacquire_consumes"
+    ],
+    "check": "difftest/sync/runtime-semacquire/check.go"
+  },
+  "runtime_Semrelease": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/RuntimeSemrelease.lean",
+    "model_symbol": "GoLean.Sync.runtimeSemrelease",
+    "claim": "With no waiter for the semaphore, runtime_Semrelease increments its uint32 permit count modulo 2^32.",
+    "limits": "Models the permit increment without a competing acquirer. Go calls the linked declaration directly for both handoff settings and three skipframe settings. Waiter selection, handoff, profiling and scheduling are outside scope.",
+    "configurations": "Native Go 1.27.0 package overlay. 36 boundary triples and 20,000 triples each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Sync.runtimeSemrelease_increment",
+      "GoLean.Sync.runtimeSemrelease_wrap"
+    ],
+    "check": "difftest/sync/runtime-semrelease/check.go"
+  },
+  "runtime_procUnpin": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/RuntimeProcUnpin.lean",
+    "model_symbol": "GoLean.Sync.runtimeProcUnpin",
+    "claim": "Decrements one positive runtime thread lock depth. Releasing the last pin permits a scheduler yield, while releasing fewer pins leaves the thread pinned.",
+    "limits": "Lean models the runtime lock-depth decrement and its inverse relation to pin. Go checks the observable scheduling boundary using Gosched in isolated subprocesses, rather than reading the private lock depth. Unmatched unpins, unrelated runtime locks, and scheduler behavior after a successful yield are outside scope.",
+    "configurations": "Native Go 1.27.0 package overlay. Sixteen deterministic subprocess profiles crossing pin depths 1\u20138 with complete release or one pin remaining. No seeds.",
+    "theorems": [
+      "GoLean.Sync.runtimeProcUnpin_afterPin",
+      "GoLean.Sync.runtimeProcUnpin_last",
+      "GoLean.Sync.runtimeProcUnpin_nested"
+    ],
+    "check": "difftest/sync/runtime-proc-unpin/check.go"
+  },
+  "runtime_procPin": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/RuntimeProcPin.lean",
+    "model_symbol": "GoLean.Sync.runtimeProcPin",
+    "claim": "Returns the current P ID and increments the runtime thread lock depth. With nested pins on one goroutine, the returned ID stays in range and equal to the initial pin's ID.",
+    "limits": "Lean models the current P and lock depth supplied by the runtime. Go directly verifies returned ID range and nested stability, with all pins matched by unpins. Internal lock-depth mutation is source-modeled and is not directly observed. Scheduler migration and maximum depth are outside scope.",
+    "configurations": "Native Go 1.27.0 package overlay. 1,024 Go sequences crossing GOMAXPROCS 1 and 2, depths 1\u20138, and 64 repeats. Lean exhausts both P IDs and eight initial depths. Scheduling is live, with no seeds.",
+    "theorems": [
+      "GoLean.Sync.runtimeProcPin_keepsProcessor",
+      "GoLean.Sync.runtimeProcPin_incrementsDepth",
+      "GoLean.Sync.runtimeProcPin_inRange"
+    ],
+    "check": "difftest/sync/runtime-proc-pin/check.go"
+  },
+  "runtime_randn": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/RuntimeRandn.lean",
+    "model_symbol": "GoLean.Sync.runtimeRandn",
+    "claim": "Returns zero at bound zero and returns a value strictly less than every positive uint32 bound.",
+    "limits": "Models the high word of the product given the low uint32 of the runtime draw. The live draw cannot be supplied or observed separately, so the exact product is compared only on synthetic words against bits.Mul32. Go calls the linked declaration directly to check the range. RNG internals, distribution, and equality for the same live draw are outside scope.",
+    "configurations": "Native Go 1.27.0 package overlay. 28 boundary pairs and 20,000 word/bound pairs each from PCG seeds (17,0), (103,0), (2027,0). Bounds and Lean words are reproducible; live runtime draws are unseeded.",
+    "theorems": [
+      "GoLean.Sync.runtimeRandn_zero",
+      "GoLean.Sync.runtimeRandn_bounded"
+    ],
+    "check": "difftest/sync/runtime-randn/check.go"
+  },
+  "WaitGroup.Add": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/WaitGroupAdd.lean",
+    "model_symbol": "GoLean.Sync.waitGroupAdd",
+    "claim": "Updates the signed count modulo 2^32, checks negative count and positive first-add misuse, and releases one permit per waiter when the counter reaches zero without error.",
+    "limits": "Models direct calls outside synctest and race instrumentation with no concurrent changes to the packed state. Go observes semaphore permits and recovers panic diagnostics. Synthetic negative and inconsistent starting states exercise arithmetic and defensive checks. The concurrent mutation check and live waiter scheduling are outside scope.",
+    "configurations": "Native Go 1.27.0 package overlay. Nil receiver, 308 boundary combinations on 64-bit (196 on 32-bit), and 20,000 pairs each from PCG seeds (17,0), (103,0), (2027,0), with waiter counts 0\u201364.",
+    "theorems": [
+      "GoLean.Sync.waitGroupAdd_negative",
+      "GoLean.Sync.waitGroupAdd_firstWithWaiters",
+      "GoLean.Sync.waitGroupAdd_last"
+    ],
+    "check": "difftest/sync/waitgroup-add/check.go"
+  },
+  "WaitGroup.Go": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/WaitGroupGo.lean",
+    "model_symbol": "GoLean.Sync.waitGroupGo",
+    "claim": "Increments the task count before starting the callback and restores it when the callback returns or calls runtime.Goexit. A nil receiver panics.",
+    "limits": "Models an in-range task-count increment with other tasks held fixed. The Go comparison observes the count from the live callback and after its completion. Callback panic violates the public contract and is outside this claim, along with race instrumentation and synctest.",
+    "configurations": "Native Go 1.27.0 package overlay. Nil receiver plus every initial count 0\u201364 crossed with return and Goexit, 131 deterministic profiles. No seeds.",
+    "theorems": [
+      "GoLean.Sync.waitGroupGo_nil",
+      "GoLean.Sync.waitGroupGo_returns",
+      "GoLean.Sync.waitGroupGo_goexit"
+    ],
+    "check": "difftest/sync/waitgroup-go/check.go"
+  },
+  "WaitGroup.Wait": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/WaitGroupWait.lean",
+    "model_symbol": "GoLean.Sync.waitGroupWait",
+    "claim": "A nil receiver panics. A zero task counter returns without acquiring a permit. A successful waiter registration increments the waiter count, acquires a permit, and panics if the state is nonzero after acquisition.",
+    "limits": "Models the successful CAS snapshot and post-acquire state for nonnegative counters outside synctest, with spare waiter capacity. Go uses synthetic permits for the reuse panic and bounded live waiters for the reset path. CAS retries and race instrumentation are outside scope.",
+    "configurations": "Native Go 1.27.0 package overlay. Nil receiver, 16 boundary pairs, 20,000 pairs each from PCG seeds (17,0), (103,0), (2027,0), and completion with 1, 2, and 8 live waiters.",
+    "theorems": [
+      "GoLean.Sync.waitGroupWait_nil",
+      "GoLean.Sync.waitGroupWait_zero",
+      "GoLean.Sync.waitGroupWait_reset",
+      "GoLean.Sync.waitGroupWait_reuse"
+    ],
+    "check": "difftest/sync/waitgroup-wait/check.go"
+  },
+  "WaitGroup.Done": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/WaitGroupDone.lean",
+    "model_symbol": "GoLean.Sync.waitGroupDone",
+    "claim": "Decrements the task counter by one, panics after decrementing a zero counter, and on the last task clears the waiter count and releases one permit per waiter. A nil receiver panics.",
+    "limits": "Models the negative-delta Add path for nonnegative signed counters without concurrent mutations, race instrumentation, or synctest bubbles. Go injects waiter counts and observes semaphore permits instead of live waiter scheduling.",
+    "configurations": "Native Go 1.27.0 package overlay. Nil receiver plus six counters (0, 1, 2, 3, 64, MaxInt32) crossed with 0\u201364 synthetic waiters, 391 profiles. No seeds.",
+    "theorems": [
+      "GoLean.Sync.waitGroupDone_nil",
+      "GoLean.Sync.waitGroupDone_zero",
+      "GoLean.Sync.waitGroupDone_last",
+      "GoLean.Sync.waitGroupDone_nonfinal"
+    ],
+    "check": "difftest/sync/waitgroup-done/check.go"
+  },
+  "RWMutex.rUnlockSlow": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/RWMutexRUnlockSlow.lean",
+    "model_symbol": "GoLean.Sync.rwMutexRUnlockSlow",
+    "claim": "Rejects either invalid reader count with the unlocked-RWMutex diagnostic. Otherwise decrements the waiter count as int32 and issues one writer semaphore release exactly when the updated count is zero.",
+    "limits": "Models direct calls with non-nil receivers and synthetic reader and waiter counts. Go checks the semaphore permit without a live writer. Race instrumentation and waiter scheduling are outside scope.",
+    "configurations": "Native Go 1.27.0 package overlay. 48 boundary pairs and 20,000 pairs each from PCG seeds (17,0), (103,0), (2027,0). Go checks every nonfatal pair and one fatal subprocess per invalid reader count.",
+    "theorems": [
+      "GoLean.Sync.rwMutexRUnlockSlow_fatal",
+      "GoLean.Sync.rwMutexRUnlockSlow_release"
+    ],
+    "check": "difftest/sync/rwmutex-runlock-slow/check.go"
+  },
+  "RWMutex.Lock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/RWMutexLock.lean",
+    "model_symbol": "GoLean.Sync.rwMutexLock",
+    "claim": "Panics on a nil receiver. Marks the writer pending by subtracting 2^30 from the reader count. It acquires a writer semaphore permit only when active readers remain after accounting for releases before the readerWait update.",
+    "limits": "Models reader bookkeeping after writer mutex acquisition for valid counts, without race instrumentation. Go uses a preloaded writer permit and represents early releases by synthetic readerWait state. Waiter parking and concurrent writer competition are outside this comparison.",
+    "configurations": "Native Go 1.27.0 package overlay. Nil receiver plus all 2,145 combinations of 0\u201364 initially active readers and 0\u2013active early releases. No seeds.",
+    "theorems": [
+      "GoLean.Sync.rwMutexLock_nil",
+      "GoLean.Sync.rwMutexLock_noReaders",
+      "GoLean.Sync.rwMutexLock_readers"
+    ],
+    "check": "difftest/sync/rwmutex-lock/check.go"
+  },
+  "RWMutex.Unlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/RWMutexUnlock.lean",
+    "model_symbol": "GoLean.Sync.rwMutexUnlock",
+    "claim": "Panics on a nil receiver. With a held writer and a valid queued-reader count, restores the reader count, issues one reader semaphore release per queued reader, and unlocks the writer mutex. Without a writer and with a valid active-reader count, terminates with the unlocked-RWMutex diagnostic.",
+    "limits": "Models the signed int32 add, fatal test, and release count without race instrumentation. Go uses synthetic queued readers and checks accumulated permits and writer availability. Waiter scheduling, race instrumentation, and larger live waiter populations are outside the comparison.",
+    "configurations": "Native Go 1.27.0 package overlay. Nil receiver, two fatal subprocess profiles (zero active readers and one active reader), seven queued-reader boundary profiles, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0) over queued counts 0\u201364.",
+    "theorems": [
+      "GoLean.Sync.rwMutexUnlock_nil",
+      "GoLean.Sync.rwMutexUnlock_writer",
+      "GoLean.Sync.rwMutexUnlock_unlocked"
+    ],
+    "check": "difftest/sync/rwmutex-unlock/check.go"
+  },
+  "RWMutex.RUnlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/RWMutexRUnlock.lean",
+    "model_symbol": "GoLean.Sync.rwMutexRUnlock",
+    "claim": "Panics on a nil receiver. Otherwise decrements the reader count with int32 wraparound and dispatches to the slow path exactly when the updated count is negative.",
+    "limits": "Models the count update and slow-path dispatch without race instrumentation. Go observes dispatch through waiter-count and semaphore side effects and checks both fatal cases in subprocesses. The slow-path algorithms and concurrent writer scheduling are outside the model.",
+    "configurations": "Native Go 1.27.0 package overlay. Nil receiver, nine boundary counts and 20,000 counts each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Sync.rwMutexRUnlock_nil",
+      "GoLean.Sync.rwMutexRUnlock_count",
+      "GoLean.Sync.rwMutexRUnlock_slow"
+    ],
+    "check": "difftest/sync/rwmutex-runlock/check.go"
+  },
+  "RWMutex.RLock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/RWMutexRLock.lean",
+    "model_symbol": "GoLean.Sync.rwMutexRLock",
+    "claim": "Panics on a nil receiver. Otherwise increments the reader count with int32 wraparound and acquires the reader semaphore exactly when the updated count is negative.",
+    "limits": "Models the count update and semaphore decision with race instrumentation disabled. Go checks the branches in isolation using preloaded permits and synthetic reader counts, including wraparound. Parking and subsequent writer release are outside the claim.",
+    "configurations": "Native Go 1.27.0 package overlay. Nil receiver, eight boundary counts and 20,000 counts each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Sync.rwMutexRLock_nil",
+      "GoLean.Sync.rwMutexRLock_count",
+      "GoLean.Sync.rwMutexRLock_semaphore"
+    ],
+    "check": "difftest/sync/rwmutex-rlock/check.go"
+  },
+  "runtime_registerPoolCleanup": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/PoolCleanup.lean",
+    "model_symbol": "GoLean.Sync.registerPoolCleanup",
+    "claim": "Replaces the runtime pool cleanup callback with the supplied callback, including clearing the slot when supplied nil.",
+    "limits": "Lean represents callback identity and absence. Go probes invocation through explicit GC, with no overlapping registration or automatic GC. Callback bodies and concurrent registration are outside the claim.",
+    "configurations": "Native Go 1.27.0 package overlay. Three deterministic transitions covering custom installation, replacement and clearing, with the original package callback restored on exit. No seeds.",
+    "theorems": [
+      "GoLean.Sync.registerPoolCleanup_replaces"
+    ],
+    "check": "difftest/sync/register-pool-cleanup/check.go"
+  },
+  "init@pool.go:297": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/PoolCleanup.lean",
+    "model_symbol": "GoLean.Sync.poolInit",
+    "claim": "Package initialization registers poolCleanup as the runtime pool cleanup callback.",
+    "limits": "Lean represents the runtime callback slot. The Go comparison observes the registered callback through its cleanup effects on the first explicit GC in a fresh test process. Initialization ordering relative to other packages and runtime GC internals are outside the claim.",
+    "configurations": "Native Go 1.27.0 overlay, GOMAXPROCS=1 with automatic GC disabled during the fixture. One deterministic startup profile and four shared cleanup profiles. No seeds.",
+    "theorems": [
+      "GoLean.Sync.poolInit_registers"
+    ],
+    "check": "difftest/sync/pool-cleanup/check.go"
+  },
+  "poolCleanup": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/PoolCleanup.lean",
+    "model_symbol": "GoLean.Sync.poolCleanup",
+    "claim": "Drops old victims, then moves current local caches into victim slots and clears current registration. A pool in both lists retains the newly promoted cache.",
+    "limits": "Models cache pointer and size as one abstract value and registry lists as per-pool memberships. Go invokes the actual cleanup through runtime.GC with no concurrent pool users in the fixture. Does not model stop-the-world mechanics or cache internals.",
+    "configurations": "Native Go 1.27.0 overlay, GOMAXPROCS=1 and automatic GC disabled. Two explicit collections exercise four deterministic membership profiles. No seeds.",
+    "theorems": [
+      "GoLean.Sync.poolCleanup_promote",
+      "GoLean.Sync.poolCleanup_expire",
+      "GoLean.Sync.poolCleanup_unregistered"
+    ],
+    "check": "difftest/sync/pool-cleanup/check.go"
+  },
+  "Pool.getSlow": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/PoolGetSlow.lean",
+    "model_symbol": "GoLean.Sync.poolGetSlow",
+    "claim": "Searches primary shards from the next P, then the eligible victim private slot and victim shared shards from the current P. Clears victim private on a private hit and resets victim size after an eligible miss.",
+    "limits": "Models one supplied tail-pop result per shard. The comparison observes return and victim metadata. Queue mutation, concurrency, and acquire ordering are outside the claim.",
+    "configurations": "Native Go 1.27.0 overlay. 1,458 deterministic profiles with two primary shards, P indices 0\u20132, victim sizes 0\u20132, empty/nil/value shared shards and absent/present victim private values. No seeds.",
+    "theorems": [
+      "GoLean.Sync.poolGetSlow_noVictims",
+      "GoLean.Sync.poolGetSlow_private"
+    ],
+    "check": "difftest/sync/pool-get-slow/check.go"
+  },
+  "poolChain.pushHead": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/PoolChainPushHead.lean",
+    "model_symbol": "GoLean.Sync.poolChainPushHead",
+    "claim": "Initializes a missing chain with capacity eight, reuses a head that accepts the push, and grows a rejecting head by doubling capacity up to the dequeue limit.",
+    "limits": "Lean models the allocation decision given the old head capacity and its push result. Go checks payload placement and link consistency. Growth at the size cap is proved and exercised in Lean only. Concurrent publication and inner dequeues are outside the claim.",
+    "configurations": "Native Go 1.27.0 overlay. 130 deterministic pushes crossing prior lengths 0\u201364 and nil or integer payloads. Ten Lean route cases include the size cap. No seeds.",
+    "theorems": [
+      "GoLean.Sync.poolChainPushHead_initialize",
+      "GoLean.Sync.poolChainPushHead_reuse",
+      "GoLean.Sync.poolChainPushHead_double",
+      "GoLean.Sync.poolChainPushHead_cap"
+    ],
+    "check": "difftest/sync/pool-chain-push-head/check.go"
+  },
+  "poolChain.popTail": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/PoolChainPopHead.lean",
+    "model_symbol": "GoLean.Sync.poolChainPopTail",
+    "claim": "Without competing consumers, skips and unlinks empty older dequeues, returns the first successful pop including nil, and retains an empty final dequeue.",
+    "limits": "Models sequential traversal with successful tail CAS. Go checks the resulting tail and cleared backward link. Concurrent link publication, CAS races, and the internals of each dequeue are outside scope.",
+    "configurations": "Native Go 1.27.0 overlay. All 121 profiles of zero to four dequeues, each empty or holding one nil or position-specific integer. No seeds.",
+    "theorems": [
+      "GoLean.Sync.poolChainPopTail_hit",
+      "GoLean.Sync.poolChainPopTail_skip",
+      "GoLean.Sync.poolChainPopTail_keepLast"
+    ],
+    "check": "difftest/sync/pool-chain-pop-head/check.go"
+  },
+  "poolChain.popHead": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/PoolChainPopHead.lean",
+    "model_symbol": "GoLean.Sync.poolChainPopHead",
+    "claim": "Walks from newest to oldest and returns the first successful dequeue pop, including a successful nil; reports empty when every dequeue is empty.",
+    "limits": "Models the traversal over supplied dequeue results. Go checks the selected dequeue by observing removal. Concurrent changes to links or queue contents and individual dequeue internals are outside this model.",
+    "configurations": "Native Go 1.27.0 package overlay. Exhausts 121 profiles of zero through four dequeues, each empty or containing one nil or position-specific integer. No seeds.",
+    "theorems": [
+      "GoLean.Sync.poolChainPopHead_empty",
+      "GoLean.Sync.poolChainPopHead_first"
+    ],
+    "check": "difftest/sync/pool-chain-pop-head/check.go"
+  },
+  "poolDequeue.popTail": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/PoolDequeuePopHead.lean",
+    "model_symbol": "GoLean.Sync.poolDequeuePopTail",
+    "claim": "On an uncontended pop, reports empty when head equals tail. Otherwise clears the old masked tail slot, advances tail modulo 2^32 and decodes the nil sentinel as a successful nil result.",
+    "limits": "Lean models the successful CAS path and identifies the slot to clear. Go checks both cleared slot words, unchanged head and preservation of other slots. CAS retries, concurrent ownership transfers and publication order are outside the claim.",
+    "configurations": "Native Go 1.27.0 overlay. 152 deterministic profiles crossing four boundary heads, capacities 1/2/4/8, all occupancies up to capacity, and nil and integer payloads. Includes tail wraparound. No seeds.",
+    "theorems": [
+      "GoLean.Sync.poolDequeuePopTail_empty",
+      "GoLean.Sync.poolDequeuePopTail_nonempty"
+    ],
+    "check": "difftest/sync/pool-dequeue-pop-head/check.go"
+  },
+  "poolDequeue.popHead": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/PoolDequeuePopHead.lean",
+    "model_symbol": "GoLean.Sync.poolDequeuePopHead",
+    "claim": "On an uncontended pop, reports empty when head equals tail. Otherwise decrements head modulo 2^32, selects the masked slot, and decodes the nil sentinel as a successful nil result.",
+    "limits": "Lean models the successful CAS path and identifies the slot to clear. Go checks both cleared slot words, unchanged tail, and preservation of other slots. CAS retries and concurrent ownership transfers are outside the claim.",
+    "configurations": "Native Go 1.27.0 overlay. 152 deterministic profiles crossing four boundary heads, capacities 1/2/4/8, all occupancies up to capacity, and nil and integer payloads. No seeds.",
+    "theorems": [
+      "GoLean.Sync.poolDequeuePopHead_empty",
+      "GoLean.Sync.poolDequeuePopHead_nonempty"
+    ],
+    "check": "difftest/sync/pool-dequeue-pop-head/check.go"
+  },
+  "poolDequeue.pushHead": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/PoolDequeuePushHead.lean",
+    "model_symbol": "GoLean.Sync.poolDequeuePushHead",
+    "claim": "Rejects a full ring or a still-occupied head slot. On success writes the payload or the nil sentinel at the masked index and increments the head modulo 2^32.",
+    "limits": "Models a single push given the observed slot occupancy. Go uses synthetic ring snapshots, verifies the tail and unrelated slots stay unchanged, and checks the sentinel directly. Concurrent ownership transfers and atomic publication ordering are outside the claim.",
+    "configurations": "Native Go 1.27.0 package overlay. 304 deterministic profiles crossing four boundary heads, capacities 1/2/4/8, all distances up to capacity, free and occupied slots, and nil and integer payloads. No seeds.",
+    "theorems": [
+      "GoLean.Sync.poolDequeuePushHead_success",
+      "GoLean.Sync.poolDequeuePushHead_full",
+      "GoLean.Sync.poolDequeuePushHead_occupied"
+    ],
+    "check": "difftest/sync/pool-dequeue-push-head/check.go"
+  },
+  "Pool.pinSlow": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/PoolPinSlow.lean",
+    "model_symbol": "GoLean.Sync.poolPinSlow",
+    "claim": "After repinning, reuses the indexed local on a hit. On a miss publishes an array sized by GOMAXPROCS, registers the pool only if its old local pointer is nil, and selects the local indexed by P.",
+    "limits": "Models the state decision after taking the lock and repinning. The Go comparison uses P zero and a synthetic stale local for replacement. Scheduling, other P indices, GC interleavings and publication ordering are outside the comparison.",
+    "configurations": "Native Go 1.27.0 package overlay with GOMAXPROCS=1 and automatic GC disabled during the test. Three deterministic profiles for reuse, first allocation, and replacement. No seeds.",
+    "theorems": [
+      "GoLean.Sync.poolPinSlow_reuse",
+      "GoLean.Sync.poolPinSlow_allocate"
+    ],
+    "check": "difftest/sync/pool-pin-slow/check.go"
+  },
+  "Pool.pin": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/PoolPin.lean",
+    "model_symbol": "GoLean.Sync.poolPin",
+    "claim": "Panics on a nil receiver. Otherwise selects the cached local indexed by P when the index is below the local size and delegates to pinSlow on a miss.",
+    "limits": "Models dispatch given the P index and loaded local size. Go uses P zero and checks local identity for a cache hit and installation for a cold miss. Memory ordering, scheduler behavior, GC and slow-path internals are outside this model.",
+    "configurations": "Native Go 1.27.0 package overlay with GOMAXPROCS=1. Three deterministic profiles for nil receiver, cache hit and cold miss. No seeds.",
+    "theorems": [
+      "GoLean.Sync.poolPin_nil",
+      "GoLean.Sync.poolPin_cached",
+      "GoLean.Sync.poolPin_slow"
+    ],
+    "check": "difftest/sync/pool-pin/check.go"
+  },
+  "Pool.Get": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/PoolGet.lean",
+    "model_symbol": "GoLean.Sync.poolGet",
+    "claim": "On a selected local, prefers the private slot, then the shared head, then a slow-path result, and invokes New exactly once if all sources return nil and New exists.",
+    "limits": "Models an already selected local, logical shared queue and supplied slow-path result. Go observes private clearing and uses the victim private slot for the slow-path hit. Excludes race instrumentation, concurrent access, GC, queue internals, and callback panics or reentrancy.",
+    "configurations": "Native Go 1.27.0 overlay with GOMAXPROCS=1. 36 deterministic profiles crossing nil, typed nil and ordinary private values, absent or populated shared and victim inputs, and absent, nil-returning or value-returning New. No seeds.",
+    "theorems": [
+      "GoLean.Sync.poolGet_private",
+      "GoLean.Sync.poolGet_shared",
+      "GoLean.Sync.poolGet_slow",
+      "GoLean.Sync.poolGet_new"
+    ],
+    "check": "difftest/sync/pool-get/check.go"
+  },
+  "Pool.Put": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/PoolPut.lean",
+    "model_symbol": "GoLean.Sync.poolPut",
+    "claim": "Without race instrumentation, ignores a nil interface, fills a vacant private slot, or prepends a non-nil interface to the shared queue while retaining the occupied private slot.",
+    "limits": "Models an already selected pool local and its logical shared sequence. Excludes race instrumentation, GC, pin slow paths, queue internals, and concurrent access. A Go-only probe checks the nil-input early return with a nil receiver.",
+    "configurations": "Native Go 1.27.0 overlay with GOMAXPROCS=1. Twelve deterministic profiles crossing nil, typed nil and ordinary payloads with vacant or occupied private slots and empty or populated shared queues. No seeds.",
+    "theorems": [
+      "GoLean.Sync.poolPut_nil",
+      "GoLean.Sync.poolPut_vacant",
+      "GoLean.Sync.poolPut_occupied"
+    ],
+    "check": "difftest/sync/pool-put/check.go"
+  },
+  "indexLocal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/IndexLocal.lean",
+    "model_symbol": "GoLean.Sync.indexLocal",
+    "claim": "For a valid in-allocation index whose address does not wrap, returns the base address plus the index times the native poolLocal stride.",
+    "limits": "Lean models the address calculation after conversion of the index to uintptr. Go checks pointer identity in a live array. Negative indices, invalid pointers, and wrapped or out-of-allocation addresses are outside the claim.",
+    "configurations": "Native Go 1.27.0 package overlay. Exhausts all 65,536 indices of one live array, asserting the native 128-byte stride. Lean checks the same indices at a synthetic base with native word width. No seeds.",
+    "theorems": [
+      "GoLean.Sync.indexLocal_noWrap"
+    ],
+    "check": "difftest/sync/index-local/check.go"
+  },
+  "syscall_hasWaitingReaders": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/HasWaitingReaders.lean",
+    "model_symbol": "GoLean.Sync.hasWaitingReaders",
+    "claim": "For a non-nil RWMutex, returns true exactly when the loaded reader count lies strictly between -2^30 and zero.",
+    "limits": "Models the predicate after the atomic load. The Go overlay supplies stable counts directly, including synthetic counts outside ordinary lock histories. Concurrent scheduling and nil receiver behavior are outside the claim.",
+    "configurations": "Native Go 1.27.0 package overlay. Eight boundary counts and 20,000 int32 counts each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Sync.hasWaitingReaders_iff"
+    ],
+    "check": "difftest/sync/has-waiting-readers/check.go"
+  },
+  "poolDequeue.unpack": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/PoolDequeuePack.lean",
+    "model_symbol": "GoLean.Sync.poolDequeueUnpack",
+    "claim": "Returns the upper and lower 32 bits of the packed word as head and tail, respectively, including on a nil receiver. Concatenating the results reconstructs the input.",
+    "limits": "Pure unpacking operation over all uint64 inputs in Lean. Go comparisons are sampled on nil and zero-value receivers. Queue operations and concurrent use are outside this claim.",
+    "configurations": "Native Go 1.27.0 package overlay. 36 words from boundary half pairs and 20,000 words each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Sync.poolDequeueUnpack_reconstruct"
+    ],
+    "check": "difftest/sync/pool-dequeue-pack/check.go"
+  },
+  "poolDequeue.pack": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/PoolDequeuePack.lean",
+    "model_symbol": "GoLean.Sync.poolDequeuePack",
+    "claim": "Packs head into the upper 32 bits and tail into the lower 32 bits, including on a nil receiver.",
+    "limits": "Pure packing operation over two uint32 inputs. Go comparisons are sampled and exercise both nil and zero-value receivers. Queue operations and concurrent use are outside this claim.",
+    "configurations": "Native Go 1.27.0 package overlay. 36 boundary pairs and 20,000 pairs each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Sync.poolDequeuePack_eq_append"
+    ],
+    "check": "difftest/sync/pool-dequeue-pack/check.go"
+  },
+  "poolRaceAddr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/PoolRaceAddr.lean",
+    "model_symbol": "GoLean.Sync.poolRaceAddrSlot",
+    "claim": "Selects the pool race hash slot from bits 16 through 22 of the data-word product. The slot is in bounds and adding 2^32 to the word preserves it.",
+    "limits": "Models the slot given an interface data word. Go checks pointer and nil interface values. The Lean comparison uses synthetic words to check the high-word invariance. Race detector behavior and other interface payload representations are outside scope.",
+    "configurations": "Go 1.27.0 native package overlay: 65,536 contiguous byte addresses and a nil interface. Lean: words 0 through 65,535 and the same words plus 2^32. Deterministic, no seeds.",
+    "theorems": [
+      "GoLean.Sync.poolRaceAddrSlot_inBounds",
+      "GoLean.Sync.poolRaceAddrSlot_lowWord"
+    ],
+    "check": "difftest/sync/pool-race-addr/check.go"
+  },
+  "Mutex.Unlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/MutexLock.lean",
+    "model_symbol": "GoLean.Sync.mutexUnlock",
+    "claim": "Releases a held mutex, terminates on an unlocked mutex, and panics on a nil receiver.",
+    "limits": "Models sequential releases and errors. The differential check observes release through reacquisition and checks the fatal diagnostic in a subprocess. Waiter handoff and concurrent use are outside the comparison.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. Three deterministic profiles for a nil receiver, a held mutex, and an unlocked mutex.",
+    "theorems": [
+      "GoLean.Sync.mutexUnlock_held",
+      "GoLean.Sync.mutexUnlock_free"
+    ],
+    "check": "difftest/sync/mutex-lock/check.go"
+  },
+  "Mutex.Lock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/MutexLock.lean",
+    "model_symbol": "GoLean.Sync.mutexLock",
+    "claim": "Acquires a free mutex and panics on a nil receiver.",
+    "limits": "Models sequential acquisition and nil receivers. The Go comparison observes the acquired state through follow-up locking. Waiters, contention and the slow path are outside the comparison.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. Three deterministic profiles for a nil receiver, a zero-value mutex and a previously released mutex.",
+    "theorems": [
+      "GoLean.Sync.mutexLock_free",
+      "GoLean.Sync.mutexLock_nil"
+    ],
+    "check": "difftest/sync/mutex-lock/check.go"
+  },
+  "init@runtime.go:53": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/NotifyListCheck.lean",
+    "model_symbol": "GoLean.Sync.notifyListInit",
+    "claim": "Initializes sync successfully when the native notification-list size matches the runtime layout.",
+    "limits": "Models default lock layout and the size passed to the guard. Go observes genuine package startup in a fresh test process and checks the native size. The test does not instrument the init call or use the static lock-ranking experiment.",
+    "configurations": "Fresh pinned Go 1.27.0 subprocess on Darwin/arm64. One default native layout profile.",
+    "theorems": [
+      "GoLean.Sync.notifyListInit_native"
+    ],
+    "check": "difftest/sync/notify-list-check/check.go",
+    "review_sources": [
+      "difftest/sync/notify-list-check/testdata/export_test.go",
+      "difftest/sync/notify-list-check/testdata/check_test.go"
+    ]
+  },
+  "runtime_notifyListCheck": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/NotifyListCheck.lean",
+    "model_symbol": "GoLean.Sync.notifyListCheck",
+    "claim": "Returns for a matching notification-list size and terminates with a fatal error for a mismatching size.",
+    "limits": "Models size equality, using representative sizes in Lean. Go derives the native size and checks the fatal diagnostic in subprocesses. Layout and full runtime diagnostics are outside the model.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Three deterministic profiles for equal, one byte smaller, and one byte larger sizes.",
+    "theorems": [
+      "GoLean.Sync.notifyListCheck_equal",
+      "GoLean.Sync.notifyListCheck_mismatch"
+    ],
+    "check": "difftest/sync/notify-list-check/check.go",
+    "review_sources": [
+      "difftest/sync/notify-list-check/testdata/export_test.go",
+      "difftest/sync/notify-list-check/testdata/check_test.go"
+    ]
+  },
+  "runtime_notifyListWait": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/NotifyListWait.lean",
+    "model_symbol": "GoLean.Sync.notifyListWait",
+    "claim": "Recognizes a previously notified ticket by signed 32-bit modular subtraction and returns without enqueueing it.",
+    "limits": "Models the already-notified branch decision. The Go comparison checks unchanged queue and counters for notified tickets. Enqueueing, parking and concurrent scheduling are outside the comparison.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 272 deterministic tickets from lists of one through sixteen tickets at initial counters zero and MaxUint32.",
+    "theorems": [
+      "GoLean.Sync.notifyListWait_previous",
+      "GoLean.Sync.notifyListWait_equal"
+    ],
+    "check": "difftest/sync/notify-list-wait/check.go",
+    "review_sources": [
+      "difftest/sync/notify-list-wait/testdata/export_test.go",
+      "difftest/sync/notify-list-wait/testdata/wait_test.go"
+    ]
+  },
+  "runtime_notifyListNotifyAll": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/NotifyListNotifyOne.lean",
+    "model_symbol": "GoLean.Sync.notifyListNotifyAll",
+    "claim": "In a stable list, sets the notification counter to the wait counter, notifying all pending tickets.",
+    "limits": "Models ticket accounting only. Go also checks the wait counter remains unchanged. Parked waiters, queue traversal, and concurrent rechecks are outside the comparison.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 34 deterministic profiles for zero through sixteen pending tickets at two initial counters, including wraparound.",
+    "theorems": [
+      "GoLean.Sync.notifyListNotifyAll_catchesUp"
+    ],
+    "check": "difftest/sync/notify-list-notify-one/check.go",
+    "review_sources": [
+      "difftest/sync/notify-list-notify-one/testdata/export_test.go",
+      "difftest/sync/notify-list-notify-one/testdata/notify_test.go"
+    ]
+  },
+  "runtime_notifyListNotifyOne": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/NotifyListNotifyOne.lean",
+    "model_symbol": "GoLean.Sync.notifyListNotifyOne",
+    "claim": "In a stable list, advances the notification counter by one modulo 2^32 if a ticket is pending, and leaves it unchanged otherwise.",
+    "limits": "Models ticket accounting only. Go also checks the wait counter remains unchanged. Parked waiters, queue traversal, and concurrent rechecks are outside the comparison.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 34 deterministic profiles for zero through sixteen pending tickets at two initial counters, including wraparound.",
+    "theorems": [
+      "GoLean.Sync.notifyListNotifyOne_empty",
+      "GoLean.Sync.notifyListNotifyOne_pending"
+    ],
+    "check": "difftest/sync/notify-list-notify-one/check.go",
+    "review_sources": [
+      "difftest/sync/notify-list-notify-one/testdata/export_test.go",
+      "difftest/sync/notify-list-notify-one/testdata/notify_test.go"
+    ]
+  },
+  "runtime_notifyListAdd": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/NotifyListAdd.lean",
+    "model_symbol": "GoLean.Sync.notifyListAdd",
+    "claim": "Allocates the previous wait counter as a ticket and increments the wait counter modulo 2^32.",
+    "limits": "Models one atomic counter transition. Go checks that the notification counter remains unchanged. Concurrent allocation and parked waiters are outside the comparison.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 65,536 deterministic wait counters from 0xffff0000 through 0xffffffff.",
+    "theorems": [
+      "GoLean.Sync.notifyListAdd_ticket",
+      "GoLean.Sync.notifyListAdd_wrap"
+    ],
+    "check": "difftest/sync/notify-list-add/check.go",
+    "review_sources": [
+      "difftest/sync/notify-list-add/testdata/export_test.go",
+      "difftest/sync/notify-list-add/testdata/add_test.go"
+    ]
+  },
+  "Cond.Wait": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/CondWait.lean",
+    "model_symbol": "GoLean.Sync.condWait",
+    "claim": "Checks the receiver before registering a ticket, then unlocks, waits for notification, and relocks. A panic stops subsequent steps.",
+    "limits": "Models call order after assuming runtime wait returns for a notified ticket. Go signals inside the unlock callback, so parking and scheduler behavior are outside the comparison.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Four deterministic profiles for successful wait, unlock panic, relock panic, and copied checker.",
+    "theorems": [
+      "GoLean.Sync.condWait_order",
+      "GoLean.Sync.condWait_unlockFailure",
+      "GoLean.Sync.condWait_rejected"
+    ],
+    "check": "difftest/sync/cond-wait/check.go",
+    "review_sources": [
+      "difftest/sync/cond-wait/testdata/export_test.go",
+      "difftest/sync/cond-wait/testdata/wait_test.go"
+    ]
+  },
+  "Cond.Broadcast": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/CondSignal.lean",
+    "model_symbol": "GoLean.Sync.condBroadcast",
+    "claim": "Checks for copying before notification. A valid Broadcast notifies all pending tickets. A rejected checker leaves them untouched.",
+    "limits": "Models ticket accounting and checker outcome. The same-package fixture registers tickets without parking goroutines. Scheduling and lock reacquisition are outside the comparison.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. 34 deterministic model profiles across zero through sixteen tickets and valid or copied checkers. Go checks each at two initial counters, including wraparound.",
+    "theorems": [
+      "GoLean.Sync.condBroadcast_all",
+      "GoLean.Sync.condBroadcast_rejected"
+    ],
+    "check": "difftest/sync/cond-signal/check.go",
+    "review_sources": [
+      "difftest/sync/cond-signal/testdata/export_test.go",
+      "difftest/sync/cond-signal/testdata/signal_test.go"
+    ]
+  },
+  "Cond.Signal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/CondSignal.lean",
+    "model_symbol": "GoLean.Sync.condSignal",
+    "claim": "Checks for copying before notification. A valid Signal consumes one pending ticket when available and consumes none otherwise.",
+    "limits": "Models ticket accounting and checker outcome. The same-package fixture registers tickets without parking goroutines. Scheduling and lock reacquisition are outside the comparison.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. 34 deterministic model profiles across zero through sixteen tickets and valid or copied checkers. Go checks each at two initial counters, including wraparound.",
+    "theorems": [
+      "GoLean.Sync.condSignal_empty",
+      "GoLean.Sync.condSignal_one",
+      "GoLean.Sync.condSignal_rejected"
+    ],
+    "check": "difftest/sync/cond-signal/check.go",
+    "review_sources": [
+      "difftest/sync/cond-signal/testdata/export_test.go",
+      "difftest/sync/cond-signal/testdata/signal_test.go"
+    ]
+  },
+  "copyChecker.check": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/CopyChecker.lean",
+    "model_symbol": "GoLean.Sync.copyCheckerCheck",
+    "claim": "Initializes a zero checker, accepts the original checker on repeated use, and panics if the stored self pointer belongs to another checker.",
+    "limits": "Models pointer identity and CAS observations. The Go comparison is sequential and distinguishes the nil-receiver panic from the copied-checker panic. The concurrent losing-CAS recheck is proved in Lean only.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Four deterministic profiles for nil, zero, initialized, and copied checkers.",
+    "theorems": [
+      "GoLean.Sync.copyCheckerCheck_same",
+      "GoLean.Sync.copyCheckerCheck_recheck",
+      "GoLean.Sync.copyCheckerCheck_copy"
+    ],
+    "check": "difftest/sync/copy-checker/check.go",
+    "review_sources": [
+      "difftest/sync/copy-checker/testdata/export_test.go",
+      "difftest/sync/copy-checker/testdata/checker_test.go"
+    ]
+  },
+  "Map.Range": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/MapRange.lean",
+    "model_symbol": "GoLean.Sync.mapRange",
+    "claim": "Visits each stable binding once when callbacks continue, stops at the first false result, and propagates callback panics.",
+    "limits": "Models stable bindings in a supplied order. The comparison checks binding identity and coverage independently of traversal order. Callback mutation, concurrent updates, and nil receivers are outside the claim.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. 384 deterministic profiles across 32 initial key subsets, six callback stopping positions, and false or panic outcomes.",
+    "theorems": [
+      "GoLean.Sync.mapRange_stop",
+      "GoLean.Sync.mapRange_continue",
+      "GoLean.Sync.mapRange_panic"
+    ],
+    "check": "difftest/sync/map-range/check.go"
+  },
+  "Map.CompareAndSwap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/MapLoad.lean",
+    "model_symbol": "GoLean.Sync.mapCompareAndSwap",
+    "claim": "In sequential use, replaces only a present matching binding, returns whether it replaced the value, and preserves unrelated bindings.",
+    "limits": "Models unique bindings with comparable expected and stored values. Concurrent atomicity, nil receivers and trie internals are outside this comparison.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. 480 deterministic profiles across 32 input subsets, five keys and three expected values per key, with a distinct string replacement.",
+    "theorems": [
+      "GoLean.Sync.mapCompareAndSwap_absent",
+      "GoLean.Sync.mapCompareAndSwap_match"
+    ],
+    "check": "difftest/sync/map-compare-and-delete/check.go"
+  },
+  "Map.CompareAndDelete": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/MapLoad.lean",
+    "model_symbol": "GoLean.Sync.mapCompareAndDelete",
+    "claim": "Deletes only a present key whose value equals the expected value. Unsuccessful comparisons preserve bindings.",
+    "limits": "Models sequential unique bindings with comparable keys and values. Concurrent atomicity, nil receivers and trie internals are outside this comparison.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. 480 deterministic profiles across 32 input subsets, five keys and three candidate values per key.",
+    "theorems": [
+      "GoLean.Sync.mapCompareAndDelete_absent",
+      "GoLean.Sync.mapCompareAndDelete_match"
+    ],
+    "check": "difftest/sync/map-compare-and-delete/check.go"
+  },
+  "Map.Delete": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/MapLoad.lean",
+    "model_symbol": "GoLean.Sync.mapDelete",
+    "claim": "In sequential use, removes the target key, preserves other bindings, and leaves the map unchanged when the target is absent.",
+    "limits": "Models unique bindings as an association list. Concurrent calls, nil receivers, non-comparable keys and trie internals are outside this comparison.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. Covers all 160 combinations of five keys and 32 initial key subsets, each repeated in the shared driver.",
+    "theorems": [
+      "GoLean.Sync.mapDelete_missing",
+      "GoLean.Sync.mapDelete_absent"
+    ],
+    "check": "difftest/sync/map-store/check.go"
+  },
+  "Map.LoadAndDelete": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/MapLoad.lean",
+    "model_symbol": "GoLean.Sync.mapLoadAndDelete",
+    "claim": "In sequential use, returns the previous binding and its presence flag, removes that key, and preserves other bindings.",
+    "limits": "Models unique bindings as an association list. Concurrent atomicity, nil receivers, non-comparable keys and trie internals are outside this comparison.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. Covers all 160 combinations of five keys and 32 initial key subsets, each repeated in the shared driver. The nil key stores nil when initially present.",
+    "theorems": [
+      "GoLean.Sync.mapLoadAndDelete_previous",
+      "GoLean.Sync.mapLoadAndDelete_missing"
+    ],
+    "check": "difftest/sync/map-store/check.go"
+  },
+  "Map.LoadOrStore": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/MapLoad.lean",
+    "model_symbol": "GoLean.Sync.mapLoadOrStore",
+    "claim": "In sequential use, returns an existing binding unchanged with loaded=true, or stores and returns the supplied value with loaded=false.",
+    "limits": "Models unique bindings as an association list. Concurrent atomicity, nil receivers, non-comparable keys and trie internals are outside this comparison.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. Exhausts 320 combinations of five keys, 32 initial key subsets and two candidate values. The nil key stores nil when initially present.",
+    "theorems": [
+      "GoLean.Sync.mapLoadOrStore_present",
+      "GoLean.Sync.mapLoadOrStore_missing"
+    ],
+    "check": "difftest/sync/map-store/check.go"
+  },
+  "Map.Swap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/MapLoad.lean",
+    "model_symbol": "GoLean.Sync.mapSwap",
+    "claim": "In sequential use, stores the supplied value and returns the previous value and presence flag, distinguishing a stored nil from absence.",
+    "limits": "Models unique bindings as an association list. Concurrent atomicity, nil receivers, non-comparable keys and trie internals are outside this comparison.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. Exhausts 320 combinations of five target keys, 32 initial key subsets and two replacement values (nil or a distinct integer). An existing binding for the nil key stores nil.",
+    "theorems": [
+      "GoLean.Sync.mapSwap_previous",
+      "GoLean.Sync.mapSwap_updated"
+    ],
+    "check": "difftest/sync/map-store/check.go"
+  },
+  "Map.Store": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/MapLoad.lean",
+    "model_symbol": "GoLean.Sync.mapStore",
+    "claim": "In sequential use, inserts or replaces the target binding and preserves other bindings.",
+    "limits": "Models unique bindings as an association list. Concurrent calls, nil receivers, non-comparable keys and trie internals are outside the claim.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. Exhausts 320 combinations of five target keys, 32 initial key subsets and two replacement values (nil or a distinct integer).",
+    "theorems": [
+      "GoLean.Sync.mapStore_load"
+    ],
+    "check": "difftest/sync/map-store/check.go"
+  },
+  "Map.Load": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/MapLoad.lean",
+    "model_symbol": "GoLean.Sync.mapLoad",
+    "claim": "In sequential use, returns the stored value and a true presence flag, or nil and false for a missing key.",
+    "limits": "Models unique existing bindings as an association list and compares opaque key and value identities. Trie algorithms, concurrent calls, non-comparable keys and nil receivers are outside the claim.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. Queries each of five keys in all 32 subsets, with nil, typed nil and slice values.",
+    "theorems": [
+      "GoLean.Sync.mapLoad_empty",
+      "GoLean.Sync.mapLoad_matching"
+    ],
+    "check": "difftest/sync/map-load/check.go"
+  },
+  "Map.Clear": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/MapClear.lean",
+    "model_symbol": "GoLean.Sync.mapClear",
+    "claim": "Deletes every existing binding and leaves an empty map in sequential use.",
+    "limits": "Models observable bindings and omits the internal trie and allocation. Go checks repeated clears and map reuse. Concurrent operations and nil Map receivers are outside the claim.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. Exhausts all 32 subsets of five comparable keys, including nil and keys of different dynamic types.",
+    "theorems": [
+      "GoLean.Sync.mapClear_empty"
+    ],
+    "check": "difftest/sync/map-clear/check.go"
+  },
+  "noCopy.Unlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/NoCopyLock.lean",
+    "model_symbol": "GoLean.Sync.noCopyUnlock",
+    "claim": "Returns normally for both nil and non-nil receivers.",
+    "limits": "Models the receiver as either nil or a pointer to an empty marker. The check covers runtime invocation. Static copylocks analysis is outside the claim.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Exhausts both receiver-presence profiles.",
+    "theorems": [
+      "GoLean.Sync.noCopyUnlock_returns"
+    ],
+    "check": "difftest/sync/no-copy-lock/check.go",
+    "review_sources": [
+      "difftest/sync/no-copy-lock/testdata/export_test.go",
+      "difftest/sync/no-copy-lock/testdata/no_copy_test.go"
+    ]
+  },
+  "noCopy.Lock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/NoCopyLock.lean",
+    "model_symbol": "GoLean.Sync.noCopyLock",
+    "claim": "Returns normally for both nil and non-nil receivers.",
+    "limits": "Models the receiver as either nil or a pointer to an empty marker. The check covers runtime invocation. Static copylocks analysis is outside the claim.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Exhausts both receiver-presence profiles.",
+    "theorems": [
+      "GoLean.Sync.noCopyLock_returns"
+    ],
+    "check": "difftest/sync/no-copy-lock/check.go",
+    "review_sources": [
+      "difftest/sync/no-copy-lock/testdata/export_test.go",
+      "difftest/sync/no-copy-lock/testdata/no_copy_test.go"
+    ]
+  },
+  "rlocker.Unlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/RWMutexRLocker.lean",
+    "model_symbol": "GoLean.Sync.rlockerUnlock",
+    "claim": "Releases exactly one read hold on the underlying mutex in uncontended use and panics on a nil adapter.",
+    "limits": "Models sequential valid releases and nil receivers. Unlocking a live mutex with no read holds is classified as invalid in Lean but is outside the differential comparison, as are pending writers and race events.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64 through the Locker interface. Three deterministic profiles with a typed nil, one reader, and two readers.",
+    "theorems": [
+      "GoLean.Sync.rlockerUnlock_releases",
+      "GoLean.Sync.rlockerUnlock_nil"
+    ],
+    "check": "difftest/sync/rwmutex-rlocker/check.go"
+  },
+  "rlocker.Lock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/RWMutexRLocker.lean",
+    "model_symbol": "GoLean.Sync.rlockerLock",
+    "claim": "Acquires one additional read hold on the underlying mutex in uncontended use and panics on a nil adapter.",
+    "limits": "Models sequential reader counts below overflow, with no pending writer. Panic is represented by a single outcome. The Go comparison dispatches directly to the private method through the public Locker interface.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. Three deterministic profiles with a typed nil, zero readers, and one existing reader.",
+    "theorems": [
+      "GoLean.Sync.rlockerLock_acquires",
+      "GoLean.Sync.rlockerLock_nil"
+    ],
+    "check": "difftest/sync/rwmutex-rlocker/check.go"
+  },
+  "RWMutex.RLocker": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/RWMutexRLocker.lean",
+    "model_symbol": "GoLean.Sync.rwMutexRLocker",
+    "claim": "Returns a read-lock adapter preserving the receiver identity, including a typed nil adapter for a nil receiver.",
+    "limits": "Models adapter construction and pointer identity. The Go comparison additionally exercises sequential adapter locking and unlocking on the original mutex. The shared comparison also checks Lock on a nil adapter. Concurrency is outside the comparison.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. Three deterministic identity profiles with a nil receiver and two distinct live mutexes.",
+    "theorems": [
+      "GoLean.Sync.rwMutexRLocker_identity"
+    ],
+    "check": "difftest/sync/rwmutex-rlocker/check.go"
+  },
+  "RWMutex.TryRLock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/RWMutexTryLock.lean",
+    "model_symbol": "GoLean.Sync.rwMutexTryRLock",
+    "claim": "In sequential use, rejects a write-held lock and otherwise acquires one additional read hold.",
+    "limits": "Models stable reader counts below signed overflow. The fixture checks resulting holds through public locking operations. Concurrent compare-and-swap retries, pending writers, and race-detector events are outside the comparison.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. Eighteen deterministic profiles with zero through sixteen readers and an exclusive writer.",
+    "theorems": [
+      "GoLean.Sync.rwMutexTryRLock_negative",
+      "GoLean.Sync.rwMutexTryRLock_nonnegative"
+    ],
+    "check": "difftest/sync/rwmutex-try-lock/check.go"
+  },
+  "RWMutex.TryLock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/RWMutexTryLock.lean",
+    "model_symbol": "GoLean.Sync.rwMutexTryLock",
+    "claim": "In sequential use, acquires an idle lock for writing and leaves an already read-held or write-held lock unchanged on failure.",
+    "limits": "Models stable writer and reader-count state. The public fixture checks post-state through follow-up locking operations. Concurrent compare-and-swap interference, waiter queues and race instrumentation are outside the claim.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. Eighteen deterministic profiles with zero through sixteen readers and an exclusive writer.",
+    "theorems": [
+      "GoLean.Sync.rwMutexTryLock_free",
+      "GoLean.Sync.rwMutexTryLock_readers",
+      "GoLean.Sync.rwMutexTryLock_writer"
+    ],
+    "check": "difftest/sync/rwmutex-try-lock/check.go"
+  },
+  "Mutex.TryLock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/MutexTryLock.lean",
+    "model_symbol": "GoLean.Sync.mutexTryLock",
+    "claim": "In sequential use, TryLock succeeds and takes a free mutex, and fails while keeping an already held mutex locked.",
+    "limits": "Models only the lock bit with no waiters or concurrent state changes. Starvation, compare-and-swap interference and race-detector instrumentation are outside the claim.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64. Exhausts all 256 length-eight sequences of TryLock and conditional release from a zero mutex.",
+    "theorems": [
+      "GoLean.Sync.mutexTryLock_free",
+      "GoLean.Sync.mutexTryLock_held"
+    ],
+    "check": "difftest/sync/mutex-try-lock/check.go"
+  },
+  "NewCond": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Sync/NewCond.lean",
+    "model_symbol": "GoLean.Sync.newCond",
+    "claim": "Returns a non-nil Cond storing the supplied Locker unchanged, including nil and typed nil interfaces.",
+    "limits": "Models the public Locker field using an opaque identity. The Go comparison additionally checks distinct returned pointers and uses a locker that panics if invoked. Internal notify and checker state and later Cond operations are outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64. Five deterministic locker profiles spanning nil, typed nil, a trap locker, a mutex and a read-lock wrapper.",
+    "theorems": [
+      "GoLean.Sync.newCond_locker"
+    ],
+    "check": "difftest/sync/new-cond/check.go"
+  },
   "Once.Do": {
     "go_version": "1.27.0",
     "model": "lean/GoLean/Sync/Once.lean",

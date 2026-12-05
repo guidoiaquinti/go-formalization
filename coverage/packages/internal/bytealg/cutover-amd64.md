@@ -2,7 +2,35 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `5b0366bfda69f1af85471e36aa45dab19d42fef4361e3896118b6d85000f0574`
+## Independent proof revalidation
+
+The general theorem proves the signed addition wrap threshold and signed-magnitude division for every 64-bit input. Replacing truncation with floor division failed the new proof. The exact amd64 source-body overlay agreed on 62,112 Go and Lean rows, with 14 reviewer cases and four floor-division and two swapped-limit witnesses. Native amd64 execution remains unverified locally.
+
+Pinned Go 1.27.0 darwin/arm64 and compiled Lean agreed. The overlay extracts the pinned index_amd64.go Cutover body without changing its arithmetic and compares it to a signed-shift oracle with remainder correction. On amd64 it also directly calls the actual Cutover declaration.
+
+Exhausts 2,112 boundary values and compares 60,000 samples at seeds 17, 2718 and 65537. The original pinned amd64 body runs on the native 64-bit Go host. Direct native amd64 execution is configured but not locally executed.
+
+## Prior review history
+
+Previous verdict was HOLLOW.
+
+The registered theorems establish three concrete results for zero, a negative argument and maximum signed input. A general theorem must characterize wrapped signed addition and truncation toward zero for every signed 64-bit input and relate the model to an independent arithmetic expression.
+
+The registered comparison and reviewer control passed on Go 1.27.0 and Lean 4.35.0 on darwin/arm64. The verdict records a theorem-coverage gap in the current evidence.
+
+Evidence SHA-256: `2d35542b7109afa404cf3c5dfab6f2f66ebb8d496e4fa0fc59f42ef5bbc68579`
+
+## Previous review history
+
+Previous verdict was FAITHFUL.
+
+## Pinned replay
+
+The full `internal/bytealg` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Internal/Bytealg/IndexAMD64.lean) · [Comparison](../../../../difftest/internal/bytealg/index-amd64-profile/check.go)
+
+Previous evidence digest `cdc9d2354db7eabd62794f93029cb9369ac7f5dbada2e6b52be3a0c8fae99a3d`.
 
 ## Independent review, 2026-11-28
 

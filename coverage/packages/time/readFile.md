@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `a78dce6ad74f35e13109bc2dbb07d132bc793c699f94b555885b85752fce2b2d`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/ZoneFiles.lean) · [Comparison](../../../difftest/time/zone-files/check.go)
+
+Evidence SHA-256: `d266b73fc9e9155e175712efc994c406202462ed050aafa4e2323e179f7960b4`
 
 Empty input returns nil and the exact ten MiB limit is admitted. The adjacent oversize fixture checks the named size error and nil return. Native Go also compares exact data for readable files and preserves missing-file error identity.
 

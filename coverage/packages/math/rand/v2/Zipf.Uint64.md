@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `e4299da60e0acbace5d398ea8873481aede99e4a20a1c8bb49008410373d70df`
+## Pinned replay
+
+The full `math/rand/v2` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../../lean/GoLean/Math/RandV2/Zipf.lean) · [Comparison](../../../../../difftest/math/rand/v2/zipf/check.go)
+
+Evidence SHA-256: `db2bf88936feddb234cec5686d6f2c668735db9280892ce0a733b19c9167d3d0`
 
 The source draws low-bit Float64 proposals and uses the shortcut and rejection-inversion tests. The control checks a successful first draw, source exhaustion and a two-draw retry. Changing the source words to feed their high 53 bits as the proposal yields a different outcome.
 

@@ -1,0 +1,173 @@
+{
+  "Clone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strings/Clone.lean",
+    "model_symbol": "GoLean.Strings.clone",
+    "claim": "Preserves the input bytes and uses fresh backing storage for a nonempty string.",
+    "limits": "The model captures the returned bytes and fresh-storage branch. The native check observes pointer inequality on nonempty strings.",
+    "configurations": "Direct Go 1.27.0 call in an overlay test. Compares 337 boundary pairs and 60,000 raw-byte samples from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Strings.clone_spec"
+    ],
+    "check": "difftest/internal/stringslite/hasprefix/check.go",
+    "control": "difftest/internal/stringslite/hasprefix/review/main.go",
+    "review": "coverage/packages/internal/stringslite/Clone.md",
+    "review_sources": [
+      "difftest/internal/stringslite/hasprefix/review/testdata/stringslite_test.go"
+    ]
+  },
+  "Cut": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strings/Substring.lean",
+    "model_symbol": "GoLean.Strings.cut",
+    "claim": "Splits at the first exact byte match and reports success, or returns the input and an empty tail with false.",
+    "limits": "Models byte results and abstracts source search optimizations, allocation, and timing.",
+    "configurations": "Direct Go 1.27.0 call in an overlay test. Compares 337 boundary pairs and 60,000 raw-byte samples from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Strings.cut_spec"
+    ],
+    "check": "difftest/internal/stringslite/hasprefix/check.go",
+    "control": "difftest/internal/stringslite/hasprefix/review/main.go",
+    "review": "coverage/packages/internal/stringslite/Cut.md",
+    "review_sources": [
+      "difftest/internal/stringslite/hasprefix/review/testdata/stringslite_test.go"
+    ]
+  },
+  "CutPrefix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strings/CutPrefix.lean",
+    "model_symbol": "GoLean.Strings.cutPrefix",
+    "claim": "Removes the matching prefix bytes and otherwise returns the original bytes. The boolean reports whether the affix matched, including an empty affix.",
+    "limits": "Models string contents as bytes. Allocation and timing are outside the claim.",
+    "configurations": "Direct Go 1.27.0 call in an overlay test. Compares 337 boundary pairs and 60,000 raw-byte samples from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Strings.cutPrefix_spec"
+    ],
+    "check": "difftest/internal/stringslite/hasprefix/check.go",
+    "control": "difftest/internal/stringslite/hasprefix/review/main.go",
+    "review": "coverage/packages/internal/stringslite/CutPrefix.md",
+    "review_sources": [
+      "difftest/internal/stringslite/hasprefix/review/testdata/stringslite_test.go"
+    ]
+  },
+  "CutSuffix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strings/CutSuffix.lean",
+    "model_symbol": "GoLean.Strings.cutSuffix",
+    "claim": "Removes the matching suffix bytes and otherwise returns the original bytes. The boolean reports whether the affix matched, including an empty affix.",
+    "limits": "Models string contents as bytes. Allocation and timing are outside the claim.",
+    "configurations": "Direct Go 1.27.0 call in an overlay test. Compares 337 boundary pairs and 60,000 raw-byte samples from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Strings.cutSuffix_spec"
+    ],
+    "check": "difftest/internal/stringslite/hasprefix/check.go",
+    "control": "difftest/internal/stringslite/hasprefix/review/main.go",
+    "review": "coverage/packages/internal/stringslite/CutSuffix.md",
+    "review_sources": [
+      "difftest/internal/stringslite/hasprefix/review/testdata/stringslite_test.go"
+    ]
+  },
+  "HasPrefix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strings/CutPrefix.lean",
+    "model_symbol": "GoLean.Strings.hasPrefix",
+    "claim": "Returns true exactly when the input bytes are the prefix bytes followed by a possibly empty remainder.",
+    "limits": "Models string contents as bytes. Allocation and timing are outside the claim.",
+    "configurations": "Direct Go 1.27.0 call in an overlay test. Compares 337 boundary pairs and 60,000 raw-byte samples from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Strings.hasPrefix_spec"
+    ],
+    "check": "difftest/internal/stringslite/hasprefix/check.go",
+    "control": "difftest/internal/stringslite/hasprefix/review/main.go",
+    "review": "coverage/packages/internal/stringslite/HasPrefix.md",
+    "review_sources": [
+      "difftest/internal/stringslite/hasprefix/review/testdata/stringslite_test.go"
+    ]
+  },
+  "HasSuffix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strings/CutSuffix.lean",
+    "model_symbol": "GoLean.Strings.hasSuffix",
+    "claim": "Returns true exactly when the input bytes are a possibly empty leading sequence followed by the suffix bytes.",
+    "limits": "Models string contents as bytes. Allocation and timing are outside the claim.",
+    "configurations": "Direct Go 1.27.0 call in an overlay test. Compares 337 boundary pairs and 60,000 raw-byte samples from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Strings.hasSuffix_spec"
+    ],
+    "check": "difftest/internal/stringslite/hasprefix/check.go",
+    "control": "difftest/internal/stringslite/hasprefix/review/main.go",
+    "review": "coverage/packages/internal/stringslite/HasSuffix.md",
+    "review_sources": [
+      "difftest/internal/stringslite/hasprefix/review/testdata/stringslite_test.go"
+    ]
+  },
+  "Index": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strings/Substring.lean",
+    "model_symbol": "GoLean.Strings.index",
+    "claim": "Returns the least byte offset of an exact match, zero for an empty needle, or -1 on a miss.",
+    "limits": "Models byte results and abstracts source search optimizations, allocation, and timing.",
+    "configurations": "Direct Go 1.27.0 call in an overlay test. Compares 337 boundary pairs and 60,000 raw-byte samples from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Strings.index_spec"
+    ],
+    "check": "difftest/internal/stringslite/hasprefix/check.go",
+    "control": "difftest/internal/stringslite/hasprefix/review/main.go",
+    "review": "coverage/packages/internal/stringslite/Index.md",
+    "review_sources": [
+      "difftest/internal/stringslite/hasprefix/review/testdata/stringslite_test.go"
+    ]
+  },
+  "IndexByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strings/ByteSearch.lean",
+    "model_symbol": "GoLean.Strings.indexByte",
+    "claim": "Returns the least byte offset of the requested byte or -1 on a miss.",
+    "limits": "Models byte results and abstracts source search optimizations, allocation, and timing.",
+    "configurations": "Direct Go 1.27.0 call in an overlay test. Compares 337 boundary pairs and 60,000 raw-byte samples from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Strings.indexByte_found",
+      "GoLean.Strings.indexByte_missing"
+    ],
+    "check": "difftest/internal/stringslite/hasprefix/check.go",
+    "control": "difftest/internal/stringslite/hasprefix/review/main.go",
+    "review": "coverage/packages/internal/stringslite/IndexByte.md",
+    "review_sources": [
+      "difftest/internal/stringslite/hasprefix/review/testdata/stringslite_test.go"
+    ]
+  },
+  "TrimPrefix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strings/CutPrefix.lean",
+    "model_symbol": "GoLean.Strings.trimPrefix",
+    "claim": "Removes the matching prefix bytes and otherwise returns the original bytes.",
+    "limits": "Models string contents as bytes. Allocation and timing are outside the claim.",
+    "configurations": "Direct Go 1.27.0 call in an overlay test. Compares 337 boundary pairs and 60,000 raw-byte samples from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Strings.trimPrefix_spec"
+    ],
+    "check": "difftest/internal/stringslite/hasprefix/check.go",
+    "control": "difftest/internal/stringslite/hasprefix/review/main.go",
+    "review": "coverage/packages/internal/stringslite/TrimPrefix.md",
+    "review_sources": [
+      "difftest/internal/stringslite/hasprefix/review/testdata/stringslite_test.go"
+    ]
+  },
+  "TrimSuffix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Strings/CutSuffix.lean",
+    "model_symbol": "GoLean.Strings.trimSuffix",
+    "claim": "Removes the matching suffix bytes and otherwise returns the original bytes.",
+    "limits": "Models string contents as bytes. Allocation and timing are outside the claim.",
+    "configurations": "Direct Go 1.27.0 call in an overlay test. Compares 337 boundary pairs and 60,000 raw-byte samples from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Strings.trimSuffix_spec"
+    ],
+    "check": "difftest/internal/stringslite/hasprefix/check.go",
+    "control": "difftest/internal/stringslite/hasprefix/review/main.go",
+    "review": "coverage/packages/internal/stringslite/TrimSuffix.md",
+    "review_sources": [
+      "difftest/internal/stringslite/hasprefix/review/testdata/stringslite_test.go"
+    ]
+  }
+}

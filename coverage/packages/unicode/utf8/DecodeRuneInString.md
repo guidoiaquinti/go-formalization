@@ -2,7 +2,29 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `b30a8fe8f9fef1298298eb1e8b8b42b8e24e402df4a0762350f54914f0ed8c17`
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 19 comparisons and 17 controls passed. RuneStart exhausted all byte inputs. The word check compares both Lean widths and executes the eight-byte Go path on this host.
+
+Evidence SHA-256: `9addc0ccf4fbd1db730b2f13beb0b236d5da41218e6083a505f2d8ef67494427`
+
+
+## Current independent review
+
+The width classifier reproduces the pinned lead and continuation ranges, including the restricted first continuation bounds for E0, ED, F0, and F4. The branch theorems distinguish empty, ASCII, rejected and each multibyte width, and reconstruct the scalar with the same payload bits. All 12 controls passed. Treating truncation as empty failed one and ignoring the final payload failed five.
+
+The comparison passed 65,809 boundary cases and 20,000 each from seeds 17, 2718, and 65537 on Go 1.27.0 darwin/arm64. The registered control passed in the same scoped run via `make diff TARGET=unicode/utf8 PACKAGE=unicode/utf8 SYMBOL=DecodeRuneInString`. [Model](../../../../lean/GoLean/Unicode/Utf8/DecodeRuneInString.lean) · [Comparison](../../../../difftest/unicode/utf8/decode-rune-in-string/check.go) · [Reviewer control](controls/DecodeRuneInString/main.go)
+
+Previous evidence digest `fd8ea8d3694fefaefa788c4b134b3e658c1de4fb2631da47d8f332103d498aaa`.
+
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control rejected its altered behavior. The registered model and evidence continue to support the scoped claim.
+
+[Model](../../../../lean/GoLean/Unicode/Utf8/DecodeRuneInString.lean) · [Comparison](../../../../difftest/unicode/utf8/decode-rune-in-string/check.go)
+
+Previous evidence digest `2c6c81b95d5fb2321a7bda7397be3e03087180d3b23b92d464e30e509e238a52`.
 
 ## Independent revalidation, 2026-11-28
 

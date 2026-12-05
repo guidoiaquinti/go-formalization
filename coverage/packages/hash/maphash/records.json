@@ -1,0 +1,24 @@
+{
+  "Hash.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Maphash/Sizes.lean",
+    "model_symbol": "GoLean.Hash.Maphash.Sizes.blockSize",
+    "claim": "BlockSize returns the fixed 128-byte buffer length for every receiver, including nil.",
+    "limits": "The proof quantifies over nil and every fixed buffer, including arbitrary byte contents. Seed and occupancy are omitted because the len expression does not evaluate the receiver. The native replay checks zero, written, reset and nil receiver profiles.",
+    "configurations": "Pinned Go direct methods and compiled Lean. Deterministic writes around one and two buffer boundaries and reset after each write.",
+    "theorems": ["GoLean.Hash.Maphash.Sizes.blockSize_spec"],
+    "check": "difftest/hash/maphash/sizes/check.go",
+    "control": "coverage/packages/hash/maphash/controls/Sizes/main.go"
+  },
+  "Hash.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Maphash/Sizes.lean",
+    "model_symbol": "GoLean.Hash.Maphash.Sizes.size",
+    "claim": "Size returns 8 bytes for every receiver, including nil.",
+    "limits": "The proof quantifies over nil and every fixed buffer, including arbitrary byte contents. Seed and occupancy are omitted because the return expression does not use them. The native replay checks zero, written, reset and nil receiver profiles.",
+    "configurations": "Pinned Go direct methods and compiled Lean. Deterministic writes around one and two buffer boundaries and reset after each write.",
+    "theorems": ["GoLean.Hash.Maphash.Sizes.size_spec"],
+    "check": "difftest/hash/maphash/sizes/check.go",
+    "control": "coverage/packages/hash/maphash/controls/Sizes/main.go"
+  }
+}

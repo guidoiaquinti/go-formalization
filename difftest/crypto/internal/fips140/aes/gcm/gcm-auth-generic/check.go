@@ -78,17 +78,21 @@ func run() error {
 	if err := check.TestInPackage("crypto/internal/fips140/aes/gcm", "TestGoLeanGCMAuth", "difftest/crypto/internal/fips140/aes/gcm/gcm-auth-generic/testdata/auth_test.go"); err != nil {
 		return err
 	}
+	if err := check.TestInPackage("crypto/cipher", "TestGoLeanCipherGCMAuth", "difftest/crypto/internal/fips140/aes/gcm/gcm-auth-generic/testdata/cipher_test.go"); err != nil {
+		return err
+	}
 	for i, got := range check.LeanRows("godiff-aes-gcm-auth-generic", len(fixture), &input) {
 		out := fixture[i].Output
 		want := "short"
 		if len(out) >= 16 {
 			want = number(out).String()
 		}
+		want = fmt.Sprintf("%s false %s", want, want)
 		if got != want {
 			return fmt.Errorf("row %d: Lean %q, want %q", i, got, want)
 		}
 	}
-	fmt.Printf("%d Go and Lean GCM authentication cases matched\n", len(fixture))
+	fmt.Printf("%d Go and Lean GCM authentication cases matched per implementation\n", len(fixture))
 	return nil
 }
 

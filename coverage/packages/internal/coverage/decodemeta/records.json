@@ -1,0 +1,257 @@
+{
+  "CoverageMetaDataDecoder.ModulePath": {
+    "check": "difftest/internal/coverage/decodemeta/blob/check.go",
+    "claim": "Looks up the module path by its header index.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,012 profiles across seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded encoder-produced blobs and targeted seek, index and offset failures. Tests both readonly settings in Go. Does not compare memory aliasing, truncated headers, general malformed payload panics, or unused header fields.",
+    "model": "lean/GoLean/Internal/Coverage/DecodeMetaBlob.lean",
+    "model_symbol": "GoLean.Internal.Coverage.DecodeMeta.modulePath",
+    "review_sources": [
+      "difftest/internal/coverage/decodemeta/blob/testdata/blob_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.DecodeMeta.modulePath_value"
+    ]
+  },
+  "CoverageMetaDataDecoder.NumFuncs": {
+    "check": "difftest/internal/coverage/decodemeta/blob/check.go",
+    "claim": "Returns the function count in the metadata header.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,012 profiles across seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded encoder-produced blobs and targeted seek, index and offset failures. Tests both readonly settings in Go. Does not compare memory aliasing, truncated headers, general malformed payload panics, or unused header fields.",
+    "model": "lean/GoLean/Internal/Coverage/DecodeMetaBlob.lean",
+    "model_symbol": "GoLean.Internal.Coverage.DecodeMeta.numFuncs",
+    "review_sources": [
+      "difftest/internal/coverage/decodemeta/blob/testdata/blob_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.DecodeMeta.numFuncs_value"
+    ]
+  },
+  "CoverageMetaDataDecoder.PackageName": {
+    "check": "difftest/internal/coverage/decodemeta/blob/check.go",
+    "claim": "Looks up the package name by its header index.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,012 profiles across seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded encoder-produced blobs and targeted seek, index and offset failures. Tests both readonly settings in Go. Does not compare memory aliasing, truncated headers, general malformed payload panics, or unused header fields.",
+    "model": "lean/GoLean/Internal/Coverage/DecodeMetaBlob.lean",
+    "model_symbol": "GoLean.Internal.Coverage.DecodeMeta.packageName",
+    "review_sources": [
+      "difftest/internal/coverage/decodemeta/blob/testdata/blob_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.DecodeMeta.packageName_value"
+    ]
+  },
+  "CoverageMetaDataDecoder.PackagePath": {
+    "check": "difftest/internal/coverage/decodemeta/blob/check.go",
+    "claim": "Looks up the package path by its header index.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,012 profiles across seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded encoder-produced blobs and targeted seek, index and offset failures. Tests both readonly settings in Go. Does not compare memory aliasing, truncated headers, general malformed payload panics, or unused header fields.",
+    "model": "lean/GoLean/Internal/Coverage/DecodeMetaBlob.lean",
+    "model_symbol": "GoLean.Internal.Coverage.DecodeMeta.packagePath",
+    "review_sources": [
+      "difftest/internal/coverage/decodemeta/blob/testdata/blob_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.DecodeMeta.packagePath_value"
+    ]
+  },
+  "CoverageMetaDataDecoder.ReadFunc": {
+    "check": "difftest/internal/coverage/decodemeta/blob/check.go",
+    "claim": "Decodes a function descriptor by index and rejects tested invalid indices and offsets.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,012 profiles across seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded encoder-produced blobs and targeted seek, index and offset failures. Tests both readonly settings in Go. Does not compare memory aliasing, truncated headers, general malformed payload panics, or unused header fields.",
+    "model": "lean/GoLean/Internal/Coverage/DecodeMetaBlob.lean",
+    "model_symbol": "GoLean.Internal.Coverage.DecodeMeta.readFunc",
+    "review_sources": [
+      "difftest/internal/coverage/decodemeta/blob/testdata/blob_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.DecodeMeta.readFunc_index"
+    ]
+  },
+  "CoverageMetaDataDecoder.readHeader": {
+    "check": "difftest/internal/coverage/decodemeta/blob/check.go",
+    "claim": "Decodes the fields used for package metadata from a complete header.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,012 profiles across seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded encoder-produced blobs and targeted seek, index and offset failures. Tests both readonly settings in Go. Does not compare memory aliasing, truncated headers, general malformed payload panics, or unused header fields.",
+    "model": "lean/GoLean/Internal/Coverage/DecodeMetaBlob.lean",
+    "model_symbol": "GoLean.Internal.Coverage.DecodeMeta.readHeader",
+    "review_sources": [
+      "difftest/internal/coverage/decodemeta/blob/testdata/blob_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.DecodeMeta.readHeader_empty"
+    ]
+  },
+  "CoverageMetaDataDecoder.readStringTable": {
+    "check": "difftest/internal/coverage/decodemeta/blob/check.go",
+    "claim": "Seeks past the function offsets and decodes the string table.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,012 profiles across seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded encoder-produced blobs and targeted seek, index and offset failures. Tests both readonly settings in Go. Does not compare memory aliasing, truncated headers, general malformed payload panics, or unused header fields.",
+    "model": "lean/GoLean/Internal/Coverage/DecodeMetaBlob.lean",
+    "model_symbol": "GoLean.Internal.Coverage.DecodeMeta.readStringTable",
+    "review_sources": [
+      "difftest/internal/coverage/decodemeta/blob/testdata/blob_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.DecodeMeta.readStringTable_seek"
+    ]
+  },
+  "CoverageMetaFileReader.CounterGranularity": {
+    "check": "difftest/internal/coverage/decodemeta/fileparts/check.go",
+    "claim": "Returns the counter granularity stored in the header.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,010 profiles across seeds 17, 103 and 2027, including EOF, short reads and source errors.",
+    "go_version": "1.27.0",
+    "limits": "Models initialized header fields and the result of a single buffered read. Bufio internals, os.File behavior and allocation identity are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/DecodeMetaFileParts.lean",
+    "model_symbol": "GoLean.Internal.Coverage.DecodeMeta.counterGranularity",
+    "review_sources": [
+      "difftest/internal/coverage/decodemeta/fileparts/testdata/fileparts_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.DecodeMeta.counterGranularity_field"
+    ]
+  },
+  "CoverageMetaFileReader.CounterMode": {
+    "check": "difftest/internal/coverage/decodemeta/fileparts/check.go",
+    "claim": "Returns the counter mode stored in the header.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,010 profiles across seeds 17, 103 and 2027, including EOF, short reads and source errors.",
+    "go_version": "1.27.0",
+    "limits": "Models initialized header fields and the result of a single buffered read. Bufio internals, os.File behavior and allocation identity are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/DecodeMetaFileParts.lean",
+    "model_symbol": "GoLean.Internal.Coverage.DecodeMeta.counterMode",
+    "review_sources": [
+      "difftest/internal/coverage/decodemeta/fileparts/testdata/fileparts_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.DecodeMeta.counterMode_field"
+    ]
+  },
+  "CoverageMetaFileReader.FileHash": {
+    "check": "difftest/internal/coverage/decodemeta/fileparts/check.go",
+    "claim": "Returns the 16-byte hash stored in the header.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,010 profiles across seeds 17, 103 and 2027, including EOF, short reads and source errors.",
+    "go_version": "1.27.0",
+    "limits": "Models initialized header fields and the result of a single buffered read. Bufio internals, os.File behavior and allocation identity are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/DecodeMetaFileParts.lean",
+    "model_symbol": "GoLean.Internal.Coverage.DecodeMeta.fileHash",
+    "review_sources": [
+      "difftest/internal/coverage/decodemeta/fileparts/testdata/fileparts_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.DecodeMeta.fileHash_field"
+    ]
+  },
+  "CoverageMetaFileReader.GetPackageDecoder": {
+    "check": "difftest/internal/coverage/decodemeta/file/check.go",
+    "claim": "Retrieves the payload and initializes its decoder, propagating an invalid package index.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay over a reused temporary file; 51,008 profiles across seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded complete package payloads and tested file-header faults. Go checks backing reuse with a file view and caller buffer. Filesystem failures, large allocations, general malformed payloads and panic behavior are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/DecodeMetaFile.lean",
+    "model_symbol": "GoLean.Internal.Coverage.DecodeMeta.getPackageDecoder",
+    "review_sources": [
+      "difftest/internal/coverage/decodemeta/file/testdata/file_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.DecodeMeta.getPackageDecoder_empty"
+    ]
+  },
+  "CoverageMetaFileReader.GetPackagePayload": {
+    "check": "difftest/internal/coverage/decodemeta/file/check.go",
+    "claim": "Retrieves package payload bytes at the recorded offset, or rejects an invalid package index.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay over a reused temporary file; 51,008 profiles across seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded complete package payloads and tested file-header faults. Go checks backing reuse with a file view and caller buffer. Filesystem failures, large allocations, general malformed payloads and panic behavior are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/DecodeMetaFile.lean",
+    "model_symbol": "GoLean.Internal.Coverage.DecodeMeta.getPackagePayload",
+    "review_sources": [
+      "difftest/internal/coverage/decodemeta/file/testdata/file_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.DecodeMeta.getPackagePayload_empty"
+    ]
+  },
+  "CoverageMetaFileReader.NumPackages": {
+    "check": "difftest/internal/coverage/decodemeta/fileparts/check.go",
+    "claim": "Returns the package count stored in the header.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,010 profiles across seeds 17, 103 and 2027, including EOF, short reads and source errors.",
+    "go_version": "1.27.0",
+    "limits": "Models initialized header fields and the result of a single buffered read. Bufio internals, os.File behavior and allocation identity are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/DecodeMetaFileParts.lean",
+    "model_symbol": "GoLean.Internal.Coverage.DecodeMeta.numPackages",
+    "review_sources": [
+      "difftest/internal/coverage/decodemeta/fileparts/testdata/fileparts_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.DecodeMeta.numPackages_field"
+    ]
+  },
+  "CoverageMetaFileReader.rdUint64": {
+    "check": "difftest/internal/coverage/decodemeta/fileparts/check.go",
+    "claim": "Decodes eight little-endian bytes from one read, propagates source errors and rejects short reads.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,010 profiles across seeds 17, 103 and 2027, including EOF, short reads and source errors.",
+    "go_version": "1.27.0",
+    "limits": "Models initialized header fields and the result of a single buffered read. Bufio internals, os.File behavior and allocation identity are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/DecodeMetaFileParts.lean",
+    "model_symbol": "GoLean.Internal.Coverage.DecodeMeta.rdUint64",
+    "review_sources": [
+      "difftest/internal/coverage/decodemeta/fileparts/testdata/fileparts_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.DecodeMeta.rdUint64_error"
+    ]
+  },
+  "CoverageMetaFileReader.readFileHeader": {
+    "check": "difftest/internal/coverage/decodemeta/file/check.go",
+    "claim": "Checks magic and version and reads the package offset, length and string tables.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay over a reused temporary file; 51,008 profiles across seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded complete package payloads and tested file-header faults. Go checks backing reuse with a file view and caller buffer. Filesystem failures, large allocations, general malformed payloads and panic behavior are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/DecodeMetaFile.lean",
+    "model_symbol": "GoLean.Internal.Coverage.DecodeMeta.readFileHeader",
+    "review_sources": [
+      "difftest/internal/coverage/decodemeta/file/testdata/file_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.DecodeMeta.readFileHeader_empty"
+    ]
+  },
+  "NewCoverageMetaDataDecoder": {
+    "check": "difftest/internal/coverage/decodemeta/blob/check.go",
+    "claim": "Reads a complete package metadata header and string table, returning an error on a failed table seek.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,012 profiles across seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded encoder-produced blobs and targeted seek, index and offset failures. Tests both readonly settings in Go. Does not compare memory aliasing, truncated headers, general malformed payload panics, or unused header fields.",
+    "model": "lean/GoLean/Internal/Coverage/DecodeMetaBlob.lean",
+    "model_symbol": "GoLean.Internal.Coverage.DecodeMeta.newDecoder",
+    "review_sources": [
+      "difftest/internal/coverage/decodemeta/blob/testdata/blob_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.DecodeMeta.newDecoder_empty"
+    ]
+  },
+  "NewCoverageMetaFileReader": {
+    "check": "difftest/internal/coverage/decodemeta/file/check.go",
+    "claim": "Creates a reader from the file header, package tables and string table, propagating header errors.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay over a reused temporary file; 51,008 profiles across seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded complete package payloads and tested file-header faults. Go checks backing reuse with a file view and caller buffer. Filesystem failures, large allocations, general malformed payloads and panic behavior are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/DecodeMetaFile.lean",
+    "model_symbol": "GoLean.Internal.Coverage.DecodeMeta.newFileReader",
+    "review_sources": [
+      "difftest/internal/coverage/decodemeta/file/testdata/file_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.DecodeMeta.newFileReader_read"
+    ]
+  }
+}

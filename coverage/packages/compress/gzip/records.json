@@ -1,0 +1,207 @@
+{
+  "NewWriter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Gzip/WriterState.lean",
+    "model_symbol": "GoLean.Compress.Gzip.newWriter",
+    "claim": "Creates a lazy writer with the default compression level and default header.",
+    "limits": "Models writer state with delegated compressor reset. Go checks pointer identity and a fresh stream after resetting pending input. DEFLATE internals are outside the claim.",
+    "configurations": "Pinned Go package overlay. 48 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Gzip.newWriter_default"
+    ],
+    "check": "difftest/compress/gzip/writer-state/check.go"
+  },
+  "NewWriterLevel": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Gzip/WriterState.lean",
+    "model_symbol": "GoLean.Compress.Gzip.newWriterLevel",
+    "claim": "Validates the level and creates a lazy writer with the requested level.",
+    "limits": "Models writer state with delegated compressor reset. Go checks pointer identity and a fresh stream after resetting pending input. DEFLATE internals are outside the claim.",
+    "configurations": "Pinned Go package overlay. 48 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Gzip.newWriterLevel_invalid"
+    ],
+    "check": "difftest/compress/gzip/writer-state/check.go"
+  },
+  "Writer.init": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Gzip/WriterState.lean",
+    "model_symbol": "GoLean.Compress.Gzip.writerInit",
+    "claim": "Initializes the default header and clears old state while reusing an existing compressor.",
+    "limits": "Models writer state with delegated compressor reset. Go checks pointer identity and a fresh stream after resetting pending input. DEFLATE internals are outside the claim.",
+    "configurations": "Pinned Go package overlay. 48 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Gzip.writerInit_fields"
+    ],
+    "check": "difftest/compress/gzip/writer-state/check.go"
+  },
+  "Writer.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Gzip/WriterState.lean",
+    "model_symbol": "GoLean.Compress.Gzip.writerReset",
+    "claim": "Rebinds the sink, preserves the compression level and restores the default state.",
+    "limits": "Models writer state with delegated compressor reset. Go checks pointer identity and a fresh stream after resetting pending input. DEFLATE internals are outside the claim.",
+    "configurations": "Pinned Go package overlay. 48 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Gzip.writerReset_fields"
+    ],
+    "check": "difftest/compress/gzip/writer-state/check.go"
+  },
+  "Writer.writeBytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Gzip/HeaderFields.lean",
+    "model_symbol": "GoLean.Compress.Gzip.writeBytes",
+    "claim": "Writes a little-endian 16-bit length and payload in order, rejects oversized data and propagates writer errors.",
+    "limits": "Models synchronous writer errors and Go rune decoding supplied as input. Native comparisons check exact ordered write payloads and error messages. Callback panics and reentrancy are outside the claim.",
+    "configurations": "Pinned Go package overlay. 75 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Gzip.writeBytes_oversize"
+    ],
+    "check": "difftest/compress/gzip/header-fields/check.go"
+  },
+  "Writer.writeString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Gzip/HeaderFields.lean",
+    "model_symbol": "GoLean.Compress.Gzip.writeString",
+    "claim": "Rejects NUL and non-Latin-1 runes, otherwise writes Latin-1 bytes and a NUL terminator with the pinned writer dispatch.",
+    "limits": "Models synchronous writer errors and Go rune decoding supplied as input. Native comparisons check exact ordered write payloads and error messages. Callback panics and reentrancy are outside the claim.",
+    "configurations": "Pinned Go package overlay. 75 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Gzip.writeString_nul"
+    ],
+    "check": "difftest/compress/gzip/header-fields/check.go"
+  },
+  "Reader.readString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Gzip/ReadString.lean",
+    "model_symbol": "GoLean.Compress.Gzip.readString",
+    "claim": "Reads a bounded NUL-terminated Latin-1 field, converts it to a UTF-8 string and incorporates the NUL into CRC-32 on success.",
+    "limits": "Models byte-reader scripts with zero byte on terminal error, and projects error identities into distinct codes. Native comparison checks exact error identity, consumed bytes, scratch state and CRC-32.",
+    "configurations": "Pinned Go package overlay. 24 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Gzip.readString_empty"
+    ],
+    "check": "difftest/compress/gzip/read-string/check.go"
+  },
+  "noEOF": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Gzip/ReadString.lean",
+    "model_symbol": "GoLean.Compress.Gzip.noEOF",
+    "claim": "Converts EOF to unexpected EOF and preserves every other error.",
+    "limits": "Models byte-reader scripts with zero byte on terminal error, and projects error identities into distinct codes. Native comparison checks exact error identity, consumed bytes, scratch state and CRC-32.",
+    "configurations": "Pinned Go package overlay. 24 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Gzip.noEOF_eof",
+      "GoLean.Compress.Gzip.noEOF_other"
+    ],
+    "check": "difftest/compress/gzip/read-string/check.go"
+  },
+  "Reader.readHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Gzip/ReadHeader.lean",
+    "model_symbol": "GoLean.Compress.Gzip.readHeader",
+    "claim": "Checks gzip magic and method, parses metadata and optional fields, and validates the optional header checksum.",
+    "limits": "Models finite ByteReader input, projected inflater presence and error identities. Go checks consumed bytes, partial metadata and existing inflater identity. DEFLATE decoding and buffering of readers without ReadByte are outside these claims.",
+    "configurations": "Pinned Go package overlay. 128 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Gzip.readHeader_empty"
+    ],
+    "check": "difftest/compress/gzip/read-header/check.go"
+  },
+  "Reader.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Gzip/ReadHeader.lean",
+    "model_symbol": "GoLean.Compress.Gzip.readerReset",
+    "claim": "Resets header state and enables multistream while preserving and resetting an existing inflater.",
+    "limits": "Models finite ByteReader input, projected inflater presence and error identities. Go checks consumed bytes, partial metadata and existing inflater identity. DEFLATE decoding and buffering of readers without ReadByte are outside these claims.",
+    "configurations": "Pinned Go package overlay. 128 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Gzip.readerReset_multistream"
+    ],
+    "check": "difftest/compress/gzip/read-header/check.go"
+  },
+  "NewReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Gzip/ReadHeader.lean",
+    "model_symbol": "GoLean.Compress.Gzip.newReader",
+    "claim": "Returns an initialized reader on a valid header and no reader on error.",
+    "limits": "Models finite ByteReader input, projected inflater presence and error identities. Go checks consumed bytes, partial metadata and existing inflater identity. DEFLATE decoding and buffering of readers without ReadByte are outside these claims.",
+    "configurations": "Pinned Go package overlay. 128 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Gzip.newReader_empty"
+    ],
+    "check": "difftest/compress/gzip/read-header/check.go"
+  },
+  "Reader.Multistream": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Gzip/ReadHeader.lean",
+    "model_symbol": "GoLean.Compress.Gzip.multistream",
+    "claim": "Changes the multistream flag without changing the parsed header.",
+    "limits": "Models finite ByteReader input, projected inflater presence and error identities. Go checks consumed bytes, partial metadata and existing inflater identity. DEFLATE decoding and buffering of readers without ReadByte are outside these claims.",
+    "configurations": "Pinned Go package overlay. 128 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Gzip.multistream_fields"
+    ],
+    "check": "difftest/compress/gzip/read-header/check.go"
+  },
+  "Reader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Gzip/ReaderFlow.lean",
+    "model_symbol": "GoLean.Compress.Gzip.readerRead",
+    "claim": "Updates the CRC and size, validates the trailer after inflater EOF and honors multistream and sticky errors.",
+    "limits": "Models finite inflater scripts and byte-reader EOF. Native checks exact errors, destination state, read and reset counts and consumed source bytes. DEFLATE internals, callback panics and unbounded streams are outside the claim.",
+    "configurations": "Pinned Go package overlay. 108 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Gzip.readerRead_sticky"
+    ],
+    "check": "difftest/compress/gzip/reader-flow/check.go"
+  },
+  "Reader.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Gzip/ReaderFlow.lean",
+    "model_symbol": "GoLean.Compress.Gzip.readerClose",
+    "claim": "Delegates close to the inflater and returns its error without changing the stored reader error.",
+    "limits": "Models finite inflater scripts and byte-reader EOF. Native checks exact errors, destination state, read and reset counts and consumed source bytes. DEFLATE internals, callback panics and unbounded streams are outside the claim.",
+    "configurations": "Pinned Go package overlay. 108 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Gzip.readerClose_delegates"
+    ],
+    "check": "difftest/compress/gzip/reader-flow/check.go"
+  },
+  "Writer.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Gzip/WriterFlow.lean",
+    "model_symbol": "GoLean.Compress.Gzip.writerWrite",
+    "claim": "Emits the header lazily, updates the CRC and size, delegates compression and propagates sticky errors.",
+    "limits": "Models synchronous writer errors and delegates DEFLATE results. Native fixtures use NoCompression with an initialized compressor and compare with a separate flate writer; fresh compressor allocation and callback panics are outside the claim.",
+    "configurations": "Pinned Go package overlay. 120 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Gzip.writerWrite_sticky"
+    ],
+    "check": "difftest/compress/gzip/writer-flow/check.go"
+  },
+  "Writer.Flush": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Gzip/WriterFlow.lean",
+    "model_symbol": "GoLean.Compress.Gzip.writerFlush",
+    "claim": "Emits the header lazily before flushing and stops on a closed writer or a sticky error.",
+    "limits": "Models synchronous writer errors and delegates DEFLATE results. Native fixtures use NoCompression with an initialized compressor and compare with a separate flate writer; fresh compressor allocation and callback panics are outside the claim.",
+    "configurations": "Pinned Go package overlay. 120 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Gzip.writerFlush_closed"
+    ],
+    "check": "difftest/compress/gzip/writer-flow/check.go"
+  },
+  "Writer.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Gzip/WriterFlow.lean",
+    "model_symbol": "GoLean.Compress.Gzip.writerClose",
+    "claim": "Marks the writer closed, closes the compressor, and writes the little-endian CRC and size trailer when earlier operations succeed.",
+    "limits": "Models synchronous writer errors and delegates DEFLATE results. Native fixtures use NoCompression with an initialized compressor and compare with a separate flate writer; fresh compressor allocation and callback panics are outside the claim.",
+    "configurations": "Pinned Go package overlay. 120 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Gzip.writerClose_closed"
+    ],
+    "check": "difftest/compress/gzip/writer-flow/check.go"
+  }
+}

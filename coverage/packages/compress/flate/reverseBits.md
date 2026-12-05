@@ -2,7 +2,14 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `fd51ced6ab61898b01d3008131554a8017f03a4c68df1a94f37ca10ecc90d3d0`
+## Current revalidation
+
+The registered comparison and control passed on Go 1.27.0 darwin/arm64. The replay passed 9,728 boundaries and 60,000 sampled profiles. The proof follows the pinned byte-width masked shift and reversal. Six control fixtures distinguish three altered shift or reversal behaviors.
+
+Evidence SHA-256: `7fe904aa06351e7c590e9e3817e52879b045d0b900182feba1aea63cfb685d23`
+
+
+Previous evidence digest `fd51ced6ab61898b01d3008131554a8017f03a4c68df1a94f37ca10ecc90d3d0`.
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `5c2325d3ad23dd73f1052de45e594d54d79f4c525d0f5fa98a3b3e410c803dfd`.
 

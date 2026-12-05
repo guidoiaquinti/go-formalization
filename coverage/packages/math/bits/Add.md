@@ -2,7 +2,23 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `7c65a45171bdfe6dccd0db6e2de38b21c1c4ef40d0c720c0b35d7b3ee54b678f`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=math/bits` passed 49 differential comparisons with normal lowering and with intrinsics disabled, plus all 17 registered reviewer controls, on Go 1.27.0, darwin/arm64. The registered equation reconstructs the widened unsigned sum from the result word and carry. The proof and comparison restrict the input flag to zero or one, as required by Go.
+
+Evidence SHA-256: `b18bb63abe098d66f969cef57a4096779dab80bc9e87e15426c6b6d33954482d`
+
+## Pinned replay
+
+The full `math/bits` verification on Go 1.27.0 darwin/arm64 passed this declaration's comparison with normal compilation and with intrinsics disabled, along with its registered reviewer control. The verdict applies to the recorded claim and execution configurations.
+
+[Model](../../../../lean/GoLean/Math/Bits/Arithmetic.lean) · [Comparison](../../../../difftest/math/bits/add/check.go)
+
+I checked the pinned source and the registered theorem for the scoped result. All 49 registered comparisons, including configured source fallback runs, and all 17 reviewer controls passed on Go 1.27.0, darwin/arm64.
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Previous evidence digest `00bc81185fc9728c3ce5fb7534ff09df4d33a814fbbb63d65628c86d2acb197e`.
 
 ## Independent revalidation, 2026-11-28
 

@@ -1,0 +1,54 @@
+package comment
+
+import "testing"
+
+func TestGoLeanPrinterMarkdownReview(t *testing.T) {
+	para := func(text string) *Paragraph { return &Paragraph{Text: []Text{Plain(text)}} }
+	heading := &Heading{Text: []Text{Plain("Title")}}
+	noID := func(*Heading) string { return "" }
+	cases := []struct {
+		name    string
+		printer Printer
+		doc     Doc
+		want    string
+	}{
+		{"default level", Printer{HeadingID: noID}, Doc{Content: []Block{heading}}, "### Title\n"},
+		{"negative level", Printer{HeadingLevel: -2, HeadingID: noID}, Doc{Content: []Block{heading}}, "### Title\n"},
+		{"custom level", Printer{HeadingLevel: 5, HeadingID: func(*Heading) string { return "guide" }},
+			Doc{Content: []Block{para("first"), heading}}, "first\n\n##### Title {#guide}\n"},
+		{"separator before tight list", Printer{},
+			Doc{Content: []Block{para("intro"), &List{Items: []*ListItem{{Content: []Block{para("item")}}}}}},
+			"intro\n\n  - item\n"},
+		{"separator after empty first block", Printer{}, Doc{Content: []Block{&Code{}, para("body")}}, "\nbody\n"},
+		{"separator at empty last block", Printer{}, Doc{Content: []Block{para("body"), &Code{}}}, "body\n\n"},
+		{"links ignored", Printer{}, Doc{Content: []Block{para("body")}, Links: []*LinkDef{
+			{Text: "used", URL: "https://example.test/guide", Used: true}, nil,
+		}}, "body\n"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			if got := string(c.printer.Markdown(&c.doc)); got != c.want {
+				t.Fatalf("got %q, want %q", got, c.want)
+			}
+		})
+	}
+	t.Run("empty returns nil", func(t *testing.T) {
+		p := &Printer{}
+		if got := p.Markdown(&Doc{Links: []*LinkDef{nil}}); got != nil {
+			t.Fatalf("got %v, want nil", got)
+		}
+	})
+	t.Run("callback failure stops later block", func(t *testing.T) {
+		var calls []string
+		p := &Printer{
+			HeadingID:  func(*Heading) string { calls = append(calls, "heading"); panic("heading sentinel") },
+			DocLinkURL: func(*DocLink) string { calls = append(calls, "later"); return "" },
+		}
+		defer func() {
+			if recover() == nil || len(calls) != 1 || calls[0] != "heading" {
+				t.Fatalf("expected heading panic before later callback, calls=%v", calls)
+			}
+		}()
+		p.Markdown(&Doc{Content: []Block{heading, &Paragraph{Text: []Text{&DocLink{Name: "Guide"}}}}})
+	})
+}

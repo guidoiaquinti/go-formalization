@@ -8,4 +8,10 @@ Pinned Go 1.27.0 and compiled Lean passed the shared suite of 22 fixed and 60,00
 
 Run the [review control](../../../difftest/time/native-clock/review/main.go) with `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/time/native-clock/review`.
 
-Evidence SHA-256: `c51a01bc75707b4fd365d42a4d80d644d59ef3ab3a263d3892fb20beea2333b5`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/NativeClock.lean) · [Comparison](../../../difftest/time/native-clock/check.go)
+
+Evidence SHA-256: `70f48a586661a35c2f0b6f98c3437657fe433171271d43acb5ee493ec3adebea`

@@ -2,7 +2,18 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `a8d973361bd0aab4f158f5c1176795816ecf1ede6e147067a8e72552f601f8af`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=sort` passed 34 differential comparisons and 19 reviewer controls on Go 1.27.0, darwin/arm64. The proof gives the exact valid subslice width. Native controls exercise empty and nil cases as well as subslices whose backing capacity exceeds their length.
+
+Evidence SHA-256: `5bc9cef87ad289a0d14e1457e1417d2085546a65d55cc9963e780d0de9fc0679`
+
+## Pinned replay
+
+The full `sort` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Sort/Float64SliceLen.lean) · [Comparison](../../../difftest/sort/float64slicelen/check.go)
+
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `7fa0b612930aecb7a908d679bc15f58ec95e022f3796badf7f54b0da5573e5ac`.
 
@@ -288,3 +299,11 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off CGO_ENABLED=0 go run coverage/packages/sort/cont
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent pinned replay
+
+I checked the pinned Go 1.27.0 source and the registered Lean theorem for the scoped claim. The comparison passed 7 fixed cases and 60,000 sampled cases with seeds 17, 2718 and 65537 on darwin/arm64. The registered independent control passed and rejected its mutations. [Model](../../../lean/GoLean/Sort/Float64SliceLen.lean) · [Comparison](../../../difftest/sort/float64slicelen/check.go) · [Control](../../../coverage/packages/sort/controls/Float64Slice/main.go)
+
+Previous evidence SHA-256 `8c176eaab0522008184e64d513aa2e7cd333c55b778769691a09ad1b103cf192`.
+
+Previous evidence digest `3b9bdbc4a5477aa6df343ef8813bf6bd8906a555b41688f7678e7db37946b615`.

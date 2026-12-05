@@ -84,6 +84,70 @@ def writeSlice (backing : List (BitVec 8)) (length : Nat) (data : Ints)
     if head.isNone then ⟨"bounds", 0, final, none⟩
     else writeOffer backing.length count writer final size
 
+/-- The frame includes the existing padding. Bounds faults after encoding
+still expose the prefix already written, including when the writer is absent. -/
+theorem writeInt_spec (backing : List (BitVec 8)) (length : Nat) (value : BitVec 64)
+    (writer : String) (legal : length ≤ backing.length) :
+    let payload := GoLean.Encoding.Binary.uvarintBytes (GoLean.Encoding.Binary.signedVarintWord value)
+    writeInt backing length value writer =
+      if length < payload.length then
+        ⟨"bounds", 0, payload.take length ++ backing.drop length, none⟩
+      else
+        let updated := payload ++ backing.drop payload.length
+        if backing.length < 10 then ⟨"bounds", 0, updated, none⟩
+        else if writer = "nilIO" then ⟨"nilIO", 0, updated, none⟩
+        else ⟨writer, 0, updated, some (10, backing.length, updated.take 10)⟩ := by
+  let payload := GoLean.Encoding.Binary.uvarintBytes (GoLean.Encoding.Binary.signedVarintWord value)
+  by_cases fits : payload.length ≤ length
+  · have size : (payload ++ backing.drop payload.length).length = backing.length := by
+      simp only [List.length_append, List.length_drop]
+      omega
+    have whole := List.take_of_length_le fits
+    have clipped := Nat.min_eq_right fits
+    have notShort := Nat.not_lt.mpr fits
+    dsimp [payload] at fits size whole clipped notShort
+    simp only [writeInt, GoLean.Encoding.Binary.putVarint_result,
+      GoLean.Encoding.Binary.putVarint_backing, fits, clipped, whole, notShort,
+      Option.isNone_some, Bool.false_eq_true, ite_false, ite_true, writeOffer, size]
+  · have short : length < payload.length := by omega
+    have clipped := Nat.min_eq_left (Nat.le_of_lt short)
+    dsimp [payload] at fits short clipped
+    simp only [writeInt, GoLean.Encoding.Binary.putVarint_result,
+      GoLean.Encoding.Binary.putVarint_backing, fits, clipped, short,
+      Option.isNone_none, ite_false, ite_true]
+
+theorem readInt_bounds (backing : List (BitVec 8)) (length : Nat) (source : List (BitVec 8))
+    (readLimit : Nat) (terminal : String) (short : backing.length < 10) :
+    readInt backing length source readLimit terminal = ⟨"bounds", 0, backing, []⟩ := by
+  simp [readInt, short]
+
+theorem readInt_nilReader (backing : List (BitVec 8)) (length : Nat) (source : List (BitVec 8))
+    (readLimit : Nat) (enough : 10 ≤ backing.length) :
+    readInt backing length source readLimit "nilIO" = ⟨"nilIO", 0, backing, []⟩ := by
+  simp [readInt, Nat.not_lt.mpr enough]
+
+/-- Every available byte, up to ten, replaces the corresponding backing cell.
+Decode still uses the original visible length, independently of read status. -/
+theorem readInt_frame (backing : List (BitVec 8)) (length : Nat) (source : List (BitVec 8))
+    (readLimit : Nat) (terminal : String) (enough : 10 ≤ backing.length)
+    (readerPresent : terminal ≠ "nilIO") :
+    let result := readInt backing length source readLimit terminal
+    result.backing = source.take 10 ++ backing.drop (min 10 source.length) ∧
+    result.value = (varint ((source.take 10 ++ backing.drop (min 10 source.length)).take length)).1 ∧
+    result.status =
+      if 10 ≤ source.length then "ok"
+      else if terminal = "eof" ∧ source ≠ [] then "unexpected" else terminal := by
+  have take : source.take (min 10 source.length) = source.take 10 := by
+    by_cases fits : 10 ≤ source.length
+    · simp [Nat.min_eq_left fits]
+    · simp [Nat.min_eq_right (by omega : source.length ≤ 10),
+        List.take_of_length_le (by omega : source.length ≤ 10)]
+  have full : min 10 source.length = 10 ↔ 10 ≤ source.length := by omega
+  have empty : min 10 source.length = 0 ↔ source = [] := by
+    rw [← List.length_eq_zero_iff]
+    omega
+  simp [readInt, Nat.not_lt.mpr enough, readerPresent, take, full, empty, Bool.and_eq_true]
+
 theorem writeInt_keepsPadding :
     writeInt (List.replicate 12 99) 1 (BitVec.ofInt 64 (-1)) "other" =
       ⟨"other", 0, 1 :: List.replicate 11 99, some (10, 12, 1 :: List.replicate 9 99)⟩ := by

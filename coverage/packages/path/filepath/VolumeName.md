@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `02f24cfd3071e5fc9f5cdb068b1bb9fa264153711aa6e14d1a7fbf645820c61e`
+## Current revalidation
+
+The source supplies a raw prefix from the platform volume scan before normalizing its separators. Alternate profiles distinguish drives, devices and UNC volumes. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `89abf642770cd571468f630b6bb4b8d6b1b25abf4023e6142741c355dfbca23c`
+
+Previous evidence digest `02f24cfd3071e5fc9f5cdb068b1bb9fa264153711aa6e14d1a7fbf645820c61e`.
 
 ## Independent revalidation, 2026-11-28
 

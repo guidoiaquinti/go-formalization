@@ -2,7 +2,33 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `9cd00bf893fc761a52357b30f2f2b356aa3a13f6944438b415a5f562e7e1db6d`
+## Current revalidation
+
+The signed result is decoded from the accumulated unsigned word even when the reader returned an error. The control checks matching read counts and exact native errors. All 18 target comparisons and 18 reviewer controls passed on pinned Go 1.27.0, darwin/arm64.
+
+Evidence SHA-256: `8ff6930d8805ba37e54f8a44c4a6a49eb0b2ee505cfa1fe60e9f51667b872d11`
+
+The independent reviewer checked the signed mapping of every delegated unsigned word, including a partial value paired with an error. For an odd word the equation uses the natural-number half of word plus one, so it remains exact at MaxUint64. It preserves the delegate error and byte-call count. The replay passed 65,124 profiles and all ten reviewer controls. ReadUvarint retains its separate proof gap.
+
+The pinned Go 1.27.0 darwin/arm64 comparison and control passed. Sampled checks used seeds 17, 2718, and 65537. [Model](../../../../lean/GoLean/Encoding/Binary/VarintRead.lean) · [Comparison](../../../../difftest/encoding/binary/varint-read/check.go) · [Reviewer control](../../../../difftest/encoding/binary/varint-read/review/main.go)
+
+Previous evidence digest `ebd4b14e5da7047f9339d93f0746ab978306f0e3f48582ed9ebadde49bb931f1`.
+
+## Previous HOLLOW verdict
+
+The general theorem determines status and callback count from ReadUvarint. A single concrete theorem checks the signed value on a partial read. The registered equations allow an implementation that preserves that fixture but returns zero signed value on every success. The successful tenth-byte reviewer control expects the minimum int64 and distinguishes this omission. The signed value needs a general equation covering every underlying result, including partial reads.
+
+Pinned Go 1.27.0 darwin/arm64 and compiled Lean agreed on 5,124 boundary profiles and 60,000 seeded profiles across seeds 17, 2718, and 65537. All ten reviewer fixtures passed, including signed partial values and unchanged reader errors. [Model](../../../../lean/GoLean/Encoding/Binary/VarintRead.lean) · [Comparison](../../../../difftest/encoding/binary/varint-read/check.go) · [Reviewer control](../../../../difftest/encoding/binary/varint-read/review/main.go)
+
+## Previous review
+
+## Pinned replay
+
+The full `encoding/binary` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Encoding/Binary/VarintRead.lean) · [Comparison](../../../../difftest/encoding/binary/varint-read/check.go)
+
+Previous evidence digest `bfeb48456e1e39b1088016e56441776564a420fabfe0d5860eab89238879be7a`
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `75c2c0ec3c3ee2ba9af5203b999c6b3d04d207dd41ebacad31598eda61ad77da`.
 
@@ -89,3 +115,5 @@ Go 1.27.0 performs signed zigzag decoding on the accumulated unsigned result whe
 Ten independent native and Lean fixtures passed. Replacing every signed result accompanied by an error with zero failed six rows. Both tenth-continuation fixtures disallowed an eleventh call. The native control provides exact error identity, while Lean represents categories. Arbitrary user reader internals and panics are outside the scripted reader domain. [Reviewer control](../../../difftest/encoding/binary/varint-read/review/main.go)
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `0b88228410f45498fa5956d163521c83e2166e84e089a65c900fec2cb3d666fd`.

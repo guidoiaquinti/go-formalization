@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `ecf067b872e63f739954e35bff77e95720b36c7c755b1d3fcfb073687734d761`
+## Current revalidation
+
+The proof skips the workdir delegate for an absolute input and preserves the supplied result or error for relative input. Native fixtures exercise both path classes. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `072fbec45497dbb0131e6a9661591e7755d7b8f877087850c92de886e17c87dc`
+
+Previous evidence digest `ecf067b872e63f739954e35bff77e95720b36c7c755b1d3fcfb073687734d761`.
 
 ## Independent revalidation, 2026-11-28
 

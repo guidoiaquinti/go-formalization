@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `c6730b960b0a0353dff53972c9b093a2c58e859c22a897dd20480022232d2fb7`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/RuntimeTimers.lean) · [Comparison](../../../difftest/time/runtime-timers/check.go)
+
+Evidence SHA-256: `3590e7cb5d5c745ba04b7b000b6df47a4480770e3f1fc99509bed8eac57fbddd`
 
 The direct bridge confirms an initialized channel-free timer. The periodic fixture rejects omitting the second callback and checks exact deadlines, sequence, delay and pointer identity of the callback argument.
 

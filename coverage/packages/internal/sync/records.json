@@ -1,0 +1,638 @@
+{
+  "fatal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/Fatal.lean",
+    "configurations": "Native Go 1.27.0 internal package overlay. Eight timeout-bound deterministic subprocess profiles spanning empty, ASCII, newline, trailing newline, repeated newline, control bytes, non-ASCII and arbitrary bytes. No seeds.",
+    "check": "difftest/sync/fatal/check.go",
+    "model_symbol": "GoLean.Internal.Sync.fatal",
+    "claim": "Prints a tab-indented fatal diagnostic, exits with status 2 and does not unwind the caller.",
+    "limits": "Models an ordinary call without an active panic or concurrent fatal reports, with GOTRACEBACK=none and default crash settings. Go checks the exact diagnostic bytes, including invalid UTF-8. Runtime stack rendering and alternate crash modes are outside scope.",
+    "theorems": [
+      "GoLean.Internal.Sync.fatal_termination",
+      "GoLean.Internal.Sync.fatal_diagnostic"
+    ]
+  },
+  "throw": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/Fatal.lean",
+    "configurations": "Native Go 1.27.0 internal package overlay. Eight timeout-bound deterministic subprocess profiles spanning empty, ASCII, newline, trailing newline, repeated newline, control bytes, non-ASCII and arbitrary bytes. No seeds.",
+    "check": "difftest/sync/fatal/check.go",
+    "model_symbol": "GoLean.Internal.Sync.throw",
+    "claim": "Prints the tab-indented fatal diagnostic, includes runtime frames even at GOTRACEBACK=none, and exits with status 2 without unwinding the caller.",
+    "limits": "Models an ordinary call without an active panic or concurrent fatal reports, with GOTRACEBACK=none and default crash settings. Go checks the exact diagnostic prefix and the presence of a runtime frame without prescribing variable stack contents.",
+    "theorems": [
+      "GoLean.Internal.Sync.throw_termination",
+      "GoLean.Internal.Sync.throw_diagnostic"
+    ]
+  },
+  "Mutex.lockSlow": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/MutexLockSlow.lean",
+    "model_symbol": "GoLean.Internal.Sync.mutexLockSlow",
+    "claim": "On the initial successful non-spinning CAS, locks an available normal mutex or registers one waiter on a locked or starving mutex. A sole starvation-mode waiter receiving ownership removes its waiter count and clears starvation.",
+    "limits": "Models the initial CAS and the sole-waiter starvation handoff only. Go calls lockSlow directly with synthetic flags and checks registration plus live release. Spinning, retries, starvation timing, competition after wakeup and race instrumentation are outside this model.",
+    "configurations": "Native Go 1.27.0 internal package overlay with GOMAXPROCS=1. Six deterministic profiles: four available normal states, one waited-for normal release, and one sole-waiter starvation handoff. No seeds.",
+    "theorems": [
+      "GoLean.Internal.Sync.mutexLockSlow_free",
+      "GoLean.Internal.Sync.mutexLockSlow_woken",
+      "GoLean.Internal.Sync.mutexLockSlow_waiter",
+      "GoLean.Internal.Sync.mutexLockSlow_lastStarving"
+    ],
+    "check": "difftest/internal/sync/mutex-lock-slow/check.go"
+  },
+  "runtime_doSpin": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/RuntimeDoSpin.lean",
+    "model_symbol": "GoLean.Internal.Sync.runtimeDoSpin",
+    "claim": "Uses the runtime's fixed 30-cycle spin argument.",
+    "limits": "Models the delegated argument only. Go calls the exact linked declaration. The comparison separately parses the pinned runtime adapter and lock constants to check the delegated argument. Wall-clock time, instruction effects and scheduler behavior are outside scope.",
+    "configurations": "Native Go 1.27.0 internal package overlay. One Lean fixed-argument profile and 64 live Go calls. No seeds.",
+    "theorems": [
+      "GoLean.Internal.Sync.runtimeDoSpin_cycles"
+    ],
+    "check": "difftest/internal/sync/runtime-do-spin/check.go"
+  },
+  "runtime_rand": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/RuntimeRand.lean",
+    "model_symbol": "GoLean.Internal.Sync.runtimeRand",
+    "claim": "Links directly to runtime.rand and returns the full uint64 word produced by that function.",
+    "limits": "Lean models the linked result given a runtime word. Go checks the exact linked function value against runtime.rand and exercises live calls, with bit variation used as a smoke check. These tests do not compare exact draws, RNG state or distribution.",
+    "configurations": "Native Go 1.27.0 internal package overlay. Direct link identity and 60,007 unseeded live calls. Lean checks seven boundary words and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Sync.runtimeRand_preservesWord"
+    ],
+    "check": "difftest/internal/sync/runtime-rand/check.go"
+  },
+  "runtime_nanotime": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/RuntimeNanotime.lean",
+    "model_symbol": "GoLean.Internal.Sync.runtimeNanotime",
+    "claim": "Returns the runtime monotonic clock reading unchanged, so the result lies between readings taken before and after the call.",
+    "limits": "Lean models the signed clock value supplied by runtime.nanotime. Go brackets the exact internal adapter with direct calls to the underlying runtime clock. The test does not control the exact clock value inside the adapter. Clock internals, resolution, and faketime are outside scope.",
+    "configurations": "Native Go 1.27.0 internal package overlay. 60,007 live readings bracketed against the runtime clock and an overall progress check. Lean tests seven signed boundaries plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Sync.runtimeNanotime_bracket"
+    ],
+    "check": "difftest/internal/sync/runtime-nanotime/check.go"
+  },
+  "runtime_canSpin": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/RuntimeCanSpin.lean",
+    "model_symbol": "GoLean.Internal.Sync.runtimeCanSpin",
+    "claim": "Rejects spinning after four iterations or in a single-P configuration. When iteration and scheduler guards allow spinning, the local run queue must be empty.",
+    "limits": "Lean models the startup CPU limit, scheduler counts and run queue observation. Go controls GOMAXPROCS and the iteration limit and observes an eligible result with a second active goroutine on multicore hosts. It does not directly observe internal scheduler counters or force every run queue branch.",
+    "configurations": "Native Go 1.27.0 internal package overlay. Ten deterministic rejection calls and one live eligible profile on multicore hosts. Lean exhausts 350 abstract profiles over selected iterations, 1\u20134 CPUs, feasible scheduler counters and both queue states.",
+    "theorems": [
+      "GoLean.Internal.Sync.runtimeCanSpin_limit",
+      "GoLean.Internal.Sync.runtimeCanSpin_singleP",
+      "GoLean.Internal.Sync.runtimeCanSpin_eligible"
+    ],
+    "check": "difftest/internal/sync/runtime-can-spin/check.go"
+  },
+  "runtime_SemacquireMutex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/RuntimeSemacquireMutex.lean",
+    "model_symbol": "GoLean.Internal.Sync.runtimeSemacquireMutex",
+    "claim": "Consumes one available permit regardless of flags. With no permit, forwards the selected queue policy and parks with the Mutex wait reason.",
+    "limits": "Lean models the permit decision, queue flag and reason; it does not model queue internals. Go checks preloaded permits and verifies three truly parked waiters per policy, with handoff releases to observe dequeue order. Skipframe profiling, CAS retries and general scheduler interleavings are outside scope.",
+    "configurations": "Native Go 1.27.0 internal package overlay. Thirty positive boundary triples and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), plus FIFO and LIFO parked-queue profiles. Shares the sync RWMutex adapter comparison.",
+    "theorems": [
+      "GoLean.Internal.Sync.runtimeSemacquireMutex_wait",
+      "GoLean.Internal.Sync.runtimeSemacquireMutex_consumes"
+    ],
+    "check": "difftest/sync/runtime-semacquire-rwmutex-r/check.go"
+  },
+  "runtime_Semrelease": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/RuntimeSemrelease.lean",
+    "model_symbol": "GoLean.Internal.Sync.runtimeSemrelease",
+    "claim": "With no waiter for the semaphore, runtime_Semrelease increments its uint32 permit count modulo 2^32.",
+    "limits": "Models the permit increment without a competing acquirer. Go calls the linked internal declaration directly for both handoff settings and three skipframe settings. Waiter selection, handoff, profiling and scheduling are outside scope.",
+    "configurations": "Native Go 1.27.0 package overlay. 36 boundary triples and 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Shares the public sync adapter comparison.",
+    "theorems": [
+      "GoLean.Internal.Sync.runtimeSemrelease_increment",
+      "GoLean.Internal.Sync.runtimeSemrelease_wrap"
+    ],
+    "check": "difftest/sync/runtime-semrelease/check.go"
+  },
+  "Mutex.unlockSlow": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/MutexUnlock.lean",
+    "model_symbol": "GoLean.Internal.Sync.mutexUnlockSlow",
+    "claim": "Rejects an unlocked prior state. In normal mode, reserves and releases a permit for an eligible waiter or leaves state unchanged. In starvation mode, issues a handoff release without changing the state.",
+    "limits": "Models direct calls with stable input state and successful CAS. Go observes the remaining state and permit count without live waiters. It does not distinguish the handoff flag of the actual release in the absence of waiters. CAS retries, race instrumentation and live handoff are outside scope.",
+    "configurations": "Native Go 1.27.0 internal package overlay. 196 deterministic direct calls: two fatal states and 194 synthetic states with 0\u201364 waiters and unflagged, woken, or starving states. Shares the Mutex.Unlock comparison.",
+    "theorems": [
+      "GoLean.Internal.Sync.mutexUnlockSlow_unlocked",
+      "GoLean.Internal.Sync.mutexUnlockSlow_woken",
+      "GoLean.Internal.Sync.mutexUnlockSlow_wake",
+      "GoLean.Internal.Sync.mutexUnlockSlow_handoff"
+    ],
+    "check": "difftest/internal/sync/mutex-unlock/check.go"
+  },
+  "Mutex.Unlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/MutexUnlock.lean",
+    "model_symbol": "GoLean.Internal.Sync.mutexUnlock",
+    "claim": "A nil receiver panics. Unlock subtracts the locked bit, terminates on an unlocked state, and from a stable locked state may reserve and wake a waiter or issue a starvation-mode handoff release.",
+    "limits": "Models the stable atomic subtraction and slow decision with successful CAS. Go observes the remaining state and permit count without live waiters. It does not distinguish the handoff flag of the actual release in the absence of waiters. CAS retries, race instrumentation and live handoff are outside scope.",
+    "configurations": "Native Go 1.27.0 internal package overlay. 197 deterministic profiles: nil, two fatal unlocked states, and 194 synthetic locked states with 0\u201364 waiters and locked, locked+woken, or locked+starving flags.",
+    "theorems": [
+      "GoLean.Internal.Sync.mutexUnlock_empty",
+      "GoLean.Internal.Sync.mutexUnlock_fast",
+      "GoLean.Internal.Sync.mutexUnlock_wake",
+      "GoLean.Internal.Sync.mutexUnlock_handoff"
+    ],
+    "check": "difftest/internal/sync/mutex-unlock/check.go"
+  },
+  "Mutex.Lock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/MutexLock.lean",
+    "model_symbol": "GoLean.Internal.Sync.mutexLock",
+    "claim": "Panics for a nil receiver. A zero state is replaced with the locked bit by the fast CAS. A nonzero state delegates to the slow path.",
+    "limits": "Models the word at the first CAS and its outcome. Go observes the locked word after zero-state acquisition, woken-bit preservation in a synthetic nonzero state, and a live parked slow path. Iterations within lockSlow and race instrumentation are outside scope.",
+    "configurations": "Native Go 1.27.0 internal package overlay. Four deterministic profiles: nil receiver, zero word, nonzero unlocked word with woken flag, and one live contender against a held mutex.",
+    "theorems": [
+      "GoLean.Internal.Sync.mutexLock_nil",
+      "GoLean.Internal.Sync.mutexLock_empty",
+      "GoLean.Internal.Sync.mutexLock_nonzero"
+    ],
+    "check": "difftest/internal/sync/mutex-lock/check.go"
+  },
+  "HashTrieMap.expand": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/HashTrieMapExpand.lean",
+    "model_symbol": "GoLean.Internal.Sync.hashTrieMapExpand",
+    "claim": "Distinguishes identical hashes from divergence, and for distinct hashes splits at the first differing nibble.",
+    "limits": "Models path shape rather than allocation. Go checks the parent pointers, exact slots, and overflow chain preservation. Shared prefixes in the fixtures use zero nibbles. Invalid exhausted paths are outside the comparison.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 3,840 deterministic profiles across all 256 digit pairs at each of 15 remaining depths.",
+    "theorems": [
+      "GoLean.Internal.Sync.hashTrieMapExpand_collision",
+      "GoLean.Internal.Sync.hashTrieMapExpand_diverges"
+    ],
+    "check": "difftest/internal/sync/hash-trie-map-expand/check.go",
+    "review_sources": [
+      "difftest/internal/sync/hash-trie-map-expand/testdata/export_test.go",
+      "difftest/internal/sync/hash-trie-map-expand/testdata/expand_test.go"
+    ]
+  },
+  "HashTrieMap.find": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/HashTrieMapFind.lean",
+    "model_symbol": "GoLean.Internal.Sync.hashTrieMapFind",
+    "claim": "In a stable trie, finds a key accepted by the optional value comparator and identifies its entry slot depth, or reports a miss.",
+    "limits": "Models stable hash-nibble traversal and optional comparison. Go additionally checks the returned slot, parent, and collision head on success. Concurrent rechecks, retries, and invalid path exhaustion are outside the comparison.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Fifteen deterministic profiles with collision-chain hits, key misses, empty slots, and value rejection.",
+    "theorems": [
+      "GoLean.Internal.Sync.hashTrieMapFind_emptySlot",
+      "GoLean.Internal.Sync.hashTrieMapFind_match"
+    ],
+    "check": "difftest/internal/sync/hash-trie-map-find/check.go",
+    "review_sources": [
+      "difftest/internal/sync/hash-trie-map-find/testdata/export_test.go",
+      "difftest/internal/sync/hash-trie-map-find/testdata/find_test.go"
+    ]
+  },
+  "HashTrieMap.CompareAndSwap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/HashTrieMapStore.lean",
+    "model_symbol": "GoLean.Internal.Sync.hashTrieMapCompareAndSwap",
+    "claim": "In sequential use, replaces only a present binding whose value equals the expected value and returns whether replacement occurred.",
+    "limits": "Models stable bindings with comparable values. Concurrent retries, atomic publication, and non-comparable-value panics are outside the comparison.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 128 binding and comparison profiles, each exercised with regular hashing, forced collisions, and distinct hashes with long shared prefixes.",
+    "theorems": [
+      "GoLean.Internal.Sync.hashTrieMapCompareAndSwap_absent",
+      "GoLean.Internal.Sync.hashTrieMapCompareAndSwap_match"
+    ],
+    "check": "difftest/internal/sync/hash-trie-map-store/check.go",
+    "review_sources": [
+      "difftest/internal/sync/hash-trie-map-store/testdata/export_test.go",
+      "difftest/internal/sync/hash-trie-map-store/testdata/store_test.go"
+    ]
+  },
+  "HashTrieMap.CompareAndDelete": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/HashTrieMapStore.lean",
+    "model_symbol": "GoLean.Internal.Sync.hashTrieMapCompareAndDelete",
+    "claim": "In sequential use, removes only a present key whose value equals the expected value.",
+    "limits": "Models stable bindings with comparable values. Concurrent retries, internal pruning, and non-comparable-value panics are outside the comparison.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 128 binding and comparison profiles, each exercised with regular hashing, forced collisions, and distinct hashes with long shared prefixes.",
+    "theorems": [
+      "GoLean.Internal.Sync.hashTrieMapCompareAndDelete_absent",
+      "GoLean.Internal.Sync.hashTrieMapCompareAndDelete_match"
+    ],
+    "check": "difftest/internal/sync/hash-trie-map-store/check.go",
+    "review_sources": [
+      "difftest/internal/sync/hash-trie-map-store/testdata/export_test.go",
+      "difftest/internal/sync/hash-trie-map-store/testdata/store_test.go"
+    ]
+  },
+  "HashTrieMap.LoadOrStore": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/HashTrieMapStore.lean",
+    "model_symbol": "GoLean.Internal.Sync.hashTrieMapLoadOrStore",
+    "claim": "In sequential use, returns an existing binding unchanged or inserts and returns the supplied value, with a flag distinguishing those paths.",
+    "limits": "Models observable bindings only. The Go comparison exercises regular hashing and forced collisions. Concurrent retries, atomic publication and trie layout remain outside the model.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 64 deterministic binding profiles, each exercised with regular hashing and forced collisions.",
+    "theorems": [
+      "GoLean.Internal.Sync.hashTrieMapLoadOrStore_present",
+      "GoLean.Internal.Sync.hashTrieMapLoadOrStore_missing"
+    ],
+    "check": "difftest/internal/sync/hash-trie-map-store/check.go",
+    "review_sources": [
+      "difftest/internal/sync/hash-trie-map-store/testdata/export_test.go",
+      "difftest/internal/sync/hash-trie-map-store/testdata/store_test.go"
+    ]
+  },
+  "HashTrieMap.Delete": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/HashTrieMapStore.lean",
+    "model_symbol": "GoLean.Internal.Sync.hashTrieMapDelete",
+    "claim": "In sequential use, removes the target binding if present and preserves all other bindings.",
+    "limits": "Models observable bindings only. The Go comparison exercises regular hashing, forced collisions, and distinct hashes with long shared prefixes. Concurrent retries and trie pruning remain outside the model.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 64 deterministic binding profiles, each exercised with regular hashing, forced collisions, and distinct hashes with long shared prefixes.",
+    "theorems": [
+      "GoLean.Internal.Sync.hashTrieMapDelete_absent",
+      "GoLean.Internal.Sync.hashTrieMapDelete_missing"
+    ],
+    "check": "difftest/internal/sync/hash-trie-map-store/check.go",
+    "review_sources": [
+      "difftest/internal/sync/hash-trie-map-store/testdata/export_test.go",
+      "difftest/internal/sync/hash-trie-map-store/testdata/store_test.go"
+    ]
+  },
+  "HashTrieMap.LoadAndDelete": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/HashTrieMapStore.lean",
+    "model_symbol": "GoLean.Internal.Sync.hashTrieMapLoadAndDelete",
+    "claim": "In sequential use, removes the target binding and returns its previous value and presence flag.",
+    "limits": "Models observable bindings only. The Go comparison exercises regular hashing, forced collisions, and distinct hashes with long shared prefixes. Concurrent retries and trie pruning remain outside the model.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 64 deterministic binding profiles, each exercised with regular hashing, forced collisions, and distinct hashes with long shared prefixes.",
+    "theorems": [
+      "GoLean.Internal.Sync.hashTrieMapLoadAndDelete_previous",
+      "GoLean.Internal.Sync.hashTrieMapLoadAndDelete_missing"
+    ],
+    "check": "difftest/internal/sync/hash-trie-map-store/check.go",
+    "review_sources": [
+      "difftest/internal/sync/hash-trie-map-store/testdata/export_test.go",
+      "difftest/internal/sync/hash-trie-map-store/testdata/store_test.go"
+    ]
+  },
+  "HashTrieMap.Swap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/HashTrieMapStore.lean",
+    "model_symbol": "GoLean.Internal.Sync.hashTrieMapSwap",
+    "claim": "In sequential use, stores the new binding and returns the previous value and presence flag.",
+    "limits": "Models observable bindings only. The Go comparison exercises regular hashing and forced collisions. Concurrent retries, atomic publication and trie layout remain outside the model.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 64 deterministic binding profiles, each exercised with regular hashing and forced collisions.",
+    "theorems": [
+      "GoLean.Internal.Sync.hashTrieMapSwap_previous",
+      "GoLean.Internal.Sync.hashTrieMapSwap_updated"
+    ],
+    "check": "difftest/internal/sync/hash-trie-map-store/check.go",
+    "review_sources": [
+      "difftest/internal/sync/hash-trie-map-store/testdata/export_test.go",
+      "difftest/internal/sync/hash-trie-map-store/testdata/store_test.go"
+    ]
+  },
+  "HashTrieMap.Store": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/HashTrieMapStore.lean",
+    "model_symbol": "GoLean.Internal.Sync.hashTrieMapStore",
+    "claim": "In sequential use, stores the supplied value for the key and preserves unrelated bindings.",
+    "limits": "Models Store as the binding-state projection of Swap. The Go comparison exercises regular hashing and forced collisions. Concurrent publication and trie layout are outside the model.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 64 deterministic binding profiles, each exercised with regular hashing and forced collisions.",
+    "theorems": [
+      "GoLean.Internal.Sync.hashTrieMapStore_load"
+    ],
+    "check": "difftest/internal/sync/hash-trie-map-store/check.go",
+    "review_sources": [
+      "difftest/internal/sync/hash-trie-map-store/testdata/export_test.go",
+      "difftest/internal/sync/hash-trie-map-store/testdata/store_test.go"
+    ]
+  },
+  "HashTrieMap.initSlow": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/HashTrieMapClear.lean",
+    "model_symbol": "GoLean.Internal.Sync.hashTrieMapInitSlow",
+    "claim": "Publishes an empty root when still uninitialized at the recheck and preserves existing roots and bindings otherwise.",
+    "limits": "Models the state at the protected recheck. Go also checks the initialization flag, hash setup, seed preservation, and mutex release. Concurrent scheduling and seed generation are outside the model.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Three deterministic profiles for a zero-value, initialized empty, and populated HashTrieMap[int, []int].",
+    "theorems": [
+      "GoLean.Internal.Sync.hashTrieMapInitSlow_publishes",
+      "GoLean.Internal.Sync.hashTrieMapInitSlow_recheck"
+    ],
+    "check": "difftest/internal/sync/hash-trie-map-init/check.go",
+    "review_sources": [
+      "difftest/internal/sync/hash-trie-map-init/testdata/export_test.go",
+      "difftest/internal/sync/hash-trie-map-init/testdata/init_test.go"
+    ]
+  },
+  "HashTrieMap.init": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/HashTrieMapClear.lean",
+    "model_symbol": "GoLean.Internal.Sync.hashTrieMapInit",
+    "claim": "Initializes a zero-value map with an empty root and preserves the existing root and bindings on repeated initialization.",
+    "limits": "Models sequential dispatch and root identity. Go additionally checks the initialization flag, hash setup, and seed preservation. Concurrent first use and seed generation are outside the model.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Three deterministic profiles for a zero-value, initialized empty, and populated HashTrieMap[int, []int].",
+    "theorems": [
+      "GoLean.Internal.Sync.hashTrieMapInit_zero",
+      "GoLean.Internal.Sync.hashTrieMapInit_preserves"
+    ],
+    "check": "difftest/internal/sync/hash-trie-map-init/check.go",
+    "review_sources": [
+      "difftest/internal/sync/hash-trie-map-init/testdata/export_test.go",
+      "difftest/internal/sync/hash-trie-map-init/testdata/init_test.go"
+    ]
+  },
+  "node.indirect": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/NodeEntry.lean",
+    "model_symbol": "GoLean.Internal.Sync.nodeIndirect",
+    "claim": "Converts an indirect header to its original containing indirect node and panics on a nil receiver or an entry header.",
+    "limits": "Models headers of valid underlying allocations and distinguishes nil and wrong-kind panics. The Go fixture checks pointer identity and the wrong-kind panic text. Forged headers and memory layout are outside the model.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Three deterministic profiles covering an entry, an indirect node, and a nil header.",
+    "theorems": [
+      "GoLean.Internal.Sync.nodeIndirect_identity",
+      "GoLean.Internal.Sync.nodeIndirect_wrongKind",
+      "GoLean.Internal.Sync.nodeIndirect_nil"
+    ],
+    "check": "difftest/internal/sync/node-entry/check.go",
+    "review_sources": [
+      "difftest/internal/sync/node-entry/testdata/export_test.go",
+      "difftest/internal/sync/node-entry/testdata/node_test.go"
+    ]
+  },
+  "node.entry": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/NodeEntry.lean",
+    "model_symbol": "GoLean.Internal.Sync.nodeEntry",
+    "claim": "Converts an entry header to its original containing entry and panics on a nil receiver or an indirect header.",
+    "limits": "Models headers of valid underlying allocations and distinguishes nil and wrong-kind panics. The Go fixture checks pointer identity and the wrong-kind panic text. Forged headers and memory layout are outside the model.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Three deterministic profiles covering an entry, an indirect node, and a nil header.",
+    "theorems": [
+      "GoLean.Internal.Sync.nodeEntry_identity",
+      "GoLean.Internal.Sync.nodeEntry_wrongKind",
+      "GoLean.Internal.Sync.nodeEntry_nil"
+    ],
+    "check": "difftest/internal/sync/node-entry/check.go",
+    "review_sources": [
+      "difftest/internal/sync/node-entry/testdata/export_test.go",
+      "difftest/internal/sync/node-entry/testdata/node_test.go"
+    ]
+  },
+  "indirect.empty": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/NewIndirectNode.lean",
+    "model_symbol": "GoLean.Internal.Sync.indirectEmpty",
+    "claim": "Reports empty exactly when all sixteen child slots are nil.",
+    "limits": "Models observed child slots without pointer payloads. Go checks stable masks with entry and indirect child pointers. Concurrent changes and nil receivers are outside the comparison.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Exhausts all 65,536 occupancy masks over sixteen slots.",
+    "theorems": [
+      "GoLean.Internal.Sync.indirectEmpty_allNil",
+      "GoLean.Internal.Sync.indirectEmpty_occupiedHead"
+    ],
+    "check": "difftest/internal/sync/indirect-empty/check.go",
+    "review_sources": [
+      "difftest/internal/sync/indirect-empty/testdata/export_test.go",
+      "difftest/internal/sync/indirect-empty/testdata/empty_test.go"
+    ]
+  },
+  "newEntryNode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/NewIndirectNode.lean",
+    "model_symbol": "GoLean.Internal.Sync.newEntryNode",
+    "claim": "Constructs an entry with the supplied key and value, a set entry flag, and a nil overflow link.",
+    "limits": "Models initial fields. Go additionally checks distinct allocations and preservation of slice storage. Allocation mechanics are outside the model.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Two deterministic int key and slice value profiles, including a nil slice.",
+    "theorems": [
+      "GoLean.Internal.Sync.newEntryNode_fields"
+    ],
+    "check": "difftest/internal/sync/new-indirect-node/check.go",
+    "review_sources": [
+      "difftest/internal/sync/new-indirect-node/testdata/export_test.go",
+      "difftest/internal/sync/new-indirect-node/testdata/node_test.go"
+    ]
+  },
+  "newIndirectNode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/NewIndirectNode.lean",
+    "model_symbol": "GoLean.Internal.Sync.newIndirectNode",
+    "claim": "Constructs a live indirect node with the supplied parent and sixteen empty child slots.",
+    "limits": "Models parent identity and initial node fields. Go additionally checks distinct allocations. The model omits the embedded mutex and allocation mechanics.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Two deterministic parent-presence profiles with int keys and string values.",
+    "theorems": [
+      "GoLean.Internal.Sync.newIndirectNode_parent",
+      "GoLean.Internal.Sync.newIndirectNode_empty"
+    ],
+    "check": "difftest/internal/sync/new-indirect-node/check.go",
+    "review_sources": [
+      "difftest/internal/sync/new-indirect-node/testdata/export_test.go",
+      "difftest/internal/sync/new-indirect-node/testdata/node_test.go"
+    ]
+  },
+  "entry.compareAndDelete": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/EntrySwap.lean",
+    "model_symbol": "GoLean.Internal.Sync.entryCompareAndDelete",
+    "claim": "Deletes the first node with a matching key and accepted value comparison, preserving the surviving chain and reporting whether deletion occurred.",
+    "limits": "Models stable nonempty chains and pure comparisons. Go checks comparator call counts and surviving node identities. Concurrent mutation and comparator panics are outside the comparison.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Forty distinct cases across four chain lengths, five keys and two comparison modes, each run twice by the shared driver.",
+    "theorems": [
+      "GoLean.Internal.Sync.entryCompareAndDelete_head",
+      "GoLean.Internal.Sync.entryCompareAndDelete_rejected"
+    ],
+    "check": "difftest/internal/sync/entry-swap/check.go",
+    "review_sources": [
+      "difftest/internal/sync/entry-swap/testdata/export_test.go",
+      "difftest/internal/sync/entry-swap/testdata/swap_test.go"
+    ]
+  },
+  "entry.loadAndDelete": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/EntrySwap.lean",
+    "model_symbol": "GoLean.Internal.Sync.entryLoadAndDelete",
+    "claim": "Removes the first matching node and returns its value, preserving the order of the surviving chain. A miss returns zero and false.",
+    "limits": "Models stable nonempty chains as lists. Go also checks surviving node identity. Concurrent access and malformed cyclic chains are outside the comparison.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Twenty deterministic combinations of four chain lengths and five keys, repeated by the shared driver.",
+    "theorems": [
+      "GoLean.Internal.Sync.entryLoadAndDelete_head",
+      "GoLean.Internal.Sync.entryLoadAndDelete_skip"
+    ],
+    "check": "difftest/internal/sync/entry-swap/check.go",
+    "review_sources": [
+      "difftest/internal/sync/entry-swap/testdata/export_test.go",
+      "difftest/internal/sync/entry-swap/testdata/swap_test.go"
+    ]
+  },
+  "entry.compareAndSwap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/EntrySwap.lean",
+    "model_symbol": "GoLean.Internal.Sync.entryCompareAndSwap",
+    "claim": "Replaces the first entry matching both the key and the supplied value comparator, and reports whether a replacement occurred.",
+    "limits": "Models stable nonempty chains and pure comparisons. Go checks comparator call counts and node identities; concurrent access and comparator panics are outside the comparison.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 80 deterministic cases across four chain lengths, five keys, two replacement values and two comparison modes.",
+    "theorems": [
+      "GoLean.Internal.Sync.entryCompareAndSwap_match",
+      "GoLean.Internal.Sync.entryCompareAndSwap_rejected"
+    ],
+    "check": "difftest/internal/sync/entry-swap/check.go",
+    "review_sources": [
+      "difftest/internal/sync/entry-swap/testdata/export_test.go",
+      "difftest/internal/sync/entry-swap/testdata/swap_test.go"
+    ]
+  },
+  "entry.swap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/EntrySwap.lean",
+    "model_symbol": "GoLean.Internal.Sync.entrySwap",
+    "claim": "Replaces the first matching entry, returns its previous value, and preserves chain order. Missing keys leave the chain unchanged.",
+    "limits": "Models stable nonempty chains as lists. Go separately checks replacement node identity and untouched node reuse. Concurrent access and malformed cyclic chains are outside the claim.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 40 deterministic cases across four chain lengths, five keys and two replacement values.",
+    "theorems": [
+      "GoLean.Internal.Sync.entrySwap_match",
+      "GoLean.Internal.Sync.entrySwap_skip"
+    ],
+    "check": "difftest/internal/sync/entry-swap/check.go",
+    "review_sources": [
+      "difftest/internal/sync/entry-swap/testdata/export_test.go",
+      "difftest/internal/sync/entry-swap/testdata/swap_test.go"
+    ]
+  },
+  "entry.lookupWithValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/HashTrieMapLoad.lean",
+    "model_symbol": "GoLean.Internal.Sync.entryLookupWithValue",
+    "claim": "Returns the first key match accepted by the optional value comparator, or zero and false if none qualifies.",
+    "limits": "Models stable chains and pure comparators. Go checks comparator invocation counts. Concurrent changes and comparator panics are outside the comparison.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 36 deterministic profiles covering nil and populated chains, six keys, and nil, matching, or rejecting comparison profiles.",
+    "theorems": [
+      "GoLean.Internal.Sync.entryLookupWithValue_noComparator",
+      "GoLean.Internal.Sync.entryLookupWithValue_rejected"
+    ],
+    "check": "difftest/internal/sync/hash-trie-map-load/check.go",
+    "review_sources": [
+      "difftest/internal/sync/hash-trie-map-load/testdata/export_test.go",
+      "difftest/internal/sync/hash-trie-map-load/testdata/load_test.go"
+    ]
+  },
+  "entry.lookup": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/HashTrieMapLoad.lean",
+    "model_symbol": "GoLean.Internal.Sync.entryLookup",
+    "claim": "Scans the overflow chain for the first matching key and returns its value and presence, or the zero value and false.",
+    "limits": "Models stable chains as lists. Option represents presence. Concurrent overflow changes and cyclic malformed chains are outside the comparison.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Twelve deterministic profiles across a nil head and a three-entry chain, including a stored zero and misses.",
+    "theorems": [
+      "GoLean.Internal.Sync.entryLookup_empty",
+      "GoLean.Internal.Sync.entryLookup_skip"
+    ],
+    "check": "difftest/internal/sync/hash-trie-map-load/check.go",
+    "review_sources": [
+      "difftest/internal/sync/hash-trie-map-load/testdata/export_test.go",
+      "difftest/internal/sync/hash-trie-map-load/testdata/load_test.go"
+    ]
+  },
+  "HashTrieMap.iter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/HashTrieMapRange.lean",
+    "model_symbol": "GoLean.Internal.Sync.hashTrieMapIter",
+    "claim": "Traverses stable trie slots and overflow chains in order, returns false on early callback termination, and returns true after a full traversal.",
+    "limits": "Models stable populated slots and supplied overflow chains. The fixture checks exact visit order, completion and panic identity. Callback mutation and concurrent traversal are outside this comparison.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Twenty deterministic profiles on an initialized empty root and a forced-hash trie with indirect nodes and collisions.",
+    "theorems": [
+      "GoLean.Internal.Sync.hashTrieMapIter_empty",
+      "GoLean.Internal.Sync.hashTrieMapIter_stopped"
+    ],
+    "check": "difftest/internal/sync/hash-trie-map-range/check.go",
+    "review_sources": [
+      "difftest/internal/sync/hash-trie-map-range/testdata/export_test.go",
+      "difftest/internal/sync/hash-trie-map-range/testdata/range_test.go"
+    ]
+  },
+  "HashTrieMap.All": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/HashTrieMapRange.lean",
+    "model_symbol": "GoLean.Internal.Sync.hashTrieMapAll",
+    "claim": "Returns a reusable iterator that loads the current root at every invocation.",
+    "limits": "Models iterator construction after initialization and stable traversal via the shared Range model. The Go fixture separately checks eager initialization. The All-specific comparison uses empty and singleton maps and does not mutate during iteration.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Two initial map profiles with five invocations each, spanning insertion, replacement, Clear and reinsertion.",
+    "theorems": [
+      "GoLean.Internal.Sync.hashTrieMapAll_currentRoot"
+    ],
+    "check": "difftest/internal/sync/hash-trie-map-all/check.go",
+    "review_sources": [
+      "difftest/internal/sync/hash-trie-map-all/testdata/export_test.go",
+      "difftest/internal/sync/hash-trie-map-all/testdata/all_test.go"
+    ]
+  },
+  "HashTrieMap.Range": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/HashTrieMapRange.lean",
+    "model_symbol": "GoLean.Internal.Sync.hashTrieMapRange",
+    "claim": "Traverses stable trie slots and overflow chains in order, and stops traversal when the callback returns false or panics.",
+    "limits": "Models stable populated slots and supplied overflow chains. Go separately checks zero-value initialization and callback panic identity. Callback mutation and concurrent traversal are outside this comparison.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Twenty deterministic profiles on a zero-value map and a forced-hash trie with indirect nodes and collisions.",
+    "theorems": [
+      "GoLean.Internal.Sync.hashTrieMapRange_continues",
+      "GoLean.Internal.Sync.hashTrieMapRange_stopsInChain"
+    ],
+    "check": "difftest/internal/sync/hash-trie-map-range/check.go",
+    "review_sources": [
+      "difftest/internal/sync/hash-trie-map-range/testdata/export_test.go",
+      "difftest/internal/sync/hash-trie-map-range/testdata/range_test.go"
+    ]
+  },
+  "HashTrieMap.Load": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/HashTrieMapLoad.lean",
+    "model_symbol": "GoLean.Internal.Sync.hashTrieMapLoad",
+    "claim": "Traverses the hash path and resolves an entry by key equality, including overflow collisions. Missing keys return a zero value and false.",
+    "limits": "Models an initialized trie and supplied hash nibbles, with Option representing presence. Go checks initialization separately. Concurrent traversal, hash calculation and the invalid exhausted-path panic are outside the comparison.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. Twelve deterministic profiles across zero-value and forced-hash maps, covering an indirect node, collisions, and empty child slots.",
+    "theorems": [
+      "GoLean.Internal.Sync.hashTrieMapLoad_missing",
+      "GoLean.Internal.Sync.hashTrieMapLoad_collision"
+    ],
+    "check": "difftest/internal/sync/hash-trie-map-load/check.go",
+    "review_sources": [
+      "difftest/internal/sync/hash-trie-map-load/testdata/export_test.go",
+      "difftest/internal/sync/hash-trie-map-load/testdata/load_test.go"
+    ]
+  },
+  "HashTrieMap.Clear": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/HashTrieMapClear.lean",
+    "model_symbol": "GoLean.Internal.Sync.hashTrieMapClear",
+    "claim": "Initializes a zero-value map and publishes a fresh empty root on every Clear.",
+    "limits": "Models sequential root identity as a generation and entries as abstract key identities. The fixture checks root shape, preserves an initialized seed, and checks reuse. Concurrent publication and traversal are outside the claim.",
+    "configurations": "Direct Go 1.27.0 Darwin/arm64 through a same-package overlay. One zero-value profile and all 32 subsets of five keys in an initialized HashTrieMap[int, []int].",
+    "theorems": [
+      "GoLean.Internal.Sync.hashTrieMapClear_replaces",
+      "GoLean.Internal.Sync.hashTrieMapClear_initializes"
+    ],
+    "check": "difftest/internal/sync/hash-trie-map-clear/check.go",
+    "review_sources": [
+      "difftest/internal/sync/hash-trie-map-clear/testdata/export_test.go",
+      "difftest/internal/sync/hash-trie-map-clear/testdata/clear_test.go"
+    ]
+  },
+  "Mutex.TryLock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/MutexTryLock.lean",
+    "model_symbol": "GoLean.Internal.Sync.mutexTryLock",
+    "claim": "Refuses acquisition when the observed state is locked or starving, or when the CAS observes a changed word. Otherwise sets just the locked bit.",
+    "limits": "Models the observed word and current CAS word. The fixture checks synthetic stable words and unchanged semaphore, without concurrent CAS interference or race-detector events. The changed-word branch is proved in Lean only.",
+    "configurations": "Same-package overlay on Go 1.27.0 Darwin/arm64. 40 fixed flag and waiter-count combinations plus 17,000 arbitrary 32-bit states per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Internal.Sync.mutexTryLock_stable",
+      "GoLean.Internal.Sync.mutexTryLock_changed"
+    ],
+    "check": "difftest/internal/sync/mutex-try-lock/check.go",
+    "review_sources": [
+      "difftest/internal/sync/mutex-try-lock/testdata/export_test.go",
+      "difftest/internal/sync/mutex-try-lock/testdata/try_lock_test.go"
+    ]
+  }
+}

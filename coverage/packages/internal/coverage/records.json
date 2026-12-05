@@ -1,0 +1,82 @@
+{
+  "CounterGranularity.String": {
+    "check": "difftest/internal/coverage/definitions/check.go",
+    "claim": "Returns the block or function label for the two known granularities, or the invalid label.",
+    "configurations": "Pinned Go via a package test overlay, 51,256 profiles on 64-bit Go with seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Exhausts all 256 uint8 inputs.",
+    "model": "lean/GoLean/Internal/Coverage/Definitions.lean",
+    "model_symbol": "GoLean.Internal.Coverage.counterGranularityString",
+    "review_sources": [
+      "difftest/internal/coverage/definitions/testdata/definitions_test.go",
+      "difftest/internal/coverage/definitions/testdata/paths_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.counterGranularityString_invalid"
+    ]
+  },
+  "CounterMode.String": {
+    "check": "difftest/internal/coverage/definitions/check.go",
+    "claim": "Returns the label of each of the five coverage modes, or the invalid label.",
+    "configurations": "Pinned Go via a package test overlay, 51,256 profiles on 64-bit Go with seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Exhausts all 256 uint8 inputs.",
+    "model": "lean/GoLean/Internal/Coverage/Definitions.lean",
+    "model_symbol": "GoLean.Internal.Coverage.counterModeString",
+    "review_sources": [
+      "difftest/internal/coverage/definitions/testdata/definitions_test.go",
+      "difftest/internal/coverage/definitions/testdata/paths_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.counterModeString_invalid"
+    ]
+  },
+  "HardCodedPkgID": {
+    "check": "difftest/internal/coverage/definitions/check.go",
+    "claim": "Maps each pinned runtime package path to its negative reserved ID and returns -1 for other paths.",
+    "configurations": "Pinned Go via a package test overlay, 51,256 profiles on 64-bit Go with seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Checks the entire pinned package list, nearby paths and sampled byte strings.",
+    "model": "lean/GoLean/Internal/Coverage/Definitions.lean",
+    "model_symbol": "GoLean.Internal.Coverage.hardCodedPkgID",
+    "review_sources": [
+      "difftest/internal/coverage/definitions/testdata/definitions_test.go",
+      "difftest/internal/coverage/definitions/testdata/paths_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.hardCodedPkgID_range"
+    ]
+  },
+  "ParseCounterMode": {
+    "check": "difftest/internal/coverage/definitions/check.go",
+    "claim": "Parses exactly the five recognized mode strings and returns zero for other strings.",
+    "configurations": "Pinned Go via a package test overlay, 51,256 profiles on 64-bit Go with seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Checks every recognized string and samples other byte strings.",
+    "model": "lean/GoLean/Internal/Coverage/Definitions.lean",
+    "model_symbol": "GoLean.Internal.Coverage.parseCounterMode",
+    "review_sources": [
+      "difftest/internal/coverage/definitions/testdata/definitions_test.go",
+      "difftest/internal/coverage/definitions/testdata/paths_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.parseCounterMode_roundTrip"
+    ]
+  },
+  "Round4": {
+    "check": "difftest/internal/coverage/definitions/check.go",
+    "claim": "Rounds signed inputs up to a multiple of four with native 64-bit wraparound.",
+    "configurations": "Pinned Go via a package test overlay, 51,256 profiles on 64-bit Go with seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Models the pinned 64-bit Go configuration and samples signed words, including overflow boundaries.",
+    "model": "lean/GoLean/Internal/Coverage/Definitions.lean",
+    "model_symbol": "GoLean.Internal.Coverage.round4",
+    "review_sources": [
+      "difftest/internal/coverage/definitions/testdata/definitions_test.go",
+      "difftest/internal/coverage/definitions/testdata/paths_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.round4_aligned"
+    ]
+  }
+}

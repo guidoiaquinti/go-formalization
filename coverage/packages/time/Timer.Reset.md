@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `751666896e27dc21bc357a466c99fbeb2f55e743cfebf9618a4e4fea652d08db`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/TimerMethods.lean) · [Comparison](../../../difftest/time/timer-methods/check.go)
+
+Evidence SHA-256: `f5680d7fbd77ca979640507a12c16654115f50a255816225c10c71719748cdbd`
 
 Reset preserves the prior activity indication and replaces the deadline. The due fixture rejects retaining the old timestamp. The received fixture rejects reporting an already read timer as active, and the minimum negative duration is immediately due.
 

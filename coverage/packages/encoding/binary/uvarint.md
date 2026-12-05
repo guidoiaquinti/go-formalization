@@ -2,7 +2,31 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `2eefde852b92ac4c9e51670981f723528567b341092aec8f42a3eb66437486d1`
+## Current revalidation
+
+The positional proof distinguishes completion, incompleteness and the negative overflow count, including the tenth and eleventh byte boundaries. All 18 target comparisons and 18 reviewer controls passed on pinned Go 1.27.0, darwin/arm64.
+
+Evidence SHA-256: `1dcd4629a6eb26dda30b1892844b2a574ce5fa72586362fb9967cd88851b6647`
+
+Independent source review checked the order of the tenth-byte and eleventh-byte decisions, exact consumption count, and the prefix payload. A model mutation dropping payload from a continued byte with value 130 failed the generalized proof.
+
+Pinned Go 1.27.0 on darwin/arm64 agreed with the compiled model and oracle on 63,330 cases. Sampled cases used seeds 17, 2718, and 65537. The registered reviewer control passed.
+
+## Previous HOLLOW review
+
+The registered equations fix empty input, a standalone terminating byte, and one pair of continuation-length examples. Successful multibyte decoding, exact consumption with trailing data, and the general overflow boundary still need an equation. A version that drops the terminal byte’s contribution after at least one continuation satisfies the registered witnesses. The decoder control at nine continuation zeros followed by a terminating 1 distinguishes it because the expected word is 2^63.
+
+Pinned Go 1.27.0 darwin/arm64 and compiled Lean agreed on 3,330 boundary inputs and 60,000 seeded inputs across seeds 17, 2718, and 65537. All 11 reviewer fixtures passed. [Model](../../../../lean/GoLean/Encoding/Binary/VarintDecode.lean) · [Comparison](../../../../difftest/encoding/binary/varint-decode/check.go) · [Reviewer control](../../../../difftest/encoding/binary/varint-decode/review/main.go)
+
+## Previous review
+
+## Pinned replay
+
+The full `encoding/binary` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Encoding/Binary/VarintDecode.lean) · [Comparison](../../../../difftest/encoding/binary/varint-decode/check.go)
+
+Previous evidence digest `c23d1a00271344fce7810ee0467c9d1fc51718a7366d30717f19a69ebfdc4fe3`
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `3ddeebe289d603743ac8f0674d7c3938af7ca1f4b276393673fcd15ec99f4ebc`.
 
@@ -91,3 +115,5 @@ The author passed 3,330 boundaries and 60,000 samples using seeds 17, 2718 and 6
 The scope covers slice decoding and returned words and counts. Streaming readers are separate declarations.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `14105a0e984b9fa5e79115d8356d862a349379e897a4444c090cd20bdc840bcf`.

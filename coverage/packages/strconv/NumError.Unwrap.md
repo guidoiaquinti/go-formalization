@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `2d8f337f531eab62a2dacfd95d9815d430a4f735393edd43f81d9000f575291e`
+## Pinned replay
+
+The registered comparison and independent control passed on the current tree with Go 1.27.0 darwin/arm64. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Strconv/NumErrorUnwrap.lean) · [Comparison](../../../difftest/strconv/numerror-unwrap/check.go)
+
+Evidence SHA-256: `bfef067a89217aee54609f56b9bb7e5a31dba0e65c6025ea4a1de55ba27bf4a3`
 
 ## Independent review, 2026-11-28
 

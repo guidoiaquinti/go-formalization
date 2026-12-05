@@ -1,0 +1,254 @@
+{
+  "digest.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Adler32/State.lean",
+    "model_symbol": "GoLean.Hash.Adler32.reset",
+    "claim": "Stores the initial digest word 1 regardless of prior state. A nil pointer receiver panics.",
+    "limits": "Models a nullable receiver and its raw 32-bit word. Panic payload, allocation and the checksum update algorithm are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on darwin/arm64. 51,264 profiles per method, including nil, every low-byte word, seven high-bit boundaries and 17,000 arbitrary words per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Adler32.reset_initial",
+      "GoLean.Hash.Adler32.reset_nil"
+    ],
+    "check": "difftest/hash/adler32/state/check.go",
+    "review_sources": [
+      "difftest/hash/adler32/state/testdata/state_test.go",
+      "difftest/hash/adler32/state/review/testdata/state_test.go"
+    ],
+    "review": "coverage/packages/hash/adler32/digest.Reset.md",
+    "control": "difftest/hash/adler32/state/review/main.go"
+  },
+  "digest.Sum32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Adler32/State.lean",
+    "model_symbol": "GoLean.Hash.Adler32.sum32",
+    "claim": "Returns the stored digest word without changing it. A nil pointer receiver panics.",
+    "limits": "Models a nullable receiver and its raw 32-bit word. Panic payload, allocation and the checksum update algorithm are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on darwin/arm64. 51,264 profiles per method, including nil, every low-byte word, seven high-bit boundaries and 17,000 arbitrary words per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Adler32.sum32_current",
+      "GoLean.Hash.Adler32.sum32_nil"
+    ],
+    "check": "difftest/hash/adler32/state/check.go",
+    "review_sources": [
+      "difftest/hash/adler32/state/testdata/state_test.go",
+      "difftest/hash/adler32/state/review/testdata/state_test.go"
+    ],
+    "review": "coverage/packages/hash/adler32/digest.Sum32.md",
+    "control": "difftest/hash/adler32/state/review/main.go"
+  },
+  "digest.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Adler32/State.lean",
+    "model_symbol": "GoLean.Hash.Adler32.size",
+    "claim": "Returns four for every receiver, including nil, without changing the state.",
+    "limits": "Models a nullable receiver and its raw 32-bit word. Panic payload, allocation and the checksum update algorithm are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on darwin/arm64. 51,264 profiles per method, including nil, every low-byte word, seven high-bit boundaries and 17,000 arbitrary words per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Adler32.size_fixed"
+    ],
+    "check": "difftest/hash/adler32/state/check.go",
+    "review_sources": [
+      "difftest/hash/adler32/state/testdata/state_test.go",
+      "difftest/hash/adler32/state/review/testdata/state_test.go"
+    ],
+    "review": "coverage/packages/hash/adler32/digest.Size.md",
+    "control": "difftest/hash/adler32/state/review/main.go"
+  },
+  "digest.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Adler32/State.lean",
+    "model_symbol": "GoLean.Hash.Adler32.blockSize",
+    "claim": "Returns four for every receiver, including nil, without changing the state.",
+    "limits": "Models a nullable receiver and its raw 32-bit word. Panic payload, allocation and the checksum update algorithm are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on darwin/arm64. 51,264 profiles per method, including nil, every low-byte word, seven high-bit boundaries and 17,000 arbitrary words per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Adler32.blockSize_fixed"
+    ],
+    "check": "difftest/hash/adler32/state/check.go",
+    "review_sources": [
+      "difftest/hash/adler32/state/testdata/state_test.go",
+      "difftest/hash/adler32/state/review/testdata/state_test.go"
+    ],
+    "review": "coverage/packages/hash/adler32/digest.BlockSize.md",
+    "control": "difftest/hash/adler32/state/review/main.go"
+  },
+  "digest.AppendBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Adler32/Binary.lean",
+    "model_symbol": "GoLean.Hash.Adler32.appendBinary",
+    "claim": "Appends the four-byte state identifier and big-endian digest word, preserving the prefix. Reuses the input array on an exact fit or greater capacity. With room only for the header, the old backing array receives that header before the word append grows. A nil receiver panics after the header append.",
+    "limits": "Projects exact bytes and original backing writes, with backing length representing capacity. The Go check compares backing identity and all spare bytes. Allocation sizes after growth, panic payloads, and resource exhaustion are outside scope.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64 via an in-package fixture. 51,012 profiles: 12 nil/nonnull receiver, frame and capacity boundaries and 17,000 per PCG seed (17,0), (103,0), and (2027,0), with full-width words, frame lengths 0\u201312, prefix lengths 0\u20138 and up to 12 spare backing bytes.",
+    "theorems": [
+      "GoLean.Hash.Adler32.appendBinary_nil_layout",
+      "GoLean.Hash.Adler32.appendBinary_layout"
+    ],
+    "check": "difftest/hash/adler32/binary/check.go",
+    "review_sources": [
+      "difftest/hash/adler32/binary/testdata/binary_test.go",
+      "difftest/hash/adler32/binary/review/testdata/binary_test.go"
+    ],
+    "review": "coverage/packages/hash/adler32/digest.AppendBinary.md",
+    "control": "difftest/hash/adler32/binary/review/main.go"
+  },
+  "digest.MarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Adler32/Binary.lean",
+    "model_symbol": "GoLean.Hash.Adler32.marshalBinary",
+    "claim": "Returns the eight-byte state identifier and big-endian digest word on a nonnil receiver, or panics on a nil receiver.",
+    "limits": "Models bytes and receiver panic. The implementation delegates through a fresh allocation of length zero and capacity eight. Concrete addresses, panic payloads, and resource exhaustion are outside scope.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64 via an in-package fixture. 51,012 profiles: 12 nil/nonnull receiver, frame and capacity boundaries and 17,000 per PCG seed (17,0), (103,0), and (2027,0), with full-width words, frame lengths 0\u201312, prefix lengths 0\u20138 and up to 12 spare backing bytes.",
+    "theorems": [
+      "GoLean.Hash.Adler32.marshalBinary_layout",
+      "GoLean.Hash.Adler32.marshalBinary_nil"
+    ],
+    "check": "difftest/hash/adler32/binary/check.go",
+    "review_sources": [
+      "difftest/hash/adler32/binary/testdata/binary_test.go",
+      "difftest/hash/adler32/binary/review/testdata/binary_test.go"
+    ],
+    "review": "coverage/packages/hash/adler32/digest.MarshalBinary.md",
+    "control": "difftest/hash/adler32/binary/review/main.go"
+  },
+  "digest.UnmarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Adler32/Binary.lean",
+    "model_symbol": "GoLean.Hash.Adler32.unmarshalBinary",
+    "claim": "Checks the state identifier before checking length. Invalid data does not alter state, including on a nil receiver. A valid frame stores the big-endian digest word or panics on a nil receiver.",
+    "limits": "Projects both error messages and the parsed word. The native oracle compares the receiver before and after and observes that the input frame is unchanged. Panic payload, error object identity, and allocator behavior are outside scope.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64 via an in-package fixture. 51,012 profiles: 12 nil/nonnull receiver, frame and capacity boundaries and 17,000 per PCG seed (17,0), (103,0), and (2027,0), with full-width words, frame lengths 0\u201312, prefix lengths 0\u20138 and up to 12 spare backing bytes.",
+    "theorems": [
+      "GoLean.Hash.Adler32.unmarshalBinary_wrongIdentifier",
+      "GoLean.Hash.Adler32.unmarshalBinary_wrongSize",
+      "GoLean.Hash.Adler32.unmarshalBinary_validNil",
+      "GoLean.Hash.Adler32.unmarshalBinary_bigEndian"
+    ],
+    "check": "difftest/hash/adler32/binary/check.go",
+    "review_sources": [
+      "difftest/hash/adler32/binary/testdata/binary_test.go",
+      "difftest/hash/adler32/binary/review/testdata/binary_test.go"
+    ],
+    "review": "coverage/packages/hash/adler32/digest.UnmarshalBinary.md",
+    "control": "difftest/hash/adler32/binary/review/main.go"
+  },
+  "digest.Sum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Adler32/Binary.lean",
+    "model_symbol": "GoLean.Hash.Adler32.sum",
+    "claim": "Appends the big-endian digest word without changing the state or prefix. The input array is reused if capacity suffices. A nil receiver panics before writing the array.",
+    "limits": "Projects bytes, reuse, and original backing writes. The native oracle checks backing identity and untouched spare bytes. Allocation sizes after growth, panic payloads, and resource exhaustion are outside scope.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64 via an in-package fixture. 51,012 profiles: 12 nil/nonnull receiver, frame and capacity boundaries and 17,000 per PCG seed (17,0), (103,0), and (2027,0), with full-width words, frame lengths 0\u201312, prefix lengths 0\u20138 and up to 12 spare backing bytes.",
+    "theorems": [
+      "GoLean.Hash.Adler32.sum_nil",
+      "GoLean.Hash.Adler32.sum_layout"
+    ],
+    "check": "difftest/hash/adler32/binary/check.go",
+    "review_sources": [
+      "difftest/hash/adler32/binary/testdata/binary_test.go",
+      "difftest/hash/adler32/binary/review/testdata/binary_test.go"
+    ],
+    "review": "coverage/packages/hash/adler32/digest.Sum.md",
+    "control": "difftest/hash/adler32/binary/review/main.go"
+  },
+  "digest.Clone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Adler32/Binary.lean",
+    "model_symbol": "GoLean.Hash.Adler32.clone",
+    "claim": "Returns an independent digest containing the same word with nil error, or panics on a nil receiver.",
+    "limits": "Projects the digest word, nil panic, and allocation of a distinct slot in the store of live digests. Lean proves an update of the copy slot preserves the original word. The native oracle checks concrete dynamic type, copied word, pointer inequality and mutation isolation. Concrete addresses, allocator behavior, and panic payload are outside scope.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64 via an in-package fixture. 51,012 profiles: 12 nil/nonnull receiver, frame and capacity boundaries and 17,000 per PCG seed (17,0), (103,0), and (2027,0), with full-width words, frame lengths 0\u201312, prefix lengths 0\u20138 and up to 12 spare backing bytes.",
+    "theorems": [
+      "GoLean.Hash.Adler32.clone_nil",
+      "GoLean.Hash.Adler32.clone_layout",
+      "GoLean.Hash.Adler32.clone_independent"
+    ],
+    "check": "difftest/hash/adler32/binary/check.go",
+    "review_sources": [
+      "difftest/hash/adler32/binary/testdata/binary_test.go",
+      "difftest/hash/adler32/binary/review/testdata/binary_test.go"
+    ],
+    "review": "coverage/packages/hash/adler32/digest.Clone.md",
+    "control": "difftest/hash/adler32/binary/review/main.go"
+  },
+  "New": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Adler32/Binary.lean",
+    "model_symbol": "GoLean.Hash.Adler32.new",
+    "claim": "Returns a fresh digest initialized to the checksum word one.",
+    "limits": "The model applies Reset to an allocated zero state and projects allocation to an appended slot in the store of live digests. Lean proves two calls produce distinct identities and that updating the first slot preserves the second. The native oracle checks dynamic type, distinct pointers and independent state. Concrete addresses and allocator behavior are outside scope.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64 via an in-package fixture. 51,012 profiles: 12 nil/nonnull receiver, frame and capacity boundaries and 17,000 per PCG seed (17,0), (103,0), and (2027,0), with full-width words, frame lengths 0\u201312, prefix lengths 0\u20138 and up to 12 spare backing bytes.",
+    "theorems": [
+      "GoLean.Hash.Adler32.new_initial",
+      "GoLean.Hash.Adler32.new_independent"
+    ],
+    "check": "difftest/hash/adler32/binary/check.go",
+    "review_sources": [
+      "difftest/hash/adler32/binary/testdata/binary_test.go",
+      "difftest/hash/adler32/binary/review/testdata/binary_test.go"
+    ],
+    "review": "coverage/packages/hash/adler32/New.md",
+    "control": "difftest/hash/adler32/binary/review/main.go"
+  },
+  "Checksum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Adler32/Update.lean",
+    "model_symbol": "GoLean.Hash.Adler32.checksum",
+    "claim": "Returns the Adler-32 word of the input bytes starting from word one. Empty input returns one. The input bytes are preserved.",
+    "limits": "Models uint32 arithmetic, four-byte processing, remainder bytes, and chunk reduction. Lean proves equivalence to the byte-at-a-time recurrence for arbitrary raw digest words and all finite byte lists, including that neither uint32 accumulator overflows within a chunk. The slice is modeled as read-only bytes. Concrete addresses and panic text are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,281 profiles per declaration: five nil, empty and known-message boundaries, all 256 one-byte inputs at raw word 0xffffffff, twenty unrolling and 5,552/11,104-byte chunk-boundary cases at raw noncanonical words, and 17,000 arbitrary raw words and byte lists per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Adler32.checksum_empty",
+      "GoLean.Hash.Adler32.checksum_oneByte",
+      "GoLean.Hash.Adler32.checksum_wikipedia",
+      "GoLean.Hash.Adler32.checksum_reference"
+    ],
+    "check": "difftest/hash/adler32/update/check.go",
+    "review_sources": [
+      "difftest/hash/adler32/update/testdata/update_test.go",
+      "difftest/hash/adler32/update/review/testdata/update_test.go"
+    ],
+    "review": "coverage/packages/hash/adler32/Checksum.md",
+    "control": "difftest/hash/adler32/update/review/main.go"
+  },
+  "digest.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Adler32/Update.lean",
+    "model_symbol": "GoLean.Hash.Adler32.digestWrite",
+    "claim": "On a nonnil receiver, stores the updated checksum word and returns the full input length and nil error. A nil receiver panics. The input bytes are preserved.",
+    "limits": "Models uint32 arithmetic, four-byte processing, remainder bytes, and chunk reduction. Lean proves equivalence to the byte-at-a-time recurrence for arbitrary raw digest words and all finite byte lists, including that neither uint32 accumulator overflows within a chunk. The slice is modeled as read-only bytes. Concrete addresses and panic text are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,281 profiles per declaration: five nil, empty and known-message boundaries, all 256 one-byte inputs at raw word 0xffffffff, twenty unrolling and 5,552/11,104-byte chunk-boundary cases at raw noncanonical words, and 17,000 arbitrary raw words and byte lists per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Adler32.digestWrite_nil",
+      "GoLean.Hash.Adler32.digestWrite_updatesAndCounts",
+      "GoLean.Hash.Adler32.digestWrite_reference"
+    ],
+    "check": "difftest/hash/adler32/update/check.go",
+    "review_sources": [
+      "difftest/hash/adler32/update/testdata/update_test.go",
+      "difftest/hash/adler32/update/review/testdata/update_test.go"
+    ],
+    "review": "coverage/packages/hash/adler32/digest.Write.md",
+    "control": "difftest/hash/adler32/update/review/main.go"
+  },
+  "update": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Adler32/Update.lean",
+    "model_symbol": "GoLean.Hash.Adler32.updateWord",
+    "claim": "Splits the raw starting word into 16-bit lanes, adds each byte to the low lane and the resulting low lane to the high lane, reduces both lanes modulo 65521 after each chunk of at most 5,552 bytes, and repacks the word. Empty input preserves any raw starting word.",
+    "limits": "Models uint32 arithmetic, four-byte processing, remainder bytes, and chunk reduction. Lean proves equivalence to the byte-at-a-time recurrence for arbitrary raw digest words and all finite byte lists, including that neither uint32 accumulator overflows within a chunk. The slice is modeled as read-only bytes. Concrete addresses and panic text are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,281 profiles per declaration: five nil, empty and known-message boundaries, all 256 one-byte inputs at raw word 0xffffffff, twenty unrolling and 5,552/11,104-byte chunk-boundary cases at raw noncanonical words, and 17,000 arbitrary raw words and byte lists per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Adler32.updateWord_empty",
+      "GoLean.Hash.Adler32.updateWord_oneByte",
+      "GoLean.Hash.Adler32.updateWord_reference"
+    ],
+    "check": "difftest/hash/adler32/update/check.go",
+    "review_sources": [
+      "difftest/hash/adler32/update/testdata/update_test.go",
+      "difftest/hash/adler32/update/review/testdata/update_test.go"
+    ],
+    "review": "coverage/packages/hash/adler32/update.md",
+    "control": "difftest/hash/adler32/update/review/main.go"
+  }
+}

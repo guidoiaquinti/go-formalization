@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `95beb16656f90ab23444da6015c75c40de3fcd69e43f895c6856d360e647aea2`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/ZoneLoader.lean) · [Comparison](../../../difftest/time/zone-loader/check.go)
+
+Evidence SHA-256: `a09b651aeac73bc913856ee6a0a50326fe5f7fa121f9be97d93f2d6fa6decf24`
 
 The reserved Local and invalid spelling guards precede I/O. The environment result wins on successful parsing. On parse failure, the inner error loses scope and the outer read error is still nil, so fallback determines the failure. A prior environment I/O error survives a failing fallback but yields to a fallback success. The fixed controls distinguish these cases.
 

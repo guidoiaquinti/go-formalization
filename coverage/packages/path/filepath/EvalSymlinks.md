@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `3318db3b0b9b9936d1843e4abd5d204b5508f321e81a89dc7ddb08cb6f8a0373`
+## Current revalidation
+
+The wrapper preserves the selected platform delegate outcome. The native observations exercise ordinary relative and absolute links on a temporary Unix tree. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `aaa60b85c3ac910d945b05bb447e48a6f5f951342ae4825b6575da5bd59bf7ad`
+
+Previous evidence digest `3318db3b0b9b9936d1843e4abd5d204b5508f321e81a89dc7ddb08cb6f8a0373`.
 
 ## Independent review, 2026-11-28
 

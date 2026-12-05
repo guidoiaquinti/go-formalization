@@ -1,0 +1,85 @@
+package doc
+
+import (
+	"runtime"
+	"testing"
+)
+
+type exampleSplitReviewResult struct {
+	prefix, suffix string
+	ok             bool
+}
+
+func TestGoLeanDocExampleSuffixReview(t *testing.T) {
+	suffixes := []struct {
+		input string
+		want  bool
+	}{
+		{"", false}, {"a\xff", true}, {"éUPPER", true}, {"𐐨!", true},
+		{"Élower", false}, {"ǅ", false}, {"_a", false}, {"\xffa", false}, {"�a", false},
+	}
+	for _, c := range suffixes {
+		if got := isExampleSuffix(c.input); got != c.want {
+			t.Fatalf("isExampleSuffix(%q) = %t, want %t", c.input, got, c.want)
+		}
+	}
+	asciiOnly := func(s string) bool { return len(s) > 0 && 'a' <= s[0] && s[0] <= 'z' }
+	asciiFailures := 0
+	for _, c := range suffixes {
+		if asciiOnly(c.input) != c.want {
+			asciiFailures++
+		}
+	}
+	if asciiFailures != 2 {
+		t.Fatalf("ASCII-only mutant differed on %d suffixes, want 2", asciiFailures)
+	}
+
+	splits := []struct {
+		input string
+		index int
+		want  exampleSplitReviewResult
+	}{
+		{"", 0, exampleSplitReviewResult{"", "", true}},
+		{"", -1, exampleSplitReviewResult{"", "", false}},
+		{"Example_", len("Example_"), exampleSplitReviewResult{"Example_", "", true}},
+		{"Example_", len("Example_") - 1, exampleSplitReviewResult{"", "", false}},
+		{"Example!éZ", len("Example"), exampleSplitReviewResult{"Example", "éZ", true}},
+		{"Name_Upper", len("Name"), exampleSplitReviewResult{"Name", "Upper", false}},
+		{"Pkg_a_b", len("Pkg"), exampleSplitReviewResult{"Pkg", "a_b", true}},
+		{"éa", 0, exampleSplitReviewResult{"", "\xa9a", false}},
+	}
+	for _, c := range splits {
+		prefix, suffix, ok := splitExampleName(c.input, c.index)
+		if got := (exampleSplitReviewResult{prefix, suffix, ok}); got != c.want {
+			t.Fatalf("splitExampleName(%q, %d) = %+v, want %+v", c.input, c.index, got, c.want)
+		}
+	}
+	rejectNonUnderscore := func(s string, i int) exampleSplitReviewResult {
+		if i >= 0 && i < len(s) && s[i] != '_' {
+			return exampleSplitReviewResult{}
+		}
+		prefix, suffix, ok := splitExampleName(s, i)
+		return exampleSplitReviewResult{prefix, suffix, ok}
+	}
+	separatorFailures := 0
+	for _, c := range splits {
+		if rejectNonUnderscore(c.input, c.index) != c.want {
+			separatorFailures++
+		}
+	}
+	if separatorFailures != 2 {
+		t.Fatalf("underscore-only mutant differed on %d splits, want 2", separatorFailures)
+	}
+
+	for _, i := range []int{-2, -1, len("Example") + 1} {
+		failure := func() (failure any) {
+			defer func() { failure = recover() }()
+			splitExampleName("Example", i)
+			return nil
+		}()
+		if _, ok := failure.(runtime.Error); !ok {
+			t.Fatalf("splitExampleName(Example, %d) panic type = %T, want runtime.Error", i, failure)
+		}
+	}
+	t.Log("9 suffix, 8 split and 3 bounds controls passed; ASCII-only and underscore-only alternatives rejected")
+}

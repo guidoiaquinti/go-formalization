@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `a24f7fc968e2c7a8ba8456d3c407f1ebeb9691ad50b85de523a0d65224ac9345`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/TimerConstructors.lean) · [Comparison](../../../difftest/time/timer-constructors/check.go)
+
+Evidence SHA-256: `47ad76529c2eabc26164fc26168c4df84c156916a26784001561eaf5e7caf5a6`
 
 The wrapper returns NewTimer’s one-shot channel. The delayed one-nanosecond fixture rejects using receipt time as the event timestamp. The negative-duration and later probe checks distinguish a due timer from a repeated or closed channel.
 

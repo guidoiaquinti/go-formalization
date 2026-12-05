@@ -1,0 +1,1830 @@
+{
+  "Format.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/FormatFlags.lean",
+    "check": "difftest/archive/tar/format-flags/check.go",
+    "configurations": "Native Go 1.27.0 direct calls in an archive/tar test overlay. 65,874 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.formatString",
+    "claim": "Formats known bits in V7, USTAR, PAX, GNU, STAR order, using the unknown label for no known bits and parentheses for multiple labels.",
+    "limits": "Exercises every combination of known bits, unknown flags and sampled full-width values.",
+    "theorems": [
+      "GoLean.Archive.Tar.formatString_order"
+    ]
+  },
+  "Format.has": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/FormatFlags.lean",
+    "check": "difftest/archive/tar/format-flags/check.go",
+    "configurations": "Native Go 1.27.0 direct calls in an archive/tar test overlay. 65,874 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.formatHas",
+    "claim": "Returns true exactly when any corresponding bit is set in both operands.",
+    "limits": "Tests overlapping, disjoint, empty and full-word flag sets.",
+    "theorems": [
+      "GoLean.Archive.Tar.formatHas_overlap"
+    ]
+  },
+  "Format.mayBe": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/FormatFlags.lean",
+    "check": "difftest/archive/tar/format-flags/check.go",
+    "configurations": "Native Go 1.27.0 direct calls in an archive/tar test overlay. 65,874 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.formatMayBe",
+    "claim": "Updates the receiver to the bitwise union of the original flags and the mask.",
+    "limits": "Tests non-nil pointer receivers and full-width native bit flags, including unknown bits.",
+    "theorems": [
+      "GoLean.Archive.Tar.formatMayBe_union"
+    ]
+  },
+  "Format.mayOnlyBe": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/FormatFlags.lean",
+    "check": "difftest/archive/tar/format-flags/check.go",
+    "configurations": "Native Go 1.27.0 direct calls in an archive/tar test overlay. 65,874 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.formatMayOnlyBe",
+    "claim": "Updates the receiver to the bitwise intersection of the original flags and the mask.",
+    "limits": "Tests non-nil pointer receivers and full-width native bit flags, including unknown bits.",
+    "theorems": [
+      "GoLean.Archive.Tar.formatMayOnlyBe_intersection"
+    ]
+  },
+  "Format.mustNotBe": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/FormatFlags.lean",
+    "check": "difftest/archive/tar/format-flags/check.go",
+    "configurations": "Native Go 1.27.0 direct calls in an archive/tar test overlay. 65,874 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.formatMustNotBe",
+    "claim": "Clears every bit present in the given mask while preserving other bits of the original receiver.",
+    "limits": "Tests non-nil pointer receivers and full-width native bit flags, including unknown bits.",
+    "theorems": [
+      "GoLean.Archive.Tar.formatMustNotBe_difference"
+    ]
+  },
+  "isASCII": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/FormatFlags.lean",
+    "check": "difftest/archive/tar/format-flags/check.go",
+    "configurations": "Native Go 1.27.0 direct calls in an archive/tar test overlay. 65,874 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.isASCII",
+    "claim": "Accepts a string exactly when every raw byte is between 1 and 127 inclusive.",
+    "limits": "Exhausts byte strings of lengths zero, one and two. Samples longer strings, including malformed UTF-8.",
+    "theorems": [
+      "GoLean.Archive.Tar.isASCII_cons"
+    ]
+  },
+  "fitsInBase256": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/StrconvPredicates.lean",
+    "check": "difftest/archive/tar/strconv-predicates/check.go",
+    "configurations": "Native Go 1.27.0 direct calls in an archive/tar test overlay. 65,940 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.fitsInBase256",
+    "claim": "Accepts every int64 for widths at least nine. For narrower fields, applies the signed interval with the native-width unsigned shift count derived from width minus one.",
+    "limits": "Exercises both sides of the binary limits, full-width int64 values and nonpositive widths including native unsigned count wraparound.",
+    "theorems": [
+      "GoLean.Archive.Tar.fitsInBase256_wide"
+    ]
+  },
+  "fitsInOctal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/StrconvPredicates.lean",
+    "check": "difftest/archive/tar/strconv-predicates/check.go",
+    "configurations": "Native Go 1.27.0 direct calls in an archive/tar test overlay. 65,940 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.fitsInOctal",
+    "claim": "Rejects negative int64 values. Accepts nonnegative values for widths at least 22, otherwise checks the octal digit limit using the native unsigned shift count.",
+    "limits": "Exercises sign and threshold boundaries, full-width int64 values, and zero, negative and native extreme widths.",
+    "theorems": [
+      "GoLean.Archive.Tar.fitsInOctal_negative"
+    ]
+  },
+  "hasNUL": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/StrconvPredicates.lean",
+    "check": "difftest/archive/tar/strconv-predicates/check.go",
+    "configurations": "Native Go 1.27.0 direct calls in an archive/tar test overlay. 65,940 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.hasNUL",
+    "claim": "Returns true exactly when the byte string contains a zero byte.",
+    "limits": "Exhausts byte strings of lengths zero through two and samples longer ASCII, arbitrary and malformed UTF-8 bytes.",
+    "theorems": [
+      "GoLean.Archive.Tar.hasNUL_zero"
+    ]
+  },
+  "toASCII": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/StrconvPredicates.lean",
+    "check": "difftest/archive/tar/strconv-predicates/check.go",
+    "configurations": "Native Go 1.27.0 direct calls in an archive/tar test overlay. 65,940 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.toASCII",
+    "claim": "Preserves nonzero ASCII in order and removes NUL and non-ASCII input, including malformed UTF-8 sequences.",
+    "limits": "Exhausts byte strings of lengths zero through two and samples longer strings. Compares every output byte.",
+    "theorems": [
+      "GoLean.Archive.Tar.toASCII_keeps_ascii"
+    ]
+  },
+  "formatter.formatOctal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/NumericFields.lean",
+    "check": "difftest/archive/tar/numeric-fields/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 463 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.formatOctal",
+    "claim": "Writes a zero-padded octal field with a NUL when space remains. Falls back to zero and sets ErrFieldTooLong for an out-of-range value.",
+    "limits": "Starts with nonzero destination bytes and checks all resulting bytes and the exact error identity. Uses destination widths 1–32.",
+    "theorems": [
+      "GoLean.Archive.Tar.formatOctal_zero_fallback"
+    ]
+  },
+  "formatter.formatNumeric": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/NumericFields.lean",
+    "check": "difftest/archive/tar/numeric-fields/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 463 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.formatNumeric",
+    "claim": "Prefers octal, then strict signed base-256 with the binary signal bit, then writes octal zero and returns ErrFieldTooLong if neither encoding fits.",
+    "limits": "Tests destination widths 1–32, a fresh formatter, signed int64 extrema and boundaries in both encodings.",
+    "theorems": [
+      "GoLean.Archive.Tar.formatNumeric_octal"
+    ]
+  },
+  "parser.parseOctal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/NumericFields.lean",
+    "check": "difftest/archive/tar/numeric-fields/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 463 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.parseOctal",
+    "claim": "Parses valid unsigned octal fields through uint64, accounting for leading and trailing spaces and NULs and truncating at the first interior NUL before conversion to int64.",
+    "limits": "Tests valid metadata fields, including blank padding, uint64 values and formatter-produced round trips. Malformed strings and overflow error behavior are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.parseOctal_empty",
+      "GoLean.Archive.Tar.parseOctal_one_padded"
+    ]
+  },
+  "parser.parseNumeric": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/NumericFields.lean",
+    "check": "difftest/archive/tar/numeric-fields/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 463 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.parseNumeric",
+    "claim": "Reads valid octal or signed base-256 metadata according to the binary signal bit and returns the int64 value.",
+    "limits": "Tests valid padded octal and strict GNU binary fields and formatter-produced round trips. Malformed input and overflow error behavior are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.parseNumeric_positive",
+      "GoLean.Archive.Tar.parseNumeric_negative"
+    ]
+  },
+  "block.reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/BlockViews.lean",
+    "check": "difftest/archive/tar/block-views/check.go",
+    "configurations": "Native Go 1.27.0 direct calls in an archive/tar test overlay. 3,072 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.blockReset",
+    "claim": "Clears all 512 bytes of the receiver.",
+    "limits": "Tests non-nil blocks and checks every byte after reset.",
+    "theorems": [
+      "GoLean.Archive.Tar.blockReset_zeros"
+    ]
+  },
+  "block.toGNU": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/BlockViews.lean",
+    "check": "difftest/archive/tar/block-views/check.go",
+    "configurations": "Native Go 1.27.0 direct calls in an archive/tar test overlay. 3,072 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.blockToGNU",
+    "claim": "Returns a full GNU header view sharing the original block.",
+    "limits": "Tests non-nil blocks, view size and backing alias by mutations spanning every offset.",
+    "theorems": [
+      "GoLean.Archive.Tar.blockToGNU_full"
+    ]
+  },
+  "block.toSTAR": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/BlockViews.lean",
+    "check": "difftest/archive/tar/block-views/check.go",
+    "configurations": "Native Go 1.27.0 direct calls in an archive/tar test overlay. 3,072 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.blockToSTAR",
+    "claim": "Returns a full STAR header view sharing the original block.",
+    "limits": "Tests non-nil blocks, view size and backing alias by mutations spanning every offset.",
+    "theorems": [
+      "GoLean.Archive.Tar.blockToSTAR_full"
+    ]
+  },
+  "block.toSparse": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/BlockViews.lean",
+    "check": "difftest/archive/tar/block-views/check.go",
+    "configurations": "Native Go 1.27.0 direct calls in an archive/tar test overlay. 3,072 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.blockToSparse",
+    "claim": "Returns a sparse array slice with length and capacity 512, sharing the original block.",
+    "limits": "Tests non-nil blocks, length, capacity and backing alias by mutations spanning every offset.",
+    "theorems": [
+      "GoLean.Archive.Tar.blockToSparse_full"
+    ]
+  },
+  "block.toUSTAR": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/BlockViews.lean",
+    "check": "difftest/archive/tar/block-views/check.go",
+    "configurations": "Native Go 1.27.0 direct calls in an archive/tar test overlay. 3,072 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.blockToUSTAR",
+    "claim": "Returns a full USTAR header view sharing the original block.",
+    "limits": "Tests non-nil blocks, view size and backing alias by mutations spanning every offset.",
+    "theorems": [
+      "GoLean.Archive.Tar.blockToUSTAR_full"
+    ]
+  },
+  "block.toV7": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/BlockViews.lean",
+    "check": "difftest/archive/tar/block-views/check.go",
+    "configurations": "Native Go 1.27.0 direct calls in an archive/tar test overlay. 3,072 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.blockToV7",
+    "claim": "Returns a full V7 header view sharing the original block.",
+    "limits": "Tests non-nil blocks, view size and backing alias by mutations spanning every offset.",
+    "theorems": [
+      "GoLean.Archive.Tar.blockToV7_full"
+    ]
+  },
+  "formatter.formatString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/BlockViews.lean",
+    "check": "difftest/archive/tar/block-views/check.go",
+    "configurations": "Native Go 1.27.0 direct calls in an archive/tar test overlay. 3,072 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.formatStringField",
+    "claim": "Copies the field prefix, inserts a NUL where space remains, preserves remaining destination bytes, and on truncation records ErrFieldTooLong and replaces the first trailing slash with NUL.",
+    "limits": "Tests independent source strings and nonempty destinations of widths 1–32 with varied initial bytes, including truncation through slash runs and prior sticky errors.",
+    "theorems": [
+      "GoLean.Archive.Tar.formatStringField_short"
+    ]
+  },
+  "parser.parseString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/BlockViews.lean",
+    "check": "difftest/archive/tar/block-views/check.go",
+    "configurations": "Native Go 1.27.0 direct calls in an archive/tar test overlay. 3,072 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Archive.Tar.parseString",
+    "claim": "Returns bytes before the first NUL, or the whole field if there is no NUL. Preserves prior parser error state.",
+    "limits": "Tests empty and nonempty byte strings and embedded NUL plus a prior error on a live receiver.",
+    "theorems": [
+      "GoLean.Archive.Tar.parseString_zero"
+    ]
+  },
+  "headerV7.name": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderV7.lean",
+    "check": "difftest/archive/tar/header-v7/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 25,600 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerV7Name",
+    "claim": "Returns a 100-byte slice starting at byte 0, with capacity 512, backed by the same header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerV7Name_span"
+    ]
+  },
+  "headerV7.mode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderV7.lean",
+    "check": "difftest/archive/tar/header-v7/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 25,600 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerV7Mode",
+    "claim": "Returns a 8-byte slice starting at byte 100, with capacity 412, backed by the same header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerV7Mode_span"
+    ]
+  },
+  "headerV7.uid": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderV7.lean",
+    "check": "difftest/archive/tar/header-v7/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 25,600 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerV7Uid",
+    "claim": "Returns a 8-byte slice starting at byte 108, with capacity 404, backed by the same header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerV7Uid_span"
+    ]
+  },
+  "headerV7.gid": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderV7.lean",
+    "check": "difftest/archive/tar/header-v7/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 25,600 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerV7Gid",
+    "claim": "Returns a 8-byte slice starting at byte 116, with capacity 396, backed by the same header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerV7Gid_span"
+    ]
+  },
+  "headerV7.size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderV7.lean",
+    "check": "difftest/archive/tar/header-v7/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 25,600 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerV7Size",
+    "claim": "Returns a 12-byte slice starting at byte 124, with capacity 388, backed by the same header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerV7Size_span"
+    ]
+  },
+  "headerV7.modTime": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderV7.lean",
+    "check": "difftest/archive/tar/header-v7/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 25,600 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerV7ModTime",
+    "claim": "Returns a 12-byte slice starting at byte 136, with capacity 376, backed by the same header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerV7ModTime_span"
+    ]
+  },
+  "headerV7.chksum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderV7.lean",
+    "check": "difftest/archive/tar/header-v7/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 25,600 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerV7Chksum",
+    "claim": "Returns a 8-byte slice starting at byte 148, with capacity 364, backed by the same header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerV7Chksum_span"
+    ]
+  },
+  "headerV7.typeFlag": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderV7.lean",
+    "check": "difftest/archive/tar/header-v7/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 25,600 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerV7TypeFlag",
+    "claim": "Returns a 1-byte slice starting at byte 156, with capacity 356, backed by the same header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerV7TypeFlag_span"
+    ]
+  },
+  "headerV7.linkName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderV7.lean",
+    "check": "difftest/archive/tar/header-v7/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 25,600 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerV7LinkName",
+    "claim": "Returns a 100-byte slice starting at byte 157, with capacity 355, backed by the same header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerV7LinkName_span"
+    ]
+  },
+  "headerUSTAR.v7": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderUSTAR.lean",
+    "check": "difftest/archive/tar/header-ustar/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerUSTARV7",
+    "claim": "Returns a full V7 view sharing the same 512-byte header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerUSTARV7_span"
+    ]
+  },
+  "headerUSTAR.magic": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderUSTAR.lean",
+    "check": "difftest/archive/tar/header-ustar/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerUSTARMagic",
+    "claim": "Returns a 6-byte slice starting at byte 257, with capacity 255, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerUSTARMagic_span"
+    ]
+  },
+  "headerUSTAR.version": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderUSTAR.lean",
+    "check": "difftest/archive/tar/header-ustar/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerUSTARVersion",
+    "claim": "Returns a 2-byte slice starting at byte 263, with capacity 249, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerUSTARVersion_span"
+    ]
+  },
+  "headerUSTAR.userName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderUSTAR.lean",
+    "check": "difftest/archive/tar/header-ustar/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerUSTARUserName",
+    "claim": "Returns a 32-byte slice starting at byte 265, with capacity 247, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerUSTARUserName_span"
+    ]
+  },
+  "headerUSTAR.groupName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderUSTAR.lean",
+    "check": "difftest/archive/tar/header-ustar/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerUSTARGroupName",
+    "claim": "Returns a 32-byte slice starting at byte 297, with capacity 215, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerUSTARGroupName_span"
+    ]
+  },
+  "headerUSTAR.devMajor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderUSTAR.lean",
+    "check": "difftest/archive/tar/header-ustar/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerUSTARDevMajor",
+    "claim": "Returns a 8-byte slice starting at byte 329, with capacity 183, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerUSTARDevMajor_span"
+    ]
+  },
+  "headerUSTAR.devMinor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderUSTAR.lean",
+    "check": "difftest/archive/tar/header-ustar/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerUSTARDevMinor",
+    "claim": "Returns a 8-byte slice starting at byte 337, with capacity 175, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerUSTARDevMinor_span"
+    ]
+  },
+  "headerUSTAR.prefix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderUSTAR.lean",
+    "check": "difftest/archive/tar/header-ustar/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerUSTARPrefix",
+    "claim": "Returns a 155-byte slice starting at byte 345, with capacity 167, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerUSTARPrefix_span"
+    ]
+  },
+  "headerSTAR.v7": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderSTAR.lean",
+    "check": "difftest/archive/tar/header-star/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerSTARV7",
+    "claim": "Returns a full V7 view sharing the same 512-byte header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerSTARV7_span"
+    ]
+  },
+  "headerSTAR.magic": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderSTAR.lean",
+    "check": "difftest/archive/tar/header-star/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerSTARMagic",
+    "claim": "Returns a 6-byte slice starting at byte 257, with capacity 255, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerSTARMagic_span"
+    ]
+  },
+  "headerSTAR.version": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderSTAR.lean",
+    "check": "difftest/archive/tar/header-star/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerSTARVersion",
+    "claim": "Returns a 2-byte slice starting at byte 263, with capacity 249, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerSTARVersion_span"
+    ]
+  },
+  "headerSTAR.userName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderSTAR.lean",
+    "check": "difftest/archive/tar/header-star/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerSTARUserName",
+    "claim": "Returns a 32-byte slice starting at byte 265, with capacity 247, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerSTARUserName_span"
+    ]
+  },
+  "headerSTAR.groupName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderSTAR.lean",
+    "check": "difftest/archive/tar/header-star/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerSTARGroupName",
+    "claim": "Returns a 32-byte slice starting at byte 297, with capacity 215, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerSTARGroupName_span"
+    ]
+  },
+  "headerSTAR.devMajor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderSTAR.lean",
+    "check": "difftest/archive/tar/header-star/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerSTARDevMajor",
+    "claim": "Returns a 8-byte slice starting at byte 329, with capacity 183, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerSTARDevMajor_span"
+    ]
+  },
+  "headerSTAR.devMinor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderSTAR.lean",
+    "check": "difftest/archive/tar/header-star/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerSTARDevMinor",
+    "claim": "Returns a 8-byte slice starting at byte 337, with capacity 175, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerSTARDevMinor_span"
+    ]
+  },
+  "headerSTAR.prefix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderSTAR.lean",
+    "check": "difftest/archive/tar/header-star/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerSTARPrefix",
+    "claim": "Returns a 131-byte slice starting at byte 345, with capacity 167, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerSTARPrefix_span"
+    ]
+  },
+  "headerSTAR.accessTime": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderSTAR.lean",
+    "check": "difftest/archive/tar/header-star/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerSTARAccessTime",
+    "claim": "Returns a 12-byte slice starting at byte 476, with capacity 36, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerSTARAccessTime_span"
+    ]
+  },
+  "headerSTAR.changeTime": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderSTAR.lean",
+    "check": "difftest/archive/tar/header-star/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerSTARChangeTime",
+    "claim": "Returns a 12-byte slice starting at byte 488, with capacity 24, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerSTARChangeTime_span"
+    ]
+  },
+  "headerSTAR.trailer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderSTAR.lean",
+    "check": "difftest/archive/tar/header-star/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerSTARTrailer",
+    "claim": "Returns a 4-byte slice starting at byte 508, with capacity 4, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerSTARTrailer_span"
+    ]
+  },
+  "headerGNU.v7": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderGNU.lean",
+    "check": "difftest/archive/tar/header-gnu/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerGNUV7",
+    "claim": "Returns a full V7 view sharing the same 512-byte header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerGNUV7_span"
+    ]
+  },
+  "headerGNU.magic": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderGNU.lean",
+    "check": "difftest/archive/tar/header-gnu/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerGNUMagic",
+    "claim": "Returns a 6-byte slice view starting at byte 257, with capacity 255, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerGNUMagic_span"
+    ]
+  },
+  "headerGNU.version": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderGNU.lean",
+    "check": "difftest/archive/tar/header-gnu/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerGNUVersion",
+    "claim": "Returns a 2-byte slice view starting at byte 263, with capacity 249, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerGNUVersion_span"
+    ]
+  },
+  "headerGNU.userName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderGNU.lean",
+    "check": "difftest/archive/tar/header-gnu/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerGNUUserName",
+    "claim": "Returns a 32-byte slice view starting at byte 265, with capacity 247, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerGNUUserName_span"
+    ]
+  },
+  "headerGNU.groupName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderGNU.lean",
+    "check": "difftest/archive/tar/header-gnu/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerGNUGroupName",
+    "claim": "Returns a 32-byte slice view starting at byte 297, with capacity 215, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerGNUGroupName_span"
+    ]
+  },
+  "headerGNU.devMajor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderGNU.lean",
+    "check": "difftest/archive/tar/header-gnu/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerGNUDevMajor",
+    "claim": "Returns a 8-byte slice view starting at byte 329, with capacity 183, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerGNUDevMajor_span"
+    ]
+  },
+  "headerGNU.devMinor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderGNU.lean",
+    "check": "difftest/archive/tar/header-gnu/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerGNUDevMinor",
+    "claim": "Returns a 8-byte slice view starting at byte 337, with capacity 175, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerGNUDevMinor_span"
+    ]
+  },
+  "headerGNU.accessTime": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderGNU.lean",
+    "check": "difftest/archive/tar/header-gnu/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerGNUAccessTime",
+    "claim": "Returns a 12-byte slice view starting at byte 345, with capacity 167, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerGNUAccessTime_span"
+    ]
+  },
+  "headerGNU.changeTime": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderGNU.lean",
+    "check": "difftest/archive/tar/header-gnu/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerGNUChangeTime",
+    "claim": "Returns a 12-byte slice view starting at byte 357, with capacity 155, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerGNUChangeTime_span"
+    ]
+  },
+  "headerGNU.sparse": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderGNU.lean",
+    "check": "difftest/archive/tar/header-gnu/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerGNUSparse",
+    "claim": "Returns a 97-byte sparse-array view starting at byte 386, with capacity 126, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerGNUSparse_span"
+    ]
+  },
+  "headerGNU.realSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderGNU.lean",
+    "check": "difftest/archive/tar/header-gnu/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls in an archive/tar test overlay. 131,072 deterministic profiles exhaust every field offset and all 256 initial byte values at each position.",
+    "model_symbol": "GoLean.Archive.Tar.headerGNURealSize",
+    "claim": "Returns a 12-byte slice view starting at byte 483, with capacity 29, sharing the header array.",
+    "limits": "Checks backing identity and in-field writes to non-nil header receivers. The model describes view spans rather than pointers.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerGNURealSize_span"
+    ]
+  },
+  "sparseArray.entry": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseFields.lean",
+    "check": "difftest/archive/tar/sparse-fields/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 420 boundary cases and 16,800 cases per PCG pair (17,24), (103,24), (2027,24).",
+    "model_symbol": "GoLean.Archive.Tar.sparseArrayEntry",
+    "claim": "Returns the existing sparse-array suffix beginning at 24 times the selected entry index.",
+    "limits": "Tests valid complete entry indices, varying source slice lengths and capacities, and write-through to the original block.",
+    "theorems": [
+      "GoLean.Archive.Tar.sparseArrayEntry_suffix"
+    ]
+  },
+  "sparseArray.isExtended": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseFields.lean",
+    "check": "difftest/archive/tar/sparse-fields/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 420 boundary cases and 16,800 cases per PCG pair (17,24), (103,24), (2027,24).",
+    "model_symbol": "GoLean.Archive.Tar.sparseArrayIsExtended",
+    "claim": "Returns the one-byte extension-flag view immediately after all complete entries.",
+    "limits": "Tests slices that provide extension flag storage, verifies exact capacity and backing alias, and includes GNU 97-byte and 512-byte block layouts.",
+    "theorems": [
+      "GoLean.Archive.Tar.sparseArrayIsExtended_position"
+    ]
+  },
+  "sparseArray.maxEntries": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseFields.lean",
+    "check": "difftest/archive/tar/sparse-fields/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 420 boundary cases and 16,800 cases per PCG pair (17,24), (103,24), (2027,24).",
+    "model_symbol": "GoLean.Archive.Tar.sparseArrayMaxEntries",
+    "claim": "Returns the number of complete 24-byte entries represented by the slice length.",
+    "limits": "Samples lengths with complete entries plus a nonzero remainder, including both standard layouts.",
+    "theorems": [
+      "GoLean.Archive.Tar.sparseArrayMaxEntries_complete"
+    ]
+  },
+  "sparseElem.offset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseFields.lean",
+    "check": "difftest/archive/tar/sparse-fields/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 420 boundary cases and 16,800 cases per PCG pair (17,24), (103,24), (2027,24).",
+    "model_symbol": "GoLean.Archive.Tar.sparseElemOffset",
+    "claim": "Returns the first 12 bytes of the entry, backed by the same block storage.",
+    "limits": "Tests complete entries at varied indices and compares view length, capacity, offset and a write through the view.",
+    "theorems": [
+      "GoLean.Archive.Tar.sparseElemOffset_span"
+    ]
+  },
+  "sparseElem.length": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseFields.lean",
+    "check": "difftest/archive/tar/sparse-fields/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 420 boundary cases and 16,800 cases per PCG pair (17,24), (103,24), (2027,24).",
+    "model_symbol": "GoLean.Archive.Tar.sparseElemLength",
+    "claim": "Returns the 12-byte view after the offset field, backed by the same block storage.",
+    "limits": "Tests complete entries at varied indices and compares view length, capacity, offset and a write through the view.",
+    "theorems": [
+      "GoLean.Archive.Tar.sparseElemLength_span"
+    ]
+  },
+  "block.computeChecksum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseFields.lean",
+    "check": "difftest/archive/tar/sparse-fields/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 420 boundary cases and 16,800 cases per PCG pair (17,24), (103,24), (2027,24).",
+    "model_symbol": "GoLean.Archive.Tar.blockComputeChecksum",
+    "claim": "Returns both unsigned and signed sums over all 512 bytes, substituting spaces in the eight-byte checksum field.",
+    "limits": "Uses an independent unsigned sum and signed correction from high-byte counts. Tests the 127/128 sign boundary, zero and full bytes, and arbitrary stored checksum bytes.",
+    "theorems": [
+      "GoLean.Archive.Tar.blockComputeChecksum_ignores_field"
+    ]
+  },
+  "block.getFormat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/BlockFormat.lean",
+    "check": "difftest/archive/tar/block-format/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 465 boundary cases and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.blockGetFormat",
+    "claim": "Rejects headers with a mismatched checksum, otherwise accepts either signed or unsigned checksum and classifies STAR, USTAR/PAX, GNU or V7 from the magic, version and trailer.",
+    "limits": "Tests ordinary bounded synthetic header metadata with valid octal checksum fields and one-step checksum mismatches. Parser behavior on malformed checksum fields is outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.blockGetFormat_bad_checksum"
+    ]
+  },
+  "block.setFormat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/BlockFormat.lean",
+    "check": "difftest/archive/tar/block-format/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 465 boundary cases and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.blockSetFormat",
+    "claim": "Writes format fields according to V7, GNU, STAR and USTAR/PAX priority, then stamps the unsigned checksum as six octal digits, NUL and space while preserving unrelated bytes.",
+    "limits": "Tests every nonzero mask of known format bits on bounded synthetic headers. Invalid format masks and nil receivers are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.blockSetFormat_v7"
+    ]
+  },
+  "blockPadding": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseMetadata.lean",
+    "check": "difftest/archive/tar/sparse-metadata/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 5,125 boundary cases and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.blockPadding",
+    "claim": "Returns the least nonnegative padding that brings the signed offset to a 512-byte block boundary.",
+    "limits": "Exhausts offsets -512 through 512 and samples signed offsets with magnitude at most 2^20.",
+    "theorems": [
+      "GoLean.Archive.Tar.blockPadding_bounds"
+    ]
+  },
+  "sparseEntry.endOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseMetadata.lean",
+    "check": "difftest/archive/tar/sparse-metadata/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 5,125 boundary cases and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.sparseEntryEndOffset",
+    "claim": "Returns the sum of an entry offset and length.",
+    "limits": "Checks bounded nonnegative entry fields with representable sums. Overflow is outside the tested domain.",
+    "theorems": [
+      "GoLean.Archive.Tar.sparseEntryEndOffset_sum"
+    ]
+  },
+  "validateSparseEntries": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseMetadata.lean",
+    "check": "difftest/archive/tar/sparse-metadata/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 5,125 boundary cases and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.validateSparseEntries",
+    "claim": "Accepts bounded sparse maps exactly when the size and entry coordinates are nonnegative, every entry end is within size, and each next entry starts at or after the previous end.",
+    "limits": "Tests nil and short sparse maps with empty extents, adjacent entries, gaps and ordinary order, overlap and range rejection. The model assumes no int64 overflow.",
+    "theorems": [
+      "GoLean.Archive.Tar.validateSparseEntries_empty"
+    ]
+  },
+  "Header.FileInfo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/FileInfo.lean",
+    "check": "difftest/archive/tar/file-info/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 1,056 boundary cases and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.headerFileInfo",
+    "claim": "Returns a FileInfo that points to the original Header. Name is the base name, Mode reflects permissions, special bits and both Unix and tar type indicators, and Size, IsDir, ModTime and Sys reflect the referenced header.",
+    "limits": "Tests non-nil headers, bounded names without parent traversal and timestamps at whole-second precision. Go checks pointer identity and accessor results before and after modifying the header. String formatting is outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerFileInfo_size"
+    ]
+  },
+  "FileInfoHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/FileInfo.lean",
+    "check": "difftest/archive/tar/file-info/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 1,056 boundary cases and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.fileInfoHeader",
+    "claim": "Translates mode bits, types, names, size, link, and timestamp. Copies supported metadata and independently clones maps from an original Header. Preserves callback and sysStat ordering and error semantics.",
+    "limits": "Uses synthetic FileInfo and stat callbacks with mode/type checks, nil and hard-link cases, map cloning, named callback success/error ordering and stat errors returning a partial header. Real OS metadata lookup, nil typed pointers and subsecond timestamps are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.fileInfoHeader_nil"
+    ]
+  },
+  "NewWriter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/WriterLifecycle.lean",
+    "check": "difftest/archive/tar/writer-lifecycle/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 648 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.newWriter",
+    "claim": "Creates a tar writer with the supplied sink, an empty regular-file writer, and no pending padding or sticky error.",
+    "limits": "Checks sink identity and fresh private state before running bounded public lifecycle operations. Nil sinks are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.newWriter_empty"
+    ]
+  },
+  "Writer.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/WriterLifecycle.lean",
+    "check": "difftest/archive/tar/writer-lifecycle/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 648 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.writerWrite",
+    "claim": "Writes up to the remaining regular-file size, reports oversize without making that error persistent, and retains other sink errors and byte accounting. A closed writer rejects writes.",
+    "limits": "Uses an in-memory sink with bounded homogeneous payloads, counts and one scripted error with optional partial write. Sparse entries, sink contract violations and concurrent use are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.writerWrite_closed"
+    ]
+  },
+  "Writer.Flush": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/WriterLifecycle.lean",
+    "check": "difftest/archive/tar/writer-lifecycle/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 648 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.writerFlush",
+    "claim": "Reports incomplete files without changing persistent state. Otherwise writes zero padding, including a zero-length write to the sink, and clears padding on success. Sink errors become persistent.",
+    "limits": "Tests fresh writers and bounded regular files created by WriteHeader, sink error identity, zero padding and nonempty padding.",
+    "theorems": [
+      "GoLean.Archive.Tar.writerFlush_incomplete"
+    ]
+  },
+  "Writer.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/WriterLifecycle.lean",
+    "check": "difftest/archive/tar/writer-lifecycle/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 648 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.writerClose",
+    "claim": "Flushes padding and writes two zero blocks on success. If initially free of a sticky error, marks the writer closed even when flushing or the footer fails. Subsequent Close calls return nil.",
+    "limits": "Tests sink failures during padding and footer, incomplete files, persistent prior errors and normal close. The sink is an in-memory writer rather than an operating system resource.",
+    "theorems": [
+      "GoLean.Archive.Tar.writerClose_idempotent"
+    ]
+  },
+  "NewReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/ReaderRegular.lean",
+    "check": "difftest/archive/tar/reader-regular/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 1,512 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.newReader",
+    "claim": "Creates a tar reader with the supplied source, an empty regular-file reader, and no pending padding or sticky error.",
+    "limits": "Checks private initial state and source identity, followed by bounded read traces. Nil readers and archive parsing are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.newReader_empty"
+    ]
+  },
+  "Reader.handleRegularFile": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/ReaderRegular.lean",
+    "check": "difftest/archive/tar/reader-regular/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 1,512 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.handleRegularFile",
+    "claim": "Installs a fresh regular reader on the same source with the requested size and block padding. Header-only types ignore size, while a negative regular size returns ErrHeader and preserves reader state.",
+    "limits": "Direct in-package calls with existing regular-file state, all six header-only types, regular types, and bounded size and sticky-error combinations.",
+    "theorems": [
+      "GoLean.Archive.Tar.handleRegularFile_directory"
+    ]
+  },
+  "Reader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/ReaderRegular.lean",
+    "check": "difftest/archive/tar/reader-regular/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 1,512 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.readerRead",
+    "claim": "Limits each underlying read to the current file, preserves untouched buffer bytes and accounts for returned bytes, treats premature EOF as io.ErrUnexpectedEOF, and persists non-EOF errors.",
+    "limits": "Uses an in-memory scripted source and bounded regular-file states, with nil errors, EOF, and sentinel errors with optional partial bytes. Sparse states, concurrent calls and reader contract violations are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.readerRead_sticky"
+    ]
+  },
+  "Reader.Next": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/ReaderNext.lean",
+    "check": "difftest/archive/tar/reader-next/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 396 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.readerNext",
+    "claim": "Advances through bounded archives of local regular entries, skipping unread data and padding. Persists end-of-archive and source errors and returns them on further calls without consuming input.",
+    "limits": "Tests regular USTAR/GNU archives generated by Writer, archives with up to three files, partial reads before Next, and a positional error on a streaming nonseeking source. Nonlocal paths, extensions, sparse files and malformed header parsing are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.readerNext_sticky"
+    ]
+  },
+  "Reader.next": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/ReaderNext.lean",
+    "check": "difftest/archive/tar/reader-next/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 396 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.readerNextInternal",
+    "claim": "Advances through regular USTAR/GNU files by discarding unread payload and padding, consuming the next header, and installing the current regular entry. Returns terminal and source errors without setting the public sticky error.",
+    "limits": "Calls the exact internal method through a package overlay. The model uses a validated entry table for ordinary header decoding. Tests stream position and read state, with local regular files only and no seek or metadata extension branches.",
+    "theorems": [
+      "GoLean.Archive.Tar.readerNextInternal_empty"
+    ]
+  },
+  "Header.allowedFormats": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/WriteHeader.lean",
+    "check": "difftest/archive/tar/write-header/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 640 boundary and 60,480 seeded profiles, using PCG pairs (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.allowedFormats",
+    "claim": "Returns allowable USTAR, PAX, and GNU format bits and required PAX records for sampled size, mode, owner and time fields. Applies explicit format restrictions and rejects unsupported trailing slashes or negative regular sizes.",
+    "limits": "Uses short ASCII names, regular and header-only flags, and bounded header fields. Compares PAX records and normalized error categories. Long names, general custom PAX records and other header fields are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.allowedFormats_negative_size"
+    ]
+  },
+  "Writer.WriteHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/WriteHeader.lean",
+    "check": "difftest/archive/tar/write-header/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 640 boundary and 50,400 seeded profiles, using PCG pairs (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.writerWriteHeader",
+    "claim": "Flushes the preceding regular file, snapshots and normalizes the new header, selects the format, writes the exact header bytes and installs the new file state. Validation and partial sink errors have distinct state effects.",
+    "limits": "Exercises direct USTAR and GNU output, including PAX-requested headers that can use USTAR, zero-length flushes, legacy TypeRegA and header-only types. Actual PAX extension emission, GNU long names, existing sticky writer errors and sparse files are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.writerWriteHeader_incomplete"
+    ]
+  },
+  "Reader.readHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/ReadHeader.lean",
+    "check": "difftest/archive/tar/read-header/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 576 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.readerReadHeader",
+    "claim": "Reads ordinary V7, USTAR, and GNU header blocks and decodes canonical fields after checksum validation. Accounts for source position, scratch bytes, EOF and zero footer framing, truncation, and source errors.",
+    "limits": "Tests bounded local regular names, canonical field encodings, GNU signed extension fields, USTAR prefixes, an incorrect checksum, and nonseeking scripted sources. STAR, GNU compatibility fallback, general malformed numeric encodings, special file types and extension processing are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.readerReadHeader_empty"
+    ]
+  },
+  "Reader.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/RegularTransfer.lean",
+    "check": "difftest/archive/tar/regular-transfer/check.go",
+    "configurations": "Native Go 1.27.0 direct calls via an archive/tar test overlay. 1,024 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "limits": "Uses bounded initialized regular entries, deterministic payloads, a source returning one bounded prefix and EOF or sentinel error, and optional sink errors after a prefix. Optimized interfaces delegate to the same copy semantics in the fixtures. Sparse layouts, arbitrary callbacks, and multi-chunk reads are outside scope.",
+    "model_symbol": "GoLean.Archive.Tar.readerWriteTo",
+    "claim": "Copies up to the regular entry boundary, reports transferred and consumed byte counts, selects destination ReaderFrom when available, and makes delegated errors sticky.",
+    "theorems": [
+      "GoLean.Archive.Tar.readerWriteTo_sticky"
+    ]
+  },
+  "Writer.readFrom": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/RegularTransfer.lean",
+    "check": "difftest/archive/tar/regular-transfer/check.go",
+    "configurations": "Native Go 1.27.0 direct calls via an archive/tar test overlay. 1,024 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "limits": "Uses bounded initialized regular entries, deterministic payloads, a source returning one bounded prefix and EOF or sentinel error, and optional sink errors after a prefix. Optimized interfaces delegate to the same copy semantics in the fixtures. Sparse layouts, arbitrary callbacks, and multi-chunk reads are outside scope.",
+    "model_symbol": "GoLean.Archive.Tar.writerReadFrom",
+    "claim": "Transfers bytes into the current regular entry, dispatches through source WriterTo when available, and makes delegated errors except ErrWriteTooLong sticky.",
+    "theorems": [
+      "GoLean.Archive.Tar.writerReadFrom_sticky"
+    ]
+  },
+  "Writer.AddFS": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/AddFS.lean",
+    "check": "difftest/archive/tar/add-fs/check.go",
+    "configurations": "Native Go 1.27.0 direct public calls via an archive/tar test overlay. 1,200 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.writerAddFS",
+    "claim": "Walks a bounded filesystem in lexical order, omits its root, emits regular files, directories and symlink targets, and stops on a walk, open, link, type, or archive sink failure. Models finalization from the resulting writer state.",
+    "limits": "Uses memory filesystems with bounded short USTAR names, fixed directory topology, bounded regular payloads, and scripted walk, open, link and partial sink errors. Tests complete readable entry prefixes and public Close results. Arbitrary implementations, metadata extensions, source copy errors and incomplete entry contents are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.writerAddFS_empty"
+    ]
+  },
+  "Writer.writeRawHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/RawMetadata.lean",
+    "check": "difftest/archive/tar/raw-metadata/check.go",
+    "configurations": "Native Go 1.27.0 direct calls via an archive/tar test overlay. 900 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.writerWriteRawHeader",
+    "claim": "Flushes prior padding, writes the supplied block, and installs the remaining size and padding, treating header-only types as zero-sized.",
+    "limits": "Bounded regular and directory types, initialized prior states, repeated-byte input header blocks, and one positional partial sink failure. Compares each requested write by length and FNV-1a digest and compares accepted count and writer state.",
+    "theorems": [
+      "GoLean.Archive.Tar.writerWriteRawHeader_pending"
+    ]
+  },
+  "Writer.writeRawFile": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/RawMetadata.lean",
+    "check": "difftest/archive/tar/raw-metadata/check.go",
+    "configurations": "Native Go 1.27.0 direct calls via an archive/tar test overlay. 900 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.writerWriteRawFile",
+    "claim": "Writes a minimal V7, PAX, or GNU metadata header and the bounded payload, retaining state and errors from the selected sink call.",
+    "limits": "Uses a short ASCII name, metadata and directory flags and bounded payloads. Covers padding, header and payload errors. Long or non-ASCII names are outside scope. Request contents are compared by FNV-1a digest.",
+    "theorems": [
+      "GoLean.Archive.Tar.writerWriteRawFile_pending"
+    ]
+  },
+  "Writer.writePAXHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/RawMetadata.lean",
+    "check": "difftest/archive/tar/raw-metadata/check.go",
+    "configurations": "Native Go 1.27.0 direct calls via an archive/tar test overlay. 900 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.writerWritePAXHeader",
+    "claim": "Writes sorted local PAX records followed by a main header, emits standalone named or default-name global records, and rejects an invalid key before writing.",
+    "limits": "Uses short ASCII names, up to two ASCII records, bounded regular sizes, global and local records and positional partial sink errors. General key validation, oversized records and other header fields are outside scope. Request contents are compared by FNV-1a digest.",
+    "theorems": [
+      "GoLean.Archive.Tar.writerWritePAXHeader_invalid"
+    ]
+  },
+  "parsePAXTime": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/PAXText.lean",
+    "check": "difftest/archive/tar/pax-text/check.go",
+    "configurations": "Native Go 1.27.0 direct calls via an archive/tar test overlay. 1,330 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.parsePAXTime",
+    "claim": "Parses signed decimal timestamps, validates all fractional digits, truncates to nanoseconds, and normalizes negative fractional values including negative zero.",
+    "limits": "Bounded ASCII times with representative malformed and over-range numbers. Seconds close to signed normalization overflow are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.parsePAXTime_empty"
+    ]
+  },
+  "formatPAXTime": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/PAXText.lean",
+    "check": "difftest/archive/tar/pax-text/check.go",
+    "configurations": "Native Go 1.27.0 direct calls via an archive/tar test overlay. 1,330 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.formatPAXTime",
+    "claim": "Formats a normalized Unix time with the correct negative sign and trimmed fractional decimal digits.",
+    "limits": "Bounded normalized Unix seconds and sampled nanoseconds, including zero and near one second. Extreme Unix seconds are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.formatPAXTime_negative_zero"
+    ]
+  },
+  "parsePAXRecord": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/PAXText.lean",
+    "check": "difftest/archive/tar/pax-text/check.go",
+    "configurations": "Native Go 1.27.0 direct calls via an archive/tar test overlay. 1,330 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.parsePAXRecord",
+    "claim": "Parses a length-framed record, splits on the first equals sign, returns the remainder, and preserves the input as its error remainder.",
+    "limits": "Bounded ASCII text with representative missing separators, mismatched sizes, missing newline and invalid keys or values. Non-ASCII frames and extreme token sizes are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.parsePAXRecord_empty"
+    ]
+  },
+  "formatPAXRecord": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/PAXText.lean",
+    "check": "difftest/archive/tar/pax-text/check.go",
+    "configurations": "Native Go 1.27.0 direct calls via an archive/tar test overlay. 1,330 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.formatPAXRecord",
+    "claim": "Formats a validated key-value record with a self-inclusive decimal length, including decimal digit transitions.",
+    "limits": "Bounded ASCII keys and values with embedded newlines, equals signs and NULs where supported. Non-ASCII and very large values are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.formatPAXRecord_empty_key"
+    ]
+  },
+  "validPAXRecord": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/PAXText.lean",
+    "check": "difftest/archive/tar/pax-text/check.go",
+    "configurations": "Native Go 1.27.0 direct calls via an archive/tar test overlay. 1,330 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.validPAXRecord",
+    "claim": "Rejects empty or equals-containing keys and applies the PAX-specific NUL rules for string fields.",
+    "limits": "Uses bounded ASCII keys and values. Non-ASCII text is outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.validPAXRecord_empty_key"
+    ]
+  },
+  "parsePAX": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/PAXMetadata.lean",
+    "check": "difftest/archive/tar/pax-metadata/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 396 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.parsePAX",
+    "claim": "Reads a bounded PAX metadata body and parses its records in order, preserving the last value for duplicate keys and returning header or source errors.",
+    "limits": "Ordinary ASCII metadata records, bounded bodies and positional trailing framing errors. GNU sparse fields, oversized bodies, and arbitrary readers are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.parsePAX_source"
+    ]
+  },
+  "mergePAX": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/PAXMetadata.lean",
+    "check": "difftest/archive/tar/pax-metadata/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 396 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.mergePAX",
+    "claim": "Applies nonempty PAX fields, parses numeric and time values, updates extended attributes and installs the record map on success. A lone invalid conversion preserves the previous record map.",
+    "limits": "Bounded ASCII local metadata and initialized headers on a 64-bit host. Invalid conversion profiles contain only one key, avoiding dependence on Go map iteration order. Integer overflow and non-ASCII text are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.mergePAX_empty"
+    ]
+  },
+  "Writer.writeUSTARHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/USTARGNU.lean",
+    "check": "difftest/archive/tar/ustar-gnu/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 1,080 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.writerWriteUSTARHeader",
+    "claim": "Splits eligible ASCII paths into prefix and name, updates the header name, emits canonical USTAR fields, and rejects oversized fields before invoking the sink.",
+    "limits": "Uses bounded ASCII paths, regular/directory/symlink flags, and canonical owner/time/device fields. Scripted partial writes compare each request length, byte digest, and accepted length, and final writer state.",
+    "theorems": [
+      "GoLean.Archive.Tar.writerWriteUSTARHeader_short_name"
+    ]
+  },
+  "Writer.writeGNUHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/USTARGNU.lean",
+    "check": "difftest/archive/tar/ustar-gnu/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 1,080 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.writerWriteGNUHeader",
+    "claim": "Emits GNU long-name and long-link metadata before the main GNU header, encodes canonical and GNU numeric fields, and propagates transfer state and errors.",
+    "limits": "Uses bounded ASCII names, paths, and links, GNU signed numerical fields and optional access/change times, and positional sink errors. Write contents compare FNV-1a digests. Sparse layout and non-ASCII cases are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.writerWriteGNUHeader_pending"
+    ]
+  },
+  "splitUSTARPath": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/V7Template.lean",
+    "check": "difftest/archive/tar/v7-template/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 864 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.splitUSTARPath",
+    "claim": "Selects an eligible USTAR separator within the prefix and suffix byte capacities and rejects short, non-ASCII, and unsplittable names.",
+    "limits": "Representative bounded path component shapes, trailing slashes, zero bytes and non-ASCII rejection. Successful output lengths and digests are compared and the reconstructed path is asserted.",
+    "theorems": [
+      "GoLean.Archive.Tar.splitUSTARPath_short"
+    ]
+  },
+  "Writer.templateV7Plus": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/V7Template.lean",
+    "check": "difftest/archive/tar/v7-template/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 864 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.writerTemplateV7Plus",
+    "claim": "Clears the reusable block, installs the type flag, and calls the string and numeric formatters in field order using the captured modification time and live other header fields.",
+    "limits": "Models marker and ordinary octal/string callbacks, selected callback mutation and panic positions, field errors and zero time. Callback arguments, offsets, lengths, and block digest are compared. Arbitrary callbacks and unbounded values are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.writerTemplateV7Plus_first_panic"
+    ]
+  },
+  "regFileReader.logicalRemaining": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/RegularFile.lean",
+    "check": "difftest/archive/tar/regular-file/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 768 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.regFileReaderLogicalRemaining",
+    "claim": "Returns the exact stored signed remaining count without changing it.",
+    "limits": "Checks signed int64 extremes, arbitrary signed int64 values and post-operation counts.",
+    "theorems": [
+      "GoLean.Archive.Tar.regFileReaderLogicalRemaining_exact"
+    ]
+  },
+  "regFileReader.physicalRemaining": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/RegularFile.lean",
+    "check": "difftest/archive/tar/regular-file/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 768 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.regFileReaderPhysicalRemaining",
+    "claim": "Returns the exact stored signed remaining count without changing it.",
+    "limits": "Checks signed int64 extremes, arbitrary signed int64 values and post-operation counts.",
+    "theorems": [
+      "GoLean.Archive.Tar.regFileReaderPhysicalRemaining_exact"
+    ]
+  },
+  "regFileWriter.logicalRemaining": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/RegularFile.lean",
+    "check": "difftest/archive/tar/regular-file/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 768 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.regFileWriterLogicalRemaining",
+    "claim": "Returns the exact stored signed remaining count without changing it.",
+    "limits": "Checks signed int64 extremes, arbitrary signed int64 values and post-operation counts.",
+    "theorems": [
+      "GoLean.Archive.Tar.regFileWriterLogicalRemaining_exact"
+    ]
+  },
+  "regFileWriter.physicalRemaining": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/RegularFile.lean",
+    "check": "difftest/archive/tar/regular-file/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 768 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.regFileWriterPhysicalRemaining",
+    "claim": "Returns the exact stored signed remaining count without changing it.",
+    "limits": "Checks signed int64 extremes, arbitrary signed int64 values and post-operation counts.",
+    "theorems": [
+      "GoLean.Archive.Tar.regFileWriterPhysicalRemaining_exact"
+    ]
+  },
+  "regFileReader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/RegularFile.lean",
+    "check": "difftest/archive/tar/regular-file/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 768 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.regFileReaderRead",
+    "claim": "Limits each read to the remaining file, updates the remaining count by consumed bytes, and distinguishes ordinary EOF, premature EOF, and a source error.",
+    "limits": "Bounded regular states and contract-respecting bounded prefix reads. Checks exact modified and preserved buffer bytes.",
+    "theorems": [
+      "GoLean.Archive.Tar.regFileReaderRead_empty"
+    ]
+  },
+  "regFileReader.WriteTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/RegularFile.lean",
+    "check": "difftest/archive/tar/regular-file/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 768 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.regFileReaderWriteTo",
+    "claim": "Copies regular file bytes through fallback or the optional destination ReaderFrom interface and propagates transfer errors with the resulting remaining state.",
+    "limits": "Bounded reads with one prefix, EOF or sentinel errors, and optional sink failures. Arbitrary callbacks and multi-chunk reads are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.regFileReaderWriteTo_empty"
+    ]
+  },
+  "regFileWriter.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/RegularFile.lean",
+    "check": "difftest/archive/tar/regular-file/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 768 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.regFileWriterWrite",
+    "claim": "Clips the write to remaining regular-file space, updates by accepted bytes, and preserves sink error precedence over ErrWriteTooLong.",
+    "limits": "Bounded states, ordinary payloads and optional sink errors after a prefix. Checks exact transferred bytes.",
+    "theorems": [
+      "GoLean.Archive.Tar.regFileWriterWrite_empty"
+    ]
+  },
+  "regFileWriter.ReadFrom": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/RegularFile.lean",
+    "check": "difftest/archive/tar/regular-file/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 768 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.regFileWriterReadFrom",
+    "claim": "Fills regular entry space through fallback or the optional source WriterTo interface and propagates transfer errors with the resulting remaining state.",
+    "limits": "Bounded reads with one prefix, EOF or sentinel errors, and optional sink failures. Arbitrary callbacks and multi-chunk reads are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.regFileWriterReadFrom_empty"
+    ]
+  },
+  "sparseFileReader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseReader.lean",
+    "check": "difftest/archive/tar/sparse-reader/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 576 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.sparseFileReaderRead",
+    "claim": "Reads logical data and zero-filled holes through the requested prefix, advances physical data separately, and reports EOF at the logical extent.",
+    "limits": "Bounded two-data-fragment layouts with a valid exact dense source, initialized mid-entry positions and buffer sizes. Missing and excess dense data and source errors are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.sparseFileReaderRead_empty"
+    ]
+  },
+  "sparseFileReader.WriteTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseReader.lean",
+    "check": "difftest/archive/tar/sparse-reader/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 576 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.sparseFileReaderWriteTo",
+    "claim": "Copies the logical prefix through fallback or seeks holes when supported, materializes a final hole with a zero byte, and preserves counts and state on output failures.",
+    "limits": "Bounded valid layouts and deterministic data, plain and seekable sinks, probe and first hole seek failures, and output position bounds that can cause partial writes. Arbitrary callbacks, missing/excess dense data and multi-buffer fallback are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.sparseFileReaderWriteTo_empty"
+    ]
+  },
+  "sparseFileReader.logicalRemaining": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseReader.lean",
+    "check": "difftest/archive/tar/sparse-reader/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 576 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.sparseFileReaderLogicalRemaining",
+    "claim": "Reports final hole end minus the current sparse position.",
+    "limits": "Bounded valid normalized holes and initialized and transitioned positions.",
+    "theorems": [
+      "GoLean.Archive.Tar.sparseFileReaderLogicalRemaining_end"
+    ]
+  },
+  "sparseFileReader.physicalRemaining": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseReader.lean",
+    "check": "difftest/archive/tar/sparse-reader/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 576 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.sparseFileReaderPhysicalRemaining",
+    "claim": "Reports the dense source's remaining bytes independent of skipped logical holes.",
+    "limits": "Bounded valid dense state and initialized and transitioned positions.",
+    "theorems": [
+      "GoLean.Archive.Tar.sparseFileReaderPhysicalRemaining_exact"
+    ]
+  },
+  "sparseFileWriter.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseWriter.lean",
+    "check": "difftest/archive/tar/sparse-writer/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 1,152 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.sparseFileWriterWrite",
+    "claim": "Writes data fragments without materializing zero-filled holes, rejects nonzero hole bytes, clips overlong writes, and accounts for partial sink errors.",
+    "limits": "Bounded valid extent layouts, deterministic data, variable initial positions and bounded partial sink failures. Dense source inconsistency and arbitrary callbacks are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.sparseFileWriterWrite_empty"
+    ]
+  },
+  "sparseFileWriter.ReadFrom": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseWriter.lean",
+    "check": "difftest/archive/tar/sparse-writer/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 1,152 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.sparseFileWriterReadFrom",
+    "claim": "Copies logical contents with fallback or seekable input, skipping holes on seekable sources, and tracks source consumption and writer state on partial writes and seek errors.",
+    "limits": "Bounded valid layouts, exact-length input, buffered and seekable implementations, optional nonzero hole contents and scripted errors. Early source EOF, excess source bytes and multi-buffer fallback are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.sparseFileWriterReadFrom_empty"
+    ]
+  },
+  "sparseFileWriter.logicalRemaining": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseWriter.lean",
+    "check": "difftest/archive/tar/sparse-writer/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 1,152 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.sparseFileWriterLogicalRemaining",
+    "claim": "Reports final data or sentinel extent end minus the current sparse position.",
+    "limits": "Bounded valid normalized layouts and initialized and transitioned positions.",
+    "theorems": [
+      "GoLean.Archive.Tar.sparseFileWriterLogicalRemaining_end"
+    ]
+  },
+  "sparseFileWriter.physicalRemaining": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseWriter.lean",
+    "check": "difftest/archive/tar/sparse-writer/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 1,152 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.sparseFileWriterPhysicalRemaining",
+    "claim": "Reports the dense sink's remaining bytes independent of skipped logical holes.",
+    "limits": "Bounded valid dense state and initialized and transitioned positions.",
+    "theorems": [
+      "GoLean.Archive.Tar.sparseFileWriterPhysicalRemaining_exact"
+    ]
+  },
+  "headerFileInfo.IsDir": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderMethods.lean",
+    "check": "difftest/archive/tar/header-methods/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 1,755 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.headerFileInfoIsDir",
+    "claim": "Reports the directory bit after mapping TAR mode and type flag.",
+    "limits": "Boundary and arbitrary signed 64-bit modes, selected TAR flags, and overlapping type bits.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerFileInfoIsDir_empty"
+    ]
+  },
+  "headerFileInfo.ModTime": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderMethods.lean",
+    "check": "difftest/archive/tar/header-methods/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 1,755 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.headerFileInfoModTime",
+    "claim": "Returns the stored time including nanoseconds and location.",
+    "limits": "Uses zero time and fixed-offset times within two civil dates around the Unix epoch; no monotonic times.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerFileInfoModTime_exact"
+    ]
+  },
+  "headerFileInfo.Mode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderMethods.lean",
+    "check": "difftest/archive/tar/header-methods/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 1,755 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.headerFileInfoMode",
+    "claim": "Maps signed TAR mode through the uint32 FileMode conversion and combines mode and type flags.",
+    "limits": "Boundary and arbitrary signed 64-bit modes, recognized and unrecognized type flags.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerFileInfoMode_empty"
+    ]
+  },
+  "headerFileInfo.Name": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderMethods.lean",
+    "check": "difftest/archive/tar/header-methods/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 1,755 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.headerFileInfoName",
+    "claim": "Returns the base name, cleaning a directory path first.",
+    "limits": "Uses bounded ASCII paths, slash runs, root, dot and parent components.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerFileInfoName_empty"
+    ]
+  },
+  "headerFileInfo.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderMethods.lean",
+    "check": "difftest/archive/tar/header-methods/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 1,755 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.headerFileInfoSize",
+    "claim": "Returns the stored signed size.",
+    "limits": "Sampled signed int64 values and extremes, and mutation through the Sys alias.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerFileInfoSize_exact"
+    ]
+  },
+  "headerFileInfo.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderMethods.lean",
+    "check": "difftest/archive/tar/header-methods/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 1,755 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.headerFileInfoString",
+    "claim": "Formats mapped mode, signed size, date, and name with a directory slash when appropriate.",
+    "limits": "Bounded ASCII paths and fixed-offset time projections within two dates around the Unix epoch plus the zero time. Other civil dates and time zones are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerFileInfoString_empty"
+    ]
+  },
+  "headerFileInfo.Sys": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderMethods.lean",
+    "check": "difftest/archive/tar/header-methods/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 1,755 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.headerFileInfoSys",
+    "claim": "Returns the same header identity and exposes a live alias.",
+    "limits": "Checks equality with the constructed Header pointer and a size mutation through the alias. Nil headers are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerFileInfoSys_exact"
+    ]
+  },
+  "headerError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/HeaderMethods.lean",
+    "check": "difftest/archive/tar/header-methods/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 1,755 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.headerErrorError",
+    "claim": "Keeps the fixed prefix and joins nonempty reasons in their original order with the prescribed separator.",
+    "limits": "Bounded ASCII reason lists, including nil, empty entries, repeated entries and embedded separator text.",
+    "theorems": [
+      "GoLean.Archive.Tar.headerErrorError_empty"
+    ]
+  },
+  "discard": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/IOHelpers.lean",
+    "check": "difftest/archive/tar/io-helpers/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 672 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.discard",
+    "claim": "Discards the requested count via bounded reads or seek-then-read, preserving source and seek errors and reporting premature EOF.",
+    "limits": "Bounded nonnegative requests, scripted source chunks, ordinary successful seeks and seek failures.",
+    "theorems": [
+      "GoLean.Archive.Tar.discard_empty"
+    ]
+  },
+  "ensureEOF": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/IOHelpers.lean",
+    "check": "difftest/archive/tar/io-helpers/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 672 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.ensureEOF",
+    "claim": "Probes one byte, prefers ErrWriteTooLong when any byte is available, and treats immediate EOF as success.",
+    "limits": "Bounded ordinary scripted readers with EOF and sentinel errors.",
+    "theorems": [
+      "GoLean.Archive.Tar.ensureEOF_empty"
+    ]
+  },
+  "isHeaderOnlyType": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/IOHelpers.lean",
+    "check": "difftest/archive/tar/io-helpers/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 672 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.isHeaderOnlyType",
+    "claim": "Recognizes exactly the six header-only TAR byte flags.",
+    "limits": "Exhausts all 256 byte values.",
+    "theorems": [
+      "GoLean.Archive.Tar.isHeaderOnlyType_dir"
+    ]
+  },
+  "mustReadFull": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/IOHelpers.lean",
+    "check": "difftest/archive/tar/io-helpers/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 672 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.mustReadFull",
+    "claim": "Accumulates reader chunks and converts incomplete EOF to io.ErrUnexpectedEOF.",
+    "limits": "Bounded requests and reads, with exact byte preservation and EOF or sentinel errors.",
+    "theorems": [
+      "GoLean.Archive.Tar.mustReadFull_empty"
+    ]
+  },
+  "tryReadFull": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/IOHelpers.lean",
+    "check": "difftest/archive/tar/io-helpers/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 672 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.tryReadFull",
+    "claim": "Accumulates reader chunks until the buffer fills or an error occurs, suppressing EOF on exact completion.",
+    "limits": "Bounded requests and reads, with exact byte preservation and EOF or sentinel errors.",
+    "theorems": [
+      "GoLean.Archive.Tar.tryReadFull_empty"
+    ]
+  },
+  "readSpecialFile": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/IOHelpers.lean",
+    "check": "difftest/archive/tar/io-helpers/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 672 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.readSpecialFile",
+    "claim": "Reads at most one byte past the special-file limit, returns ErrFieldTooLong above the limit, and otherwise returns bytes with the original error.",
+    "limits": "Tests bounded readers, exact payload bytes and four source endings around the 1 MiB boundary. Internal allocation sizes are outside scope.",
+    "theorems": [
+      "GoLean.Archive.Tar.readSpecialFile_empty"
+    ]
+  },
+  "zeroReader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/IOHelpers.lean",
+    "check": "difftest/archive/tar/io-helpers/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 672 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.zeroReaderRead",
+    "claim": "Clears the supplied slice and returns its length without an error.",
+    "limits": "Bounded slice lengths and a preserved sentinel tail.",
+    "theorems": [
+      "GoLean.Archive.Tar.zeroReaderRead_length"
+    ]
+  },
+  "zeroWriter.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/IOHelpers.lean",
+    "check": "difftest/archive/tar/io-helpers/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an archive/tar test overlay. 672 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Archive.Tar.zeroWriterWrite",
+    "claim": "Accepts leading zero bytes and stops at the first nonzero byte with the exact hole error.",
+    "limits": "Bounded zero slices with zero or one nonzero byte and no input mutation.",
+    "theorems": [
+      "GoLean.Archive.Tar.zeroWriterWrite_empty"
+    ]
+  },
+  "alignSparseEntries": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseAlignment.lean",
+    "model_symbol": "GoLean.Archive.Tar.alignSparseEntries",
+    "claim": "Rounds valid sparse entry starts up and ends down to 512-byte block boundaries, keeps an end at the logical file size unchanged, and compacts away intervals with no remaining bytes while preserving source order.",
+    "limits": "Lean models the ordered interval result, for valid nonnegative sparse ranges with representable rounded starts and endpoints. Native checks nilness, capacity, aliasing of the compacted prefix, and preservation beyond it. Invalid maps, signed overflow and archive serialization are outside scope.",
+    "configurations": "Exact same-package Go 1.27.0 with nine fixed profiles and 16,800 samples each from PCG seed pairs (17,512), (103,512), and (2027,512), totaling 50,409 valid maps.",
+    "theorems": [
+      "GoLean.Archive.Tar.alignSparseEntries_intervals"
+    ],
+    "check": "difftest/archive/tar/sparse-alignment/check.go",
+    "review_sources": [
+      "difftest/archive/tar/sparse-alignment/testdata/alignment_test.go",
+      "difftest/archive/tar/sparse-alignment/review/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/archive/tar/alignSparseEntries.md",
+    "control": "difftest/archive/tar/sparse-alignment/review/main.go"
+  },
+  "invertSparseEntries": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseInvert.lean",
+    "model_symbol": "GoLean.Archive.Tar.invertSparseEntries",
+    "claim": "Complements an ordered valid sparse map, skipping empty input entries and emitting only positive gaps before the final extent, which ends at the logical file size and may be empty.",
+    "limits": "Lean models the ordered interval result, for valid nonnegative sparse ranges and representable endpoints. Native checks mutation of the original backing prefix, preservation beyond its written range, and backing reuse when capacity suffices. Invalid maps, signed overflow and archive serialization are outside scope.",
+    "configurations": "Exact same-package Go 1.27.0 with nine fixed profiles and 16,800 samples each from PCG seed pairs (17,512), (103,512), and (2027,512), totaling 50,409 valid maps.",
+    "theorems": [
+      "GoLean.Archive.Tar.invertSparseEntries_complement"
+    ],
+    "check": "difftest/archive/tar/sparse-invert/check.go",
+    "review_sources": [
+      "difftest/archive/tar/sparse-invert/testdata/invert_test.go",
+      "difftest/archive/tar/sparse-invert/review/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/archive/tar/invertSparseEntries.md",
+    "control": "difftest/archive/tar/sparse-invert/review/main.go"
+  },
+  "statAtime": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/StatAtime.lean",
+    "model_symbol": "GoLean.Archive.Tar.statAtime",
+    "claim": "Returns the access timestamp's Unix seconds and nanoseconds, independent of the modification and change timestamps.",
+    "limits": "Lean projects the Unix instant for canonical stat timespecs with nanoseconds in [0, 1000000000) and representable seconds. Local time-zone rendering, malformed timespecs, nil receivers and filesystem timestamp policy are outside scope. Linux and Darwin implementations select platform-specific access fields and otherwise make the same time.Unix delegation.",
+    "configurations": "Exact same-package Go 1.27.0. Forty boundary profiles, 16,800 per PCG seed pair (17,512), (103,512), and (2027,512), plus one native ordinary file stat. Local execution uses stat_actime2.go on Darwin arm64. The same fixture cross-builds with stat_actime1.go for Linux arm64.",
+    "theorems": [
+      "GoLean.Archive.Tar.statAtime_access"
+    ],
+    "check": "difftest/archive/tar/stat-atime/check.go",
+    "review_sources": [
+      "difftest/archive/tar/stat-atime/testdata/stat_atime_test.go",
+      "difftest/archive/tar/stat-atime/review/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/archive/tar/statAtime.md",
+    "control": "difftest/archive/tar/stat-atime/review/main.go"
+  },
+  "statCtime": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/StatCtime.lean",
+    "model_symbol": "GoLean.Archive.Tar.statCtime",
+    "claim": "Returns the change timestamp's Unix seconds and nanoseconds, independent of the access and modification timestamps.",
+    "limits": "Lean projects the Unix instant for canonical stat timespecs with nanoseconds in [0, 1000000000) and representable seconds. Local time-zone rendering, malformed timespecs, nil receivers and filesystem timestamp policy are outside scope. Linux and Darwin implementations select platform-specific change fields and otherwise make the same time.Unix delegation.",
+    "configurations": "Exact same-package Go 1.27.0. Forty boundary profiles, 16,800 per PCG seed pair (17,512), (103,512), and (2027,512), plus one native ordinary file stat. Local execution uses stat_actime2.go on Darwin arm64. The same fixture cross-builds with stat_actime1.go for Linux arm64.",
+    "theorems": [
+      "GoLean.Archive.Tar.statCtime_change"
+    ],
+    "check": "difftest/archive/tar/stat-ctime/check.go",
+    "review_sources": [
+      "difftest/archive/tar/stat-atime/testdata/stat_atime_test.go",
+      "difftest/archive/tar/stat-ctime/review/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/archive/tar/statCtime.md",
+    "control": "difftest/archive/tar/stat-ctime/review/main.go"
+  },
+  "statUnix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/StatUnix.lean",
+    "model_symbol": "GoLean.Archive.Tar.statUnix",
+    "claim": "With name lookups disabled, copies UID, GID, access time, and change time from Stat_t, decodes Linux and Darwin device numbers only for character or block headers, and otherwise preserves header fields. A Sys value of another type leaves the header unchanged.",
+    "limits": "Lean projects canonical access and change instants and represents all unrelated fields as opaque state. Covers a 64-bit Unix int and nonnil metadata inputs. Name lookup and cache behavior, device layouts beyond Linux and Darwin, malformed timestamps and typed nil Stat_t pointers are outside scope. Device profiles use synthetic Rdev fields without filesystem device nodes.",
+    "configurations": "Exact same-package Go 1.27.0. Native regular file, directory and symlink plus 29 fixed synthetic cases and 16,800 per PCG seed pair (17,512), (103,512), and (2027,512). 50,432 profiles on Darwin arm64, including synthetic device cases. The fixture cross-builds for Linux arm64.",
+    "theorems": [
+      "GoLean.Archive.Tar.statUnix_otherSys",
+      "GoLean.Archive.Tar.statUnix_fields",
+      "GoLean.Archive.Tar.statUnix_linuxDevice",
+      "GoLean.Archive.Tar.statUnix_darwinDevice"
+    ],
+    "check": "difftest/archive/tar/stat-unix/check.go",
+    "review_sources": [
+      "difftest/archive/tar/stat-unix/testdata/stat_unix_test.go",
+      "difftest/archive/tar/stat-unix/review/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/archive/tar/statUnix.md",
+    "control": "difftest/archive/tar/stat-unix/review/main.go"
+  },
+  "appendSparseEntry": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/AppendSparseEntry.lean",
+    "model_symbol": "GoLean.Archive.Tar.appendSparseEntry",
+    "claim": "Appends the supplied sparse entry without changing the existing prefix when the current length is below 1,048,576. At or above that limit it returns a nil slice and the exact sparse-too-long error.",
+    "limits": "Lean represents the entry sequence and error class. Go checks the exact sentinel error and backing aliasing, preservation beyond the write, and both reuse and growth with ordinary synthetic entries. No archive bytes, parser behavior, or memory exhaustion.",
+    "configurations": "Exact same-package Go 1.27.0. Five small boundaries, three cutoff cases at 1,048,575 to 1,048,577, and 16,800 small cases per PCG seed pair (17,512), (103,512), and (2027,512), totaling 50,408. Large Lean rows report the resulting length and endpoint entries; native checks the backing prefix.",
+    "theorems": [
+      "GoLean.Archive.Tar.appendSparseEntry_below",
+      "GoLean.Archive.Tar.appendSparseEntry_atOrAbove"
+    ],
+    "check": "difftest/archive/tar/append-sparse-entry/check.go",
+    "review_sources": [
+      "difftest/archive/tar/append-sparse-entry/testdata/append_test.go",
+      "difftest/archive/tar/append-sparse-entry/review/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/archive/tar/appendSparseEntry.md",
+    "control": "difftest/archive/tar/append-sparse-entry/review/main.go"
+  },
+  "init@stat_unix.go:18": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/StatUnixInit.lean",
+    "model_symbol": "GoLean.Archive.Tar.statUnixInit",
+    "claim": "Unix package initialization assigns statUnix to sysStat. A normal FileInfoHeader call therefore delegates the system metadata to that installed hook.",
+    "limits": "Lean represents callback identity and composes it with the existing statUnix model. Native observes normal package initialization and FileInfoHeader delegation without re-running init or changing sysStat. Name lookups are disabled via FileInfoNames callbacks; lookup caches, device files, and non-Unix package initialization are outside scope.",
+    "configurations": "Exact same-package Go 1.27.0. Twelve deterministic fixture profiles: real, copied with alternate IDs, nil and other Sys values for a regular file, directory and symlink. Darwin arm64 local execution.",
+    "theorems": [
+      "GoLean.Archive.Tar.statUnixInit_installs",
+      "GoLean.Archive.Tar.statUnixInit_delegates"
+    ],
+    "check": "difftest/archive/tar/stat-unix-init/check.go",
+    "review_sources": [
+      "difftest/archive/tar/stat-unix-init/testdata/stat_unix_init_test.go",
+      "difftest/archive/tar/stat-unix-init/review/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/archive/tar/init@stat_unix.go:18.md",
+    "control": "difftest/archive/tar/stat-unix-init/review/main.go"
+  },
+  "readGNUSparseMap0x1": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/GNUSparseMap0x1.lean",
+    "model_symbol": "GoLean.Archive.Tar.readGNUSparseMap0x1",
+    "claim": "Checks the native entry count and token count, parses signed offset and length pairs in order, and returns ErrHeader on malformed numbers or inconsistent counts.",
+    "limits": "Tests short maps and boundary counts. The million-entry limit is modeled but is tested separately by appendSparseEntry evidence. Extent validity and reading archive data are delegated.",
+    "configurations": "88 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), with native-width counts and signed 64-bit entry fields.",
+    "theorems": [
+      "GoLean.Archive.Tar.readGNUSparseMap0x1_missingCount"
+    ],
+    "check": "difftest/archive/tar/gnu-sparse-map-0x1/check.go",
+    "review_sources": [
+      "difftest/archive/tar/gnu-sparse-map-0x1/testdata/gnu_sparse_map_test.go"
+    ]
+  },
+  "readGNUSparseMap1x0": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/GNUSparsePAX.lean",
+    "model_symbol": "GoLean.Archive.Tar.readGNUSparseMap1x0",
+    "claim": "Reads the minimum number of 512-byte blocks, parses newline-delimited signed sparse entries and reports truncation.",
+    "limits": "Compares finite input ending at EOF on a 64-bit host, with ASCII tokens and native-count bounds. The one-megabyte cap is modeled but not exercised at the boundary.",
+    "configurations": "14 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), comparing map results, byte offsets and mutated header fields.",
+    "theorems": [
+      "GoLean.Archive.Tar.readGNUSparseMap1x0_empty"
+    ],
+    "check": "difftest/archive/tar/gnu-sparse-pax/check.go",
+    "review_sources": [
+      "difftest/archive/tar/gnu-sparse-pax/testdata/gnu_sparse_pax_test.go"
+    ]
+  },
+  "Reader.readGNUSparsePAXHeaders": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/GNUSparsePAX.lean",
+    "model_symbol": "GoLean.Archive.Tar.readGNUSparsePAXHeaders",
+    "claim": "Selects the map version, applies format, name and size changes in order, and dispatches to the corresponding sparse-map reader.",
+    "limits": "Compares finite input ending at EOF on a 64-bit host, with ASCII tokens and native-count bounds. The one-megabyte cap is modeled but not exercised at the boundary.",
+    "configurations": "14 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), comparing map results, byte offsets and mutated header fields.",
+    "theorems": [
+      "GoLean.Archive.Tar.readGNUSparsePAXHeaders_unknown"
+    ],
+    "check": "difftest/archive/tar/gnu-sparse-pax/check.go",
+    "review_sources": [
+      "difftest/archive/tar/gnu-sparse-pax/testdata/gnu_sparse_pax_test.go"
+    ]
+  },
+  "Reader.readOldGNUSparseMap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseDispatch.lean",
+    "model_symbol": "GoLean.Archive.Tar.readOldGNUSparseMap",
+    "claim": "Checks GNU format, updates the header size, parses inline and extended extent slots, and detects invalid numeric fields and truncated extensions.",
+    "limits": "The Lean dispatch helper takes the selected map result; the driver composes it with the old GNU and PAX models. Tests cover small signed metadata, one extension block and finite sources. Multi-extension chains and the metadata size cap are outside the tested domain.",
+    "configurations": "18 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), including rejected extents, empty maps and sparse hole installation.",
+    "theorems": [
+      "GoLean.Archive.Tar.readOldGNUSparseMap_nonGNU"
+    ],
+    "check": "difftest/archive/tar/sparse-dispatch/check.go",
+    "review_sources": [
+      "difftest/archive/tar/sparse-dispatch/testdata/sparse_dispatch_test.go"
+    ]
+  },
+  "Reader.handleSparseFile": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Archive/Tar/SparseDispatch.lean",
+    "model_symbol": "GoLean.Archive.Tar.handleSparseFile",
+    "claim": "Validates sparse map results, rejects maps on header-only entries, and installs the complementary hole list on a sparse reader.",
+    "limits": "The Lean dispatch helper takes the selected map result; the driver composes it with the old GNU and PAX models. Tests cover small signed metadata, one extension block and finite sources. Multi-extension chains and the metadata size cap are outside the tested domain.",
+    "configurations": "18 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), including rejected extents, empty maps and sparse hole installation.",
+    "theorems": [
+      "GoLean.Archive.Tar.handleSparseFile_missing"
+    ],
+    "check": "difftest/archive/tar/sparse-dispatch/check.go",
+    "review_sources": [
+      "difftest/archive/tar/sparse-dispatch/testdata/sparse_dispatch_test.go"
+    ]
+  }
+}

@@ -1,0 +1,810 @@
+{
+  "Emitter.Gomaxprocs": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/EmitterState.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 641 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/emitter-state/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/emitter-state/testdata/emitter_state_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.gomaxprocs",
+    "claim": "Retains the maximum of the stored and observed uint64 GOMAXPROCS values.",
+    "limits": "Models the stored maximum field on a non-nil emitter.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.gomaxprocs_max"
+    ]
+  },
+  "Emitter.Err": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/EmitterState.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 641 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/emitter-state/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/emitter-state/testdata/emitter_state_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.emitterErr",
+    "claim": "Returns nil exactly when the four tracked counts are nonnegative, otherwise reports all four signed values in the diagnostic.",
+    "limits": "Models error text as an optional string. Nil receivers are outside scope.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.emitterErr_none"
+    ]
+  },
+  "Emitter.tsWithinRange": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/EmitterState.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 641 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/emitter-state/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/emitter-state/testdata/emitter_state_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.tsWithinRange",
+    "claim": "Reports whether a signed duration is inside the inclusive start and end bounds, including an empty inverted interval.",
+    "limits": "Lean compares integer durations. The Go comparison uses the full signed 64-bit duration representation.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.tsWithinRange_spec"
+    ]
+  },
+  "Emitter.SetResourceType": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/Registrations.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 32 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/registrations/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/registrations/testdata/registrations_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.setResourceType",
+    "claim": "Replaces the stored resource type with the exact supplied string.",
+    "limits": "Models a non-nil emitter and arbitrary string bytes.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.setResourceType_replaces"
+    ]
+  },
+  "Emitter.SetResourceFilter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/Registrations.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 32 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/registrations/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/registrations/testdata/registrations_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.setResourceFilter",
+    "claim": "Replaces or clears the stored filter without invoking it. The next resource registration uses the replacement.",
+    "limits": "Models filter results and callback panic categories. The Go comparison observes callback identity through distinct behavior and verifies call count and argument.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.setResourceFilter_replaces"
+    ]
+  },
+  "Emitter.Resource": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/Registrations.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 32 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/registrations/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/registrations/testdata/registrations_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.registerResource",
+    "claim": "Consults the optional filter once, skips denied registrations, and inserts or replaces the accepted resource. Callback panics precede any map update, and accepted registrations panic if the map is nil.",
+    "limits": "Models direct effects on the resource map. Go exercises accepting, denying and panicking callbacks without reentrant emitter mutations.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.registerResource_rejected"
+    ]
+  },
+  "Emitter.Task": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/Registrations.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 32 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/registrations/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/registrations/testdata/registrations_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.registerTask",
+    "claim": "Inserts or replaces the task name and signed sort index at the supplied ID, or panics if the task map is nil.",
+    "limits": "Models direct map updates and panic presence. Exact nil-map panic text is outside scope.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.registerTask_stored"
+    ]
+  },
+  "NewEmitter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/ConsumerForwarding.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 48 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/consumer-forwarding/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/consumer-forwarding/testdata/forwarding_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.newEmitter",
+    "claim": "Reports nanoseconds to the consumer before returning an emitter with the supplied range, retained consumer, and initialized empty maps. A callback panic aborts construction.",
+    "limits": "Models panics by presence and the consumer by identity token. Go checks the exact panic value, unit, interval, retained callback identity, and map initialization.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.newEmitter_spec"
+    ]
+  },
+  "Emitter.Event": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/ConsumerForwarding.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 48 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/consumer-forwarding/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/consumer-forwarding/testdata/forwarding_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.event",
+    "claim": "Calls the consumer once with the same event pointer and required=true, propagating callback panics.",
+    "limits": "Models nil and non-nil event identities as optional tokens and panics by presence. Go checks identity, callback mutation, and exact panic value.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.event_required"
+    ]
+  },
+  "Emitter.OptionalEvent": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/ConsumerForwarding.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 48 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/consumer-forwarding/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/consumer-forwarding/testdata/forwarding_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.optionalEvent",
+    "claim": "Calls the consumer once with the same event pointer and required=false, propagating callback panics.",
+    "limits": "Models nil and non-nil event identities as optional tokens and panics by presence. Go checks identity, callback mutation, and exact panic value.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.optionalEvent_optional"
+    ]
+  },
+  "Emitter.Focus": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/ConsumerForwarding.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 48 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/consumer-forwarding/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/consumer-forwarding/testdata/forwarding_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.focus",
+    "claim": "Replaces the stored focus resource with the supplied uint64 ID.",
+    "limits": "Models the focus field on a non-nil emitter.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.focus_replaces"
+    ]
+  },
+  "viewerTime": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/Arrows.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 48 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/arrows/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/arrows/testdata/arrows_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.viewerTime",
+    "claim": "Converts signed nanoseconds to microseconds by a binary64 conversion followed by division by 1000.",
+    "limits": "Go and Lean are compared bit-for-bit on signed 64-bit duration profiles; the theorem states the operations rather than proving IEEE rounding.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.viewerTime_units"
+    ]
+  },
+  "Emitter.arrow": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/Arrows.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 48 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/arrows/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/arrows/testdata/arrows_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.emitArrow",
+    "claim": "Emits a start and end event with one shared incremented sequence ID and specified section only when both endpoint times are in range.",
+    "limits": "Models event fields and sequence arithmetic for successful callbacks. Go checks optional event flags and distinct event pointers.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.emitArrow_outside"
+    ]
+  },
+  "Emitter.Arrow": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/Arrows.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 48 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/arrows/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/arrows/testdata/arrows_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.arrow",
+    "claim": "Checks the optional resource filter in source-then-target order with short-circuiting, then emits an in-range arrow in the processor section.",
+    "limits": "Models total Boolean resource filters and successful consumer callbacks. Filter and consumer panics are outside scope.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.arrow_shortCircuit"
+    ]
+  },
+  "Emitter.TaskArrow": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/Arrows.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 48 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/arrows/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/arrows/testdata/arrows_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.taskArrow",
+    "claim": "Emits an in-range arrow in the task section without consulting the resource filter.",
+    "limits": "Models event fields and sequence arithmetic for successful callbacks.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.taskArrow_section"
+    ]
+  },
+  "pickTaskColor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/Slices.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 207 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/slices/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/slices/testdata/slices_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.pickTaskColor",
+    "claim": "Selects the string at the task ID modulo the 23-entry color palette.",
+    "limits": "Uses the pinned immutable palette. Tests every palette entry, repeated indices and sampled uint64 IDs.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.pickTaskColor_spec"
+    ]
+  },
+  "Emitter.slice": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/Slices.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 207 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/slices/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/slices/testdata/slices_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.emitSlice",
+    "claim": "Emits an optional complete event when either endpoint is within the inclusive interval, with the supplied section and color.",
+    "limits": "Models native signed timestamp addition and compares float bits. Consumer panics are outside scope.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.emitSlice_outside"
+    ]
+  },
+  "Emitter.Slice": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/Slices.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 207 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/slices/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/slices/testdata/slices_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.slice",
+    "claim": "Calls the optional resource filter before range selection and emits an accepted slice in the processor section.",
+    "limits": "Models total Boolean filters and successful callbacks. Reentrant mutations and callback panics are outside scope.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.slice_denied"
+    ]
+  },
+  "Emitter.TaskSlice": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/Slices.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 207 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/slices/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/slices/testdata/slices_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.taskSlice",
+    "claim": "Emits a task-section slice with the resource-derived task color without consulting the resource filter.",
+    "limits": "Models successful consumer callbacks and the pinned task color palette.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.taskSlice_section"
+    ]
+  },
+  "Emitter.AsyncSlice": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/Slices.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 207 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/slices/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/slices/testdata/slices_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.asyncSlice",
+    "claim": "Checks range before the optional filter, then emits begin and end events sharing the incremented async sequence and optional task color.",
+    "limits": "Models total filters and successful callbacks and preserves signed timestamp and unsigned sequence wraparound.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.asyncSlice_outside"
+    ]
+  },
+  "Emitter.Instant": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/Slices.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 207 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/slices/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/slices/testdata/slices_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.instant",
+    "claim": "Checks the timestamp before the optional filter, then emits one optional thread-scope instant event.",
+    "limits": "Models total filters and successful callbacks. Go checks the exact event fields and argument identity.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.instant_outside"
+    ]
+  },
+  "Emitter.emitHeapCounters": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/HeapCounters.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 120 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/heap-counters/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/heap-counters/testdata/heap_counters_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.emitHeapCounters",
+    "claim": "Skips unchanged snapshots, emits a heap event for a changed in-range snapshot with remaining bytes clamped at zero, and advances the previous snapshot unless the consumer panics.",
+    "limits": "Models event contents, signed times and panic presence. Go checks optional event flags, original panic value, and snapshot order. Reentrant callback changes are outside scope.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.emitHeapCounters_unchanged"
+    ]
+  },
+  "Emitter.HeapAlloc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/HeapCounters.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 120 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/heap-counters/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/heap-counters/testdata/heap_counters_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.heapAlloc",
+    "claim": "Updates allocated bytes before invoking the heap counter emission path.",
+    "limits": "Models event contents, signed times and panic presence. Go checks optional event flags, original panic value, and snapshot order. Reentrant callback changes are outside scope.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.heapAlloc_sets"
+    ]
+  },
+  "Emitter.HeapGoal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/HeapCounters.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 120 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/heap-counters/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/heap-counters/testdata/heap_counters_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.heapGoal",
+    "claim": "Updates the goal and invokes heap counter emission, replacing any goal strictly above 1 PiB with zero.",
+    "limits": "Models event contents, signed times and panic presence. Go checks optional event flags, original panic value, and snapshot order. Reentrant callback changes are outside scope.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.heapGoal_cutoff"
+    ]
+  },
+  "Emitter.GoroutineTransition": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/SchedulerCounters.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 98 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/scheduler-counters/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/scheduler-counters/testdata/scheduler_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.goroutineTransition",
+    "claim": "Decrements the source counter and increments the target, comparing all counters to the previous snapshot before optional emission and snapshot update. An invalid target panics after the source decrement.",
+    "limits": "Models signed 64-bit counter wraparound, bounds panics and consumer panic presence. Go checks the exact consumer panic value and snapshot ordering; reentrant callback mutations are outside scope.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.goroutineTransition_invalidSource"
+    ]
+  },
+  "Emitter.IncThreadStateCount": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/SchedulerCounters.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 98 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/scheduler-counters/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/scheduler-counters/testdata/scheduler_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.incThreadStateCount",
+    "claim": "Adds the delta to the selected thread counter, suppresses unchanged or out-of-range events, and updates the previous snapshot unless the consumer panics.",
+    "limits": "Models signed 64-bit counter wraparound, bounds panics and consumer panic presence. Go checks the original consumer panic value, event fields and snapshot ordering.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.incThreadStateCount_invalid"
+    ]
+  },
+  "Emitter.Stack": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/StackFrames.lean",
+    "configurations": "Pinned Go in-package overlay against a parent-and-PC interning contract and compiled Lean on three fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/stack-frames/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/stack-frames/testdata/stack_frames_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.stack",
+    "claim": "Interns the stack in the root frame tree and returns its leaf frame ID.",
+    "limits": "Models an initialized tree with root ID zero, a nonoverflowing frame sequence, and successful callbacks.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.stack_root"
+    ]
+  },
+  "Emitter.buildBranch": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/StackFrames.lean",
+    "configurations": "Pinned Go in-package overlay against a parent-and-PC interning contract and compiled Lean on three fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/stack-frames/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/stack-frames/testdata/stack_frames_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.buildBranch",
+    "claim": "Traverses stack frames from root to leaf, reuses child IDs by parent and PC, and emits newly allocated frame records in order.",
+    "limits": "Models the prefix tree as parent-and-PC edges, using a nonoverflowing sequence and initialized children maps. Go checks frame callbacks and reuse across three insertions.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.buildBranch_empty"
+    ]
+  },
+  "WalkStackFrames": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/StackFrames.lean",
+    "configurations": "Pinned Go in-package overlay against a parent-and-PC interning contract and compiled Lean on three fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/stack-frames/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/stack-frames/testdata/stack_frames_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.walkStackFrames",
+    "claim": "Calls back on the starting frame and its ancestors in order, stopping at zero or the first missing key.",
+    "limits": "Models acyclic chains using fuel greater than the number of frame records. The Go comparison uses emitted frame chains, zero, and a negative ID with a missing parent.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.walkStackFrames_missing"
+    ]
+  },
+  "Emitter.threadMeta": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/Metadata.lean",
+    "configurations": "Pinned Go in-package overlay against a metadata transcript and compiled Lean on 160 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/metadata/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/metadata/testdata/metadata_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.threadMeta",
+    "claim": "Emits a required thread name event followed by its required sort-index event with the supplied process and thread IDs.",
+    "limits": "Models metadata fields and tests successful callbacks for direct calls.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.threadMeta_pair"
+    ]
+  },
+  "Emitter.processMeta": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/Metadata.lean",
+    "configurations": "Pinned Go in-package overlay against a metadata transcript and compiled Lean on 160 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/metadata/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/metadata/testdata/metadata_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.processMeta",
+    "claim": "Emits a required process name event followed by its required sort-index event without a thread ID.",
+    "limits": "Models metadata fields and tests successful callbacks for direct calls.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.processMeta_pair"
+    ]
+  },
+  "Emitter.Flush": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/Metadata.lean",
+    "configurations": "Pinned Go in-package overlay against a metadata transcript and compiled Lean on 160 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/metadata/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/metadata/testdata/metadata_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.emitterFlush",
+    "claim": "Emits metadata for statistics, optional tasks, the resource type, built-in resources, and recorded resources, then flushes the consumer unless a metadata callback panics.",
+    "limits": "Task and resource order are supplied as lists. Go profiles have at most one entry per map and check callback order, focus priority and exact panic identity.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.emitterFlush_withoutCustom"
+    ]
+  },
+  "countingWriter.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/EncodedSizes.lean",
+    "configurations": "Pinned Go in-package overlay against a native integer and string-length contract and compiled Lean on 392 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/encoded-sizes/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/encoded-sizes/testdata/encoded_sizes_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.countingWriterWrite",
+    "claim": "Adds the payload length to the counter with native signed int wraparound, returns the full length and a nil error, and preserves input bytes.",
+    "limits": "Models byte count only; Go checks the exact nil error and contents on the native int width.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.countingWriterWrite_reportsLength"
+    ]
+  },
+  "stackFrameEncodedSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/EncodedSizes.lean",
+    "configurations": "Pinned Go in-package overlay against a native integer and string-length contract and compiled Lean on 392 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/encoded-sizes/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/encoded-sizes/testdata/encoded_sizes_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.stackFrameEncodedSize",
+    "claim": "Estimates one stack frame entry using raw name bytes, positive decimal digit counts, and fixed punctuation including a trailing comma.",
+    "limits": "Matches the estimator, which does not encode JSON escapes. Go tests raw names with arbitrary bytes, zero IDs and nonpositive parents as well as ordinary positive IDs.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.stackFrameEncodedSize_nonPositiveParent"
+    ]
+  },
+  "Range.URL": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/ViewOptions.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 126 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/view-options/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/view-options/testdata/view_options_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.rangeUrl",
+    "claim": "Builds the trace URL from the supplied view bytes and signed decimal start and end indices.",
+    "limits": "Models URL text construction only. Go compares exact bytes, including arbitrary view strings.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.rangeUrl_rawView"
+    ]
+  },
+  "View.URL": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/ViewOptions.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 126 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/view-options/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/view-options/testdata/view_options_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.viewUrl",
+    "claim": "Returns the unsplit URL on a negative index, delegates to the selected range otherwise, and panics on an out-of-bounds nonnegative index.",
+    "limits": "Lean represents a bounds panic as absence. Go checks the panic category and tests a two-range view.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.viewUrl_negative"
+    ]
+  },
+  "requestUtilFlags": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/ViewOptions.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 126 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/view-options/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/view-options/testdata/view_options_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.requestUtilFlags",
+    "claim": "Splits the selected flags value on the pipe byte and ORs the exact recognized names, ignoring unknown and empty tokens.",
+    "limits": "Lean takes the selected FormValue as input. Go checks GET, URL-encoded POST precedence, pre-parsed forms, and one missing-value case.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.requestUtilFlags_empty"
+    ]
+  },
+  "TimeHistogram.Add": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/HistogramBuckets.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 216 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/histogram-buckets/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/histogram-buckets/testdata/histogram_test.go",
+      "difftest/math/exp/testdata/profile_amd64_test.go",
+      "difftest/math/exp/testdata/observe_profile_amd64_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.histogramAdd",
+    "claim": "Selects a logarithmic bucket for positive durations and bucket zero otherwise, increments its count, and updates the extrema using the zero-maximum rule.",
+    "limits": "Reuses the architecture-specific Go Log model and takes the pinned divisor as a binary64 input. Models logical bucket counts, excluding surplus capacity and counter overflow. Go checks two-add sequences from zero state.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.histogramAdd_count",
+      "GoLean.Internal.Trace.Traceviewer.histogramAdd_nonpositiveBucket"
+    ]
+  },
+  "TimeHistogram.BucketMin": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/HistogramBuckets.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 216 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/traceviewer/histogram-buckets/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/histogram-buckets/testdata/histogram_test.go",
+      "difftest/math/exp/testdata/profile_amd64_test.go",
+      "difftest/math/exp/testdata/observe_profile_amd64_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.bucketMin",
+    "claim": "Converts the exponential boundary for the bucket to a duration with truncation.",
+    "limits": "Reuses the architecture-specific Go Exp model and takes the pinned divisor as a binary64 input. Tests buckets from -16 to 90 with representable durations.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.bucketMin_operations"
+    ]
+  },
+  "TimeHistogram.ToHTML": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/HistogramHTML.lean",
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.histogramToHTML",
+    "claim": "Renders the designated bucket range with duration ticks, links for populated buckets, proportional bars, counts, and a final tick. Nil or zero-count histograms render empty output.",
+    "limits": "Models valid histogram indexes, nonnegative counts, positive peak count for nonempty input, and successful URL callbacks. Takes BucketMin outputs as inputs. Go checks the exact HTML digest and URL callback arguments and order.",
+    "configurations": "Pinned Go in-package overlay against a rendered HTML contract and compiled Lean on five fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.histogramToHTML_nil",
+      "GoLean.Internal.Trace.Traceviewer.histogramToHTML_zero"
+    ],
+    "check": "difftest/internal/trace/traceviewer/histogram-html/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/histogram-html/testdata/histogram_html_test.go"
+    ]
+  },
+  "SplittingTraceConsumer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/Splitting.lean",
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.splittingTraceConsumer",
+    "claim": "Accumulates mandatory, event and deduplicated frame bytes, cuts a range when the size reaches the limit, and emits the pinned tail range when present.",
+    "limits": "Lean takes encoded byte sizes, resolved frame links and converted times as inputs. Go checks the actual consumer with a single flush, bounded integer microsecond times, and a two-frame chain. The integrated replay preserves the separate adjacent-range overlap finding.",
+    "configurations": "Pinned Go in-package overlay against a trace size and range contract and compiled Lean on 42 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.splittingTraceConsumer_empty"
+    ],
+    "check": "difftest/internal/trace/traceviewer/splitting/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/splitting/testdata/splitting_test.go"
+    ]
+  },
+  "ViewerDataTraceConsumer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/ViewerData.lean",
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.viewerDataTraceConsumer",
+    "claim": "Streams required events and optional events whose stream indices fall in the inclusive interval, includes each referenced parent frame, and writes the pinned JSON framing on flush.",
+    "limits": "Takes encoded JSON text as input and models successful destination writes and finite frame chains. Tests a single flush, optional unit and an acyclic frame table, including malformed framing when no event was selected.",
+    "configurations": "Pinned Go in-package overlay against a JSON byte contract and compiled Lean on 36 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.viewerDataTraceConsumer_noEvents"
+    ],
+    "check": "difftest/internal/trace/traceviewer/viewer-data/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/viewer-data/testdata/viewer_data_test.go"
+    ]
+  },
+  "BuildProfile": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/BuildProfile.lean",
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.buildProfile",
+    "claim": "Builds ordered profile samples, interning locations by PC and functions by the concatenated file and function name key. Preserves native int64 conversions of counts and source line numbers.",
+    "limits": "Models profile structure and IDs, excluding serialization and resource exhaustion. Go checks pointer identity and preserves the separately documented ambiguous-function-key witness.",
+    "configurations": "Pinned Go in-package overlay against a profile assembly contract and compiled Lean on four fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.buildProfile_empty",
+      "GoLean.Internal.Trace.Traceviewer.buildProfile_emptyStack"
+    ],
+    "check": "difftest/internal/trace/traceviewer/build-profile/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/build-profile/testdata/build_profile_test.go"
+    ]
+  },
+  "mmu.get": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/MMUCache.lean",
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.mmuGet",
+    "claim": "Initializes cache entries once per flags value, reuses successful results and errors, and leaves zero cached fields after an initializer panic.",
+    "limits": "Lean models serial observations and represents util, curves and errors by identity tokens. Go checks actual pointer and error identity and one concurrent cache fill; arbitrary interleavings and reentrant initialization are outside scope.",
+    "configurations": "Pinned Go in-package overlay against a cache contract and compiled Lean on nine fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0), plus an eight-caller Go concurrency check.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.mmuGet_cached",
+      "GoLean.Internal.Trace.Traceviewer.mmuGet_retryAfterPanic"
+    ],
+    "check": "difftest/internal/trace/traceviewer/mmu-cache/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/mmu-cache/testdata/mmu_cache_test.go"
+    ]
+  },
+  "mmu.newLinkedUtilWindow": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/LinkedWindow.lean",
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.newLinkedUtilWindow",
+    "claim": "Preserves the utilization window and links to the first trace range whose end time strictly exceeds the window start, falling back to the last range or zero range. Appends floating-point millisecond bounds to the URL.",
+    "limits": "Models native signed 64-bit time addition and reuses FormatFloat for decimal output. Utilization is carried as uninterpreted binary64 bits.",
+    "configurations": "Pinned Go in-package overlay against a range-selection and formatting contract and compiled Lean on 70 fixed and 60,000 randomized profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.newLinkedUtilWindow_retains",
+      "GoLean.Internal.Trace.Traceviewer.newLinkedUtilWindow_noRanges"
+    ],
+    "check": "difftest/internal/trace/traceviewer/linked-window/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/linked-window/testdata/linked_window_test.go"
+    ]
+  },
+  "StaticHandler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/Static.lean",
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.staticHandler",
+    "claim": "Selects the corresponding embedded trace-viewer asset or a missing-file response for canonical file paths, with no request headers on GET and HEAD.",
+    "limits": "Excludes directories, path normalization, redirects, conditional and range requests, and response headers.",
+    "configurations": "262 fixed canonical paths exercised with GET and HEAD against pinned Go, with successful GET bodies compared byte-for-byte to the selected embedded asset.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.staticHandler_assets"
+    ],
+    "check": "difftest/internal/trace/traceviewer/static/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/static/testdata/static_test.go"
+    ]
+  },
+  "goCmd": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/GoCmd.lean",
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.goCmd",
+    "claim": "Constructs the Go binary path for a normalized absolute GOROOT, including the Windows executable suffix, and returns it on successful stat or falls back to go on stat error.",
+    "limits": "Filesystem behavior is represented by the stat outcome. Path cleaning outside the normalized absolute root domain and non-native filesystem behavior are excluded.",
+    "configurations": "16 fixed Lean cases exercising Unix and Windows spellings, and 4 native overlay filesystem cases covering missing paths, a blocked lookup, a directory and an ordinary file.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.goCmd_fallback"
+    ],
+    "check": "difftest/internal/trace/traceviewer/go-cmd/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/go-cmd/testdata/go_cmd_test.go"
+    ]
+  },
+  "MMUHandlerFunc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/MMUHandler.lean",
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.mmuHandler",
+    "claim": "Dispatches exactly plot and details mode values to their respective handlers and serves the MMU page for every other mode.",
+    "limits": "Lean takes the parsed mode; HTTP form parsing, cache, callback and delegated response construction are checked through selected Go requests only.",
+    "configurations": "Eight fixed Lean cases cover the three mode equivalence classes. Ten native requests cover default-page bytes, JSON plot shape, details error, duplicate query values, POST form precedence and callback cache isolation.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.mmuHandler_page"
+    ],
+    "check": "difftest/internal/trace/traceviewer/mmu-handler/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/mmu-handler/testdata/mmu_handler_test.go"
+    ]
+  },
+  "MainHandler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/MainHandler.lean",
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.mainHandler",
+    "claim": "Renders timeline links in view and range order, with a split-trace note exactly when the first view has ranges, for builtin proc and thread views.",
+    "limits": "Compares only the dynamic timeline section. Static page markup and general html/template execution are delegated; initial writer failure is checked on Go only.",
+    "configurations": "Two fixed and 60,000 randomized view lists from PCG seed pairs (17,0), (103,0), (2027,0), plus one native initial-write failure case.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.mainHandler_empty",
+      "GoLean.Internal.Trace.Traceviewer.mainHandler_noSplitNote"
+    ],
+    "check": "difftest/internal/trace/traceviewer/main-handler/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/main-handler/testdata/main_handler_test.go"
+    ]
+  },
+  "TraceHandler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/TraceHandler.lean",
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.traceHandler",
+    "claim": "On successful form parsing, replaces the template parameters with the encoded form. On parse error, returns HTTP 500 and the error followed by a newline for a fresh response.",
+    "limits": "Lean takes the parsed form or error; HTTP parsing and response headers are delegated. The Go check compares the entire pinned page; Lean uses its parameterized URL fragment.",
+    "configurations": "Four fixed and 60,000 randomized requests from PCG seed pairs (17,0), (103,0), (2027,0), including malformed escapes, duplicate form/query keys, empty form and arbitrary value bytes.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.traceHandler_parseError",
+      "GoLean.Internal.Trace.Traceviewer.traceHandler_emptyForm"
+    ],
+    "check": "difftest/internal/trace/traceviewer/trace-handler/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/trace-handler/testdata/trace_handler_test.go"
+    ]
+  },
+  "mmu.HandleDetails": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/MMUDetails.lean",
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.mmuHandleDetails",
+    "claim": "Checks curve lookup before parsing window as uint64, converts to signed duration, requests up to ten examples, and links results, using JSON null when there are no examples.",
+    "limits": "Lean accepts the curve operation rather than reproducing the MMU algorithm. HTTP parsing, JSON serialization, writer failures and logging are outside the model. The Go comparison uses one constant-utilization curve and an error callback.",
+    "configurations": "Twenty fixed and 60,000 randomized requests from PCG seed pairs (17,0), (103,0), (2027,0), exercising lookup failure, parse failure, signed duration wrap, null and one linked window.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.mmuHandleDetails_lookupError",
+      "GoLean.Internal.Trace.Traceviewer.mmuHandleDetails_missingWindow"
+    ],
+    "check": "difftest/internal/trace/traceviewer/mmu-details/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/mmu-details/testdata/mmu_details_test.go"
+    ]
+  },
+  "mmu.HandlePlot": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/MMUPlot.lean",
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.mmuHandlePlot",
+    "claim": "Selects MMU or distribution sampling by the exact mut flag, chooses and caps duration bounds, and produces 100 log-spaced plot samples after a successful lookup.",
+    "limits": "Curve evaluation is supplied. Native comparisons cover nonempty constant-utilization traces with positive spans, metadata and row widths, and fixed-case duration coordinates with one nanosecond tolerance between math libraries. Curve ordinates, general series, JSON write errors and logging are outside the comparison.",
+    "configurations": "21 fixed and 60,000 randomized requests from PCG seed pairs (17,0), (103,0), (2027,0), covering lookup failure, both plot modes and the duration cap.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.mmuHandlePlot_lookupError",
+      "GoLean.Internal.Trace.Traceviewer.mmuHandlePlot_sampleCount"
+    ],
+    "check": "difftest/internal/trace/traceviewer/mmu-plot/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/mmu-plot/testdata/mmu_plot_test.go"
+    ]
+  },
+  "SVGProfileHandlerFunc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Traceviewer/SVGProfileHandler.lean",
+    "model_symbol": "GoLean.Internal.Trace.Traceviewer.svgProfileHandler",
+    "claim": "Selects raw output for a nonempty raw value and SVG otherwise, checking stage failures in order and setting the corresponding response status, content type and raw error header.",
+    "limits": "Lean abstracts filesystem, serialization, renderer and HTTP serving. Status assumes an uncommitted response. Native checks use a synthetic renderer and cover reachable controlled branches; SVG write, flush and close failures are modeled but not induced.",
+    "configurations": "All 128 abstract mode/effect combinations and seven fixed native HTTP cases including profile parsing and temporary directory cleanup. The synthetic renderer validates the command and input profile and returns either a known SVG or an error.",
+    "theorems": [
+      "GoLean.Internal.Trace.Traceviewer.svgProfileHandler_rawBypassesTemp"
+    ],
+    "check": "difftest/internal/trace/traceviewer/svg-profile-handler/check.go",
+    "review_sources": [
+      "difftest/internal/trace/traceviewer/svg-profile-handler/testdata/svg_profile_handler_test.go"
+    ]
+  }
+}

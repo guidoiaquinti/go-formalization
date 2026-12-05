@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `0173d0f95af9681458f8e0767b486c3db79495f138d073806c05acb34869bc9e`
+## Pinned replay
+
+The full `strings` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Strings/IsSeparator.lean) · [Comparison](../../../difftest/strings/is-separator/check.go)
+
+Evidence SHA-256: `f8676cefed9ddcc002b43735e853f7c43737937e2473a36148dbb94995b46404`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `8de8c48665ecd062980d55c64aec467475e9e54d3cd0dd9522ba4fb0f0aa572b`.
 

@@ -1,0 +1,176 @@
+{
+  "IsScanValue": {
+    "check": "difftest/database/sql/driver/isvalue/check.go",
+    "claim": "Applies the same dynamic type predicate as IsValue.",
+    "configurations": "Pinned Go on darwin/arm64; exhaustive model categories with native representatives, no seeds.",
+    "go_version": "1.27.0",
+    "limits": "Models the finite dynamic type partition. Reflection and method-set construction are supplied by fixture values; payloads are immaterial.",
+    "model": "lean/GoLean/Database/Sql/DriverValue.lean",
+    "model_symbol": "GoLean.Database.Sql.Driver.isScanValue",
+    "theorems": [
+      "GoLean.Database.Sql.Driver.isScanValue_spec"
+    ]
+  },
+  "IsValue": {
+    "check": "difftest/database/sql/driver/isvalue/check.go",
+    "claim": "Accepts exactly the recognized driver value types, nil interfaces and decimal decomposition implementers.",
+    "configurations": "Pinned Go on darwin/arm64; exhaustive model categories with native representatives, no seeds.",
+    "go_version": "1.27.0",
+    "limits": "Models the finite dynamic type partition. Reflection and method-set construction are supplied by fixture values; payloads are immaterial.",
+    "model": "lean/GoLean/Database/Sql/DriverValue.lean",
+    "model_symbol": "GoLean.Database.Sql.Driver.isValue",
+    "theorems": [
+      "GoLean.Database.Sql.Driver.isValue_spec"
+    ]
+  },
+  "NotNull.ConvertValue": {
+    "check": "difftest/database/sql/driver/null/check.go",
+    "claim": "The wrapper rejects a nil interface without delegation and forwards non-nil inputs and results to the converter.",
+    "configurations": "Pinned Go on darwin/arm64; 12 boundary profiles and 60,000 cases using seeds 17, 2718 and 65537, including typed nil pointers and missing delegates.",
+    "go_version": "1.27.0",
+    "limits": "Models nil-interface classification and supplied delegate outcomes. Checks one call for non-nil inputs and exact error forwarding. Arbitrary delegate internals and panic text are outside the claim.",
+    "model": "lean/GoLean/Database/Sql/DriverNull.lean",
+    "model_symbol": "GoLean.Database.Sql.Driver.convertNotNull",
+    "theorems": [
+      "GoLean.Database.Sql.Driver.convertNotNull_nil"
+    ]
+  },
+  "Null.ConvertValue": {
+    "check": "difftest/database/sql/driver/null/check.go",
+    "claim": "The wrapper accepts a nil interface without delegation and forwards non-nil inputs and results to the converter.",
+    "configurations": "Pinned Go on darwin/arm64; 12 boundary profiles and 60,000 cases using seeds 17, 2718 and 65537, including typed nil pointers and missing delegates.",
+    "go_version": "1.27.0",
+    "limits": "Models nil-interface classification and supplied delegate outcomes. Checks one call for non-nil inputs and exact error forwarding. Arbitrary delegate internals and panic text are outside the claim.",
+    "model": "lean/GoLean/Database/Sql/DriverNull.lean",
+    "model_symbol": "GoLean.Database.Sql.Driver.convertNull",
+    "theorems": [
+      "GoLean.Database.Sql.Driver.convertNull_nil"
+    ]
+  },
+  "RowsAffected.LastInsertId": {
+    "check": "difftest/database/sql/driver/results/check.go",
+    "claim": "Returns zero and the unsupported-insert-ID error independent of row count.",
+    "configurations": "Pinned Go on darwin/arm64; seven signed boundaries and 60,000 cases using seeds 17, 2718 and 65537. The noRows receiver has one value, exercised directly via ResultNoRows.",
+    "go_version": "1.27.0",
+    "limits": "Compares signed results and error text. Error identity is outside the claim.",
+    "model": "lean/GoLean/Database/Sql/DriverResults.lean",
+    "model_symbol": "GoLean.Database.Sql.Driver.rowsLastInsertId",
+    "theorems": [
+      "GoLean.Database.Sql.Driver.rowsLastInsertId_constant"
+    ]
+  },
+  "RowsAffected.RowsAffected": {
+    "check": "difftest/database/sql/driver/results/check.go",
+    "claim": "Returns the signed row count and a nil error.",
+    "configurations": "Pinned Go on darwin/arm64; seven signed boundaries and 60,000 cases using seeds 17, 2718 and 65537. The noRows receiver has one value, exercised directly via ResultNoRows.",
+    "go_version": "1.27.0",
+    "limits": "Compares signed results and error text. Error identity is outside the claim.",
+    "model": "lean/GoLean/Database/Sql/DriverResults.lean",
+    "model_symbol": "GoLean.Database.Sql.Driver.rowsAffected",
+    "theorems": [
+      "GoLean.Database.Sql.Driver.rowsAffected_value"
+    ]
+  },
+  "boolType.ConvertValue": {
+    "check": "difftest/database/sql/driver/bool/check.go",
+    "claim": "Returns boolean values, converts signed or unsigned integer zero and one and the ParseBool spellings, and rejects other input.",
+    "configurations": "Pinned Go on darwin/arm64; 78 boundary profiles and 60,000 cases using seeds 17, 2718 and 65537.",
+    "go_version": "1.27.0",
+    "limits": "Models reflected kind classification and returned value or error presence. Conversion error text and identity are outside the claim.",
+    "model": "lean/GoLean/Database/Sql/DriverBool.lean",
+    "model_symbol": "GoLean.Database.Sql.Driver.convertBool",
+    "theorems": [
+      "GoLean.Database.Sql.Driver.convertBool_boolean"
+    ]
+  },
+  "boolType.String": {
+    "check": "difftest/database/sql/driver/bool/check.go",
+    "claim": "Returns Bool for the singleton receiver.",
+    "configurations": "Pinned Go on darwin/arm64; 78 boundary profiles and 60,000 cases using seeds 17, 2718 and 65537.",
+    "go_version": "1.27.0",
+    "limits": "Models reflected kind classification and returned value or error presence. Conversion error text and identity are outside the claim.",
+    "model": "lean/GoLean/Database/Sql/DriverBool.lean",
+    "model_symbol": "GoLean.Database.Sql.Driver.boolString",
+    "theorems": [
+      "GoLean.Database.Sql.Driver.boolString_value"
+    ]
+  },
+  "callValuerValue": {
+    "check": "difftest/database/sql/driver/valuer/check.go",
+    "claim": "Returns nil without invoking a value-method wrapper on a nil pointer, otherwise forwards the Value invocation.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,010 profiles across seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Models pointer nilness and method sets as inputs. Go checks delegated value and error identity, call count, and panic presence. Delegate internals and panic text are outside the claim.",
+    "model": "lean/GoLean/Database/Sql/DriverValuer.lean",
+    "model_symbol": "GoLean.Database.Sql.Driver.callValuerValue",
+    "review_sources": [
+      "difftest/database/sql/driver/valuer/testdata/valuer_test.go"
+    ],
+    "theorems": [
+      "GoLean.Database.Sql.Driver.callValuerValue_nil",
+      "GoLean.Database.Sql.Driver.callValuerValue_pointerMethod"
+    ]
+  },
+  "defaultConverter.ConvertValue": {
+    "check": "difftest/database/sql/driver/default/check.go",
+    "claim": "Preserves accepted values, handles Valuer outcomes, converts UUIDs and reflected scalar kinds, dereferences pointers, and rejects unsupported values and high-bit uint64s.",
+    "configurations": "Pinned Go on darwin/arm64; 105 boundary profiles plus 60,000 cases using seeds 17, 2718 and 65537.",
+    "go_version": "1.27.0",
+    "limits": "Models reflected input classification, delegated Valuer outcomes, float widening and UUID text as inputs. NaNs are normalized, and comparison excludes NaN payloads, slice aliasing and exact error text.",
+    "model": "lean/GoLean/Database/Sql/DriverDefault.lean",
+    "model_symbol": "GoLean.Database.Sql.Driver.defaultConvert",
+    "theorems": [
+      "GoLean.Database.Sql.Driver.defaultConvert_pointer",
+      "GoLean.Database.Sql.Driver.defaultConvert_accepted"
+    ]
+  },
+  "int32Type.ConvertValue": {
+    "check": "difftest/database/sql/driver/int32/check.go",
+    "claim": "Checks int32 bounds for integer kinds, parses string kinds with native int bounds, and rejects other kinds.",
+    "configurations": "Pinned Go on darwin/arm64; 41 boundary profiles and 60,000 cases using seeds 17, 2718 and 65537.",
+    "go_version": "1.27.0",
+    "limits": "Models reflected kind classification and returned int64 or error presence. Conversion error text and identity are outside the claim.",
+    "model": "lean/GoLean/Database/Sql/DriverInt32.lean",
+    "model_symbol": "GoLean.Database.Sql.Driver.convertInt32",
+    "theorems": [
+      "GoLean.Database.Sql.Driver.convertInt32_integer"
+    ]
+  },
+  "noRows.LastInsertId": {
+    "check": "difftest/database/sql/driver/results/check.go",
+    "claim": "Returns zero and the DDL insert-ID error.",
+    "configurations": "Pinned Go on darwin/arm64; seven signed boundaries and 60,000 cases using seeds 17, 2718 and 65537. The noRows receiver has one value, exercised directly via ResultNoRows.",
+    "go_version": "1.27.0",
+    "limits": "Compares signed results and error text. Error identity is outside the claim.",
+    "model": "lean/GoLean/Database/Sql/DriverResults.lean",
+    "model_symbol": "GoLean.Database.Sql.Driver.noRowsLastInsertId",
+    "theorems": [
+      "GoLean.Database.Sql.Driver.noRowsLastInsertId_error"
+    ]
+  },
+  "noRows.RowsAffected": {
+    "check": "difftest/database/sql/driver/results/check.go",
+    "claim": "Returns zero and the DDL row-count error.",
+    "configurations": "Pinned Go on darwin/arm64; seven signed boundaries and 60,000 cases using seeds 17, 2718 and 65537. The noRows receiver has one value, exercised directly via ResultNoRows.",
+    "go_version": "1.27.0",
+    "limits": "Compares signed results and error text. Error identity is outside the claim.",
+    "model": "lean/GoLean/Database/Sql/DriverResults.lean",
+    "model_symbol": "GoLean.Database.Sql.Driver.noRowsAffected",
+    "theorems": [
+      "GoLean.Database.Sql.Driver.noRowsAffected_error"
+    ]
+  },
+  "stringType.ConvertValue": {
+    "check": "difftest/database/sql/driver/string/check.go",
+    "claim": "Preserves string and byte-slice values and returns the formatted representation of other types as a string.",
+    "configurations": "Pinned Go on darwin/arm64; 32 boundary profiles and 60,000 cases using seeds 17, 2718 and 65537.",
+    "go_version": "1.27.0",
+    "limits": "Models delegated formatting as input. Go checks backing storage identity for nonempty byte slices; Lean models slice contents and nilness.",
+    "model": "lean/GoLean/Database/Sql/DriverString.lean",
+    "model_symbol": "GoLean.Database.Sql.Driver.convertString",
+    "theorems": [
+      "GoLean.Database.Sql.Driver.convertString_bytes",
+      "GoLean.Database.Sql.Driver.convertString_formatted"
+    ]
+  }
+}

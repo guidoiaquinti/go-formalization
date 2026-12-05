@@ -2,7 +2,29 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `377f6385e2995d1c8582fa3b587c16b13e4833776d7a49761374c2ec890394e6`
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 19 comparisons and 17 controls passed. RuneStart exhausted all byte inputs. The word check compares both Lean widths and executes the eight-byte Go path on this host.
+
+Evidence SHA-256: `12ca6292754339f5d7251fad256fee0ba102f7c122ea4013eb99645709c6637c`
+
+
+## Current independent replay
+
+Go 1.27.0 on darwin/arm64 agreed on 66,296 boundary inputs and 60,000 samples, using 20,000 samples each from seeds 17, 2718, and 65537. I checked the lead-byte table against the model, including the narrower second-byte ranges for E0, ED, F0, and F4. The empty theorem and the false-result biconditional account for every outcome of the prefix check. All 18 controls passed. Length-only checking failed six fixtures, generic continuation ranges failed four, and ignoring the third byte failed two.
+
+```sh
+GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/unicode/utf8/full-rune
+GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./coverage/packages/unicode/utf8/controls/FullRune
+```
+
+[Comparison](../../../../difftest/unicode/utf8/full-rune/check.go) · [Reviewer control](controls/FullRune/main.go)
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control rejected its altered behavior. The registered model and evidence continue to support the scoped claim.
+
+[Model](../../../../lean/GoLean/Unicode/Utf8/FullRune.lean) · [Comparison](../../../../difftest/unicode/utf8/full-rune/check.go)
 
 ## Independent revalidation, 2026-11-28
 
@@ -302,3 +324,5 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off CGO_ENABLED=0 go run coverage/packages/unicode/u
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `26869079fa6846dce907625d82e9ad6329c7f9f46953d5d39754743e03d694b5`.

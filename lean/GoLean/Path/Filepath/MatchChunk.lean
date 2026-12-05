@@ -72,4 +72,77 @@ theorem matchChunk_questionSeparator :
 theorem matchChunk_classRange :
     matchChunk false [91, 97, 45, 99, 93] [98, 120] = ([120], true, false) := by decide
 
+/-- Successful matching consumes one byte for a literal and one decoded
+rune for a wildcard or character class. The returned width counts bytes. -/
+private def atomWidth (windows : Bool) (atom : Atom) : List Nat → Option Nat
+  | [] => none
+  | byte :: tail =>
+    match atom with
+    | .literal expected => if expected = byte then some 1 else none
+    | .anyRune =>
+      if byte = (if windows then 92 else 47) then none
+      else some (GoLean.Unicode.Utf8.decodeRuneInString (byte :: tail)).2
+    | .characterClass negated intervals =>
+      let (rune, width) := GoLean.Unicode.Utf8.decodeRuneInString (byte :: tail)
+      let inside := intervals.any fun range => decide (range.1 ≤ rune ∧ rune ≤ range.2)
+      if inside != negated then some width else none
+
+private theorem consume_width (windows : Bool) (atom : Atom) (input : List Nat) :
+    consume windows atom input = (atomWidth windows atom input).map (fun width => input.drop width) := by
+  cases input with
+  | nil => cases atom <;> rfl
+  | cons byte tail =>
+    cases atom with
+    | literal expected =>
+      by_cases same : byte = expected
+      · subst expected
+        simp [consume, atomWidth]
+      · have swapped : expected ≠ byte := Ne.symm same
+        simp [consume, atomWidth, same, swapped]
+    | anyRune =>
+      by_cases separator : byte = (if windows then 92 else 47) <;>
+        simp [consume, atomWidth, separator, GoLean.Unicode.Utf8.decodeRuneInString]
+    | characterClass negated intervals =>
+      cases decoded : GoLean.Unicode.Utf8.decodeNonempty byte tail with
+      | mk rune width =>
+        simp only [consume, atomWidth, GoLean.Unicode.Utf8.decodeRuneInString, decoded,
+          Bool.decide_and]
+        cases negated <;> cases (intervals.any fun (lo, hi) => lo ≤ rune && rune ≤ hi) <;> rfl
+
+private def consumedSuffix (windows : Bool) : List Atom → List Nat → Option (List Nat)
+  | [], input => some input
+  | atom :: rest, input => do
+    let width ← atomWidth windows atom input
+    consumedSuffix windows rest (input.drop width)
+
+private theorem consume_all (windows : Bool) (atoms : List Atom) (input : List Nat) :
+    atoms.foldlM (fun rest atom => consume windows atom rest) input =
+      consumedSuffix windows atoms input := by
+  induction atoms generalizing input with
+  | nil => rfl
+  | cons atom rest ih =>
+    rw [List.foldlM_cons, consume_width]
+    cases width : atomWidth windows atom input <;> simp [consumedSuffix, width, ih]
+
+/-- Syntax is determined by the complete chunk even if matching an early
+atom fails. A successful match returns precisely the unconsumed suffix. -/
+theorem matchChunk_spec (windows : Bool) (chunk input : List Nat) :
+    matchChunk windows chunk input =
+      match parseChunk windows (chunk.length + 1) chunk with
+      | none => ([], false, true)
+      | some atoms =>
+        let suffix := consumedSuffix windows atoms input
+        (suffix.getD [], suffix.isSome, false) := by
+  unfold matchChunk
+  cases parsed : parseChunk windows (chunk.length + 1) chunk with
+  | none => rfl
+  | some atoms =>
+    simp only [consume_all]
+    cases consumedSuffix windows atoms input <;> rfl
+
+theorem matchChunk_syntax_independent (windows : Bool) (chunk first second : List Nat) :
+    (matchChunk windows chunk first).2.2 = (matchChunk windows chunk second).2.2 := by
+  simp only [matchChunk_spec]
+  cases parseChunk windows (chunk.length + 1) chunk <;> rfl
+
 end GoLean.Path.Filepath

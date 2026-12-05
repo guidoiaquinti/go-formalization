@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `cd6552f3f3660373b9398f4c0e2bcd991928a11efffad5beaf2dd3ca4a12459a`
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/ReadSlice.lean) · [Comparison](../../../../difftest/index/suffixarray/read-slice/check.go)
+
+Evidence SHA-256: `3926be1c9b3670ec280db9d0c5549b2600ba266db8463e8c7146ea5d65b05579`
 
 The review covers Go 1.27.0 successful reads of complete canonical chunks with room in the destination and entries that fit its signed representation. Go reads a ten-byte signed varint size header, then reads the indicated payload before looping over unsigned varints. The Lean model takes those header and payload slices, preserves the positive width advance, and represents each write by replacing the head of the remaining destination. The loop bound is the payload length because every successful varint consumes at least one byte. In this domain Go's larger scratch slice gives the same varint value and width because valid payloads end in a terminating byte. Reader failures, rejection behavior and mutable storage identity are outside the claim.
 

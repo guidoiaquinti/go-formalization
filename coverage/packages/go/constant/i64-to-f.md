@@ -8,7 +8,13 @@ Pinned Go and Lean matched 140 fixed rows and 60,000 sampled rows at seeds 17, 2
 
 Lean represents exact values, float precision and opaque identity. Native checks actual fresh allocation, rounding mode, zero sign and interface identity. Integer-to-rational conversion uses a nonnil initialized source.
 
-Evidence SHA-256: `39301089bd9ec3c3a1a256eaa4dc031702f57d42c8513eb9e3b11df97aedf5fb`
+## Pinned replay
+
+The full `go/constant` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the recorded carrier, value, and error observations.
+
+[Model](../../../../lean/GoLean/Go/Constant/NumericConversions.lean) · [Comparison](../../../../difftest/go/constant/numeric-conversions/check.go)
+
+Evidence SHA-256: `455ccce3a9e9c9cf4eb6d236485fb8b4c6f9559510c8a60e272d1412b8d23bb1`
 
 I compared the integrated ToInt and URL reference-resolution changes with the scoped evidence. The previously reviewed model, Go comparison and reviewer control are unchanged. The test counts and mutation outcomes recorded in this note still apply.
 

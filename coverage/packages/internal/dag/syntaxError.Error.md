@@ -2,7 +2,35 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `f5807ee68c192d18377b85cd704e7503c99e7383ba9225c56704b333b3049ba2`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=internal/dag` passed 15 differential comparisons and the shared reviewer control on Go 1.27.0, darwin/arm64. The source converts the defined string type directly. The native control distinguishes preserving an invalid UTF-8 byte from replacing it.
+
+Evidence SHA-256: `d07c24afa4536573fb652f302876a967ccd3c7a4ad7d44403cac1dfeb880d17d`
+
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 15 comparisons and the shared control passed. This includes 23,402 exact-cover cases under the recorded topological insertion assumption. The unrestricted reduction gap remains tracked.
+
+Previous evidence digest `2fc5c7cbeeb9c9da9493431d59985f3451ca177937c6f92fe91c5384dea95c96`.
+
+
+## Current independent review
+
+The pinned conversion from the defined string type to string preserves every byte, as the kernel identity theorem states. All single-byte receivers are covered. The independent control distinguishes the original malformed bytes from a normalized replacement.
+
+Go 1.27.0 darwin/arm64 and compiled Lean agreed on 262 boundary cases and 20,000 each from seeds 17, 2718, and 65537. The registered reviewer control passed. Both ran via `make diff TARGET=internal/dag PACKAGE=internal/dag SYMBOL=syntaxError.Error`. [Reviewer control](../../../../difftest/internal/dag/review/main.go)
+
+Previous evidence digest `ddbc7f10bcb5d4286fb1c4e1a43d7d1b6813f2bb7fc0d366de05d28764fd3a27`.
+
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control checked that the receiver bytes are preserved without UTF-8 normalization.
+
+[Model](../../../../lean/GoLean/Internal/Dag/SyntaxErrorMethod.lean) · [Comparison](../../../../difftest/internal/dag/syntaxerror-error/check.go)
+
+Previous evidence digest `15a60efbbb663513ecb3af04b5785f06b55e214f9c78c430a0dcaabd3dcdbddd`.
 
 ## Independent revalidation, 2026-11-28
 

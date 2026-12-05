@@ -2,7 +2,33 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `be9f44e2320884011f8cab98d33c1e935bfe112e88c7a04ea6874694693f7ac1`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=internal/dag` passed 15 differential comparisons and the shared reviewer control on Go 1.27.0, darwin/arm64. The source deletes the selected key, preserving the row itself. The control detects assigning false in place of deletion.
+
+Evidence SHA-256: `5a21d8811b701b67c5990494a7eb6e3b1fdea32cb8f1c4cdca11457691207b68`
+
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 15 comparisons and the shared control passed. This includes 23,402 exact-cover cases under the recorded topological insertion assumption. The unrestricted reduction gap remains tracked.
+
+Previous evidence digest `65cc999496b1f0cf2c2a0461fdd3469a6b3d0bcef6588342bf9da82608ce723e`.
+
+
+## Current independent review
+
+The model distinguishes a nil receiver from missing or nil map rows and filters only the selected destination. The theorem relates both row shape and destination lookups to the original graph. The control rejects replacing deletion with assignment of false, which leaves an explicit key.
+
+Go 1.27.0 on darwin/arm64 agreed with the compiled Lean evidence on 492 deletion states. The native comparison (`go run ./difftest/internal/dag/graph-deledge`) and the independent control (`go run ./difftest/internal/dag/review`) both passed. [Model](../../../../lean/GoLean/Internal/Dag/DelEdge.lean) · [Comparison](../../../../difftest/internal/dag/graph-deledge/check.go) · [Reviewer control](../../../../difftest/internal/dag/review/main.go)
+
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control distinguished a deleted key from a key retaining a false value.
+
+[Model](../../../../lean/GoLean/Internal/Dag/DelEdge.lean) · [Comparison](../../../../difftest/internal/dag/graph-deledge/check.go)
+
+Previous evidence digest `a61f3c9e73b7a2ff810a0d5a01165477876a1fd84038544069ae3663c7bf763e`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -318,3 +344,5 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/internal/dag/review
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `c438bc5902502c5c249988c1049be920679d58191ac09cac398b90604c75a6ad`.

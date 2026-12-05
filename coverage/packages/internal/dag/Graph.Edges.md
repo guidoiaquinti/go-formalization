@@ -2,7 +2,33 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `2b6aeb78425234a60df25150c113d51c4698aa50b171dcfe8c3f85e54aebba03`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=internal/dag` passed 15 differential comparisons and the shared reviewer control on Go 1.27.0, darwin/arm64. The source gathers all keys before sorting by rank, including keys with false values. The proof and rank-indexed oracle operate on distinct ranks.
+
+Evidence SHA-256: `bf7f1b7e7cf8050f4ebeb327561eea855379fd2856239ff7a1d886b69c1929a5`
+
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 15 comparisons and the shared control passed. This includes 23,402 exact-cover cases under the recorded topological insertion assumption. The unrestricted reduction gap remains tracked.
+
+Previous evidence digest `0422ff9e7ee150d3237443eba7600d33e72ad5ba1e0d01aaab97a54680bbcd4f`.
+
+
+## Current independent review
+
+The source ranges over destination keys regardless of their values. The theorem fixes nil-receiver panic and the returned permutation sorted by distinct rank. The control demands the order z, a where z is a false-valued key with the smaller rank.
+
+Go 1.27.0 on darwin/arm64 agreed with the compiled Lean evidence on 171 boundaries and 60,000 samples. The sampled cases used seeds 17, 2718, and 65537. The native comparison (`go run ./difftest/internal/dag/graph-edges`) and the independent control (`go run ./difftest/internal/dag/review`) both passed. [Model](../../../../lean/GoLean/Internal/Dag/Edges.lean) · [Comparison](../../../../difftest/internal/dag/graph-edges/check.go) · [Reviewer control](../../../../difftest/internal/dag/review/main.go)
+
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control checked rank order and inclusion of keys with false values.
+
+[Model](../../../../lean/GoLean/Internal/Dag/Edges.lean) · [Comparison](../../../../difftest/internal/dag/graph-edges/check.go)
+
+Previous evidence digest `61718ba8518bd6d1282a1896bde718876010a460a9aeefa383f9370b92089c9b`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -318,3 +344,5 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/internal/dag/review
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `1ffd811d7d1d4c7e10c21040dc69317ba469802cf53335f9728634bfd4e2dc87`.

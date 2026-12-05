@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `c2e2cbe76aa29c6cdad06d985c17ba5e7513a4f4889567a65e8b7d1330ed6b90`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/TimerMethods.lean) · [Comparison](../../../difftest/time/timer-methods/check.go)
+
+Evidence SHA-256: `952506a911df48d4be69c1f084f85db533c36c13e857906d7255318662fae9b7`
 
 The interval guard runs before checking initialization, as shown by the zero ticker and zero duration fixture. A stopped ticker given a positive interval restarts using that interval for both observations. Keeping the old three-nanosecond recurrence fails the fixed replay.
 

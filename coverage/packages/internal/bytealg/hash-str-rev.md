@@ -1,8 +1,24 @@
 # Independent review of `internal/bytealg.hashStrRev`
 
-**Verdict: FAITHFUL**
+**Verdict: HOLLOW**
 
-Evidence SHA-256: `bbca44c94eb31b18661e5bd85cde4f4aed685a0a7771dd34964aafb8701f3b2b`
+The registered theorem reduces the reverse model to the forward model on reversed bytes. The forward theorem set supplies an empty pair and one collision. The reverse claim needs a general composition theorem identifying the reversed polynomial coefficients and the wrapped prime-to-length power, including equality of the powers before and after reversal.
+
+The registered comparison and reviewer control passed on Go 1.27.0 and Lean 4.35.0 on darwin/arm64. The verdict records a theorem-coverage gap in the current evidence.
+
+Evidence SHA-256: `29557aac50f0865d1fc9995a0903ed951abd0ba455b033b93482f0c4a52e7821`
+
+## Previous review history
+
+Previous verdict was FAITHFUL.
+
+## Pinned replay
+
+The full `internal/bytealg` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Internal/Bytealg/RabinKarp.lean) · [Comparison](../../../../difftest/internal/bytealg/rabin-karp/check.go)
+
+Previous evidence digest `a81f231c2642dfa303b184ba04eba81c0e52339318e30be8d3cb52e6b5526863`.
 
 ## Independent review, 2026-11-28
 

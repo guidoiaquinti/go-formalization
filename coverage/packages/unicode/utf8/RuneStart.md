@@ -2,7 +2,29 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `2f25a3833b2fe80bc67ae7de5bec3f750cd5460d9f4369aaf98c7a77db3be1f7`
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 19 comparisons and 17 controls passed. RuneStart exhausted all byte inputs. The word check compares both Lean widths and executes the eight-byte Go path on this host.
+
+Evidence SHA-256: `a3a3ccdbd51941745f4437b0a16529f337ade2eab2e4274f4f8d41b18659a432`
+
+
+## Current independent review
+
+The top-two-bit mask in the pinned source rejects exactly the interval 0x80 through 0xBF. The Lean theorem proves this range comparison for all 256 bytes, and the differential replay exhausted the same domain. Treating the predicate as a check for legal leading bytes fails three control fixtures, including 0xC0.
+
+The scoped comparison and shared reviewer control passed on Go 1.27.0 darwin/arm64 via `make diff TARGET=unicode/utf8 PACKAGE=unicode/utf8 SYMBOL=RuneStart`. [Model](../../../../lean/GoLean/Unicode/Utf8/RuneStart.lean) · [Comparison](../../../../difftest/unicode/utf8/runestart/check.go) · [Reviewer control](controls/RuneProperties/main.go)
+
+Previous evidence digest `77a02375ba7bab7910928df0b6052d770dcabddf0ba93e09279a1feb7f2078c2`.
+
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control rejected its altered behavior. The registered model and evidence continue to support the scoped claim.
+
+[Model](../../../../lean/GoLean/Unicode/Utf8/RuneStart.lean) · [Comparison](../../../../difftest/unicode/utf8/runestart/check.go)
+
+Previous evidence digest `7bf2d4d8b81a6b4099b4938c44cd2d6fee5d199664fbd2c9e4ec8b40424c632b`.
 
 ## Independent revalidation, 2026-11-28
 

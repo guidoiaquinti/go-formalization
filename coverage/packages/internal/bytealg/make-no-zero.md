@@ -1,8 +1,24 @@
 # Independent review of `internal/bytealg.MakeNoZero`
 
-**Verdict: FAITHFUL**
+**Verdict: HOLLOW**
 
-Evidence SHA-256: `c6c99aae6a8dae355b4b514f07c38871bdf551755e17fe530d0fe3a0ad69c952`
+The registered theorems establish nonnil empty geometry at zero, negative-length rejection, and one rounding example at nine bytes. A general theorem must establish nonnil successful geometry and pinned class rounding throughout the small-length domain and rejection of positive lengths above the pinned runtime bound.
+
+The registered comparison and reviewer control passed on Go 1.27.0 and Lean 4.35.0 on darwin/arm64. The verdict records a theorem-coverage gap in the current evidence.
+
+Evidence SHA-256: `fc8e03fadff8ac67e1f2590ce0d7aa074ba05d4de0f93f555bf6b3a911b4ec30`
+
+## Previous review history
+
+Previous verdict was FAITHFUL.
+
+## Pinned replay
+
+The full `internal/bytealg` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Internal/Bytealg/RuntimeMemory.lean) · [Comparison](../../../../difftest/internal/bytealg/runtime-memory/check.go)
+
+Previous evidence digest `bf10b871a5473b7a1237bf1a36b15d3a1bb99bf2812a69764d3f5841fc0a934f`.
 
 ## Independent review, 2026-11-28
 

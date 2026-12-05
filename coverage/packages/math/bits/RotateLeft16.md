@@ -2,7 +2,23 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `d32dd0aba71c082275f4593504c1b8368e4d66ca8909983ea5e6e547cd2dc165`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=math/bits` passed 49 differential comparisons with normal lowering and with intrinsics disabled, plus all 17 registered reviewer controls, on Go 1.27.0, darwin/arm64. The theorem maps positions using the signed count modulo the bit width. The native control distinguishes direction, logical shifts and reduction errors. An extra Go-only reference checked all 65,536 inputs across 24 signed counts including all rotation residues and native signed extrema. All 1,572,864 agreed. Reversing the rotation direction differed on 1,244,544.
+
+Evidence SHA-256: `16b671be158f316ed6b81bad855baacba9f1e5e6dacdbf6d11a7809be9c0afe4`
+
+## Pinned replay
+
+The full `math/bits` verification on Go 1.27.0 darwin/arm64 passed this declaration's comparison with normal compilation and with intrinsics disabled, along with its registered reviewer control. The verdict applies to the recorded claim and execution configurations.
+
+[Model](../../../../lean/GoLean/Math/Bits/Rotation.lean) · [Comparison](../../../../difftest/math/bits/rotateleft16/check.go)
+
+I checked the pinned source and the registered theorem for the scoped result. All 49 registered comparisons, including configured source fallback runs, and all 17 reviewer controls passed on Go 1.27.0, darwin/arm64.
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Previous evidence digest `388f9cee2084cffe75a76d6c918a2024c24f3b72ea7f772bb45a0521518bdfa8`.
 
 ## Independent revalidation, 2026-11-28
 

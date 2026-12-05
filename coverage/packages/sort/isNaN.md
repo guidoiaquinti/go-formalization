@@ -2,7 +2,18 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `c9e8ee256a831c9e4b80e7954e2cd25c315f01d21fa9f55f6c6d792dc36f6673`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=sort` passed 34 differential comparisons and 19 reviewer controls on Go 1.27.0, darwin/arm64. The kernel equates self-inequality with NaN encodings, and native checks span both signs, every exponent and varied mantissas without altering the input encoding.
+
+Evidence SHA-256: `27c329d926f0d4cc7cb065b0053392cfc16db90ff12846c5a2821d3bacbf9d66`
+
+## Pinned replay
+
+The full `sort` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Sort/TypedSorts.lean) · [Comparison](../../../difftest/sort/typed-sorts/check.go)
+
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `5f6aeeaf1e3ef72d755ef279a8e1305f544f78c1e8093daf1a2000f21270ad30`.
 
@@ -89,3 +100,13 @@ I checked evidence commit `a6a654e` against Go 1.27.0. The private function comp
 I ran `go run ./difftest/sort/typed-sorts` and replayed 16,384 boundaries and 20,000 cases each at seeds 17, 2718, and 65537 against pinned native Go and compiled Lean on darwin/arm64. Nine additional literal cases passed both implementations with `go run ./difftest/sort/typed-sorts/review` across the six declarations. Exact float output observations preserve payload bits and reflect the pinned permutation. They make no stability guarantee for other inputs or versions. [Independent control](../../../difftest/sort/typed-sorts/review/main.go)
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent pinned replay
+
+I checked the pinned Go 1.27.0 source and the registered Lean theorem for the scoped claim. The comparison passed 16,384 fixed cases and 60,000 sampled cases with seeds 17, 2718 and 65537 on darwin/arm64. The registered independent control passed and rejected its mutations. [Model](../../../lean/GoLean/Sort/TypedSorts.lean) · [Comparison](../../../difftest/sort/typed-sorts/check.go) · [Control](../../../difftest/sort/typed-sorts/review/main.go)
+
+The same-package comparison exercises the unexported declaration. The control detected the exponent-only implementation on its infinity witness.
+
+Previous evidence SHA-256 `09c6025d751ca6d6e87c06be3cd2431f70576281ac3ea4438bd25c0adbc20a87`.
+
+Previous evidence digest `d431d32f15782789d2a89355976666b84c7289b404a34fbd6c3c4ceaa033bc7c`.

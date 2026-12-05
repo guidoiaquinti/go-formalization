@@ -79,7 +79,7 @@ func main() {
 	err := binary.Read(r, order, reviewByte(99))
 	must(err != nil && err != custom && len(r.requests) == 0, "defined scalar fails before I/O")
 	r = &reader{stop: custom}
-	must(binary.Read(r, order, []uint16(nil)) == nil && len(r.requests) == 0, "zero width invokes reader")
+	must(binary.Read(r, order, []uint16(nil)) == nil && len(r.requests) == 0, "zero-width read must skip the reader")
 
 	original := []byte{9, 11}
 	w := &writer{original: &original[0]}
@@ -91,7 +91,7 @@ func main() {
 	must(binary.Write(w, order, []uint16{}) == custom && w.calls == 1 && len(w.payload) == 0, "empty payload must reach writer")
 	w = &writer{stop: custom}
 	err = binary.Write(w, order, "unsupported")
-	must(err != nil && err != custom && w.calls == 0, "bad type reaches writer")
+	must(err != nil && err != custom && w.calls == 0, "unsupported type must skip the writer")
 
 	cases := []struct{ wire, want string }{
 		{"6 1 0 1 2 1 0 0 99 19 20", "unexpected:99:4,3|ok:1:false:99,0,0,0"},

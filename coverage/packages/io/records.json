@@ -1,0 +1,926 @@
+{
+  "PipeReader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Pipe.lean",
+    "check": "difftest/io/pipe-transfer/check.go",
+    "model_symbol": "GoLean.IO.pipeReaderRead",
+    "claim": "On an open pipe copies at most the receiving buffer capacity from the offered write. After close reports the applicable endpoint error.",
+    "limits": "Lean represents one successful handshake or an already closed state. Go checks actual bytes and guard regions. Concurrent close races, competing readers and scheduling fairness are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct method. Exhausts payload lengths and first read capacities 0–5, including completed and interrupted writes, and eight combinations of already closed endpoints. No seeds.",
+    "theorems": [
+      "GoLean.IO.pipeReaderRead_open",
+      "GoLean.IO.pipeReaderRead_closed"
+    ],
+    "control": "difftest/io/pipe-endpoints-review/main.go",
+    "review_sources": [
+      "difftest/io/pipe-endpoints-review/testdata/endpoints_test.go",
+      "difftest/io/pipe-transfer/testdata/export_test.go"
+    ],
+    "review": "coverage/packages/io/PipeReader.Read.md"
+  },
+  "PipeWriter.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Pipe.lean",
+    "check": "difftest/io/pipe-transfer/check.go",
+    "model_symbol": "GoLean.IO.pipeWriterWrite",
+    "claim": "Accumulates each acknowledged read count until the entire write is consumed or close terminates it with a partial count and error.",
+    "limits": "Lean takes an ordered reader-capacity script and the applicable close error. Go checks successful, split, empty, and interrupted writes. Concurrent close races and competing writers are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct method. Exhausts payload lengths and first read capacities 0–5, including 30 interrupted writes and eight already-closed profiles. No seeds.",
+    "theorems": [
+      "GoLean.IO.pipeWriterWrite_finishes",
+      "GoLean.IO.pipeWriterWrite_partial"
+    ],
+    "control": "difftest/io/pipe-endpoints-review/main.go",
+    "review_sources": [
+      "difftest/io/pipe-endpoints-review/testdata/endpoints_test.go",
+      "difftest/io/pipe-transfer/testdata/export_test.go"
+    ],
+    "review": "coverage/packages/io/PipeWriter.Write.md"
+  },
+  "PipeWriter.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Pipe.lean",
+    "check": "difftest/io/pipe/check.go",
+    "limits": "Lean represents sequential close state and error identity. Go checks subsequent endpoint results and repeated close calls. Concurrent wakeup ordering and zero-value endpoints are outside this comparison.",
+    "model_symbol": "GoLean.IO.pipeWriterClose",
+    "claim": "Returns nil, closes the shared pipe, and records EOF only when no earlier writer error exists.",
+    "configurations": "Native Go 1.27.0. Four deterministic profiles covering previous reader and writer errors separately and together. Two Close calls per profile. No seeds.",
+    "theorems": [
+      "GoLean.IO.pipeWriterClose_recordsEOF"
+    ],
+    "control": "difftest/io/pipe-endpoints-review/main.go",
+    "review_sources": [
+      "difftest/io/pipe-endpoints-review/testdata/endpoints_test.go",
+      "difftest/io/pipe-transfer/testdata/export_test.go"
+    ],
+    "review": "coverage/packages/io/PipeWriter.Close.md"
+  },
+  "PipeWriter.CloseWithError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Pipe.lean",
+    "check": "difftest/io/pipe/check.go",
+    "limits": "Lean represents sequential close state and error identity. Go checks subsequent endpoint results and repeated close calls. Concurrent wakeup ordering and zero-value endpoints are outside this comparison.",
+    "model_symbol": "GoLean.IO.pipeWriterCloseWithError",
+    "claim": "Returns nil, closes the shared pipe, and preserves the first writer error. A nil supplied error defaults to EOF.",
+    "configurations": "Native Go 1.27.0. Eight deterministic profiles crossing nil or explicit supplied error with previous reader and writer errors. Two CloseWithError calls per profile. No seeds.",
+    "theorems": [
+      "GoLean.IO.pipeWriterCloseWithError_first",
+      "GoLean.IO.pipeWriterCloseWithError_twice"
+    ],
+    "control": "difftest/io/pipe-endpoints-review/main.go",
+    "review_sources": [
+      "difftest/io/pipe-endpoints-review/testdata/endpoints_test.go",
+      "difftest/io/pipe-transfer/testdata/export_test.go"
+    ],
+    "review": "coverage/packages/io/PipeWriter.CloseWithError.md"
+  },
+  "Pipe": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Pipe.lean",
+    "check": "difftest/io/pipe/check.go",
+    "model_symbol": "GoLean.IO.pipe",
+    "claim": "Constructs paired endpoints sharing initially open state with fresh unbuffered channels.",
+    "limits": "Lean represents paired endpoint identity, unbuffered capacities and initial state using a caller-supplied identity. Allocation freshness is checked in native Go. Read and write scheduling are outside the claim.",
+    "configurations": "Native Go 1.27.0 constructor and test-only field inspection. Two deterministic constructions to compare identities. No seeds.",
+    "theorems": [
+      "GoLean.IO.pipe_paired",
+      "GoLean.IO.pipe_open",
+      "GoLean.IO.pipe_initialFields",
+      "GoLean.IO.pipe_distinct"
+    ],
+    "control": "difftest/io/pipe/review/main.go",
+    "review": "coverage/packages/io/Pipe.md",
+    "review_sources": [
+      "difftest/io/pipe/testdata/export_test.go",
+      "difftest/io/pipe/testdata/probe_test.go",
+      "difftest/io/pipe/review/testdata/review_export_test.go",
+      "difftest/io/pipe/review/testdata/review_test.go"
+    ]
+  },
+  "PipeReader.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Pipe.lean",
+    "check": "difftest/io/pipe/check.go",
+    "model_symbol": "GoLean.IO.pipeReaderClose",
+    "claim": "Returns nil and closes the shared pipe. Preserves an earlier reader error or records ErrClosedPipe if none exists.",
+    "limits": "Lean represents the sequential state transition. Go checks subsequent endpoint error identity and repeated closes. Concurrent wakeup ordering and zero-value endpoints are outside this comparison.",
+    "configurations": "Native Go 1.27.0. Four deterministic profiles covering prior reader and writer close errors independently and combined. Two Close calls per profile. No seeds.",
+    "theorems": [
+      "GoLean.IO.pipeReaderClose_preserves",
+      "GoLean.IO.pipeReaderClose_twice"
+    ],
+    "control": "difftest/io/pipe-endpoints-review/main.go",
+    "review_sources": [
+      "difftest/io/pipe-endpoints-review/testdata/endpoints_test.go",
+      "difftest/io/pipe-transfer/testdata/export_test.go"
+    ],
+    "review": "coverage/packages/io/PipeReader.Close.md"
+  },
+  "copyBuffer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Copy.lean",
+    "model_symbol": "GoLean.IO.copyBufferCore",
+    "claim": "On the buffered route, writes positive read counts before handling read errors, gives writer failures precedence, validates write counts, and suppresses a final read EOF.",
+    "limits": "Lean represents finite scripted transfer results. Go checks exact scratch identity, byte contents, and call counts. Selected invalid writer counts are deliberate probes. Fast-path dispatch, LimitedReader sizing, invalid read counts, and totals exceeding int64 are outside this model.",
+    "configurations": "Native Go 1.27.0 direct test overlay. Six boundaries plus 16,800 cases per PCG seed pair (17,0), (103,0), and (2027,0). 50,406 cases total.",
+    "theorems": [
+      "GoLean.IO.copyBufferCore_normalizesEOF",
+      "GoLean.IO.copyBufferCore_shortWrite",
+      "GoLean.IO.copyBufferCore_schedule"
+    ],
+    "check": "difftest/io/copy-buffer-core/check.go",
+    "review": "coverage/packages/io/copy-buffer-private.md",
+    "control": "difftest/io/copy-buffer-core/review/main.go",
+    "review_sources": [
+      "difftest/io/copy-buffer-core/review/testdata/review_test.go"
+    ]
+  },
+  "ReadAll": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/ReadAll.lean",
+    "model_symbol": "GoLean.IO.readAll",
+    "claim": "Returns the concatenated bytes through the first failing read, including the bytes from that read, suppressing EOF and preserving other errors.",
+    "limits": "Lean models the byte sequence abstractly without modeling allocation or capacities. Go also checks nonnil empty output and exercises chunk growth boundaries. Malformed read counts, infinite zero-progress readers and memory exhaustion are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct function. 16 boundaries and 16,800 cases per PCG seed pair (17,0), (103,0), and (2027,0). 50,416 profiles total.",
+    "theorems": [
+      "GoLean.IO.readAll_eof",
+      "GoLean.IO.readAll_error",
+      "GoLean.IO.readAll_scriptSpec"
+    ],
+    "check": "difftest/io/read-all/check.go",
+    "review": "coverage/packages/io/ReadAll.md",
+    "control": "difftest/io/read-all/review/main.go"
+  },
+  "Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Copy.lean",
+    "review": "coverage/packages/io/Copy.md",
+    "control": "difftest/io/copy-dispatch/review/main.go",
+    "check": "difftest/io/copy-dispatch/check.go",
+    "configurations": "Native Go 1.27.0 direct function. 64 boundaries and 16,800 cases per PCG seed pair (17,0), (103,0), and (2027,0). 50,464 cases per function.",
+    "model_symbol": "GoLean.IO.copy",
+    "claim": "Uses WriterTo first, ReaderFrom second, or a default scratch buffer for an ordinary reader.",
+    "limits": "Lean models the dispatch and ordinary default scratch size. Go checks dispatch, copied bytes, result forwarding and default request length. LimitedReader-specific allocation and delegated transfer internals are outside this model.",
+    "theorems": [
+      "GoLean.IO.copy_writerTo",
+      "GoLean.IO.copy_readerFrom",
+      "GoLean.IO.copy_default"
+    ]
+  },
+  "CopyBuffer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Copy.lean",
+    "review": "coverage/packages/io/CopyBuffer.md",
+    "control": "difftest/io/copy-dispatch/review/main.go",
+    "check": "difftest/io/copy-dispatch/check.go",
+    "configurations": "Native Go 1.27.0 direct function. 64 boundaries and 16,800 cases per PCG seed pair (17,0), (103,0), and (2027,0). 50,464 cases per function.",
+    "model_symbol": "GoLean.IO.copyBuffer",
+    "claim": "Panics for a nonnil empty scratch buffer before dispatch, otherwise uses the supplied scratch slice only on the buffered route.",
+    "limits": "Lean models the public zero-length guard and copy route. Go checks scratch identity and that both fast paths bypass scratch. LimitedReader-specific allocation and delegated copy internals are outside the claim.",
+    "theorems": [
+      "GoLean.IO.copyBuffer_empty",
+      "GoLean.IO.copyBuffer_usesScratch",
+      "GoLean.IO.copyBuffer_dispatch"
+    ]
+  },
+  "discard.WriteString": {
+    "control": "difftest/io/discard-stream/review/main.go",
+    "review": "coverage/packages/io/discard.WriteString.md",
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Discard.lean",
+    "check": "difftest/io/discard-stream/check.go",
+    "configurations": "Native Go 1.27.0 through the pinned package's unmodified global io.Discard. Four boundaries and 16,800 cases per PCG seed pair (17,0), (103,0), and (2027,0). 50,404 cases per method.",
+    "model_symbol": "GoLean.IO.discardWriteString",
+    "claim": "Returns the raw byte length of the string and nil error, including for invalid UTF-8.",
+    "limits": "Lean represents strings as raw bytes. Allocation and reassignment of io.Discard are outside the claim.",
+    "theorems": [
+      "GoLean.IO.discardWriteString_result"
+    ]
+  },
+  "discard.ReadFrom": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Discard.lean",
+    "check": "difftest/io/discard-stream/check.go",
+    "configurations": "Native Go 1.27.0 through the pinned package's unmodified global io.Discard. Four boundaries and 16,800 cases per PCG seed pair (17,0), (103,0), and (2027,0). 50,404 cases per method.",
+    "model_symbol": "GoLean.IO.discardReadFrom",
+    "claim": "Adds every read count including the last, stops at the first error, suppresses exact EOF, and preserves other errors.",
+    "limits": "Lean models finite scripted responses with total count fitting int64. Go checks one 8192-byte request per callback and absence of calls after an error. Pool reuse, invalid reader counts, and nonterminating streams are outside the claim.",
+    "theorems": [
+      "GoLean.IO.discardReadFrom_eof",
+      "GoLean.IO.discardReadFrom_error",
+      "GoLean.IO.discardReadFrom_schedule"
+    ],
+    "review": "coverage/packages/io/discard.ReadFrom.md",
+    "control": "difftest/io/discard-stream/review-read-from/main.go"
+  },
+  "OffsetWriter.Seek": {
+    "review": "coverage/packages/io/OffsetWriter.Seek.md",
+    "control": "difftest/io/offset-writer-seek/review/main.go",
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/NewOffsetWriter.lean",
+    "model_symbol": "GoLean.IO.offsetWriterSeek",
+    "claim": "Seeks relative to the base or current cursor with int64 wrapping, rejecting unsupported origins and results below the base without moving the cursor.",
+    "limits": "Go sets and checks the cursor through writes, including wrapped cursors. The model describes successful update and error outcomes, without modeling payloads. Nil receivers and concurrency are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct method. 200 boundaries and 16,800 per PCG seed pair (17,0), (103,0), and (2027,0). 50,600 profiles total.",
+    "theorems": [
+      "GoLean.IO.offsetWriterSeek_end",
+      "GoLean.IO.offsetWriterSeek_current",
+      "GoLean.IO.offsetWriterSeek_start",
+      "GoLean.IO.offsetWriterSeek_current_belowBase",
+      "GoLean.IO.offsetWriterSeek_unsupported",
+      "GoLean.IO.offsetWriterSeek_int64"
+    ],
+    "check": "difftest/io/offset-writer-seek/check.go"
+  },
+  "discard.Write": {
+    "control": "difftest/io/discard-write/review/main.go",
+    "review": "coverage/packages/io/discard.Write.md",
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Discard.lean",
+    "model_symbol": "GoLean.IO.discardWrite",
+    "claim": "Reports the supplied slice length and nil error without altering the input bytes.",
+    "limits": "Invokes discard.Write through the pinned package's unmodified global io.Discard. Lean models count and error, while Go also checks input preservation. Reassignment of the global and concurrent mutation are outside the claim.",
+    "configurations": "Native Go 1.27.0. Four boundaries including nil and nonnil empty slices, plus 16,800 cases per PCG seed pair (17,0), (103,0), and (2027,0). 50,404 cases total.",
+    "theorems": [
+      "GoLean.IO.discardWrite_result"
+    ],
+    "check": "difftest/io/discard-write/check.go"
+  },
+  "OffsetWriter.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/NewOffsetWriter.lean",
+    "check": "difftest/io/offset-writer-write/check.go",
+    "configurations": "Native Go 1.27.0 direct method. 75 signed boundaries and 16,800 per PCG seed pair (17,0), (103,0), and (2027,0). 50,475 profiles per method.",
+    "model_symbol": "GoLean.IO.offsetWriterWrite",
+    "claim": "Delegates at the current cursor and advances it by the returned count with signed int64 wrapping, even on an error, while preserving the delegated result.",
+    "limits": "Go checks payload and exact error identity and uses a second write to observe the new cursor. Writer effects, invalid counts, nil receivers and concurrency are outside the model.",
+    "theorems": [
+      "GoLean.IO.offsetWriterWrite_advances"
+    ],
+    "review": "coverage/packages/io/OffsetWriter.Write.md",
+    "control": "difftest/io/offset-writer-write/review/main.go"
+  },
+  "OffsetWriter.WriteAt": {
+    "review": "coverage/packages/io/OffsetWriter.WriteAt.md",
+    "control": "difftest/io/offset-writer-write/review-write-at/main.go",
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/NewOffsetWriter.lean",
+    "check": "difftest/io/offset-writer-write/check.go",
+    "configurations": "Native Go 1.27.0 direct method. 75 signed boundaries and 16,800 per PCG seed pair (17,0), (103,0), and (2027,0). 50,475 profiles per method.",
+    "model_symbol": "GoLean.IO.offsetWriterWriteAt",
+    "claim": "Rejects negative relative offsets without a write. Otherwise delegates at base plus relative offset with signed int64 wrapping, returning the delegated result and preserving the cursor.",
+    "limits": "Go checks payload and error identity and uses a subsequent write to observe the untouched cursor. Writer effects, invalid counts, nil receivers and concurrency are outside the model.",
+    "theorems": [
+      "GoLean.IO.offsetWriterWriteAt_negative",
+      "GoLean.IO.offsetWriterWriteAt_preservesCursor",
+      "GoLean.IO.offsetWriterWriteAt_int64"
+    ]
+  },
+  "SectionReader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/NewSectionReader.lean",
+    "model_symbol": "GoLean.IO.sectionReaderRead",
+    "claim": "Stops at the section limit, otherwise caps the delegated read at the remaining span, forwards count and error, and advances the cursor by the returned count.",
+    "limits": "Go compares constructor-reachable initial cursor states and compliant ReaderAt results. Also observes the bounds panic from a wrapped negative remaining span with a negative requested section length. Nil receivers, later reads and concurrency are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct method. 225 boundaries and 16,800 cases per PCG seed pair (17,0), (103,0), and (2027,0). 50,625 cases total.",
+    "theorems": [
+      "GoLean.IO.sectionReaderRead_end",
+      "GoLean.IO.sectionReaderRead_delegates",
+      "GoLean.IO.sectionReaderRead_result"
+    ],
+    "check": "difftest/io/section-reader-read/check.go",
+    "review": "coverage/packages/io/SectionReader.Read.md",
+    "control": "difftest/io/section-reader-read/review/main.go"
+  },
+  "NewOffsetWriter": {
+    "review": "coverage/packages/io/NewOffsetWriter.md",
+    "control": "difftest/io/new-offset-writer/review/main.go",
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/NewOffsetWriter.lean",
+    "model_symbol": "GoLean.IO.newOffsetWriter",
+    "claim": "Constructs a fresh wrapper retaining the original WriterAt and using the supplied offset for both base and current cursor without performing I/O.",
+    "limits": "Lean represents initialized fields. Go checks distinct wrapper identity and no constructor writes. Subsequent reads, writes and seeks are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct constructor with test-only field inspection. 15 boundaries and 16,800 cases per PCG seed pair (17,0), (103,0), and (2027,0). 50,415 profiles total, two constructor calls per profile.",
+    "theorems": [
+      "GoLean.IO.newOffsetWriter_fields"
+    ],
+    "check": "difftest/io/new-offset-writer/check.go"
+  },
+  "SectionReader.Seek": {
+    "review": "coverage/packages/io/SectionReader.Seek.md",
+    "control": "difftest/io/section-reader-position/review-seek/main.go",
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/NewSectionReader.lean",
+    "check": "difftest/io/section-reader-position/check.go",
+    "configurations": "Native Go 1.27.0 direct method. 50,800 cases from 400 boundaries and 16,800 cases per PCG seed pair (17,0), (103,0), and (2027,0).",
+    "model_symbol": "GoLean.IO.sectionReaderSeek",
+    "claim": "Uses the requested origin with int64 wrapping, rejects invalid origins and positions below the base, and otherwise updates the cursor even beyond the section end.",
+    "limits": "Go compares constructor-reachable sections and initially uses their base cursor. Nil receiver panics and concurrency are outside the claim.",
+    "theorems": [
+      "GoLean.IO.sectionReaderSeek_start",
+      "GoLean.IO.sectionReaderSeek_badWhence",
+      "GoLean.IO.sectionReaderSeek_int64"
+    ]
+  },
+  "SectionReader.ReadAt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/NewSectionReader.lean",
+    "check": "difftest/io/section-reader-position/check.go",
+    "configurations": "Native Go 1.27.0 direct method. 50,800 cases from 400 boundaries and 16,800 cases per PCG seed pair (17,0), (103,0), and (2027,0).",
+    "model_symbol": "GoLean.IO.sectionReaderReadAt",
+    "claim": "Rejects offsets outside the section, caps reads crossing the end, preserves errors and adds EOF on a truncated successful read without changing the cursor.",
+    "limits": "Lean represents a compliant ReaderAt by its delegated result. Go checks absolute delegated offset, requested length, exact buffer bytes, and cursor immutability. Nil receiver panics and concurrency are outside the claim.",
+    "theorems": [
+      "GoLean.IO.sectionReaderReadAt_outside",
+      "GoLean.IO.sectionReaderReadAt_cursor",
+      "GoLean.IO.sectionReaderReadAt_result"
+    ],
+    "review": "coverage/packages/io/SectionReader.ReadAt.md",
+    "control": "difftest/io/section-reader-position/review/main.go"
+  },
+  "SectionReader.Size": {
+    "review": "coverage/packages/io/SectionReader.Size.md",
+    "control": "difftest/io/new-section-reader/review/main.go",
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/NewSectionReader.lean",
+    "check": "difftest/io/new-section-reader/check.go",
+    "configurations": "Native Go 1.27.0 direct method. 50,547 profiles from 147 signed boundaries and 16,800 cases per PCG seed pair (17,0), (103,0), and (2027,0). Checks each profile before and after directly changing the cursor.",
+    "model_symbol": "GoLean.IO.sectionReaderSize",
+    "claim": "Returns the difference between the limit and base with int64 wrapping, regardless of current cursor or original requested length.",
+    "limits": "Go checks constructor-reachable sections with nil, typed-nil and nonnil underlying readers. Nil receiver panics and concurrency are outside the claim.",
+    "theorems": [
+      "GoLean.IO.sectionReaderSize_cursor",
+      "GoLean.IO.sectionReaderSize_length",
+      "GoLean.IO.sectionReaderSize_wrappingSubtraction"
+    ]
+  },
+  "SectionReader.Outer": {
+    "review": "coverage/packages/io/SectionReader.Outer.md",
+    "control": "difftest/io/new-section-reader/review/main.go",
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/NewSectionReader.lean",
+    "check": "difftest/io/new-section-reader/check.go",
+    "configurations": "Native Go 1.27.0 direct method. 50,547 profiles from 147 signed boundaries and 16,800 cases per PCG seed pair (17,0), (103,0), and (2027,0). Checks each profile before and after directly changing the cursor.",
+    "model_symbol": "GoLean.IO.sectionReaderOuter",
+    "claim": "Returns the original reader, base offset and requested length, even when the effective limit is capped or the cursor changes.",
+    "limits": "Go checks exact endpoint identity and original offsets. Nil receiver panics and concurrency are outside the claim.",
+    "theorems": [
+      "GoLean.IO.sectionReaderOuter_original"
+    ]
+  },
+  "NewSectionReader": {
+    "review": "coverage/packages/io/NewSectionReader.md",
+    "control": "difftest/io/new-section-reader/review/main.go",
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/NewSectionReader.lean",
+    "model_symbol": "GoLean.IO.newSectionReader",
+    "claim": "Retains the original reader, initial offset and length. Initializes the limit using the pinned signed overflow guard, saturating at MaxInt64 when that guard rejects the sum.",
+    "limits": "Lean represents initialized fields and int64 wrapping. Go inspects all fields and checks absence of reader calls. Negative inputs exercise pinned constructor behavior only. Subsequent reads, seeks and allocation identity are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct constructor with test-only field inspection. 147 boundaries and 16,800 cases per PCG seed pair (17,0), (103,0), and (2027,0). 50,547 profiles total.",
+    "theorems": [
+      "GoLean.IO.newSectionReader_fields",
+      "GoLean.IO.newSectionReader_clamps",
+      "GoLean.IO.newSectionReader_limit",
+      "GoLean.IO.newSectionReader_saturates"
+    ],
+    "check": "difftest/io/new-section-reader/check.go"
+  },
+  "nopCloserWriterTo.WriteTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/NopCloser.lean",
+    "model_symbol": "GoLean.IO.nopCloserWriterToWriteTo",
+    "claim": "Asserts WriterTo on the stored reader, forwards the exact writer to its WriteTo once, and returns the count and error unchanged.",
+    "limits": "Lean represents writer identity and the delegated callback outcome. Go checks nil, typed-nil and nonnil writers, error identity and the assertion panic on a directly constructed zero wrapper. Delegated transfers and concurrency are outside the claim.",
+    "configurations": "Native Go 1.27.0 test overlay. 19 boundaries including one assertion panic and 16,800 cases per PCG seed pair (17,0), (103,0), and (2027,0). 50,419 cases total.",
+    "theorems": [
+      "GoLean.IO.nopCloserWriterToWriteTo_forwards",
+      "GoLean.IO.nopCloserWriterToWriteTo_badWrapper"
+    ],
+    "check": "difftest/io/nop-closer-writer-to/check.go",
+    "control": "difftest/io/wrapper-review/main.go",
+    "review": "coverage/packages/io/nopCloserWriterTo.WriteTo.md",
+    "review_sources": [
+      "difftest/io/wrapper-review/testdata/export_test.go",
+      "difftest/io/wrapper-review/testdata/wrappers_test.go"
+    ]
+  },
+  "nopCloserWriterTo.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/NopCloser.lean",
+    "model_symbol": "GoLean.IO.nopCloserWriterToClose",
+    "claim": "Returns nil without changing or invoking the original reader, including on repeated calls and with a zero wrapper.",
+    "limits": "Lean represents reader state abstractly. Go directly calls the transfer-capable wrapper method and checks that no original reader methods ran. Read and WriteTo are outside the claim.",
+    "configurations": "Native Go 1.27.0 test overlay. Three profiles for zero wrapper, typed nil WriterTo reader, and nonnil WriterTo reader with its own Close method. Each profile invokes the method twice. No seeds.",
+    "theorems": [
+      "GoLean.IO.nopCloserWriterToClose_noEffect"
+    ],
+    "check": "difftest/io/nop-closer/check.go",
+    "control": "difftest/io/wrapper-review/main.go",
+    "review": "coverage/packages/io/nopCloserWriterTo.Close.md",
+    "review_sources": [
+      "difftest/io/wrapper-review/testdata/export_test.go",
+      "difftest/io/wrapper-review/testdata/wrappers_test.go"
+    ]
+  },
+  "nopCloser.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/NopCloser.lean",
+    "model_symbol": "GoLean.IO.nopCloserClose",
+    "claim": "Returns nil without changing or invoking the original reader, including on repeated calls.",
+    "limits": "Lean represents the retained reader state abstractly. Go directly calls the plain wrapper method and checks that no original reader methods ran. Transfer-capable wrappers are outside the claim.",
+    "configurations": "Native Go 1.27.0 test overlay. Three plain-wrapper profiles for a nil interface, typed nil reader, and nonnil reader with its own Close method. Each profile invokes the method twice. No seeds.",
+    "theorems": [
+      "GoLean.IO.nopCloserClose_noEffect"
+    ],
+    "check": "difftest/io/nop-closer/check.go",
+    "review": "coverage/packages/io/nopCloser.Close.md",
+    "control": "difftest/io/nop-closer/review/main.go",
+    "review_sources": [
+      "difftest/io/nop-closer/review/testdata/review_close_test.go",
+      "difftest/io/nop-closer/testdata/export_test.go"
+    ]
+  },
+  "NopCloser": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/NopCloser.lean",
+    "model_symbol": "GoLean.IO.nopCloser",
+    "claim": "Retains the exact reader and exposes WriterTo on the returned ReadCloser exactly when the original reader implements it.",
+    "limits": "Lean represents the two wrapper types and their reader field. The Go probe checks reader identity, method availability, and that construction and close do not call original reader methods. Read and WriteTo delegation are outside this comparison.",
+    "configurations": "Native Go 1.27.0 direct function and test-only wrapper inspection. Five cases cover nil, typed-nil and nonnil readers with and without WriterTo where applicable. No seeds.",
+    "theorems": [
+      "GoLean.IO.nopCloser_plain",
+      "GoLean.IO.nopCloser_writerTo"
+    ],
+    "check": "difftest/io/nop-closer/check.go",
+    "control": "difftest/io/wrapper-review/main.go",
+    "review": "coverage/packages/io/NopCloser.md",
+    "review_sources": [
+      "difftest/io/wrapper-review/testdata/export_test.go",
+      "difftest/io/wrapper-review/testdata/wrappers_test.go"
+    ]
+  },
+  "WriteString": {
+    "control": "difftest/io/write-string/review/main.go",
+    "review": "coverage/packages/io/WriteString.md",
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/WriteString.lean",
+    "model_symbol": "GoLean.IO.writeString",
+    "claim": "Uses the StringWriter method when present, otherwise writes the exact string bytes once through Writer, forwarding the selected method's count and error.",
+    "limits": "Lean represents Go strings as raw bytes and abstracts allocation and callback effects. Go checks one-call dispatch, arbitrary byte preservation including invalid UTF-8, and returned errors and counts. Nil writer panics and concurrency are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct function. 16 boundaries and 16,800 cases per PCG seed pair (17,0), (103,0), and (2027,0). 50,416 cases total.",
+    "theorems": [
+      "GoLean.IO.writeString_prefersString",
+      "GoLean.IO.writeString_fallback"
+    ],
+    "check": "difftest/io/write-string/check.go"
+  },
+  "teeReader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/TeeReader.lean",
+    "model_symbol": "GoLean.IO.teeReaderRead",
+    "claim": "Writes the prefix from a positive read even when the reader returned an error. A write error overrides the read count and error; otherwise preserves the read outcome.",
+    "limits": "Lean represents callback counts, errors and a slice of the post-read buffer. The comparison uses a prefix-sensitive writer with a varying byte payload. Go additionally checks synchronous read-then-write order and buffer guards. Includes a short nil-error writer as an intentionally nonconforming input. Invalid read counts, nil receivers and concurrent I/O are outside the claim.",
+    "configurations": "Native Go 1.27.0 test overlay directly invoking the private method. 15 boundary cases and 16,800 per PCG seed pair (17,0), (103,0), and (2027,0). 50,415 cases total.",
+    "theorems": [
+      "GoLean.IO.teeReaderRead_empty",
+      "GoLean.IO.teeReaderRead_writeFailure",
+      "GoLean.IO.teeReaderRead_writeSuccess",
+      "GoLean.IO.teeReaderRead_delegates",
+      "GoLean.IO.teeReaderRead_prefix"
+    ],
+    "check": "difftest/io/tee-reader-read/check.go",
+    "review": "coverage/packages/io/teeReader.Read.md",
+    "control": "difftest/io/tee-reader-read/review/main.go",
+    "review_sources": [
+      "difftest/io/tee-reader-read/review/testdata/prefix.lean",
+      "difftest/io/tee-reader-read/review/testdata/review_test.go",
+      "difftest/io/tee-reader-read/testdata/export_test.go"
+    ]
+  },
+  "TeeReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/TeeReader.lean",
+    "model_symbol": "GoLean.IO.teeReader",
+    "claim": "Constructs a fresh tee reader retaining the exact reader and writer interfaces without invoking either endpoint.",
+    "limits": "Lean represents initialized fields, abstracting allocation and I/O effects. Go checks fresh wrapper identity, exact endpoint identities, and absence of calls. Subsequent reads and writes are outside this comparison.",
+    "configurations": "Native Go 1.27.0 direct exported constructor with test-only endpoint inspection. Exhausts 16 pairs crossing nil, typed nil, and two distinct endpoint pointers on each side. Each pair constructs two wrappers. No seeds.",
+    "theorems": [
+      "GoLean.IO.teeReader_reader",
+      "GoLean.IO.teeReader_writer"
+    ],
+    "check": "difftest/io/tee-reader/check.go",
+    "review_sources": [
+      "difftest/io/tee-reader/review/testdata/review_test.go",
+      "difftest/io/tee-reader/testdata/export_test.go"
+    ],
+    "control": "difftest/io/tee-reader/review/main.go",
+    "review": "coverage/packages/io/TeeReader.md"
+  },
+  "ReadAtLeast": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/ReadFull.lean",
+    "model_symbol": "GoLean.IO.readAtLeast",
+    "claim": "Rejects a threshold above the buffer length without reading. For a valid threshold, reads into the entire remaining buffer until the threshold is met or a read fails. Suppresses errors after reaching the threshold and converts partial EOF to unexpected EOF.",
+    "limits": "Lean represents compliant readers by scripted counts and errors. Go checks the exact request lengths, resulting bytes, guard bytes, and completion beyond the threshold. Endless zero-progress reads, malformed reader counts, and concurrency are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct function. 112 deterministic boundaries, including negative and extreme thresholds, and 16,800 cases per PCG seed 17, 103, 2027, using stream 0 for scripts and stream 1 for thresholds. 50,512 direct cases plus shared ReadFull cases.",
+    "theorems": [
+      "GoLean.IO.readAtLeast_shortBuffer",
+      "GoLean.IO.readAtLeast_nonpositive",
+      "GoLean.IO.readAtLeast_completeWithError",
+      "GoLean.IO.readAtLeast_accumulates",
+      "GoLean.IO.readAtLeast_scriptSpec"
+    ],
+    "review": "coverage/packages/io/ReadAtLeast.md",
+    "control": "difftest/io/read-full/review/main.go",
+    "check": "difftest/io/read-full/check.go"
+  },
+  "ReadFull": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/ReadFull.lean",
+    "model_symbol": "GoLean.IO.readFull",
+    "claim": "Reads until the buffer fills or a read fails, suppresses the final error on completion, and reports unexpected EOF for partial EOF while preserving other incomplete-read errors.",
+    "limits": "Lean represents compliant reader responses by scripted counts and errors. Go also checks exact requested lengths, resulting bytes, and guard bytes. Endless zero-progress readers, malformed counts, concurrency, and effects beyond the supplied buffer are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct function. 16 boundaries and 16,800 cases per PCG seed pair (17,0), (103,0), and (2027,0). 50,416 cases total.",
+    "theorems": [
+      "GoLean.IO.readFull_empty",
+      "GoLean.IO.readFull_completeWithError",
+      "GoLean.IO.readFull_partialEOF",
+      "GoLean.IO.readFull_accumulates",
+      "GoLean.IO.readFull_scriptSpec"
+    ],
+    "review": "coverage/packages/io/ReadFull.md",
+    "control": "difftest/io/read-full/review/main.go",
+    "check": "difftest/io/read-full/check.go"
+  },
+  "LimitReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/LimitReader.lean",
+    "model_symbol": "GoLean.IO.limitReader",
+    "claim": "Constructs a fresh LimitedReader wrapper retaining the exact supplied reader interface and signed count without reading.",
+    "limits": "Lean represents initialized fields, abstracting allocation and reader interface representation. Go checks fresh wrapper identity, absence of reads, and interface preservation for nil, typed nil, pointer, and non-comparable slice readers. Later reads are outside this comparison.",
+    "configurations": "Native Go 1.27.0 exported constructor. 20 boundaries and 16,800 profiles per PCG seed pair (17,0), (103,0), and (2027,0). 50,420 cases total.",
+    "theorems": [
+      "GoLean.IO.limitReader_reader",
+      "GoLean.IO.limitReader_remaining"
+    ],
+    "review": "coverage/packages/io/LimitReader.md",
+    "control": "difftest/io/limit-reader/review/main.go",
+    "check": "difftest/io/limit-reader/check.go"
+  },
+  "LimitedReader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/LimitedReaderRead.lean",
+    "model_symbol": "GoLean.IO.limitedReaderRead",
+    "claim": "Returns EOF without reading if the remaining count is nonpositive. Otherwise delegates one read capped at the remaining count, preserves its count and error, and subtracts the returned count from the limit.",
+    "limits": "Lean represents a compliant underlying reader by its delegated result and abstracts the destination bytes. Go checks the exact request length, read count, buffer contents and guards, error identity, callback count and state observed by the reader. Nil receivers, invalid reader counts, and concurrency are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct method. 63 boundary cases, including extreme and nonpositive remaining counts and zero-length buffers; 16,800 cases per PCG seed pair (17,0), (103,0), and (2027,0). 50,463 cases total.",
+    "theorems": [
+      "GoLean.IO.limitedReaderRead_exhausted",
+      "GoLean.IO.limitedReaderRead_forwards"
+    ],
+    "review": "coverage/packages/io/LimitedReader.Read.md",
+    "control": "difftest/io/limited-reader-read/review/main.go",
+    "check": "difftest/io/limited-reader-read/check.go"
+  },
+  "CopyN": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/CopyN.lean",
+    "model_symbol": "GoLean.IO.copyN",
+    "claim": "Reports success whenever exactly n bytes were written, including a simultaneous write error. Converts an otherwise error-free short copy to EOF and preserves explicit errors on incomplete copies.",
+    "limits": "Lean takes Copy's count and error as inputs. Go checks the copied prefix and consumed byte count, source WriteTo shielding, destination ReaderFrom dispatch, and source/writer errors. The delegated copy loop, caller-invalid counts, and concurrent I/O are outside the model.",
+    "configurations": "Native Go 1.27.0 direct exported function. 26 boundary cases including negative and extreme counts, plus 16,800 cases per PCG seed pair (17,0), (103,0), and (2027,0). 50,426 cases total.",
+    "theorems": [
+      "GoLean.IO.copyN_complete",
+      "GoLean.IO.copyN_earlyEOF",
+      "GoLean.IO.copyN_preservesFailure"
+    ],
+    "review": "coverage/packages/io/CopyN.md",
+    "control": "difftest/io/copy-n/review/main.go",
+    "check": "difftest/io/copy-n/check.go"
+  },
+  "PipeReader.CloseWithError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Pipe.lean",
+    "check": "difftest/io/pipe/check.go",
+    "model_symbol": "GoLean.IO.pipeReaderCloseWithError",
+    "claim": "Returns nil, closes the shared pipe, and preserves the first reader error. A nil supplied error defaults to ErrClosedPipe.",
+    "limits": "Lean represents sequential close state and error identity. Go checks subsequent endpoint results and repeated close calls. Concurrent wakeups and zero-value endpoints are outside this comparison.",
+    "configurations": "Native Go 1.27.0. Eight deterministic profiles crossing nil or explicit supplied error with previous reader and writer errors. Two CloseWithError calls per profile. No seeds.",
+    "theorems": [
+      "GoLean.IO.pipeReaderCloseWithError_first",
+      "GoLean.IO.pipeReaderCloseWithError_twice"
+    ],
+    "control": "difftest/io/pipe-endpoints-review/main.go",
+    "review_sources": [
+      "difftest/io/pipe-endpoints-review/testdata/endpoints_test.go",
+      "difftest/io/pipe-transfer/testdata/export_test.go"
+    ],
+    "review": "coverage/packages/io/PipeReader.CloseWithError.md"
+  },
+  "onceError.Store": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Pipe.lean",
+    "check": "difftest/io/pipe/check.go",
+    "model_symbol": "GoLean.IO.onceErrorStore",
+    "claim": "Stores an error interface only when the current interface is nil. A typed nil interface occupies the slot like any other nonnil interface.",
+    "limits": "Lean models the single slot under the mutex. Go checks exact error identity after both stores. Concurrent interleavings and panics are outside the claim.",
+    "configurations": "Native Go 1.27.0 test overlay. Sixteen deterministic profiles crossing nil, typed nil and two distinct sentinel errors for the first and second stores. No seeds.",
+    "theorems": [
+      "GoLean.IO.onceErrorStore_empty",
+      "GoLean.IO.onceErrorStore_occupied"
+    ],
+    "control": "difftest/io/pipe/review/main.go",
+    "review": "coverage/packages/io/onceError.Store.md",
+    "review_sources": [
+      "difftest/io/pipe/testdata/export_test.go",
+      "difftest/io/pipe/testdata/probe_test.go",
+      "difftest/io/pipe/review/testdata/review_export_test.go",
+      "difftest/io/pipe/review/testdata/review_test.go"
+    ]
+  },
+  "onceError.Load": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Pipe.lean",
+    "check": "difftest/io/pipe/check.go",
+    "limits": "Lean represents sequential slot values. Go compares exact error interface identity. Concurrent interleavings and nil receivers are outside the claim.",
+    "model_symbol": "GoLean.IO.onceErrorLoad",
+    "claim": "Returns the unchanged error interface stored in the slot.",
+    "configurations": "Native Go 1.27.0 direct test overlay. Four deterministic slots: nil, typed nil and two sentinel errors. Two loads each. No seeds.",
+    "theorems": [
+      "GoLean.IO.onceErrorLoad_value"
+    ],
+    "control": "difftest/io/pipe/review/main.go",
+    "review": "coverage/packages/io/onceError.Load.md",
+    "review_sources": [
+      "difftest/io/pipe/testdata/export_test.go",
+      "difftest/io/pipe/testdata/probe_test.go",
+      "difftest/io/pipe/review/testdata/review_export_test.go",
+      "difftest/io/pipe/review/testdata/review_test.go"
+    ]
+  },
+  "pipe.readCloseError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Pipe.lean",
+    "check": "difftest/io/pipe/check.go",
+    "limits": "Lean represents sequential slot values. Go compares exact error interface identity. Concurrent interleavings and nil receivers are outside the claim.",
+    "model_symbol": "GoLean.IO.pipeReadCloseError",
+    "claim": "Returns the writer error only when the reader error is nil and the writer error is nonnil; otherwise returns ErrClosedPipe.",
+    "configurations": "Native Go 1.27.0 direct test overlay. Sixteen deterministic reader/writer error pairs crossing nil, typed nil and two sentinel errors. No seeds.",
+    "theorems": [
+      "GoLean.IO.pipeReadCloseError_peer",
+      "GoLean.IO.pipeReadCloseError_self",
+      "GoLean.IO.pipeReadCloseError_empty"
+    ],
+    "control": "difftest/io/pipe/review/main.go",
+    "review": "coverage/packages/io/pipe.readCloseError.md",
+    "review_sources": [
+      "difftest/io/pipe/testdata/export_test.go",
+      "difftest/io/pipe/testdata/probe_test.go",
+      "difftest/io/pipe/review/testdata/review_export_test.go",
+      "difftest/io/pipe/review/testdata/review_test.go"
+    ]
+  },
+  "pipe.writeCloseError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Pipe.lean",
+    "check": "difftest/io/pipe/check.go",
+    "limits": "Lean represents sequential slot values. Go compares exact error interface identity. Concurrent interleavings and nil receivers are outside the claim.",
+    "model_symbol": "GoLean.IO.pipeWriteCloseError",
+    "claim": "Returns the reader error only when the writer error is nil and the reader error is nonnil; otherwise returns ErrClosedPipe.",
+    "configurations": "Native Go 1.27.0 direct test overlay. Sixteen deterministic reader/writer error pairs crossing nil, typed nil and two sentinel errors. No seeds.",
+    "theorems": [
+      "GoLean.IO.pipeWriteCloseError_peer",
+      "GoLean.IO.pipeWriteCloseError_self",
+      "GoLean.IO.pipeWriteCloseError_empty"
+    ],
+    "control": "difftest/io/pipe/review/main.go",
+    "review": "coverage/packages/io/pipe.writeCloseError.md",
+    "review_sources": [
+      "difftest/io/pipe/testdata/export_test.go",
+      "difftest/io/pipe/testdata/probe_test.go",
+      "difftest/io/pipe/review/testdata/review_export_test.go",
+      "difftest/io/pipe/review/testdata/review_test.go"
+    ]
+  },
+  "pipe.closeRead": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Pipe.lean",
+    "check": "difftest/io/pipe/check.go",
+    "limits": "Lean represents sequential state and models the shutdown channel by its closed flag. Go observes that channel and exact stored error interfaces. Concurrent interleavings, nil receivers and zero-value pipe panics are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct test overlay. 64 deterministic cross-product profiles over nil, typed nil and two sentinel errors in each initial slot and the supplied argument. Calls each helper twice with distinct second error. No seeds.",
+    "model_symbol": "GoLean.IO.pipeCloseRead",
+    "claim": "Closes the shutdown channel once, returns nil, and preserves the first reader error, with ErrClosedPipe as the default. The writer error is unchanged.",
+    "theorems": [
+      "GoLean.IO.pipeCloseRead_transition",
+      "GoLean.IO.pipeCloseRead_twice"
+    ],
+    "control": "difftest/io/pipe/review/main.go",
+    "review": "coverage/packages/io/pipe.closeRead.md",
+    "review_sources": [
+      "difftest/io/pipe/testdata/export_test.go",
+      "difftest/io/pipe/testdata/probe_test.go",
+      "difftest/io/pipe/review/testdata/review_export_test.go",
+      "difftest/io/pipe/review/testdata/review_test.go"
+    ]
+  },
+  "pipe.closeWrite": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Pipe.lean",
+    "check": "difftest/io/pipe/check.go",
+    "limits": "Lean represents sequential state and models the shutdown channel by its closed flag. Go observes that channel and exact stored error interfaces. Concurrent interleavings, nil receivers and zero-value pipe panics are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct test overlay. 64 deterministic cross-product profiles over nil, typed nil and two sentinel errors in each initial slot and the supplied argument. Calls each helper twice with distinct second error. No seeds.",
+    "model_symbol": "GoLean.IO.pipeCloseWrite",
+    "claim": "Closes the shutdown channel once, returns nil, and preserves the first writer error, with EOF as the default. The reader error is unchanged.",
+    "theorems": [
+      "GoLean.IO.pipeCloseWrite_transition",
+      "GoLean.IO.pipeCloseWrite_twice"
+    ],
+    "control": "difftest/io/pipe/review/main.go",
+    "review": "coverage/packages/io/pipe.closeWrite.md",
+    "review_sources": [
+      "difftest/io/pipe/testdata/export_test.go",
+      "difftest/io/pipe/testdata/probe_test.go",
+      "difftest/io/pipe/review/testdata/review_export_test.go",
+      "difftest/io/pipe/review/testdata/review_test.go"
+    ]
+  },
+  "pipe.read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Pipe.lean",
+    "check": "difftest/io/pipe-transfer/check.go",
+    "model_symbol": "GoLean.IO.pipeRead",
+    "claim": "On an open handoff copies up to the receiving capacity from the offered slice and acknowledges that count. On an already closed pipe returns the applicable endpoint error.",
+    "limits": "Lean represents one successful handshake or an already closed state. Go checks actual bytes and guard regions. Concurrent close races, competing readers and scheduling fairness are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct test overlay. 89 reads across payload lengths and first read capacities 0–5, including completed and interrupted writes and eight combinations of already closed endpoints. No seeds.",
+    "theorems": [
+      "GoLean.IO.pipeRead_handshake",
+      "GoLean.IO.pipeRead_closed"
+    ],
+    "control": "difftest/io/pipe-endpoints-review/main.go",
+    "review_sources": [
+      "difftest/io/pipe-endpoints-review/testdata/endpoints_test.go",
+      "difftest/io/pipe-transfer/testdata/export_test.go"
+    ],
+    "review": "coverage/packages/io/pipe.read.md"
+  },
+  "pipe.write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/Pipe.lean",
+    "check": "difftest/io/pipe-transfer/check.go",
+    "model_symbol": "GoLean.IO.pipeWrite",
+    "claim": "Accumulates each acknowledged read count until the entire write is consumed or close terminates it with a partial count and error.",
+    "limits": "Lean takes an ordered reader-capacity script and the applicable close error. Go checks successful, split, empty and interrupted writes. Concurrent close races and competing writers are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct test overlay. 74 writes across payload lengths and first read capacities 0–5, including 30 interrupted writes and eight already-closed profiles. No seeds.",
+    "theorems": [
+      "GoLean.IO.pipeWrite_single",
+      "GoLean.IO.pipeWrite_closed",
+      "GoLean.IO.pipeWrite_total"
+    ],
+    "control": "difftest/io/pipe-endpoints-review/main.go",
+    "review": "coverage/packages/io/pipe.write.md",
+    "review_sources": [
+      "difftest/io/pipe-endpoints-review/testdata/endpoints_test.go",
+      "difftest/io/pipe-transfer/testdata/export_test.go"
+    ]
+  },
+  "MultiReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/MultiReader.lean",
+    "check": "difftest/io/multi-reader/check.go",
+    "model_symbol": "GoLean.IO.multiReader",
+    "claim": "Preserves the supplied reader interfaces in order without aliasing the caller's variadic slice.",
+    "limits": "Lean represents the slice by value. Go directly inspects the stored reader list after clearing the caller's input slice. Allocation size is outside this check.",
+    "configurations": "Native Go 1.27.0 with test-only inspection. Four deterministic inputs including empty, nil element, and distinct endpoints. No seeds.",
+    "theorems": [
+      "GoLean.IO.multiReader_preservesOrder"
+    ],
+    "review_sources": [
+      "difftest/io/multi-reader/review/testdata/review_test.go",
+      "difftest/io/multi-reader/testdata/export_test.go"
+    ],
+    "control": "difftest/io/multi-reader/review/main.go",
+    "review": "coverage/packages/io/MultiReader.md"
+  },
+  "eofReader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/MultiReader.lean",
+    "check": "difftest/io/multi-reader/check.go",
+    "model_symbol": "GoLean.IO.eofReaderRead",
+    "claim": "Returns zero bytes and EOF without modifying the destination buffer.",
+    "limits": "Lean represents the unchanged buffer as a list. Go invokes the private method directly.",
+    "configurations": "Native Go 1.27.0 direct overlay. Four deterministic buffers including nil, empty and nonempty. No seeds.",
+    "theorems": [
+      "GoLean.IO.eofReaderRead_unchanged"
+    ],
+    "control": "difftest/io/wrapper-review/main.go",
+    "review": "coverage/packages/io/eofReader.Read.md",
+    "review_sources": [
+      "difftest/io/wrapper-review/testdata/export_test.go",
+      "difftest/io/wrapper-review/testdata/wrappers_test.go"
+    ]
+  },
+  "multiReader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/MultiReader.lean",
+    "check": "difftest/io/multi-reader/check.go",
+    "model_symbol": "GoLean.IO.multiReaderRead",
+    "claim": "Skips empty EOF results, removes readers returning EOF, suppresses EOF when bytes were read and more readers remain, and preserves non-EOF results and the active reader.",
+    "limits": "Lean models one call on scripted delegate results after singleton flattening and observes the consumed prefix and remaining suffix. Go checks remaining readers, request count, buffer bytes and flat versus singleton-nested behavior. Alias effects across separate nested readers, invalid reader counts and concurrency are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct overlay. Exhausts 259 scripts of zero to three readers, each returning 0 or 1 byte and nil, EOF or another error. Go executes each both flat and nested. No seeds.",
+    "theorems": [
+      "GoLean.IO.multiReaderRead_skipsEOF",
+      "GoLean.IO.multiReaderRead_retainsError",
+      "GoLean.IO.multiReaderRead_result"
+    ],
+    "review": "coverage/packages/io/multiReader.Read.md",
+    "control": "difftest/io/multi-reader/review-read/main.go"
+  },
+  "MultiWriter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/MultiWriter.lean",
+    "check": "difftest/io/multi-writer/check.go",
+    "model_symbol": "GoLean.IO.multiWriter",
+    "claim": "Flattens nested writers in order and stores the resulting writer list independently of the caller's slice.",
+    "limits": "Lean models nested groups by their already flattened contents. Go verifies exact order and retained interfaces after clearing the caller's slice.",
+    "configurations": "Native Go 1.27.0 test overlay. Four deterministic empty, ordinary and nested writer lists. No seeds.",
+    "theorems": [
+      "GoLean.IO.multiWriter_appends"
+    ],
+    "review_sources": [
+      "difftest/io/multi-writer/review/testdata/review_test.go",
+      "difftest/io/multi-writer/testdata/export_test.go"
+    ],
+    "control": "difftest/io/multi-writer/review/main.go",
+    "review": "coverage/packages/io/MultiWriter.md"
+  },
+  "multiWriter.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/MultiWriter.lean",
+    "check": "difftest/io/multi-writer/check.go",
+    "model_symbol": "GoLean.IO.multiWriterWrite",
+    "claim": "Writes to delegates in order, stopping on the first explicit error or short count, otherwise reporting the supplied length.",
+    "limits": "Lean models transfer results and the ordered byte-method payload trace. Go checks calls, exact payload and error identity. Concurrent writes and negative counts are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct test overlay. Exhausts 585 scripts with zero to three writers, supporting byte or string methods and full/short counts with and without errors. No seeds.",
+    "theorems": [
+      "GoLean.IO.multiWriterWrite_error",
+      "GoLean.IO.multiWriterWrite_short",
+      "GoLean.IO.multiWriterWrite_result"
+    ],
+    "review": "coverage/packages/io/multiWriter.Write.md",
+    "control": "difftest/io/multi-writer/review-methods/main.go"
+  },
+  "multiWriter.WriteString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/MultiWriter.lean",
+    "check": "difftest/io/multi-writer/check.go",
+    "model_symbol": "GoLean.IO.multiWriterWriteString",
+    "claim": "Prefers each delegate's string method when present, preserving the bytes and stopping on the first explicit error or short count.",
+    "limits": "Lean models method dispatch and the visited raw payloads, and Go checks method routing and exact bytes including invalid UTF-8. Allocation and concurrency are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct test overlay. Exhausts 585 scripts with zero to three writers, supporting byte or string methods and full/short counts with and without errors. No seeds.",
+    "theorems": [
+      "GoLean.IO.multiWriterWriteString_direct",
+      "GoLean.IO.multiWriterWriteString_bytes",
+      "GoLean.IO.multiWriterWriteString_result"
+    ],
+    "review": "coverage/packages/io/multiWriter.WriteString.md",
+    "control": "difftest/io/multi-writer/review-methods/main.go"
+  },
+  "multiReader.WriteTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/MultiReader.lean",
+    "check": "difftest/io/multi-reader-transfer/check.go",
+    "model_symbol": "GoLean.IO.multiReaderWriteTo",
+    "claim": "Passes one 32768-byte scratch buffer through the transfer and returns the total and first error.",
+    "limits": "Lean models the allocated buffer size and delegate results with nonnegative counts whose sum fits int64. Go checks payload, scratch identity through nesting, and reader state on error. Concurrent transfers are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct test overlay. Exhausts 85 scripts with zero to three nested readers, each returning zero or one data byte and EOF or an error. Repeats failures to inspect retry. No seeds.",
+    "theorems": [
+      "GoLean.IO.multiReaderWriteTo_buffer",
+      "GoLean.IO.multiReaderWriteTo_result"
+    ],
+    "control": "difftest/io/multi-reader-transfer/review/main.go",
+    "review": "coverage/packages/io/multiReader.WriteTo.md",
+    "review_sources": [
+      "difftest/io/multi-reader-transfer/review/testdata/export_test.go",
+      "difftest/io/multi-reader-transfer/review/testdata/transfer_test.go"
+    ]
+  },
+  "multiReader.writeToWithBuffer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/IO/MultiReader.lean",
+    "check": "difftest/io/multi-reader-transfer/check.go",
+    "model_symbol": "GoLean.IO.multiReaderWriteToWithBuffer",
+    "claim": "Reuses supplied scratch through nested transfers, accumulates counts, and keeps the failed reader and its suffix available for retry.",
+    "limits": "Lean models nonnegative delegated counts whose sum fits int64, the first error tag, and the residual suffix length. Go checks scratch identity, payload, and which original reader the next call resumes. Concurrent transfers are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct test overlay. Exhausts 85 scripts with zero to three nested readers, each returning zero or one data byte and EOF or an error. Repeats failures to inspect retry. No seeds.",
+    "theorems": [
+      "GoLean.IO.multiReaderWriteToWithBuffer_error",
+      "GoLean.IO.multiReaderWriteToWithBuffer_successPrefix"
+    ],
+    "control": "difftest/io/multi-reader-transfer/review/main.go",
+    "review": "coverage/packages/io/multiReader.writeToWithBuffer.md",
+    "review_sources": [
+      "difftest/io/multi-reader-transfer/review/testdata/export_test.go",
+      "difftest/io/multi-reader-transfer/review/testdata/transfer_test.go"
+    ]
+  }
+}

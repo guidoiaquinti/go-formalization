@@ -12,7 +12,13 @@ The shared reviewer control distinguishes four mutations. Decoding zero by insta
 GOTOOLCHAIN=go1.27.0 go run ./difftest/time/time-compare/review
 ```
 
-Evidence SHA-256: `c7a7912d7ca2ea2f369c369831201de2759fe6cc6d427959a3aaf184cba555ef`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/TimeCompare.lean) · [Comparison](../../../difftest/time/time-compare/check.go)
+
+Evidence SHA-256: `c4ad80bb1b0317ccf21c29627f889a0ec32c00c590907cec4425b24857456e5b`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `48a697753917a668e59aefa10eae16ab29816dde4b32b08ef5a962c7c0371500`.
 

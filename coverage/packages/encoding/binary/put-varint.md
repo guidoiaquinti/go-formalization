@@ -2,7 +2,33 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `cc03259c1729920cab05b5879fd08500e07cbfe9b321a79ea26da658767d33d1`
+## Current revalidation
+
+The model writes the transformed signed digits in source order. The short-view controls check the exact prefix present before the panic. All 18 target comparisons and 18 reviewer controls passed on pinned Go 1.27.0, darwin/arm64.
+
+Evidence SHA-256: `0e764511f5fee08304137363f7423218c83485b696480157454f949c2a1766f9`
+
+## Earlier revalidation
+
+The independent review found the registered claim, proof and comparator inputs identical to the previous review. The comparison and control passed again on Go 1.27.0 darwin/arm64.
+
+Previous evidence digest `c007af2e8f7378909fd71f1cbf032bd7efbfe5f13b2a6dee2805fc98b8fef407`.
+
+
+## Earlier revalidation
+
+The independent review checked the exact general payload and prefix or backing equations against Go. The pinned comparison passed 1,070 boundary and 60,000 seeded cases, and the reviewer control passed. Go 1.27.0 darwin/arm64. Sampled seeds were 17, 2718, and 65537.
+
+Previous evidence digest `08c2ac4bf71c74fe2d2930e7dc0484f5c5a624f653c6d1ba91f269923117d73f`.
+
+
+## Pinned replay
+
+The full `encoding/binary` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Encoding/Binary/VarintPut.lean) · [Comparison](../../../../difftest/encoding/binary/varint-put/check.go)
+
+Previous evidence digest `d7be46f7fa18323737e0e6d4401fcc1e19387ed3882d948ba7aaf4ed2959ff23`.
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `ac63e87f58e114df2a262ba928ac2907a92598a426d8a336868f2ccdd1b5c36f`.
 

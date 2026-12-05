@@ -8,7 +8,13 @@ Pinned Go and Lean matched 2,880 fixed and 60,000 sampled inputs at seeds 17, 27
 
 Run the [reviewer control](../../../../difftest/internal/strconv/float-deps/review/main.go) with `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/internal/strconv/float-deps/review`.
 
-Evidence SHA-256: `9144caeae2be4bd439ef9ca60dc6a759dac71cee76de2c4e14922c8f3a1be4f7`
+## Pinned replay
+
+The registered comparison and independent control passed on the current tree with Go 1.27.0 darwin/arm64. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Internal/Strconv/FloatDeps.lean) · [Comparison](../../../../difftest/internal/strconv/float-deps/check.go)
+
+Evidence SHA-256: `d76072481449764d20bcedf158c0e8ac57b902271c5d753eb53e98eb1230d216`
 
 ## Independent review, 2026-11-28
 

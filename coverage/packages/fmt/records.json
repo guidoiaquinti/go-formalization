@@ -1,0 +1,2125 @@
+{
+  "Append": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/PrintSpacing.lean",
+    "model_symbol": "GoLean.Fmt.appendPrint",
+    "claim": "Appends default-formatted arguments with conditional spacing to the caller\u2019s bytes.",
+    "limits": "Checks exact appended bytes with a nonempty binary prefix. Slice capacity, aliasing and allocation are outside the claim. Uses bounded lists of strings, named strings, signed integers, booleans, nil and a plain struct Stringer.",
+    "configurations": "darwin/arm64. 351 fixed cases including empty calls and all ordered triples of seven kinds, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.appendPrint_prefix"
+    ],
+    "check": "difftest/fmt/print-spacing/check.go",
+    "review_sources": [
+      "difftest/fmt/print-spacing/testdata/export_test.go",
+      "difftest/fmt/print-spacing/testdata/spacing_test.go"
+    ]
+  },
+  "Appendf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/DoPrintf.lean",
+    "model_symbol": "GoLean.Fmt.appendf",
+    "claim": "Preserves the destination prefix and appends the formatted bytes.",
+    "limits": "Checks exact appended bytes with a nonempty binary prefix. Allocation and aliasing are outside the claim. Uses bounded format strings and concrete int and string arguments.",
+    "configurations": "darwin/arm64. 186 fixed cases across 31 formats and six argument lists, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.appendf_prefix"
+    ],
+    "check": "difftest/fmt/do-printf/check.go",
+    "review_sources": [
+      "difftest/fmt/do-printf/testdata/export_test.go",
+      "difftest/fmt/do-printf/testdata/printf_test.go"
+    ]
+  },
+  "Appendln": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/PrintSpacing.lean",
+    "model_symbol": "GoLean.Fmt.appendPrintln",
+    "claim": "Appends spaced default-formatted arguments and a trailing newline to the caller\u2019s bytes.",
+    "limits": "Checks exact appended bytes with a nonempty binary prefix, including empty argument lists. Slice capacity, aliasing and allocation are outside the claim. Uses bounded lists of strings, named strings, signed integers, booleans, nil and a plain struct Stringer.",
+    "configurations": "darwin/arm64. 351 fixed cases including empty calls and all ordered triples of seven kinds, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.appendPrintln_prefix"
+    ],
+    "check": "difftest/fmt/print-spacing/check.go",
+    "review_sources": [
+      "difftest/fmt/print-spacing/testdata/export_test.go",
+      "difftest/fmt/print-spacing/testdata/spacing_test.go"
+    ]
+  },
+  "Errorf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ErrorWrap.lean",
+    "model_symbol": "GoLean.Fmt.errorf",
+    "claim": "Returns the formatted error message and selects no unwrap, single unwrap or multiple unwrap according to wrapped argument indices. Multiple wrapping sorts reordered indices, drops duplicates and omits non-error operands.",
+    "limits": "The model takes the formatted message and wrapping metadata from the formatting layer. The Go comparison constructs no-format calls and explicitly indexed %w directives over errors or integers and compares the message separately. Other formatting verbs and custom formatting callbacks are outside scope.",
+    "configurations": "darwin/arm64. 168 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), comparing messages, wrapper kinds, wrapped identities and nil versus empty slices.",
+    "theorems": [
+      "GoLean.Fmt.errorf_noWrap"
+    ],
+    "check": "difftest/fmt/error-wrap/check.go",
+    "review_sources": [
+      "difftest/fmt/error-wrap/testdata/error_wrap_test.go",
+      "difftest/fmt/error-wrap/testdata/export_test.go"
+    ]
+  },
+  "FormatString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/FormatString.lean",
+    "model_symbol": "GoLean.Fmt.formatString",
+    "claim": "Reconstructs percent directives with canonical flag order, optional signed decimal width and precision, and a UTF-8 verb. The Go comparison also checks state call order.",
+    "limits": "Direct calls on a nonpanicking State with five flag responses. The comparison uses host-width Go integers and samples all verb classes including invalid runes.",
+    "configurations": "darwin/arm64. 1,024 fixed directives and 60,000 randomized directives from PCG seeds (17,0), (103,0), and (2027,0), comparing exact output and State callback order.",
+    "theorems": [
+      "GoLean.Fmt.formatString_allFlags"
+    ],
+    "check": "difftest/fmt/format-string/check.go"
+  },
+  "Fprint": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/PrintSpacing.lean",
+    "model_symbol": "GoLean.Fmt.fprint",
+    "claim": "Passes the conditionally spaced rendering to the writer in one call and returns its count and error unchanged.",
+    "limits": "Checks full successful writes, partial writes with and without an error, and zero-count errors with a scripted writer. Checks error identity and exact bytes. Panic and pool behavior are outside the claim. Uses bounded lists of strings, named strings, signed integers, booleans, nil and a plain struct Stringer.",
+    "configurations": "darwin/arm64. 351 fixed cases including empty calls and all ordered triples of seven kinds, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.fprint_writer_result"
+    ],
+    "check": "difftest/fmt/print-spacing/check.go",
+    "review_sources": [
+      "difftest/fmt/print-spacing/testdata/export_test.go",
+      "difftest/fmt/print-spacing/testdata/spacing_test.go"
+    ]
+  },
+  "Fprintf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/DoPrintf.lean",
+    "model_symbol": "GoLean.Fmt.fprintf",
+    "claim": "Sends the formatted bytes in one writer call and returns the writer count and error unchanged.",
+    "limits": "Checks full, partial and failing writes with a scripted writer. Writer panics are outside the claim. Uses bounded format strings and concrete int and string arguments.",
+    "configurations": "darwin/arm64. 186 fixed cases across 31 formats and six argument lists, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.fprintf_writer_result"
+    ],
+    "check": "difftest/fmt/do-printf/check.go",
+    "review_sources": [
+      "difftest/fmt/do-printf/testdata/export_test.go",
+      "difftest/fmt/do-printf/testdata/printf_test.go"
+    ]
+  },
+  "Fprintln": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/PrintSpacing.lean",
+    "model_symbol": "GoLean.Fmt.fprintln",
+    "claim": "Passes the spaced, newline-terminated rendering to the writer in one call and returns its count and error unchanged.",
+    "limits": "Checks full successful writes, partial writes with and without an error, and zero-count errors with a scripted writer. Checks error identity and exact bytes. Panic and pool behavior are outside the claim. Uses bounded lists of strings, named strings, signed integers, booleans, nil and a plain struct Stringer.",
+    "configurations": "darwin/arm64. 351 fixed cases including empty calls and all ordered triples of seven kinds, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.fprintln_writer_result"
+    ],
+    "check": "difftest/fmt/print-spacing/check.go",
+    "review_sources": [
+      "difftest/fmt/print-spacing/testdata/export_test.go",
+      "difftest/fmt/print-spacing/testdata/spacing_test.go"
+    ]
+  },
+  "Fscan": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/DoScan.lean",
+    "model_symbol": "GoLean.Fmt.fscan",
+    "claim": "Scans words from a reader with newline treated as whitespace.",
+    "limits": "Compares completed operand counts, error text and written bytes for string and byte-slice destinations, one nonpointer and one unsupported pointer. Checks string-backed readers, the string wrapper and a temporary stdin file. General destination types, external reader errors and remaining reader state are outside the claim.",
+    "configurations": "darwin/arm64. 96 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), including malformed UTF-8, CRLF and Unicode whitespace.",
+    "theorems": [
+      "GoLean.Fmt.fscan_no_targets"
+    ],
+    "check": "difftest/fmt/do-scan/check.go",
+    "review_sources": [
+      "difftest/fmt/do-scan/testdata/export_test.go",
+      "difftest/fmt/do-scan/testdata/scan_test.go"
+    ]
+  },
+  "Fscanf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/DoScanf.lean",
+    "model_symbol": "GoLean.Fmt.fscanf",
+    "claim": "Scans formatted string and byte-slice values from a reader and returns the completed count and error.",
+    "limits": "Compares completed operand counts, error text and written bytes for string and byte-slice destinations. Tests bounded formats and widths, literal and percent matching, and sampled unsupported verbs. General destination types, external reader errors and remaining reader state are outside the claim.",
+    "configurations": "darwin/arm64. 1,728 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), across string-backed readers, string wrappers and a temporary stdin file.",
+    "theorems": [
+      "GoLean.Fmt.fscanf_empty"
+    ],
+    "check": "difftest/fmt/do-scanf/check.go",
+    "review_sources": [
+      "difftest/fmt/do-scanf/testdata/export_test.go",
+      "difftest/fmt/do-scanf/testdata/scanf_test.go"
+    ]
+  },
+  "Fscanln": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/DoScan.lean",
+    "model_symbol": "GoLean.Fmt.fscanln",
+    "claim": "Scans words from a reader and requires a newline or EOF after the final operand.",
+    "limits": "Compares completed operand counts, error text and written bytes for string and byte-slice destinations, one nonpointer and one unsupported pointer. Checks string-backed readers, the string wrapper and a temporary stdin file. General destination types, external reader errors and remaining reader state are outside the claim.",
+    "configurations": "darwin/arm64. 96 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), including malformed UTF-8, CRLF and Unicode whitespace.",
+    "theorems": [
+      "GoLean.Fmt.fscanln_empty"
+    ],
+    "check": "difftest/fmt/do-scan/check.go",
+    "review_sources": [
+      "difftest/fmt/do-scan/testdata/export_test.go",
+      "difftest/fmt/do-scan/testdata/scan_test.go"
+    ]
+  },
+  "Print": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/PrintSpacing.lean",
+    "model_symbol": "GoLean.Fmt.printStdout",
+    "claim": "Writes the default-formatted arguments with conditional spacing to stdout and returns its byte count and error.",
+    "limits": "Checks exact bytes and returned count via a temporary stdout file, and zero count with a closed-file error via a closed stdout handle. Tests bounded lists of strings, named strings, signed integers, booleans, nil and a plain struct Stringer. Terminal behavior and concurrent stdout changes are outside the claim.",
+    "configurations": "darwin/arm64. 351 fixed cases including empty calls and all ordered triples of seven kinds, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.printStdout_result"
+    ],
+    "check": "difftest/fmt/print-spacing/check.go",
+    "review_sources": [
+      "difftest/fmt/print-spacing/testdata/export_test.go",
+      "difftest/fmt/print-spacing/testdata/spacing_test.go"
+    ]
+  },
+  "Printf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/DoPrintf.lean",
+    "model_symbol": "GoLean.Fmt.printfStdout",
+    "claim": "Writes the formatted bytes to stdout and propagates its count and error.",
+    "limits": "Checks a temporary stdout file and a closed stdout handle. Terminal behavior and concurrent stdout changes are outside the claim. Uses bounded format strings and concrete int and string arguments.",
+    "configurations": "darwin/arm64. 186 fixed cases across 31 formats and six argument lists, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.printfStdout_result"
+    ],
+    "check": "difftest/fmt/do-printf/check.go",
+    "review_sources": [
+      "difftest/fmt/do-printf/testdata/export_test.go",
+      "difftest/fmt/do-printf/testdata/printf_test.go"
+    ]
+  },
+  "Println": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/PrintSpacing.lean",
+    "model_symbol": "GoLean.Fmt.printlnStdout",
+    "claim": "Writes the space-separated default rendering followed by a newline to stdout and returns its byte count and error.",
+    "limits": "Checks exact bytes and returned count via a temporary stdout file, and zero count with a closed-file error via a closed stdout handle. Tests bounded lists of strings, named strings, signed integers, booleans, nil and a plain struct Stringer. Terminal behavior and concurrent stdout changes are outside the claim.",
+    "configurations": "darwin/arm64. 351 fixed cases including empty calls and all ordered triples of seven kinds, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.printlnStdout_result"
+    ],
+    "check": "difftest/fmt/print-spacing/check.go",
+    "review_sources": [
+      "difftest/fmt/print-spacing/testdata/export_test.go",
+      "difftest/fmt/print-spacing/testdata/spacing_test.go"
+    ]
+  },
+  "Scan": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/DoScan.lean",
+    "model_symbol": "GoLean.Fmt.scanStdin",
+    "claim": "Scans words from stdin with newline treated as whitespace.",
+    "limits": "Compares completed operand counts, error text and written bytes for string and byte-slice destinations, one nonpointer and one unsupported pointer. Checks string-backed readers, the string wrapper and a temporary stdin file. General destination types, external reader errors and remaining reader state are outside the claim.",
+    "configurations": "darwin/arm64. 96 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), including malformed UTF-8, CRLF and Unicode whitespace.",
+    "theorems": [
+      "GoLean.Fmt.scanStdin_no_targets"
+    ],
+    "check": "difftest/fmt/do-scan/check.go",
+    "review_sources": [
+      "difftest/fmt/do-scan/testdata/export_test.go",
+      "difftest/fmt/do-scan/testdata/scan_test.go"
+    ]
+  },
+  "Scanf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/DoScanf.lean",
+    "model_symbol": "GoLean.Fmt.scanfStdin",
+    "claim": "Scans formatted string and byte-slice values from stdin and returns the completed count and error.",
+    "limits": "Compares completed operand counts, error text and written bytes for string and byte-slice destinations. Tests bounded formats and widths, literal and percent matching, and sampled unsupported verbs. General destination types, external reader errors and remaining reader state are outside the claim.",
+    "configurations": "darwin/arm64. 1,728 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), across string-backed readers, string wrappers and a temporary stdin file.",
+    "theorems": [
+      "GoLean.Fmt.scanfStdin_empty"
+    ],
+    "check": "difftest/fmt/do-scanf/check.go",
+    "review_sources": [
+      "difftest/fmt/do-scanf/testdata/export_test.go",
+      "difftest/fmt/do-scanf/testdata/scanf_test.go"
+    ]
+  },
+  "Scanln": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/DoScan.lean",
+    "model_symbol": "GoLean.Fmt.scanlnStdin",
+    "claim": "Scans words from stdin and requires a newline or EOF after the final operand.",
+    "limits": "Compares completed operand counts, error text and written bytes for string and byte-slice destinations, one nonpointer and one unsupported pointer. Checks string-backed readers, the string wrapper and a temporary stdin file. General destination types, external reader errors and remaining reader state are outside the claim.",
+    "configurations": "darwin/arm64. 96 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), including malformed UTF-8, CRLF and Unicode whitespace.",
+    "theorems": [
+      "GoLean.Fmt.scanlnStdin_empty"
+    ],
+    "check": "difftest/fmt/do-scan/check.go",
+    "review_sources": [
+      "difftest/fmt/do-scan/testdata/export_test.go",
+      "difftest/fmt/do-scan/testdata/scan_test.go"
+    ]
+  },
+  "Sprint": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/PrintSpacing.lean",
+    "model_symbol": "GoLean.Fmt.sprint",
+    "claim": "Returns the default-formatted concatenation with a space only between adjacent non-string arguments.",
+    "limits": "Compares exact printed bytes for bounded lists of strings, named strings, signed integers, booleans, nil and a plain struct Stringer. Models the rendered bytes at the default formatting boundary. Other formatting methods, side effects, and pool behavior are outside the claim.",
+    "configurations": "darwin/arm64. 351 fixed cases including empty calls and all ordered triples of seven kinds, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.sprint_empty"
+    ],
+    "check": "difftest/fmt/print-spacing/check.go",
+    "review_sources": [
+      "difftest/fmt/print-spacing/testdata/export_test.go",
+      "difftest/fmt/print-spacing/testdata/spacing_test.go"
+    ]
+  },
+  "Sprintf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/DoPrintf.lean",
+    "model_symbol": "GoLean.Fmt.sprintf",
+    "claim": "Returns the formatted bytes as a string, including diagnostics and malformed UTF-8 bytes from string operands.",
+    "limits": "Checks exact output bytes. Uses bounded format strings and concrete int and string arguments.",
+    "configurations": "darwin/arm64. 186 fixed cases across 31 formats and six argument lists, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.sprintf_empty"
+    ],
+    "check": "difftest/fmt/do-printf/check.go",
+    "review_sources": [
+      "difftest/fmt/do-printf/testdata/export_test.go",
+      "difftest/fmt/do-printf/testdata/printf_test.go"
+    ]
+  },
+  "Sprintln": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/PrintSpacing.lean",
+    "model_symbol": "GoLean.Fmt.sprintln",
+    "claim": "Returns the default-formatted arguments separated by spaces and terminated by a newline, including for no arguments.",
+    "limits": "Compares exact printed bytes for bounded lists of strings, named strings, signed integers, booleans, nil and a plain struct Stringer. Models the rendered bytes at the default formatting boundary. Other formatting methods, side effects, and pool behavior are outside the claim.",
+    "configurations": "darwin/arm64. 351 fixed cases including empty calls and all ordered triples of seven kinds, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.sprintln_empty"
+    ],
+    "check": "difftest/fmt/print-spacing/check.go",
+    "review_sources": [
+      "difftest/fmt/print-spacing/testdata/export_test.go",
+      "difftest/fmt/print-spacing/testdata/spacing_test.go"
+    ]
+  },
+  "Sscan": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/DoScan.lean",
+    "model_symbol": "GoLean.Fmt.sscan",
+    "claim": "Scans words from a string with newline treated as whitespace.",
+    "limits": "Compares completed operand counts, error text and written bytes for string and byte-slice destinations, one nonpointer and one unsupported pointer. Checks string-backed readers, the string wrapper and a temporary stdin file. General destination types, external reader errors and remaining reader state are outside the claim.",
+    "configurations": "darwin/arm64. 96 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), including malformed UTF-8, CRLF and Unicode whitespace.",
+    "theorems": [
+      "GoLean.Fmt.sscan_no_targets"
+    ],
+    "check": "difftest/fmt/do-scan/check.go",
+    "review_sources": [
+      "difftest/fmt/do-scan/testdata/export_test.go",
+      "difftest/fmt/do-scan/testdata/scan_test.go"
+    ]
+  },
+  "Sscanf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/DoScanf.lean",
+    "model_symbol": "GoLean.Fmt.sscanf",
+    "claim": "Scans formatted string and byte-slice values from a string and returns the completed count and error.",
+    "limits": "Compares completed operand counts, error text and written bytes for string and byte-slice destinations. Tests bounded formats and widths, literal and percent matching, and sampled unsupported verbs. General destination types, external reader errors and remaining reader state are outside the claim.",
+    "configurations": "darwin/arm64. 1,728 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), across string-backed readers, string wrappers and a temporary stdin file.",
+    "theorems": [
+      "GoLean.Fmt.sscanf_empty"
+    ],
+    "check": "difftest/fmt/do-scanf/check.go",
+    "review_sources": [
+      "difftest/fmt/do-scanf/testdata/export_test.go",
+      "difftest/fmt/do-scanf/testdata/scanf_test.go"
+    ]
+  },
+  "Sscanln": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/DoScan.lean",
+    "model_symbol": "GoLean.Fmt.sscanln",
+    "claim": "Scans words from a string and requires a newline or EOF after the final operand.",
+    "limits": "Compares completed operand counts, error text and written bytes for string and byte-slice destinations, one nonpointer and one unsupported pointer. Checks string-backed readers, the string wrapper and a temporary stdin file. General destination types, external reader errors and remaining reader state are outside the claim.",
+    "configurations": "darwin/arm64. 96 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), including malformed UTF-8, CRLF and Unicode whitespace.",
+    "theorems": [
+      "GoLean.Fmt.sscanln_empty"
+    ],
+    "check": "difftest/fmt/do-scan/check.go",
+    "review_sources": [
+      "difftest/fmt/do-scan/testdata/export_test.go",
+      "difftest/fmt/do-scan/testdata/scan_test.go"
+    ]
+  },
+  "buffer.write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/BufferWrite.lean",
+    "model_symbol": "GoLean.Fmt.bufferWrite",
+    "claim": "Appends all input slice bytes in order.",
+    "limits": "Compares exact buffer contents and writer results. Checks nil and nonempty destinations with and without spare capacity. Backing storage identity, capacity growth, and aliased sources are outside the claim.",
+    "configurations": "darwin/arm64. Direct in-package calls compared with independent byte concatenation and Go rune-to-string conversion. 78,336 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.bufferWrite_suffix"
+    ],
+    "check": "difftest/fmt/buffer-write/check.go",
+    "review_sources": [
+      "difftest/fmt/buffer-write/testdata/export_test.go",
+      "difftest/fmt/buffer-write/testdata/write_test.go"
+    ]
+  },
+  "buffer.writeByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/BufferWrite.lean",
+    "model_symbol": "GoLean.Fmt.bufferWriteByte",
+    "claim": "Appends exactly one byte.",
+    "limits": "Compares exact buffer contents and writer results. Checks nil and nonempty destinations with and without spare capacity. Backing storage identity, capacity growth, and aliased sources are outside the claim.",
+    "configurations": "darwin/arm64. Direct in-package calls compared with independent byte concatenation and Go rune-to-string conversion. 78,336 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.bufferWriteByte_suffix"
+    ],
+    "check": "difftest/fmt/buffer-write/check.go",
+    "review_sources": [
+      "difftest/fmt/buffer-write/testdata/export_test.go",
+      "difftest/fmt/buffer-write/testdata/write_test.go"
+    ]
+  },
+  "buffer.writeRune": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/BufferWrite.lean",
+    "model_symbol": "GoLean.Fmt.bufferWriteRune",
+    "claim": "Appends the UTF-8 encoding of the rune, mapping invalid scalars to U+FFFD.",
+    "limits": "Compares exact buffer contents and writer results. Checks nil and nonempty destinations with and without spare capacity. Backing storage identity, capacity growth, and aliased sources are outside the claim.",
+    "configurations": "darwin/arm64. Direct in-package calls compared with independent byte concatenation and Go rune-to-string conversion. 78,336 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.bufferWriteRune_suffix"
+    ],
+    "check": "difftest/fmt/buffer-write/check.go",
+    "review_sources": [
+      "difftest/fmt/buffer-write/testdata/export_test.go",
+      "difftest/fmt/buffer-write/testdata/write_test.go"
+    ]
+  },
+  "buffer.writeString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/BufferWrite.lean",
+    "model_symbol": "GoLean.Fmt.bufferWriteString",
+    "claim": "Appends all string bytes verbatim, including malformed UTF-8.",
+    "limits": "Compares exact buffer contents and writer results. Checks nil and nonempty destinations with and without spare capacity. Backing storage identity, capacity growth, and aliased sources are outside the claim.",
+    "configurations": "darwin/arm64. Direct in-package calls compared with independent byte concatenation and Go rune-to-string conversion. 78,336 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.bufferWriteString_suffix"
+    ],
+    "check": "difftest/fmt/buffer-write/check.go",
+    "review_sources": [
+      "difftest/fmt/buffer-write/testdata/export_test.go",
+      "difftest/fmt/buffer-write/testdata/write_test.go"
+    ]
+  },
+  "errorHandler": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerErrors.lean",
+    "model_symbol": "GoLean.Fmt.scanErrorHandler",
+    "claim": "Recovers scanError and direct io.EOF, assigns their payload, and rethrows foreign panics with the original identity.",
+    "limits": "Projects errors to identity labels and visible bytes, with direct Go checks of wrapper type and error identity. Covers a foreign error and a foreign pointer panic. Runtime panics and panic(nil) are outside the claim.",
+    "configurations": "darwin/arm64. 80 fixed cases across eight panic or return modes, two prior error states and five byte strings, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.scanErrorHandler_foreign"
+    ],
+    "check": "difftest/fmt/scanner-errors/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-errors/testdata/export_test.go",
+      "difftest/fmt/scanner-errors/testdata/errors_test.go"
+    ]
+  },
+  "errorf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ErrorWrap.lean",
+    "model_symbol": "GoLean.Fmt.privateErrorf",
+    "claim": "Returns nil for an operand-free format without percent. Otherwise returns a plain, single-wrap, or multi-wrap error based on the wrapping operands and ordering.",
+    "limits": "Compares direct helper outputs for literal messages, escaped percent, extra operands, and indexed wrapping directives. Checks error text, wrapper shape and child identity. The model receives formatted text and wrap indices from the formatting boundary.",
+    "configurations": "darwin/arm64. 168 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), each also checking the escaped-percent and extra-operand branches.",
+    "theorems": [
+      "GoLean.Fmt.privateErrorf_plain_fast_path"
+    ],
+    "check": "difftest/fmt/error-wrap/check.go",
+    "review_sources": [
+      "difftest/fmt/error-wrap/testdata/export_test.go",
+      "difftest/fmt/error-wrap/testdata/error_wrap_test.go"
+    ]
+  },
+  "fmt.clearflags": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/Reset.lean",
+    "model_symbol": "GoLean.Fmt.clearflags",
+    "claim": "Clears all nine formatting flags and zeros width and precision while preserving buffer identity and scratch bytes.",
+    "limits": "Models pointer identity as a label. Checks unchanged output-buffer bytes in the Go fixture and all 68 scratch bytes in both Go and Lean. The check samples incoming dimensions and scratch bytes.",
+    "configurations": "darwin/arm64. Direct in-package calls. 13,824 fixed cases covering all 512 flag combinations and all nine nil, aliased or distinct pointer pairings, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.clearflags_preserves_storage"
+    ],
+    "check": "difftest/fmt/reset/check.go",
+    "review_sources": [
+      "difftest/fmt/reset/testdata/export_test.go",
+      "difftest/fmt/reset/testdata/reset_test.go"
+    ]
+  },
+  "fmt.fmtBoolean": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/TextPadding.lean",
+    "model_symbol": "GoLean.Fmt.fmtBoolean",
+    "claim": "Writes true or false with the configured padding.",
+    "limits": "Direct formatter calls with bounded width and precision, valid buffer capacity and arbitrary string bytes. Compares buffer capacity for writePadding and output bytes for every helper.",
+    "configurations": "darwin/arm64. 1,920 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing flag combinations, exact output and rune boundaries.",
+    "theorems": [
+      "GoLean.Fmt.fmtBoolean_noWidth"
+    ],
+    "check": "difftest/fmt/text-padding/check.go",
+    "review_sources": [
+      "difftest/fmt/text-padding/testdata/export_test.go",
+      "difftest/fmt/text-padding/testdata/padding_test.go"
+    ]
+  },
+  "fmt.fmtBs": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/TextPadding.lean",
+    "model_symbol": "GoLean.Fmt.fmtBs",
+    "claim": "Truncates a byte slice to precision and pads the resulting text by rune width.",
+    "limits": "Direct formatter calls with bounded width and precision, valid buffer capacity and arbitrary string bytes. Compares buffer capacity for writePadding and output bytes for every helper.",
+    "configurations": "darwin/arm64. 1,920 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing flag combinations, exact output and rune boundaries.",
+    "theorems": [
+      "GoLean.Fmt.fmtBs_noOptions"
+    ],
+    "check": "difftest/fmt/text-padding/check.go",
+    "review_sources": [
+      "difftest/fmt/text-padding/testdata/export_test.go",
+      "difftest/fmt/text-padding/testdata/padding_test.go"
+    ]
+  },
+  "fmt.fmtBx": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/TextHex.lean",
+    "model_symbol": "GoLean.Fmt.fmtBx",
+    "claim": "Encodes the byte slice in hexadecimal. Nil and empty byte slices produce identical output.",
+    "limits": "Compares exact buffer bytes after a sentinel. Models padding from the emitted ASCII width. Covers the two fmt digit tables and bounded nonnegative width and precision. Buffer allocation and capacity are outside the claim.",
+    "configurations": "darwin/arm64. Direct in-package calls against Go and an independent encoding/hex specification. All 128 flag combinations across 17,920 fixed inputs and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.fmtBx_nil_empty"
+    ],
+    "check": "difftest/fmt/text-hex/check.go",
+    "review_sources": [
+      "difftest/fmt/text-hex/testdata/export_test.go",
+      "difftest/fmt/text-hex/testdata/hex_test.go"
+    ]
+  },
+  "fmt.fmtC": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/Character.lean",
+    "model_symbol": "GoLean.Fmt.fmtC",
+    "claim": "Formats a uint64 as a padded Unicode character. Values above MaxRune format exactly like U+FFFD, including values whose low 32 bits form a valid rune.",
+    "limits": "Compares exact output bytes with bounded nonnegative width. Covers surrogate replacement and exposed padding flags. Scratch buffer contents and allocation are outside the claim.",
+    "configurations": "darwin/arm64. Direct in-package calls, checked against an independent scalar-range and padding specification. 2,160 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.fmtC_overflow"
+    ],
+    "check": "difftest/fmt/character/check.go",
+    "review_sources": [
+      "difftest/fmt/character/testdata/export_test.go",
+      "difftest/fmt/character/testdata/character_test.go"
+    ]
+  },
+  "fmt.fmtFloat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/FloatFormat.lean",
+    "model_symbol": "GoLean.Fmt.fmtFloat",
+    "claim": "Formats a float with the requested verb and precision and applies sign, sharp and padding rules. Positive infinity ignores zero padding.",
+    "limits": "Compares exact buffer bytes for eight normalized float verbs, binary32 and binary64 inputs, bounded width and precision, and the zero flag after the call. Reuses the Lean strconv float renderer. Scratch allocations and malformed internal verbs are outside the claim.",
+    "configurations": "darwin/arm64. Direct calls compared to public Sprintf. 22,528 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.fmtFloat_inf_ignores_zero"
+    ],
+    "check": "difftest/fmt/float-format/check.go",
+    "review_sources": [
+      "difftest/fmt/float-format/testdata/export_test.go",
+      "difftest/fmt/float-format/testdata/float_test.go"
+    ]
+  },
+  "fmt.fmtInteger": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/IntegerFormat.lean",
+    "model_symbol": "GoLean.Fmt.fmtInteger",
+    "claim": "Formats a signed or unsigned integer with the selected radix, sign, prefix, precision and width. A zero value at explicit zero precision produces only space padding and leaves the zero flag intact.",
+    "limits": "Models valid public verb, base and digit-table combinations with bounded nonnegative width and precision. Compares appended bytes and the restored zero flag. Scratch allocations and invalid internal bases are outside the claim.",
+    "configurations": "darwin/arm64. Direct in-package calls compared with public Sprintf and an independent zero-precision rule. 61,440 fixed cases across 256 flag combinations and six verbs, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.fmtInteger_zero_precision"
+    ],
+    "check": "difftest/fmt/integer-format/check.go",
+    "review_sources": [
+      "difftest/fmt/integer-format/testdata/export_test.go",
+      "difftest/fmt/integer-format/testdata/integer_test.go"
+    ]
+  },
+  "fmt.fmtQ": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/TextQuote.lean",
+    "model_symbol": "GoLean.Fmt.fmtQ",
+    "claim": "Applies rune-count precision before testing raw-string eligibility. With sharp and an eligible truncated string, backquotes take priority over ASCII-only escaping. Pads the resulting literal to the requested rune width.",
+    "limits": "Compares exact buffer bytes with a sentinel, bounded nonnegative width and precision, and arbitrary input bytes. Uses public strconv quoting and raw eligibility with independently calculated truncation and padding. Scratch storage and allocation are outside the claim.",
+    "configurations": "darwin/arm64. Direct in-package calls on 17,920 fixed cases crossing 64 flag combinations and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.fmtQ_raw_priority"
+    ],
+    "check": "difftest/fmt/text-quote/check.go",
+    "review_sources": [
+      "difftest/fmt/text-quote/testdata/export_test.go",
+      "difftest/fmt/text-quote/testdata/quote_test.go"
+    ]
+  },
+  "fmt.fmtQc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/Character.lean",
+    "model_symbol": "GoLean.Fmt.fmtQc",
+    "claim": "Formats a padded, single-quoted Go character literal with ASCII-only escaping when plus is set. Values above MaxRune format exactly like U+FFFD.",
+    "limits": "Compares exact output bytes with bounded nonnegative width. The oracle uses public strconv quoting after independently selecting the Unicode scalar and applies rune-count padding. Scratch buffer contents and allocation are outside the claim.",
+    "configurations": "darwin/arm64. Direct in-package calls, checked against public strconv quoting plus independent scalar selection and padding. 2,160 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.fmtQc_overflow"
+    ],
+    "check": "difftest/fmt/character/check.go",
+    "review_sources": [
+      "difftest/fmt/character/testdata/export_test.go",
+      "difftest/fmt/character/testdata/character_test.go"
+    ]
+  },
+  "fmt.fmtS": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/TextPadding.lean",
+    "model_symbol": "GoLean.Fmt.fmtS",
+    "claim": "Truncates a string to precision and pads the resulting text by rune width.",
+    "limits": "Direct formatter calls with bounded width and precision, valid buffer capacity and arbitrary string bytes. Compares buffer capacity for writePadding and output bytes for every helper.",
+    "configurations": "darwin/arm64. 1,920 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing flag combinations, exact output and rune boundaries.",
+    "theorems": [
+      "GoLean.Fmt.fmtS_noOptions"
+    ],
+    "check": "difftest/fmt/text-padding/check.go",
+    "review_sources": [
+      "difftest/fmt/text-padding/testdata/export_test.go",
+      "difftest/fmt/text-padding/testdata/padding_test.go"
+    ]
+  },
+  "fmt.fmtSbx": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/TextHex.lean",
+    "model_symbol": "GoLean.Fmt.fmtSbx",
+    "claim": "Encodes the selected bytes in hexadecimal. A non-nil byte slice takes precedence over the string even when empty.",
+    "limits": "Compares exact buffer bytes after a sentinel. Models padding from the emitted ASCII width. Covers the two fmt digit tables and bounded nonnegative width and precision. Buffer allocation and capacity are outside the claim.",
+    "configurations": "darwin/arm64. Direct in-package calls against Go and an independent encoding/hex specification. All 128 flag combinations across 17,920 fixed inputs and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.fmtSbx_slice_precedence"
+    ],
+    "check": "difftest/fmt/text-hex/check.go",
+    "review_sources": [
+      "difftest/fmt/text-hex/testdata/export_test.go",
+      "difftest/fmt/text-hex/testdata/hex_test.go"
+    ]
+  },
+  "fmt.fmtSx": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/TextHex.lean",
+    "model_symbol": "GoLean.Fmt.fmtSx",
+    "claim": "Encodes the string bytes in hexadecimal. Zero precision emits only the requested padding.",
+    "limits": "Compares exact buffer bytes after a sentinel. Models padding from the emitted ASCII width. Covers the two fmt digit tables and bounded nonnegative width and precision. Buffer allocation and capacity are outside the claim.",
+    "configurations": "darwin/arm64. Direct in-package calls against Go and an independent encoding/hex specification. All 128 flag combinations across 17,920 fixed inputs and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.fmtSx_zero_precision"
+    ],
+    "check": "difftest/fmt/text-hex/check.go",
+    "review_sources": [
+      "difftest/fmt/text-hex/testdata/export_test.go",
+      "difftest/fmt/text-hex/testdata/hex_test.go"
+    ]
+  },
+  "fmt.fmtUnicode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/UnicodeFormat.lean",
+    "model_symbol": "GoLean.Fmt.fmtUnicode",
+    "claim": "Formats U+ followed by uppercase hexadecimal digits with minimum precision four, and appends the unescaped printable rune under sharp. Width uses spaces regardless of the incoming zero flag, which is restored.",
+    "limits": "Compares exact buffer bytes after a sentinel and the resulting zero flag. Covers bounded nonnegative width and precision, including precision across the scratch-buffer capacity boundary. Scratch allocations and intermediate buffer contents are outside the claim.",
+    "configurations": "darwin/arm64. Direct in-package calls against a specification based on strconv.FormatUint, strconv.IsPrint, and rune-count padding. 14,592 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.fmtUnicode_ignores_zero",
+      "GoLean.Fmt.fmtUnicode_restores_zero"
+    ],
+    "check": "difftest/fmt/unicode-format/check.go",
+    "review_sources": [
+      "difftest/fmt/unicode-format/testdata/export_test.go",
+      "difftest/fmt/unicode-format/testdata/unicode_test.go"
+    ]
+  },
+  "fmt.init": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/Reset.lean",
+    "model_symbol": "GoLean.Fmt.init",
+    "claim": "Installs the supplied buffer pointer and clears all formatting flags, width, and precision without changing scratch bytes.",
+    "limits": "Models pointer identity as a label. Checks unchanged output-buffer bytes in the Go fixture and all 68 scratch bytes in both Go and Lean. The check samples incoming dimensions and scratch bytes.",
+    "configurations": "darwin/arm64. Direct in-package calls. 13,824 fixed cases covering all 512 flag combinations and all nine nil, aliased or distinct pointer pairings, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.init_rebinds"
+    ],
+    "check": "difftest/fmt/reset/check.go",
+    "review_sources": [
+      "difftest/fmt/reset/testdata/export_test.go",
+      "difftest/fmt/reset/testdata/reset_test.go"
+    ]
+  },
+  "fmt.pad": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/TextPadding.lean",
+    "model_symbol": "GoLean.Fmt.pad",
+    "claim": "Pads a byte slice by rune count, with invalid UTF-8 bytes counting individually.",
+    "limits": "Direct formatter calls with bounded width and precision, valid buffer capacity and arbitrary string bytes. Compares buffer capacity for writePadding and output bytes for every helper.",
+    "configurations": "darwin/arm64. 1,920 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing flag combinations, exact output and rune boundaries.",
+    "theorems": [
+      "GoLean.Fmt.pad_noWidth"
+    ],
+    "check": "difftest/fmt/text-padding/check.go",
+    "review_sources": [
+      "difftest/fmt/text-padding/testdata/export_test.go",
+      "difftest/fmt/text-padding/testdata/padding_test.go"
+    ]
+  },
+  "fmt.padString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/TextPadding.lean",
+    "model_symbol": "GoLean.Fmt.padString",
+    "claim": "Pads a string by rune count with width and alignment flags.",
+    "limits": "Direct formatter calls with bounded width and precision, valid buffer capacity and arbitrary string bytes. Compares buffer capacity for writePadding and output bytes for every helper.",
+    "configurations": "darwin/arm64. 1,920 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing flag combinations, exact output and rune boundaries.",
+    "theorems": [
+      "GoLean.Fmt.padString_noWidth"
+    ],
+    "check": "difftest/fmt/text-padding/check.go",
+    "review_sources": [
+      "difftest/fmt/text-padding/testdata/export_test.go",
+      "difftest/fmt/text-padding/testdata/padding_test.go"
+    ]
+  },
+  "fmt.truncate": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/TextPadding.lean",
+    "model_symbol": "GoLean.Fmt.truncate",
+    "claim": "Applies rune-count precision to a byte slice without splitting a valid UTF-8 rune.",
+    "limits": "Direct formatter calls with bounded width and precision, valid buffer capacity and arbitrary string bytes. Compares buffer capacity for writePadding and output bytes for every helper.",
+    "configurations": "darwin/arm64. 1,920 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing flag combinations, exact output and rune boundaries.",
+    "theorems": [
+      "GoLean.Fmt.truncate_noPrecision"
+    ],
+    "check": "difftest/fmt/text-padding/check.go",
+    "review_sources": [
+      "difftest/fmt/text-padding/testdata/export_test.go",
+      "difftest/fmt/text-padding/testdata/padding_test.go"
+    ]
+  },
+  "fmt.truncateString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/TextPadding.lean",
+    "model_symbol": "GoLean.Fmt.truncateString",
+    "claim": "Applies rune-count precision to a string without splitting a valid UTF-8 rune.",
+    "limits": "Direct formatter calls with bounded width and precision, valid buffer capacity and arbitrary string bytes. Compares buffer capacity for writePadding and output bytes for every helper.",
+    "configurations": "darwin/arm64. 1,920 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing flag combinations, exact output and rune boundaries.",
+    "theorems": [
+      "GoLean.Fmt.truncateString_zero"
+    ],
+    "check": "difftest/fmt/text-padding/check.go",
+    "review_sources": [
+      "difftest/fmt/text-padding/testdata/export_test.go",
+      "difftest/fmt/text-padding/testdata/padding_test.go"
+    ]
+  },
+  "fmt.writePadding": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/TextPadding.lean",
+    "model_symbol": "GoLean.Fmt.writePadding",
+    "claim": "Appends spaces or left-side zero padding, growing logical capacity when needed.",
+    "limits": "Direct formatter calls with bounded width and precision, valid buffer capacity and arbitrary string bytes. Compares buffer capacity for writePadding and output bytes for every helper.",
+    "configurations": "darwin/arm64. 1,920 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing flag combinations, exact output and rune boundaries.",
+    "theorems": [
+      "GoLean.Fmt.writePadding_zero"
+    ],
+    "check": "difftest/fmt/text-padding/check.go",
+    "review_sources": [
+      "difftest/fmt/text-padding/testdata/export_test.go",
+      "difftest/fmt/text-padding/testdata/padding_test.go"
+    ]
+  },
+  "getField": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/GetField.lean",
+    "model_symbol": "GoLean.Fmt.getField",
+    "claim": "Selects a struct field by index, unwraps a non-nil interface to its dynamic value, and retains a nil interface as a field value.",
+    "limits": "Compares a fixed struct shape with exported and unexported integer, pointer and interface fields, including typed nil, addressability, accessibility, and out-of-range indices. Non-struct values, embedded fields and other dynamic types are outside the claim.",
+    "configurations": "darwin/arm64. 100 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.getField_interface",
+      "GoLean.Fmt.getField_nil_interface"
+    ],
+    "check": "difftest/fmt/get-field/check.go",
+    "review_sources": [
+      "difftest/fmt/get-field/testdata/export_test.go",
+      "difftest/fmt/get-field/testdata/field_test.go"
+    ]
+  },
+  "hasX": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerClasses.lean",
+    "model_symbol": "GoLean.Fmt.scanHasX",
+    "claim": "Reports whether the string contains ASCII x or X.",
+    "limits": "Compares direct helper outputs for int32 rune values and sampled byte strings, including malformed UTF-8. Go scanner consumption and higher-level token behavior are outside the claim.",
+    "configurations": "darwin/arm64. 131,198 fixed cases covering every uint16 residue at both nonnegative and negative inputs plus selected int32 and string boundaries. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.scanHasX_prepend"
+    ],
+    "check": "difftest/fmt/scanner-classes/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-classes/testdata/export_test.go",
+      "difftest/fmt/scanner-classes/testdata/classes_test.go"
+    ]
+  },
+  "hexDigit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerClasses.lean",
+    "model_symbol": "GoLean.Fmt.scanHexDigit",
+    "claim": "Maps ASCII hexadecimal digits to values 0\u201315 and rejects all other runes.",
+    "limits": "Compares direct helper outputs for int32 rune values and sampled byte strings, including malformed UTF-8. Go scanner consumption and higher-level token behavior are outside the claim.",
+    "configurations": "darwin/arm64. 131,198 fixed cases covering every uint16 residue at both nonnegative and negative inputs plus selected int32 and string boundaries. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.scanHexDigit_decimal"
+    ],
+    "check": "difftest/fmt/scanner-classes/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-classes/testdata/export_test.go",
+      "difftest/fmt/scanner-classes/testdata/classes_test.go"
+    ]
+  },
+  "indexRune": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerClasses.lean",
+    "model_symbol": "GoLean.Fmt.scanIndexRune",
+    "claim": "Returns the first matching rune byte offset or -1, decoding malformed UTF-8 through Go range semantics.",
+    "limits": "Compares direct helper outputs for int32 rune values and sampled byte strings, including malformed UTF-8. Go scanner consumption and higher-level token behavior are outside the claim.",
+    "configurations": "darwin/arm64. 131,198 fixed cases covering every uint16 residue at both nonnegative and negative inputs plus selected int32 and string boundaries. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.scanIndexRune_empty",
+      "GoLean.Fmt.scanIndexRune_first"
+    ],
+    "check": "difftest/fmt/scanner-classes/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-classes/testdata/export_test.go",
+      "difftest/fmt/scanner-classes/testdata/classes_test.go"
+    ]
+  },
+  "intFromArg": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ArgumentParsing.lean",
+    "model_symbol": "GoLean.Fmt.intFromArg",
+    "claim": "Consumes an available integer argument if it fits host int and the magnitude limit, and reports absent or unsupported values.",
+    "limits": "Valid byte indexes and nonnegative argument indexes. The comparison uses 64-bit int and samples direct and aliased integer values and unsupported argument types.",
+    "configurations": "darwin/arm64. 360 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing return triples and printer argument flags.",
+    "theorems": [
+      "GoLean.Fmt.intFromArg_missing"
+    ],
+    "check": "difftest/fmt/argument-parsing/check.go",
+    "review_sources": [
+      "difftest/fmt/argument-parsing/testdata/export_test.go",
+      "difftest/fmt/argument-parsing/testdata/argument_test.go"
+    ]
+  },
+  "isSpace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerClasses.lean",
+    "model_symbol": "GoLean.Fmt.scanIsSpace",
+    "claim": "Classifies scanner whitespace using the pinned ranges and uint16 narrowing. Inputs at or above 65536 are rejected.",
+    "limits": "Compares direct helper outputs for int32 rune values and sampled byte strings, including malformed UTF-8. Go scanner consumption and higher-level token behavior are outside the claim.",
+    "configurations": "darwin/arm64. 131,198 fixed cases covering every uint16 residue at both nonnegative and negative inputs plus selected int32 and string boundaries. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.scanIsSpace_high"
+    ],
+    "check": "difftest/fmt/scanner-classes/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-classes/testdata/export_test.go",
+      "difftest/fmt/scanner-classes/testdata/classes_test.go"
+    ]
+  },
+  "newPrinter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/PrinterLifecycle.lean",
+    "model_symbol": "GoLean.Fmt.newPrinter",
+    "claim": "Clears panic, error and wrapping modes, resets formatter flags and dimensions, and binds the formatter to the printer buffer.",
+    "limits": "Compares visible flags, dimensions, formatter buffer binding, slice lengths, capacities and nilness. The Go fixture separately checks cached object identity and a scratch byte. Pool retention and concurrent pool behavior are outside the claim.",
+    "configurations": "darwin/arm64. 3,200 fixed cases across 128 incoming flag combinations and both allocation thresholds, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.newPrinter_rebinds"
+    ],
+    "check": "difftest/fmt/printer-lifecycle/check.go",
+    "review_sources": [
+      "difftest/fmt/printer-lifecycle/testdata/export_test.go",
+      "difftest/fmt/printer-lifecycle/testdata/lifecycle_test.go"
+    ]
+  },
+  "newScanState": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerLifecycle.lean",
+    "model_symbol": "GoLean.Fmt.newScanState",
+    "claim": "Uses the supplied RuneScanner directly or wraps a byte reader, resets scanner counters and EOF, and initializes newline policy and width limits.",
+    "limits": "Compares visible scanner fields, reader selection, token length and capacity. The Go fixture separately checks cached object identity, returned save state and backing bytes. Actual pool retention and concurrent pool behavior are outside the claim.",
+    "configurations": "darwin/arm64. 1,280 fixed cases across 128 flag combinations and capacities around 1024, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.newScanState_resets_count"
+    ],
+    "check": "difftest/fmt/scanner-lifecycle/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-lifecycle/testdata/export_test.go",
+      "difftest/fmt/scanner-lifecycle/testdata/lifecycle_test.go"
+    ]
+  },
+  "notSpace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerClasses.lean",
+    "model_symbol": "GoLean.Fmt.scanNotSpace",
+    "claim": "Returns the complement of scanner whitespace classification.",
+    "limits": "Compares direct helper outputs for int32 rune values and sampled byte strings, including malformed UTF-8. Go scanner consumption and higher-level token behavior are outside the claim.",
+    "configurations": "darwin/arm64. 131,198 fixed cases covering every uint16 residue at both nonnegative and negative inputs plus selected int32 and string boundaries. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.scanNotSpace_complement"
+    ],
+    "check": "difftest/fmt/scanner-classes/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-classes/testdata/export_test.go",
+      "difftest/fmt/scanner-classes/testdata/classes_test.go"
+    ]
+  },
+  "parseArgNumber": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ArgumentParsing.lean",
+    "model_symbol": "GoLean.Fmt.parseArgNumber",
+    "claim": "Parses a bracketed one-based argument index and reports the byte span and syntax result.",
+    "limits": "Valid byte indexes and nonnegative argument indexes. The comparison uses 64-bit int and samples direct and aliased integer values and unsupported argument types.",
+    "configurations": "darwin/arm64. 360 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing return triples and printer argument flags.",
+    "theorems": [
+      "GoLean.Fmt.parseArgNumber_zero"
+    ],
+    "check": "difftest/fmt/argument-parsing/check.go",
+    "review_sources": [
+      "difftest/fmt/argument-parsing/testdata/export_test.go",
+      "difftest/fmt/argument-parsing/testdata/argument_test.go"
+    ]
+  },
+  "parsenum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ArgumentParsing.lean",
+    "model_symbol": "GoLean.Fmt.parseNum",
+    "claim": "Parses an ASCII decimal prefix, returning the stopping byte index or the bound on excessive magnitude.",
+    "limits": "Valid byte indexes and nonnegative argument indexes. The comparison uses 64-bit int and samples direct and aliased integer values and unsupported argument types.",
+    "configurations": "darwin/arm64. 360 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing return triples and printer argument flags.",
+    "theorems": [
+      "GoLean.Fmt.parseNum_empty"
+    ],
+    "check": "difftest/fmt/argument-parsing/check.go",
+    "review_sources": [
+      "difftest/fmt/argument-parsing/testdata/export_test.go",
+      "difftest/fmt/argument-parsing/testdata/argument_test.go"
+    ]
+  },
+  "pp.Flag": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/PPState.lean",
+    "model_symbol": "GoLean.Fmt.ppFlag",
+    "claim": "Reports the selected flag, including the plusV and sharpV aliases, and returns false for unsupported flag values.",
+    "limits": "Direct calls on nonnil printer state. Compares 64-bit Go int width, precision and flag arguments; formatter parsing is outside this projection.",
+    "configurations": "darwin/arm64. 32,868 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), including every seven-bit flag mask paired with every byte flag, integer extrema and signed nonbyte flags.",
+    "theorems": [
+      "GoLean.Fmt.ppFlag_plusV"
+    ],
+    "check": "difftest/fmt/pp-state/check.go",
+    "review_sources": [
+      "difftest/fmt/pp-state/testdata/pp_state_test.go",
+      "difftest/fmt/pp-state/testdata/pp_state_export_test.go"
+    ]
+  },
+  "pp.Precision": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/PPState.lean",
+    "model_symbol": "GoLean.Fmt.ppPrecision",
+    "claim": "Returns the stored precision and its presence bit, including the stored precision when the presence bit is false.",
+    "limits": "Direct calls on nonnil printer state. Compares 64-bit Go int width, precision and flag arguments; formatter parsing is outside this projection.",
+    "configurations": "darwin/arm64. 32,868 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), including every seven-bit flag mask paired with every byte flag, integer extrema and signed nonbyte flags.",
+    "theorems": [
+      "GoLean.Fmt.ppPrecision_absent"
+    ],
+    "check": "difftest/fmt/pp-state/check.go",
+    "review_sources": [
+      "difftest/fmt/pp-state/testdata/pp_state_test.go",
+      "difftest/fmt/pp-state/testdata/pp_state_export_test.go"
+    ]
+  },
+  "pp.Width": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/PPState.lean",
+    "model_symbol": "GoLean.Fmt.ppWidth",
+    "claim": "Returns the stored width and its presence bit, including the stored width when the presence bit is false.",
+    "limits": "Direct calls on nonnil printer state. Compares 64-bit Go int width, precision and flag arguments; formatter parsing is outside this projection.",
+    "configurations": "darwin/arm64. 32,868 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), including every seven-bit flag mask paired with every byte flag, integer extrema and signed nonbyte flags.",
+    "theorems": [
+      "GoLean.Fmt.ppWidth_absent"
+    ],
+    "check": "difftest/fmt/pp-state/check.go",
+    "review_sources": [
+      "difftest/fmt/pp-state/testdata/pp_state_test.go",
+      "difftest/fmt/pp-state/testdata/pp_state_export_test.go"
+    ]
+  },
+  "pp.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/BufferWrite.lean",
+    "model_symbol": "GoLean.Fmt.ppWrite",
+    "claim": "Appends slice bytes, returns their byte count, and returns a nil error.",
+    "limits": "Compares exact buffer contents and writer results. Checks nil and nonempty destinations with and without spare capacity. Backing storage identity, capacity growth, and aliased sources are outside the claim.",
+    "configurations": "darwin/arm64. Direct in-package calls compared with independent byte concatenation and Go rune-to-string conversion. 78,336 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ppWrite_count"
+    ],
+    "check": "difftest/fmt/buffer-write/check.go",
+    "review_sources": [
+      "difftest/fmt/buffer-write/testdata/export_test.go",
+      "difftest/fmt/buffer-write/testdata/write_test.go"
+    ]
+  },
+  "pp.WriteString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/BufferWrite.lean",
+    "model_symbol": "GoLean.Fmt.ppWriteString",
+    "claim": "Appends string bytes, returns their byte count, and returns a nil error.",
+    "limits": "Compares exact buffer contents and writer results. Checks nil and nonempty destinations with and without spare capacity. Backing storage identity, capacity growth, and aliased sources are outside the claim.",
+    "configurations": "darwin/arm64. Direct in-package calls compared with independent byte concatenation and Go rune-to-string conversion. 78,336 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ppWriteString_count"
+    ],
+    "check": "difftest/fmt/buffer-write/check.go",
+    "review_sources": [
+      "difftest/fmt/buffer-write/testdata/export_test.go",
+      "difftest/fmt/buffer-write/testdata/write_test.go"
+    ]
+  },
+  "pp.argNumber": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ArgumentParsing.lean",
+    "model_symbol": "GoLean.Fmt.argNumber",
+    "claim": "Applies an indexed argument selector and updates reordered and goodArgNum flags.",
+    "limits": "Valid byte indexes and nonnegative argument indexes. The comparison uses 64-bit int and samples direct and aliased integer values and unsupported argument types.",
+    "configurations": "darwin/arm64. 360 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing return triples and printer argument flags.",
+    "theorems": [
+      "GoLean.Fmt.argNumber_absent"
+    ],
+    "check": "difftest/fmt/argument-parsing/check.go",
+    "review_sources": [
+      "difftest/fmt/argument-parsing/testdata/export_test.go",
+      "difftest/fmt/argument-parsing/testdata/argument_test.go"
+    ]
+  },
+  "pp.badArgNum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ArgumentDiagnostics.lean",
+    "model_symbol": "GoLean.Fmt.ppBadArgNum",
+    "claim": "Preserves the existing output prefix and appends the percent-bang marker, UTF-8 verb, and (BADINDEX) diagnostic.",
+    "limits": "Compares exact buffer bytes for arbitrary sampled int32 verbs and byte prefixes. Formatter parsing, backing storage, and printer pool state are outside the claim.",
+    "configurations": "darwin/arm64. 76 fixed cases including UTF-8 boundaries and invalid runes, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ppBadArgNum_keeps_buffer",
+      "GoLean.Fmt.ppBadArgNum_output"
+    ],
+    "check": "difftest/fmt/argument-diagnostics/check.go",
+    "control": "coverage/packages/fmt/controls/ArgumentDiagnostics/main.go",
+    "review_sources": [
+      "coverage/packages/fmt/controls/ArgumentDiagnostics/diagnostics_test.go.txt",
+      "difftest/fmt/argument-diagnostics/testdata/export_test.go",
+      "difftest/fmt/argument-diagnostics/testdata/diagnostics_test.go"
+    ],
+    "review": "coverage/packages/fmt/pp.badArgNum.md"
+  },
+  "pp.badVerb": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ArgumentDiagnostics.lean",
+    "model_symbol": "GoLean.Fmt.ppBadVerb",
+    "claim": "Appends a bad-verb diagnostic selecting the concrete argument before the reflected value, uses <nil> when neither is available, and clears erroring after rendering.",
+    "limits": "Checks exact bytes and final erroring state for absent values, a concrete integer with a competing reflected value, a reflected boolean, and a named string with a panic-on-call String method. Type naming and general value formatting are modeled as dependency outputs.",
+    "configurations": "darwin/arm64. Four argument configurations per row over 76 fixed and 60,000 randomized rows from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ppBadVerb_prefers_arg",
+      "GoLean.Fmt.ppBadVerb_output"
+    ],
+    "check": "difftest/fmt/argument-diagnostics/check.go",
+    "control": "coverage/packages/fmt/controls/ArgumentDiagnostics/main.go",
+    "review_sources": [
+      "coverage/packages/fmt/controls/ArgumentDiagnostics/diagnostics_test.go.txt",
+      "difftest/fmt/argument-diagnostics/testdata/export_test.go",
+      "difftest/fmt/argument-diagnostics/testdata/diagnostics_test.go"
+    ],
+    "review": "coverage/packages/fmt/pp.badVerb.md"
+  },
+  "pp.catchPanic": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ArgumentDiagnostics.lean",
+    "model_symbol": "GoLean.Fmt.ppCatchPanic",
+    "claim": "Recovers method panics, prints <nil> for a nil pointer, signals rethrow for a nested panic, and otherwise appends a panic diagnostic given the default rendering of the payload.",
+    "limits": "Checks exact bytes, the original panic payload on rethrow, formatting flags, panicking state, and width and precision. Covers String and Format labels with a plain string panic payload. Flag restoration and payload equality on rethrow are differential checks only. Arbitrary payload rendering and runtime-generated panic values are outside the claim.",
+    "configurations": "darwin/arm64. Four panic configurations per row over 76 fixed and 60,000 randomized rows from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ppCatchPanic_rethrows",
+      "GoLean.Fmt.ppCatchPanic_no_payload",
+      "GoLean.Fmt.ppCatchPanic_nil_pointer",
+      "GoLean.Fmt.ppCatchPanic_ordinary"
+    ],
+    "check": "difftest/fmt/argument-diagnostics/check.go",
+    "control": "coverage/packages/fmt/controls/ArgumentDiagnostics/main.go",
+    "review_sources": [
+      "coverage/packages/fmt/controls/ArgumentDiagnostics/diagnostics_test.go.txt",
+      "difftest/fmt/argument-diagnostics/testdata/export_test.go",
+      "difftest/fmt/argument-diagnostics/testdata/diagnostics_test.go"
+    ],
+    "review": "coverage/packages/fmt/pp.catchPanic.md"
+  },
+  "pp.doPrint": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/PrintSpacing.lean",
+    "model_symbol": "GoLean.Fmt.ppDoPrint",
+    "claim": "Appends default-formatted arguments, adding a space only between adjacent non-string arguments.",
+    "limits": "Compares exact printed bytes for bounded lists of strings, named strings, signed integers, booleans, nil and a plain struct Stringer. Models the rendered bytes at the default formatting boundary. Other formatting methods, side effects, and pool behavior are outside the claim.",
+    "configurations": "darwin/arm64. 351 fixed cases including empty calls and all ordered triples of seven kinds, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ppDoPrint_prefix"
+    ],
+    "check": "difftest/fmt/print-spacing/check.go",
+    "review_sources": [
+      "difftest/fmt/print-spacing/testdata/export_test.go",
+      "difftest/fmt/print-spacing/testdata/spacing_test.go"
+    ]
+  },
+  "pp.doPrintf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/DoPrintf.lean",
+    "model_symbol": "GoLean.Fmt.ppDoPrintf",
+    "claim": "Processes literals, flags, argument indices, width and precision, then dispatches the verb or appends the corresponding formatting diagnostic. Reports operand reordering and records wrapping indices.",
+    "limits": "Compares exact buffer bytes, reordered flag and wrapping index list for bounded formats and concrete int and string operands. The model combines the fast and general paths for the sampled inputs. Valid wrapping errors, custom formatting methods, other operand kinds and out-of-profile directives remain outside the claim.",
+    "configurations": "darwin/arm64. 186 fixed cases across 31 formats and six argument lists, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0). Direct in-package calls with bytes compared to public Sprintf.",
+    "theorems": [
+      "GoLean.Fmt.ppDoPrintf_empty"
+    ],
+    "check": "difftest/fmt/do-printf/check.go",
+    "review_sources": [
+      "difftest/fmt/do-printf/testdata/export_test.go",
+      "difftest/fmt/do-printf/testdata/printf_test.go"
+    ]
+  },
+  "pp.doPrintln": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/PrintSpacing.lean",
+    "model_symbol": "GoLean.Fmt.ppDoPrintln",
+    "claim": "Appends default-formatted arguments separated by spaces and then appends one newline.",
+    "limits": "Compares exact printed bytes for bounded lists of strings, named strings, signed integers, booleans, nil and a plain struct Stringer. Models the rendered bytes at the default formatting boundary. Other formatting methods, side effects, and pool behavior are outside the claim.",
+    "configurations": "darwin/arm64. 351 fixed cases including empty calls and all ordered triples of seven kinds, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ppDoPrintln_newline"
+    ],
+    "check": "difftest/fmt/print-spacing/check.go",
+    "review_sources": [
+      "difftest/fmt/print-spacing/testdata/export_test.go",
+      "difftest/fmt/print-spacing/testdata/spacing_test.go"
+    ]
+  },
+  "pp.fmt0x64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/IntegerFormat.lean",
+    "model_symbol": "GoLean.Fmt.ppFmt0x64",
+    "claim": "Formats an unsigned uint64 as lowercase hexadecimal, selects the sharp prefix branch from leading0x, and restores the original sharp and zero flags.",
+    "limits": "Compares exact output bytes and post-call flags for bounded nonnegative width and precision. The public oracle formats unsigned values with x or sharp x. Scratch allocations are outside the claim.",
+    "configurations": "darwin/arm64. Direct in-package calls with both leading0x values on each of 121,440 rows. 61,440 fixed rows cross 256 incoming flag combinations and six source verbs in the shared driver. The 60,000 randomized rows use PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ppFmt0x64_restores_sharp"
+    ],
+    "check": "difftest/fmt/integer-format/check.go",
+    "review_sources": [
+      "difftest/fmt/integer-format/testdata/export_test.go",
+      "difftest/fmt/integer-format/testdata/integer_test.go"
+    ]
+  },
+  "pp.fmtBool": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/BoolDispatch.lean",
+    "model_symbol": "GoLean.Fmt.ppFmtBool",
+    "claim": "Formats true and false identically under t and v, with width and padding, and routes unsupported verbs to the bad-verb diagnostic.",
+    "limits": "Compares exact buffer bytes for concrete bool arguments, reflected bool values and the absent diagnostic argument. Bounded nonnegative width and precision. Named boolean diagnostics and printer pool state are outside the claim.",
+    "configurations": "darwin/arm64. Direct in-package calls compared with independent padding and diagnostic construction. 24,576 fixed cases over both values, eight verbs, all 128 flag combinations and three argument modes, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ppFmtBool_default_verb"
+    ],
+    "check": "difftest/fmt/bool-dispatch/check.go",
+    "review_sources": [
+      "difftest/fmt/bool-dispatch/testdata/export_test.go",
+      "difftest/fmt/bool-dispatch/testdata/dispatch_test.go"
+    ]
+  },
+  "pp.fmtBytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/BytesDispatch.lean",
+    "model_symbol": "GoLean.Fmt.ppFmtBytes",
+    "claim": "Routes byte slices to numeric, text, hexadecimal, or quoted formatting and distinguishes nil from non-nil empty slices under sharp-v.",
+    "limits": "Compares exact buffer bytes for concrete byte slices and parser-normalized flags. Covers all explicit branches and the sampled reflective fallback verbs, including unsupported verbs. Named slice type names and general reflection state are outside the claim.",
+    "configurations": "darwin/arm64. Direct in-package calls compared with public Sprintf and the sharp-v empty and nil spellings. 79,872 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0). Initial case 53726 (width 8, precision 0, flags 58, verb z, bytes 2200c3a9ff3bc3a9ff008000) exposed a fixture-only mismatch: raw width was populated despite width being absent, so a zero byte received eight spaces in its diagnostic. The fixture now initializes only present dimensions.",
+    "theorems": [
+      "GoLean.Fmt.ppFmtBytes_sharp_nil"
+    ],
+    "check": "difftest/fmt/bytes-dispatch/check.go",
+    "review_sources": [
+      "difftest/fmt/bytes-dispatch/testdata/export_test.go",
+      "difftest/fmt/bytes-dispatch/testdata/dispatch_test.go"
+    ]
+  },
+  "pp.fmtComplex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/FloatFormat.lean",
+    "model_symbol": "GoLean.Fmt.ppFmtComplex",
+    "claim": "Formats the two components at half the requested bit size, forces an imaginary sign, restores the plus flag, and emits one diagnostic for an unsupported verb.",
+    "limits": "Compares exact bytes for concrete float32, float64, complex64 and complex128 arguments with bounded width and precision. Covers ten supported verbs and one unsupported verb. Named types, arbitrary diagnostics, and storage allocation are outside the claim.",
+    "configurations": "darwin/arm64. Direct calls compared to public Sprintf. 22,528 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ppFmtComplex_restores_plus"
+    ],
+    "check": "difftest/fmt/float-format/check.go",
+    "review_sources": [
+      "difftest/fmt/float-format/testdata/export_test.go",
+      "difftest/fmt/float-format/testdata/float_test.go"
+    ]
+  },
+  "pp.fmtFloat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/FloatFormat.lean",
+    "model_symbol": "GoLean.Fmt.ppFmtFloat",
+    "claim": "Selects the supported formatter verb and default precision, including v as g and F as f, and emits a bad-verb diagnostic for unsupported verbs.",
+    "limits": "Compares exact bytes for concrete float32, float64, complex64 and complex128 arguments with bounded width and precision. Covers ten supported verbs and one unsupported verb. Named types, arbitrary diagnostics, and storage allocation are outside the claim.",
+    "configurations": "darwin/arm64. Direct calls compared to public Sprintf. 22,528 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ppFmtFloat_upper_F"
+    ],
+    "check": "difftest/fmt/float-format/check.go",
+    "review_sources": [
+      "difftest/fmt/float-format/testdata/export_test.go",
+      "difftest/fmt/float-format/testdata/float_test.go"
+    ]
+  },
+  "pp.fmtInteger": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/IntegerDispatch.lean",
+    "model_symbol": "GoLean.Fmt.ppFmtInteger",
+    "claim": "Dispatches integer verbs to radix, character, quoted-character or Unicode formatting, with unsigned sharp-v routed to prefixed lowercase hexadecimal. Produces a diagnostic for unsupported verbs.",
+    "limits": "Compares exact output bytes for concrete int64 and uint64 arguments, including unknown ASCII and Unicode verbs, with bounded nonnegative width and precision. Named and reflect-backed argument types in diagnostics and printer pool state are outside the claim.",
+    "configurations": "darwin/arm64. Direct in-package calls compared with public Sprintf and the unsigned sharp-v equivalence. 64,512 fixed cases across 256 flags and 12 verbs, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ppFmtInteger_sharp_unsigned"
+    ],
+    "check": "difftest/fmt/integer-dispatch/check.go",
+    "review_sources": [
+      "difftest/fmt/integer-dispatch/testdata/export_test.go",
+      "difftest/fmt/integer-dispatch/testdata/dispatch_test.go"
+    ]
+  },
+  "pp.fmtPointer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/PointerFormat.lean",
+    "model_symbol": "GoLean.Fmt.ppFmtPointer",
+    "claim": "Formats nil and non-nil addresses for the accepted reflection kinds and supported pointer and integer verbs. Sharp-v renders a zero address as (type)(nil) regardless of formatting dimensions.",
+    "limits": "Projects reflection to address and type name, sampling nil and live values for all six accepted kinds, plus bool for invalid-kind diagnostics. The model accepts diagnostic bytes from the caller. Unsupported verbs on accepted kinds, arbitrary diagnostic argument types, and printer pool state remain outside the checked domain.",
+    "configurations": "darwin/arm64. Direct in-package calls compared with independent nil and type-wrapper construction and public integer formatting of the same observed uintptr. 32,258 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ppFmtPointer_sharp_nil"
+    ],
+    "check": "difftest/fmt/pointer-format/check.go",
+    "review_sources": [
+      "difftest/fmt/pointer-format/testdata/export_test.go",
+      "difftest/fmt/pointer-format/testdata/pointer_test.go"
+    ]
+  },
+  "pp.fmtString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/StringDispatch.lean",
+    "model_symbol": "GoLean.Fmt.ppFmtString",
+    "claim": "Routes plain, quoted, and hexadecimal string verbs to the corresponding formatter and emits a diagnostic for unsupported verbs. Sharp-v formats a string like ordinary q after flag normalization.",
+    "limits": "Compares exact buffer bytes for concrete strings with bounded nonnegative width and precision, including malformed UTF-8. Named and reflected argument diagnostics and printer pool state are outside the claim.",
+    "configurations": "darwin/arm64. Direct in-package calls compared with public Sprintf and the sharp-v equivalence. 43,008 fixed cases across eight verbs and 128 flag combinations, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ppFmtString_sharp_default"
+    ],
+    "check": "difftest/fmt/string-dispatch/check.go",
+    "review_sources": [
+      "difftest/fmt/string-dispatch/testdata/export_test.go",
+      "difftest/fmt/string-dispatch/testdata/dispatch_test.go"
+    ]
+  },
+  "pp.free": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/PrinterLifecycle.lean",
+    "model_symbol": "GoLean.Fmt.freePrinter",
+    "claim": "Clears output and wrapped-error slice lengths, dropping backing storage above the respective capacity thresholds.",
+    "limits": "Compares visible flags, dimensions, formatter buffer binding, slice lengths, capacities and nilness. The Go fixture separately checks cached object identity and a scratch byte. Pool retention and concurrent pool behavior are outside the claim.",
+    "configurations": "darwin/arm64. 3,200 fixed cases across 128 incoming flag combinations and both allocation thresholds, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.freePrinter_lengths"
+    ],
+    "check": "difftest/fmt/printer-lifecycle/check.go",
+    "review_sources": [
+      "difftest/fmt/printer-lifecycle/testdata/export_test.go",
+      "difftest/fmt/printer-lifecycle/testdata/lifecycle_test.go"
+    ]
+  },
+  "pp.handleMethods": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/HandleMethods.lean",
+    "model_symbol": "GoLean.Fmt.ppHandleMethods",
+    "claim": "Suppresses methods while producing diagnostics, validates wrapping for w, gives Formatter precedence, and selects GoString, Error or String according to verb and sharp-v state.",
+    "limits": "Compares handled status and exact output bytes for six concrete method profiles with fixed callback responses. Callback side effects, panic recovery, width, and precision are outside the claim.",
+    "configurations": "darwin/arm64. 576 fixed cases over six method profiles, 12 verbs, and eight flag combinations, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ppHandleMethods_suppressed"
+    ],
+    "check": "difftest/fmt/handle-methods/check.go",
+    "review_sources": [
+      "difftest/fmt/handle-methods/testdata/export_test.go",
+      "difftest/fmt/handle-methods/testdata/methods_test.go"
+    ]
+  },
+  "pp.missingArg": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ArgumentDiagnostics.lean",
+    "model_symbol": "GoLean.Fmt.ppMissingArg",
+    "claim": "Preserves the existing output prefix and appends the percent-bang marker, UTF-8 verb, and (MISSING) diagnostic.",
+    "limits": "Compares exact buffer bytes for arbitrary sampled int32 verbs and byte prefixes. Formatter parsing, backing storage, and printer pool state are outside the claim.",
+    "configurations": "darwin/arm64. 76 fixed cases including UTF-8 boundaries and invalid runes, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ppMissingArg_keeps_buffer",
+      "GoLean.Fmt.ppMissingArg_output"
+    ],
+    "check": "difftest/fmt/argument-diagnostics/check.go",
+    "control": "coverage/packages/fmt/controls/ArgumentDiagnostics/main.go",
+    "review_sources": [
+      "coverage/packages/fmt/controls/ArgumentDiagnostics/diagnostics_test.go.txt",
+      "difftest/fmt/argument-diagnostics/testdata/export_test.go",
+      "difftest/fmt/argument-diagnostics/testdata/diagnostics_test.go"
+    ],
+    "review": "coverage/packages/fmt/pp.missingArg.md"
+  },
+  "pp.printArg": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/PrintArg.lean",
+    "model_symbol": "GoLean.Fmt.ppPrintArg",
+    "claim": "Handles nil and type reporting, routes sampled pointer verbs, and dispatches concrete primitive arguments to their default or verb-specific formatters.",
+    "limits": "Compares exact buffer bytes for 20 concrete argument profiles and sampled verbs. The byte slice and pointer cases use nil values. General reflect.Value arguments, custom formatting methods, live addresses, and full printer flag state are outside the claim.",
+    "configurations": "darwin/arm64. 240 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), compared against public Sprintf.",
+    "theorems": [
+      "GoLean.Fmt.ppPrintArg_nil_type"
+    ],
+    "check": "difftest/fmt/print-arg/check.go",
+    "review_sources": [
+      "difftest/fmt/print-arg/testdata/export_test.go",
+      "difftest/fmt/print-arg/testdata/arg_test.go"
+    ]
+  },
+  "pp.printValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/PrintValue.lean",
+    "model_symbol": "GoLean.Fmt.ppPrintValue",
+    "claim": "Renders sampled reflected compound values recursively, including nil shapes, Go-syntax delimiters, struct field names, top-level compound pointer dereference, and byte-array string verbs.",
+    "limits": "Compares exact buffer bytes for eleven concrete reflection profiles with bounded nesting. Map order is taken at the fmtsort dependency boundary and checked on a two-key string map. Recursive method dispatch, cycles, live pointer addresses, and general reflection kinds and verbs are outside the claim.",
+    "configurations": "darwin/arm64. 336 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), compared against public Sprintf and the typed nil interface spelling.",
+    "theorems": [
+      "GoLean.Fmt.ppPrintValue_invalid_root"
+    ],
+    "check": "difftest/fmt/print-value/check.go",
+    "review_sources": [
+      "difftest/fmt/print-value/testdata/export_test.go",
+      "difftest/fmt/print-value/testdata/value_test.go"
+    ]
+  },
+  "pp.unknownType": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ArgumentDiagnostics.lean",
+    "model_symbol": "GoLean.Fmt.ppUnknownType",
+    "claim": "Preserves existing output and appends <nil> for an invalid reflect.Value or the type string flanked by question marks for a valid value.",
+    "limits": "Checks invalid reflection values, valid nil pointers, interfaces and maps, integers, and byte arrays of lengths 0 through 32. Type name generation, printer state beyond output bytes and allocation are outside the claim.",
+    "configurations": "darwin/arm64. Six reflection values per row over 76 fixed and 60,000 randomized rows from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ppUnknownType_missing",
+      "GoLean.Fmt.ppUnknownType_named"
+    ],
+    "check": "difftest/fmt/argument-diagnostics/check.go",
+    "control": "coverage/packages/fmt/controls/ArgumentDiagnostics/main.go",
+    "review_sources": [
+      "coverage/packages/fmt/controls/ArgumentDiagnostics/diagnostics_test.go.txt",
+      "difftest/fmt/argument-diagnostics/testdata/export_test.go",
+      "difftest/fmt/argument-diagnostics/testdata/diagnostics_test.go"
+    ],
+    "review": "coverage/packages/fmt/pp.unknownType.md"
+  },
+  "readRune.ReadRune": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/RuneAdapter.lean",
+    "model_symbol": "GoLean.Fmt.adapterReadRune",
+    "claim": "Decodes a rune, retains extra bytes after a malformed sequence, and returns the encoded rune width on replay after unread.",
+    "limits": "Compares eight-call sequences from the initial adapter state. Checks rune, size, error identity, peek state, pending bytes, and source consumption. The reader returns bytes before a fixed terminal EOF or non-EOF error; simultaneous bytes and errors, empty reads before more input, and scratch capacity are outside the claim.",
+    "configurations": "darwin/arm64. 91,854 fixed cases exhaust all eight-operation sequences over seven inputs and both terminal conditions. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), plus explicit replay-width, pending-priority and double-unread assertions.",
+    "theorems": [
+      "GoLean.Fmt.adapterReadRune_replay"
+    ],
+    "check": "difftest/fmt/rune-adapter/check.go",
+    "review_sources": [
+      "difftest/fmt/rune-adapter/testdata/export_test.go",
+      "difftest/fmt/rune-adapter/testdata/adapter_test.go"
+    ]
+  },
+  "readRune.UnreadRune": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/RuneAdapter.lean",
+    "model_symbol": "GoLean.Fmt.adapterUnreadRune",
+    "claim": "Schedules the previous rune for replay using the complemented peek field and rejects a second unread.",
+    "limits": "Compares eight-call sequences from the initial adapter state. Checks rune, size, error identity, peek state, pending bytes, and source consumption. The reader returns bytes before a fixed terminal EOF or non-EOF error; simultaneous bytes and errors, empty reads before more input, and scratch capacity are outside the claim.",
+    "configurations": "darwin/arm64. 91,854 fixed cases exhaust all eight-operation sequences over seven inputs and both terminal conditions. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), plus explicit replay-width, pending-priority and double-unread assertions.",
+    "theorems": [
+      "GoLean.Fmt.adapterUnreadRune_twice"
+    ],
+    "check": "difftest/fmt/rune-adapter/check.go",
+    "review_sources": [
+      "difftest/fmt/rune-adapter/testdata/export_test.go",
+      "difftest/fmt/rune-adapter/testdata/adapter_test.go"
+    ]
+  },
+  "readRune.readByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/RuneAdapter.lean",
+    "model_symbol": "GoLean.Fmt.adapterReadByte",
+    "claim": "Reads pending bytes before the underlying reader and preserves terminal error identity.",
+    "limits": "Compares eight-call sequences from the initial adapter state. Checks rune, size, error identity, peek state, pending bytes, and source consumption. The reader returns bytes before a fixed terminal EOF or non-EOF error; simultaneous bytes and errors, empty reads before more input, and scratch capacity are outside the claim.",
+    "configurations": "darwin/arm64. 91,854 fixed cases exhaust all eight-operation sequences over seven inputs and both terminal conditions. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), plus explicit replay-width, pending-priority and double-unread assertions.",
+    "theorems": [
+      "GoLean.Fmt.adapterReadByte_pending"
+    ],
+    "check": "difftest/fmt/rune-adapter/check.go",
+    "review_sources": [
+      "difftest/fmt/rune-adapter/testdata/export_test.go",
+      "difftest/fmt/rune-adapter/testdata/adapter_test.go"
+    ]
+  },
+  "ss.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerRead.lean",
+    "model_symbol": "GoLean.Fmt.ssRead",
+    "claim": "Always returns zero and the ReadRune guidance error, preserving destination bytes.",
+    "limits": "Compares direct method outputs, error class or message, and visible bytes. Error allocation identity, nil slice identity and scanner pool state are outside the claim.",
+    "configurations": "darwin/arm64. 288 fixed cases covering sentinel boundaries, empty and oversized destinations, and arbitrary byte strings, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssRead_keeps_buffer"
+    ],
+    "check": "difftest/fmt/scanner-read/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-read/testdata/export_test.go",
+      "difftest/fmt/scanner-read/testdata/read_test.go"
+    ]
+  },
+  "ss.ReadRune": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerRune.lean",
+    "model_symbol": "GoLean.Fmt.ssReadRune",
+    "claim": "Stops at existing EOF or the argument limit without reading. Updates count and EOF on the delegated result.",
+    "limits": "Compares a single call from a bounded scanner state with a scripted reader. Checks return values, wrapped panic identity, read and unread call counts, scanner count and EOF. Reader storage and integer overflow are outside the claim.",
+    "configurations": "darwin/arm64. 28,800 fixed cases across counts and limits, initial EOF, newline policy, read and unread errors, widths, and selected runes. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssReadRune_limit"
+    ],
+    "check": "difftest/fmt/scanner-rune/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-rune/testdata/export_test.go",
+      "difftest/fmt/scanner-rune/testdata/rune_test.go"
+    ]
+  },
+  "ss.SkipSpace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/SkipSpace.lean",
+    "model_symbol": "GoLean.Fmt.ssSkipSpace",
+    "claim": "Consumes scanner whitespace while respecting EOF, argument limits and newline policy. Leaves the first nonspace rune unread and reports an unexpected newline when it is disallowed.",
+    "limits": "Compares a string-backed reader with bounded argument limits, both newline flags and initial EOF. Checks the panic class and message, consumed count, remaining bytes and final EOF. Reader errors and intermediate CR lookahead call counts are outside the claim.",
+    "configurations": "darwin/arm64. 2,880 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssSkipSpace_limit",
+      "GoLean.Fmt.ssSkipSpace_newline_error"
+    ],
+    "check": "difftest/fmt/skip-space/check.go",
+    "review_sources": [
+      "difftest/fmt/skip-space/testdata/export_test.go",
+      "difftest/fmt/skip-space/testdata/space_test.go"
+    ]
+  },
+  "ss.Token": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerToken.lean",
+    "model_symbol": "GoLean.Fmt.ssPublicToken",
+    "claim": "Clears the token buffer, supplies the nonspace predicate when nil, and reports a scanner newline error as a returned error.",
+    "limits": "Compares a string-backed reader under bounded limits, initial EOF, both newline policies, and four predicate modes. Checks exact token bytes and returned error or panic, rune count, unread bytes and final EOF. Reader errors, arbitrary predicate side effects, and buffer aliasing are outside the claim.",
+    "configurations": "darwin/arm64. 3,584 fixed cases including malformed UTF-8, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssPublicToken_limit"
+    ],
+    "check": "difftest/fmt/scanner-token/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-token/testdata/export_test.go",
+      "difftest/fmt/scanner-token/testdata/token_test.go"
+    ]
+  },
+  "ss.UnreadRune": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerRune.lean",
+    "model_symbol": "GoLean.Fmt.ssUnreadRune",
+    "claim": "Delegates unread, discards its error, clears EOF, and decrements count.",
+    "limits": "Compares a single call from a bounded scanner state with a scripted reader. Checks return values, wrapped panic identity, read and unread call counts, scanner count and EOF. Reader storage and integer overflow are outside the claim.",
+    "configurations": "darwin/arm64. 28,800 fixed cases across counts and limits, initial EOF, newline policy, read and unread errors, widths, and selected runes. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssUnreadRune_reset"
+    ],
+    "check": "difftest/fmt/scanner-rune/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-rune/testdata/export_test.go",
+      "difftest/fmt/scanner-rune/testdata/rune_test.go"
+    ]
+  },
+  "ss.Width": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerRead.lean",
+    "model_symbol": "GoLean.Fmt.ssWidth",
+    "claim": "Returns zero and false for the 1<<30 sentinel, otherwise the stored width and true.",
+    "limits": "Compares direct method outputs, error class or message, and visible bytes. Error allocation identity, nil slice identity and scanner pool state are outside the claim.",
+    "configurations": "darwin/arm64. 288 fixed cases covering sentinel boundaries, empty and oversized destinations, and arbitrary byte strings, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssWidth_unset"
+    ],
+    "check": "difftest/fmt/scanner-read/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-read/testdata/export_test.go",
+      "difftest/fmt/scanner-read/testdata/read_test.go"
+    ]
+  },
+  "ss.accept": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerRune.lean",
+    "model_symbol": "GoLean.Fmt.ssAccept",
+    "claim": "Consumes and appends a matching rune, unread-restores a miss, and leaves the token unchanged at EOF.",
+    "limits": "Compares a single call from bounded scanner state with a scripted reader, checking membership, token bytes, panic identity and state. Reader storage and integer overflow are outside the claim.",
+    "configurations": "darwin/arm64. 28,800 fixed cases across three allowed strings, counts, limits, EOF and error modes, newline policy, and selected runes. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssAccept_eof"
+    ],
+    "check": "difftest/fmt/scanner-rune/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-rune/testdata/export_test.go",
+      "difftest/fmt/scanner-rune/testdata/rune_test.go"
+    ]
+  },
+  "ss.advance": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScanAdvance.lean",
+    "model_symbol": "GoLean.Fmt.ssAdvance",
+    "claim": "Matches literals, escaped percent signs and whitespace runs, returning the format byte offset before a verb, or reporting mismatch or a scanner error while preserving the appropriate unread bytes.",
+    "limits": "Compares a string-backed scanner with bounded limits. Checks return offsets, panic messages, consumed rune count, EOF state and unread input. External reader errors and intermediate read and unread call counts are outside the claim.",
+    "configurations": "darwin/arm64. 1,024 fixed cases across 16 formats, 16 inputs and four limits, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0). Includes explicit checks for UTF-8 byte offsets, mismatches and escaped percent.",
+    "theorems": [
+      "GoLean.Fmt.ssAdvance_empty",
+      "GoLean.Fmt.ssAdvance_verb"
+    ],
+    "check": "difftest/fmt/scan-advance/check.go",
+    "review_sources": [
+      "difftest/fmt/scan-advance/testdata/export_test.go",
+      "difftest/fmt/scan-advance/testdata/advance_test.go"
+    ]
+  },
+  "ss.complexTokens": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/FloatToken.lean",
+    "model_symbol": "GoLean.Fmt.ssComplexTokens",
+    "claim": "Extracts real and signed imaginary float tokens, requires a lowercase i suffix and closes an opening parenthesis. Reports the complex syntax error when a required separator or suffix is absent.",
+    "limits": "Compares a string-backed reader with bounded limits and initial EOF. Checks returned components, syntax-error identity, accumulated token, consumed count and unread input. Reader errors, newline termination and numeric validation are outside the claim.",
+    "configurations": "darwin/arm64. 372 fixed cases including decimal and hexadecimal components, optional parentheses, missing and invalid suffixes, malformed UTF-8 and argument limits. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssComplexTokens_limit"
+    ],
+    "check": "difftest/fmt/float-token/check.go",
+    "review_sources": [
+      "difftest/fmt/float-token/testdata/export_test.go",
+      "difftest/fmt/float-token/testdata/token_test.go"
+    ]
+  },
+  "ss.consume": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerRune.lean",
+    "model_symbol": "GoLean.Fmt.ssConsume",
+    "claim": "Reads one rune, reports membership, and appends a match or unreads a miss only when acceptance is enabled.",
+    "limits": "Compares a single call from bounded scanner state with a scripted reader, checking membership, token bytes, panic identity and state. Reader storage and integer overflow are outside the claim.",
+    "configurations": "darwin/arm64. 28,800 fixed cases across three allowed strings, counts, limits, EOF and error modes, newline policy, and selected runes. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssConsume_no_append"
+    ],
+    "check": "difftest/fmt/scanner-rune/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-rune/testdata/export_test.go",
+      "difftest/fmt/scanner-rune/testdata/rune_test.go"
+    ]
+  },
+  "ss.convertFloat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ConvertFloat.lean",
+    "model_symbol": "GoLean.Fmt.ssConvertFloat",
+    "claim": "Delegates ordinary floating-point text to ParseFloat or combines a decimal mantissa with a lowercase p exponent using Atoi and Ldexp. Mixed-form errors carry the original token and the failing operation.",
+    "limits": "Compares exact binary64 result bits and syntax or range error metadata at bit sizes 32 and 64. ParseFloat rounding and grammar are supplied by the pinned Go dependency; the model implements dispatch, exponent parsing, scaling and error rewriting.",
+    "configurations": "darwin/arm64. 364 fixed cases including decimal and hexadecimal text, malformed syntax, range errors and native exponent limits. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssConvertFloat_empty",
+      "GoLean.Fmt.ssConvertFloat_exponent_error"
+    ],
+    "check": "difftest/fmt/convert-float/check.go",
+    "review_sources": [
+      "difftest/fmt/convert-float/testdata/export_test.go",
+      "difftest/fmt/convert-float/testdata/float_test.go"
+    ]
+  },
+  "ss.convertString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ConvertString.lean",
+    "model_symbol": "GoLean.Fmt.ssConvertString",
+    "claim": "Validates the string verb before reading and selects plain word, quoted literal, or hexadecimal decoding after skipping leading whitespace.",
+    "limits": "Compares exact return bytes and error messages for a string-backed reader and formatted-scan newline policy, with an initially empty token and bounded argument limits. Reader errors, error object identity and final scanner state are outside the claim.",
+    "configurations": "darwin/arm64. 720 fixed cases across eight verbs and six argument limits, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0). Also checks public Sscanf on supported verbs when the input fits within the limit.",
+    "theorems": [
+      "GoLean.Fmt.ssConvertString_limit"
+    ],
+    "check": "difftest/fmt/convert-string/check.go",
+    "review_sources": [
+      "difftest/fmt/convert-string/testdata/export_test.go",
+      "difftest/fmt/convert-string/testdata/string_test.go"
+    ]
+  },
+  "ss.doScan": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/DoScan.lean",
+    "model_symbol": "GoLean.Fmt.ssDoScan",
+    "claim": "Scans arguments in order, returns the count before the first error, and enforces the end-of-line check in line mode.",
+    "limits": "Compares completed operand counts, error text and written bytes for string and byte-slice destinations, one nonpointer and one unsupported pointer. Checks string-backed readers, the string wrapper and a temporary stdin file. General destination types, external reader errors and remaining reader state are outside the claim.",
+    "configurations": "darwin/arm64. 96 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), including malformed UTF-8, CRLF and Unicode whitespace.",
+    "theorems": [
+      "GoLean.Fmt.ssDoScan_no_targets"
+    ],
+    "check": "difftest/fmt/do-scan/check.go",
+    "review_sources": [
+      "difftest/fmt/do-scan/testdata/export_test.go",
+      "difftest/fmt/do-scan/testdata/scan_test.go"
+    ]
+  },
+  "ss.doScanf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/DoScanf.lean",
+    "model_symbol": "GoLean.Fmt.ssDoScanf",
+    "claim": "Matches format literals and whitespace, applies field widths, and reports completed assignments or the first scan error.",
+    "limits": "Compares completed operand counts, error text and written bytes for string and byte-slice destinations. Tests bounded formats and widths, literal and percent matching, and sampled unsupported verbs. General destination types, external reader errors and remaining reader state are outside the claim.",
+    "configurations": "darwin/arm64. 1,728 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), across string-backed readers, string wrappers and a temporary stdin file.",
+    "theorems": [
+      "GoLean.Fmt.ssDoScanf_empty"
+    ],
+    "check": "difftest/fmt/do-scanf/check.go",
+    "review_sources": [
+      "difftest/fmt/do-scanf/testdata/export_test.go",
+      "difftest/fmt/do-scanf/testdata/scanf_test.go"
+    ]
+  },
+  "ss.error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerErrors.lean",
+    "model_symbol": "GoLean.Fmt.ssError",
+    "claim": "Panics with scanError carrying the original error identity, including nil or io.EOF.",
+    "limits": "Projects errors to identity labels and visible bytes, with direct Go checks of wrapper type and error identity. Covers a foreign error and a foreign pointer panic. Runtime panics and panic(nil) are outside the claim.",
+    "configurations": "darwin/arm64. 80 fixed cases across eight panic or return modes, two prior error states and five byte strings, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssError_preserves_payload"
+    ],
+    "check": "difftest/fmt/scanner-errors/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-errors/testdata/export_test.go",
+      "difftest/fmt/scanner-errors/testdata/errors_test.go"
+    ]
+  },
+  "ss.errorString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerErrors.lean",
+    "model_symbol": "GoLean.Fmt.ssErrorString",
+    "claim": "Panics with scanError carrying a newly created error whose message preserves the input bytes.",
+    "limits": "Projects errors to identity labels and visible bytes, with direct Go checks of wrapper type and error identity. Covers a foreign error and a foreign pointer panic. Runtime panics and panic(nil) are outside the claim.",
+    "configurations": "darwin/arm64. 80 fixed cases across eight panic or return modes, two prior error states and five byte strings, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssErrorString_preserves_text"
+    ],
+    "check": "difftest/fmt/scanner-errors/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-errors/testdata/export_test.go",
+      "difftest/fmt/scanner-errors/testdata/errors_test.go"
+    ]
+  },
+  "ss.floatToken": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/FloatToken.lean",
+    "model_symbol": "GoLean.Fmt.ssFloatToken",
+    "claim": "Clears the token and scans decimal, hexadecimal, or special-value text with the pinned sign, fraction, and exponent transitions, retaining any tentative prefix already consumed.",
+    "limits": "Compares a string-backed reader with bounded limits and initial EOF. Checks token bytes, consumed rune count, unread bytes and final EOF. Reader errors, newline termination and numeric validation are outside the claim.",
+    "configurations": "darwin/arm64. 372 fixed cases including partial NaN/Inf, decimal and hexadecimal exponents, malformed bytes and argument limits. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssFloatToken_limit"
+    ],
+    "check": "difftest/fmt/float-token/check.go",
+    "review_sources": [
+      "difftest/fmt/float-token/testdata/export_test.go",
+      "difftest/fmt/float-token/testdata/token_test.go"
+    ]
+  },
+  "ss.free": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerLifecycle.lean",
+    "model_symbol": "GoLean.Fmt.freeScanState",
+    "claim": "Restores saved recursive scan fields when valid. Otherwise clears the reader and token length for small buffers and leaves oversized buffers untouched.",
+    "limits": "Compares visible scanner fields, reader selection, token length and capacity. The Go fixture separately checks cached object identity, returned save state and backing bytes. Actual pool retention and concurrent pool behavior are outside the claim.",
+    "configurations": "darwin/arm64. 1,280 fixed cases across 128 flag combinations and capacities around 1024, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.freeScanState_drops_reader"
+    ],
+    "check": "difftest/fmt/scanner-lifecycle/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-lifecycle/testdata/export_test.go",
+      "difftest/fmt/scanner-lifecycle/testdata/lifecycle_test.go"
+    ]
+  },
+  "ss.getBase": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerBase.lean",
+    "model_symbol": "GoLean.Fmt.ssGetBase",
+    "claim": "Validates the integer verb and selects its radix and digit alphabet. The x, X, and U verbs all select the same hexadecimal alphabet.",
+    "limits": "Compares return fields, panic messages, and the final token, consumed count, remaining bytes and EOF for prefix scanning. The prefix comparison uses a strings.Reader with an empty token and no argument limit or newline termination. Reader error injection and intermediate peek counts are outside the claim.",
+    "configurations": "darwin/arm64. 624 fixed cases across verb, prefix and allowlist combinations, including malformed UTF-8, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssGetBase_hex"
+    ],
+    "check": "difftest/fmt/scanner-base/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-base/testdata/export_test.go",
+      "difftest/fmt/scanner-base/testdata/base_test.go"
+    ]
+  },
+  "ss.getRune": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerRune.lean",
+    "model_symbol": "GoLean.Fmt.ssGetRune",
+    "claim": "Returns the rune or the EOF sentinel, and wraps other reader errors in scanError.",
+    "limits": "Compares a single call from a bounded scanner state with a scripted reader. Checks return values, wrapped panic identity, read and unread call counts, scanner count and EOF. Reader storage and integer overflow are outside the claim.",
+    "configurations": "darwin/arm64. 28,800 fixed cases across counts and limits, initial EOF, newline policy, read and unread errors, widths, and selected runes. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssGetRune_eof"
+    ],
+    "check": "difftest/fmt/scanner-rune/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-rune/testdata/export_test.go",
+      "difftest/fmt/scanner-rune/testdata/rune_test.go"
+    ]
+  },
+  "ss.hexByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScanHex.lean",
+    "model_symbol": "GoLean.Fmt.ssHexByte",
+    "claim": "Decodes one hexadecimal pair, leaves a nonhexadecimal first rune unread, and distinguishes missing from illegal second digits.",
+    "limits": "Compares a string-backed scanner with bounded argument limits and no newline termination. Checks output bytes, error identity or message, rune count, EOF state, and unread bytes. Reader errors and intermediate probe calls are outside the claim.",
+    "configurations": "darwin/arm64. 168 fixed cases, including empty input, malformed UTF-8, odd-length pairs and a retained token, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssHexByte_limit"
+    ],
+    "check": "difftest/fmt/scan-hex/check.go",
+    "review_sources": [
+      "difftest/fmt/scan-hex/testdata/export_test.go",
+      "difftest/fmt/scan-hex/testdata/hex_test.go"
+    ]
+  },
+  "ss.hexString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScanHex.lean",
+    "model_symbol": "GoLean.Fmt.ssHexString",
+    "claim": "Decodes consecutive hexadecimal pairs into the token buffer and distinguishes direct EOF, an empty token, and malformed pairs.",
+    "limits": "Compares a string-backed scanner with bounded argument limits and no newline termination. Checks output bytes, error identity or message, rune count, EOF state, and unread bytes. Reader errors and intermediate probe calls are outside the claim.",
+    "configurations": "darwin/arm64. 168 fixed cases, including empty input, malformed UTF-8, odd-length pairs and a retained token, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssHexString_limit"
+    ],
+    "check": "difftest/fmt/scan-hex/check.go",
+    "review_sources": [
+      "difftest/fmt/scan-hex/testdata/export_test.go",
+      "difftest/fmt/scan-hex/testdata/hex_test.go"
+    ]
+  },
+  "ss.mustReadRune": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerRune.lean",
+    "model_symbol": "GoLean.Fmt.ssMustReadRune",
+    "claim": "Converts EOF into a scanError wrapping io.ErrUnexpectedEOF and propagates other read outcomes.",
+    "limits": "Compares a single call from a bounded scanner state with a scripted reader. Checks return values, wrapped panic identity, read and unread call counts, scanner count and EOF. Reader storage and integer overflow are outside the claim.",
+    "configurations": "darwin/arm64. 28,800 fixed cases across counts and limits, initial EOF, newline policy, read and unread errors, widths, and selected runes. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssMustReadRune_eof"
+    ],
+    "check": "difftest/fmt/scanner-rune/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-rune/testdata/export_test.go",
+      "difftest/fmt/scanner-rune/testdata/rune_test.go"
+    ]
+  },
+  "ss.notEOF": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerRune.lean",
+    "model_symbol": "GoLean.Fmt.ssNotEOF",
+    "claim": "Probes by reading and unreading a rune or panics with direct io.EOF when no rune is available.",
+    "limits": "Compares a single call from a bounded scanner state with a scripted reader. Checks return values, wrapped panic identity, read and unread call counts, scanner count and EOF. Reader storage and integer overflow are outside the claim.",
+    "configurations": "darwin/arm64. 28,800 fixed cases across counts and limits, initial EOF, newline policy, read and unread errors, widths, and selected runes. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssNotEOF_eof"
+    ],
+    "check": "difftest/fmt/scanner-rune/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-rune/testdata/export_test.go",
+      "difftest/fmt/scanner-rune/testdata/rune_test.go"
+    ]
+  },
+  "ss.okVerb": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerBase.lean",
+    "model_symbol": "GoLean.Fmt.ssOkVerb",
+    "claim": "Accepts a verb present in the allowed rune string or panics with the exact bad-verb diagnostic.",
+    "limits": "Compares return fields, panic messages, and the final token, consumed count, remaining bytes and EOF for prefix scanning. The prefix comparison uses a strings.Reader with an empty token and no argument limit or newline termination. Reader error injection and intermediate peek counts are outside the claim.",
+    "configurations": "darwin/arm64. 624 fixed cases across verb, prefix and allowlist combinations, including malformed UTF-8, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssOkVerb_empty"
+    ],
+    "check": "difftest/fmt/scanner-base/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-base/testdata/export_test.go",
+      "difftest/fmt/scanner-base/testdata/base_test.go"
+    ]
+  },
+  "ss.peek": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerRune.lean",
+    "model_symbol": "GoLean.Fmt.ssPeek",
+    "claim": "Probes membership and unreads the rune after a successful read. At EOF it returns false without unreading.",
+    "limits": "Compares a single call from bounded scanner state with a scripted reader, checking membership, token bytes, panic identity and state. Reader storage and integer overflow are outside the claim.",
+    "configurations": "darwin/arm64. 28,800 fixed cases across three allowed strings, counts, limits, EOF and error modes, newline policy, and selected runes. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssPeek_eof"
+    ],
+    "check": "difftest/fmt/scanner-rune/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-rune/testdata/export_test.go",
+      "difftest/fmt/scanner-rune/testdata/rune_test.go"
+    ]
+  },
+  "ss.quotedString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/QuotedString.lean",
+    "model_symbol": "GoLean.Fmt.ssQuotedString",
+    "claim": "Reads raw or double-quoted string literals, handles escaped delimiters, and distinguishes direct EOF, unterminated input, missing opening quotes and invalid escapes.",
+    "limits": "Compares a string-backed scanner with bounded limits and no newline termination. Checks output and token bytes, consumed rune count, EOF state, unread input and error identity. Reader errors and intermediate probe calls are outside the claim.",
+    "configurations": "darwin/arm64. 168 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssQuotedString_limit"
+    ],
+    "check": "difftest/fmt/quoted-string/check.go",
+    "review_sources": [
+      "difftest/fmt/quoted-string/testdata/export_test.go",
+      "difftest/fmt/quoted-string/testdata/quote_test.go"
+    ]
+  },
+  "ss.scanBasePrefix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerBase.lean",
+    "model_symbol": "GoLean.Fmt.ssScanBasePrefix",
+    "claim": "Reports and consumes a leading zero and an optional binary, octal, or hexadecimal marker, selecting the matching digit alphabet with underscores. A lone zero selects octal and sets scanner EOF.",
+    "limits": "Compares return fields, panic messages, and the final token, consumed count, remaining bytes and EOF for prefix scanning. The prefix comparison uses a strings.Reader with an empty token and no argument limit or newline termination. Reader error injection and intermediate peek counts are outside the claim.",
+    "configurations": "darwin/arm64. 624 fixed cases across verb, prefix and allowlist combinations, including malformed UTF-8, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssScanBasePrefix_zero"
+    ],
+    "check": "difftest/fmt/scanner-base/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-base/testdata/export_test.go",
+      "difftest/fmt/scanner-base/testdata/base_test.go"
+    ]
+  },
+  "ss.scanBool": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScanBool.lean",
+    "model_symbol": "GoLean.Fmt.ssScanBool",
+    "claim": "Parses Go scanner boolean spellings, skips leading whitespace, and preserves unread suffix and token state. Models the pinned fallback that consumes an unrecognized leading rune and returns false.",
+    "limits": "Compares a string-backed scanner in newline-as-space mode without an argument limit. Records error kind, token bytes, consumed rune count, EOF state, and unread bytes. Reader errors and other newline modes are outside the claim.",
+    "configurations": "darwin/arm64. 552 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), plus two public Sscanf regression observations.",
+    "theorems": [
+      "GoLean.Fmt.ssScanBool_empty",
+      "GoLean.Fmt.ssScanBool_unknown_consumed"
+    ],
+    "check": "difftest/fmt/scan-bool/check.go",
+    "review_sources": [
+      "difftest/fmt/scan-bool/testdata/export_test.go",
+      "difftest/fmt/scan-bool/testdata/bool_test.go"
+    ]
+  },
+  "ss.scanComplex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScanComplex.lean",
+    "model_symbol": "GoLean.Fmt.ssScanComplex",
+    "claim": "Validates the complex verb before reading, skips leading spaces, extracts both tokens and converts them left to right with half the complex bit size.",
+    "limits": "Compares exact real and imaginary binary64 result bits and error class or metadata for complex64 and complex128. The input uses a string-backed reader in newline-as-space mode with bounded limits. The Go fixture supplies ParseFloat dependency outcomes for exact component strings, checking model token selection by lookup. Reader errors and other newline modes are outside the claim.",
+    "configurations": "darwin/arm64. 1,152 fixed cases covering all supported verbs and one invalid verb, both sizes, four argument limits, malformed syntax, range errors and signed zero. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssScanComplex_limit"
+    ],
+    "check": "difftest/fmt/scan-complex/check.go",
+    "review_sources": [
+      "difftest/fmt/scan-complex/testdata/export_test.go",
+      "difftest/fmt/scan-complex/testdata/complex_test.go"
+    ]
+  },
+  "ss.scanInt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScanInteger.lean",
+    "model_symbol": "GoLean.Fmt.ssScanInt",
+    "claim": "Scans signed integers with signs and verb-specific radix selection, parses into int64, and checks the requested signed width. Character verbs take the rune path.",
+    "limits": "Compares direct return values and error identity, message or NumError metadata at bit widths 8, 16, 32, and 64. String-backed reader, no active argument limit, formatted-scan newline policy. Reader errors, alternate newline modes and final scanner state are outside the claim.",
+    "configurations": "darwin/arm64. Direct calls compared with public Sscanf and Lean. 1,260 fixed cases cover nine verbs, four widths, malformed prefixes and range boundaries. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssScanInt_empty_char"
+    ],
+    "check": "difftest/fmt/scan-integer/check.go",
+    "review_sources": [
+      "difftest/fmt/scan-integer/testdata/export_test.go",
+      "difftest/fmt/scan-integer/testdata/integer_test.go"
+    ]
+  },
+  "ss.scanNumber": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScanNumber.lean",
+    "model_symbol": "GoLean.Fmt.ssScanNumber",
+    "claim": "Appends the maximal permitted digit-rune prefix to the existing token, leaves the first nonmember unread, and distinguishes missing input from an invalid first digit when no digit has been accepted yet.",
+    "limits": "Compares a string-backed scanner with bounded argument limits and no newline termination, including malformed UTF-8. Checks result, token, count, EOF, panic identity and unread bytes. Reader errors and intermediate probe calls are outside the claim.",
+    "configurations": "darwin/arm64. 640 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssScanNumber_limit",
+      "GoLean.Fmt.ssScanNumber_already_has_digits"
+    ],
+    "check": "difftest/fmt/scan-number/check.go",
+    "review_sources": [
+      "difftest/fmt/scan-number/testdata/export_test.go",
+      "difftest/fmt/scan-number/testdata/number_test.go"
+    ]
+  },
+  "ss.scanOne": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScanOne.lean",
+    "model_symbol": "GoLean.Fmt.ssScanOne",
+    "claim": "Dispatches a single operand by custom Scanner or sampled concrete and named destination types, returning syntax or destination errors and converting custom Scanner EOF to unexpected EOF.",
+    "limits": "Compares assigned values and error messages for fifteen destination profiles. Checks custom error identity and that written byte slices survive a subsequent token overwrite. Reader errors, float and complex destinations, and arbitrary Scanner behavior are outside the claim.",
+    "configurations": "darwin/arm64. 2,700 fixed cases across 15 destination profiles, 18 inputs, and ten verbs, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0). Compared with public Sscanf.",
+    "theorems": [
+      "GoLean.Fmt.ssScanOne_scanner_eof"
+    ],
+    "check": "difftest/fmt/scan-one/check.go",
+    "review_sources": [
+      "difftest/fmt/scan-one/testdata/export_test.go",
+      "difftest/fmt/scan-one/testdata/one_test.go"
+    ]
+  },
+  "ss.scanPercent": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/SkipSpace.lean",
+    "model_symbol": "GoLean.Fmt.ssScanPercent",
+    "claim": "Skips scanner whitespace, consumes and appends exactly one literal percent when present, and distinguishes direct EOF, an unexpected newline, and a mismatched literal.",
+    "limits": "Compares a string-backed reader under bounded limits, initial EOF and both newline policies. Checks panic identity and message, token bytes, consumed count, remaining bytes and final EOF. Reader errors and intermediate probe calls are outside the claim.",
+    "configurations": "darwin/arm64. 2,880 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssScanPercent_limit",
+      "GoLean.Fmt.ssScanPercent_literal"
+    ],
+    "check": "difftest/fmt/skip-space/check.go",
+    "review_sources": [
+      "difftest/fmt/skip-space/testdata/export_test.go",
+      "difftest/fmt/skip-space/testdata/space_test.go"
+    ]
+  },
+  "ss.scanRune": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScanCharacter.lean",
+    "model_symbol": "GoLean.Fmt.ssScanRune",
+    "claim": "Reads one rune and returns its value when it fits the signed width. Panics with direct EOF at the argument limit or empty input and raises a scanner overflow error after consuming an out-of-range rune.",
+    "limits": "Compares a string-backed scanner at widths 8, 16, 32, and 64, including malformed UTF-8. Captures panic identity, message, consumed count, EOF state, and unread bytes. Reader errors and newline termination are outside the claim.",
+    "configurations": "darwin/arm64. 144 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssScanRune_limit"
+    ],
+    "check": "difftest/fmt/scan-character/check.go",
+    "review_sources": [
+      "difftest/fmt/scan-character/testdata/export_test.go",
+      "difftest/fmt/scan-character/testdata/character_test.go"
+    ]
+  },
+  "ss.scanUint": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScanInteger.lean",
+    "model_symbol": "GoLean.Fmt.ssScanUint",
+    "claim": "Scans unsigned integers with verb-specific radix selection and no numeric sign, parses into uint64, and checks the requested unsigned width. Character verbs retain the shared signed rune-width check.",
+    "limits": "Compares direct return values and error identity, message or NumError metadata at bit widths 8, 16, 32, and 64. String-backed reader, no active argument limit, formatted-scan newline policy. Reader errors, alternate newline modes and final scanner state are outside the claim.",
+    "configurations": "darwin/arm64. Direct calls compared with public Sscanf and Lean. 1,260 fixed cases cover nine verbs, four widths, malformed prefixes and range boundaries. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssScanUint_empty_char"
+    ],
+    "check": "difftest/fmt/scan-integer/check.go",
+    "review_sources": [
+      "difftest/fmt/scan-integer/testdata/export_test.go",
+      "difftest/fmt/scan-integer/testdata/integer_test.go"
+    ]
+  },
+  "ss.token": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerToken.lean",
+    "model_symbol": "GoLean.Fmt.ssToken",
+    "claim": "Optionally skips space, appends consecutive runes satisfying the predicate, and leaves the first rejected rune unread.",
+    "limits": "Compares a string-backed reader under bounded limits, initial EOF, both newline policies, and four predicate modes. Checks exact token bytes and returned error or panic, rune count, unread bytes and final EOF. Reader errors, arbitrary predicate side effects, and buffer aliasing are outside the claim.",
+    "configurations": "darwin/arm64. 3,584 fixed cases including malformed UTF-8, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.ssToken_limit"
+    ],
+    "check": "difftest/fmt/scanner-token/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-token/testdata/export_test.go",
+      "difftest/fmt/scanner-token/testdata/token_test.go"
+    ]
+  },
+  "stringReader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ScannerRead.lean",
+    "model_symbol": "GoLean.Fmt.stringReaderRead",
+    "claim": "Copies the available prefix into the destination, preserves its uncovered suffix, consumes the copied bytes, and returns EOF exactly when no byte was copied.",
+    "limits": "Compares direct method outputs, error class or message, and visible bytes. Error allocation identity, nil slice identity and scanner pool state are outside the claim.",
+    "configurations": "darwin/arm64. 288 fixed cases covering sentinel boundaries, empty and oversized destinations, and arbitrary byte strings, plus 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Fmt.stringReaderRead_empty_destination"
+    ],
+    "check": "difftest/fmt/scanner-read/check.go",
+    "review_sources": [
+      "difftest/fmt/scanner-read/testdata/export_test.go",
+      "difftest/fmt/scanner-read/testdata/read_test.go"
+    ]
+  },
+  "tooLarge": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ArgumentParsing.lean",
+    "model_symbol": "GoLean.Fmt.tooLarge",
+    "claim": "Rejects magnitudes strictly above one million.",
+    "limits": "Valid byte indexes and nonnegative argument indexes. The comparison uses 64-bit int and samples direct and aliased integer values and unsupported argument types.",
+    "configurations": "darwin/arm64. 360 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing return triples and printer argument flags.",
+    "theorems": [
+      "GoLean.Fmt.tooLarge_boundary"
+    ],
+    "check": "difftest/fmt/argument-parsing/check.go",
+    "review_sources": [
+      "difftest/fmt/argument-parsing/testdata/export_test.go",
+      "difftest/fmt/argument-parsing/testdata/argument_test.go"
+    ]
+  },
+  "wrapError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ErrorWrap.lean",
+    "model_symbol": "GoLean.Fmt.wrapErrorError",
+    "claim": "Returns the stored message bytes.",
+    "limits": "Nonnil wrapper receivers.",
+    "configurations": "darwin/arm64. 168 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), comparing messages, wrapper kinds, wrapped identities and nil versus empty slices.",
+    "theorems": [
+      "GoLean.Fmt.wrapErrorError_message"
+    ],
+    "check": "difftest/fmt/error-wrap/check.go",
+    "review_sources": [
+      "difftest/fmt/error-wrap/testdata/error_wrap_test.go",
+      "difftest/fmt/error-wrap/testdata/export_test.go"
+    ]
+  },
+  "wrapError.Unwrap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ErrorWrap.lean",
+    "model_symbol": "GoLean.Fmt.wrapErrorUnwrap",
+    "claim": "Returns the stored error identity, including nil.",
+    "limits": "Nonnil wrapper receivers.",
+    "configurations": "darwin/arm64. 168 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), comparing messages, wrapper kinds, wrapped identities and nil versus empty slices.",
+    "theorems": [
+      "GoLean.Fmt.wrapErrorUnwrap_child"
+    ],
+    "check": "difftest/fmt/error-wrap/check.go",
+    "review_sources": [
+      "difftest/fmt/error-wrap/testdata/error_wrap_test.go",
+      "difftest/fmt/error-wrap/testdata/export_test.go"
+    ]
+  },
+  "wrapErrors.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ErrorWrap.lean",
+    "model_symbol": "GoLean.Fmt.wrapErrorsError",
+    "claim": "Returns the stored message bytes.",
+    "limits": "Nonnil wrapper receivers.",
+    "configurations": "darwin/arm64. 168 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), comparing messages, wrapper kinds, wrapped identities and nil versus empty slices.",
+    "theorems": [
+      "GoLean.Fmt.wrapErrorsError_message"
+    ],
+    "check": "difftest/fmt/error-wrap/check.go",
+    "review_sources": [
+      "difftest/fmt/error-wrap/testdata/error_wrap_test.go",
+      "difftest/fmt/error-wrap/testdata/export_test.go"
+    ]
+  },
+  "wrapErrors.Unwrap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Fmt/ErrorWrap.lean",
+    "model_symbol": "GoLean.Fmt.wrapErrorsUnwrap",
+    "claim": "Returns the stored error sequence in order, preserving nil entries and the distinction between nil and empty slices.",
+    "limits": "Nonnil wrapper receivers. The sequence model does not address the backing slice identity.",
+    "configurations": "darwin/arm64. 168 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), comparing messages, wrapper kinds, wrapped identities and nil versus empty slices.",
+    "theorems": [
+      "GoLean.Fmt.wrapErrorsUnwrap_children"
+    ],
+    "check": "difftest/fmt/error-wrap/check.go",
+    "review_sources": [
+      "difftest/fmt/error-wrap/testdata/error_wrap_test.go",
+      "difftest/fmt/error-wrap/testdata/export_test.go"
+    ]
+  }
+}

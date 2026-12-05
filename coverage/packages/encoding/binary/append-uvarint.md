@@ -2,7 +2,33 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `3e6055bd9a40addf20843ef1b6d53f35b21d236903f9511265138e987c266c63`
+## Current revalidation
+
+The unsigned continuation loop appends base-128 digits one at a time. The control checks the old spare byte written before a subsequent append reallocates. All 18 target comparisons and 18 reviewer controls passed on pinned Go 1.27.0, darwin/arm64.
+
+Evidence SHA-256: `6ff2cf531c71b224c2bd01c2cefefcaccaca5080f2d78bbbae5ca14145584fd5`
+
+## Earlier revalidation
+
+The independent review found the registered claim, proof and comparator inputs identical to the previous review. The comparison and control passed again on Go 1.27.0 darwin/arm64.
+
+Previous evidence digest `00aab839b4ef0222bd3608c2f7f795372d646b09d7a5541b388961238412dd66`.
+
+
+## Earlier revalidation
+
+The independent review checked the exact general payload and prefix or backing equations against Go. The pinned comparison passed 1,070 boundary and 60,000 seeded cases, and the reviewer control passed. Go 1.27.0 darwin/arm64. Sampled seeds were 17, 2718, and 65537.
+
+Previous evidence digest `c37ea39bd483620b45b09f5a61930127d5cee248ceeb28b14969f3bb14aa10b0`.
+
+
+## Pinned replay
+
+The full `encoding/binary` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Encoding/Binary/VarintAppend.lean) · [Comparison](../../../../difftest/encoding/binary/varint-append/check.go)
+
+Previous evidence digest `c61737d3c0211a8a363bda0d1662076704d1e7446ba5b916e10c5ddd90464506`.
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `3684ca5778d3134efd730524e15e265cbac6ee6494aa2c2bb7cfb9b1b2ac7594`.
 

@@ -1,0 +1,245 @@
+{
+  "New": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Errors/New.lean",
+    "model_symbol": "GoLean.Errors.newError",
+    "claim": "New returns a nonnil error containing the exact input bytes. Two successive calls produce distinct error identities even when their inputs are identical.",
+    "limits": "Models a fresh allocation using a new abstract identity at each call and projects the string payload directly. The claims do not model allocator addresses, garbage collection, resource exhaustion or other error implementations. The differential domain is sampled.",
+    "configurations": "Direct Go 1.27.0 errors.New calls on Darwin arm64. Paired calls for 7 boundary strings, all 256 one-byte strings, and 17,000 arbitrary byte strings of lengths 0 to 128 per PCG seed (17,0), (103,0), (2027,0), totaling 51,263 pairs.",
+    "theorems": [
+      "GoLean.Errors.newError_preserves_text",
+      "GoLean.Errors.newError_successive_distinct"
+    ],
+    "check": "difftest/errors/new/check.go",
+    "control": "coverage/packages/errors/controls/New/main.go",
+    "review": "coverage/packages/errors/New.md"
+  },
+  "errorString.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Errors/ErrorStringError.lean",
+    "model_symbol": "GoLean.Errors.errorStringError",
+    "claim": "Returns the exact sequence of bytes stored in the error string; a nil receiver panics.",
+    "limits": "Models the receiver pointer with an option and panic as absence of a return. Panic payload, allocation and runtime string layout are outside scope.",
+    "configurations": "Go 1.27.0 darwin/arm64, direct call through an in-package test bridge. 51,264 cases: nil receiver, seven boundary strings, all single bytes, and 17,000 arbitrary byte strings per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Errors.errorStringError_nil",
+      "GoLean.Errors.errorStringError_exact"
+    ],
+    "check": "difftest/errors/error-string-error/check.go",
+    "control": "difftest/errors/error-string-error/review/main.go",
+    "review": "coverage/packages/errors/errorString.Error.md",
+    "review_sources": [
+      "lean/GoDiff/Errors/ErrorStringError.lean",
+      "difftest/errors/error-string-error/testdata/bridge_test.go",
+      "difftest/errors/error-string-error/testdata/fixture_test.go"
+    ]
+  },
+  "joinError.Unwrap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Errors/JoinErrorUnwrap.lean",
+    "model_symbol": "GoLean.Errors.joinErrorUnwrap",
+    "claim": "Returns the stored slice, preserving nilness, length, capacity, backing identity, and ordered interface entries; a nil receiver panics.",
+    "limits": "Models the slice descriptor with an abstract backing identity and error interface slots with fixture identities. Native backing identity is compared for positive capacities. Zero-capacity addresses, unsafe layout, concurrency, error method behavior, and panic payload are outside scope.",
+    "configurations": "Go 1.27.0 darwin/arm64, direct call through an in-package test bridge. 51,006 cases: nil receiver, nil and empty slices with and without capacity, repeated identities or equal-text distinct errors, and 17,000 slice profiles per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Errors.joinErrorUnwrap_nil",
+      "GoLean.Errors.joinErrorUnwrap_header"
+    ],
+    "check": "difftest/errors/join-error-unwrap/check.go",
+    "control": "difftest/errors/join-error-unwrap/review/main.go",
+    "review": "coverage/packages/errors/joinError.Unwrap.md",
+    "review_sources": [
+      "lean/GoDiff/Errors/JoinErrorUnwrap.lean",
+      "difftest/errors/join-error-unwrap/testdata/bridge_test.go",
+      "difftest/errors/join-error-unwrap/testdata/fixture_test.go"
+    ]
+  },
+  "Join": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Errors/Join.lean",
+    "model_symbol": "GoLean.Errors.joinErrors",
+    "claim": "Returns nil if all error interfaces are nil. Otherwise returns a multi-wrapper whose fresh child slice has length and capacity equal to the count of nonnil inputs, with exact child identities in order and with nested wrappers and typed nils preserved.",
+    "limits": "Models error interfaces as optional fixture identities and uses the count for the projected slice capacity. Fresh backing storage and caller argument preservation are checked in Go. Does not model concrete addresses, allocator failures, concurrent mutation, or child method execution.",
+    "configurations": "Direct Go 1.27.0 errors.Join on darwin/arm64. 51,008 profiles: eight boundary lists and 17,000 lists each for PCG seeds (17,0), (103,0), and (2027,0), with true nil, typed nil, equal-text distinct pointers, duplicate identities and a nested join.",
+    "theorems": [
+      "GoLean.Errors.joinErrors_order_capacity"
+    ],
+    "check": "difftest/errors/join/check.go",
+    "control": "difftest/errors/join/review/main.go",
+    "review": "coverage/packages/errors/Join.md"
+  },
+  "Unwrap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Errors/Unwrap.lean",
+    "model_symbol": "GoLean.Errors.unwrapError",
+    "claim": "Returns nil without delegation if the input lacks Unwrap() error. Otherwise calls that method once and returns the exact error interface it supplies, or allows its panic to propagate.",
+    "limits": "Models the interface assertion as an input and the delegated result or panic as a projected outcome. Exact panic payload propagation and typed nil receiver dispatch are observed in Go; general method sets, concrete panic values and error implementations are outside the kernel proof.",
+    "configurations": "Direct Go 1.27.0 errors.Unwrap on darwin/arm64. 13 projected profiles across nil, single, multiple or absent unwrap methods, method panic, typed nil outputs, exact identities, and nested wrappers. An additional native typed-nil receiver probe checks method dispatch.",
+    "theorems": [
+      "GoLean.Errors.unwrapError_mismatch",
+      "GoLean.Errors.unwrapError_single"
+    ],
+    "check": "difftest/errors/unwrap/check.go",
+    "control": "difftest/errors/unwrap/review/main.go",
+    "review": "coverage/packages/errors/Unwrap.md"
+  },
+  "joinError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Errors/JoinErrorError.lean",
+    "model_symbol": "GoLean.Errors.joinErrorText",
+    "claim": "Calls child Error methods in slice order and concatenates their exact bytes separated by a single newline. A nil or empty receiver state, a nil child interface or a child panic causes a panic, with no later delegate calls.",
+    "limits": "Projects delegate outcomes to bytes or panic, recording invocation order. Native fixtures verify a delegated panic retains its value but the model abstracts all panic payloads. Runtime string allocation and unsafe backing storage lifetimes are excluded.",
+    "configurations": "Direct Go 1.27.0 joinError.Error through an in-package bridge on darwin/arm64. 51,265 profiles: nine boundaries including synthetic nil and empty receiver states and failing delegates, all 256 one-byte strings, and 17,000 lists each for PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Errors.joinErrorText_firstFailure",
+      "GoLean.Errors.joinErrorText_success",
+      "GoLean.Errors.joinErrorText_nil",
+      "GoLean.Errors.joinErrorText_empty",
+      "GoLean.Errors.joinErrorText_second_panics"
+    ],
+    "check": "difftest/errors/join-error-error/check.go",
+    "review_sources": [
+      "difftest/errors/join-error-error/testdata/bridge_test.go",
+      "difftest/errors/join-error-error/testdata/fixture_test.go"
+    ],
+    "control": "difftest/errors/join-error-error/review/main.go",
+    "review": "coverage/packages/errors/joinError.Error.md"
+  },
+  "Is": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Errors/Is.lean",
+    "model_symbol": "GoLean.Errors.errorIs",
+    "claim": "When either error interface is nil, returns their nil equality without calling delegates. Otherwise determines whether the target type is comparable, then finds the first equality or custom match using depth-first left-to-right unwrap traversal and propagates panic from the first terminating comparison or delegate.",
+    "limits": "Models finite acyclic unfoldings and specializes equality and delegate outcomes to the fixed target. The observation includes result or panic plus the exact sequence of custom Is and Unwrap calls. Excludes panic payloads, inspection of method-internal state, and dynamic graph mutation or cycles. The fixture samples mixed wrapper trees and includes injected panics, typed nils, a noncomparable target, and a comparable struct with a dynamically noncomparable interface field.",
+    "configurations": "Direct public Go 1.27.0 errors.Is on darwin/arm64. 51,016 profiles per entry point: 16 branch boundaries and 17,000 trees of bounded depth per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Errors.errorIs_spec",
+      "GoLean.Errors.errorIs_bothNil",
+      "GoLean.Errors.errorIs_nilTargetSuppressesMethods",
+      "GoLean.Errors.errorIs_defersComparison"
+    ],
+    "check": "difftest/errors/is/check.go",
+    "review_sources": [
+      "difftest/errors/is/testdata/export_test.go",
+      "difftest/errors/is/testdata/fixture_test.go",
+      "difftest/errors/is/review/testdata/export_test.go",
+      "difftest/errors/is/review/testdata/is_test.go"
+    ],
+    "control": "difftest/errors/is/review/main.go",
+    "review": "coverage/packages/errors/ErrorIs.md"
+  },
+  "is": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Errors/Is.lean",
+    "model_symbol": "GoLean.Errors.errorIsSearch",
+    "claim": "With the supplied comparability flag, checks equality before custom Is, then calls the appropriate Unwrap method and traverses children depth first in left-to-right order. Calls stop at the first successful equality, custom match, or panic. A nil single child terminates its branch without an equality check.",
+    "limits": "Models finite acyclic unfoldings and specializes equality and delegate outcomes to the fixed target. The observation includes result or panic plus the exact sequence of custom Is and Unwrap calls. Excludes panic payloads, inspection of method-internal state, and dynamic graph mutation or cycles. The fixture samples mixed wrapper trees and includes injected panics, typed nils, a noncomparable target, and a comparable struct with a dynamically noncomparable interface field.",
+    "configurations": "Direct private Go 1.27.0 errors.is through an in-package export, exercising both supplied comparability flags on darwin/arm64. 51,016 profiles per entry point: 16 branch boundaries and 17,000 trees of bounded depth per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Errors.errorIsSearch_step",
+      "GoLean.Errors.errorIsSearch_equalityFirst",
+      "GoLean.Errors.errorIsSearch_panicStops",
+      "GoLean.Errors.errorIsSearch_childrenBeforeSiblings",
+      "GoLean.Errors.errorIsSearch_singleNilDoesNotMatch"
+    ],
+    "check": "difftest/errors/is/check.go",
+    "review_sources": [
+      "difftest/errors/is/testdata/export_test.go",
+      "difftest/errors/is/testdata/fixture_test.go",
+      "difftest/errors/is/review/testdata/export_test.go",
+      "difftest/errors/is/review/testdata/is_test.go"
+    ],
+    "control": "difftest/errors/is/review/main.go",
+    "review": "coverage/packages/errors/ErrorIsSearch.md"
+  },
+  "As": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Errors/As.lean",
+    "model_symbol": "GoLean.Errors.errorAs",
+    "claim": "Returns false for a nil error before validating the target. For a nonnil error, rejects nil, nonpointer, nil pointer and invalid-element targets before searching; otherwise applies the first direct assignment or successful custom As delegation in pre-order.",
+    "limits": "Projects assignability and assertions to fixture identities, callback results to return/write/panic events, and higher-order tree behavior to bounded acyclic traversal with sufficient fuel. The generic fixture instantiates one concrete pointer error type. It compares abstract allocation state and native target-cell identity, without modeling reflection internals, arbitrary callback bodies, panic payloads beyond public target validation, or cyclic graphs.",
+    "configurations": "Direct pinned Go 1.27.0 on darwin/arm64, with in-package export shims for private entry points. 51,021 profiles per declaration: 21 branch boundaries and 17,000 bounded trees each for PCG seeds (17,0), (103,0), and (2027,0). Extra native public As probes exercise a nonpointer target and assignability to a non-error interface.",
+    "theorems": [
+      "GoLean.Errors.errorAs_spec",
+      "GoLean.Errors.errorAs_nilBeforeValidation",
+      "GoLean.Errors.errorAs_invalidBeforeMatch"
+    ],
+    "check": "difftest/errors/as/check.go",
+    "review_sources": [
+      "difftest/errors/as/testdata/export_test.go",
+      "difftest/errors/as/testdata/fixture_test.go",
+      "difftest/errors/as/review/testdata/export_test.go",
+      "difftest/errors/as/review/testdata/as_test.go"
+    ],
+    "review": "coverage/packages/errors/AsPublic.md",
+    "control": "difftest/errors/as/review/main.go"
+  },
+  "as": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Errors/As.lean",
+    "model_symbol": "GoLean.Errors.errorAsSearch",
+    "claim": "Checks assignability before invoking custom As, updates the caller’s slot on a direct assignment, and searches unwrap children in depth-first left-to-right order. Delegate writes persist on false and panic.",
+    "limits": "Projects assignability and assertions to fixture identities, callback results to return/write/panic events, and higher-order tree behavior to bounded acyclic traversal with sufficient fuel. The generic fixture instantiates one concrete pointer error type. It compares abstract allocation state and native target-cell identity, without modeling reflection internals, arbitrary callback bodies, panic payloads beyond public target validation, or cyclic graphs.",
+    "configurations": "Direct pinned Go 1.27.0 on darwin/arm64, with in-package export shims for private entry points. 51,021 profiles per declaration: 21 branch boundaries and 17,000 bounded trees each for PCG seeds (17,0), (103,0), and (2027,0). Extra native public As probes exercise a nonpointer target and assignability to a non-error interface.",
+    "theorems": [
+      "GoLean.Errors.errorAsSearch_spec",
+      "GoLean.Errors.errorAsSearch_directFirst",
+      "GoLean.Errors.errorAsSearch_falseWritePersists",
+      "GoLean.Errors.errorAsSearch_panicWritePersists"
+    ],
+    "check": "difftest/errors/as/check.go",
+    "review_sources": [
+      "difftest/errors/as/testdata/export_test.go",
+      "difftest/errors/as/testdata/fixture_test.go",
+      "difftest/errors/as/review/testdata/export_test.go",
+      "difftest/errors/as/review/testdata/as_test.go"
+    ],
+    "review": "coverage/packages/errors/AsSearch.md",
+    "control": "difftest/errors/as/review/main.go"
+  },
+  "AsType": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Errors/As.lean",
+    "model_symbol": "GoLean.Errors.errorAsType",
+    "claim": "Returns zero and false for nil input, or finds the first direct assertion or successful custom As in pre-order. The scratch cell starts unallocated; a direct match returns the matched value without allocating it.",
+    "limits": "Projects assignability and assertions to fixture identities, callback results to return/write/panic events, and higher-order tree behavior to bounded acyclic traversal with sufficient fuel. The generic fixture instantiates one concrete pointer error type. It compares abstract allocation state and native target-cell identity, without modeling reflection internals, arbitrary callback bodies, panic payloads beyond public target validation, or cyclic graphs.",
+    "configurations": "Direct pinned Go 1.27.0 on darwin/arm64, with in-package export shims for private entry points. 51,021 profiles per declaration: 21 branch boundaries and 17,000 bounded trees each for PCG seeds (17,0), (103,0), and (2027,0). Extra native public As probes exercise a nonpointer target and assignability to a non-error interface.",
+    "theorems": [
+      "GoLean.Errors.errorAsType_spec",
+      "GoLean.Errors.errorAsType_failure_zero",
+      "GoLean.Errors.errorAsType_nil",
+      "GoLean.Errors.errorAsType_directLeavesCellUnallocated"
+    ],
+    "check": "difftest/errors/as/check.go",
+    "review_sources": [
+      "difftest/errors/as/testdata/export_test.go",
+      "difftest/errors/as/testdata/fixture_test.go",
+      "difftest/errors/as/review/testdata/export_test.go",
+      "difftest/errors/as/review/testdata/as_test.go"
+    ],
+    "review": "coverage/packages/errors/AsTypePublic.md",
+    "control": "difftest/errors/as/review/main.go"
+  },
+  "asType": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Errors/As.lean",
+    "model_symbol": "GoLean.Errors.errorAsTypeSearch",
+    "claim": "Returns a direct assertion without changing the scratch cell. Allocates the cell on first custom delegation if needed and shares it across branches. Preserves writes even on failed delegations, so the first successful custom branch returns the current cell value.",
+    "limits": "Projects assignability and assertions to fixture identities, callback results to return/write/panic events, and higher-order tree behavior to bounded acyclic traversal with sufficient fuel. The generic fixture instantiates one concrete pointer error type. It compares abstract allocation state and native target-cell identity, without modeling reflection internals, arbitrary callback bodies, panic payloads beyond public target validation, or cyclic graphs.",
+    "configurations": "Direct pinned Go 1.27.0 on darwin/arm64, with in-package export shims for private entry points. 51,021 profiles per declaration: 21 branch boundaries and 17,000 bounded trees each for PCG seeds (17,0), (103,0), and (2027,0). Extra native public As probes exercise a nonpointer target and assignability to a non-error interface.",
+    "theorems": [
+      "GoLean.Errors.errorAsTypeSearch_spec",
+      "GoLean.Errors.errorAsTypeSearch_directPreservesCell",
+      "GoLean.Errors.errorAsTypeSearch_reusesCellDepthFirst"
+    ],
+    "check": "difftest/errors/as/check.go",
+    "review_sources": [
+      "difftest/errors/as/testdata/export_test.go",
+      "difftest/errors/as/testdata/fixture_test.go",
+      "difftest/errors/as/review/testdata/export_test.go",
+      "difftest/errors/as/review/testdata/as_test.go"
+    ],
+    "review": "coverage/packages/errors/AsTypeSearch.md",
+    "control": "difftest/errors/as/review/main.go"
+  }
+}

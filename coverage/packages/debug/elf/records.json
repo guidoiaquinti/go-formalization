@@ -1,0 +1,960 @@
+{
+  "Class.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/HeaderEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.classString",
+    "claim": "Formats the assigned ELF name or the closest lower assigned name and a decimal offset.",
+    "limits": "Exhausts all 256 possible byte values of this enum. Standard name table as shipped in pinned Go.",
+    "configurations": "Native Go 1.27.0 direct calls compared with an independently carried-forward name table and the compiled Lean result. No random seeds.",
+    "theorems": [
+      "GoLean.Debug.ELF.classString_64"
+    ],
+    "check": "difftest/debug/elf/header-enums/check.go"
+  },
+  "Class.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/HeaderEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.classGoString",
+    "claim": "Formats the assigned ELF name or the closest lower assigned name and a decimal offset, qualifying the name with elf.",
+    "limits": "Exhausts all 256 possible byte values of this enum. Standard name table as shipped in pinned Go.",
+    "configurations": "Native Go 1.27.0 direct calls compared with an independently carried-forward name table and the compiled Lean result. No random seeds.",
+    "theorems": [
+      "GoLean.Debug.ELF.classGoString_gap"
+    ],
+    "check": "difftest/debug/elf/header-enums/check.go"
+  },
+  "Data.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/HeaderEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.dataString",
+    "claim": "Formats the assigned ELF name or the closest lower assigned name and a decimal offset.",
+    "limits": "Exhausts all 256 possible byte values of this enum. Standard name table as shipped in pinned Go.",
+    "configurations": "Native Go 1.27.0 direct calls compared with an independently carried-forward name table and the compiled Lean result. No random seeds.",
+    "theorems": [
+      "GoLean.Debug.ELF.dataString_msb"
+    ],
+    "check": "difftest/debug/elf/header-enums/check.go"
+  },
+  "Data.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/HeaderEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.dataGoString",
+    "claim": "Formats the assigned ELF name or the closest lower assigned name and a decimal offset, qualifying the name with elf.",
+    "limits": "Exhausts all 256 possible byte values of this enum. Standard name table as shipped in pinned Go.",
+    "configurations": "Native Go 1.27.0 direct calls compared with an independently carried-forward name table and the compiled Lean result. No random seeds.",
+    "theorems": [
+      "GoLean.Debug.ELF.dataGoString_lsb"
+    ],
+    "check": "difftest/debug/elf/header-enums/check.go"
+  },
+  "OSABI.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/HeaderEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.osabiString",
+    "claim": "Formats the assigned ELF name or the closest lower assigned name and a decimal offset.",
+    "limits": "Exhausts all 256 possible byte values of this enum. Standard name table as shipped in pinned Go.",
+    "configurations": "Native Go 1.27.0 direct calls compared with an independently carried-forward name table and the compiled Lean result. No random seeds.",
+    "theorems": [
+      "GoLean.Debug.ELF.osabiString_arm"
+    ],
+    "check": "difftest/debug/elf/header-enums/check.go"
+  },
+  "OSABI.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/HeaderEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.osabiGoString",
+    "claim": "Formats the assigned ELF name or the closest lower assigned name and a decimal offset, qualifying the name with elf.",
+    "limits": "Exhausts all 256 possible byte values of this enum. Standard name table as shipped in pinned Go.",
+    "configurations": "Native Go 1.27.0 direct calls compared with an independently carried-forward name table and the compiled Lean result. No random seeds.",
+    "theorems": [
+      "GoLean.Debug.ELF.osabiGoString_gap"
+    ],
+    "check": "difftest/debug/elf/header-enums/check.go"
+  },
+  "Version.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/HeaderEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.versionString",
+    "claim": "Formats the assigned ELF name or the closest lower assigned name and a decimal offset.",
+    "limits": "Exhausts all 256 possible byte values of this enum. Standard name table as shipped in pinned Go.",
+    "configurations": "Native Go 1.27.0 direct calls compared with an independently carried-forward name table and the compiled Lean result. No random seeds.",
+    "theorems": [
+      "GoLean.Debug.ELF.versionString_current"
+    ],
+    "check": "difftest/debug/elf/header-enums/check.go"
+  },
+  "Version.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/HeaderEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.versionGoString",
+    "claim": "Formats the assigned ELF name or the closest lower assigned name and a decimal offset, qualifying the name with elf.",
+    "limits": "Exhausts all 256 possible byte values of this enum. Standard name table as shipped in pinned Go.",
+    "configurations": "Native Go 1.27.0 direct calls compared with an independently carried-forward name table and the compiled Lean result. No random seeds.",
+    "theorems": [
+      "GoLean.Debug.ELF.versionGoString_gap"
+    ],
+    "check": "difftest/debug/elf/header-enums/check.go"
+  },
+  "Machine.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/ObjectEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.machineString",
+    "claim": "Formats known ELF values using the first exact name and otherwise the last lower-valued entry in the pinned name table plus a decimal offset.",
+    "limits": "Pinned Go enum table and full receiver domain.",
+    "configurations": "Exhaustive 65,536 uint16 receiver values. Direct Go calls and compiled Lean compared with the specification.",
+    "theorems": [
+      "GoLean.Debug.ELF.machineString_example"
+    ],
+    "check": "difftest/debug/elf/object-enums/check.go"
+  },
+  "Machine.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/ObjectEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.machineGoString",
+    "claim": "Formats known ELF values using the first exact name and otherwise the last lower-valued entry in the pinned name table plus a decimal offset. Qualifies symbolic names with elf.",
+    "limits": "Pinned Go enum table and full receiver domain.",
+    "configurations": "Exhaustive 65,536 uint16 receiver values. Direct Go calls and compiled Lean compared with the specification.",
+    "theorems": [
+      "GoLean.Debug.ELF.machineGoString_example"
+    ],
+    "check": "difftest/debug/elf/object-enums/check.go"
+  },
+  "ProgType.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/ObjectEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.progTypeString",
+    "claim": "Formats known ELF values using the first exact name and otherwise the last lower-valued entry in the pinned name table plus a decimal offset.",
+    "limits": "Samples the uint32 formatting domain. ProgType includes native signed int inputs narrowed to uint32.",
+    "configurations": "128,693 cases including 65,536 small values, every table boundary, and PCG samples (17,0), (103,0), (2027,0). Direct Go methods and compiled Lean compared against the formatting specification.",
+    "theorems": [
+      "GoLean.Debug.ELF.progTypeString_example"
+    ],
+    "check": "difftest/debug/elf/object-enums/check.go"
+  },
+  "ProgType.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/ObjectEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.progTypeGoString",
+    "claim": "Formats known ELF values using the first exact name and otherwise the last lower-valued entry in the pinned name table plus a decimal offset. Qualifies symbolic names with elf.",
+    "limits": "Samples the uint32 formatting domain. ProgType includes native signed int inputs narrowed to uint32.",
+    "configurations": "128,693 cases including 65,536 small values, every table boundary, and PCG samples (17,0), (103,0), (2027,0). Direct Go methods and compiled Lean compared against the formatting specification.",
+    "theorems": [
+      "GoLean.Debug.ELF.progTypeGoString_example"
+    ],
+    "check": "difftest/debug/elf/object-enums/check.go"
+  },
+  "SectionType.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/ObjectEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.sectionTypeString",
+    "claim": "Formats known ELF values using the first exact name and otherwise the last lower-valued entry in the pinned name table plus a decimal offset.",
+    "limits": "Samples the uint32 formatting domain. ProgType includes native signed int inputs narrowed to uint32.",
+    "configurations": "128,693 cases including 65,536 small values, every table boundary, and PCG samples (17,0), (103,0), (2027,0). Direct Go methods and compiled Lean compared against the formatting specification.",
+    "theorems": [
+      "GoLean.Debug.ELF.sectionTypeString_example"
+    ],
+    "check": "difftest/debug/elf/object-enums/check.go"
+  },
+  "SectionType.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/ObjectEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.sectionTypeGoString",
+    "claim": "Formats known ELF values using the first exact name and otherwise the last lower-valued entry in the pinned name table plus a decimal offset. Qualifies symbolic names with elf.",
+    "limits": "Samples the uint32 formatting domain. ProgType includes native signed int inputs narrowed to uint32.",
+    "configurations": "128,693 cases including 65,536 small values, every table boundary, and PCG samples (17,0), (103,0), (2027,0). Direct Go methods and compiled Lean compared against the formatting specification.",
+    "theorems": [
+      "GoLean.Debug.ELF.sectionTypeGoString_example"
+    ],
+    "check": "difftest/debug/elf/object-enums/check.go"
+  },
+  "Type.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/ObjectEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.objectTypeString",
+    "claim": "Formats known ELF values using the first exact name and otherwise the last lower-valued entry in the pinned name table plus a decimal offset.",
+    "limits": "Pinned Go enum table and full receiver domain.",
+    "configurations": "Exhaustive 65,536 uint16 receiver values. Direct Go calls and compiled Lean compared with the specification.",
+    "theorems": [
+      "GoLean.Debug.ELF.objectTypeString_example"
+    ],
+    "check": "difftest/debug/elf/object-enums/check.go"
+  },
+  "Type.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/ObjectEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.objectTypeGoString",
+    "claim": "Formats known ELF values using the first exact name and otherwise the last lower-valued entry in the pinned name table plus a decimal offset. Qualifies symbolic names with elf.",
+    "limits": "Pinned Go enum table and full receiver domain.",
+    "configurations": "Exhaustive 65,536 uint16 receiver values. Direct Go calls and compiled Lean compared with the specification.",
+    "theorems": [
+      "GoLean.Debug.ELF.objectTypeGoString_example"
+    ],
+    "check": "difftest/debug/elf/object-enums/check.go"
+  },
+  "SymBind.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/SymbolEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.symBindString",
+    "claim": "Formats the first exact assigned name, the previous assigned name plus a decimal offset, or a decimal value if no base name exists.",
+    "limits": "Samples the pinned formatter after narrowing native signed int to uint32.",
+    "configurations": "65,923 profiles on 64-bit Go (65,921 on 32-bit Go) per method, including values 0–1023, name-table boundaries, native signed extremes, and 21,600 cases per PCG seed (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Debug.ELF.symBindString_example"
+    ],
+    "check": "difftest/debug/elf/symbol-enums/check.go"
+  },
+  "SymBind.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/SymbolEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.symBindGoString",
+    "claim": "Formats the first exact assigned name, the previous assigned name plus a decimal offset, or a decimal value if no base name exists. Qualifies symbolic names with elf.",
+    "limits": "Samples the pinned formatter after narrowing native signed int to uint32.",
+    "configurations": "65,923 profiles on 64-bit Go (65,921 on 32-bit Go) per method, including values 0–1023, name-table boundaries, native signed extremes, and 21,600 cases per PCG seed (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Debug.ELF.symBindGoString_example"
+    ],
+    "check": "difftest/debug/elf/symbol-enums/check.go"
+  },
+  "SymType.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/SymbolEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.symTypeString",
+    "claim": "Formats the first exact assigned name, the previous assigned name plus a decimal offset, or a decimal value if no base name exists.",
+    "limits": "Samples the pinned formatter after narrowing native signed int to uint32.",
+    "configurations": "65,923 profiles on 64-bit Go (65,921 on 32-bit Go) per method, including values 0–1023, name-table boundaries, native signed extremes, and 21,600 cases per PCG seed (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Debug.ELF.symTypeString_example"
+    ],
+    "check": "difftest/debug/elf/symbol-enums/check.go"
+  },
+  "SymType.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/SymbolEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.symTypeGoString",
+    "claim": "Formats the first exact assigned name, the previous assigned name plus a decimal offset, or a decimal value if no base name exists. Qualifies symbolic names with elf.",
+    "limits": "Samples the pinned formatter after narrowing native signed int to uint32.",
+    "configurations": "65,923 profiles on 64-bit Go (65,921 on 32-bit Go) per method, including values 0–1023, name-table boundaries, native signed extremes, and 21,600 cases per PCG seed (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Debug.ELF.symTypeGoString_example"
+    ],
+    "check": "difftest/debug/elf/symbol-enums/check.go"
+  },
+  "SymVis.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/SymbolEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.symVisString",
+    "claim": "Formats the first exact assigned name, the previous assigned name plus a decimal offset, or a decimal value if no base name exists.",
+    "limits": "Samples the pinned formatter after narrowing native signed int to uint32.",
+    "configurations": "65,923 profiles on 64-bit Go (65,921 on 32-bit Go) per method, including values 0–1023, name-table boundaries, native signed extremes, and 21,600 cases per PCG seed (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Debug.ELF.symVisString_example"
+    ],
+    "check": "difftest/debug/elf/symbol-enums/check.go"
+  },
+  "SymVis.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/SymbolEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.symVisGoString",
+    "claim": "Formats the first exact assigned name, the previous assigned name plus a decimal offset, or a decimal value if no base name exists. Qualifies symbolic names with elf.",
+    "limits": "Samples the pinned formatter after narrowing native signed int to uint32.",
+    "configurations": "65,923 profiles on 64-bit Go (65,921 on 32-bit Go) per method, including values 0–1023, name-table boundaries, native signed extremes, and 21,600 cases per PCG seed (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Debug.ELF.symVisGoString_example"
+    ],
+    "check": "difftest/debug/elf/symbol-enums/check.go"
+  },
+  "CompressionType.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/SymbolEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.compressionTypeString",
+    "claim": "Formats the first exact assigned name, the previous assigned name plus a decimal offset, or a decimal value if no base name exists.",
+    "limits": "Samples the pinned formatter after narrowing native signed int to uint32.",
+    "configurations": "65,923 profiles on 64-bit Go (65,921 on 32-bit Go) per method, including values 0–1023, name-table boundaries, native signed extremes, and 21,600 cases per PCG seed (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Debug.ELF.compressionTypeString_example"
+    ],
+    "check": "difftest/debug/elf/symbol-enums/check.go"
+  },
+  "CompressionType.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/SymbolEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.compressionTypeGoString",
+    "claim": "Formats the first exact assigned name, the previous assigned name plus a decimal offset, or a decimal value if no base name exists. Qualifies symbolic names with elf.",
+    "limits": "Samples the pinned formatter after narrowing native signed int to uint32.",
+    "configurations": "65,923 profiles on 64-bit Go (65,921 on 32-bit Go) per method, including values 0–1023, name-table boundaries, native signed extremes, and 21,600 cases per PCG seed (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Debug.ELF.compressionTypeGoString_example"
+    ],
+    "check": "difftest/debug/elf/symbol-enums/check.go"
+  },
+  "ST_BIND": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/SymbolEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.stBind",
+    "claim": "Extracts the upper four bits of the symbol info byte.",
+    "limits": "Exhaustive byte domain.",
+    "configurations": "256 direct Go profiles with no seeds.",
+    "theorems": [
+      "GoLean.Debug.ELF.stBind_example"
+    ],
+    "check": "difftest/debug/elf/symbol-enums/check.go"
+  },
+  "ST_TYPE": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/SymbolEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.stType",
+    "claim": "Extracts the lower four bits of the symbol info byte.",
+    "limits": "Exhaustive byte domain.",
+    "configurations": "256 direct Go profiles with no seeds.",
+    "theorems": [
+      "GoLean.Debug.ELF.stType_example"
+    ],
+    "check": "difftest/debug/elf/symbol-enums/check.go"
+  },
+  "ST_VISIBILITY": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/SymbolEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.stVisibility",
+    "claim": "Extracts the lower two bits of the symbol other byte.",
+    "limits": "Exhaustive byte domain.",
+    "configurations": "256 direct Go profiles with no seeds.",
+    "theorems": [
+      "GoLean.Debug.ELF.stVisibility_example"
+    ],
+    "check": "difftest/debug/elf/symbol-enums/check.go"
+  },
+  "ST_INFO": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/SymbolEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.stInfo",
+    "claim": "Packs the low four bits of each native signed input into the high and low nibble respectively.",
+    "limits": "Exhaustive normalized nibble pairs plus representative native signed inputs.",
+    "configurations": "65,056 profiles including all 256 effective nibble pairs and 21,600 native signed input pairs per PCG seed (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Debug.ELF.stInfo_example"
+    ],
+    "check": "difftest/debug/elf/symbol-enums/check.go"
+  },
+  "ProgFlag.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/FlagEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.progFlagString",
+    "claim": "Formats recognized flags in table order and renders residual bits as lowercase hexadecimal.",
+    "limits": "Samples the uint32 formatting domain. Includes native signed DynFlag narrowing where applicable.",
+    "configurations": "Native Go 1.27.0 in-package fixture, 55,167 profiles per declaration. PCG seeds (17,0), (103,0), (2027,0), 17,000 per seed, plus deterministic masks.",
+    "theorems": [
+      "GoLean.Debug.ELF.progFlagString_example"
+    ],
+    "check": "difftest/debug/elf/flag-enums/check.go"
+  },
+  "ProgFlag.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/FlagEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.progFlagGoString",
+    "claim": "Formats recognized flags in table order and renders residual bits as lowercase hexadecimal. Qualifies each recognized name with elf.",
+    "limits": "Samples the uint32 formatting domain. Includes native signed DynFlag narrowing where applicable.",
+    "configurations": "Native Go 1.27.0 in-package fixture, 55,167 profiles per declaration. PCG seeds (17,0), (103,0), (2027,0), 17,000 per seed, plus deterministic masks.",
+    "theorems": [
+      "GoLean.Debug.ELF.progFlagGoString_example"
+    ],
+    "check": "difftest/debug/elf/flag-enums/check.go"
+  },
+  "SectionFlag.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/FlagEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.sectionFlagString",
+    "claim": "Formats recognized flags in table order and renders residual bits as lowercase hexadecimal.",
+    "limits": "Samples the uint32 formatting domain. Includes native signed DynFlag narrowing where applicable.",
+    "configurations": "Native Go 1.27.0 in-package fixture, 55,167 profiles per declaration. PCG seeds (17,0), (103,0), (2027,0), 17,000 per seed, plus deterministic masks.",
+    "theorems": [
+      "GoLean.Debug.ELF.sectionFlagString_example"
+    ],
+    "check": "difftest/debug/elf/flag-enums/check.go"
+  },
+  "SectionFlag.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/FlagEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.sectionFlagGoString",
+    "claim": "Formats recognized flags in table order and renders residual bits as lowercase hexadecimal. Qualifies each recognized name with elf.",
+    "limits": "Samples the uint32 formatting domain. Includes native signed DynFlag narrowing where applicable.",
+    "configurations": "Native Go 1.27.0 in-package fixture, 55,167 profiles per declaration. PCG seeds (17,0), (103,0), (2027,0), 17,000 per seed, plus deterministic masks.",
+    "theorems": [
+      "GoLean.Debug.ELF.sectionFlagGoString_example"
+    ],
+    "check": "difftest/debug/elf/flag-enums/check.go"
+  },
+  "DynFlag.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/FlagEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.dynFlagString",
+    "claim": "Formats recognized flags in table order and renders residual bits as lowercase hexadecimal.",
+    "limits": "Samples the uint32 formatting domain. Includes native signed DynFlag narrowing where applicable.",
+    "configurations": "Native Go 1.27.0 in-package fixture, 55,167 profiles per declaration. PCG seeds (17,0), (103,0), (2027,0), 17,000 per seed, plus deterministic masks.",
+    "theorems": [
+      "GoLean.Debug.ELF.dynFlagString_example"
+    ],
+    "check": "difftest/debug/elf/flag-enums/check.go"
+  },
+  "DynFlag.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/FlagEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.dynFlagGoString",
+    "claim": "Formats recognized flags in table order and renders residual bits as lowercase hexadecimal. Qualifies each recognized name with elf.",
+    "limits": "Samples the uint32 formatting domain. Includes native signed DynFlag narrowing where applicable.",
+    "configurations": "Native Go 1.27.0 in-package fixture, 55,167 profiles per declaration. PCG seeds (17,0), (103,0), (2027,0), 17,000 per seed, plus deterministic masks.",
+    "theorems": [
+      "GoLean.Debug.ELF.dynFlagGoString_example"
+    ],
+    "check": "difftest/debug/elf/flag-enums/check.go"
+  },
+  "DynFlag1.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/FlagEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.dynFlag1String",
+    "claim": "Formats recognized flags in table order and renders residual bits as lowercase hexadecimal.",
+    "limits": "Samples the uint32 formatting domain. Includes native signed DynFlag narrowing where applicable.",
+    "configurations": "Native Go 1.27.0 in-package fixture, 55,167 profiles per declaration. PCG seeds (17,0), (103,0), (2027,0), 17,000 per seed, plus deterministic masks.",
+    "theorems": [
+      "GoLean.Debug.ELF.dynFlag1String_example"
+    ],
+    "check": "difftest/debug/elf/flag-enums/check.go"
+  },
+  "DynFlag1.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/FlagEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.dynFlag1GoString",
+    "claim": "Formats recognized flags in table order and renders residual bits as lowercase hexadecimal. Qualifies each recognized name with elf.",
+    "limits": "Samples the uint32 formatting domain. Includes native signed DynFlag narrowing where applicable.",
+    "configurations": "Native Go 1.27.0 in-package fixture, 55,167 profiles per declaration. PCG seeds (17,0), (103,0), (2027,0), 17,000 per seed, plus deterministic masks.",
+    "theorems": [
+      "GoLean.Debug.ELF.dynFlag1GoString_example"
+    ],
+    "check": "difftest/debug/elf/flag-enums/check.go"
+  },
+  "flagName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/FlagEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.flagName",
+    "claim": "Consumes matching masks in order and formats names and the remaining hexadecimal mask.",
+    "limits": "Sampled masks and four ordinary name tables, covering empty tables, overlapping masks, repeats and named zero masks. Empty name strings are outside scope.",
+    "configurations": "Native Go 1.27.0 in-package fixture, 110,334 calls across both syntaxes. PCG seeds (17,0), (103,0), (2027,0), 17,000 masks per seed, plus deterministic masks.",
+    "theorems": [
+      "GoLean.Debug.ELF.flagName_overlap"
+    ],
+    "check": "difftest/debug/elf/flag-enums/check.go"
+  },
+  "DynTag.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/NoteEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.dynTagString",
+    "claim": "Formats the first exact assigned name, the last lower-valued entry plus a decimal offset, or a decimal value if no base name exists.",
+    "limits": "Samples the uint32 domain after narrowing native signed int.",
+    "theorems": [
+      "GoLean.Debug.ELF.dynTagString_example"
+    ],
+    "check": "difftest/debug/elf/note-enums/check.go",
+    "configurations": "52,265 direct pinned Go calls per method. Low values, table boundaries, signed extremes, and PCG seeds (17,0), (103,0), (2027,0), 17,000 per seed."
+  },
+  "DynTag.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/NoteEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.dynTagGoString",
+    "claim": "Formats the first exact assigned name, the last lower-valued entry plus a decimal offset, or a decimal value if no base name exists. Qualifies symbolic names with elf.",
+    "limits": "Samples the uint32 domain after narrowing native signed int.",
+    "theorems": [
+      "GoLean.Debug.ELF.dynTagGoString_example"
+    ],
+    "check": "difftest/debug/elf/note-enums/check.go",
+    "configurations": "52,265 direct pinned Go calls per method. Low values, table boundaries, signed extremes, and PCG seeds (17,0), (103,0), (2027,0), 17,000 per seed."
+  },
+  "NType.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/NoteEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.nTypeString",
+    "claim": "Formats the first exact assigned name, the last lower-valued entry plus a decimal offset, or a decimal value if no base name exists.",
+    "limits": "Samples the uint32 domain after narrowing native signed int.",
+    "theorems": [
+      "GoLean.Debug.ELF.nTypeString_example"
+    ],
+    "check": "difftest/debug/elf/note-enums/check.go",
+    "configurations": "52,265 direct pinned Go calls per method. Low values, table boundaries, signed extremes, and PCG seeds (17,0), (103,0), (2027,0), 17,000 per seed."
+  },
+  "NType.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/NoteEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.nTypeGoString",
+    "claim": "Formats the first exact assigned name, the last lower-valued entry plus a decimal offset, or a decimal value if no base name exists. Qualifies symbolic names with elf.",
+    "limits": "Samples the uint32 domain after narrowing native signed int.",
+    "theorems": [
+      "GoLean.Debug.ELF.nTypeGoString_example"
+    ],
+    "check": "difftest/debug/elf/note-enums/check.go",
+    "configurations": "52,265 direct pinned Go calls per method. Low values, table boundaries, signed extremes, and PCG seeds (17,0), (103,0), (2027,0), 17,000 per seed."
+  },
+  "stringName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/HeaderEnums.lean",
+    "model_symbol": "GoLean.Debug.ELF.formatEnumName",
+    "claim": "Formats the first exact assigned name, the last lower-valued table entry plus a decimal offset, or the bare decimal value, preserving requested Go name qualification.",
+    "limits": "Sampled uint32 values across four small naming tables, including empty, duplicate and out-of-order tables.",
+    "configurations": "104,530 direct pinned Go calls across both syntaxes using low values, table boundaries, signed extremes, and PCG seeds (17,0), (103,0), (2027,0), 17,000 inputs per seed.",
+    "theorems": [
+      "GoLean.Debug.ELF.formatEnumName_alias_exact",
+      "GoLean.Debug.ELF.formatEnumName_alias_fallback"
+    ],
+    "check": "difftest/debug/elf/note-enums/check.go"
+  },
+  "R_386.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/X86Relocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.r386String",
+    "claim": "Formats the first exact assigned relocation name or the preceding name plus a decimal offset.",
+    "limits": "Formatting only. Samples the uint32 domain after narrowing native signed int.",
+    "configurations": "52,286 native pinned Go profiles per method, including low values, table boundaries, signed extremes, and PCG seeds (17,0), (103,0), (2027,0), 17,000 per seed.",
+    "theorems": [
+      "GoLean.Debug.ELF.r386String_example"
+    ],
+    "check": "difftest/debug/elf/x86-relocations/check.go"
+  },
+  "R_386.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/X86Relocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.r386GoString",
+    "claim": "Formats the first exact assigned relocation name or the preceding name plus a decimal offset. Qualifies symbolic names with elf.",
+    "limits": "Formatting only. Samples the uint32 domain after narrowing native signed int.",
+    "configurations": "52,286 native pinned Go profiles per method, including low values, table boundaries, signed extremes, and PCG seeds (17,0), (103,0), (2027,0), 17,000 per seed.",
+    "theorems": [
+      "GoLean.Debug.ELF.r386GoString_example"
+    ],
+    "check": "difftest/debug/elf/x86-relocations/check.go"
+  },
+  "R_X86_64.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/X86Relocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.rX8664String",
+    "claim": "Formats the first exact assigned relocation name or the preceding name plus a decimal offset.",
+    "limits": "Formatting only. Samples the uint32 domain after narrowing native signed int.",
+    "configurations": "52,286 native pinned Go profiles per method, including low values, table boundaries, signed extremes, and PCG seeds (17,0), (103,0), (2027,0), 17,000 per seed.",
+    "theorems": [
+      "GoLean.Debug.ELF.rX8664String_example"
+    ],
+    "check": "difftest/debug/elf/x86-relocations/check.go"
+  },
+  "R_X86_64.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/X86Relocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.rX8664GoString",
+    "claim": "Formats the first exact assigned relocation name or the preceding name plus a decimal offset. Qualifies symbolic names with elf.",
+    "limits": "Formatting only. Samples the uint32 domain after narrowing native signed int.",
+    "configurations": "52,286 native pinned Go profiles per method, including low values, table boundaries, signed extremes, and PCG seeds (17,0), (103,0), (2027,0), 17,000 per seed.",
+    "theorems": [
+      "GoLean.Debug.ELF.rX8664GoString_example"
+    ],
+    "check": "difftest/debug/elf/x86-relocations/check.go"
+  },
+  "File.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/FileAccess.lean",
+    "check": "difftest/debug/elf/file-access/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via a debug/elf test overlay. 360 boundary profiles and 16,800 cases per PCG pair (17,8), (103,8), (2027,8).",
+    "model_symbol": "GoLean.Debug.ELF.fileClose",
+    "claim": "Calls an installed closer and clears it after a return, including a returned error. Propagates a panic without clearing the closer and returns nil when no closer is installed.",
+    "limits": "Sequential synthetic closer calls, returned error identity, sentinel panic and retry. Nil File receivers, typed-nil closers, reentrant or concurrent calls, and actual OS handles are outside scope.",
+    "theorems": [
+      "GoLean.Debug.ELF.fileClose_failure_clears",
+      "GoLean.Debug.ELF.fileClose_panic_preserves"
+    ]
+  },
+  "File.Section": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/FileAccess.lean",
+    "check": "difftest/debug/elf/file-access/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via a debug/elf test overlay. 360 boundary profiles and 16,800 cases per PCG pair (17,8), (103,8), (2027,8).",
+    "model_symbol": "GoLean.Debug.ELF.fileSection",
+    "claim": "Returns the original pointer to the first section with the exact name, or nil if there is no match. A visited nil entry panics.",
+    "limits": "Samples ordered sections including duplicate names, empty names, NUL-containing names and nil entries. The model represents pointer identity by the index checked against real pointers.",
+    "theorems": [
+      "GoLean.Debug.ELF.fileSection_keeps_first"
+    ]
+  },
+  "File.SectionByType": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/FileAccess.lean",
+    "check": "difftest/debug/elf/file-access/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via a debug/elf test overlay. 360 boundary profiles and 16,800 cases per PCG pair (17,8), (103,8), (2027,8).",
+    "model_symbol": "GoLean.Debug.ELF.fileSectionByType",
+    "claim": "Returns the original pointer to the first section with the requested type, or nil if there is no match. A visited nil entry panics.",
+    "limits": "Samples duplicate types and arbitrary uint32 section types in directly constructed files. The model represents pointer identity by the index checked against real pointers.",
+    "theorems": [
+      "GoLean.Debug.ELF.fileSectionByType_keeps_first"
+    ]
+  },
+  "File.DynString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/Dynamic.lean",
+    "check": "difftest/debug/elf/dynamic/check.go",
+    "configurations": "Native Go 1.27.0 direct calls via a debug/elf test overlay. 336 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Debug.ELF.fileDynString",
+    "claim": "Returns strings for supported dynamic tags in entry order, skips offsets without a terminated string, and checks tag, dynamic data, alignment and table errors in order.",
+    "limits": "Exercises synthetic ELF32 and ELF64 sections in both byte orders with bounded ASCII string tables. Section access results and error categories are modeled. Other byte strings, real files, compressed sections and 32-bit hosts are outside scope.",
+    "theorems": [
+      "GoLean.Debug.ELF.fileDynString_rejects_numeric"
+    ]
+  },
+  "File.DynValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/Dynamic.lean",
+    "check": "difftest/debug/elf/dynamic/check.go",
+    "configurations": "Native Go 1.27.0 direct calls via a debug/elf test overlay. 336 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Debug.ELF.fileDynValue",
+    "claim": "Decodes matching entries in the selected ELF class and byte order, retains repeated values in input order and propagates section data and alignment errors.",
+    "limits": "Exercises ELF32 and ELF64 in both byte orders with bounded tables and varied word values. Section access results are modeled, including absence and short reads. Real files and 32-bit hosts are outside scope.",
+    "theorems": [
+      "GoLean.Debug.ELF.fileDynValue_absent"
+    ]
+  },
+  "File.ImportedLibraries": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/Dynamic.lean",
+    "check": "difftest/debug/elf/dynamic/check.go",
+    "configurations": "Native Go 1.27.0 direct calls via a debug/elf test overlay. 336 boundary profiles and 16,800 cases per PCG pair (17,512), (103,512), (2027,512).",
+    "model_symbol": "GoLean.Debug.ELF.fileImportedLibraries",
+    "claim": "Returns ordered DT_NEEDED strings with DynString lookup and error semantics.",
+    "limits": "Exercises ELF32 and ELF64 in both byte orders with bounded ASCII string tables and varied metadata. Section access results and error categories are modeled. Other byte strings, real files and 32-bit hosts are outside scope.",
+    "theorems": [
+      "GoLean.Debug.ELF.fileImportedLibraries_needed"
+    ]
+  },
+  "File.Symbols": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/SymbolTables.lean",
+    "check": "difftest/debug/elf/symbol-tables/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 64 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including ELF32 and ELF64, both endiannesses, missing/empty/null-only tables, and independent expected fields.",
+    "model_symbol": "GoLean.Debug.ELF.SymbolTables.symbols",
+    "claim": "Returns the decoded static symbol table in record order, omitting its null entry.",
+    "limits": "Bounded well-formed in-memory ELF symbol sections with linked, terminated string data. GNU version sections, section I/O errors, invalid links, malformed records and unusual ELF classes are outside scope.",
+    "theorems": [
+      "GoLean.Debug.ELF.SymbolTables.symbols_missing"
+    ]
+  },
+  "File.DynamicSymbols": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/SymbolTables.lean",
+    "check": "difftest/debug/elf/symbol-tables/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 64 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including ELF32 and ELF64, both endiannesses, missing/empty/null-only tables, and independent expected fields.",
+    "model_symbol": "GoLean.Debug.ELF.SymbolTables.dynamicSymbols",
+    "claim": "Returns the decoded dynamic symbol table in record order with zero version metadata when version sections are absent.",
+    "limits": "Bounded well-formed in-memory ELF symbol sections with linked, terminated string data. GNU version sections, section I/O errors, invalid links, malformed records and unusual ELF classes are outside scope.",
+    "theorems": [
+      "GoLean.Debug.ELF.SymbolTables.dynamicSymbols_missing"
+    ]
+  },
+  "SectionIndex.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/SectionIndex.lean",
+    "model_symbol": "GoLean.Debug.ELF.sectionIndexString",
+    "claim": "After conversion to uint32, formats the exact named section index or the greatest assigned index below it followed by a plus sign and the decimal difference.",
+    "limits": "Enum formatting only. Exhausts uint16 indexes; samples the wider native int domain.",
+    "theorems": [
+      "GoLean.Debug.ELF.sectionIndexString_spec"
+    ],
+    "check": "difftest/debug/elf/section-index/check.go",
+    "configurations": "Direct SectionIndex.String on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/SectionIndex.String.md",
+    "control": "difftest/debug/elf/section-index/review/main.go"
+  },
+  "SectionIndex.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/SectionIndex.lean",
+    "model_symbol": "GoLean.Debug.ELF.sectionIndexGoString",
+    "claim": "After conversion to uint32, formats the exact named section index or the greatest assigned index below it followed by a plus sign and the decimal difference, qualifying the name with elf.",
+    "limits": "Enum formatting only. Exhausts uint16 indexes; samples the wider native int domain.",
+    "theorems": [
+      "GoLean.Debug.ELF.sectionIndexGoString_spec"
+    ],
+    "check": "difftest/debug/elf/section-index/check.go",
+    "configurations": "Direct SectionIndex.GoString on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/SectionIndex.GoString.md",
+    "control": "difftest/debug/elf/section-index/review/main.go"
+  },
+  "R_ARM.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/ARMRelocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.rARMString",
+    "claim": "After conversion to uint32, formats the exact named ARM relocation or the greatest assigned relocation below it followed by a plus sign and the decimal difference.",
+    "limits": "Enum formatting only. Exhausts uint16 inputs and samples the wider native int domain. Name spellings are checked directly against pinned Go.",
+    "theorems": [
+      "GoLean.Debug.ELF.rARMString_spec"
+    ],
+    "check": "difftest/debug/elf/arm-relocations/check.go",
+    "configurations": "Direct R_ARM.String on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/R_ARM.String.md",
+    "control": "difftest/debug/elf/arm-relocations/review/main.go"
+  },
+  "R_ARM.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/ARMRelocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.rARMGoString",
+    "claim": "After conversion to uint32, formats the exact named ARM relocation or the greatest assigned relocation below it followed by a plus sign and the decimal difference, qualifying the name with elf.",
+    "limits": "Enum formatting only. Exhausts uint16 inputs and samples the wider native int domain. Name spellings are checked directly against pinned Go.",
+    "theorems": [
+      "GoLean.Debug.ELF.rARMGoString_spec"
+    ],
+    "check": "difftest/debug/elf/arm-relocations/check.go",
+    "configurations": "Direct R_ARM.GoString on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/R_ARM.GoString.md",
+    "control": "difftest/debug/elf/arm-relocations/review/main.go"
+  },
+  "R_ALPHA.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/AlphaRelocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.rALPHAString",
+    "claim": "After conversion to uint32, formats the exact named Alpha relocation for values 0 through 27, or R_ALPHA_RELATIVE followed by a plus sign and the decimal difference from 27.",
+    "limits": "Enum formatting only. Exhausts uint16 inputs and samples the wider native int domain.",
+    "theorems": [
+      "GoLean.Debug.ELF.rALPHAString_spec"
+    ],
+    "check": "difftest/debug/elf/alpha-relocations/check.go",
+    "configurations": "Direct R_ALPHA.String on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/R_ALPHA.String.md",
+    "control": "difftest/debug/elf/alpha-relocations/review/main.go"
+  },
+  "R_ALPHA.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/AlphaRelocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.rALPHAGoString",
+    "claim": "After conversion to uint32, formats the exact named Alpha relocation for values 0 through 27, or R_ALPHA_RELATIVE followed by a plus sign and the decimal difference from 27, qualifying the name with elf.",
+    "limits": "Enum formatting only. Exhausts uint16 inputs and samples the wider native int domain.",
+    "theorems": [
+      "GoLean.Debug.ELF.rALPHAGoString_spec"
+    ],
+    "check": "difftest/debug/elf/alpha-relocations/check.go",
+    "configurations": "Direct R_ALPHA.GoString on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/R_ALPHA.GoString.md",
+    "control": "difftest/debug/elf/alpha-relocations/review/main.go"
+  },
+  "R_PPC.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/PPCRelocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.rPPCString",
+    "claim": "After conversion to uint32, formats the exact named PowerPC relocation or the greatest assigned relocation below it followed by a plus sign and the decimal difference.",
+    "limits": "Enum formatting only. Exhausts uint16 inputs and samples the wider native int domain.",
+    "theorems": [
+      "GoLean.Debug.ELF.rPPCString_spec"
+    ],
+    "check": "difftest/debug/elf/ppc-relocations/check.go",
+    "configurations": "Direct R_PPC.String on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/R_PPC.String.md",
+    "control": "difftest/debug/elf/ppc-relocations/review/main.go"
+  },
+  "R_PPC.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/PPCRelocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.rPPCGoString",
+    "claim": "After conversion to uint32, formats the exact named PowerPC relocation or the greatest assigned relocation below it plus the decimal difference, qualifying the name with elf.",
+    "limits": "Enum formatting only. Exhausts uint16 inputs and samples the wider native int domain.",
+    "theorems": [
+      "GoLean.Debug.ELF.rPPCGoString_spec"
+    ],
+    "check": "difftest/debug/elf/ppc-relocations/check.go",
+    "configurations": "Direct R_PPC.GoString on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/R_PPC.GoString.md",
+    "control": "difftest/debug/elf/ppc-relocations/review-go-string/main.go"
+  },
+  "R_SPARC.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/SPARCRelocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.rSPARCString",
+    "claim": "After conversion to uint32, formats the exact named SPARC relocation for values 0 through 55, or R_SPARC_UA16 followed by a plus sign and the decimal difference from 55.",
+    "limits": "Enum formatting only. Exhausts uint16 inputs and samples the wider native int domain.",
+    "theorems": [
+      "GoLean.Debug.ELF.rSPARCString_spec"
+    ],
+    "check": "difftest/debug/elf/sparc-relocations/check.go",
+    "configurations": "Direct R_SPARC.String on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/R_SPARC.String.md",
+    "control": "difftest/debug/elf/sparc-relocations/review/main.go"
+  },
+  "R_SPARC.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/SPARCRelocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.rSPARCGoString",
+    "claim": "After conversion to uint32, formats the exact named SPARC relocation for values 0 through 55, or R_SPARC_UA16 followed by a plus sign and the decimal difference from 55, qualifying the name with elf.",
+    "limits": "Enum formatting only. Exhausts uint16 inputs and samples the wider native int domain.",
+    "theorems": [
+      "GoLean.Debug.ELF.rSPARCGoString_spec"
+    ],
+    "check": "difftest/debug/elf/sparc-relocations/check.go",
+    "configurations": "Direct R_SPARC.GoString on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "control": "difftest/debug/elf/sparc-relocations/review-go-string/main.go",
+    "review": "coverage/packages/debug/elf/R_SPARC.GoString.md"
+  },
+  "R_390.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/S390Relocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.r390String",
+    "claim": "After conversion to uint32, formats the exact named S/390 relocation for values 0 through 60, or R_390_TLS_GOTIE20 followed by a plus sign and the decimal difference from 60.",
+    "limits": "Enum formatting only. Exhausts uint16 inputs and samples the wider native int domain.",
+    "theorems": [
+      "GoLean.Debug.ELF.r390String_spec"
+    ],
+    "check": "difftest/debug/elf/s390-relocations/check.go",
+    "configurations": "Direct R_390.String on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/R_390.String.md",
+    "control": "difftest/debug/elf/s390-relocations/review/main.go"
+  },
+  "R_390.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/S390Relocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.r390GoString",
+    "claim": "After conversion to uint32, formats the exact named S/390 relocation for values 0 through 60, or R_390_TLS_GOTIE20 followed by a plus sign and the decimal difference from 60, qualifying the name with elf.",
+    "limits": "Enum formatting only. Exhausts uint16 inputs and samples the wider native int domain.",
+    "theorems": [
+      "GoLean.Debug.ELF.r390GoString_spec"
+    ],
+    "check": "difftest/debug/elf/s390-relocations/check.go",
+    "configurations": "Direct R_390.GoString on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/R_390.GoString.md",
+    "control": "difftest/debug/elf/s390-relocations/review-gostring/main.go"
+  },
+  "R_MIPS.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/MIPSRelocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.rMIPSString",
+    "claim": "After conversion to uint32, formats the exact named MIPS relocation or the greatest assigned relocation below it followed by a plus sign and the decimal difference.",
+    "limits": "Enum formatting only. Exhausts uint16 inputs and samples the wider native int domain.",
+    "theorems": [
+      "GoLean.Debug.ELF.rMIPSString_spec"
+    ],
+    "check": "difftest/debug/elf/mips-relocations/check.go",
+    "configurations": "Direct R_MIPS.String on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/R_MIPS.String.md",
+    "control": "difftest/debug/elf/mips-relocations/review/main.go"
+  },
+  "R_MIPS.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/MIPSRelocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.rMIPSGoString",
+    "claim": "After conversion to uint32, formats the exact named MIPS relocation or the greatest assigned relocation below it followed by a plus sign and the decimal difference, qualifying the name with elf.",
+    "limits": "Enum formatting only. Exhausts uint16 inputs and samples the wider native int domain.",
+    "theorems": [
+      "GoLean.Debug.ELF.rMIPSGoString_spec"
+    ],
+    "check": "difftest/debug/elf/mips-relocations/check.go",
+    "configurations": "Direct R_MIPS.GoString on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/R_MIPS.GoString.md",
+    "control": "difftest/debug/elf/mips-relocations/review-gostring/main.go"
+  },
+  "R_RISCV.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/RISCVRelocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.rRISCVString",
+    "claim": "After conversion to uint32, formats the exact named RISC-V relocation or the greatest assigned relocation below it followed by a plus sign and the decimal difference.",
+    "limits": "Enum formatting only. Exhausts uint16 inputs and samples the wider native int domain.",
+    "theorems": [
+      "GoLean.Debug.ELF.rRISCVString_spec"
+    ],
+    "check": "difftest/debug/elf/riscv-relocations/check.go",
+    "configurations": "Direct R_RISCV.String on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/R_RISCV.String.md",
+    "control": "difftest/debug/elf/riscv-relocations/review/main.go"
+  },
+  "R_RISCV.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/RISCVRelocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.rRISCVGoString",
+    "claim": "After conversion to uint32, formats the exact named RISC-V relocation or the greatest assigned relocation below it followed by a plus sign and the decimal difference, qualifying the name with elf.",
+    "limits": "Enum formatting only. Exhausts uint16 inputs and samples the wider native int domain.",
+    "theorems": [
+      "GoLean.Debug.ELF.rRISCVGoString_spec"
+    ],
+    "check": "difftest/debug/elf/riscv-relocations/check.go",
+    "configurations": "Direct R_RISCV.GoString on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/R_RISCV.GoString.md",
+    "control": "difftest/debug/elf/riscv-relocations/review-gostring/main.go"
+  },
+  "R_LARCH.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/LARCHRelocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.rLARCHString",
+    "claim": "After conversion to uint32, formats the exact named LoongArch relocation or the greatest assigned relocation below it followed by a plus sign and the decimal difference.",
+    "limits": "Enum formatting only. Exhausts uint16 inputs and samples the wider native int domain.",
+    "theorems": [
+      "GoLean.Debug.ELF.rLARCHString_spec"
+    ],
+    "check": "difftest/debug/elf/larch-relocations/check.go",
+    "configurations": "Direct R_LARCH.String on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/R_LARCH.String.md",
+    "control": "difftest/debug/elf/larch-relocations/review/main.go"
+  },
+  "R_LARCH.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/LARCHRelocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.rLARCHGoString",
+    "claim": "After conversion to uint32, formats the exact named LoongArch relocation or the greatest assigned relocation below it followed by a plus sign and the decimal difference, qualifying the name with elf.",
+    "limits": "Enum formatting only. Exhausts uint16 inputs and samples the wider native int domain.",
+    "theorems": [
+      "GoLean.Debug.ELF.rLARCHGoString_spec"
+    ],
+    "check": "difftest/debug/elf/larch-relocations/check.go",
+    "configurations": "Direct R_LARCH.GoString on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/R_LARCH.GoString.md",
+    "control": "difftest/debug/elf/larch-relocations/review-gostring/main.go"
+  },
+  "R_AARCH64.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/AARCH64Relocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.rAARCH64String",
+    "claim": "After conversion to uint32, formats the exact named AArch64 relocation or the greatest assigned relocation below it followed by a plus sign and the decimal difference.",
+    "limits": "Enum formatting only. Exhausts uint16 inputs and samples the wider native int domain.",
+    "theorems": [
+      "GoLean.Debug.ELF.rAARCH64String_spec"
+    ],
+    "check": "difftest/debug/elf/aarch64-relocations/check.go",
+    "configurations": "Direct R_AARCH64.String on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/R_AARCH64.String.md",
+    "control": "difftest/debug/elf/aarch64-relocations/review/main.go"
+  },
+  "R_AARCH64.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/AARCH64Relocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.rAARCH64GoString",
+    "claim": "After conversion to uint32, formats the exact named AArch64 relocation or the greatest assigned relocation below it followed by a plus sign and the decimal difference, qualifying the name with elf.",
+    "limits": "Enum formatting only. Exhausts uint16 inputs and samples the wider native int domain.",
+    "theorems": [
+      "GoLean.Debug.ELF.rAARCH64GoString_spec"
+    ],
+    "check": "difftest/debug/elf/aarch64-relocations/check.go",
+    "configurations": "Direct R_AARCH64.GoString on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/R_AARCH64.GoString.md",
+    "control": "difftest/debug/elf/aarch64-relocations/review-gostring/main.go"
+  },
+  "R_PPC64.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/PPC64Relocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.rPPC64String",
+    "claim": "After conversion to uint32, formats the exact named PowerPC64 relocation or the greatest assigned relocation below it followed by a plus sign and the decimal difference.",
+    "limits": "Enum formatting only. Exhausts uint16 inputs and samples the wider native int domain.",
+    "theorems": [
+      "GoLean.Debug.ELF.rPPC64String_spec"
+    ],
+    "check": "difftest/debug/elf/ppc64-relocations/check.go",
+    "configurations": "Direct R_PPC64.String on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/R_PPC64.String.md",
+    "control": "difftest/debug/elf/ppc64-relocations/review/main.go"
+  },
+  "R_PPC64.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/ELF/PPC64Relocations.lean",
+    "model_symbol": "GoLean.Debug.ELF.rPPC64GoString",
+    "claim": "After conversion to uint32, formats the exact named PowerPC64 relocation or the greatest assigned relocation below it followed by a plus sign and the decimal difference, qualifying the name with elf.",
+    "limits": "Enum formatting only. Exhausts uint16 inputs and samples the wider native int domain.",
+    "theorems": [
+      "GoLean.Debug.ELF.rPPC64GoString_spec"
+    ],
+    "check": "difftest/debug/elf/ppc64-relocations/check.go",
+    "configurations": "Direct R_PPC64.GoString on pinned Go. All 65,536 uint16 values, signed and narrowing boundaries, 17,000 inputs each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "review": "coverage/packages/debug/elf/R_PPC64.GoString.md",
+    "control": "difftest/debug/elf/ppc64-relocations/review-gostring/main.go"
+  }
+}

@@ -2,7 +2,32 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `94fe1c0963af118f4691918dea9a3759f36fdfb9648d906ab2977c264e122321`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The controls distinguish channel order, opacity and exact integer premultiplication from the relevant alternate behavior for this declaration.
+
+Evidence SHA-256: `03f35ccc49f54ccd629e497a8312e306c8af7254a16fdcff0d2da44da00a0380`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `80d6a9bf270f8f66839ffe0fcbc1bd67e75252f2cd0a50e980d836db5f48115f`.
+
+
+## Current independent review
+
+The source multiplies the widened RGB channels by alpha and divides by 65535, with alpha passed through unchanged. The theorem eliminates uint32 wraparound using the product bound for two uint16 values. The uint64 oracle matched 10,000 boundary tuples and 60,000 sampled tuples. Dividing by 65536 failed three of five control tuples.
+
+The differential and registered control replay passed on Go 1.27.0 darwin/arm64 against the pinned compiled Lean executable. Sampled tuples used 20,000 cases each from seeds 17, 2718, and 65537. [Model](../../../../lean/GoLean/Image/Color/NRGBA64.lean) · [Comparison](../../../../difftest/image/color/nrgba64-rgba/check.go) · [Reviewer control](controls/RGBAConversions/main.go)
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. The kernel rejected using blue in place of alpha in the red product.
+
+[Model](../../../../lean/GoLean/Image/Color/NRGBA64.lean) · [Comparison](../../../../difftest/image/color/nrgba64-rgba/check.go)
+
+Previous evidence SHA-256: `de4bbde187b7db94b1108839c5527a50d07ade89a69bf554605323abb337213e`
 
 ## Independent revalidation, 2026-11-28
 
@@ -277,3 +302,5 @@ The registered comparison passed 10,000 boundary tuples from the Cartesian produ
 The control passed five fixtures. Dividing by 65536 failed three, including red 65535 at alpha 1, which must produce red 1. Run `go run coverage/packages/image/color/controls/RGBAConversions/main.go`. [Reviewer control](controls/RGBAConversions/main.go)
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `9d9c338e5fb4a4b68a60368d4d718d4a7c810f9760ce1362f2968b085ba54998`.

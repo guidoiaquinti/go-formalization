@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `b4e3d3b38d1906bcff69bb7a85f17c7c11688d4c050e77812e552622ce93b22b`
+## Pinned replay
+
+The full `go/constant` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the recorded carrier, value, and error observations.
+
+[Model](../../../../lean/GoLean/Go/Constant/Match.lean) · [Comparison](../../../../difftest/go/constant/match/check.go)
+
+Evidence SHA-256: `75ab6753eef8dbae267db317b95c1e01e11ad324ff59f10a4ef3b730b312c23b`
 
 I compared the integrated ToInt and URL reference-resolution changes with the scoped evidence. The previously reviewed model, Go comparison and reviewer control are unchanged. The test counts and mutation outcomes recorded in this note still apply.
 
@@ -62,6 +68,6 @@ Pinned Go 1.27.0 and compiled Lean agree on 405 fixed rows and 120,000 sampled r
 GOTOOLCHAIN=go1.27.0 go run ./difftest/go/constant/match/review
 ```
 
-Evidence SHA-256: `Evidence SHA-256: `cb606e2ca6d5c02dd22e6ff25b59141ce98491fffb02374f36297d1b3a7298af``
+Previous evidence digest: `cb606e2ca6d5c02dd22e6ff25b59141ce98491fffb02374f36297d1b3a7298af`.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.

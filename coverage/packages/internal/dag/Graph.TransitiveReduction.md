@@ -2,7 +2,33 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `9162882652dc4c06d55cf7d5b8fb17c87b930d30d8ec5a6204baf06d35623d47`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=internal/dag` passed 15 differential comparisons and the shared reviewer control on Go 1.27.0, darwin/arm64. The theorem proves edge containment and retention of original covers. The oracle checks the sequential deletion scan. The known unrestricted exact-cover counterexample also replayed and retained the extra edge 1 → 3.
+
+Evidence SHA-256: `03ce0aa450b7e9571ac06402e7b4c127806f9c5c6e96b9e17afcc4cbc77d6393`
+
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 15 comparisons and the shared control passed. This includes 23,402 exact-cover cases under the recorded topological insertion assumption. The unrestricted reduction gap remains tracked.
+
+Previous evidence digest `0187b9a2c9a06b7a26e7cd1d6875526e2708c8f13e84bddb8fc9bf87bf5fc1d7`.
+
+
+## Current independent review
+
+The scan consults the current edge relation as it deletes. The theorem establishes deletion only and preservation of edges lacking any original two-hop witness. An independent mutable matrix checked the exact sequential result. The control distinguishes leaving the direct a→c edge when a→b→c is present. Exact equality with the cover relation passed on 23,402 cases with topological insertion order. The known unrestricted cover result remains a separate recorded finding.
+
+Go 1.27.0 on darwin/arm64 agreed with the compiled Lean evidence on 1,590 boundary graphs and 60,000 sampled closed DAGs. The sampled cases used seeds 17, 2718, and 65537. The native comparison (`go run ./difftest/internal/dag/graph-transitive-reduction`) and the independent control (`go run ./difftest/internal/dag/review`) both passed. [Model](../../../../lean/GoLean/Internal/Dag/TransitiveReduction.lean) · [Comparison](../../../../difftest/internal/dag/graph-transitive-reduction/check.go) · [Reviewer control](../../../../difftest/internal/dag/review/main.go)
+
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control checked that the scan removes a two-hop shortcut and preserves both supporting edges.
+
+[Model](../../../../lean/GoLean/Internal/Dag/TransitiveReduction.lean) · [Comparison](../../../../difftest/internal/dag/graph-transitive-reduction/check.go)
+
+Previous evidence digest `bffaf4fb171ea1722b18c6a9b256fd088e6149945edc6151e834f709513ad4cf`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -318,3 +344,5 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/internal/dag/review
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `01f91be34f6680dd82da360aa0b7c146bd8d302b39d6067de1797c8c15b9cb3c`.

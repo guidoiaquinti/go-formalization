@@ -1,0 +1,75 @@
+{
+  "ReadData": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Saferio/ReadData.lean",
+    "check": "difftest/internal/saferio/read-data/check.go",
+    "model_symbol": "GoLean.Internal.Saferio.readData",
+    "claim": "Rejects sizes outside native int without reading, reads valid sizes in requests bounded by the 10 MiB chunk, and reports EOF only if an EOF arrives before any data.",
+    "limits": "Models finite scripted Reader outcomes and records length, error class, and requests. Go also checks the returned data directly against per-response byte patterns. Allocation failures and indefinitely zero-progress Readers are outside scope.",
+    "configurations": "Native Go 1.27.0 internal package overlay. Int limits, zero length, 10 MiB boundaries, multiple chunks, and 20,000 pairs each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Saferio.readData_rejects",
+      "GoLean.Internal.Saferio.readData_zero",
+      "GoLean.Internal.Saferio.readData_afterChunkEOF",
+      "GoLean.Internal.Saferio.readData_schedule"
+    ],
+    "review": "coverage/packages/internal/saferio/ReadData.md",
+    "control": "difftest/internal/saferio/read-data/review/main.go"
+  },
+  "ReadDataAt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Saferio/ReadData.lean",
+    "check": "difftest/internal/saferio/read-data/check.go",
+    "model_symbol": "GoLean.Internal.Saferio.readDataAt",
+    "claim": "Rejects sizes outside native int without reading, preserves ReaderAt errors except zero-length EOF, and advances subsequent offsets by the 10 MiB chunk with int64 wraparound.",
+    "limits": "Models finite valid ReaderAt responses and records length, error class, requests and offsets. Go also checks byte patterns. Allocation failures and readers violating the ReaderAt contract are outside scope.",
+    "configurations": "Native Go 1.27.0 internal package overlay. Int limits, zero-length errors, 10 MiB boundaries, multiple chunks and offset wrap, and 20,000 cases each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Saferio.readDataAt_rejects",
+      "GoLean.Internal.Saferio.readDataAt_zeroEOF",
+      "GoLean.Internal.Saferio.readDataAt_afterChunkEOF",
+      "GoLean.Internal.Saferio.readDataAt_schedule"
+    ],
+    "review": "coverage/packages/internal/saferio/ReadDataAt.md",
+    "control": "difftest/internal/saferio/read-data/review/main.go"
+  },
+  "SliceCapWithSize": {
+    "review": "coverage/packages/internal/saferio/SliceCapWithSize.md",
+    "control": "difftest/internal/saferio/slice-cap/review/main.go",
+    "review_sources": [
+      "difftest/internal/saferio/slice-cap/review/testdata/review_test.go"
+    ],
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Saferio/SliceCap.lean",
+    "check": "difftest/internal/saferio/slice-cap/check.go",
+    "model_symbol": "GoLean.Internal.Saferio.sliceCapWithSize",
+    "claim": "Rejects counts outside native signed int and products overflowing uint64. Otherwise preserves capacity until the 10 MiB chunk threshold and truncates larger capacities to the chunk quotient with a minimum of one.",
+    "limits": "Models uint64 arguments and 32-bit or 64-bit int widths. The in-package comparison exercises the native int width. Allocation, which is not performed by this declaration, is outside scope.",
+    "configurations": "Native Go 1.27.0 internal package overlay. Threshold, overflow and int bounds plus 20,000 pairs each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Saferio.sliceCapWithSize_outOfRange",
+      "GoLean.Internal.Saferio.sliceCapWithSize_overflow",
+      "GoLean.Internal.Saferio.sliceCapWithSize_zeroSize",
+      "GoLean.Internal.Saferio.sliceCapWithSize_clamped",
+      "GoLean.Internal.Saferio.sliceCapWithSize_spec"
+    ]
+  },
+  "SliceCap": {
+    "review": "coverage/packages/internal/saferio/SliceCap.md",
+    "control": "difftest/internal/saferio/slice-cap/review/main.go",
+    "review_sources": [
+      "difftest/internal/saferio/slice-cap/review/testdata/review_test.go"
+    ],
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Saferio/SliceCap.lean",
+    "check": "difftest/internal/saferio/slice-cap/check.go",
+    "model_symbol": "GoLean.Internal.Saferio.sliceCap",
+    "claim": "Delegates to SliceCapWithSize with the element type size determined by the Go ABI.",
+    "limits": "Models the ABI size as a supplied word. Go directly calls the generic declaration at sizes zero, one, three, eight and one byte over the chunk size.",
+    "configurations": "Native Go 1.27.0 internal package overlay. Threshold, overflow and int bounds plus 20,000 cases each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Saferio.sliceCap_elementSize",
+      "GoLean.Internal.Saferio.sliceCap_zeroSize"
+    ]
+  }
+}

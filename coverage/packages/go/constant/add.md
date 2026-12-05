@@ -7,7 +7,13 @@ Reviewed author commit `da4817d` against pinned Go 1.27.0. The signed maximum pl
 Pinned Go and Lean agree on 961 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Eight independent literal fixtures reject thirteen incorrect observations. The model covers normalized exact results for the registered canonical integer, bounded rational and Unknown inputs. Go's native and big-integer arithmetic paths are compared through their returned value and representation.
 
 Run the [reviewer control](../../../../difftest/go/constant/exact-arithmetic/review/main.go) with `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/go/constant/exact-arithmetic/review`.
-Evidence SHA-256: `92ade9ce828aa59a4690bde12421b1f3c86210269d9e127c51511b553e2e7b8e`
+## Pinned replay
+
+The full `go/constant` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the recorded carrier, value, and error observations.
+
+[Model](../../../../lean/GoLean/Go/Constant/ExactArithmetic.lean) · [Comparison](../../../../difftest/go/constant/exact-arithmetic/check.go)
+
+Evidence SHA-256: `bec667b93368606704da426f67850faf44b369c0d9ae552841e6c7847455866b`
 
 I compared the integrated ToInt and URL reference-resolution changes with the scoped evidence. The previously reviewed model, Go comparison and reviewer control are unchanged. The test counts and mutation outcomes recorded in this note still apply.
 

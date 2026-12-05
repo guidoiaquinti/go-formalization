@@ -1,5 +1,5 @@
 import GoDiff.Math.Bits.Tuple
-import GoLean.Crypto.Internal.Fips140.Aes.Gcm.DeriveCounterGeneric
+import GoLean.Crypto.Cipher.DeriveCounter
 
 open GoLean.Crypto.Internal.Fips140.Aes.Gcm
 
@@ -8,6 +8,10 @@ private def unpack (length : Nat) (n : Int) : List (BitVec 8) :=
 
 def main : IO Unit := runTuple fun row => do
   match row with
-  | [key, length, nonce] =>
-    return toString (deriveCounterGeneric (← wordInput 128 key) (unpack length.toNat nonce)).toNat
+  | [key, length, nonce, initial] =>
+    let hashKey ← wordInput 128 key
+    let bytes := unpack length.toNat nonce
+    let generic := deriveCounterGeneric hashKey bytes
+    let cipher := GoLean.Crypto.Cipher.deriveCounter hashKey (← wordInput 128 initial) bytes
+    return s!"{generic.toNat} {cipher.toNat}"
   | _ => throw (IO.userError "expected GHASH key, nonce length and nonce")

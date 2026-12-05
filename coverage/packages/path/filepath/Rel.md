@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `9d7daa80e03ac89f02a268df28b27b7028d15b45d65090ca234afbb41b66476e`
+## Current revalidation
+
+The model preserves original operands in errors and uses platform word equality after cleaning. The native replay exercised finite Unix cases and the Windows observations remained modeled. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `3ee9a7b5d6f25e9ec1a3b9472d6c7c9b5c65abd3bce17e444dd4049c981185bc`
+
+Previous evidence digest `9d7daa80e03ac89f02a268df28b27b7028d15b45d65090ca234afbb41b66476e`.
 
 ## Independent revalidation, 2026-11-28
 

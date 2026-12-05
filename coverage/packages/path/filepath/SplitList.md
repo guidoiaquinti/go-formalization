@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `2a37354f5e96546ac3528e19c2a4f1b00021933025155befed5330591989beb6`
+## Current revalidation
+
+The model preserves empty fields and platform delimiters and tracks Windows quoting for the alternate profile. The native fixture also checks the empty result's nilness. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `6bb2e23c5e76dc4a414c0afe23f734d7c961b2f3608eb6a30377ebf2251d45d4`
+
+Previous evidence digest `2a37354f5e96546ac3528e19c2a4f1b00021933025155befed5330591989beb6`.
 
 ## Independent revalidation, 2026-11-28
 

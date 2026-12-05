@@ -1,0 +1,177 @@
+{
+  "Ring.Len": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/Ring/Len.lean",
+    "model_symbol": "GoLean.Container.Ring.ringLen",
+    "claim": "A nil receiver returns zero. An uninitialized zero-value node returns one and installs both self-links. An initialized ring returns its number of nodes from any starting position, with the receiver links and Value preserved.",
+    "limits": "Models valid rooted rings as a forward tail ending on return to the root, with one entry per distinct non-root node. The zero-value transition represents the two self-links. Go fixtures observe both receiver links and Value directly. Pointer layouts, mutations elsewhere in a ring, malformed graphs, concurrent access and cycles too large to count in a Go int are outside scope.",
+    "configurations": "Pinned Go and compiled Lean, 51,541 profiles. Nil and zero-value cases, all 528 positions in sizes 1 through 32, 11 size boundaries up to 4096, and 17,000 size and position samples each from PCG seeds (17,0), (103,0), (2027,0). Direct public Ring.Len on darwin/arm64.",
+    "theorems": [
+      "GoLean.Container.Ring.ringLen_empty",
+      "GoLean.Container.Ring.ringLen_uninitialized",
+      "GoLean.Container.Ring.ringLen_linked"
+    ],
+    "check": "difftest/container/ring/ring-len/check.go",
+    "control": "coverage/packages/container/ring/controls/Len/main.go",
+    "review": "coverage/packages/container/ring/Ring.Len.md"
+  },
+  "Ring.Next": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/Ring/Neighbors.lean",
+    "model_symbol": "GoLean.Container.Ring.ringNext",
+    "claim": "An absent receiver panics. If the forward link is absent, lazily install both self-links and return the receiver. Otherwise return the stored forward pointer with the receiver links unchanged. Preserve Value in both returning branches.",
+    "limits": "Models local pointer identities and presence of a payload. Both linked and synthetic partially linked local states are covered. Whole-ring traversal, concrete memory addresses, concurrent mutation and panic text are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on darwin/arm64. Per method, all 16 combinations of absent, self and two other link identities, for both nil and nonnil Value, plus nil receiver. 33 rows per method with no sampling.",
+    "theorems": [
+      "GoLean.Container.Ring.ringNext_nil",
+      "GoLean.Container.Ring.ringNext_unlinked",
+      "GoLean.Container.Ring.ringNext_linked"
+    ],
+    "check": "difftest/container/ring/ring-neighbors/check.go",
+    "review_sources": [
+      "difftest/container/ring/ring-neighbors/testdata/neighbors_test.go",
+      "difftest/container/ring/ring-neighbors/review/testdata/neighbors_test.go"
+    ],
+    "control": "difftest/container/ring/ring-neighbors/review/main.go",
+    "review": "coverage/packages/container/ring/Ring.Next.md"
+  },
+  "Ring.Prev": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/Ring/Neighbors.lean",
+    "model_symbol": "GoLean.Container.Ring.ringPrev",
+    "claim": "An absent receiver panics. If the forward link is absent, lazily install both self-links and return the receiver. Otherwise return the stored backward pointer with the receiver links unchanged. Preserve Value in both returning branches.",
+    "limits": "Models local pointer identities and presence of a payload. Both linked and synthetic partially linked local states are covered. Whole-ring traversal, concrete memory addresses, concurrent mutation and panic text are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 on darwin/arm64. Per method, all 16 combinations of absent, self and two other link identities, for both nil and nonnil Value, plus nil receiver. 33 rows per method with no sampling.",
+    "theorems": [
+      "GoLean.Container.Ring.ringPrev_nil",
+      "GoLean.Container.Ring.ringPrev_unlinked",
+      "GoLean.Container.Ring.ringPrev_linked"
+    ],
+    "check": "difftest/container/ring/ring-neighbors/check.go",
+    "review_sources": [
+      "difftest/container/ring/ring-neighbors/testdata/neighbors_test.go",
+      "difftest/container/ring/ring-neighbors/review/testdata/neighbors_test.go"
+    ],
+    "control": "difftest/container/ring/ring-neighbors/review/main.go",
+    "review": "coverage/packages/container/ring/Ring.Prev.md"
+  },
+  "New": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/Ring/Construction.lean",
+    "model_symbol": "GoLean.Container.Ring.ringNew",
+    "claim": "Nonpositive sizes return nil. For a positive size that can be allocated, New returns the root of exactly n distinct nodes with nil Values and cyclic forward and backward links.",
+    "limits": "Models node allocation with ordinal identities in one ring, the fresh linear chain and closure with its successor and predecessor relation. Allocation failures, physical addresses, and freshness across separate calls are outside scope.",
+    "configurations": "Go 1.27.0 darwin/arm64, direct call. 14 size boundaries including machine MinInt and sizes through 4096, plus 17,000 sizes per PCG seed (17,0), (103,0), and (2027,0), for 51,014 profiles.",
+    "theorems": [
+      "GoLean.Container.Ring.ringNew_nonpositive",
+      "GoLean.Container.Ring.ringNew_positive"
+    ],
+    "check": "difftest/container/ring/ring-construction/check.go",
+    "review_sources": [
+      "difftest/container/ring/ring-construction/testdata/construction_test.go"
+    ],
+    "review": "coverage/packages/container/ring/New.md",
+    "control": "difftest/container/ring/ring-construction/review/new/main.go"
+  },
+  "Ring.init": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/Ring/Construction.lean",
+    "model_symbol": "GoLean.Container.Ring.ringInit",
+    "claim": "A nil receiver panics. A nonnil receiver gets both self-links, retains its Value, and is returned unchanged in identity.",
+    "limits": "Models local pointer identities and Value presence. Panic payload, concrete addresses, concurrency, and effects elsewhere in the ring are outside scope.",
+    "configurations": "Go 1.27.0 darwin/arm64, direct overlay call. All 16 absent/self/two-other link combinations with nil and nonnil payload, plus nil receiver, for 33 profiles.",
+    "theorems": [
+      "GoLean.Container.Ring.ringInit_nil",
+      "GoLean.Container.Ring.ringInit_self"
+    ],
+    "check": "difftest/container/ring/ring-construction/check.go",
+    "review_sources": [
+      "difftest/container/ring/ring-construction/testdata/construction_test.go",
+      "difftest/container/ring/ring-construction/review-init/testdata/init_test.go"
+    ],
+    "control": "difftest/container/ring/ring-construction/review-init/main.go",
+    "review": "coverage/packages/container/ring/Ring.init.md"
+  },
+  "Ring.Move": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/Ring/Construction.lean",
+    "model_symbol": "GoLean.Container.Ring.ringMove",
+    "claim": "A nil receiver panics. A receiver with no forward link installs both self-links and returns itself for any shift. In a valid initialized ring the result is the selected cyclic node at the signed offset, without changing its links or the receiver Value.",
+    "limits": "Models initialized valid rings by cyclic indices and lazy initialization by a state flag. The negative walk uses stride size minus one. The native fixtures check both links and receiver Value, including initialization with a prior backward link. Positive and negative extreme shifts run only on unlinked receivers because the linked implementation takes one step per unit. Other malformed rings, physical addresses, concurrent mutation, and panic payload are outside scope.",
+    "configurations": "Go 1.27.0 darwin/arm64, direct call. Nil receiver, five lazy initialization shifts including machine endpoints, all positions in rings of sizes 1 through 8 with shifts from -2n through 2n, and 17,000 profiles per PCG seed (17,0), (103,0), and (2027,0), for 51,858 profiles.",
+    "theorems": [
+      "GoLean.Container.Ring.ringMove_nil",
+      "GoLean.Container.Ring.ringMove_unlinked",
+      "GoLean.Container.Ring.ringMove_linked"
+    ],
+    "check": "difftest/container/ring/ring-construction/check.go",
+    "review_sources": [
+      "difftest/container/ring/ring-construction/testdata/construction_test.go"
+    ],
+    "review": "coverage/packages/container/ring/Ring.Move.md",
+    "control": "difftest/container/ring/ring-construction/review/move/main.go"
+  },
+  "Ring.Do": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/Ring/Operations.lean",
+    "model_symbol": "GoLean.Container.Ring.ringDo",
+    "claim": "Calls a non-mutating callback on the receiver value first and then each following value in cyclic forward order. A nil receiver never calls it. Callback panic propagates and stops visitation; if the first call panics, lazy initialization has not occurred.",
+    "limits": "Models a valid ring as a receiver-rooted value list, with a lazy singleton flag and the prescribed callback panic index; fixture observes exact integer payloads and native lazy self-links. Nil callback, callback mutation, malformed graphs, allocation, and concurrency are outside scope.",
+    "configurations": "Direct pinned Go on darwin/arm64. 8 method-specific boundary profiles and 17,000 random profiles per PCG seed (17,0), (103,0), and (2027,0), totaling 51,008 profiles for Ring.Do. The shared comparison runs 153,024 profiles.",
+    "theorems": [
+      "GoLean.Container.Ring.ringDo_calls"
+    ],
+    "check": "difftest/container/ring/ring-operations/check.go",
+    "review_sources": [
+      "difftest/container/ring/ring-operations/testdata/operations_test.go",
+      "difftest/container/ring/ring-operations/review-do/testdata/do_test.go"
+    ],
+    "control": "difftest/container/ring/ring-operations/review-do/main.go",
+    "review": "coverage/packages/container/ring/Ring.Do.md"
+  },
+  "Ring.Link": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/Ring/Operations.lean",
+    "model_symbol": "GoLean.Container.Ring.ringLink",
+    "claim": "Returns the original receiver successor, initializes lazy receiver and argument nodes as needed, and either preserves, splices, or splits valid cycles according to the ordered pointer assignments. A nil receiver panics.",
+    "limits": "Projects node identity and local links. Lean proves the final forward and backward links at every node, including aliased endpoints and lazy initialization. Differential tests compare same-cycle, independent-cycle, and singleton aliases against an independent cycle-list specification. Malformed graphs, concrete addresses, concurrency, and panic payload are outside scope.",
+    "configurations": "Direct pinned Go on darwin/arm64. 8 method-specific boundary profiles and 17,000 random profiles per PCG seed (17,0), (103,0), and (2027,0), totaling 51,008 profiles for Ring.Link. The shared comparison runs 153,024 profiles.",
+    "theorems": [
+      "GoLean.Container.Ring.ringLink_nil_receiver",
+      "GoLean.Container.Ring.ringLink_nil_argument",
+      "GoLean.Container.Ring.ringLink_lazy_nil_argument",
+      "GoLean.Container.Ring.ringLink_distinct",
+      "GoLean.Container.Ring.ringLink_reconnect",
+      "GoLean.Container.Ring.ringLink_cycle_edges"
+    ],
+    "check": "difftest/container/ring/ring-operations/check.go",
+    "review_sources": [
+      "difftest/container/ring/ring-operations/testdata/operations_test.go"
+    ],
+    "control": "difftest/container/ring/ring-operations/review/link/main.go",
+    "review": "coverage/packages/container/ring/Ring.Link.md"
+  },
+  "Ring.Unlink": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/Ring/Operations.lean",
+    "model_symbol": "GoLean.Container.Ring.ringUnlink",
+    "claim": "Returns nil with unchanged state for nonpositive counts. For positive counts on a valid nonempty ring it removes the requested count modulo the ring length and returns the original successor, including the no-removal case. A positive count on a nil receiver panics.",
+    "limits": "Proves the old successor identity and the final link equations at every node, including the cyclic remainder and no-removal case. Differential tests compare the partition against an independent cycle-list specification. Initialized-ring counts exclude MaxInt because adding one wraps to MinInt and would require that many moves. Lazy singleton MaxInt is tested because it initializes before stepping. Malformed graphs, concurrency, and panic payload are excluded.",
+    "configurations": "Direct pinned Go on darwin/arm64. 8 method-specific boundary profiles and 17,000 random profiles per PCG seed (17,0), (103,0), and (2027,0), totaling 51,008 profiles for Ring.Unlink. The shared comparison runs 153,024 profiles.",
+    "theorems": [
+      "GoLean.Container.Ring.ringUnlink_nonpositive",
+      "GoLean.Container.Ring.ringUnlink_positive",
+      "GoLean.Container.Ring.ringUnlink_nil_positive",
+      "GoLean.Container.Ring.ringUnlink_lazy_positive",
+      "GoLean.Container.Ring.ringUnlink_cycle_edges",
+      "GoLean.Container.Ring.ringUnlink_cycle_no_removal",
+      "GoLean.Container.Ring.ringUnlink_cycle_modulo"
+    ],
+    "check": "difftest/container/ring/ring-operations/check.go",
+    "review_sources": [
+      "difftest/container/ring/ring-operations/testdata/operations_test.go"
+    ],
+    "control": "difftest/container/ring/ring-operations/review/unlink/main.go",
+    "review": "coverage/packages/container/ring/Ring.Unlink.md"
+  }
+}

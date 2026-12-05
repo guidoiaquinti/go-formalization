@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `218cf98fabffb2e42b588df015d05c9ae6a3dc95a9032f76c058537c30155ad7`
+## Current revalidation
+
+The Unix prefix is bytewise, while the Windows model compares raw bytes first and then lowercases both complete inputs. The alternate profile covers lowercase fallback. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `2246ae284484588ebe464f23404402629a3a4acb719ebef5500cac8f39269c3f`
+
+Previous evidence digest `218cf98fabffb2e42b588df015d05c9ae6a3dc95a9032f76c058537c30155ad7`.
 
 ## Independent revalidation, 2026-11-28
 

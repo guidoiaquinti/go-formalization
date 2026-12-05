@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `c67e3b18d476b8c568bc1144866e1aa665262571dd0b4d947509ac1e2704cecd`
+## Pinned replay
+
+The full `sort` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Sort/Stable.lean) · [Comparison](../../../difftest/sort/stable/check.go)
+
+Evidence SHA-256: `5fa737c5a51d1732b7ffbb32038408bfa02c2f70af6681262811874becd85569`
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `026c6e38f9ade6b7652bfb7f1b5e00f2e85236935d8487f5ae2b30cb7c692d30`.
 

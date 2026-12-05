@@ -2,7 +2,35 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `9701f65add16bf30876cc8868268f87422077b67f870da2fc6f57daf923cc9bd`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=internal/dag` passed 15 differential comparisons and the shared reviewer control on Go 1.27.0, darwin/arm64. The model specifies the typed panic and the full formatted bytes. The native control distinguishes a plain string panic, with a negative line number and arbitrary bytes in the message and last word.
+
+Evidence SHA-256: `453b8d34294e97ded31f5438d886f5708d23d0499ffa8618d37264fd09916be0`
+
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 15 comparisons and the shared control passed. This includes 23,402 exact-cover cases under the recorded topological insertion assumption. The unrestricted reduction gap remains tracked.
+
+Previous evidence digest `37d1bb14f360fdf0e7f68f44de70eda4dd294adcb784245818a309e8f4b40485`.
+
+
+## Current independent review
+
+The kernel covers the diagnostic byte concatenation for arbitrary modeled values and classifies a nil receiver. Go decimal formatting is checked against the Lean representation, including negative values and native extrema. The control distinguishes preserving an embedded NUL and malformed UTF-8 from replacement or truncation.
+
+Go 1.27.0 darwin/arm64 and compiled Lean agreed on 366 boundary cases and 20,000 each from seeds 17, 2718, and 65537. The registered reviewer control passed. Both ran via `make diff TARGET=internal/dag PACKAGE=internal/dag SYMBOL=rulesParser.syntaxError`. [Reviewer control](../../../../difftest/internal/dag/review/main.go)
+
+Previous evidence digest `b682909b1f9b497e107281a7bfa612ff0c67aa299c2c9bda6b38417d2b2ec263`.
+
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control checked the typed panic and the exact diagnostic bytes.
+
+[Model](../../../../lean/GoLean/Internal/Dag/SyntaxError.lean) · [Comparison](../../../../difftest/internal/dag/rulesparser-syntaxerror/check.go)
+
+Previous evidence digest `eb0307ff63ea8580ec1e63f910ae5c3390e472129f7daf22a9f8a753ab8f59cf`.
 
 ## Independent revalidation, 2026-11-28
 

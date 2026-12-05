@@ -1,0 +1,22 @@
+{
+  "BatchCounterAlloc.AllocateCounters": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/CounterAlloc.lean",
+    "model_symbol": "GoLean.Internal.Coverage.CounterAlloc.allocateCounters",
+    "claim": "Returns the requested pool prefix and keeps its remaining suffix, allocating at least 8192 zeroed counters when the old pool is too small. Negative requests panic.",
+    "limits": "Models length, capacity, reuse and negative-request panics for reachable pools, whose length equals capacity. Go checks backing-array identity and fresh zeroing on bounded requests. Concurrent mutation, out-of-memory behavior and nil receiver calls are outside the claim.",
+    "configurations": "Pinned Go package overlay. 72 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0), plus consecutive-allocation identity check.",
+    "theorems": [
+      "GoLean.Internal.Coverage.CounterAlloc.allocateCounters_reuse",
+      "GoLean.Internal.Coverage.CounterAlloc.allocateCounters_grow",
+      "GoLean.Internal.Coverage.CounterAlloc.allocateCounters_negative"
+    ],
+    "check": "difftest/internal/coverage/calloc/allocate/check.go",
+    "review_sources": [
+      "difftest/internal/coverage/calloc/allocate/testdata/allocate_test.go",
+      "difftest/internal/coverage/calloc/allocate/review/testdata/review_test.go"
+    ],
+    "control": "difftest/internal/coverage/calloc/allocate/review/main.go",
+    "review": "coverage/packages/internal/coverage/calloc/BatchCounterAlloc.AllocateCounters.md"
+  }
+}

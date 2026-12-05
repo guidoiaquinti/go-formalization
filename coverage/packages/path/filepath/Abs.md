@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `38a2a95256a6d2a53c1cf17611b80f56f7844ab0849fdcca29a5408307aecb73`
+## Current revalidation
+
+The public entry preserves the applicable platform's absolute-path result and the supplied delegate error. The native fixtures test already-absolute inputs and paths relative to an ordinary working directory. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `8f7a04c08a879e42c1643a5fb63436b62ceb6ec7031aaeaf03f4aec194a85194`
+
+Previous evidence digest `38a2a95256a6d2a53c1cf17611b80f56f7844ab0849fdcca29a5408307aecb73`.
 
 ## Independent revalidation, 2026-11-28
 

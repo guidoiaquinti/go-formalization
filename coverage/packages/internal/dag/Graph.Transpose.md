@@ -2,7 +2,33 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `85d395707765316da3d9ba928a133b55cda49960b7a36330fc19120741f18e6f`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=internal/dag` passed 15 differential comparisons and the shared reviewer control on Go 1.27.0, darwin/arm64. The source reverses every stored key and writes true into the destination row. A temporary copy of pinned Go preserving original Boolean values failed the false-edge control.
+
+Evidence SHA-256: `164d827177b9583f1e0e651b3dd625347f786400d545a66686b72844c3900120`
+
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 15 comparisons and the shared control passed. This includes 23,402 exact-cover cases under the recorded topological insertion assumption. The unrestricted reduction gap remains tracked.
+
+Previous evidence digest `0dd65f4d78339268dcd949acd72c94a39a8a4092a4fb820557402410d91d5b73`.
+
+
+## Current independent review
+
+The model creates one row for each node, and the membership theorem fixes each reversed key and sets its value to true. The control starts with a false edge and distinguishes preserving its old value from writing true to the reversed key.
+
+Go 1.27.0 on darwin/arm64 agreed with the compiled Lean evidence on 85 exhaustive small matrices and 60,000 sampled matrices. The sampled cases used seeds 17, 2718, and 65537. The native comparison (`go run ./difftest/internal/dag/graph-transpose`) and the independent control (`go run ./difftest/internal/dag/review`) both passed. [Model](../../../../lean/GoLean/Internal/Dag/Transpose.lean) · [Comparison](../../../../difftest/internal/dag/graph-transpose/check.go) · [Reviewer control](../../../../difftest/internal/dag/review/main.go)
+
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control checked the empty rows and the reversal of a false-valued key into a true edge.
+
+[Model](../../../../lean/GoLean/Internal/Dag/Transpose.lean) · [Comparison](../../../../difftest/internal/dag/graph-transpose/check.go)
+
+Previous evidence digest `0ae61aecc4888f689c3dc85819fb6f90dbbce78bc14d4e4fd80e0376463f170b`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -318,3 +344,5 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/internal/dag/review
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `050f2bfad66464c31256075ca92e8a6b67710a3240d3287073b16dbe1c9d0a61`.

@@ -1,0 +1,70 @@
+{
+  "Sort": {
+    "check": "difftest/internal/fmtsort/sort/check.go",
+    "claim": "Returns ordered reflected map entries while preserving their value associations, or nil for a valid non-map reflect.Value.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,025 profiles over seeds 17, 103 and 2027, including nil maps, empty maps and a non-map.",
+    "go_version": "1.27.0",
+    "limits": "Models a fixed snapshot of uniquely ordered keys in the eight modeled key profiles. The Go fixture separately checks exact key bits, non-nil empty map results and a single NaN key. Distinct comparator ties, concurrent map changes, invalid reflect.Values and machine-address ordering are outside the claim. Pair permutation is unconditional on the reflected map snapshot. Sortedness holds for homogeneous snapshots in each modeled key profile.",
+    "model": "lean/GoLean/Internal/FmtSort/Sort.lean",
+    "model_symbol": "GoLean.Internal.FmtSort.sort",
+    "review_sources": [
+      "difftest/internal/fmtsort/sort/testdata/sort_test.go",
+      "difftest/internal/fmtsort/sort/review/testdata/review_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.FmtSort.sort_notMap",
+      "GoLean.Internal.FmtSort.sort_preservesLength",
+      "GoLean.Internal.FmtSort.sort_perm",
+      "GoLean.Internal.FmtSort.sort_pairwise",
+      "GoLean.Internal.FmtSort.sort_homogeneous"
+    ],
+    "control": "difftest/internal/fmtsort/sort/review/main.go",
+    "review": "coverage/packages/internal/fmtsort/Sort.md"
+  },
+  "compare": {
+    "check": "difftest/internal/fmtsort/compare/check.go",
+    "claim": "Compares modeled reflected keys by scalar order or lexicographically by field or element, returning -1 for unlike types.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay. 51,576 profiles across seeds 17, 103 and 2027, with NaNs, signed zeros, infinities and all modeled type pairs.",
+    "go_version": "1.27.0",
+    "limits": "Covers int64, uint64, bool, byte strings, float64, complex128, two-element int64 arrays and two-field int64 structs. Other widths, pointer, channel and interface ordering, nested composites and invalid values are outside the claim. Each modeled reflected type is represented by one key constructor. Float ordering uses Lean Float classification and comparison, with native coverage of NaNs, signed zeros and infinities.",
+    "model": "lean/GoLean/Internal/FmtSort/Compare.lean",
+    "model_symbol": "GoLean.Internal.FmtSort.compare",
+    "review_sources": [
+      "difftest/internal/fmtsort/compare/testdata/compare_test.go",
+      "difftest/internal/fmtsort/compare/testdata/export_compare_test.go",
+      "difftest/internal/fmtsort/compare/review-order/testdata/review_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.FmtSort.compare_unlike",
+      "GoLean.Internal.FmtSort.compare_signed",
+      "GoLean.Internal.FmtSort.compare_unsigned",
+      "GoLean.Internal.FmtSort.compare_boolean",
+      "GoLean.Internal.FmtSort.compare_bytes",
+      "GoLean.Internal.FmtSort.compare_floating",
+      "GoLean.Internal.FmtSort.compare_complex",
+      "GoLean.Internal.FmtSort.compare_array",
+      "GoLean.Internal.FmtSort.compare_struct"
+    ],
+    "control": "difftest/internal/fmtsort/compare/review-order/main.go",
+    "review": "coverage/packages/internal/fmtsort/compare.md"
+  },
+  "nilCompare": {
+    "check": "difftest/internal/fmtsort/compare/check.go",
+    "claim": "Reports when either reflected value is nil, with nil ordered before non-nil.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay. Exhausts four nil/non-nil combinations for each of the six supported kinds; no seeds.",
+    "go_version": "1.27.0",
+    "limits": "Models the nil flag rather than underlying reflected storage. Unsupported kinds and invalid reflect.Values are outside the claim.",
+    "model": "lean/GoLean/Internal/FmtSort/Compare.lean",
+    "model_symbol": "GoLean.Internal.FmtSort.nilCompare",
+    "review_sources": [
+      "difftest/internal/fmtsort/compare/testdata/compare_test.go",
+      "difftest/internal/fmtsort/compare/testdata/export_compare_test.go",
+      "difftest/internal/fmtsort/compare/review/testdata/review_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.FmtSort.nilCompare_spec"
+    ],
+    "control": "difftest/internal/fmtsort/compare/review/main.go",
+    "review": "coverage/packages/internal/fmtsort/nilCompare.md"
+  }
+}

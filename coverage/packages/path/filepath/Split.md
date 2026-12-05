@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `484c44a768a4e61effde64456362cd13813132564563ebc342474ebad2555d6c`
+## Current revalidation
+
+The proof reconstructs the original byte sequence by concatenating the two outputs. The fixtures distinguish the final separator from the volume boundary. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `963f4ff30b4c04ea7f7b8ac83b07097e09737623b53c0efe7cc247416201430b`
+
+Previous evidence digest `484c44a768a4e61effde64456362cd13813132564563ebc342474ebad2555d6c`.
 
 ## Independent revalidation, 2026-11-28
 

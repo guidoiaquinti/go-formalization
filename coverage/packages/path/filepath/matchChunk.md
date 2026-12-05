@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `26c6b949e1fe24bcb014d5711e23a27aa8af37a33ad85f8f6d39ebb05af99f01`
+## Current revalidation
+
+The model distinguishes a one-byte literal and a rune-consuming wildcard or class. It checks syntax even after the name no longer matches. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `01e4ec81f94d129d5181db95eefdd1694ea8ffd708a9162cb3aad8214d1f2867`
+
+Previous evidence digest `26c6b949e1fe24bcb014d5711e23a27aa8af37a33ad85f8f6d39ebb05af99f01`.
 
 ## Independent revalidation, 2026-11-28
 

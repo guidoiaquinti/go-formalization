@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `87dc1f6127705f31b8e6bcd96760f01ac40c1170c847c79ae792825d51008c22`
+## Pinned replay
+
+The full `bytes` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Bytes/ContainsRunePrivate.lean) · [Comparison](../../../difftest/bytes/contains-rune-private/check.go)
+
+Evidence SHA-256: `1a72e6f1612a3da42b896e6cea7deb08fdba6d6ba1508320e4a9f08593760308`
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `84bc1c8c25e3aaedb3fe957962107b348c015b699cffced0194a86687800cad6`.
 

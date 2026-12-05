@@ -1,0 +1,614 @@
+{
+  "NewReaderSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ReaderConstruction.lean",
+    "check": "difftest/bufio/reader-construction/check.go",
+    "configurations": "Public Go 1.27.0 on darwin/arm64. Boundary requests include native minimum int, zero, 16 and 4096 with ordinary readers, nil interfaces, zero, filled, and typed nil buffered readers. 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Bufio.newReaderSize",
+    "claim": "Reuses an adequate buffered reader without discarding buffered bytes. Otherwise creates a fresh reader with an empty buffer of at least 16 bytes and at least the requested size. A typed nil buffered reader panics.",
+    "limits": "Tracks pointer reuse, buffer size, buffered-byte count and nil pointer failure. Assumes fresh allocation succeeds. Subsequent read behavior and backing storage identity are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.newReaderSize_reuses"
+    ]
+  },
+  "NewReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ReaderConstruction.lean",
+    "check": "difftest/bufio/reader-construction/check.go",
+    "configurations": "Public Go 1.27.0 on darwin/arm64. Boundary requests include native minimum int, zero, 16 and 4096 with ordinary readers, nil interfaces, zero, filled, and typed nil buffered readers. 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Bufio.newReader",
+    "claim": "Uses the same reuse and initialization rules as NewReaderSize with a request of 4096 bytes.",
+    "limits": "Tracks pointer reuse, buffer size, buffered-byte count and nil pointer failure. Assumes fresh allocation succeeds. Subsequent read behavior and backing storage identity are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.newReader_default"
+    ]
+  },
+  "Reader.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ReaderConstruction.lean",
+    "check": "difftest/bufio/reader-construction/check.go",
+    "configurations": "Public Go 1.27.0 on darwin/arm64. Boundary requests include native minimum int, zero, 16 and 4096 with ordinary readers, nil interfaces, zero, filled, and typed nil buffered readers. 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Bufio.readerSize",
+    "claim": "Returns the underlying buffer length regardless of how many bytes are buffered. A nil receiver panics.",
+    "limits": "Tracks pointer reuse, buffer size, buffered-byte count and nil pointer failure. Assumes fresh allocation succeeds. Subsequent read behavior and backing storage identity are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.readerSize_independentOfBuffered"
+    ]
+  },
+  "NewWriterSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/WriterConstruction.lean",
+    "check": "difftest/bufio/writer-construction/check.go",
+    "configurations": "Public Go 1.27.0 on darwin/arm64. Boundary requests include native minimum int, zero, 1 and 4096 with ordinary, nil interface, zero, filled, and typed nil buffered writers. Reference fixtures include nil, zero and initialized objects, with 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Bufio.newWriterSize",
+    "claim": "Reuses an adequate buffered writer without discarding buffered bytes. Otherwise creates a fresh writer with the requested positive length, or the default for a nonpositive request. A typed nil buffered writer panics.",
+    "limits": "Tracks pointer reuse, buffer size, buffered-byte count and nil pointer failure. Assumes fresh allocation succeeds. Subsequent writes and backing storage identity are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.newWriterSize_reuses"
+    ]
+  },
+  "NewWriter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/WriterConstruction.lean",
+    "check": "difftest/bufio/writer-construction/check.go",
+    "configurations": "Public Go 1.27.0 on darwin/arm64. Boundary requests include native minimum int, zero, 1 and 4096 with ordinary, nil interface, zero, filled, and typed nil buffered writers. Reference fixtures include nil, zero and initialized objects, with 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Bufio.newWriter",
+    "claim": "Uses the same reuse and initialization rules as NewWriterSize with a request of 4096 bytes.",
+    "limits": "Tracks pointer reuse, buffer size, buffered-byte count and nil pointer failure. Assumes fresh allocation succeeds. Subsequent writes and backing storage identity are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.newWriter_default"
+    ]
+  },
+  "Writer.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/WriterConstruction.lean",
+    "check": "difftest/bufio/writer-construction/check.go",
+    "configurations": "Public Go 1.27.0 on darwin/arm64. Boundary requests include native minimum int, zero, 1 and 4096 with ordinary, nil interface, zero, filled, and typed nil buffered writers. Reference fixtures include nil, zero and initialized objects, with 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Bufio.writerSize",
+    "claim": "Returns the underlying buffer length regardless of how many bytes are buffered. A nil receiver panics.",
+    "limits": "Tracks pointer reuse, buffer size, buffered-byte count and nil pointer failure. Assumes fresh allocation succeeds. Subsequent writes and backing storage identity are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.writerSize_independentOfBuffered"
+    ]
+  },
+  "NewReadWriter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/WriterConstruction.lean",
+    "check": "difftest/bufio/writer-construction/check.go",
+    "configurations": "Public Go 1.27.0 on darwin/arm64. Boundary requests include native minimum int, zero, 1 and 4096 with ordinary, nil interface, zero, filled, and typed nil buffered writers. Reference fixtures include nil, zero and initialized objects, with 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Bufio.newReadWriter",
+    "claim": "Returns a fresh wrapper embedding the supplied reader and writer pointers with their exact identities, including nil.",
+    "limits": "Lean models embedded pointer identities through optional reference tokens. Go additionally checks distinct nonnil wrapper identities. Delegated operations and allocation failure are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.newReadWriter_embeds"
+    ]
+  },
+  "Reader.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/BufferReset.lean",
+    "check": "difftest/bufio/buffer-reset/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64, direct same-package overlay calls. 160 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), exercising nil, zero-length nonnil, filled buffers, sticky errors, unread fields and source aliasing.",
+    "model_symbol": "GoLean.Bufio.readerReset",
+    "claim": "The public reader reset preserves self aliases and existing buffers, initializes a nil buffer to the default length, and otherwise clears state and changes the source.",
+    "limits": "Assumes allocations succeed and indices are bounded by buffer length. Models buffer length and nil state, source identity, and error presence. Go separately asserts buffer pointer and sticky error identity. Subsequent I/O is outside scope.",
+    "theorems": [
+      "GoLean.Bufio.readerReset_self"
+    ]
+  },
+  "Reader.reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/BufferReset.lean",
+    "check": "difftest/bufio/buffer-reset/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64, direct same-package overlay calls. 160 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), exercising nil, zero-length nonnil, filled buffers, sticky errors, unread fields and source aliasing.",
+    "model_symbol": "GoLean.Bufio.readerResetFields",
+    "claim": "Replaces every field with the supplied buffer and source, clear indices and error, and invalid unread markers.",
+    "limits": "Assumes allocations succeed and indices are bounded by buffer length. Models buffer length and nil state, source identity, and error presence. Go separately asserts buffer pointer and sticky error identity. Subsequent I/O is outside scope.",
+    "theorems": [
+      "GoLean.Bufio.readerResetFields_cleared"
+    ]
+  },
+  "Writer.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/BufferReset.lean",
+    "check": "difftest/bufio/buffer-reset/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64, direct same-package overlay calls. 160 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), exercising nil, zero-length nonnil, filled buffers, sticky errors, unread fields and source aliasing.",
+    "model_symbol": "GoLean.Bufio.writerReset",
+    "claim": "The public writer reset preserves self aliases and existing buffers, initializes a nil buffer to the default length, and otherwise clears buffered count and error and changes the destination.",
+    "limits": "Assumes allocations succeed and indices are bounded by buffer length. Models buffer length and nil state, source identity, and error presence. Go separately asserts buffer pointer and sticky error identity. Subsequent I/O is outside scope.",
+    "theorems": [
+      "GoLean.Bufio.writerReset_self"
+    ]
+  },
+  "Reader.Buffered": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/BufferReset.lean",
+    "check": "difftest/bufio/buffer-reset/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64, direct same-package overlay calls. 160 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), exercising nil, zero-length nonnil, filled buffers, sticky errors, unread fields and source aliasing.",
+    "model_symbol": "GoLean.Bufio.readerBuffered",
+    "claim": "Returns the difference between the write and read indices.",
+    "limits": "Assumes allocations succeed and indices are bounded by buffer length. Models buffer length and nil state, source identity, and error presence. Go separately asserts buffer pointer and sticky error identity. Subsequent I/O is outside scope.",
+    "theorems": [
+      "GoLean.Bufio.readerBuffered_empty"
+    ]
+  },
+  "Writer.Buffered": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/BufferReset.lean",
+    "check": "difftest/bufio/buffer-reset/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64, direct same-package overlay calls. 160 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), exercising nil, zero-length nonnil, filled buffers, sticky errors, unread fields and source aliasing.",
+    "model_symbol": "GoLean.Bufio.writerBuffered",
+    "claim": "Returns the current buffered byte count.",
+    "limits": "Assumes allocations succeed and indices are bounded by buffer length. Models buffer length and nil state, source identity, and error presence. Go separately asserts buffer pointer and sticky error identity. Subsequent I/O is outside scope.",
+    "theorems": [
+      "GoLean.Bufio.writerBuffered_count"
+    ]
+  },
+  "Writer.Available": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/BufferReset.lean",
+    "check": "difftest/bufio/buffer-reset/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64, direct same-package overlay calls. 160 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), exercising nil, zero-length nonnil, filled buffers, sticky errors, unread fields and source aliasing.",
+    "model_symbol": "GoLean.Bufio.writerAvailable",
+    "claim": "Returns the underlying buffer length less the current buffered byte count.",
+    "limits": "Assumes allocations succeed and indices are bounded by buffer length. Models buffer length and nil state, source identity, and error presence. Go separately asserts buffer pointer and sticky error identity. Subsequent I/O is outside scope.",
+    "theorems": [
+      "GoLean.Bufio.writerAvailable_full"
+    ]
+  },
+  "Writer.AvailableBuffer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/WriterSmall.lean",
+    "check": "difftest/bufio/writer-small/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 7,020 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering sticky and short writes, capacity boundaries, byte values and rune encoding limits.",
+    "model_symbol": "GoLean.Bufio.writerAvailableBuffer",
+    "claim": "Returns a zero-length slice of the unused buffer tail. Appending within capacity aliases the underlying buffer.",
+    "limits": "Positive buffer sizes with length equal to capacity, legal callback counts, and progressing callbacks. Tracks active bytes, exact I/O callback arguments, returned and sticky errors, and rune byte count. Go checks backing aliasing directly. Malformed writers and nil receivers are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.writerAvailableBuffer_length"
+    ]
+  },
+  "Writer.Flush": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/WriterSmall.lean",
+    "check": "difftest/bufio/writer-small/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 7,020 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering sticky and short writes, capacity boundaries, byte values and rune encoding limits.",
+    "model_symbol": "GoLean.Bufio.writerFlush",
+    "claim": "Leaves sticky errors unchanged, writes active bytes to the underlying writer, records a short-write error, and preserves the exact unacknowledged bytes on failure.",
+    "limits": "Positive buffer sizes with length equal to capacity, legal callback counts, and progressing callbacks. Tracks active bytes, exact I/O callback arguments, returned and sticky errors, and rune byte count. Go checks backing aliasing directly. Malformed writers and nil receivers are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.writerFlush_sticky"
+    ]
+  },
+  "Writer.WriteByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/WriterSmall.lean",
+    "check": "difftest/bufio/writer-small/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 7,020 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering sticky and short writes, capacity boundaries, byte values and rune encoding limits.",
+    "model_symbol": "GoLean.Bufio.writerWriteByte",
+    "claim": "Returns a sticky error unchanged, flushes a full buffer, and appends exactly one byte on success.",
+    "limits": "Positive buffer sizes with length equal to capacity, legal callback counts, and progressing callbacks. Tracks active bytes, exact I/O callback arguments, returned and sticky errors, and rune byte count. Go checks backing aliasing directly. Malformed writers and nil receivers are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.writerWriteByte_sticky"
+    ]
+  },
+  "Writer.WriteRune": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/WriterSmall.lean",
+    "check": "difftest/bufio/writer-small/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 7,020 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering sticky and short writes, capacity boundaries, byte values and rune encoding limits.",
+    "model_symbol": "GoLean.Bufio.writerWriteRune",
+    "claim": "Delegates ASCII to WriteByte and encodes other runes or the replacement character, including tiny-buffer delegation to an available StringWriter.",
+    "limits": "Positive buffer sizes with length equal to capacity, legal callback counts, and progressing callbacks. Tracks active bytes, exact I/O callback arguments, returned and sticky errors, and rune byte count. Go checks backing aliasing directly. Malformed writers and nil receivers are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.writerWriteRune_ascii"
+    ]
+  },
+  "Writer.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/WriterStream.lean",
+    "check": "difftest/bufio/writer-stream/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 1,028 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full buffers, exact-fill EOF, 99–101 empty reads, errors and capability dispatch.",
+    "model_symbol": "GoLean.Bufio.writerWrite",
+    "claim": "Buffers small byte writes, forwards large writes from an empty buffer and reports the accepted byte count and sticky error.",
+    "limits": "Positive initialized capacities, in-range callback counts, bounded byte inputs and progressing writes. Models callback method, length and payload and tracks exact buffered bytes and errors. The delegated ReadFrom result is scripted, without internal behavior of the downstream implementation.",
+    "theorems": [
+      "GoLean.Bufio.writerWrite_sticky"
+    ]
+  },
+  "Writer.WriteString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/WriterStream.lean",
+    "check": "difftest/bufio/writer-stream/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 1,028 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full buffers, exact-fill EOF, 99–101 empty reads, errors and capability dispatch.",
+    "model_symbol": "GoLean.Bufio.writerWriteString",
+    "claim": "Buffers string bytes and delegates a large string from an empty buffer only when the destination implements StringWriter.",
+    "limits": "Positive initialized capacities, in-range callback counts, bounded byte inputs and progressing writes. Models callback method, length and payload and tracks exact buffered bytes and errors. The delegated ReadFrom result is scripted, without internal behavior of the downstream implementation.",
+    "theorems": [
+      "GoLean.Bufio.writerWriteString_sticky"
+    ]
+  },
+  "Writer.ReadFrom": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/WriterStream.lean",
+    "check": "difftest/bufio/writer-stream/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 1,028 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full buffers, exact-fill EOF, 99–101 empty reads, errors and capability dispatch.",
+    "model_symbol": "GoLean.Bufio.writerReadFrom",
+    "claim": "Dispatches to ReaderFrom after draining buffered bytes, or copies through the buffer with an empty-read limit and exact-fill EOF flush.",
+    "limits": "Positive initialized capacities, in-range callback counts, bounded byte inputs and progressing writes. Models callback method, length and payload and tracks exact buffered bytes and errors. The delegated ReadFrom result is scripted, without internal behavior of the downstream implementation.",
+    "theorems": [
+      "GoLean.Bufio.writerReadFrom_sticky"
+    ]
+  },
+  "Reader.fill": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ReaderBuffer.lean",
+    "check": "difftest/bufio/reader-buffer/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 2,400 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full and empty buffers, 99–101 empty reads, pending errors and short, negative and oversized requests.",
+    "model_symbol": "GoLean.Bufio.readerFill",
+    "claim": "Compacts the unread interval before filling and limits empty reads to 100. Preserves partial data and terminal errors and identifies the full-buffer and negative-count panics.",
+    "limits": "Initialized readers with valid buffer indices, bounded request lengths and scripted callbacks. Includes zero-length nonnil buffers and intentional negative callback counts. Nil receivers, arbitrary callback panics, and reads returning too many bytes are outside scope. Go separately asserts aliasing and exact error identity.",
+    "theorems": [
+      "GoLean.Bufio.readerFill_full"
+    ]
+  },
+  "Reader.readErr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ReaderBuffer.lean",
+    "check": "difftest/bufio/reader-buffer/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 2,400 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full and empty buffers, 99–101 empty reads, pending errors and short, negative and oversized requests.",
+    "model_symbol": "GoLean.Bufio.readerReadErr",
+    "claim": "Returns the pending error by identity and clears it.",
+    "limits": "Initialized readers with valid buffer indices, bounded request lengths and scripted callbacks. Includes zero-length nonnil buffers and intentional negative callback counts. Nil receivers, arbitrary callback panics, and reads returning too many bytes are outside scope. Go separately asserts aliasing and exact error identity.",
+    "theorems": [
+      "GoLean.Bufio.readerReadErr_cleared"
+    ]
+  },
+  "Reader.Peek": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ReaderBuffer.lean",
+    "check": "difftest/bufio/reader-buffer/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 2,400 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full and empty buffers, 99–101 empty reads, pending errors and short, negative and oversized requests.",
+    "model_symbol": "GoLean.Bufio.readerPeek",
+    "claim": "Returns a borrowed lookahead without consuming data, preserves state for negative requests, and applies the oversize and pending error rules.",
+    "limits": "Initialized readers with valid buffer indices, bounded request lengths and scripted callbacks. Includes zero-length nonnil buffers and intentional negative callback counts. Nil receivers, arbitrary callback panics, and reads returning too many bytes are outside scope. Go separately asserts aliasing and exact error identity.",
+    "theorems": [
+      "GoLean.Bufio.readerPeek_negative"
+    ]
+  },
+  "Reader.Discard": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ReaderBuffer.lean",
+    "check": "difftest/bufio/reader-buffer/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 2,400 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full and empty buffers, 99–101 empty reads, pending errors and short, negative and oversized requests.",
+    "model_symbol": "GoLean.Bufio.readerDiscard",
+    "claim": "Discards up to the requested count and reports a terminal error only when short. A zero request leaves state unchanged.",
+    "limits": "Initialized readers with valid buffer indices, bounded request lengths and scripted callbacks. Includes zero-length nonnil buffers and intentional negative callback counts. Nil receivers, arbitrary callback panics, and reads returning too many bytes are outside scope. Go separately asserts aliasing and exact error identity.",
+    "theorems": [
+      "GoLean.Bufio.readerDiscard_zero"
+    ]
+  },
+  "Reader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ReaderBytes.lean",
+    "check": "difftest/bufio/reader-bytes/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 2,400 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full or empty buffers, direct-read threshold, unread markers, and 99–101 empty source reads.",
+    "model_symbol": "GoLean.Bufio.readerRead",
+    "claim": "Copies available bytes, makes at most one read from the source, distinguishes direct large reads from buffered reads and consumes a pending error on empty reads.",
+    "limits": "Positive initialized buffers, valid cursor positions, scripted read callbacks with in-range counts except for intentional negative-count panics. Compares destination bytes, buffer bytes, call count and read sizes, and returned or pending errors. Nil receivers and malformed positive counts are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.readerRead_emptyRequest_pending"
+    ]
+  },
+  "Reader.ReadByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ReaderBytes.lean",
+    "check": "difftest/bufio/reader-bytes/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 2,400 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full or empty buffers, direct-read threshold, unread markers, and 99–101 empty source reads.",
+    "model_symbol": "GoLean.Bufio.readerReadByte",
+    "claim": "Returns one buffered byte and advances its cursor, fills when necessary, and invalidates the unread-rune marker.",
+    "limits": "Positive initialized buffers, valid cursor positions, scripted read callbacks with in-range counts except for intentional negative-count panics. Compares destination bytes, buffer bytes, call count and read sizes, and returned or pending errors. Nil receivers and malformed positive counts are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.readerReadByte_buffered"
+    ]
+  },
+  "Reader.UnreadByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ReaderBytes.lean",
+    "check": "difftest/bufio/reader-bytes/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 2,400 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full or empty buffers, direct-read threshold, unread markers, and 99–101 empty source reads.",
+    "model_symbol": "GoLean.Bufio.readerUnreadByte",
+    "claim": "Restores the saved byte at the correct cursor, including after an unbuffered read, and rejects invalid double or pre-read unread attempts.",
+    "limits": "Positive initialized buffers, valid cursor positions, scripted read callbacks with in-range counts except for intentional negative-count panics. Compares destination bytes, buffer bytes, call count and read sizes, and returned or pending errors. Nil receivers and malformed positive counts are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.readerUnreadByte_noPriorByte"
+    ]
+  },
+  "Reader.ReadRune": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ReaderRunes.lean",
+    "check": "difftest/bufio/reader-runes/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 2,880 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering valid and invalid UTF-8, tiny and full buffers, delimiter matches, and pending or exhausted reads.",
+    "model_symbol": "GoLean.Bufio.readerReadRune",
+    "claim": "Fills only to obtain a complete UTF-8 rune, consumes the decoded width or one invalid byte, and reports a pending error on empty input.",
+    "limits": "Initialized buffers with valid indices and bounded, scripted reads. Includes nonnil zero-length buffers and intentional negative callback counts. Go independently checks aliasing and unread/read replay. Nil receivers and malformed positive callback counts are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.readerReadRune_emptyPending"
+    ]
+  },
+  "Reader.UnreadRune": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ReaderRunes.lean",
+    "check": "difftest/bufio/reader-runes/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 2,880 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering valid and invalid UTF-8, tiny and full buffers, delimiter matches, and pending or exhausted reads.",
+    "model_symbol": "GoLean.Bufio.readerUnreadRune",
+    "claim": "Rewinds by the last valid rune width and invalidates unread markers. Rejects invalid markers or a width beyond the consumed prefix.",
+    "limits": "Initialized buffers with valid indices and bounded, scripted reads. Includes nonnil zero-length buffers and intentional negative callback counts. Go independently checks aliasing and unread/read replay. Nil receivers and malformed positive callback counts are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.readerUnreadRune_invalid"
+    ]
+  },
+  "Reader.ReadSlice": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ReaderRunes.lean",
+    "check": "difftest/bufio/reader-runes/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 2,880 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering valid and invalid UTF-8, tiny and full buffers, delimiter matches, and pending or exhausted reads.",
+    "model_symbol": "GoLean.Bufio.readerReadSlice",
+    "claim": "Returns a borrowed slice through the first delimiter or through the available data on error. Existing pending errors take precedence over a full undelimited buffer.",
+    "limits": "Initialized buffers with valid indices and bounded, scripted reads. Includes nonnil zero-length buffers and intentional negative callback counts. Go independently checks aliasing and unread/read replay. Nil receivers and malformed positive callback counts are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.readerReadSlice_first"
+    ]
+  },
+  "Reader.ReadLine": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ReaderLines.lean",
+    "check": "difftest/bufio/reader-lines/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 2,400 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full and terminal fragments, CRLF boundaries, absent delimiters, and invalid UTF-8 bytes.",
+    "model_symbol": "GoLean.Bufio.readerReadLine",
+    "claim": "Returns a borrowed line without its LF or CRLF terminator. For a full prefix ending in CR, rewinds that byte for the next call.",
+    "limits": "Positive initialized buffers, valid cursor positions and bounded scripted reads. Go separately asserts aliasing and copied-slice ownership. Allocation failure, nil receivers and malformed positive callback counts are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.readerReadLine_fullCR"
+    ]
+  },
+  "Reader.collectFragments": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ReaderLines.lean",
+    "check": "difftest/bufio/reader-lines/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 2,400 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full and terminal fragments, CRLF boundaries, absent delimiters, and invalid UTF-8 bytes.",
+    "model_symbol": "GoLean.Bufio.readerCollectFragments",
+    "claim": "Collects ordered copied full fragments, a borrowed final fragment, their total length, and the final error.",
+    "limits": "Positive initialized buffers, valid cursor positions and bounded scripted reads. Go separately asserts aliasing and copied-slice ownership. Allocation failure, nil receivers and malformed positive callback counts are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.readerCollectFragments_first"
+    ]
+  },
+  "Reader.ReadBytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ReaderLines.lean",
+    "check": "difftest/bufio/reader-lines/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 2,400 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full and terminal fragments, CRLF boundaries, absent delimiters, and invalid UTF-8 bytes.",
+    "model_symbol": "GoLean.Bufio.readerReadBytes",
+    "claim": "Returns the owned byte concatenation of the copied and final fragments and preserves the terminal error.",
+    "limits": "Positive initialized buffers, valid cursor positions and bounded scripted reads. Go separately asserts aliasing and copied-slice ownership. Allocation failure, nil receivers and malformed positive callback counts are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.readerReadBytes_first"
+    ]
+  },
+  "Reader.ReadString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ReaderLines.lean",
+    "check": "difftest/bufio/reader-lines/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 2,400 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering full and terminal fragments, CRLF boundaries, absent delimiters, and invalid UTF-8 bytes.",
+    "model_symbol": "GoLean.Bufio.readerReadString",
+    "claim": "Returns the same exact byte sequence and error as ReadBytes, including invalid UTF-8 bytes.",
+    "limits": "Positive initialized buffers, valid cursor positions and bounded scripted reads. Go separately asserts aliasing and copied-slice ownership. Allocation failure, nil receivers and malformed positive callback counts are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.readerReadString_matchesBytes"
+    ]
+  },
+  "ScanBytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ScanLines.lean",
+    "check": "difftest/bufio/scan-lines/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. EOF and slice boundaries plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including nil, empty, spare-capacity, CRLF and non-UTF-8 inputs.",
+    "model_symbol": "GoLean.Bufio.scanBytes",
+    "claim": "Returns one borrowed byte unless EOF and empty input request no token. Direct empty non-EOF calls observe the capacity bound.",
+    "limits": "Valid slice headers with a bounded byte backing store. Go verifies output aliasing. Scanner invocation and subsequent modifications to the backing bytes are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.scanBytes_emptyEOF"
+    ]
+  },
+  "ScanLines": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ScanLines.lean",
+    "check": "difftest/bufio/scan-lines/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. EOF and slice boundaries plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including nil, empty, spare-capacity, CRLF and non-UTF-8 inputs.",
+    "model_symbol": "GoLean.Bufio.scanLines",
+    "claim": "Consumes through the first LF or a final nonempty unterminated line and trims one trailing CR from the token. An incomplete non-EOF line produces no token.",
+    "limits": "Valid slice headers with a bounded byte backing store. Go verifies output aliasing. Scanner invocation and subsequent modifications to the backing bytes are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.scanLines_noDelimiter"
+    ]
+  },
+  "dropCR": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ScanLines.lean",
+    "check": "difftest/bufio/scan-lines/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. EOF and slice boundaries plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including nil, empty, spare-capacity, CRLF and non-UTF-8 inputs.",
+    "model_symbol": "GoLean.Bufio.dropCR",
+    "claim": "Removes exactly one trailing carriage return and preserves the borrowed slice and nil representation.",
+    "limits": "Valid slice headers with a bounded byte backing store. Go verifies output aliasing. Scanner invocation and subsequent modifications to the backing bytes are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.dropCR_trailing"
+    ]
+  },
+  "ScanRunes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ScanUnicode.lean",
+    "check": "difftest/bufio/scan-unicode/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls, whitespace scalars and neighbors, UTF-8 prefixes and 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Go verifies isSpace against unicode.IsSpace at every value from zero through MaxRune.",
+    "model_symbol": "GoLean.Bufio.scanRunes",
+    "claim": "Returns a borrowed UTF-8 token for valid runes, requests input for incomplete non-EOF runes, and substitutes a replacement token with advance one for invalid bytes.",
+    "limits": "Bounded direct slice inputs, EOF flags and signed rune values. Tracks token offsets, advances and replacement backing classification. Go independently checks token identity. Later writes to backing arrays and Scanner invocation behavior are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.scanRunes_ascii"
+    ]
+  },
+  "ScanWords": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ScanUnicode.lean",
+    "check": "difftest/bufio/scan-unicode/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls, whitespace scalars and neighbors, UTF-8 prefixes and 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Go verifies isSpace against unicode.IsSpace at every value from zero through MaxRune.",
+    "model_symbol": "GoLean.Bufio.scanWords",
+    "claim": "Skips leading Unicode whitespace and returns the first nonempty word with an advance through one following separator, or waits for more input.",
+    "limits": "Bounded direct slice inputs, EOF flags and signed rune values. Tracks token offsets, advances and replacement backing classification. Go independently checks token identity. Later writes to backing arrays and Scanner invocation behavior are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.scanWords_empty"
+    ]
+  },
+  "isSpace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ScanUnicode.lean",
+    "check": "difftest/bufio/scan-unicode/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package calls, whitespace scalars and neighbors, UTF-8 prefixes and 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Go verifies isSpace against unicode.IsSpace at every value from zero through MaxRune.",
+    "model_symbol": "GoLean.Bufio.scanIsSpace",
+    "claim": "Matches the pinned Unicode White_Space ranges and isolated code points.",
+    "limits": "Bounded direct slice inputs, EOF flags and signed rune values. Tracks token offsets, advances and replacement backing classification. Go independently checks token identity. Later writes to backing arrays and Scanner invocation behavior are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.scanIsSpace_ascii"
+    ]
+  },
+  "NewScanner": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ScannerConfig.lean",
+    "check": "difftest/bufio/scanner-config/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 1,280 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering scan lifecycle flags, nil, spare capacity, invalid UTF-8 bytes and wrapped EOF.",
+    "model_symbol": "GoLean.Bufio.newScanner",
+    "claim": "Creates a fresh scanner with the supplied reader, ScanLines splitter and default 64 KiB maximum.",
+    "limits": "Valid scanner receivers and bounded buffer fixtures. Models callback and error identities as tokens, buffer shapes and exact contents. Go verifies pointer identity, borrowed tokens and string independence. Subsequent Scan behavior and allocation failures are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.newScanner_defaults"
+    ]
+  },
+  "Scanner.Buffer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ScannerConfig.lean",
+    "check": "difftest/bufio/scanner-config/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 1,280 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering scan lifecycle flags, nil, spare capacity, invalid UTF-8 bytes and wrapped EOF.",
+    "model_symbol": "GoLean.Bufio.scannerBuffer",
+    "claim": "Installs the supplied buffer at full capacity and the exact configured maximum, or panics without changing state once scanning has started.",
+    "limits": "Valid scanner receivers and bounded buffer fixtures. Models callback and error identities as tokens, buffer shapes and exact contents. Go verifies pointer identity, borrowed tokens and string independence. Subsequent Scan behavior and allocation failures are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.scannerBuffer_started"
+    ]
+  },
+  "Scanner.Split": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ScannerConfig.lean",
+    "check": "difftest/bufio/scanner-config/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 1,280 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering scan lifecycle flags, nil, spare capacity, invalid UTF-8 bytes and wrapped EOF.",
+    "model_symbol": "GoLean.Bufio.scannerSplit",
+    "claim": "Installs the supplied split function before scanning, or panics without changing state after scanning has started.",
+    "limits": "Valid scanner receivers and bounded buffer fixtures. Models callback and error identities as tokens, buffer shapes and exact contents. Go verifies pointer identity, borrowed tokens and string independence. Subsequent Scan behavior and allocation failures are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.scannerSplit_started"
+    ]
+  },
+  "Scanner.Bytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ScannerConfig.lean",
+    "check": "difftest/bufio/scanner-config/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 1,280 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering scan lifecycle flags, nil, spare capacity, invalid UTF-8 bytes and wrapped EOF.",
+    "model_symbol": "GoLean.Bufio.scannerBytes",
+    "claim": "Returns the existing token slice with the same bytes and capacity, borrowing its backing storage.",
+    "limits": "Valid scanner receivers and bounded buffer fixtures. Models callback and error identities as tokens, buffer shapes and exact contents. Go verifies pointer identity, borrowed tokens and string independence. Subsequent Scan behavior and allocation failures are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.scannerBytes_token"
+    ]
+  },
+  "Scanner.Text": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ScannerConfig.lean",
+    "check": "difftest/bufio/scanner-config/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 1,280 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering scan lifecycle flags, nil, spare capacity, invalid UTF-8 bytes and wrapped EOF.",
+    "model_symbol": "GoLean.Bufio.scannerText",
+    "claim": "Returns the token bytes in a string unaffected by later mutations to the token slice.",
+    "limits": "Valid scanner receivers and bounded buffer fixtures. Models callback and error identities as tokens, buffer shapes and exact contents. Go verifies pointer identity, borrowed tokens and string independence. Subsequent Scan behavior and allocation failures are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.scannerText_bytes"
+    ]
+  },
+  "Scanner.Err": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ScannerConfig.lean",
+    "check": "difftest/bufio/scanner-config/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 1,280 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering scan lifecycle flags, nil, spare capacity, invalid UTF-8 bytes and wrapped EOF.",
+    "model_symbol": "GoLean.Bufio.scannerErr",
+    "claim": "Suppresses the exact EOF sentinel and returns other stored errors unchanged.",
+    "limits": "Valid scanner receivers and bounded buffer fixtures. Models callback and error identities as tokens, buffer shapes and exact contents. Go verifies pointer identity, borrowed tokens and string independence. Subsequent Scan behavior and allocation failures are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.scannerErr_EOF"
+    ]
+  },
+  "Scanner.Scan": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ScannerLoop.lean",
+    "check": "difftest/bufio/scanner-loop/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 2,025 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), exercising boundary capacities, multiple callback outcomes, invalid advances, empty tokens and reads.",
+    "model_symbol": "GoLean.Bufio.scannerScan",
+    "claim": "Tracks token, cursor and error state through split callbacks, bounded reads, growth and terminal results. Completed scanners return false without I/O.",
+    "limits": "Valid scanner receivers and indices, bounded buffer sizes and finite scripted callbacks. Models the line splitter and fixture split callbacks. Allocation failures, integer overflow in buffer size and arbitrary callback mutations are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.scannerScan_done"
+    ]
+  },
+  "Scanner.advance": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ScannerLoop.lean",
+    "check": "difftest/bufio/scanner-loop/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 2,025 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), exercising boundary capacities, multiple callback outcomes, invalid advances, empty tokens and reads.",
+    "model_symbol": "GoLean.Bufio.scannerAdvance",
+    "claim": "Accepts an advance within the live byte interval and distinguishes negative and excessive requests without moving the cursor.",
+    "limits": "Valid scanner receivers and indices, bounded buffer sizes and finite scripted callbacks. Models the line splitter and fixture split callbacks. Allocation failures, integer overflow in buffer size and arbitrary callback mutations are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.scannerAdvance_legal"
+    ]
+  },
+  "Scanner.setErr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ScannerLoop.lean",
+    "check": "difftest/bufio/scanner-loop/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 2,025 boundary fixtures and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), exercising boundary capacities, multiple callback outcomes, invalid advances, empty tokens and reads.",
+    "model_symbol": "GoLean.Bufio.scannerSetErr",
+    "claim": "Preserves the first non-EOF error and replaces nil or the exact EOF sentinel.",
+    "limits": "Valid scanner receivers and indices, bounded buffer sizes and finite scripted callbacks. Models the line splitter and fixture split callbacks. Allocation failures, integer overflow in buffer size and arbitrary callback mutations are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.scannerSetErr_sticky"
+    ]
+  },
+  "Reader.WriteTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ReaderTransfer.lean",
+    "check": "difftest/bufio/reader-transfer/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 768 boundary cases and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering callback precedence, refill behavior, errors and counts.",
+    "model_symbol": "GoLean.Bufio.readerWriteTo",
+    "claim": "Writes unread data, prefers source WriterTo over destination ReaderFrom, and otherwise transfers through fill while tracking exact cursor, errors and byte count.",
+    "limits": "Positive initialized buffers, valid cursors, bounded scripted streams and writes that progress unless they fail. Intentional negative counts are checked. Delegated callbacks return scripted counts and errors. Nil receivers, allocation failures and malformed oversized counts are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.readerWriteTo_writerTo_first"
+    ]
+  },
+  "Reader.writeBuf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Bufio/ReaderTransfer.lean",
+    "check": "difftest/bufio/reader-transfer/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package calls. 768 boundary cases and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering callback precedence, refill behavior, errors and counts.",
+    "model_symbol": "GoLean.Bufio.readerWriteBuf",
+    "claim": "Forwards the unread bytes in one callback and consumes the returned nonnegative count. A negative count panics before the cursor moves.",
+    "limits": "Positive initialized buffers, valid cursors, bounded scripted streams and writes that progress unless they fail. Intentional negative counts are checked. Delegated callbacks return scripted counts and errors. Nil receivers, allocation failures and malformed oversized counts are outside scope.",
+    "theorems": [
+      "GoLean.Bufio.readerWriteBuf_negative"
+    ]
+  }
+}

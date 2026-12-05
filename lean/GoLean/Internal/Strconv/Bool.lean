@@ -30,6 +30,35 @@ def errorText : Int → String
   | 4 => "invalid bit size"
   | _ => "unknown error"
 
+/-- The internal parser preserves the public parser's spelling partition
+    while projecting its syntax error to the bare-error flag. -/
+theorem parseBool_spec (raw : List UInt8) :
+    let yes := ["1", "t", "T", "true", "TRUE", "True"].map (fun s => s.toUTF8.data.toList)
+    let no := ["0", "f", "F", "false", "FALSE", "False"].map (fun s => s.toUTF8.data.toList)
+    parseBool raw = if raw ∈ yes then (true, false)
+      else if raw ∈ no then (false, false) else (false, true) := by
+  have observed := GoLean.Strconv.parseBool_spec raw
+  change ((GoLean.Strconv.parseBool raw).1 = true ↔
+      raw ∈ ["1", "t", "T", "true", "TRUE", "True"].map (fun s => s.toUTF8.data.toList)) ∧
+    ((GoLean.Strconv.parseBool raw).2 = none ↔
+      raw ∈ ["1", "t", "T", "true", "TRUE", "True"].map (fun s => s.toUTF8.data.toList) ∨
+      raw ∈ ["0", "f", "F", "false", "FALSE", "False"].map (fun s => s.toUTF8.data.toList)) ∧ _ at observed
+  rcases observed with ⟨truth, success, _⟩
+  rcases result : GoLean.Strconv.parseBool raw with ⟨value, error⟩
+  cases value <;> cases error <;> simp_all [parseBool]
+
+/-- Every legal slice geometry preserves the prefix and writes the new bytes
+    into the original backing only when the complete spelling fits. -/
+theorem appendBool_spec (backing : List UInt8) (length : Nat) (value : Bool)
+    (valid : length ≤ backing.length) :
+    let spelling := (if value then "true" else "false").toUTF8.data.toList
+    let finish := length + spelling.length
+    let result := backing.take length ++ spelling
+    appendBool backing length value =
+      if finish ≤ backing.length then ⟨result, result ++ backing.drop finish, true⟩
+      else ⟨result, backing, false⟩ := by
+  cases value <;> simp [appendBool, GoLean.Strconv.appendBool, List.length_take_of_le valid]
+
 theorem parseBool_false : parseBool [70, 97, 108, 115, 101] = (false, false) := by decide
 
 theorem parseBool_invalid : parseBool [84, 114, 85, 101] = (false, true) := by decide

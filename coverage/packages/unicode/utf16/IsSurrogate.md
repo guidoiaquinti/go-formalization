@@ -2,7 +2,21 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `3bf0213cb9efab2dbd476bf464885d1f16212d77450c16e98bd533b690f6c1af`
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison passed 65,543 boundary cases and 60,000 samples using seeds 17, 2718, and 65537. The registered independent control passed and rejected the altered outcome described below. Checked the pinned branch behavior against the registered Lean theorem.
+
+[Model](../../../../lean/GoLean/Unicode/Utf16/IsSurrogate.lean) · [Comparison](../../../../difftest/unicode/utf16/issurrogate/check.go)
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Evidence SHA-256: `437c4f36a49bd6b813a6780c9b65bcd45eb75833d66103b198dcf915b47ba6e1`
+
+## Current revalidation
+
+The signed range agrees with the two surrogate blocks. The replay includes every BMP code point. Go 1.27.0 darwin/arm64 matched Lean and the oracle on 65,543 boundary cases and 60,000 scenarios using seeds 17, 2718, and 65537. The reviewer control passed.
+
+Previous fingerprint `7ce1d1962ca13a6a2ffa35cdbdfbd3e460c2d6a3035ab349da5c7e7fe2ce6da9`.
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `121dd2c30db5974503c88e9a7567438735793233bffb9f9a29cbf6a64dde4255`.
 
@@ -307,3 +321,13 @@ Reviewed the pinned Go source, Lean model and theorem, differential oracle, and 
 Previous evidence fingerprint `6b230a0988c0d3568130baa8db5c980d857f54e994b4e9916dec87c26176dd9c`.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent re-review on 2026-12-03
+
+The pinned half-open interval agrees with the theorem identifying quotient blocks 54 and 55 under signed division. The exact replay passed 65,543 boundary inputs including the full BMP and 60,000 sampled runes. The shared control still rejects accepting U+E000.
+
+The isolated replay used the integrated Lean 4.35.0 executable and pinned Go 1.27.0 on darwin/arm64. The sampled cases used seeds 17, 2718 and 65537.
+
+## Exact independent replay
+
+The pinned Go and compiled Lean comparison passed 65,543 boundary cases and 20,000 each from seeds 17, 2718 and 65537 on darwin/arm64. The registered reviewer control passed. A temporary Lean mutation that modeled including U+E000 in the surrogate range failed the proof. [Comparison](../../../../difftest/unicode/utf16/issurrogate/check.go) · [Reviewer control](../../../../coverage/packages/unicode/utf16/controls/main.go)

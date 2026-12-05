@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `a09cca850ffa5c93343290d7f37fe8f67193f8c7bdf07b74379f66a1f20396d7`
+## Current revalidation
+
+The model distinguishes the plain Unix delegate, Windows normalization only on success and the Plan 9 lookup branch. Native fixtures exercise a temporary Unix symlink tree. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `61bc58b18ca578fda6b7ccc7066ea95a6d1c6d250390b730782775e29feae96c`
+
+Previous evidence digest `a09cca850ffa5c93343290d7f37fe8f67193f8c7bdf07b74379f66a1f20396d7`.
 
 ## Independent review, 2026-11-28
 

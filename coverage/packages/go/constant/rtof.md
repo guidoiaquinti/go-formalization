@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `0a7b91ff9a4008cef21e6e4686d769c0e5cb125fd50acfe88948cab7a6ddce27`
+## Pinned replay
+
+The full `go/constant` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the recorded carrier, value, and error observations.
+
+[Model](../../../../lean/GoLean/Go/Constant/FloatPromotion.lean) · [Comparison](../../../../difftest/go/constant/float-promotion/check.go)
+
+Evidence SHA-256: `d6d764ac1c4aa25492263f08af1943a69a11574d511adf340433ba6139239eb5`
 
 The pinned helper converts a signed canonical rational using a new big.Float with precision 512 and the default nearest-even rounding mode. The Lean model projects the exact rational value of that rounded result. Its shared rounding helper locates the binary exponent, scales the terms to the significand grid, and increments the quotient only when the remainder is above one half or a tie has an odd quotient. The registered theorem checks the zero result. The full signed finite results are checked by differential comparison. [Pinned helper](https://github.com/golang/go/blob/go1.27.0/src/go/constant/value.go#L282)
 

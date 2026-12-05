@@ -12,7 +12,13 @@ Pinned Go 1.27.0 and Lean passed 200 fixed and 60,000 sampled cases at seeds 17,
 GOTOOLCHAIN=go1.27.0 go run ./difftest/go/constant/complex-components/review
 ```
 
-Evidence SHA-256: `e478fb2cf1c8375c68ba3572c15284d3ecf186230230a368ceda79403f427662`
+## Pinned replay
+
+The full `go/constant` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the recorded carrier, value, and error observations.
+
+[Model](../../../../lean/GoLean/Go/Constant/ComplexComponents.lean) · [Comparison](../../../../difftest/go/constant/complex-components/check.go)
+
+Evidence SHA-256: `a8737182debafd93c57378a409a6b2e02da1edaf93eef82061f0fee5a4de7174`
 
 I compared the integrated ToInt and URL reference-resolution changes with the scoped evidence. The previously reviewed model, Go comparison and reviewer control are unchanged. The test counts and mutation outcomes recorded in this note still apply.
 

@@ -2,7 +2,35 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `e47e4078aa15ba27ee3c45948e2f2b68b5951a6859118a3e6b5ae6c063289918`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=internal/dag` passed 15 differential comparisons and the shared reviewer control on Go 1.27.0, darwin/arm64. The source consumes the terminator and preserves name order and receiver updates. The boundary theorems and native oracle check initial EOF, typed lexer failures and malformed list cases.
+
+Evidence SHA-256: `4fb66551d931a7dac9f02b4a850ffb21bfb6bae97266739246162105b9c77df3`
+
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 15 comparisons and the shared control passed. This includes 23,402 exact-cover cases under the recorded topological insertion assumption. The unrestricted reduction gap remains tracked.
+
+Previous evidence digest `4c5eca9a6b32950e032e98f6d054c628b5121e33a7e488e867b41fada54d23e1`.
+
+
+## Current independent review
+
+The kernel covers the empty list, leading delimiter, immediate failure, singleton and trailing comma transitions relative to the lexer. The native comparison checks complete loops and retained state. The control checks the multi-name case with a consumed delimiter and remaining bytes.
+
+Go 1.27.0 darwin/arm64 and compiled Lean agreed on 1,133 boundary cases and 20,000 each from seeds 17, 2718, and 65537. The registered reviewer control passed. Both ran via `make diff TARGET=internal/dag PACKAGE=internal/dag SYMBOL=rulesParser.nextList`. [Reviewer control](../../../../difftest/internal/dag/review/main.go)
+
+Previous evidence digest `e1d44ec0f509405638c749a3dee963d334c70e20a60e80ba835cf466a2eee526`.
+
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control checked name order, the consumed delimiter, and the remaining parser state.
+
+[Model](../../../../lean/GoLean/Internal/Dag/NextList.lean) · [Comparison](../../../../difftest/internal/dag/rulesparser-nextlist/check.go)
+
+Previous evidence digest `9d0ab44a8c7dfd44d2e084cbf6290916330f6996cdc2d910d513f2c45318f614`.
 
 ## Independent revalidation, 2026-11-28
 

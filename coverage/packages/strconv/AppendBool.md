@@ -2,7 +2,22 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `7b664249d4fb4bba5541c5f345791118476d68777567386c8bdf16af99037e07`
+## Current revalidation
+
+The registered comparison and control passed on Go 1.27.0 darwin/arm64. The replay passed 60,018 profiles and checked exact prefix preservation and appended lowercase bytes. It retains the registered return-value scope.
+
+Evidence SHA-256: `d30288b32b1c7107bf4524b08f359bc5821350501b1b6ae0de0afdebaceb6fe6`
+
+Independent revalidation on Go 1.27.0 darwin/arm64. The comparison passed 60,018 profiles using seeds 17, 2718 and 65537. All eight append controls passed and distinguished four incorrect outcomes.
+
+
+## Pinned replay
+
+The registered comparison and independent control passed on the current tree with Go 1.27.0 darwin/arm64. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Strconv/AppendBool.lean) · [Comparison](../../../difftest/strconv/appendbool/check.go)
+
+Previous evidence digest `89d5b635dbfc0775a5c9201d2280e2999e790860710f81db7d14b42bbb53c276`.
 
 ## Independent review, 2026-11-28
 

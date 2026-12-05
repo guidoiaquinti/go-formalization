@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `ee3be7071e2734a0537189d8260a94123d4b242ea8ef0ad454496bc872ee6108`
+## Pinned replay
+
+The full `math/rand/v2` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../../lean/GoLean/Math/RandV2/RuntimeSource.lean) · [Comparison](../../../../../difftest/math/rand/v2/runtime-source/check.go)
+
+Evidence SHA-256: `e4dc4e47b91a27900dcba6088b1d0dcceedc89debf7bbe11678e64663775a2ed`
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `c79413770b64fafe3fbbcc59781f2bb4904dd20d1e7f252f24796b0ddb6ea903`.
 

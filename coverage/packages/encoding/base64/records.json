@@ -1,0 +1,272 @@
+{
+  "Encoding.EncodedLen": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/Lengths.lean",
+    "model_symbol": "GoLean.Encoding.Base64.encodedLen",
+    "claim": "Computes the encoded size for padded and raw encodings using signed Go int operations.",
+    "limits": "Models Go int width, truncation and wraparound. Requires a non-nil Encoding receiver when applicable. The theorem covers a distinguishing partial quantum; the signed formulas are compared against Go across native-width boundary and sample inputs.",
+    "configurations": "Pinned Go package overlay. 148 fixed profiles and 51,000 sampled profiles across four pad values with PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.encodedLen_single"
+    ],
+    "check": "difftest/encoding/base64/lengths/check.go"
+  },
+  "Encoding.DecodedLen": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/Lengths.lean",
+    "model_symbol": "GoLean.Encoding.Base64.encodingDecodedLen",
+    "claim": "Returns the maximum decoded size for padded and raw encodings using signed Go int operations.",
+    "limits": "Models Go int width, truncation and wraparound. Requires a non-nil Encoding receiver when applicable. The theorem covers a distinguishing partial quantum; the signed formulas are compared against Go across native-width boundary and sample inputs.",
+    "configurations": "Pinned Go package overlay. 148 fixed profiles and 51,000 sampled profiles across four pad values with PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.encodingDecodedLen_partial"
+    ],
+    "check": "difftest/encoding/base64/lengths/check.go"
+  },
+  "decodedLen": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/Lengths.lean",
+    "model_symbol": "GoLean.Encoding.Base64.decodedLen",
+    "claim": "Computes the maximum decoded size with or without a partial final unpadded quantum.",
+    "limits": "Models Go int width, truncation and wraparound. Requires a non-nil Encoding receiver when applicable. The theorem covers a distinguishing partial quantum; the signed formulas are compared against Go across native-width boundary and sample inputs.",
+    "configurations": "Pinned Go package overlay. 148 fixed profiles and 51,000 sampled profiles across four pad values with PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.decodedLen_partial"
+    ],
+    "check": "difftest/encoding/base64/lengths/check.go"
+  },
+  "Encoding.WithPadding": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/Config.lean",
+    "model_symbol": "GoLean.Encoding.Base64.withPadding",
+    "claim": "Returns a copy with the requested padding, rejecting invalid runes before checking alphabet collisions.",
+    "limits": "Models non-nil encodings and projects decoder-map membership to a Boolean lookup. Go checks the exact panic messages, complete copied fields and unchanged receiver. Decode behavior itself is outside these configuration claims.",
+    "configurations": "Pinned Go package overlay. 804 fixed profiles and 51,000 sampled profiles over standard, high-byte raw strict and zero-value encodings. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.withPadding_disable",
+      "GoLean.Encoding.Base64.withPadding_invalid",
+      "GoLean.Encoding.Base64.withPadding_collision"
+    ],
+    "check": "difftest/encoding/base64/config/check.go"
+  },
+  "Encoding.Strict": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/Config.lean",
+    "model_symbol": "GoLean.Encoding.Base64.strict",
+    "claim": "Returns a copy with strict mode set, preserving padding, alphabet, and decode map.",
+    "limits": "Models non-nil encodings and projects decoder-map membership to a Boolean lookup. Go checks the exact panic messages, complete copied fields and unchanged receiver. Decode behavior itself is outside these configuration claims.",
+    "configurations": "Pinned Go package overlay. 804 fixed profiles and 51,000 sampled profiles over standard, high-byte raw strict and zero-value encodings. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.strict_fields"
+    ],
+    "check": "difftest/encoding/base64/config/check.go"
+  },
+  "NewEncoding": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/NewEncoding.lean",
+    "model_symbol": "GoLean.Encoding.Base64.newEncoding",
+    "claim": "Checks byte length and then rejects the first newline or duplicate byte. Successful construction copies the alphabet, sets the inverse map and uses standard padding with strict mode disabled.",
+    "limits": "Models byte strings, not Unicode code points. A sparse inverse map represents unlisted entries as 255. The documented restriction on the padding symbol is an input contract and the pinned constructor accepts it by design. Allocation identity is outside the claim.",
+    "configurations": "Pinned Go package overlay. Seven fixed cases and 51,000 sampled cases with valid and invalid byte alphabets. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.newEncoding_bad_length",
+      "GoLean.Encoding.Base64.newEncoding_defaults"
+    ],
+    "check": "difftest/encoding/base64/new-encoding/check.go"
+  },
+  "Encoding.Encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/Encode.lean",
+    "model_symbol": "GoLean.Encoding.Base64.encode",
+    "claim": "Writes the Base64 bytes to a destination large enough for the result, preserving the destination tail.",
+    "limits": "Models output bytes on non-nil encodings and disjoint buffers of sufficient size. Native Go checks destination tail and prefix preservation. Short-buffer panics, allocation identity and overlapping buffers are outside the claim.",
+    "configurations": "Pinned Go public operations. 2,052 deterministic profiles and 51,000 sampled profiles over standard, URL, raw URL and high-byte custom alphabets. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.encode_one_size",
+      "GoLean.Encoding.Base64.encode_two_size"
+    ],
+    "check": "difftest/encoding/base64/encode/check.go"
+  },
+  "Encoding.AppendEncode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/Encode.lean",
+    "model_symbol": "GoLean.Encoding.Base64.appendEncode",
+    "claim": "Appends the Base64 bytes while preserving the original prefix.",
+    "limits": "Models output bytes on non-nil encodings and disjoint buffers of sufficient size. Native Go checks destination tail and prefix preservation. Short-buffer panics, allocation identity and overlapping buffers are outside the claim.",
+    "configurations": "Pinned Go public operations. 2,052 deterministic profiles and 51,000 sampled profiles over standard, URL, raw URL and high-byte custom alphabets. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.appendEncode_prefix"
+    ],
+    "check": "difftest/encoding/base64/encode/check.go"
+  },
+  "Encoding.EncodeToString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/Encode.lean",
+    "model_symbol": "GoLean.Encoding.Base64.encodeToString",
+    "claim": "Returns the Base64 representation as a byte string.",
+    "limits": "Models output bytes on non-nil encodings and disjoint buffers of sufficient size. Native Go checks destination tail and prefix preservation. Short-buffer panics, allocation identity and overlapping buffers are outside the claim.",
+    "configurations": "Pinned Go public operations. 2,052 deterministic profiles and 51,000 sampled profiles over standard, URL, raw URL and high-byte custom alphabets. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.encodeToString_empty"
+    ],
+    "check": "difftest/encoding/base64/encode/check.go"
+  },
+  "assemble32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/Assemble.lean",
+    "model_symbol": "GoLean.Encoding.Base64.assemble32",
+    "claim": "Packs decode indices into a 32-bit word with the pinned shifts and rejects the combined byte mask 255.",
+    "limits": "Models all byte-valued inputs including values outside the decoder-map image. The proof covers rejection and the final digit placement. The comparison checks the full returned word and Boolean.",
+    "configurations": "Pinned Go package overlay. 2,050 fixed profiles and 51,000 sampled profiles over sextets, sentinel-containing and arbitrary byte tuples. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.assemble32_invalid",
+      "GoLean.Encoding.Base64.assemble32_last"
+    ],
+    "check": "difftest/encoding/base64/assemble/check.go"
+  },
+  "assemble64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/Assemble.lean",
+    "model_symbol": "GoLean.Encoding.Base64.assemble64",
+    "claim": "Packs decode indices into a 64-bit word with the pinned shifts and rejects the combined byte mask 255.",
+    "limits": "Models all byte-valued inputs including values outside the decoder-map image. The proof covers rejection and the final digit placement. The comparison checks the full returned word and Boolean.",
+    "configurations": "Pinned Go package overlay. 2,050 fixed profiles and 51,000 sampled profiles over sextets, sentinel-containing and arbitrary byte tuples. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.assemble64_invalid",
+      "GoLean.Encoding.Base64.assemble64_last"
+    ],
+    "check": "difftest/encoding/base64/assemble/check.go"
+  },
+  "Encoding.decodeQuantum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/DecodeQuantum.lean",
+    "model_symbol": "GoLean.Encoding.Base64.decodeQuantum",
+    "claim": "Decodes one quantum from the starting offset, returning the next offset, count and corruption index and preserving writes made before a strict error.",
+    "limits": "Models non-nil encodings and a destination of at least three bytes, with a starting index within the source. Go checks the full destination, including untouched bytes. Buffer aliasing, nil and short destinations, and unusual externally altered decoder maps are outside the claim.",
+    "configurations": "Pinned Go package overlay. Standard and raw standard encodings in strict and non-strict modes. 44 fixed profiles and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.decodeQuantum_empty"
+    ],
+    "check": "difftest/encoding/base64/quantum/check.go"
+  },
+  "Encoding.Decode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/Decode.lean",
+    "model_symbol": "GoLean.Encoding.Base64.decode",
+    "claim": "Returns decoded bytes and the first corruption offset, including intermediate destination stores.",
+    "limits": "Models byte values, offsets and destination stores on non-nil encodings and disjoint buffers with adequate length. The append model projects only the returned bytes. Buffer aliasing, short-buffer panics and nil receivers are outside the claim.",
+    "configurations": "Pinned Go public operations. 120 fixed and 51,000 sampled profiles over standard and raw standard encodings in strict and non-strict modes. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.decode_empty"
+    ],
+    "check": "difftest/encoding/base64/decode/check.go"
+  },
+  "Encoding.DecodeString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/Decode.lean",
+    "model_symbol": "GoLean.Encoding.Base64.decodeString",
+    "claim": "Returns the decoded prefix and first corruption offset from a byte string.",
+    "limits": "Models byte values, offsets and destination stores on non-nil encodings and disjoint buffers with adequate length. The append model projects only the returned bytes. Buffer aliasing, short-buffer panics and nil receivers are outside the claim.",
+    "configurations": "Pinned Go public operations. 120 fixed and 51,000 sampled profiles over standard and raw standard encodings in strict and non-strict modes. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.decodeString_empty"
+    ],
+    "check": "difftest/encoding/base64/decode/check.go"
+  },
+  "Encoding.AppendDecode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/Decode.lean",
+    "model_symbol": "GoLean.Encoding.Base64.appendDecode",
+    "claim": "Appends the decoded prefix to an existing buffer and returns the first corruption offset.",
+    "limits": "Models byte values, offsets and destination stores on non-nil encodings and disjoint buffers with adequate length. The append model projects only the returned bytes. Buffer aliasing, short-buffer panics and nil receivers are outside the claim.",
+    "configurations": "Pinned Go public operations. 120 fixed and 51,000 sampled profiles over standard and raw standard encodings in strict and non-strict modes. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.appendDecode_prefix"
+    ],
+    "check": "difftest/encoding/base64/decode/check.go"
+  },
+  "NewEncoder": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/StreamEncoder.lean",
+    "model_symbol": "GoLean.Encoding.Base64.newEncoder",
+    "claim": "Starts with empty buffering and no error while retaining the encoding and writer.",
+    "limits": "Models non-nil encodings and scripted synchronous writers. The model projects writer errors to a Boolean. Native Go checks the exact sentinel and stored encoding and writer identity. Callback panics and reentrant writes are outside the claim.",
+    "configurations": "Pinned Go package overlay. Two writes and two closes per profile under standard and raw padding. 144 fixed chunk-boundary and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.newEncoder_initial"
+    ],
+    "check": "difftest/encoding/base64/stream-encoder/check.go"
+  },
+  "encoder.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/StreamEncoder.lean",
+    "model_symbol": "GoLean.Encoding.Base64.encoderWrite",
+    "claim": "Buffers incomplete blocks, emits complete blocks in order and reports accepted input and sticky writer errors.",
+    "limits": "Models non-nil encodings and scripted synchronous writers. The model projects writer errors to a Boolean. Native Go checks the exact sentinel and stored encoding and writer identity. Callback panics and reentrant writes are outside the claim.",
+    "configurations": "Pinned Go package overlay. Two writes and two closes per profile under standard and raw padding. 144 fixed chunk-boundary and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.encoderWrite_sticky"
+    ],
+    "check": "difftest/encoding/base64/stream-encoder/check.go"
+  },
+  "encoder.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/StreamEncoder.lean",
+    "model_symbol": "GoLean.Encoding.Base64.encoderClose",
+    "claim": "Flushes pending bytes once, clears the buffer after the attempted flush and returns the sticky error.",
+    "limits": "Models non-nil encodings and scripted synchronous writers. The model projects writer errors to a Boolean. Native Go checks the exact sentinel and stored encoding and writer identity. Callback panics and reentrant writes are outside the claim.",
+    "configurations": "Pinned Go package overlay. Two writes and two closes per profile under standard and raw padding. 144 fixed chunk-boundary and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.encoderClose_empty"
+    ],
+    "check": "difftest/encoding/base64/stream-encoder/check.go"
+  },
+  "newlineFilteringReader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/Filter.lean",
+    "model_symbol": "GoLean.Encoding.Base64.newlineRead",
+    "claim": "Compacts CR and LF out of each underlying result, retrying all-newline results and returning the selected count and error.",
+    "limits": "Models bounded scripted reads with ordinary byte counts and projected error codes. Native comparison checks exact error identity and the full destination, including bytes beyond the count. Reader panics are outside the claim.",
+    "configurations": "Pinned Go package overlay. 45 fixed profiles and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.newlineRead_emptyReply"
+    ],
+    "check": "difftest/encoding/base64/filter/check.go"
+  },
+  "CorruptInputError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/Filter.lean",
+    "model_symbol": "GoLean.Encoding.Base64.corruptInputError",
+    "claim": "Formats the signed 64-bit corruption offset as decimal with the pinned message prefix.",
+    "limits": "Models bounded scripted reads with ordinary byte counts and projected error codes. Native comparison checks exact error identity and the full destination, including bytes beyond the count. Reader panics are outside the claim.",
+    "configurations": "Pinned Go package overlay. 45 fixed profiles and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.corruptInputError_negative"
+    ],
+    "check": "difftest/encoding/base64/filter/check.go"
+  },
+  "NewDecoder": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/StreamDecoder.lean",
+    "model_symbol": "GoLean.Encoding.Base64.newDecoder",
+    "claim": "Starts with empty encoded and decoded buffers and no errors while retaining the encoding and installing a newline-filtering wrapper around the reader.",
+    "limits": "Models bounded reader scripts over non-nil encodings and valid read counts. NewDecoder reader and encoding identity are checked in Go. Callback panics and unbounded zero-progress readers are outside the claim.",
+    "configurations": "Pinned Go package overlay. Four destination reads per profile in padded and raw standard modes. 48 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.newDecoder_initial"
+    ],
+    "check": "difftest/encoding/base64/stream-decoder/check.go"
+  },
+  "decoder.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Base64/StreamDecoder.lean",
+    "model_symbol": "GoLean.Encoding.Base64.decoderRead",
+    "claim": "Drains buffered output before reporting sticky errors and preserves the pinned refill, fragment and terminal-error behavior.",
+    "limits": "Models bounded reader scripts over non-nil encodings and valid read counts. NewDecoder reader and encoding identity are checked in Go. Callback panics and unbounded zero-progress readers are outside the claim.",
+    "configurations": "Pinned Go package overlay. Four destination reads per profile in padded and raw standard modes. 48 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Base64.decoderRead_sticky"
+    ],
+    "check": "difftest/encoding/base64/stream-decoder/check.go"
+  }
+}

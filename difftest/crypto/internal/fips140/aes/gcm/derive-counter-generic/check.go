@@ -14,9 +14,11 @@ import (
 )
 
 type fixtureRow struct {
-	Key    [16]byte
-	Nonce  []byte
-	Output [16]byte
+	Key     [16]byte
+	Nonce   []byte
+	Output  [16]byte
+	Initial [16]byte
+	Cipher  [16]byte
 }
 
 func number(data []byte) *big.Int { return new(big.Int).SetBytes(data) }
@@ -68,22 +70,27 @@ func counter(key [16]byte, nonce []byte) [16]byte {
 func run() error {
 	var input bytes.Buffer
 	var fixture []fixtureRow
-	record := func(key [16]byte, nonce []byte) {
+	record := func(key, initial [16]byte, nonce []byte) {
 		output := counter(key, nonce)
-		fmt.Fprintln(&input, number(key[:]), len(nonce), number(nonce))
-		fixture = append(fixture, fixtureRow{key, nonce, output})
+		cipher := output
+		if len(nonce) == 12 {
+			copy(cipher[12:15], initial[12:15])
+		}
+		fmt.Fprintln(&input, number(key[:]), len(nonce), number(nonce), number(initial[:]))
+		fixture = append(fixture, fixtureRow{key, nonce, output, initial, cipher})
 	}
 	for length := range 33 {
-		record([16]byte{}, make([]byte, length))
+		record([16]byte{}, [16]byte{12: 0x11, 13: 0x22, 14: 0x33, 15: 0x44}, make([]byte, length))
 	}
 	for _, seed := range []int64{17, 2718, 65537} {
 		random := rand.New(rand.NewSource(seed))
 		for range 17000 {
-			var key [16]byte
+			var key, initial [16]byte
 			nonce := make([]byte, random.Intn(33))
 			random.Read(key[:])
 			random.Read(nonce)
-			record(key, nonce)
+			copy(initial[:], key[:])
+			record(key, initial, nonce)
 		}
 	}
 	f, err := os.CreateTemp("", "golean-derive-counter-*")
@@ -105,8 +112,11 @@ func run() error {
 	if err := check.TestInPackage("crypto/internal/fips140/aes/gcm", "TestGoLeanDeriveCounterGeneric", "difftest/crypto/internal/fips140/aes/gcm/derive-counter-generic/testdata/counter_test.go"); err != nil {
 		return err
 	}
+	if err := check.TestInPackage("crypto/cipher", "TestGoLeanDeriveCounter", "difftest/crypto/internal/fips140/aes/gcm/derive-counter-generic/testdata/cipher_test.go"); err != nil {
+		return err
+	}
 	for i, got := range check.LeanRows("godiff-aes-gcm-derive-counter", len(fixture), &input) {
-		want := number(fixture[i].Output[:]).String()
+		want := fmt.Sprintf("%s %s", number(fixture[i].Output[:]), number(fixture[i].Cipher[:]))
 		if got != want {
 			return fmt.Errorf("row %d: Lean %q, want %q", i, got, want)
 		}

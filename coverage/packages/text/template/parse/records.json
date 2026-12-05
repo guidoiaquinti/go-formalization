@@ -1,0 +1,2321 @@
+{
+  "lexer.next": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/LexerBackupPeek.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.lexerNext",
+    "claim": "Returns EOF and sets sticky EOF at or beyond input length. Otherwise advances by the UTF-8 rune width, increments line only for LF, and keeps any existing EOF flag. A nil receiver or negative cursor panics before mutation.",
+    "limits": "Models native line-count wrapping using the host word size. Native fixtures compare result, cursor, line, EOF, token start, token start line and all other lexer fields. Concurrent mutation and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,168 profiles per declaration: 168 fixed boundary cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.lexerNext_atEnd",
+      "GoLean.Text.Template.Parse.lexerNext_beforeStart",
+      "GoLean.Text.Template.Parse.lexerNext_inBounds",
+      "GoLean.Text.Template.Parse.lexerNext_nil"
+    ],
+    "check": "difftest/text/template/parse/lexer-next-ignore/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/lexer-next-ignore/testdata/lexer_next_ignore_test.go",
+      "difftest/text/template/parse/lexer-next-ignore/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/lexer-next-ignore/review/main.go",
+    "review": "coverage/packages/text/template/parse/lexer.next.md"
+  },
+  "lexer.ignore": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/LexerNextIgnore.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.lexerIgnore",
+    "claim": "Adds the number of LF bytes in input[start:pos] to the native line counter, sets start to pos and records the updated line in startLine. A nil receiver or invalid slice panics before mutation.",
+    "limits": "Models native line-count wrapping using the host word size. Native fixtures compare result, cursor, line, EOF, token start, token start line and all other lexer fields. Concurrent mutation and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,168 profiles per declaration: 168 fixed boundary cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.lexerIgnore_valid",
+      "GoLean.Text.Template.Parse.lexerIgnore_invalid",
+      "GoLean.Text.Template.Parse.lexerIgnore_nil"
+    ],
+    "check": "difftest/text/template/parse/lexer-next-ignore/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/lexer-next-ignore/testdata/lexer_next_ignore_test.go",
+      "difftest/text/template/parse/lexer-next-ignore/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/lexer-next-ignore/review/main.go",
+    "review": "coverage/packages/text/template/parse/lexer.ignore.md"
+  },
+  "lexer.backup": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/LexerBackupPeek.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.lexerBackup",
+    "claim": "With EOF clear and a positive in-bounds cursor, moves back by the width of the final UTF-8 rune of the preceding bytes and decrements the line only for LF. Otherwise leaves EOF or nonpositive cursor states unchanged. A nil receiver or out-of-bounds prefix panics.",
+    "limits": "Reuses the pinned UTF-8 string decoders and models native line-count wrapping using the host word size. Native fixtures compare rune result, cursor, line, EOF and every other lexer field. Tokenization, concurrent mutation and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,168 profiles per declaration: 168 fixed nil, EOF, cursor, rune and line boundary cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.lexerBackup_spec",
+      "GoLean.Text.Template.Parse.lexerBackup_nil"
+    ],
+    "check": "difftest/text/template/parse/lexer-backup-peek/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/lexer-backup-peek/testdata/lexer_backup_peek_test.go",
+      "difftest/text/template/parse/lexer-backup-peek/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/lexer-backup-peek/review/main.go",
+    "review": "coverage/packages/text/template/parse/lexer.backup.md"
+  },
+  "lexer.peek": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/LexerBackupPeek.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.lexerPeek",
+    "claim": "Returns the rune produced by next and then invokes backup. Sets sticky EOF at or beyond the end, propagates a panic at a negative cursor or nil receiver, and follows the exact forward and reverse widths at interior or malformed UTF-8 positions.",
+    "limits": "Reuses the pinned UTF-8 string decoders and models native line-count wrapping using the host word size. Native fixtures compare rune result, cursor, line, EOF and every other lexer field. Tokenization, concurrent mutation and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,168 profiles per declaration: 168 fixed nil, EOF, cursor, rune and line boundary cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.lexerPeek_atEnd",
+      "GoLean.Text.Template.Parse.lexerPeek_beforeStart",
+      "GoLean.Text.Template.Parse.lexerPeek_inBounds",
+      "GoLean.Text.Template.Parse.lexerPeek_nil"
+    ],
+    "check": "difftest/text/template/parse/lexer-backup-peek/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/lexer-backup-peek/testdata/lexer_backup_peek_test.go",
+      "difftest/text/template/parse/lexer-backup-peek/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/lexer-backup-peek/review/main.go",
+    "review": "coverage/packages/text/template/parse/lexer.peek.md"
+  },
+  "Tree.hasFunction": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/TreeFunctionsTemplate.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.parseTreeHasFunction",
+    "claim": "Returns true if at least one of the function maps binds the exact raw name to a nonnil interface. A nil receiver panics. Nil maps, absent keys and nil interface values are skipped; a typed nil inside an interface counts as nonnil.",
+    "limits": "Projects ordinary Go maps to unique string keys and whether each value is a nonnil interface. Nil and empty function slices have the same lookup result. Native cases distinguish absence, nil, typed nil, actual functions and other nonnil values. Concurrent mutation and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,072 profiles per declaration: 72 fixed nil, name, identity and function-binding cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.parseTreeHasFunction_spec",
+      "GoLean.Text.Template.Parse.parseTreeHasFunction_nil"
+    ],
+    "check": "difftest/text/template/parse/tree-functions-template/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/tree-functions-template/testdata/tree_functions_template_test.go",
+      "difftest/text/template/parse/tree-functions-template/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/tree-functions-template/review/main.go",
+    "review": "coverage/packages/text/template/parse/Tree.hasFunction.md"
+  },
+  "Tree.newTemplate": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/TreeFunctionsTemplate.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.parseTreeNewTemplate",
+    "claim": "Returns a fresh TemplateNode with its canonical tag and the exact supplied name, position, line, tree receiver and pipeline pointer. Both pointer arguments may be nil.",
+    "limits": "Projects concrete tree, pipeline and allocated node identities to tags. The native fixture checks live pointer identities and exact raw name bytes. Allocation failure, concurrency and concrete addresses are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,072 profiles per declaration: 72 fixed nil, name, identity and function-binding cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.parseTreeNewTemplate_spec",
+      "GoLean.Text.Template.Parse.parseTreeNewTemplate_fresh"
+    ],
+    "check": "difftest/text/template/parse/tree-functions-template/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/tree-functions-template/testdata/tree_functions_template_test.go",
+      "difftest/text/template/parse/tree-functions-template/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/tree-functions-template/review/main.go",
+    "review": "coverage/packages/text/template/parse/Tree.newTemplate.md"
+  },
+  "Tree.startParse": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/TreeLifecycle.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.parseTreeStartParse",
+    "claim": "Clears Root and stackDepth, installs the supplied lexer, functions and tree map, then resets variables to the single root variable. Updates the lexer options from ParseComments and nonnil interface bindings for break and continue. A nil lexer panics after the tree field updates; a nil tree panics before updating the lexer.",
+    "limits": "Projects function maps to the two observed nonnil-interface predicates and identities where relevant. Native checks distinguish absent keys, literal nil values, typed nil function values and actual functions, and compare retained pointer and slice identities and untouched fields. Parsing, allocation failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,096 profiles per declaration: 96 fixed nil, mode, lexer alias, prior state and function-map input cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.parseTreeStartParse_fields",
+      "GoLean.Text.Template.Parse.parseTreeStartParse_nil"
+    ],
+    "check": "difftest/text/template/parse/tree-lifecycle/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/tree-lifecycle/testdata/tree_lifecycle_test.go",
+      "difftest/text/template/parse/tree-lifecycle/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/tree-lifecycle/review/main.go",
+    "review": "coverage/packages/text/template/parse/Tree.startParse.md"
+  },
+  "Tree.stopParse": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/TreeLifecycle.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.parseTreeStopParse",
+    "claim": "Clears the lexer reference, variables, functions and tree map. All other fields and the detached lexer are unchanged. A nil tree panics.",
+    "limits": "Projects function maps to the two observed nonnil-interface predicates and identities where relevant. Native checks distinguish absent keys, literal nil values, typed nil function values and actual functions, and compare retained pointer and slice identities and untouched fields. Parsing, allocation failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,096 profiles per declaration: 96 fixed nil, mode, lexer alias, prior state and function-map input cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.parseTreeStopParse_spec"
+    ],
+    "check": "difftest/text/template/parse/tree-lifecycle/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/tree-lifecycle/testdata/tree_lifecycle_test.go",
+      "difftest/text/template/parse/tree-lifecycle/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/tree-lifecycle/review/main.go",
+    "review": "coverage/packages/text/template/parse/Tree.stopParse.md"
+  },
+  "Tree.nextNonSpace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/TreeNonSpace.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.parseTreeNextNonSpace",
+    "claim": "Calls next until encountering a token other than itemSpace. Returns that token with the accumulated parser state, or propagates a delegated panic and its prior updates.",
+    "limits": "Reuses the source-shaped next projection. Models finite traces with enough fuel to reach the returned non-space token or panic. Native fixtures exercise a real lexer against independent nextItem traces, comparing lexer pointer and exact native state, returned token, all slots and unaffected fields. Full lexer semantics, nonterminating traces, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,160 profiles per declaration: 160 fixed nil, count, space-token and real-lexer fixtures plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.parseTreeNextNonSpace_stop",
+      "GoLean.Text.Template.Parse.parseTreeNextNonSpace_skip",
+      "GoLean.Text.Template.Parse.parseTreeNextNonSpace_failed"
+    ],
+    "check": "difftest/text/template/parse/tree-nonspace/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/tree-nonspace/testdata/tree_nonspace_test.go",
+      "difftest/text/template/parse/tree-nonspace/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/tree-nonspace/review/main.go",
+    "review": "coverage/packages/text/template/parse/Tree.nextNonSpace.md"
+  },
+  "Tree.peekNonSpace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/TreeNonSpace.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.parseTreePeekNonSpace",
+    "claim": "Calls nextNonSpace and backs up by one after success so the first non-space token remains buffered. Skipped spaces stay consumed. A delegated panic propagates without backing up.",
+    "limits": "Reuses the source-shaped next projection. Models finite traces with enough fuel to reach the returned non-space token or panic. Native fixtures exercise a real lexer against independent nextItem traces, comparing lexer pointer and exact native state, returned token, all slots and unaffected fields. Full lexer semantics, nonterminating traces, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,160 profiles per declaration: 160 fixed nil, count, space-token and real-lexer fixtures plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.parseTreePeekNonSpace_success",
+      "GoLean.Text.Template.Parse.parseTreePeekNonSpace_failed"
+    ],
+    "check": "difftest/text/template/parse/tree-nonspace/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/tree-nonspace/testdata/tree_nonspace_test.go",
+      "difftest/text/template/parse/tree-nonspace/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/tree-nonspace/review/main.go",
+    "review": "coverage/packages/text/template/parse/Tree.peekNonSpace.md"
+  },
+  "Tree.next": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/TreeLookahead.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.parseTreeNext",
+    "claim": "With positive peekCount, decrements it before reading the buffered slot. Otherwise fetches into slot zero and indexes using the unchanged count. Preserves prior state changes when an invalid slot or missing lexer causes a panic. A nil tree panics.",
+    "limits": "Projects lexer state opaquely and delegates nextItem. Native fixtures exercise a real lexer against one independent nextItem step, compare lexer pointer and exact native state, and check full token values and unaffected fields. Full lexer semantics, malformed lexer internals, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,160 profiles per declaration: 160 fixed nil, count, token index and real-lexer fixtures plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.parseTreeNext_buffered",
+      "GoLean.Text.Template.Parse.parseTreeNext_fetched",
+      "GoLean.Text.Template.Parse.parseTreeNext_nilLexer",
+      "GoLean.Text.Template.Parse.parseTreeNext_nil"
+    ],
+    "check": "difftest/text/template/parse/tree-lookahead/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/tree-lookahead/testdata/tree_lookahead_test.go",
+      "difftest/text/template/parse/tree-lookahead/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/tree-lookahead/review/main.go",
+    "review": "coverage/packages/text/template/parse/Tree.next.md"
+  },
+  "Tree.peek": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/TreeLookahead.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.parseTreePeek",
+    "claim": "With positive peekCount, reads the corresponding buffered slot without changing the state. Otherwise sets peekCount to one before fetching into slot zero and returns the fetched token. Preserves the count change if no lexer is present. A nil tree panics.",
+    "limits": "Projects lexer state opaquely and delegates nextItem. Native fixtures exercise a real lexer against one independent nextItem step, compare lexer pointer and exact native state, and check full token values and unaffected fields. Full lexer semantics, malformed lexer internals, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,160 profiles per declaration: 160 fixed nil, count, token index and real-lexer fixtures plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.parseTreePeek_buffered",
+      "GoLean.Text.Template.Parse.parseTreePeek_fetched",
+      "GoLean.Text.Template.Parse.parseTreePeek_nilLexer",
+      "GoLean.Text.Template.Parse.parseTreePeek_nil"
+    ],
+    "check": "difftest/text/template/parse/tree-lookahead/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/tree-lookahead/testdata/tree_lookahead_test.go",
+      "difftest/text/template/parse/tree-lookahead/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/tree-lookahead/review/main.go",
+    "review": "coverage/packages/text/template/parse/Tree.peek.md"
+  },
+  "Tree.backup2": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/TreeBackupTokens.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.parseTreeBackup2",
+    "claim": "Writes the supplied token into slot one, preserves slots zero and two, and sets peekCount to 2 regardless of its prior value. Other fields are unchanged. A nil receiver panics.",
+    "limits": "Models token values and unrelated parser state as opaque fields. Native fixtures compare every token field and all other state, and replay the pending tokens through next. Lexing after replay, allocation, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,064 profiles per declaration: 64 fixed nil, previous count, token field and integer boundary cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.parseTreeBackup2_spec"
+    ],
+    "check": "difftest/text/template/parse/tree-backup-tokens/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/tree-backup-tokens/testdata/tree_backup_tokens_test.go",
+      "difftest/text/template/parse/tree-backup-tokens/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/tree-backup-tokens/review/main.go",
+    "review": "coverage/packages/text/template/parse/Tree.backup2.md"
+  },
+  "Tree.backup3": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/TreeBackupTokens.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.parseTreeBackup3",
+    "claim": "Writes the second supplied token into slot one and the first supplied token into slot two, preserves slot zero, and sets peekCount to 3 regardless of its prior value. Other fields are unchanged. A nil receiver panics.",
+    "limits": "Models token values and unrelated parser state as opaque fields. Native fixtures compare every token field and all other state, and replay the pending tokens through next. Lexing after replay, allocation, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,064 profiles per declaration: 64 fixed nil, previous count, token field and integer boundary cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.parseTreeBackup3_spec"
+    ],
+    "check": "difftest/text/template/parse/tree-backup-tokens/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/tree-backup-tokens/testdata/tree_backup_tokens_test.go",
+      "difftest/text/template/parse/tree-backup-tokens/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/tree-backup-tokens/review/main.go",
+    "review": "coverage/packages/text/template/parse/Tree.backup3.md"
+  },
+  "Tree.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/TreeCopyBackup.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.parseTreeCopy",
+    "claim": "Returns nil for a nil receiver. Otherwise returns a fresh tree with the same Name, ParseName, private text and delimiters and the delegated root copy. Other fields, including Mode and parser scratch, are zero. A root-copy panic propagates.",
+    "limits": "Projects tree and root identities to tags. The model delegates ListNode.CopyList, including a nil root. The fixture checks actual root and child copies and retained original tree identity in the root. Recursive copy semantics, allocation failure, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,064 profiles per declaration: 64 fixed nil, root copy, lookahead and integer boundary cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.parseTreeCopy_nil",
+      "GoLean.Text.Template.Parse.parseTreeCopy_fields"
+    ],
+    "check": "difftest/text/template/parse/tree-copy-backup/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/tree-copy-backup/testdata/tree_copy_backup_test.go",
+      "difftest/text/template/parse/tree-copy-backup/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/tree-copy-backup/review/main.go",
+    "review": "coverage/packages/text/template/parse/Tree.Copy.md"
+  },
+  "Tree.backup": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/TreeCopyBackup.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.parseTreeBackup",
+    "claim": "Increments peekCount by one with native signed integer wrap and leaves every other field unchanged. A nil receiver panics.",
+    "limits": "Models the native int at its word width. Other fields are an opaque unchanged value. Native fixtures compare the unchanged field values, token slots and tree/root identities and check ordinary lookahead counts plus native word boundaries. Subsequent token consumption and concurrency are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,064 profiles per declaration: 64 fixed nil, root copy, lookahead and integer boundary cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.parseTreeBackup_spec"
+    ],
+    "check": "difftest/text/template/parse/tree-copy-backup/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/tree-copy-backup/testdata/tree_copy_backup_test.go",
+      "difftest/text/template/parse/tree-copy-backup/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/tree-copy-backup/review/main.go",
+    "review": "coverage/packages/text/template/parse/Tree.backup.md"
+  },
+  "TemplateNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/TemplateNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.templateNodeCopy",
+    "claim": "Constructs a fresh canonical TemplateNode preserving the tree pointer (including nil), name, position and line and using the delegated pipeline copy or nil. A nil receiver or pipeline copy failure panics.",
+    "limits": "Projects node, tree and pipeline identities to tags. Native checks exercise actual PipeNode.CopyPipe and verify copied pipe and child identities. Nested copy semantics, allocation failure, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,120 profiles per declaration: 120 fixed nil, delimiter, quoted name and delegated failure cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.templateNodeCopy_spec"
+    ],
+    "check": "difftest/text/template/parse/template-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/template-node/testdata/template_node_test.go",
+      "difftest/text/template/parse/template-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/template-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/TemplateNode.Copy.md"
+  },
+  "TemplateNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/TemplateNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.templateNodeString",
+    "claim": "Renders the template action with a fresh empty builder, returning exact delimiter, keyword, quoted name and optional delegated pipeline bytes on success and propagating any write panic.",
+    "limits": "Models raw bytes and ordinary strings.Builder writes, with strconv.Quote and optional pipeline rendering delegated. Recursive pipeline semantics, allocation failure, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,120 profiles per declaration: 120 fixed nil, delimiter, quoted name and delegated failure cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.templateNodeString_spec"
+    ],
+    "check": "difftest/text/template/parse/template-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/template-node/testdata/template_node_test.go",
+      "difftest/text/template/parse/template-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/template-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/TemplateNode.String.md"
+  },
+  "TemplateNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/TemplateNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.templateNodeTree",
+    "claim": "Returns the exact tree pointer including nil. A nil template receiver panics.",
+    "limits": "Projects tree pointer identity to a tag. Concrete addresses, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,120 profiles per declaration: 120 fixed nil, delimiter, quoted name and delegated failure cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.templateNodeTree_spec"
+    ],
+    "check": "difftest/text/template/parse/template-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/template-node/testdata/template_node_test.go",
+      "difftest/text/template/parse/template-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/template-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/TemplateNode.tree.md"
+  },
+  "TemplateNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/TemplateNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.templateNodeWriteTo",
+    "claim": "Appends the tree’s left delimiter, template keyword and quoted name, a space and pipeline bytes if a pipeline exists, and the right delimiter. A failed delegated write retains its partial result and omits the right delimiter. A nil receiver, tree or builder panics before any writes.",
+    "limits": "Models ordinary strings.Builder writes and delegates Go quoting and pipeline rendering. Recursive pipeline semantics, copied builders, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,120 profiles per declaration: 120 fixed nil, delimiter, quoted name and delegated failure cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.templateNodeWriteTo_missing",
+      "GoLean.Text.Template.Parse.templateNodeWriteTo_noPipe",
+      "GoLean.Text.Template.Parse.templateNodeWriteTo_pipe"
+    ],
+    "check": "difftest/text/template/parse/template-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/template-node/testdata/template_node_test.go",
+      "difftest/text/template/parse/template-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/template-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/TemplateNode.writeTo.md"
+  },
+  "IsEmptyTree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/IsEmptyTree.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.isEmptyTree",
+    "claim": "Returns true for a nil interface, a comment, a text node whose bytes.TrimSpace result is empty, or a list consisting entirely of empty children. Returns false for actions, if, range, template and with nodes, with no child inspection. A list stops at its first nonempty child or panic. A typed-nil text or list and an unsupported dynamic type panic.",
+    "limits": "Models finite acyclic node trees and projects ignored fields and typed nils in constant-result branches. Reuses bytes.TrimSpace for raw text and projects unsupported node String behavior to panic occurrence. Unknown-type diagnostic bytes and stack exhaustion are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,039 profiles: 39 fixed type cases, short-circuit lists and ordinarily parsed inputs, plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.isEmptyTree_list",
+      "GoLean.Text.Template.Parse.isEmptyTree_text",
+      "GoLean.Text.Template.Parse.isEmptyTree_terminal"
+    ],
+    "check": "difftest/text/template/parse/is-empty-tree/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/is-empty-tree/testdata/is_empty_tree_test.go",
+      "difftest/text/template/parse/is-empty-tree/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/is-empty-tree/review/main.go",
+    "review": "coverage/packages/text/template/parse/IsEmptyTree.md"
+  },
+  "New": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/NewTree.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.parseNew",
+    "claim": "Returns a fresh tree with the exact supplied name and variadic function-map slice header, preserving nilness, length, capacity, and map and positive-capacity backing identity. All other fields have their zero values.",
+    "limits": "Projects concrete tree, backing-array and map identities to tags. Function map contents are opaque. The native check compares live map and backing identities, including repeated distinct empty maps, and checks all other fields against the zero Tree. Parsing semantics, zero-capacity backing identity, allocation failures and concurrency are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,036 profiles: 36 fixed nil, empty and shared function map cases and raw name bytes, plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.parseNew_fields",
+      "GoLean.Text.Template.Parse.parseNew_fresh"
+    ],
+    "check": "difftest/text/template/parse/new-tree/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/new-tree/testdata/new_tree_test.go",
+      "difftest/text/template/parse/new-tree/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/new-tree/review/main.go",
+    "review": "coverage/packages/text/template/parse/New.md"
+  },
+  "NumberNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/NumberCopy.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.numberNodeCopy",
+    "claim": "A nil number receiver panics. Otherwise returns a fresh NumberNode preserving every source field, including a noncanonical tag, tree pointer, exact spelling, all flags and the bit patterns of floating-point and complex values.",
+    "limits": "Projects node and tree identity to tags. The native check compares live pointers, checks exact IEEE bits and changes copied fields to test independence. Numeric parsing, string backing identity, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,384 profiles per declaration: 384 fixed nil/tree, flag, numeric bit pattern and metadata cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.numberNodeCopy_spec",
+      "GoLean.Text.Template.Parse.numberNodeCopy_fresh"
+    ],
+    "check": "difftest/text/template/parse/number-copy/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/number-copy/testdata/number_copy_test.go",
+      "difftest/text/template/parse/number-copy/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/number-copy/review/main.go",
+    "review": "coverage/packages/text/template/parse/NumberNode.Copy.md"
+  },
+  "NumberNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/NumberCopy.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.numberNodeTree",
+    "claim": "Returns the exact tree pointer including nil. A nil number receiver panics.",
+    "limits": "Projects tree pointer identity to a tag. Concrete addresses, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,384 profiles per declaration: 384 fixed nil/tree, flag, numeric bit pattern and metadata cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.numberNodeTree_spec"
+    ],
+    "check": "difftest/text/template/parse/number-copy/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/number-copy/testdata/number_copy_test.go",
+      "difftest/text/template/parse/number-copy/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/number-copy/review/main.go",
+    "review": "coverage/packages/text/template/parse/NumberNode.tree.md"
+  },
+  "NumberNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/NumberRender.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.numberNodeString",
+    "claim": "Returns the original NumberNode.Text byte for byte regardless of parsed numeric values or flags. A nil number receiver panics.",
+    "limits": "Projects the receiver to raw text. Parsing and numeric conversion, storage identities, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,024 profiles per declaration: 24 fixed nil, numeric spelling and raw-byte cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.numberNodeString_spec"
+    ],
+    "check": "difftest/text/template/parse/number-render/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/number-render/testdata/number_render_test.go",
+      "difftest/text/template/parse/number-render/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/number-render/review/main.go",
+    "review": "coverage/packages/text/template/parse/NumberNode.String.md"
+  },
+  "NumberNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/NumberRender.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.numberNodeWriteTo",
+    "claim": "Appends the original NumberNode.Text byte for byte to existing builder contents. A nil receiver or builder panics before any writes, even for an empty spelling.",
+    "limits": "Models ordinary strings.Builder writes over raw bytes. Parsing, copied builders, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,024 profiles per declaration: 24 fixed nil, numeric spelling and raw-byte cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.numberNodeWriteTo_spec"
+    ],
+    "check": "difftest/text/template/parse/number-render/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/number-render/testdata/number_render_test.go",
+      "difftest/text/template/parse/number-render/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/number-render/review/main.go",
+    "review": "coverage/packages/text/template/parse/NumberNode.writeTo.md"
+  },
+  "Pos.Position": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/NodeType.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.posPosition",
+    "claim": "Returns the exact signed position receiver without validation or adjustment.",
+    "limits": "The Lean identity holds for all mathematical integers. The check samples the native Go int domain and calls the value receiver directly.",
+    "configurations": "Pinned native Go and compiled Lean on 260 fixed values and 51,000 random values using PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.posPosition_spec"
+    ],
+    "check": "difftest/text/template/parse/node-type/check.go",
+    "control": "difftest/text/template/parse/node-type/review/main.go",
+    "review": "coverage/packages/text/template/parse/Pos.Position.md"
+  },
+  "NewIdentifier": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/IdentifierNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.newIdentifier",
+    "claim": "Initializes NodeIdentifier, zero position, nil tree and the exact identifier bytes.",
+    "limits": "The caller supplies a fresh abstract identity; the Go fixture also checks that two live allocations for the same input are distinct. Allocation internals are outside scope.",
+    "configurations": "Pinned native Go in-package test and compiled Lean on 51,108 profiles including empty and invalid UTF-8 strings. PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.newIdentifier_spec"
+    ],
+    "check": "difftest/text/template/parse/identifier-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/identifier-node/testdata/identifier_node_test.go",
+      "difftest/text/template/parse/identifier-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/identifier-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/NewIdentifier.md"
+  },
+  "NodeType.Type": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/NodeType.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.nodeTypeType",
+    "claim": "Returns the exact signed receiver value, including values outside the named NodeType constants.",
+    "limits": "The Lean identity holds for all mathematical integers. The check samples the native Go int domain and calls the value receiver directly.",
+    "configurations": "Pinned native Go and compiled Lean on 260 fixed values and 51,000 random values using PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.nodeTypeType_spec"
+    ],
+    "check": "difftest/text/template/parse/node-type/check.go",
+    "control": "difftest/text/template/parse/node-type/review/main.go",
+    "review": "coverage/packages/text/template/parse/NodeType.Type.md"
+  },
+  "isAlphaNumeric": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/RuneClassification.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.isAlphaNumeric",
+    "claim": "Accepts underscore, Unicode letters and Unicode decimal digits, and rejects other signed rune values.",
+    "limits": "Lean composes the pinned Unicode classification models and proves the predicate and rejection outside the Unicode range. Go and Lean classification are compared on the sampled domain, including complete Latin-1, surrogate and non-BMP boundaries, decimal digits and other Unicode number categories. The lexer state is outside the claim.",
+    "configurations": "Pinned native Go exact unexported function through a same-package test overlay. 282 fixed runes and 60,000 randomized inputs split between the Unicode code point range and the full signed rune range using PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.isAlphaNumeric_spec",
+      "GoLean.Text.Template.Parse.isAlphaNumeric_outside"
+    ],
+    "check": "difftest/text/template/parse/rune-classification/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/rune-classification/testdata/classification_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/RuneClassification/main.go",
+    "review": "coverage/packages/text/template/parse/isAlphaNumeric.md"
+  },
+  "isSpace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/RuneClassification.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.isSpace",
+    "claim": "Accepts exactly ASCII space, horizontal tab, carriage return and line feed.",
+    "limits": "Lean proves exact four-rune membership for all integers. The native comparison samples signed rune inputs and exhausts Latin-1, including vertical tab, form feed, and nonbreaking space. Other Unicode whitespace is rejected and lexer state is outside the claim.",
+    "configurations": "Pinned native Go exact unexported function through a same-package test overlay. 282 fixed runes and 60,000 randomized inputs split between the Unicode code point range and the full signed rune range using PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.isSpace_spec"
+    ],
+    "check": "difftest/text/template/parse/rune-classification/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/rune-classification/testdata/classification_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/RuneClassification/main.go",
+    "review": "coverage/packages/text/template/parse/isSpace.md"
+  },
+  "BoolNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/BoolNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.boolNodeCopy",
+    "claim": "Panics for a nil receiver. Otherwise returns a fresh BoolNode with the canonical NodeBool tag and the original position, bool and exact tree pointer, including a nil tree.",
+    "limits": "Lean projects node and tree identity, including a fresh-node marker. The native fixture checks concrete identity and dynamic result type directly, and includes noncanonical input tags. Allocation details and panic payload are outside scope.",
+    "configurations": "Pinned Go 1.27.0 on Darwin arm64. Exact native methods called in a package overlay. Shared comparison covers 360 fixed profiles and 60,000 randomized profiles with PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.boolNodeCopy_spec"
+    ],
+    "check": "difftest/text/template/parse/bool-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/bool-node/testdata/bool_node_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/BoolNode/main.go",
+    "review": "coverage/packages/text/template/parse/BoolNode.Copy.md"
+  },
+  "BoolNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/BoolNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.boolNodeString",
+    "claim": "Panics for a nil receiver. Otherwise returns exactly true or false as lowercase ASCII according to the stored bool.",
+    "limits": "Models returned text and panic occurrence. Other receiver fields do not affect the result. Panic payload is outside scope.",
+    "configurations": "Pinned Go 1.27.0 on Darwin arm64. Exact native methods called in a package overlay. Shared comparison covers 360 fixed profiles and 60,000 randomized profiles with PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.boolNodeString_spec"
+    ],
+    "check": "difftest/text/template/parse/bool-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/bool-node/testdata/bool_node_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/BoolNode/main.go",
+    "review": "coverage/packages/text/template/parse/BoolNode.String.md"
+  },
+  "BoolNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/BoolNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.boolNodeTree",
+    "claim": "Panics for a nil receiver. Otherwise returns the stored tree pointer, including nil.",
+    "limits": "Models tree identity by tokens. Native fixtures distinguish equal-named trees through pointer equality. Tree contents and panic payload are outside scope.",
+    "configurations": "Pinned Go 1.27.0 on Darwin arm64. Exact native methods called in a package overlay. Shared comparison covers 360 fixed profiles and 60,000 randomized profiles with PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.boolNodeTree_spec"
+    ],
+    "check": "difftest/text/template/parse/bool-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/bool-node/testdata/bool_node_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/BoolNode/main.go",
+    "review": "coverage/packages/text/template/parse/BoolNode.tree.md"
+  },
+  "BoolNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/BoolNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.boolNodeWriteTo",
+    "claim": "For a nonnil receiver and builder, appends the stored bool as true or false in lowercase ASCII, preserving the existing bytes. Panics for a nil receiver or nil builder.",
+    "limits": "Models final bytes and panic occurrence. Inputs are ordinary valid builders with arbitrary byte prefixes. Copied nonzero builders, allocation and panic payload are outside scope.",
+    "configurations": "Pinned Go 1.27.0 on Darwin arm64. Exact native methods called in a package overlay. Shared comparison covers 360 fixed profiles and 60,000 randomized profiles with PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.boolNodeWriteTo_spec"
+    ],
+    "check": "difftest/text/template/parse/bool-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/bool-node/testdata/bool_node_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/BoolNode/main.go",
+    "review": "coverage/packages/text/template/parse/BoolNode.writeTo.md"
+  },
+  "DotNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/LiteralNodes.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.dotNodeCopy",
+    "claim": "Panics for a nil receiver. Otherwise returns a fresh DotNode with the canonical NodeDot tag and original position and tree pointer, including a nil tree.",
+    "limits": "Lean projects node and tree identity, including a fresh-node marker. The native fixture checks concrete identity and dynamic result type directly, and includes noncanonical input tags. Allocation details and panic payload are outside scope.",
+    "configurations": "Pinned Go 1.27.0 Darwin arm64. Exact native methods called in a package overlay. Shared comparison covers 240 fixed profiles and 60,000 randomized profiles per method, with PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.dotNodeCopy_spec"
+    ],
+    "check": "difftest/text/template/parse/literal-nodes/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/literal-nodes/testdata/literal_nodes_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/LiteralNodes/main.go",
+    "review": "coverage/packages/text/template/parse/DotNode.Copy.md"
+  },
+  "DotNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/LiteralNodes.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.dotNodeString",
+    "claim": "Returns the literal \".\" for both nil and nonnil receivers, regardless of the embedded tag and other fields.",
+    "limits": "Models exact returned string bytes. Includes native typed nil method calls.",
+    "configurations": "Pinned Go 1.27.0 Darwin arm64. Exact native methods called in a package overlay. Shared comparison covers 240 fixed profiles and 60,000 randomized profiles per method, with PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.dotNodeString_spec"
+    ],
+    "check": "difftest/text/template/parse/literal-nodes/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/literal-nodes/testdata/literal_nodes_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/LiteralNodes/main.go",
+    "review": "coverage/packages/text/template/parse/DotNode.String.md"
+  },
+  "DotNode.Type": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/LiteralNodes.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.dotNodeType",
+    "claim": "Returns NodeDot for both nil and nonnil receivers, regardless of the embedded tag and other fields.",
+    "limits": "Models the pinned numeric tag. Includes nil receivers and signed embedded tags of the full native width.",
+    "configurations": "Pinned Go 1.27.0 Darwin arm64. Exact native methods called in a package overlay. Shared comparison covers 240 fixed profiles and 60,000 randomized profiles per method, with PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.dotNodeType_spec"
+    ],
+    "check": "difftest/text/template/parse/literal-nodes/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/literal-nodes/testdata/literal_nodes_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/LiteralNodes/main.go",
+    "review": "coverage/packages/text/template/parse/DotNode.Type.md"
+  },
+  "DotNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/LiteralNodes.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.dotNodeTree",
+    "claim": "Panics for a nil receiver. Otherwise returns the stored tree pointer, including nil.",
+    "limits": "Models tree identity by tokens. Native fixtures distinguish equal-named trees through pointer equality. Tree contents and panic payload are outside scope.",
+    "configurations": "Pinned Go 1.27.0 Darwin arm64. Exact native methods called in a package overlay. Shared comparison covers 240 fixed profiles and 60,000 randomized profiles per method, with PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.dotNodeTree_spec"
+    ],
+    "check": "difftest/text/template/parse/literal-nodes/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/literal-nodes/testdata/literal_nodes_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/LiteralNodes/main.go",
+    "review": "coverage/packages/text/template/parse/DotNode.tree.md"
+  },
+  "DotNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/LiteralNodes.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.dotNodeWriteTo",
+    "claim": "For a nonnil builder, appends \".\" while preserving existing bytes, even for a nil receiver. Panics for a nil builder.",
+    "limits": "Models final bytes and panic occurrence. Inputs are ordinary valid builders with arbitrary byte prefixes. Copied nonzero builders, allocation and panic payload are outside scope.",
+    "configurations": "Pinned Go 1.27.0 Darwin arm64. Exact native methods called in a package overlay. Shared comparison covers 240 fixed profiles and 60,000 randomized profiles per method, with PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.dotNodeWriteTo_spec"
+    ],
+    "check": "difftest/text/template/parse/literal-nodes/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/literal-nodes/testdata/literal_nodes_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/LiteralNodes/main.go",
+    "review": "coverage/packages/text/template/parse/DotNode.writeTo.md"
+  },
+  "NilNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/LiteralNodes.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.nilNodeCopy",
+    "claim": "Panics for a nil receiver. Otherwise returns a fresh NilNode with the canonical NodeNil tag and original position and tree pointer, including a nil tree.",
+    "limits": "Lean projects node and tree identity, including a fresh-node marker. The native fixture checks concrete identity and dynamic result type directly, and includes noncanonical input tags. Allocation details and panic payload are outside scope.",
+    "configurations": "Pinned Go 1.27.0 Darwin arm64. Exact native methods called in a package overlay. Shared comparison covers 240 fixed profiles and 60,000 randomized profiles per method, with PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.nilNodeCopy_spec"
+    ],
+    "check": "difftest/text/template/parse/literal-nodes/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/literal-nodes/testdata/literal_nodes_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/LiteralNodes/main.go",
+    "review": "coverage/packages/text/template/parse/NilNode.Copy.md"
+  },
+  "NilNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/LiteralNodes.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.nilNodeString",
+    "claim": "Returns the literal \"nil\" for both nil and nonnil receivers, regardless of the embedded tag and other fields.",
+    "limits": "Models exact returned string bytes. Includes native typed nil method calls.",
+    "configurations": "Pinned Go 1.27.0 Darwin arm64. Exact native methods called in a package overlay. Shared comparison covers 240 fixed profiles and 60,000 randomized profiles per method, with PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.nilNodeString_spec"
+    ],
+    "check": "difftest/text/template/parse/literal-nodes/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/literal-nodes/testdata/literal_nodes_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/LiteralNodes/main.go",
+    "review": "coverage/packages/text/template/parse/NilNode.String.md"
+  },
+  "NilNode.Type": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/LiteralNodes.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.nilNodeType",
+    "claim": "Returns NodeNil for both nil and nonnil receivers, regardless of the embedded tag and other fields.",
+    "limits": "Models the pinned numeric tag. Includes nil receivers and signed embedded tags of the full native width.",
+    "configurations": "Pinned Go 1.27.0 Darwin arm64. Exact native methods called in a package overlay. Shared comparison covers 240 fixed profiles and 60,000 randomized profiles per method, with PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.nilNodeType_spec"
+    ],
+    "check": "difftest/text/template/parse/literal-nodes/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/literal-nodes/testdata/literal_nodes_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/LiteralNodes/main.go",
+    "review": "coverage/packages/text/template/parse/NilNode.Type.md"
+  },
+  "NilNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/LiteralNodes.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.nilNodeTree",
+    "claim": "Panics for a nil receiver. Otherwise returns the stored tree pointer, including nil.",
+    "limits": "Models tree identity by tokens. Native fixtures distinguish equal-named trees through pointer equality. Tree contents and panic payload are outside scope.",
+    "configurations": "Pinned Go 1.27.0 Darwin arm64. Exact native methods called in a package overlay. Shared comparison covers 240 fixed profiles and 60,000 randomized profiles per method, with PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.nilNodeTree_spec"
+    ],
+    "check": "difftest/text/template/parse/literal-nodes/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/literal-nodes/testdata/literal_nodes_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/LiteralNodes/main.go",
+    "review": "coverage/packages/text/template/parse/NilNode.tree.md"
+  },
+  "NilNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/LiteralNodes.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.nilNodeWriteTo",
+    "claim": "For a nonnil builder, appends \"nil\" while preserving existing bytes, even for a nil receiver. Panics for a nil builder.",
+    "limits": "Models final bytes and panic occurrence. Inputs are ordinary valid builders with arbitrary byte prefixes. Copied nonzero builders, allocation and panic payload are outside scope.",
+    "configurations": "Pinned Go 1.27.0 Darwin arm64. Exact native methods called in a package overlay. Shared comparison covers 240 fixed profiles and 60,000 randomized profiles per method, with PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.nilNodeWriteTo_spec"
+    ],
+    "check": "difftest/text/template/parse/literal-nodes/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/literal-nodes/testdata/literal_nodes_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/LiteralNodes/main.go",
+    "review": "coverage/packages/text/template/parse/NilNode.writeTo.md"
+  },
+  "BreakNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ControlNodes.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.breakNodeCopy",
+    "claim": "Panics for a nil receiver. Otherwise returns a fresh BreakNode with canonical tag 21 and the original position, line and tree identity, including a nil tree.",
+    "limits": "Models exact delimiter and builder bytes, projected tree and copy identity, native int metadata, and panic occurrence. The fixture checks actual pointer equality and distinct copy allocation. It uses ordinary builders and excludes allocation behavior, concrete addresses, copied nonzero builders, concurrent mutation, and panic payload.",
+    "configurations": "Exact in-package overlay on Go 1.27.0 darwin/arm64. The shared comparison uses 60,240 profiles per node, including 240 fixed combinations covering nil receivers and trees, builder presence, delimiter bytes, canonical and noncanonical tags, and signed integer boundaries. PCG seeds (17,0), (103,0), and (2027,0) each supply 20,000 profiles.",
+    "theorems": [
+      "GoLean.Text.Template.Parse.breakNodeCopy_spec"
+    ],
+    "check": "difftest/text/template/parse/control-nodes/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/control-nodes/testdata/control_nodes_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/ControlNodes/main.go",
+    "review": "coverage/packages/text/template/parse/BreakNode.Copy.md"
+  },
+  "BreakNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ControlNodes.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.breakNodeString",
+    "claim": "Returns the stored tree’s left delimiter, break, and right delimiter in that byte order. A nil receiver or nil tree panics.",
+    "limits": "Models exact delimiter and builder bytes, projected tree and copy identity, native int metadata, and panic occurrence. The fixture checks actual pointer equality and distinct copy allocation. It uses ordinary builders and excludes allocation behavior, concrete addresses, copied nonzero builders, concurrent mutation, and panic payload.",
+    "configurations": "Exact in-package overlay on Go 1.27.0 darwin/arm64. The shared comparison uses 60,240 profiles per node, including 240 fixed combinations covering nil receivers and trees, builder presence, delimiter bytes, canonical and noncanonical tags, and signed integer boundaries. PCG seeds (17,0), (103,0), and (2027,0) each supply 20,000 profiles.",
+    "theorems": [
+      "GoLean.Text.Template.Parse.breakNodeString_spec"
+    ],
+    "check": "difftest/text/template/parse/control-nodes/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/control-nodes/testdata/control_nodes_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/ControlNodes/main.go",
+    "review": "coverage/packages/text/template/parse/BreakNode.String.md"
+  },
+  "BreakNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ControlNodes.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.breakNodeTree",
+    "claim": "Returns the exact stored tree pointer, including nil, or panics on a nil receiver.",
+    "limits": "Models exact delimiter and builder bytes, projected tree and copy identity, native int metadata, and panic occurrence. The fixture checks actual pointer equality and distinct copy allocation. It uses ordinary builders and excludes allocation behavior, concrete addresses, copied nonzero builders, concurrent mutation, and panic payload.",
+    "configurations": "Exact in-package overlay on Go 1.27.0 darwin/arm64. The shared comparison uses 60,240 profiles per node, including 240 fixed combinations covering nil receivers and trees, builder presence, delimiter bytes, canonical and noncanonical tags, and signed integer boundaries. PCG seeds (17,0), (103,0), and (2027,0) each supply 20,000 profiles.",
+    "theorems": [
+      "GoLean.Text.Template.Parse.breakNodeTree_spec"
+    ],
+    "check": "difftest/text/template/parse/control-nodes/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/control-nodes/testdata/control_nodes_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/ControlNodes/main.go",
+    "review": "coverage/packages/text/template/parse/BreakNode.tree.md"
+  },
+  "BreakNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ControlNodes.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.breakNodeWriteTo",
+    "claim": "Appends the stored tree’s left delimiter, break, and right delimiter to the existing builder contents. A nil receiver, nil tree, or nil builder panics.",
+    "limits": "Models exact delimiter and builder bytes, projected tree and copy identity, native int metadata, and panic occurrence. The fixture checks actual pointer equality and distinct copy allocation. It uses ordinary builders and excludes allocation behavior, concrete addresses, copied nonzero builders, concurrent mutation, and panic payload.",
+    "configurations": "Exact in-package overlay on Go 1.27.0 darwin/arm64. The shared comparison uses 60,240 profiles per node, including 240 fixed combinations covering nil receivers and trees, builder presence, delimiter bytes, canonical and noncanonical tags, and signed integer boundaries. PCG seeds (17,0), (103,0), and (2027,0) each supply 20,000 profiles.",
+    "theorems": [
+      "GoLean.Text.Template.Parse.breakNodeWriteTo_spec"
+    ],
+    "check": "difftest/text/template/parse/control-nodes/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/control-nodes/testdata/control_nodes_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/ControlNodes/main.go",
+    "review": "coverage/packages/text/template/parse/BreakNode.writeTo.md"
+  },
+  "ContinueNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ControlNodes.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.continueNodeCopy",
+    "claim": "Panics for a nil receiver. Otherwise returns a fresh ContinueNode with canonical tag 22 and the original position, line and tree identity, including a nil tree.",
+    "limits": "Models exact delimiter and builder bytes, projected tree and copy identity, native int metadata, and panic occurrence. The fixture checks actual pointer equality and distinct copy allocation. It uses ordinary builders and excludes allocation behavior, concrete addresses, copied nonzero builders, concurrent mutation, and panic payload.",
+    "configurations": "Exact in-package overlay on Go 1.27.0 darwin/arm64. The shared comparison uses 60,240 profiles per node, including 240 fixed combinations covering nil receivers and trees, builder presence, delimiter bytes, canonical and noncanonical tags, and signed integer boundaries. PCG seeds (17,0), (103,0), and (2027,0) each supply 20,000 profiles.",
+    "theorems": [
+      "GoLean.Text.Template.Parse.continueNodeCopy_spec"
+    ],
+    "check": "difftest/text/template/parse/control-nodes/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/control-nodes/testdata/control_nodes_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/ControlNodes/main.go",
+    "review": "coverage/packages/text/template/parse/ContinueNode.Copy.md"
+  },
+  "ContinueNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ControlNodes.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.continueNodeString",
+    "claim": "Returns the stored tree’s left delimiter, continue, and right delimiter in that byte order. A nil receiver or nil tree panics.",
+    "limits": "Models exact delimiter and builder bytes, projected tree and copy identity, native int metadata, and panic occurrence. The fixture checks actual pointer equality and distinct copy allocation. It uses ordinary builders and excludes allocation behavior, concrete addresses, copied nonzero builders, concurrent mutation, and panic payload.",
+    "configurations": "Exact in-package overlay on Go 1.27.0 darwin/arm64. The shared comparison uses 60,240 profiles per node, including 240 fixed combinations covering nil receivers and trees, builder presence, delimiter bytes, canonical and noncanonical tags, and signed integer boundaries. PCG seeds (17,0), (103,0), and (2027,0) each supply 20,000 profiles.",
+    "theorems": [
+      "GoLean.Text.Template.Parse.continueNodeString_spec"
+    ],
+    "check": "difftest/text/template/parse/control-nodes/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/control-nodes/testdata/control_nodes_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/ControlNodes/main.go",
+    "review": "coverage/packages/text/template/parse/ContinueNode.String.md"
+  },
+  "ContinueNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ControlNodes.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.continueNodeTree",
+    "claim": "Returns the exact stored tree pointer, including nil, or panics on a nil receiver.",
+    "limits": "Models exact delimiter and builder bytes, projected tree and copy identity, native int metadata, and panic occurrence. The fixture checks actual pointer equality and distinct copy allocation. It uses ordinary builders and excludes allocation behavior, concrete addresses, copied nonzero builders, concurrent mutation, and panic payload.",
+    "configurations": "Exact in-package overlay on Go 1.27.0 darwin/arm64. The shared comparison uses 60,240 profiles per node, including 240 fixed combinations covering nil receivers and trees, builder presence, delimiter bytes, canonical and noncanonical tags, and signed integer boundaries. PCG seeds (17,0), (103,0), and (2027,0) each supply 20,000 profiles.",
+    "theorems": [
+      "GoLean.Text.Template.Parse.continueNodeTree_spec"
+    ],
+    "check": "difftest/text/template/parse/control-nodes/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/control-nodes/testdata/control_nodes_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/ControlNodes/main.go",
+    "review": "coverage/packages/text/template/parse/ContinueNode.tree.md"
+  },
+  "ContinueNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ControlNodes.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.continueNodeWriteTo",
+    "claim": "Appends the stored tree’s left delimiter, continue, and right delimiter to the existing builder contents. A nil receiver, nil tree, or nil builder panics.",
+    "limits": "Models exact delimiter and builder bytes, projected tree and copy identity, native int metadata, and panic occurrence. The fixture checks actual pointer equality and distinct copy allocation. It uses ordinary builders and excludes allocation behavior, concrete addresses, copied nonzero builders, concurrent mutation, and panic payload.",
+    "configurations": "Exact in-package overlay on Go 1.27.0 darwin/arm64. The shared comparison uses 60,240 profiles per node, including 240 fixed combinations covering nil receivers and trees, builder presence, delimiter bytes, canonical and noncanonical tags, and signed integer boundaries. PCG seeds (17,0), (103,0), and (2027,0) each supply 20,000 profiles.",
+    "theorems": [
+      "GoLean.Text.Template.Parse.continueNodeWriteTo_spec"
+    ],
+    "check": "difftest/text/template/parse/control-nodes/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/control-nodes/testdata/control_nodes_test.go"
+    ],
+    "control": "coverage/packages/text/template/parse/controls/ControlNodes/main.go",
+    "review": "coverage/packages/text/template/parse/ContinueNode.writeTo.md"
+  },
+  "ChainNode.Add": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ChainAdd.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.chainAdd",
+    "claim": "Checks for a leading dot before accessing the receiver. An empty or undotted input panics with \"no dot in field\", and a lone dot panics with \"empty field\". A dotted input with a nonempty suffix appends its raw suffix as one entry, preserving earlier entries and other node fields. A nil receiver with valid input panics.",
+    "limits": "Projects Field as an ordered list of raw strings and checks its contents after normal return and panic. Native checks also inspect NodeType, Pos and Node; the Lean model covers field contents and the ordered failure branches. Slice backing identity and capacity, allocation failure, concurrency, private tree state and the runtime panic payload are outside scope.",
+    "configurations": "Direct pinned Go calls on darwin/arm64. 51,044 profiles, including 44 boundary cases for nil receiver, empty/nil/ordered existing fields, malformed UTF-8, NUL, and leading dot variants. 17,000 profiles per PCG seed pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.chainAdd_empty",
+      "GoLean.Text.Template.Parse.chainAdd_noDot",
+      "GoLean.Text.Template.Parse.chainAdd_dotOnly",
+      "GoLean.Text.Template.Parse.chainAdd_nil",
+      "GoLean.Text.Template.Parse.chainAdd_append"
+    ],
+    "check": "difftest/text/template/parse/chain-add/check.go",
+    "control": "difftest/text/template/parse/chain-add/review/main.go",
+    "review": "coverage/packages/text/template/parse/ChainNode.Add.md"
+  },
+  "ChainNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ChainCopy.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.chainCopy",
+    "claim": "Returns a fresh ChainNode with canonical NodeChain tag and the same position, tree, and child interface. Returns a nonnil field slice with identical bytes in order, and separate storage for nonempty field lists. A nil receiver panics.",
+    "limits": "Projects node, child and tree identities and observable field backing identity to tags. Go checks pointer identity, exact interface contents, nonnil empty slice, and a field write to the copy. Exact capacities, storage pointers for empty slices, allocation failure, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package pinned Go comparison on darwin/arm64. 51,145 profiles per symbol: 145 fixed nil/metadata/identity/slice cases, plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.chainCopy_nil",
+      "GoLean.Text.Template.Parse.chainCopy_spec",
+      "GoLean.Text.Template.Parse.chainCopy_fresh"
+    ],
+    "check": "difftest/text/template/parse/chain-copy/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/chain-copy/testdata/chain_copy_test.go",
+      "difftest/text/template/parse/chain-copy/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/chain-copy/review/main.go",
+    "review": "coverage/packages/text/template/parse/ChainNode.Copy.md"
+  },
+  "ChainNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ChainCopy.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.chainTree",
+    "claim": "Returns the receiver’s exact tree pointer, including nil. A nil receiver panics.",
+    "limits": "Projects tree pointer identity to a tag. Panic payload, concrete addresses, and concurrency are outside scope.",
+    "configurations": "Same-package pinned Go comparison on darwin/arm64. 51,145 profiles per symbol: 145 fixed nil/metadata/identity/slice cases, plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.chainTree_spec"
+    ],
+    "check": "difftest/text/template/parse/chain-copy/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/chain-copy/testdata/chain_copy_test.go",
+      "difftest/text/template/parse/chain-copy/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/chain-copy/review/main.go",
+    "review": "coverage/packages/text/template/parse/ChainNode.tree.md"
+  },
+  "ChainNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ChainRender.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.chainString",
+    "claim": "Renders with a fresh empty builder, returning exact raw bytes on success and propagating any write panic. A pipeline child is parenthesized and each field is prefixed by a period.",
+    "limits": "Models ordinary strings.Builder writes and the projected child operation. Native cases exercise an ordinary child with simulated output and panic, a real pipeline delegating to that child, a nil interface, and a typed-nil pipeline. Recursion into other AST rendering methods, copied builders, concurrency, allocation failures, and panic payload are outside scope.",
+    "configurations": "Same-package pinned Go overlay on darwin/arm64. 51,064 profiles per declaration: 64 fixed receiver/builder/child/panic combinations and 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.chainString_spec",
+      "GoLean.Text.Template.Parse.chainString_success"
+    ],
+    "check": "difftest/text/template/parse/chain-render/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/chain-render/testdata/chain_render_test.go",
+      "difftest/text/template/parse/chain-render/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/chain-render/review/main.go",
+    "review": "coverage/packages/text/template/parse/ChainNode.String.md"
+  },
+  "ChainNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ChainRender.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.chainWriteTo",
+    "claim": "Appends the delegated child bytes, wrapping pipeline children in parentheses, then appends each field prefixed by a period. A delegate panic preserves earlier writes and skips the closing parenthesis and selectors. Nil receivers panic without writing; a pipeline with a nil builder panics before child rendering.",
+    "limits": "Models ordinary strings.Builder writes and the projected child operation. Native cases exercise an ordinary child with simulated output and panic, a real pipeline delegating to that child, a nil interface, and a typed-nil pipeline. Recursion into other AST rendering methods, copied builders, concurrency, allocation failures, and panic payload are outside scope.",
+    "configurations": "Same-package pinned Go overlay on darwin/arm64. 51,064 profiles per declaration: 64 fixed receiver/builder/child/panic combinations and 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.chainWriteTo_success",
+      "GoLean.Text.Template.Parse.chainWriteTo_delegateFailure",
+      "GoLean.Text.Template.Parse.chainWriteTo_nilReceiver",
+      "GoLean.Text.Template.Parse.chainWriteTo_nilPipeBuilder"
+    ],
+    "check": "difftest/text/template/parse/chain-render/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/chain-render/testdata/chain_render_test.go",
+      "difftest/text/template/parse/chain-render/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/chain-render/review/main.go",
+    "review": "coverage/packages/text/template/parse/ChainNode.writeTo.md"
+  },
+  "ActionNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ActionNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.actionCopy",
+    "claim": "A nil action panics. Otherwise returns a fresh action with canonical tag, original position, line and tree (even nil), and the delegated pipeline copy or nil. A copy delegate panic propagates.",
+    "limits": "Projects node, tree and pipeline identities. The actual PipeNode.CopyPipe is exercised with a command child that records copy invocation and may panic. Recursive pipeline semantics, concrete addresses, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,128 profiles per declaration: 128 fixed nil, delimiter, delegated failure and integer boundary cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.actionCopy_nilReceiver",
+      "GoLean.Text.Template.Parse.actionCopy_spec"
+    ],
+    "check": "difftest/text/template/parse/action-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/action-node/testdata/action_node_test.go",
+      "difftest/text/template/parse/action-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/action-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/ActionNode.Copy.md"
+  },
+  "ActionNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ActionNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.actionString",
+    "claim": "Renders the action with a fresh empty builder, returning exact delimiter and delegated output bytes on success and propagating a write panic.",
+    "limits": "Models wrapper composition and projects pipeline writes. The native check exercises a real pipeline with a recording child writer that may write then panic. Recursive pipeline semantics, allocation identity, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,128 profiles per declaration: 128 fixed nil, delimiter, delegated failure and integer boundary cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.actionString_spec"
+    ],
+    "check": "difftest/text/template/parse/action-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/action-node/testdata/action_node_test.go",
+      "difftest/text/template/parse/action-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/action-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/ActionNode.String.md"
+  },
+  "ActionNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ActionNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.actionTree",
+    "claim": "Returns the exact receiver tree pointer including nil. A nil action panics.",
+    "limits": "Projects tree pointer identity to a tag. Concrete addresses, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,128 profiles per declaration: 128 fixed nil, delimiter, delegated failure and integer boundary cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.actionTree_spec"
+    ],
+    "check": "difftest/text/template/parse/action-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/action-node/testdata/action_node_test.go",
+      "difftest/text/template/parse/action-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/action-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/ActionNode.tree.md"
+  },
+  "ActionNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ActionNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.actionWriteTo",
+    "claim": "Appends the left delimiter, delegates pipeline rendering, and appends the right delimiter only on success. A nil receiver, tree or builder panics before any writes. A nil pipeline panics after the left delimiter. Partial delegated writes survive a panic.",
+    "limits": "Models ordinary strings.Builder writes and an abstract pipeline operation. The native check exercises a real pipeline with a recording child writer that may write then panic. Recursive pipeline semantics, copied builders, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,128 profiles per declaration: 128 fixed nil, delimiter, delegated failure and integer boundary cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.actionWriteTo_nilReceiver",
+      "GoLean.Text.Template.Parse.actionWriteTo_nilTree",
+      "GoLean.Text.Template.Parse.actionWriteTo_nilBuilder",
+      "GoLean.Text.Template.Parse.actionWriteTo_nilPipe",
+      "GoLean.Text.Template.Parse.actionWriteTo_delegate"
+    ],
+    "check": "difftest/text/template/parse/action-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/action-node/testdata/action_node_test.go",
+      "difftest/text/template/parse/action-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/action-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/ActionNode.writeTo.md"
+  },
+  "CommentNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/CommentNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.commentNodeCopy",
+    "claim": "A nil comment receiver panics. Otherwise returns a fresh comment with the canonical NodeComment tag and unchanged position, tree pointer (including nil), and raw text.",
+    "limits": "Projects node and tree identity to tags. The native check compares live pointers and changes the copy text to check independence. Concrete addresses, string storage identity, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,032 profiles per declaration: 32 fixed nil, delimiter, raw byte and integer boundary profiles plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.commentNodeCopy_spec",
+      "GoLean.Text.Template.Parse.commentNodeCopy_fresh"
+    ],
+    "check": "difftest/text/template/parse/comment-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/comment-node/testdata/comment_node_test.go",
+      "difftest/text/template/parse/comment-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/comment-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/CommentNode.Copy.md"
+  },
+  "CommentNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/CommentNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.commentNodeString",
+    "claim": "Returns the exact left delimiter, raw text and right delimiter in order using a fresh empty builder. A nil receiver or missing tree panics.",
+    "limits": "Models ordinary strings.Builder writes over raw bytes. Allocation failure, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,032 profiles per declaration: 32 fixed nil, delimiter, raw byte and integer boundary profiles plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.commentNodeString_spec"
+    ],
+    "check": "difftest/text/template/parse/comment-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/comment-node/testdata/comment_node_test.go",
+      "difftest/text/template/parse/comment-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/comment-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/CommentNode.String.md"
+  },
+  "CommentNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/CommentNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.commentNodeTree",
+    "claim": "Returns the exact tree pointer including nil. A nil comment receiver panics.",
+    "limits": "Projects tree pointer identity to a tag. Concrete addresses, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,032 profiles per declaration: 32 fixed nil, delimiter, raw byte and integer boundary profiles plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.commentNodeTree_spec"
+    ],
+    "check": "difftest/text/template/parse/comment-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/comment-node/testdata/comment_node_test.go",
+      "difftest/text/template/parse/comment-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/comment-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/CommentNode.tree.md"
+  },
+  "CommentNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/CommentNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.commentNodeWriteTo",
+    "claim": "Appends the left delimiter, raw text and right delimiter to the existing builder contents. A nil receiver, tree or builder panics before any writes.",
+    "limits": "Models ordinary strings.Builder writes over raw bytes. Copied builders, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,032 profiles per declaration: 32 fixed nil, delimiter, raw byte and integer boundary profiles plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.commentNodeWriteTo_spec"
+    ],
+    "check": "difftest/text/template/parse/comment-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/comment-node/testdata/comment_node_test.go",
+      "difftest/text/template/parse/comment-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/comment-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/CommentNode.writeTo.md"
+  },
+  "FieldNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/FieldNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.fieldNodeCopy",
+    "claim": "A nil field receiver panics. Otherwise returns a fresh field with the canonical NodeField tag and unchanged position and tree pointer. The identifiers preserve all bytes and their order. The slice is nonnil and has independent backing for nonempty identifiers.",
+    "limits": "Projects node, tree and observable backing identity to tags. The native check compares live pointers and changes a copy identifier to check independence. Capacity, empty-slice storage identity, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,144 profiles per declaration: 144 fixed nil, raw bytes and integer boundary profiles plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.fieldNodeCopy_spec",
+      "GoLean.Text.Template.Parse.fieldNodeCopy_fresh"
+    ],
+    "check": "difftest/text/template/parse/field-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/field-node/testdata/field_node_test.go",
+      "difftest/text/template/parse/field-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/field-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/FieldNode.Copy.md"
+  },
+  "FieldNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/FieldNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.fieldNodeString",
+    "claim": "Returns each raw identifier preceded by a period, in slice order, with a fresh empty builder. A nil receiver panics.",
+    "limits": "Models ordinary strings.Builder writes over raw bytes. Allocation failure, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,144 profiles per declaration: 144 fixed nil, raw bytes and integer boundary profiles plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.fieldNodeString_spec"
+    ],
+    "check": "difftest/text/template/parse/field-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/field-node/testdata/field_node_test.go",
+      "difftest/text/template/parse/field-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/field-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/FieldNode.String.md"
+  },
+  "FieldNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/FieldNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.fieldNodeTree",
+    "claim": "Returns the exact tree pointer including nil. A nil field receiver panics.",
+    "limits": "Projects tree pointer identity to a tag. Concrete addresses, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,144 profiles per declaration: 144 fixed nil, raw bytes and integer boundary profiles plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.fieldNodeTree_spec"
+    ],
+    "check": "difftest/text/template/parse/field-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/field-node/testdata/field_node_test.go",
+      "difftest/text/template/parse/field-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/field-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/FieldNode.tree.md"
+  },
+  "FieldNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/FieldNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.fieldNodeWriteTo",
+    "claim": "Appends each identifier with a leading period to the builder contents in slice order. A nil receiver panics before any writes. A nil builder panics only for a nonempty identifier slice.",
+    "limits": "Models ordinary strings.Builder writes over raw bytes. Copied builders, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,144 profiles per declaration: 144 fixed nil, raw bytes and integer boundary profiles plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.fieldNodeWriteTo_spec"
+    ],
+    "check": "difftest/text/template/parse/field-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/field-node/testdata/field_node_test.go",
+      "difftest/text/template/parse/field-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/field-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/FieldNode.writeTo.md"
+  },
+  "VariableNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/VariableNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.variableNodeCopy",
+    "claim": "A nil variable receiver panics. Otherwise returns a fresh variable with the canonical NodeVariable tag and unchanged position and tree pointer. The identifiers preserve all bytes and their order. The slice is nonnil and has independent backing for nonempty identifiers.",
+    "limits": "Projects node, tree and observable backing identity to tags. The native check compares live pointers and changes a copy identifier to check independence. Capacity, empty-slice storage identity, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,144 profiles per declaration: 144 fixed nil, raw bytes and integer boundary profiles plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.variableNodeCopy_spec",
+      "GoLean.Text.Template.Parse.variableNodeCopy_fresh"
+    ],
+    "check": "difftest/text/template/parse/variable-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/variable-node/testdata/variable_node_test.go",
+      "difftest/text/template/parse/variable-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/variable-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/VariableNode.Copy.md"
+  },
+  "VariableNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/VariableNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.variableNodeString",
+    "claim": "Returns the raw identifiers joined by periods in slice order, with no period before the first identifier. A nil variable receiver panics.",
+    "limits": "Models ordinary strings.Builder writes over raw bytes. Allocation failure, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,144 profiles per declaration: 144 fixed nil, raw bytes and integer boundary profiles plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.variableNodeString_spec"
+    ],
+    "check": "difftest/text/template/parse/variable-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/variable-node/testdata/variable_node_test.go",
+      "difftest/text/template/parse/variable-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/variable-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/VariableNode.String.md"
+  },
+  "VariableNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/VariableNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.variableNodeTree",
+    "claim": "Returns the exact tree pointer including nil. A nil variable receiver panics.",
+    "limits": "Projects tree pointer identity to a tag. Concrete addresses, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,144 profiles per declaration: 144 fixed nil, raw bytes and integer boundary profiles plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.variableNodeTree_spec"
+    ],
+    "check": "difftest/text/template/parse/variable-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/variable-node/testdata/variable_node_test.go",
+      "difftest/text/template/parse/variable-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/variable-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/VariableNode.tree.md"
+  },
+  "VariableNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/VariableNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.variableNodeWriteTo",
+    "claim": "Appends raw identifiers joined by periods to the builder contents in slice order, with no period before the first identifier. A nil receiver panics before any writes. A nil builder panics only for a nonempty identifier slice.",
+    "limits": "Models ordinary strings.Builder writes over raw bytes. Copied builders, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,144 profiles per declaration: 144 fixed nil, raw bytes and integer boundary profiles plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.variableNodeWriteTo_spec"
+    ],
+    "check": "difftest/text/template/parse/variable-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/variable-node/testdata/variable_node_test.go",
+      "difftest/text/template/parse/variable-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/variable-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/VariableNode.writeTo.md"
+  },
+  "IdentifierNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/IdentifierNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.identifierNodeCopy",
+    "claim": "A nil identifier receiver panics. Otherwise returns a fresh identifier with the canonical NodeIdentifier tag and unchanged position, tree pointer (including nil), and raw name.",
+    "limits": "Projects node and tree identity to tags. The native check compares live pointers and changes the copy name. Concrete addresses, string storage identity, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,108 profiles per declaration: 108 fixed nil, tree identity, raw bytes and integer boundaries, plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.identifierNodeCopy_spec",
+      "GoLean.Text.Template.Parse.identifierNodeCopy_fresh"
+    ],
+    "check": "difftest/text/template/parse/identifier-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/identifier-node/testdata/identifier_node_test.go",
+      "difftest/text/template/parse/identifier-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/identifier-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/IdentifierNode.Copy.md"
+  },
+  "IdentifierNode.SetPos": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/IdentifierNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.identifierNodeSetPos",
+    "claim": "Sets the receiver position to the supplied value and returns the same receiver, preserving the tag, name and tree. A nil receiver panics.",
+    "limits": "Projects node and tree pointer identity to tags and models positions as signed native integer values without arithmetic. Concurrent mutation and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,108 profiles per declaration: 108 fixed nil, tree identity, raw bytes and integer boundaries, plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.identifierNodeSetPos_spec"
+    ],
+    "check": "difftest/text/template/parse/identifier-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/identifier-node/testdata/identifier_node_test.go",
+      "difftest/text/template/parse/identifier-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/identifier-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/IdentifierNode.SetPos.md"
+  },
+  "IdentifierNode.SetTree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/IdentifierNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.identifierNodeSetTree",
+    "claim": "Sets the receiver tree pointer to the supplied value, including nil, and returns the same receiver. Leaves position, tag and name unchanged. A nil receiver panics.",
+    "limits": "Projects node and tree pointer identity to tags. Concurrent mutation and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,108 profiles per declaration: 108 fixed nil, tree identity, raw bytes and integer boundaries, plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.identifierNodeSetTree_spec"
+    ],
+    "check": "difftest/text/template/parse/identifier-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/identifier-node/testdata/identifier_node_test.go",
+      "difftest/text/template/parse/identifier-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/identifier-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/IdentifierNode.SetTree.md"
+  },
+  "IdentifierNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/IdentifierNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.identifierNodeString",
+    "claim": "Returns the raw identifier name unchanged. A nil receiver panics.",
+    "limits": "Models immutable raw bytes. String storage identity, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,108 profiles per declaration: 108 fixed nil, tree identity, raw bytes and integer boundaries, plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.identifierNodeString_spec"
+    ],
+    "check": "difftest/text/template/parse/identifier-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/identifier-node/testdata/identifier_node_test.go",
+      "difftest/text/template/parse/identifier-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/identifier-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/IdentifierNode.String.md"
+  },
+  "IdentifierNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/IdentifierNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.identifierNodeTree",
+    "claim": "Returns the receiver tree pointer including nil. A nil receiver panics.",
+    "limits": "Projects tree pointer identity to a tag. Concrete addresses, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,108 profiles per declaration: 108 fixed nil, tree identity, raw bytes and integer boundaries, plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.identifierNodeTree_spec"
+    ],
+    "check": "difftest/text/template/parse/identifier-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/identifier-node/testdata/identifier_node_test.go",
+      "difftest/text/template/parse/identifier-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/identifier-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/IdentifierNode.tree.md"
+  },
+  "IdentifierNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/IdentifierNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.identifierNodeWriteTo",
+    "claim": "Appends the raw name to the builder contents. A nil receiver or builder panics before any writes, even for an empty name.",
+    "limits": "Models ordinary strings.Builder writes over raw bytes. Copied builders, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,108 profiles per declaration: 108 fixed nil, tree identity, raw bytes and integer boundaries, plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.identifierNodeWriteTo_spec"
+    ],
+    "check": "difftest/text/template/parse/identifier-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/identifier-node/testdata/identifier_node_test.go",
+      "difftest/text/template/parse/identifier-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/identifier-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/IdentifierNode.writeTo.md"
+  },
+  "CommandNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/CommandNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.commandCopy",
+    "claim": "Returns a typed-nil *CommandNode through Node for a nil receiver. Otherwise constructs a fresh canonical command with the original position and tree and appends the results of argument copies in order. A delegated panic propagates; no arguments leaves nil Args.",
+    "limits": "Projects node, tree and argument interface identities to tags. Proves composition relative to the argument copy delegate. Fixture exercises nil interfaces, typed-nil pipes, real pipes, and hooked Copy results and failures. Allocation, capacities, nested copy semantics, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,120 profiles per declaration: 120 fixed shape, nil and delegation cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.commandCopy_nil",
+      "GoLean.Text.Template.Parse.commandCopy_spec"
+    ],
+    "check": "difftest/text/template/parse/command-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/command-node/testdata/command_node_test.go",
+      "difftest/text/template/parse/command-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/command-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/CommandNode.Copy.md"
+  },
+  "CommandNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/CommandNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.commandString",
+    "claim": "Renders using a fresh empty builder with spaces between arguments and parentheses around pipes, propagating write failures.",
+    "limits": "Models ordinary strings.Builder writes and delegated argument rendering. Native tests exercise ordinary and typed-nil pipes, nil/no-op args and delegated writes and panics. Nested rendering semantics, copied builders, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,120 profiles per declaration: 120 fixed shape, nil and delegation cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.commandString_spec"
+    ],
+    "check": "difftest/text/template/parse/command-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/command-node/testdata/command_node_test.go",
+      "difftest/text/template/parse/command-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/command-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/CommandNode.String.md"
+  },
+  "CommandNode.append": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/CommandNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.commandAppend",
+    "claim": "Appends the exact argument interface to the receiver Args, preserving earlier argument order and other metadata. A nil command receiver panics.",
+    "limits": "Projects argument and receiver identity, including nil and typed-nil interface values; observes native identity and slices by contents and nilness. Slice aliasing, capacity, allocation failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,120 profiles per declaration: 120 fixed shape, nil and delegation cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.commandAppend_spec"
+    ],
+    "check": "difftest/text/template/parse/command-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/command-node/testdata/command_node_test.go",
+      "difftest/text/template/parse/command-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/command-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/CommandNode.append.md"
+  },
+  "CommandNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/CommandNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.commandTree",
+    "claim": "Returns the exact tree pointer including nil. A nil command receiver panics.",
+    "limits": "Projects tree pointer identity to a tag. Concrete addresses, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,120 profiles per declaration: 120 fixed shape, nil and delegation cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.commandTree_spec"
+    ],
+    "check": "difftest/text/template/parse/command-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/command-node/testdata/command_node_test.go",
+      "difftest/text/template/parse/command-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/command-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/CommandNode.tree.md"
+  },
+  "CommandNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/CommandNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.commandWriteTo",
+    "claim": "Appends delegated argument output with a space before every subsequent argument and parentheses around pipe arguments. Preserves already written bytes on failure and stops before later writes. A nil command receiver panics.",
+    "limits": "Models ordinary strings.Builder writes and delegated argument rendering. Proves the exact result for all successful append-style delegates and the partial bytes for a failing first delegate. Later failure behavior is source-shaped and compared natively. Nested rendering semantics, copied builders, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,120 profiles per declaration: 120 fixed shape, nil and delegation cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.commandWriteTo_success",
+      "GoLean.Text.Template.Parse.commandWriteTo_nil",
+      "GoLean.Text.Template.Parse.commandWriteTo_firstFailure"
+    ],
+    "check": "difftest/text/template/parse/command-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/command-node/testdata/command_node_test.go",
+      "difftest/text/template/parse/command-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/command-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/CommandNode.writeTo.md"
+  },
+  "ListNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ListNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.listNodeCopy",
+    "claim": "Delegates to CopyList and returns the result as Node. A nil receiver returns a Node interface holding a typed-nil *ListNode.",
+    "limits": "Proves wrapper composition relative to the modeled CopyList. Native checks distinguish a nil concrete pointer from a typed-nil Node interface. Nested child copy semantics, allocation, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,120 profiles per declaration: 120 fixed shape, nil and delegation cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.listNodeCopy_spec",
+      "GoLean.Text.Template.Parse.listNodeCopy_nil"
+    ],
+    "check": "difftest/text/template/parse/list-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/list-node/testdata/list_node_test.go",
+      "difftest/text/template/parse/list-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/list-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/ListNode.Copy.md"
+  },
+  "ListNode.CopyList": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ListNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.listNodeCopyList",
+    "claim": "Returns a nil pointer for a nil receiver. Otherwise constructs a fresh canonical list with the original position and tree and appends the results of child copies in order. A delegated panic propagates; no children leaves nil Nodes.",
+    "limits": "Projects node, tree and child interface identities to tags. Proves composition relative to child Copy. The fixture exercises nil interfaces, typed-nil nodes, real pipes, and hooked Copy results and failures. Allocation, capacities, nested copy semantics, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,120 profiles per declaration: 120 fixed shape, nil and delegation cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.listNodeCopyList_nil",
+      "GoLean.Text.Template.Parse.listNodeCopyList_spec"
+    ],
+    "check": "difftest/text/template/parse/list-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/list-node/testdata/list_node_test.go",
+      "difftest/text/template/parse/list-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/list-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/ListNode.CopyList.md"
+  },
+  "ListNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ListNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.listNodeString",
+    "claim": "Uses a fresh empty builder to return the concatenated child renderings without adding separators, propagating rendering failures.",
+    "limits": "Models ordinary strings.Builder writes and delegated child rendering. Native tests exercise ordinary and typed-nil pipes, nil/no-op children and delegated writes and panics. Nested rendering semantics, copied builders, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,120 profiles per declaration: 120 fixed shape, nil and delegation cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.listNodeString_spec"
+    ],
+    "check": "difftest/text/template/parse/list-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/list-node/testdata/list_node_test.go",
+      "difftest/text/template/parse/list-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/list-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/ListNode.String.md"
+  },
+  "ListNode.append": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ListNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.listNodeAppend",
+    "claim": "Appends the exact child interface to the receiver Nodes, preserving earlier child order and other metadata. A nil list receiver panics.",
+    "limits": "Projects child and receiver identity, including nil and typed-nil interface values; observes native identity and slices by contents and nilness. Slice aliasing, capacity, allocation failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,120 profiles per declaration: 120 fixed shape, nil and delegation cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.listNodeAppend_spec"
+    ],
+    "check": "difftest/text/template/parse/list-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/list-node/testdata/list_node_test.go",
+      "difftest/text/template/parse/list-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/list-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/ListNode.append.md"
+  },
+  "ListNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ListNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.listNodeTree",
+    "claim": "Returns the exact tree pointer including nil. A nil list receiver panics.",
+    "limits": "Projects tree pointer identity to a tag. Concrete addresses, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,120 profiles per declaration: 120 fixed shape, nil and delegation cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.listNodeTree_spec"
+    ],
+    "check": "difftest/text/template/parse/list-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/list-node/testdata/list_node_test.go",
+      "difftest/text/template/parse/list-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/list-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/ListNode.tree.md"
+  },
+  "ListNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ListNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.listNodeWriteTo",
+    "claim": "Appends delegated child output in order without separators, retaining already written bytes on failure and skipping later children. A nil list receiver panics.",
+    "limits": "Models ordinary strings.Builder writes and delegated child rendering. Proves exact output for successful append-style delegates and partial bytes for a failing first delegate. Later failure behavior is source-shaped and compared natively. Nested rendering semantics, copied builders, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,120 profiles per declaration: 120 fixed shape, nil and delegation cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.listNodeWriteTo_success",
+      "GoLean.Text.Template.Parse.listNodeWriteTo_nil",
+      "GoLean.Text.Template.Parse.listNodeWriteTo_firstFailure"
+    ],
+    "check": "difftest/text/template/parse/list-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/list-node/testdata/list_node_test.go",
+      "difftest/text/template/parse/list-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/list-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/ListNode.writeTo.md"
+  },
+  "PipeNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/PipeNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.pipeNodeCopy",
+    "claim": "Delegates to CopyPipe and returns the result as Node. A nil receiver returns a Node interface holding a typed-nil *PipeNode.",
+    "limits": "Proves wrapper composition relative to the modeled CopyPipe. Native checks distinguish a nil concrete pointer from a typed-nil Node interface. Nested child copy semantics, allocation, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,192 profiles per declaration: 192 fixed shape, nil and delegation cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.pipeNodeCopy_spec",
+      "GoLean.Text.Template.Parse.pipeNodeCopy_nil"
+    ],
+    "check": "difftest/text/template/parse/pipe-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/pipe-node/testdata/pipe_node_test.go",
+      "difftest/text/template/parse/pipe-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/pipe-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/PipeNode.Copy.md"
+  },
+  "PipeNode.CopyPipe": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/PipeNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.pipeNodeCopyPipe",
+    "claim": "Returns a nil pointer for a nil receiver. Otherwise constructs a fresh canonical pipeline with original position, line, tree and IsAssign, copies declarations before commands, and propagates a delegated panic. Decl is always nonnil in a successful copy; Cmds is nil if there are no commands.",
+    "limits": "Projects node and tree identity and models delegated declaration and command copies. Native checks use actual VariableNode and CommandNode, including malformed nil declarations, nil commands, and a hooked command argument. Allocation, capacities, nested copy semantics, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,192 profiles per declaration: 192 fixed shape, nil and delegation cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.pipeNodeCopyPipe_nil",
+      "GoLean.Text.Template.Parse.pipeNodeCopyPipe_spec"
+    ],
+    "check": "difftest/text/template/parse/pipe-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/pipe-node/testdata/pipe_node_test.go",
+      "difftest/text/template/parse/pipe-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/pipe-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/PipeNode.CopyPipe.md"
+  },
+  "PipeNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/PipeNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.pipeNodeString",
+    "claim": "Uses a fresh empty builder to return the same bytes as writeTo or propagate its panic.",
+    "limits": "Models ordinary strings.Builder writes and delegated child rendering. Nested rendering semantics, copied builders, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,192 profiles per declaration: 192 fixed shape, nil and delegation cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.pipeNodeString_spec"
+    ],
+    "check": "difftest/text/template/parse/pipe-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/pipe-node/testdata/pipe_node_test.go",
+      "difftest/text/template/parse/pipe-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/pipe-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/PipeNode.String.md"
+  },
+  "PipeNode.append": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/PipeNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.pipeNodeAppend",
+    "claim": "Appends the exact command pointer, including nil, to Cmds without changing existing commands, declarations or other metadata. A nil pipeline receiver panics.",
+    "limits": "Projects command and receiver identity and observes native identity and slices by contents and nilness. Slice aliasing, capacity, allocation failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,192 profiles per declaration: 192 fixed shape, nil and delegation cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.pipeNodeAppend_spec"
+    ],
+    "check": "difftest/text/template/parse/pipe-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/pipe-node/testdata/pipe_node_test.go",
+      "difftest/text/template/parse/pipe-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/pipe-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/PipeNode.append.md"
+  },
+  "PipeNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/PipeNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.pipeNodeTree",
+    "claim": "Returns the exact tree pointer including nil. A nil pipeline receiver panics.",
+    "limits": "Projects tree pointer identity to a tag. Concrete addresses, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,192 profiles per declaration: 192 fixed shape, nil and delegation cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.pipeNodeTree_spec"
+    ],
+    "check": "difftest/text/template/parse/pipe-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/pipe-node/testdata/pipe_node_test.go",
+      "difftest/text/template/parse/pipe-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/pipe-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/PipeNode.tree.md"
+  },
+  "PipeNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/PipeNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.pipeNodeWriteTo",
+    "claim": "Appends declarations separated by comma-space, then the assignment or declaration marker if there were declarations, then commands separated by space-pipe-space. Retains earlier writes and stops upon failure. A nil pipeline receiver panics.",
+    "limits": "Models ordinary strings.Builder writes and delegated child rendering. Proves exact output for successful append-style delegates and partial bytes for a failing first declaration. Other failure behavior is source-shaped and compared natively. Nested rendering semantics, copied builders, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,192 profiles per declaration: 192 fixed shape, nil and delegation cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.pipeNodeWriteTo_success",
+      "GoLean.Text.Template.Parse.pipeNodeWriteTo_nil",
+      "GoLean.Text.Template.Parse.pipeNodeWriteTo_declFailure"
+    ],
+    "check": "difftest/text/template/parse/pipe-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/pipe-node/testdata/pipe_node_test.go",
+      "difftest/text/template/parse/pipe-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/pipe-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/PipeNode.writeTo.md"
+  },
+  "TextNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/TextNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.textNodeCopy",
+    "claim": "A nil text receiver panics. Otherwise returns a fresh text node with canonical NodeText tag and unchanged position and tree pointer. The text slice is nonnil, copies all bytes, and has independent backing when nonempty.",
+    "limits": "Projects node, tree and observable backing identity to tags. The native check compares live pointers and changes a copied byte. Capacity, empty-slice storage identity, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,072 profiles per declaration: 72 fixed nil, Unicode, malformed byte, format and integer boundary profiles plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.textNodeCopy_spec",
+      "GoLean.Text.Template.Parse.textNodeCopy_fresh"
+    ],
+    "check": "difftest/text/template/parse/text-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/text-node/testdata/text_node_test.go",
+      "difftest/text/template/parse/text-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/text-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/TextNode.Copy.md"
+  },
+  "TextNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/TextNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.textNodeString",
+    "claim": "Returns exactly the text bytes under the package default format %s and the Go-quoted representation under the internal test override %q. Both formats treat nil and empty text slices alike. A nil text receiver panics.",
+    "limits": "Models the two pinned formats, delegating quoted output to the existing strconv.quote model. Other private format mutations, allocation, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,072 profiles per declaration: 72 fixed nil, Unicode, malformed byte, format and integer boundary profiles plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.textNodeString_spec"
+    ],
+    "check": "difftest/text/template/parse/text-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/text-node/testdata/text_node_test.go",
+      "difftest/text/template/parse/text-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/text-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/TextNode.String.md"
+  },
+  "TextNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/TextNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.textNodeTree",
+    "claim": "Returns the exact tree pointer including nil. A nil text receiver panics.",
+    "limits": "Projects tree pointer identity to a tag. Concrete addresses, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,072 profiles per declaration: 72 fixed nil, Unicode, malformed byte, format and integer boundary profiles plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.textNodeTree_spec"
+    ],
+    "check": "difftest/text/template/parse/text-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/text-node/testdata/text_node_test.go",
+      "difftest/text/template/parse/text-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/text-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/TextNode.tree.md"
+  },
+  "TextNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/TextNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.textNodeWriteTo",
+    "claim": "Appends the formatted text to the builder contents under package default %s and the internal test override %q. A nil receiver or builder panics before any writes.",
+    "limits": "Models ordinary strings.Builder writes and the two pinned formats, delegating quoted output to the existing strconv.quote model. Other format mutations, copied builders, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,072 profiles per declaration: 72 fixed nil, Unicode, malformed byte, format and integer boundary profiles plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.textNodeWriteTo_spec"
+    ],
+    "check": "difftest/text/template/parse/text-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/text-node/testdata/text_node_test.go",
+      "difftest/text/template/parse/text-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/text-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/TextNode.writeTo.md"
+  },
+  "BranchNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/BranchNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.branchNodeCopy",
+    "claim": "Constructs a fresh IfNode, RangeNode or WithNode for the corresponding branch tag, preserving position, line, tree, pipeline and both list pointers. A nil receiver or unsupported branch tag panics.",
+    "limits": "Projects node, tree and child pointer identities to tags. The native check compares the concrete wrapper type and live pointers, including nil. Allocation failure, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,320 profiles per declaration: 320 fixed tag, nil, and delegate cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.branchNodeCopy_spec",
+      "GoLean.Text.Template.Parse.branchNodeCopy_invalid",
+      "GoLean.Text.Template.Parse.branchNodeCopy_nil"
+    ],
+    "check": "difftest/text/template/parse/branch-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/branch-node/testdata/branch_node_test.go",
+      "difftest/text/template/parse/branch-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/branch-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/BranchNode.Copy.md"
+  },
+  "BranchNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/BranchNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.branchNodeString",
+    "claim": "Renders the branch with a fresh empty builder, returning exact control delimiters and delegated child bytes on success and propagating any write panic.",
+    "limits": "Models ordinary strings.Builder writes and delegates child rendering. The native check exercises nil, empty and writing child pointers, including partial delegated panic. Recursive child semantics, allocation failure, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,320 profiles per declaration: 320 fixed tag, nil, and delegate cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.branchNodeString_spec"
+    ],
+    "check": "difftest/text/template/parse/branch-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/branch-node/testdata/branch_node_test.go",
+      "difftest/text/template/parse/branch-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/branch-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/BranchNode.String.md"
+  },
+  "BranchNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/BranchNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.branchNodeTree",
+    "claim": "Returns the exact tree pointer including nil. A nil branch receiver panics.",
+    "limits": "Projects tree pointer identity to a tag. Concrete addresses, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,320 profiles per declaration: 320 fixed tag, nil, and delegate cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.branchNodeTree_spec"
+    ],
+    "check": "difftest/text/template/parse/branch-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/branch-node/testdata/branch_node_test.go",
+      "difftest/text/template/parse/branch-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/branch-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/BranchNode.tree.md"
+  },
+  "BranchNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/BranchNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.branchNodeWriteTo",
+    "claim": "Appends the tag-specific opening action, delegated pipeline and body, an optional else action and delegated else body, and the end action. Uses the receiver tree delimiters. An unsupported tag or missing receiver/tree panics before writes. A child panic preserves earlier writes.",
+    "limits": "Models ordinary strings.Builder writes and delegated child rendering. Proves exact output for successful append-style delegates and partial output for a failing pipeline delegate. Other failure behavior is source-shaped and compared natively. Recursive child semantics, copied builders, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,320 profiles per declaration: 320 fixed tag, nil, and delegate cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.branchNodeWriteTo_success",
+      "GoLean.Text.Template.Parse.branchNodeWriteTo_pipeFailure",
+      "GoLean.Text.Template.Parse.branchNodeWriteTo_invalid"
+    ],
+    "check": "difftest/text/template/parse/branch-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/branch-node/testdata/branch_node_test.go",
+      "difftest/text/template/parse/branch-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/branch-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/BranchNode.writeTo.md"
+  },
+  "IfNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ConcreteBranchCopy.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.ifNodeCopy",
+    "claim": "Constructs a fresh IfNode with its canonical tag and unchanged position, line and tree. Delegates copying first to Pipe, then List, then ElseList, preserving nil children and all delegated effects through the first panic. A nil receiver panics.",
+    "limits": "Projects node, tree and child pointer identities and delegate effects. The native check compares the concrete wrapper type, copied pointer identities and command/list child copy traces. Recursive child copy semantics, allocation failure, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,180 profiles per declaration: 180 fixed tag, nil, and delegate cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.ifNodeCopy_spec"
+    ],
+    "check": "difftest/text/template/parse/concrete-branch-copy/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/concrete-branch-copy/testdata/concrete_branch_copy_test.go",
+      "difftest/text/template/parse/concrete-branch-copy/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/concrete-branch-copy/review/main.go",
+    "review": "coverage/packages/text/template/parse/IfNode.Copy.md"
+  },
+  "RangeNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ConcreteBranchCopy.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.rangeNodeCopy",
+    "claim": "Constructs a fresh RangeNode with its canonical tag and unchanged position, line and tree. Delegates copying first to Pipe, then List, then ElseList, preserving nil children and all delegated effects through the first panic. A nil receiver panics.",
+    "limits": "Projects node, tree and child pointer identities and delegate effects. The native check compares the concrete wrapper type, copied pointer identities and command/list child copy traces. Recursive child copy semantics, allocation failure, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,180 profiles per declaration: 180 fixed tag, nil, and delegate cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.rangeNodeCopy_spec"
+    ],
+    "check": "difftest/text/template/parse/concrete-branch-copy/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/concrete-branch-copy/testdata/concrete_branch_copy_test.go",
+      "difftest/text/template/parse/concrete-branch-copy/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/concrete-branch-copy/review/main.go",
+    "review": "coverage/packages/text/template/parse/RangeNode.Copy.md"
+  },
+  "WithNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ConcreteBranchCopy.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.withNodeCopy",
+    "claim": "Constructs a fresh WithNode with its canonical tag and unchanged position, line and tree. Delegates copying first to Pipe, then List, then ElseList, preserving nil children and all delegated effects through the first panic. A nil receiver panics.",
+    "limits": "Projects node, tree and child pointer identities and delegate effects. The native check compares the concrete wrapper type, copied pointer identities and command/list child copy traces. Recursive child copy semantics, allocation failure, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,180 profiles per declaration: 180 fixed tag, nil, and delegate cases plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.withNodeCopy_spec"
+    ],
+    "check": "difftest/text/template/parse/concrete-branch-copy/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/concrete-branch-copy/testdata/concrete_branch_copy_test.go",
+      "difftest/text/template/parse/concrete-branch-copy/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/concrete-branch-copy/review/main.go",
+    "review": "coverage/packages/text/template/parse/WithNode.Copy.md"
+  },
+  "StringNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/StringNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.stringNodeCopy",
+    "claim": "A nil string receiver panics. Otherwise returns a fresh string node with canonical NodeString tag and unchanged position, tree pointer, original quoted representation and decoded text.",
+    "limits": "Projects node and tree identity to tags. The native check compares live pointers and changes both fields on the copy. String backing identity, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,048 profiles per declaration: 48 fixed nil, quoted and decoded text, malformed bytes and integer boundaries plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.stringNodeCopy_spec",
+      "GoLean.Text.Template.Parse.stringNodeCopy_fresh"
+    ],
+    "check": "difftest/text/template/parse/string-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/string-node/testdata/string_node_test.go",
+      "difftest/text/template/parse/string-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/string-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/StringNode.Copy.md"
+  },
+  "StringNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/StringNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.stringNodeString",
+    "claim": "Returns the original Quoted field byte for byte, regardless of the decoded Text field. A nil string receiver panics.",
+    "limits": "Models raw bytes and does not parse or validate string literals. String backing identity, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,048 profiles per declaration: 48 fixed nil, quoted and decoded text, malformed bytes and integer boundaries plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.stringNodeString_spec"
+    ],
+    "check": "difftest/text/template/parse/string-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/string-node/testdata/string_node_test.go",
+      "difftest/text/template/parse/string-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/string-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/StringNode.String.md"
+  },
+  "StringNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/StringNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.stringNodeTree",
+    "claim": "Returns the exact tree pointer including nil. A nil string receiver panics.",
+    "limits": "Projects tree pointer identity to a tag. Concrete addresses, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,048 profiles per declaration: 48 fixed nil, quoted and decoded text, malformed bytes and integer boundaries plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.stringNodeTree_spec"
+    ],
+    "check": "difftest/text/template/parse/string-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/string-node/testdata/string_node_test.go",
+      "difftest/text/template/parse/string-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/string-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/StringNode.tree.md"
+  },
+  "StringNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/StringNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.stringNodeWriteTo",
+    "claim": "Appends the original Quoted field byte for byte to existing builder contents. A nil receiver or builder panics before any writes.",
+    "limits": "Models ordinary strings.Builder writes over raw bytes. Copied builders, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,048 profiles per declaration: 48 fixed nil, quoted and decoded text, malformed bytes and integer boundaries plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.stringNodeWriteTo_spec"
+    ],
+    "check": "difftest/text/template/parse/string-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/string-node/testdata/string_node_test.go",
+      "difftest/text/template/parse/string-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/string-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/StringNode.writeTo.md"
+  },
+  "endNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/EndNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.endNodeCopy",
+    "claim": "A nil end receiver panics. Otherwise returns a fresh end node with canonical nodeEnd tag and unchanged position and tree pointer, including a nil tree.",
+    "limits": "Projects node and tree identity to tags. The native check compares live pointers and changes the position on the copy. Allocation failure, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,048 profiles per declaration: 48 fixed nil, delimiter, malformed bytes and integer boundaries plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.endNodeCopy_spec",
+      "GoLean.Text.Template.Parse.endNodeCopy_fresh"
+    ],
+    "check": "difftest/text/template/parse/end-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/end-node/testdata/end_node_test.go",
+      "difftest/text/template/parse/end-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/end-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/endNode.Copy.md"
+  },
+  "endNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/EndNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.endNodeString",
+    "claim": "Returns the tree’s raw left delimiter, the literal end keyword and the raw right delimiter in that order. A nil receiver or tree panics.",
+    "limits": "Models raw bytes and does not parse or validate template delimiters. Allocation failure, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,048 profiles per declaration: 48 fixed nil, delimiter, malformed bytes and integer boundaries plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.endNodeString_spec"
+    ],
+    "check": "difftest/text/template/parse/end-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/end-node/testdata/end_node_test.go",
+      "difftest/text/template/parse/end-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/end-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/endNode.String.md"
+  },
+  "endNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/EndNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.endNodeTree",
+    "claim": "Returns the exact tree pointer including nil. A nil end receiver panics.",
+    "limits": "Projects tree pointer identity to a tag. Concrete addresses, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,048 profiles per declaration: 48 fixed nil, delimiter, malformed bytes and integer boundaries plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.endNodeTree_spec"
+    ],
+    "check": "difftest/text/template/parse/end-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/end-node/testdata/end_node_test.go",
+      "difftest/text/template/parse/end-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/end-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/endNode.tree.md"
+  },
+  "endNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/EndNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.endNodeWriteTo",
+    "claim": "Appends the tree’s left delimiter, the literal end keyword and the right delimiter to existing builder contents. A nil receiver, tree or builder panics before any writes.",
+    "limits": "Models ordinary strings.Builder writes over raw bytes. Copied builders, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,048 profiles per declaration: 48 fixed nil, delimiter, malformed bytes and integer boundaries plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.endNodeWriteTo_spec"
+    ],
+    "check": "difftest/text/template/parse/end-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/end-node/testdata/end_node_test.go",
+      "difftest/text/template/parse/end-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/end-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/endNode.writeTo.md"
+  },
+  "elseNode.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ElseNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.elseNodeCopy",
+    "claim": "A nil else receiver panics. Otherwise returns a fresh else node with canonical nodeElse tag and unchanged position, line and tree pointer, including a nil tree.",
+    "limits": "Projects node and tree identity to tags. The native check compares live pointers and changes the position and line on the copy. Allocation failure, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,048 profiles per declaration: 48 fixed nil, delimiter, malformed bytes and integer boundaries plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.elseNodeCopy_spec",
+      "GoLean.Text.Template.Parse.elseNodeCopy_fresh"
+    ],
+    "check": "difftest/text/template/parse/else-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/else-node/testdata/else_node_test.go",
+      "difftest/text/template/parse/else-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/else-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/elseNode.Copy.md"
+  },
+  "elseNode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ElseNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.elseNodeString",
+    "claim": "Returns the tree’s raw left delimiter, the literal else keyword and the raw right delimiter in that order. A nil receiver or tree panics.",
+    "limits": "Models raw bytes and does not parse or validate template delimiters. Allocation failure, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,048 profiles per declaration: 48 fixed nil, delimiter, malformed bytes and integer boundaries plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.elseNodeString_spec"
+    ],
+    "check": "difftest/text/template/parse/else-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/else-node/testdata/else_node_test.go",
+      "difftest/text/template/parse/else-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/else-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/elseNode.String.md"
+  },
+  "elseNode.Type": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ElseNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.elseNodeType",
+    "claim": "Returns the canonical nodeElse tag even for a nil receiver or a different stored NodeType.",
+    "limits": "The operation does not read or write receiver fields. The model covers all receiver tags and native fixtures sample tags and normal and nil receivers.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,048 profiles per declaration: 48 fixed nil, delimiter, malformed bytes and integer boundaries plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.elseNodeType_spec"
+    ],
+    "check": "difftest/text/template/parse/else-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/else-node/testdata/else_node_test.go",
+      "difftest/text/template/parse/else-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/else-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/elseNode.Type.md"
+  },
+  "elseNode.tree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ElseNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.elseNodeTree",
+    "claim": "Returns the exact tree pointer including nil. A nil else receiver panics.",
+    "limits": "Projects tree pointer identity to a tag. Concrete addresses, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,048 profiles per declaration: 48 fixed nil, delimiter, malformed bytes and integer boundaries plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.elseNodeTree_spec"
+    ],
+    "check": "difftest/text/template/parse/else-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/else-node/testdata/else_node_test.go",
+      "difftest/text/template/parse/else-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/else-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/elseNode.tree.md"
+  },
+  "elseNode.writeTo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/ElseNode.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.elseNodeWriteTo",
+    "claim": "Appends the tree’s left delimiter, the literal else keyword and the right delimiter to existing builder contents. A nil receiver, tree or builder panics before any writes.",
+    "limits": "Models ordinary strings.Builder writes over raw bytes. Copied builders, allocator failures, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 51,048 profiles per declaration: 48 fixed nil, delimiter, malformed bytes and integer boundaries plus 17,000 per PCG pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.Parse.elseNodeWriteTo_spec"
+    ],
+    "check": "difftest/text/template/parse/else-node/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/else-node/testdata/else_node_test.go",
+      "difftest/text/template/parse/else-node/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/else-node/review/main.go",
+    "review": "coverage/packages/text/template/parse/elseNode.writeTo.md"
+  },
+  "NumberNode.simplifyComplex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/SimplifyComplex.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.numberNodeSimplifyComplex",
+    "claim": "Sets IsFloat exactly when the imaginary component compares equal to zero. Then copies the exact real bits to Float64 and updates each integer flag and corresponding slot independently according to its float64 round trip. A failed round trip leaves that integer slot intact, a nonzero imaginary component changes only IsFloat, and a nil receiver panics.",
+    "limits": "Models IEEE float64 values and preserves exact stored bit patterns. Host float-to-int64 and float-to-uint64 conversion results are projected inputs because out-of-range conversion is architecture dependent; Lean computes the independent round-trip comparisons and all node field changes. Numeric text parsing, concrete pointer addresses, concurrency and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 overlay on darwin/arm64. 257 fixed cases including one nil receiver and the cross product of 16 real/imaginary encodings, plus 17,000 per PCG pair (17,0), (103,0), (2027,0), total 51,257.",
+    "theorems": [
+      "GoLean.Text.Template.Parse.numberNodeSimplifyComplex_nil",
+      "GoLean.Text.Template.Parse.numberNodeSimplifyComplex_nonzero",
+      "GoLean.Text.Template.Parse.numberNodeSimplifyComplex_real"
+    ],
+    "check": "difftest/text/template/parse/simplify-complex/check.go",
+    "review_sources": [
+      "difftest/text/template/parse/simplify-complex/testdata/simplify_complex_test.go",
+      "difftest/text/template/parse/simplify-complex/review/testdata/review_test.go"
+    ],
+    "control": "difftest/text/template/parse/simplify-complex/review/main.go",
+    "review": "coverage/packages/text/template/parse/NumberNode.simplifyComplex.md"
+  },
+  "Tree.newBool": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/LeafConstructors.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.treeNewBool",
+    "claim": "Returns a fresh nonnil node with the NodeBool tag, the supplied position, and the Boolean True field, retaining exactly the receiver tree pointer including nil.",
+    "limits": "Lean uses signed integers for representable native position and line inputs, optional tokens for tree pointers, and an abstract allocation frontier for freshness. Concrete addresses, allocator behavior, and unrelated node methods are outside the claim. Native freshness compares pointers from two calls with identical inputs.",
+    "configurations": "Pinned Go same-package overlay on native word width. Per constructor, 294 Cartesian boundary profiles over three receiver identities (nil and two equal-content distinct trees), seven signed native position and line boundaries, and both truth values, plus 51,000 sampled profiles from PCG seeds 17, 103, 2027, stream 0.",
+    "theorems": [
+      "GoLean.Text.Template.Parse.treeNewBool_spec",
+      "GoLean.Text.Template.Parse.treeNewBool_fresh"
+    ],
+    "check": "difftest/text/template/parse/leaf-constructors/check.go",
+    "control": "difftest/text/template/parse/leaf-constructors/review/main.go",
+    "review_sources": [
+      "difftest/text/template/parse/leaf-constructors/review/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/text/template/parse/Tree.newBool.md"
+  },
+  "Tree.newBreak": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/LeafConstructors.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.treeNewBreak",
+    "claim": "Returns a fresh nonnil node with the NodeBreak tag and the supplied position and line, retaining exactly the receiver tree pointer including nil.",
+    "limits": "Lean uses signed integers for representable native position and line inputs, optional tokens for tree pointers, and an abstract allocation frontier for freshness. Concrete addresses, allocator behavior, and unrelated node methods are outside the claim. Native freshness compares pointers from two calls with identical inputs.",
+    "configurations": "Pinned Go same-package overlay on native word width. Per constructor, 294 Cartesian boundary profiles over three receiver identities (nil and two equal-content distinct trees), seven signed native position and line boundaries, and both truth values, plus 51,000 sampled profiles from PCG seeds 17, 103, 2027, stream 0.",
+    "theorems": [
+      "GoLean.Text.Template.Parse.treeNewBreak_spec",
+      "GoLean.Text.Template.Parse.treeNewBreak_fresh"
+    ],
+    "check": "difftest/text/template/parse/leaf-constructors/check.go",
+    "control": "difftest/text/template/parse/leaf-constructors/review/main.go",
+    "review_sources": [
+      "difftest/text/template/parse/leaf-constructors/review/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/text/template/parse/Tree.newBreak.md"
+  },
+  "Tree.newContinue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/LeafConstructors.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.treeNewContinue",
+    "claim": "Returns a fresh nonnil node with the NodeContinue tag and the supplied position and line, retaining exactly the receiver tree pointer including nil.",
+    "limits": "Lean uses signed integers for representable native position and line inputs, optional tokens for tree pointers, and an abstract allocation frontier for freshness. Concrete addresses, allocator behavior, and unrelated node methods are outside the claim. Native freshness compares pointers from two calls with identical inputs.",
+    "configurations": "Pinned Go same-package overlay on native word width. Per constructor, 294 Cartesian boundary profiles over three receiver identities (nil and two equal-content distinct trees), seven signed native position and line boundaries, and both truth values, plus 51,000 sampled profiles from PCG seeds 17, 103, 2027, stream 0.",
+    "theorems": [
+      "GoLean.Text.Template.Parse.treeNewContinue_spec",
+      "GoLean.Text.Template.Parse.treeNewContinue_fresh"
+    ],
+    "check": "difftest/text/template/parse/leaf-constructors/check.go",
+    "control": "difftest/text/template/parse/leaf-constructors/review/main.go",
+    "review_sources": [
+      "difftest/text/template/parse/leaf-constructors/review/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/text/template/parse/Tree.newContinue.md"
+  },
+  "Tree.newDot": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/LeafConstructors.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.treeNewDot",
+    "claim": "Returns a fresh nonnil node with the NodeDot tag and the supplied position, retaining exactly the receiver tree pointer including nil.",
+    "limits": "Lean uses signed integers for representable native position and line inputs, optional tokens for tree pointers, and an abstract allocation frontier for freshness. Concrete addresses, allocator behavior, and unrelated node methods are outside the claim. Native freshness compares pointers from two calls with identical inputs.",
+    "configurations": "Pinned Go same-package overlay on native word width. Per constructor, 294 Cartesian boundary profiles over three receiver identities (nil and two equal-content distinct trees), seven signed native position and line boundaries, and both truth values, plus 51,000 sampled profiles from PCG seeds 17, 103, 2027, stream 0.",
+    "theorems": [
+      "GoLean.Text.Template.Parse.treeNewDot_spec",
+      "GoLean.Text.Template.Parse.treeNewDot_fresh"
+    ],
+    "check": "difftest/text/template/parse/leaf-constructors/check.go",
+    "control": "difftest/text/template/parse/leaf-constructors/review/main.go",
+    "review_sources": [
+      "difftest/text/template/parse/leaf-constructors/review/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/text/template/parse/Tree.newDot.md"
+  },
+  "Tree.newEnd": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/Parse/LeafConstructors.lean",
+    "model_symbol": "GoLean.Text.Template.Parse.treeNewEnd",
+    "claim": "Returns a fresh nonnil node with the private nodeEnd tag and the supplied position, retaining exactly the receiver tree pointer including nil.",
+    "limits": "Lean uses signed integers for representable native position and line inputs, optional tokens for tree pointers, and an abstract allocation frontier for freshness. Concrete addresses, allocator behavior, and unrelated node methods are outside the claim. Native freshness compares pointers from two calls with identical inputs.",
+    "configurations": "Pinned Go same-package overlay on native word width. Per constructor, 294 Cartesian boundary profiles over three receiver identities (nil and two equal-content distinct trees), seven signed native position and line boundaries, and both truth values, plus 51,000 sampled profiles from PCG seeds 17, 103, 2027, stream 0.",
+    "theorems": [
+      "GoLean.Text.Template.Parse.treeNewEnd_spec",
+      "GoLean.Text.Template.Parse.treeNewEnd_fresh"
+    ],
+    "check": "difftest/text/template/parse/leaf-constructors/check.go",
+    "control": "difftest/text/template/parse/leaf-constructors/review/main.go",
+    "review_sources": [
+      "difftest/text/template/parse/leaf-constructors/review/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/text/template/parse/Tree.newEnd.md"
+  }
+}

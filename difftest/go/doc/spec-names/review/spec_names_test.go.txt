@@ -1,0 +1,80 @@
+package doc
+
+import (
+	"go/ast"
+	"runtime"
+	"slices"
+	"testing"
+)
+
+func reviewSpecNamesRecover(call func() []string) (value []string, failure any) {
+	defer func() { failure = recover() }()
+	return call(), nil
+}
+
+func TestGoLeanDocSpecNamesReview(t *testing.T) {
+	left := ast.NewIdent("zeta")
+	right := ast.NewIdent("zeta")
+	specs := []ast.Spec{
+		&ast.ValueSpec{Names: []*ast.Ident{left, ast.NewIdent(""), ast.NewIdent("É")}},
+		&ast.ValueSpec{},
+		&ast.ValueSpec{Names: []*ast.Ident{right, ast.NewIdent("_"), ast.NewIdent("\xff")}},
+	}
+	want := []string{"zeta", "", "É", "zeta", "_", "\xff"}
+	got := specNames(specs)
+	if !slices.Equal(got, want) {
+		t.Fatalf("ordered names = %q, want %q", got, want)
+	}
+	again := specNames(specs)
+	got[0] = "changed"
+	if left.Name != "zeta" || right.Name != "zeta" || !slices.Equal(again, want) {
+		t.Fatal("writing one result changed the AST or another result")
+	}
+	right.Name = "renamed"
+	if again[3] != "zeta" || specNames(specs)[3] != "renamed" {
+		t.Fatal("prior result did not retain the name observed during that call")
+	}
+
+	// A premature per-spec break loses the second and later identifiers.
+	firstOnly := func(specs []ast.Spec) []string {
+		var names []string
+		for _, raw := range specs {
+			if ids := raw.(*ast.ValueSpec).Names; len(ids) != 0 {
+				names = append(names, ids[0].Name)
+			}
+		}
+		return names
+	}
+	if bad := firstOnly(specs); !slices.Equal(bad, []string{"zeta", "renamed"}) ||
+		slices.Equal(bad, specNames(specs)) {
+		t.Fatalf("first-only mutant gave %q", bad)
+	}
+
+	for _, empty := range [][]ast.Spec{nil, {}, {&ast.ValueSpec{}, &ast.ValueSpec{Names: []*ast.Ident{}}}} {
+		if got := specNames(empty); got == nil || len(got) != 0 {
+			t.Fatalf("empty names = %#v, want non-nil empty slice", got)
+		}
+	}
+
+	valid := &ast.ValueSpec{Names: []*ast.Ident{ast.NewIdent("before")}}
+	for _, c := range []struct {
+		name      string
+		spec      ast.Spec
+		assertion bool
+	}{
+		{"nil spec interface", nil, true},
+		{"wrong spec type", &ast.TypeSpec{Name: ast.NewIdent("other")}, true},
+		{"nil value receiver", (*ast.ValueSpec)(nil), false},
+		{"nil identifier", &ast.ValueSpec{Names: []*ast.Ident{ast.NewIdent("prefix"), nil}}, false},
+	} {
+		result, failure := reviewSpecNamesRecover(func() []string {
+			return specNames([]ast.Spec{valid, c.spec})
+		})
+		_, assertion := failure.(*runtime.TypeAssertionError)
+		_, runtimeError := failure.(runtime.Error)
+		if result != nil || !runtimeError || assertion != c.assertion {
+			t.Fatalf("%s: returned %#v, panic type %T", c.name, result, failure)
+		}
+	}
+	t.Log("specNames passed ordered flattening and isolation, three empty cases and four panic cases; first-only mutant rejected")
+}

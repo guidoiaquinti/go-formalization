@@ -1,0 +1,71 @@
+package comment
+
+import (
+	"bytes"
+	"testing"
+)
+
+func TestGoLeanTextPrinterTextReview(t *testing.T) {
+	t.Run("rune_indent", func(t *testing.T) {
+		p := &textPrinter{width: 4, prefix: ">"}
+		var out bytes.Buffer
+		p.text(&out, "é", []Text{Plain("a b")})
+		if got := out.String(); got != "a b\n" {
+			t.Fatalf("got %q, want %q", got, "a b\n")
+		}
+	})
+
+	t.Run("continuation_prefix", func(t *testing.T) {
+		p := &textPrinter{width: 3, prefix: ">"}
+		out := bytes.NewBufferString("first:")
+		p.text(out, " ", []Text{Plain("aa bb")})
+		if got := out.String(); got != "first:aa\n> bb\n" {
+			t.Fatalf("got %q, want %q", got, "first:aa\n> bb\n")
+		}
+	})
+
+	t.Run("scratch_reset", func(t *testing.T) {
+		p := &textPrinter{width: -1}
+		p.long.WriteString("pre\t")
+		var out bytes.Buffer
+		p.text(&out, "", []Text{Plain("first")})
+		if got := p.long.String(); got != "" {
+			t.Fatalf("scratch retained %q", got)
+		}
+		p.text(&out, "", []Text{Plain("second")})
+		if got := out.String(); got != "pre first\nsecond\n" {
+			t.Fatalf("got %q, want %q", got, "pre first\nsecond\n")
+		}
+	})
+
+	t.Run("reset_before_nil_output_panic", func(t *testing.T) {
+		p := &textPrinter{width: -1}
+		p.long.WriteString("pre ")
+		defer func() {
+			if recover() == nil || p.long.Len() != 0 {
+				t.Fatalf("expected panic with empty scratch, got scratch=%q", p.long.String())
+			}
+		}()
+		p.text(nil, "", []Text{Plain("body")})
+	})
+
+	t.Run("empty_fields_trim_unread_buffer", func(t *testing.T) {
+		p := &textPrinter{width: 3, prefix: "unused"}
+		out := bytes.NewBufferString("gonekeep \t")
+		out.Next(4)
+		p.text(out, "unused", []Text{Plain("\u2003\t")})
+		if got := out.String(); got != "keep\n" {
+			t.Fatalf("got %q, want %q", got, "keep\n")
+		}
+	})
+
+	t.Run("split_utf8_and_nested_labels", func(t *testing.T) {
+		p := &textPrinter{width: -1}
+		var out bytes.Buffer
+		input := []Text{Plain("a\xe2"), &Link{Text: []Text{Italic("\x80\x83 "), &DocLink{Text: []Text{Plain("b")}}}}}
+		p.text(&out, "", input)
+		if got := out.String(); got != "a b\n" {
+			t.Fatalf("got %q, want %q", got, "a b\n")
+		}
+	})
+}

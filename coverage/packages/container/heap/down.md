@@ -2,7 +2,27 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `ba82e958a93b20323c5702c49a3e254ed1aeed2d66d19b677bc9754c95109ae9`
+An independent reviewer confirmed the registered theorems characterize the normal-return callback trace and checked the pinned source. All seven comparisons (462,634 profiles) and seven controls (37 fixed cases) passed on Go 1.27.0, darwin/arm64.
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Evidence SHA-256: `7fc9059bafb083e2c329b1cd16d67b077102f9e388bdfac8a3f199f323b63364`
+
+Independent revalidation passed 77,442 profiles and the registered reviewer control on Go 1.27.0 darwin/arm64. The sampled profiles used seeds 17, 2718 and 65537. The reviewer checked the normal-return callback trace against the pinned source.
+
+## Current revalidation
+
+The scoped replay passed 77,442 scenarios. The independent control detected omitted overflow handling on two of nine fixtures, left-only selection on three, and reporting movement without a swap on two.
+
+The trace chooses a child in source order and reports a move only after a swap. The largest-index controls verify that the signed-overflow exit calls no comparator. Go 1.27.0 darwin/arm64 matched Lean and the oracle on 17,442 boundaries and 60,000 scenarios using seeds 17, 2718, and 65537. All 9 control fixtures passed. The claim covers normal-return scripted callbacks.
+
+Previous fingerprint `7febcd834b009d41ed5281ebc66642cee9afda28a3d2e54a9c69329b06cca33d`.
+
+## Independent replay
+
+The pinned down compares right against left before checking the selected child and returns whether a swap advanced the index. A native left-child overflow from a nonnegative index produces a negative index, corresponding to the model's natural child at least as large as the heap length. Once the left child is valid, incrementing it fits the signed word. The seven branch theorems and independent one-based oracle cover the trace and stopping behavior. All 17,442 boundary cases and 60,000 seeded cases passed. Nine controls passed, rejecting an omitted overflow guard, left-only selection and movement reported without swapping on two, three and two cases, respectively.
+
+The replay used Go 1.27.0 darwin/arm64, with 20,000 scenarios per seed 17, 2718 and 65537. Run `make diff TARGET=container/heap PACKAGE=container/heap SYMBOL=down`. Scope is the registered normal-return callback behavior.
 
 I compared the integrated ToInt and URL reference-resolution changes with the scoped evidence. The previously reviewed model, Go comparison and reviewer control are unchanged. The test counts and mutation outcomes recorded in this note still apply.
 
@@ -166,3 +186,37 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off CGO_ENABLED=0 go run difftest/container/heap/dow
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Prior proof gap
+
+The differential and control still pass against Go 1.27.0. The current
+theorems cover a leaf, a sole-left-child stop, and a right-child descent.
+They leave a gap when both children are present and the comparator
+prefers the left child. I changed the model to choose the right child
+whenever the encoded comparison script is zero and the right child
+exists. All three registered theorem statements and proofs compiled
+unchanged. The exact differential rejected the mutation. For example,
+at parent 0 and length 3 with all comparisons false, Go emits
+`Less(2,1), Less(1,0)` and the mutation emits
+`Less(2,1), Less(2,0)`. The return value is false in both cases.
+A proof covering all child selections and stopping decisions is still
+needed for the trace claim. [Exact comparison](../../../../difftest/container/heap/down/check.go)
+
+## Re-review of the repaired proofs
+
+The seven cases now cover a leaf, both outcomes with one child, and
+both stopping and descending after each sibling preference with two
+children. The two recursive swap cases specify the exact child, trace
+prefix and remaining comparison bits. I reapplied the former
+proof-preserving mutation. Lean rejected it in the new prefer-left
+proofs. The exact Go 1.27.0 darwin/arm64 comparison passed 17,442
+boundary and 60,000 seeded cases (17, 2718, 65537). The existing
+nine-fixture reviewer control also passed.
+
+```sh
+make diff TARGET=container/heap PACKAGE=container/heap SYMBOL=down
+```
+
+## Exact replay of the repaired model
+
+The pinned Go and compiled Lean comparison passed 17,442 boundaries and 20,000 each from seeds 17, 2718 and 65537 on darwin/arm64. Nine reviewer fixtures passed. Ignoring signed overflow, selecting only the left child and reporting a move without a swap changed two, three and two fixtures, respectively. Replaying the original right-child-on-zero mutation again failed the prefer-left proofs. This replay supplements the earlier independent review of the repaired proofs. [Comparison](../../../../difftest/container/heap/down/check.go) · [Reviewer control](../../../../difftest/container/heap/down/review/main.go)

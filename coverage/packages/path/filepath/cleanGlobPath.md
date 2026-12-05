@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `b08f041aad40012b2c123c2bd9c086f661a186db07749f9a33c7450601838dbe`
+## Current revalidation
+
+The theorem isolates empty and root input and characterizes removing exactly one trailing byte otherwise. The fixtures include a direct input with a nonseparator final byte. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `28cc5be22f18acaad4751ad641594f21458c2085bcdb1b32fd020043617f2c2f`
+
+Previous evidence digest `b08f041aad40012b2c123c2bd9c086f661a186db07749f9a33c7450601838dbe`.
 
 ## Independent revalidation, 2026-11-28
 

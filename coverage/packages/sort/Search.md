@@ -2,7 +2,18 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `9b378f64e4cdbacafa58133127c921d9b0520b069ad72bb70030ca1e3f4f7c42`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=sort` passed 34 differential comparisons and 19 reviewer controls on Go 1.27.0, darwin/arm64. The kernel covers the first true result for a partitioned predicate. The additional Go-only probe passed 24 native-extrema profiles with callback bounds enforced.
+
+Evidence SHA-256: `15b38679dbdec915fd55d4eb58e8b0ae0c632c66fe1e575068be302e3edda3a0`
+
+## Pinned replay
+
+The full `sort` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Sort/Search.lean) · [Comparison](../../../difftest/sort/search/check.go)
+
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `759083ad1f766d7b6492d05ebca56a7057bfff4863bdf21ff54583ef54f4c70b`.
 
@@ -286,3 +297,13 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off CGO_ENABLED=0 go run coverage/packages/sort/cont
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent pinned replay
+
+I checked the pinned Go 1.27.0 source and the registered Lean theorem for the scoped claim. The comparison passed 8 fixed cases and 60,000 sampled cases with seeds 17, 2718 and 65537 on darwin/arm64. The registered independent control passed and rejected its mutations. [Model](../../../lean/GoLean/Sort/Search.lean) · [Comparison](../../../difftest/sort/search/check.go) · [Control](../../../coverage/packages/sort/controls/SearchFind/main.go)
+
+The control caught an overflowing signed midpoint on the native int boundary. The theorem concerns the returned index for a partitioned predicate.
+
+Previous evidence SHA-256 `8a7258bd261e160e23e79d51c2a625307e855e178dd4150b9bd5045bf23b817e`.
+
+Previous evidence digest `0fbfd07ec003f88a0f95ac6e52d2b43a04d7f1ef4cbde6a2b5d9fb65c5707a21`.

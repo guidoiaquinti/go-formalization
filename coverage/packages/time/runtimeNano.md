@@ -7,7 +7,13 @@ Reviewed author commit `7232683` against pinned Go 1.27.0. The fake clock retain
 Pinned Go and compiled Lean agree on 12 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Six independent literal fixtures reject seven incorrect observations. The scope uses deterministic synctest time and a single sleeper with nonoverflowing deadlines. Live clocks and competing timers are outside scope.
 
 Run the [reviewer control](../../../difftest/time/fake-clock/review/main.go) with `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/time/fake-clock/review`.
-Evidence SHA-256: `123688e88c98078b8d21b64e3c0ab270e0cba473281bc6ffcacf4c7449808e7b`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/FakeClock.lean) · [Comparison](../../../difftest/time/fake-clock/check.go)
+
+Evidence SHA-256: `33a1ec7d97a12d2d8aac0fd4d7b9f52808add5af5226b78d75232cb010f36427`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `8d5e03a6f1ab879b0929ed13ed1484dd24502fb421686038d2ca6e4bf2e368a7`.
 

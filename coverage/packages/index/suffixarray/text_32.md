@@ -2,6 +2,18 @@
 
 **Verdict: FAITHFUL**
 
+## Independent proof revalidation
+
+The proof checks the sorted permutation of decoded 32-bit offsets. Reversing the returned order failed the universal theorem.
+
+Pinned Go 1.27.0 darwin/arm64 and compiled Lean agreed. 3,827 fixed and 60,000 seeded rows at 17, 2718 and 65537. The fixed domain enumerates binary byte texts through length seven. Pinned same-package Go and compiled Lean.
+
+Equal-length byte input and zeroed int32 destination, bounded to 40 bytes. Internal induced sorting stages and invalid parameters are outside scope. The kernel proves a sorted permutation under a word-fit hypothesis. The comparison checks correspondence with Go’s induced sorting in both native storage representations.
+
+## Prior review history
+
+Previous verdict was FAITHFUL.
+
 The literal suffix order includes shortest-first ordering of common-prefix suffixes and unsigned byte ordering across NUL and 255. Reversing the int32 output changes five fixtures.
 
 Pinned Go 1.27.0 on darwin/arm64 and compiled Lean agreed on 3,827 fixed and 60,000 generated cases using seeds 17, 2718 and 65537. The scoped Lean kernel audit passed for all four registered theorem pairs. The reviewer control passed seven independently derived literal fixtures against pinned native and compiled Lean. The temporary fault build failed as described above and the restored driver passed again.
@@ -11,7 +23,13 @@ The tested inputs are valid arrays of at most 40 bytes with both representation 
 ```sh
 GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/index/suffixarray/construct-query/review
 ```
-Evidence SHA-256: `3ae87e441378fb2273827c1901905caec3cdee4655714b8e7a8fdd4ec78891fc`
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/ConstructQuery.lean) · [Comparison](../../../../difftest/index/suffixarray/construct-query/check.go)
+
+Evidence SHA-256: `a9daea5c72813466951a85a1bda39d16d075d64c7a7776f8e1ba9ffaf5ada386`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `9a60b6ed7de6f39b4965ad61d26f2c9316d46826338baeb6d8b7c7017437a875`.
 

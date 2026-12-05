@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `c81751a59fb332cbee2dfcd9c533030a2622458c6628860c31c0402f72e8bdf0`
+## Current revalidation
+
+The model consumes an optional escape under the platform profile and preserves the decoded value and remainder on UTF-8 or exhausted-tail errors. The control checks the ordinary syntax outcomes. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `1f94ec687e6d2b9f86a881e22141845c27d62efc217ec7ee87bba84a0bba0827`
+
+Previous evidence digest `c81751a59fb332cbee2dfcd9c533030a2622458c6628860c31c0402f72e8bdf0`.
 
 ## Independent revalidation, 2026-11-28
 

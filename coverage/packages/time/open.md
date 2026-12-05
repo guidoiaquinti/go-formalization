@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `c08b55681688f82d2d399f780fbc9340b5f36ddafed87743a5a486471c65cfc2`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/ZoneFiles.lean) · [Comparison](../../../difftest/time/zone-files/check.go)
+
+Evidence SHA-256: `bfdbb1c2eac1ad638eaa29075f0dbedb8bc90f32bcc8bfd69663daa2b322d2a0`
 
 The native test checks that a fresh descriptor starts at zero and rejects a write with EBADF. The missing-file fixture returns descriptor zero with exact ENOENT. The control rejects a read-write descriptor outcome.
 

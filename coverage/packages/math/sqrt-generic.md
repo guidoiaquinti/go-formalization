@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `a01fdf46a27ffc2332a34151c982514add08073e027f95ccdc26cf9772fdc5c7`
+## Pinned replay
+
+The full `math` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Math/Sqrt.lean) · [Comparison](../../../difftest/math/sqrt-generic/check.go)
+
+Evidence SHA-256: `313d801921e189846c50defd177149519abb57140113610e3aa84e20246a1eba`
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `a90492c38bc4b1f3e1bf5f504cba71666bcdbda64d66b872fd50b3fe302a5e36`.
 

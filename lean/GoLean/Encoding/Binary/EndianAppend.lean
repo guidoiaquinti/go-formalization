@@ -91,4 +91,69 @@ theorem littleAppendUint64_detached (word : BitVec 64) (length : Nat)
     (littleAppendUint64 word length backing).originalBacking = backing :=
   appendWord_detached false 8 word.toNat length backing short
 
+/-- The expected bytes in their output order. Reuse changes only the
+appended span of the old backing array. -/
+private def appendLayout (positions : List Nat) (word length : Nat)
+    (backing : List (BitVec 8)) : AppendWordResult :=
+  let finish := length + positions.length
+  let bytes := positions.map (fun p => BitVec.ofNat 8 (word / 256 ^ p))
+  let output := backing.take length ++ bytes
+  if finish ≤ backing.length then
+    ⟨output, output ++ backing.drop finish, true⟩
+  else ⟨output, backing, false⟩
+
+theorem bigAppendUint16_layout (word : BitVec 16) (length : Nat)
+    (backing : List (BitVec 8)) :
+    bigAppendUint16 word length backing = appendLayout [1, 0] word.toNat length backing := by
+  have bytes := congrArg Prod.snd (bigPutUint16_success word (List.replicate 2 0) (by simp))
+  change (putWord true 2 word.toNat (List.replicate 2 0)).2 = _ at bytes
+  unfold bigAppendUint16 appendWord
+  rw [bytes]
+  by_cases fits : length + 2 ≤ backing.length <;> simp [appendLayout, fits]
+
+theorem bigAppendUint32_layout (word : BitVec 32) (length : Nat)
+    (backing : List (BitVec 8)) :
+    bigAppendUint32 word length backing = appendLayout [3, 2, 1, 0] word.toNat length backing := by
+  have bytes := congrArg Prod.snd (bigPutUint32_success word (List.replicate 4 0) (by simp))
+  change (putWord true 4 word.toNat (List.replicate 4 0)).2 = _ at bytes
+  unfold bigAppendUint32 appendWord
+  rw [bytes]
+  by_cases fits : length + 4 ≤ backing.length <;> simp [appendLayout, fits]
+
+theorem bigAppendUint64_layout (word : BitVec 64) (length : Nat)
+    (backing : List (BitVec 8)) :
+    bigAppendUint64 word length backing = appendLayout [7, 6, 5, 4, 3, 2, 1, 0] word.toNat length backing := by
+  have bytes := congrArg Prod.snd (bigPutUint64_success word (List.replicate 8 0) (by simp))
+  change (putWord true 8 word.toNat (List.replicate 8 0)).2 = _ at bytes
+  unfold bigAppendUint64 appendWord
+  rw [bytes]
+  by_cases fits : length + 8 ≤ backing.length <;> simp [appendLayout, fits]
+
+theorem littleAppendUint16_layout (word : BitVec 16) (length : Nat)
+    (backing : List (BitVec 8)) :
+    littleAppendUint16 word length backing = appendLayout [0, 1] word.toNat length backing := by
+  have bytes := congrArg Prod.snd (littlePutUint16_success word (List.replicate 2 0) (by simp))
+  change (putWord false 2 word.toNat (List.replicate 2 0)).2 = _ at bytes
+  unfold littleAppendUint16 appendWord
+  rw [bytes]
+  by_cases fits : length + 2 ≤ backing.length <;> simp [appendLayout, fits]
+
+theorem littleAppendUint32_layout (word : BitVec 32) (length : Nat)
+    (backing : List (BitVec 8)) :
+    littleAppendUint32 word length backing = appendLayout [0, 1, 2, 3] word.toNat length backing := by
+  have bytes := congrArg Prod.snd (littlePutUint32_success word (List.replicate 4 0) (by simp))
+  change (putWord false 4 word.toNat (List.replicate 4 0)).2 = _ at bytes
+  unfold littleAppendUint32 appendWord
+  rw [bytes]
+  by_cases fits : length + 4 ≤ backing.length <;> simp [appendLayout, fits]
+
+theorem littleAppendUint64_layout (word : BitVec 64) (length : Nat)
+    (backing : List (BitVec 8)) :
+    littleAppendUint64 word length backing = appendLayout [0, 1, 2, 3, 4, 5, 6, 7] word.toNat length backing := by
+  have bytes := congrArg Prod.snd (littlePutUint64_success word (List.replicate 8 0) (by simp))
+  change (putWord false 8 word.toNat (List.replicate 8 0)).2 = _ at bytes
+  unfold littleAppendUint64 appendWord
+  rw [bytes]
+  by_cases fits : length + 8 ≤ backing.length <;> simp [appendLayout, fits]
+
 end GoLean.Encoding.Binary

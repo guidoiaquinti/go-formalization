@@ -2,7 +2,21 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `b6ccdb4561effef8ea6e3f1b6b4bae840793fcb2408a2e3e2126146972bd41a2`
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison passed 121 boundary cases and 60,000 samples using seeds 17, 2718, and 65537. The registered independent control passed and rejected the altered outcome described below. Checked the pinned branch behavior against the registered Lean theorem.
+
+[Model](../../../../lean/GoLean/Unicode/Utf16/DecodeRune.lean) · [Comparison](../../../../difftest/unicode/utf16/decoderune/check.go)
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Evidence SHA-256: `8eb43463444bc5e04378cfbd3bfada45cecebec5c4812df4abb9133cfd0203a6`
+
+## Current revalidation
+
+The ordered high-low range guard and bounded payload arithmetic establish supplementary decoding and replacement behavior. Go 1.27.0 darwin/arm64 matched Lean and the oracle on 121 boundary cases and 60,000 scenarios using seeds 17, 2718, and 65537. The reviewer control passed.
+
+Previous fingerprint `391c154593bc7fe085bcb377bdf7da62d9f6ceea501f0e4d82806005fa04d730`.
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `aaf6ac2e5e71c1e736bc3d32d79cf9ed06c4f5f6835a5045fd993acddefff30a`.
 
@@ -307,3 +321,14 @@ Reviewed the pinned Go source, Lean model and theorem, differential oracle, and 
 Previous evidence fingerprint `8c65af0afbcca6f86e975b4c03ee20cc1b69a23cb042d28091b22e65dcd7a3bd`.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent review refresh
+
+I checked the current Go 1.27.0 source, Lean theorem, differential
+driver and existing control. The theorem specifies the exact weighted payload sum for ordered high and low surrogates and U+FFFD for every other signed input. The pinned control rejects leaving the high payload unscaled for D801 DC02.
+The shared reviewer control passed on Go 1.27.0 darwin/arm64. The
+integrated target verification passed before this review refresh.
+
+## Exact independent replay
+
+The pinned Go and compiled Lean comparison passed 121 boundary cases and 20,000 each from seeds 17, 2718 and 65537 on darwin/arm64. The registered reviewer control passed. A temporary Lean mutation that modeled omitting the high-surrogate payload shift failed the proof. [Comparison](../../../../difftest/unicode/utf16/decoderune/check.go) · [Reviewer control](../../../../coverage/packages/unicode/utf16/controls/main.go)

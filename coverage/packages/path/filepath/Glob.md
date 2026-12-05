@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `9109c457258b3f0062eceaffd9c8aa792c5257af8fcc63f59d3a1f713b9b4853`
+## Current revalidation
+
+The source enters matching at depth zero, preserves literal path bytes after a successful lookup and returns ordered matches from the modeled tree. The literal branch has a theorem and the recursive cases are exercised by the differential and control. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `211319ac201934290efbe40df60c3c5e4d4799c81d68cf273eb7afa52e5c0f1a`
+
+Previous evidence digest `9109c457258b3f0062eceaffd9c8aa792c5257af8fcc63f59d3a1f713b9b4853`.
 
 ## Independent revalidation, 2026-11-28
 

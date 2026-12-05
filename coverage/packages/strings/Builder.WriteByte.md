@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `0a07a3fae016d2c8482d9217045932abf3368733343471023108e48d5c2c6837`
+## Pinned replay
+
+The full `strings` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Strings/BuilderWriteByte.lean) · [Comparison](../../../difftest/strings/builder-write-byte/check.go)
+
+Evidence SHA-256: `5b70203e2c8d900e603c37dd0f442c1de158720d622604390f1ce6db88b14f9e`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `e6dfefee9f75cc2f8748a20882aaf1fd436c5ef70591e173111d7fd0da0982fe`.
 

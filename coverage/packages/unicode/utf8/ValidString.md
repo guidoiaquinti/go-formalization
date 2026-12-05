@@ -2,7 +2,29 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `7f59b250bf99d9ff2de714e81c2db6f7c0867c4ff90aa4482f8287859d3c07c8`
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 19 comparisons and 17 controls passed. RuneStart exhausted all byte inputs. The word check compares both Lean widths and executes the eight-byte Go path on this host.
+
+Evidence SHA-256: `2fda05f5328c49859142725591a973e2a8f789965ff494118c1b414953baa9f0`
+
+
+## Current independent replay
+
+Go 1.27.0 on darwin/arm64 agreed on 66,603 boundary inputs and 60,000 samples, using 20,000 samples each from seeds 17, 2718, and 65537. The raw string implementation has the same block length guards and classifier decisions as the byte slice version. The registered theorems establish ASCII acceptance and conditional malformed-head rejection. The whole-string comparison uses an independent scalar oracle. All nine controls passed. The two altered implementations failed two and three fixtures.
+
+```sh
+GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/unicode/utf8/valid-string
+GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./coverage/packages/unicode/utf8/controls/ValidString
+```
+
+[Comparison](../../../../difftest/unicode/utf8/valid-string/check.go) · [Reviewer control](controls/ValidString/main.go)
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control rejected its altered behavior. The registered model and evidence continue to support the scoped claim.
+
+[Model](../../../../lean/GoLean/Unicode/Utf8/ValidString.lean) · [Comparison](../../../../difftest/unicode/utf8/valid-string/check.go)
 
 ## Independent revalidation, 2026-11-28
 
@@ -243,3 +265,5 @@ The direct darwin/arm64 comparison passed 66,603 boundary cases and 60,000 sampl
 The independent control passed nine fixtures, including UTF-8 after long ASCII prefixes. Accepting an overlong NUL failed two fixtures, and validating only the first rune failed three. Run `go run coverage/packages/unicode/utf8/controls/ValidString/main.go`.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `a77b2ed218ad263e9894846dd79c019efcc34c0252bf8d80fe2e4622de84fe3d`.

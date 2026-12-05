@@ -2,7 +2,32 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `bac1debd4fb202cb33c0a2002a8873bcd7091fc3da53d8b06eece85914920927`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. Swapping red and green disagreed on 192 of 256 native fixtures. The model preserves all four full-width fields in order.
+
+Evidence SHA-256: `3d2f4d81eb343256b2d4dc248a2149077d9380a4f7159466c8b193f6adcb8959`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `b8b0bf84cb9966400e7e5d3e8677169e4e1b6fa2b01d05b3be95af292878ec9b`.
+
+
+## Current independent review
+
+The source zero-extends each uint16 field in original order. The theorem establishes all four components without imposing a relationship between RGB and alpha. The oracle matched 1,296 boundary tuples and 60,000 generated tuples, including premultiplied and unrestricted fields. Swapping red and green failed 192 of 256 control tuples.
+
+The differential and registered control replay passed on Go 1.27.0 darwin/arm64 against the pinned compiled Lean executable. Sampled tuples used 20,000 cases each from seeds 17, 2718, and 65537. [Model](../../../../lean/GoLean/Image/Color/RGBA64.lean) · [Comparison](../../../../difftest/image/color/rgba64-rgba/check.go) · [Reviewer control](controls/RGBA64RGBA/main.go)
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. The kernel rejected swapping red and green.
+
+[Model](../../../../lean/GoLean/Image/Color/RGBA64.lean) · [Comparison](../../../../difftest/image/color/rgba64-rgba/check.go)
+
+Previous evidence SHA-256: `26e29d3ee8c2c109ed4bf1ca11d33487ce3d094c8caaad349a39c81087163e16`
 
 ## Independent revalidation, 2026-11-28
 
@@ -325,3 +350,5 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off go run coverage/packages/image/color/controls/RG
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `1ae91374d5d6ff162aebc1d4d96990848eab4bcd6be47c4e234f044431f40126`.

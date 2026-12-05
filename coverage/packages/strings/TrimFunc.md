@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `7fcf7fd639e39a04e6958a2ac27e45bafbf4ffe2ef9acb6437c3f2300c6ac497`
+## Pinned replay
+
+The full `strings` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Strings/TrimFunc.lean) · [Comparison](../../../difftest/strings/trim-func/check.go)
+
+Evidence SHA-256: `78c95736e8e6aea41c4cf4e88227a6095ddf8c113fddcfe61f067ca3a345f710`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `60fd109492768cafb669b93818118da7e2def77e985807cf38f4e3ad05013cbf`.
 

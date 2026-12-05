@@ -2,7 +2,21 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `818a9847a18c801fa8291ddd223c745126e0f70e6d939bdd7ae42cbd1f27ab7d`
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison passed 1,112 boundary cases and 60,000 samples using seeds 17, 2718, and 65537. The registered independent control passed and rejected the altered outcome described below. Checked the pinned branch behavior against the registered Lean theorem.
+
+[Model](../../../../lean/GoLean/Unicode/Utf16/Decode.lean) · [Comparison](../../../../difftest/unicode/utf16/decode/check.go)
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Evidence SHA-256: `096c12d04a6eaba1fc25f8c3c5a4235f53f0d2357f00340cc484fac68bd851b2`
+
+## Current revalidation
+
+The proof consumes valid pairs together and emits one replacement for each unpaired surrogate, preserving order. Go 1.27.0 darwin/arm64 matched Lean and the oracle on 1,112 boundary cases and 60,000 scenarios using seeds 17, 2718, and 65537. The reviewer control passed.
+
+Previous fingerprint `35addc5e181f3a7f12aa4a2dd1656c5e4f1a1dbde45a51d802ca02d7a5de77cc`.
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `a96ad90114d15caba0b9c45fce35721a81d1b136ff31303dd63eb678a30f1849`.
 
@@ -307,3 +321,14 @@ Reviewed the pinned Go source, Lean model and theorem, differential oracle, and 
 Previous evidence fingerprint `1cf0ee5dd0e00651df4bfd0f1bd08a85b7a4d81f74eeaff42d5cdc1cd30830d6`.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent review refresh
+
+I checked the current Go 1.27.0 source, Lean theorem, differential
+driver and existing control. The recursive theorem gives the output word and remaining input for every branch. The pinned control rejects swallowing the next high surrogate after an invalid one, which would otherwise destroy a valid pair. Slice capacity, nilness and backing storage remain outside scope.
+The shared reviewer control passed on Go 1.27.0 darwin/arm64. The
+integrated target verification passed before this review refresh.
+
+## Exact independent replay
+
+The pinned Go and compiled Lean comparison passed 1,112 boundary cases and 20,000 each from seeds 17, 2718 and 65537 on darwin/arm64. The registered reviewer control passed. A temporary Lean mutation that modeled consuming the next word after an unmatched surrogate failed the proof. [Comparison](../../../../difftest/unicode/utf16/decode/check.go) · [Reviewer control](../../../../coverage/packages/unicode/utf16/controls/main.go)

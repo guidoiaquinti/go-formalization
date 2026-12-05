@@ -2,7 +2,31 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `8316b1fd113d1e5d90ea87b9c8243e007592b74e5c53dc08bf8ffbfc3ed6dd5d`
+Evidence SHA-256: `40fbddbad607c31402c6dc5ed84378daadb4d18ccc19ab4f14093161e6796a05`
+
+## Independent proof revalidation
+
+The universal theorem proves the least exponent with a power strictly above the unsigned word and returns zero when that power does not fit. The independent reviewer masked the shift count modulo 32 on 32-bit words. The prior 64-bit examples still passed and the new width-parametric proof failed. The comparison passed 60,390 profiles with seeds `17`, `2718`, and `65537` on darwin/arm64. Native 32-bit execution remains unverified.
+
+## Prior review history
+
+Previous verdict was HOLLOW.
+
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=sort` passed 34 differential comparisons and 19 reviewer controls on Go 1.27.0, darwin/arm64. The registered theorems prove only zero, eight, and the 64-bit signed minimum. They do not prove that the result is the least strictly greater power of two for every native-width input or that overflow gives zero. The native boundary and sampled checks passed; the missing universal theorem is the review gap.
+
+Previous evidence digest `cb446b02c127193dd13ba9aeef9a7c3188e9ca59b88b3d1d2702e72dbb0a08b4`.
+
+Previous verdict **FAITHFUL**.
+
+## Pinned replay
+
+The full `sort` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Sort/BreakPatterns.lean) · [Comparison](../../../difftest/sort/break-patterns/check.go)
+
+Previous evidence digest `177b7bf7ffd68736a863ced7655bd9da5b5df5234fa6d2a546447e772d88f415`.
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `a9137549f3373495c5b7975de889b0655793533a8981db4d90af0beeadf39fbe`.
 

@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `f8ef8c5af8c4d9d9f608150537dd10f205757392b64830f2870649689075fa1c`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/TimerConstructors.lean) · [Comparison](../../../difftest/time/timer-constructors/check.go)
+
+Evidence SHA-256: `171e7cdb3ce7865594cca15e3fddb0630cbe543149e321d9fe7a897dc8315a63`
 
 The nonpositive guard precedes allocation and produces the pinned panic. Positive cases use the interval for both first deadline and recurrence. The four-nanosecond fixture rejects a one-nanosecond recurrence.
 

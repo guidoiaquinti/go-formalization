@@ -2,7 +2,21 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `8cf4f65b360b61d6a7c6bc02c0a6dd5fc4f7eaee87384616c4c524e5f2b529de`
+## Independent proof revalidation
+
+The general proof connects classification to exact half-index updates, including the terminal zero, positional packed byte encodings where applicable, and unchanged cells. Replacing the terminal zero with one failed the universal proof. The comparison passed 69,841 cases per declaration using seeds 17, 2718, and 65537.
+
+Pinned Go 1.27.0 darwin/arm64 and compiled Lean agreed. Nonnegative signed 32-bit symbols and suffix storage. Length-matched text and logical suffix workspace with representable values and additional preserved spare cells. Unmap takes the actual LMS count and a valid compact permutation. Malformed internal states are outside scope.
+
+## Prior review history
+
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/LmsLengthUnmap.lean) · [Comparison](../../../../difftest/index/suffixarray/lms-length-unmap/check.go)
+
+Evidence SHA-256: `de86c51cca6a4b85a59ee4cabf2d9632b8fc65eb4c106e2acde21f240bc86af0`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `5027b59fa27476c9f0f7342b5f3fd0e4cca6d7056670900c3013a364eeaa8ad5`.
 

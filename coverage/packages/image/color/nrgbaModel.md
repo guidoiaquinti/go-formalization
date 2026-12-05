@@ -2,7 +2,39 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `ca3cd15e6e13210869fc623cb91ef04789b0ba6f4132aa7e7a63d990608eb4ba`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The native control distinguishes uint32 wrapping before division from the result of widening the product. The theorem also specifies the opaque and zero-alpha branches.
+
+Evidence SHA-256: `f7388fdf0ec22171b801b6d70aac559543a0c9694e979e811a0fe1147c63f701`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `ba4cb5f432b4dd14aa483d7254aab51f8383d5fd97d92a5a5cec81563031db87`.
+
+
+## Current independent review
+
+The source preserves the exact NRGBA type, bypasses scaling for opaque callbacks, and returns transparent black for zero alpha. The theorem covers all three branches and includes the uint32 wrap before division for partial alpha. The registered wider-product mutant changes the red channel from 85 to 170 on R=65538, G=1, B=0x8000ff00, A=3. The registered theorems also cover the callback count and both panic paths. The differential uses a same-package overlay for the private entry point and checks panic identity for the callback. Runtime panic diagnostics are outside scope.
+
+The comparison passed 358 boundary cases and 20,000 each from seeds 17, 2718, and 65537 on Go 1.27.0 darwin/arm64. The registered reviewer control passed.
+
+```sh
+GOTOOLCHAIN=go1.27.0 GOWORK=off go run difftest/image/color/nrgba-model/check.go
+GOTOOLCHAIN=go1.27.0 GOWORK=off go run coverage/packages/image/color/controls/NRGBAModel/main.go
+```
+
+[Model](../../../../lean/GoLean/Image/Color/NRGBAModel.lean) · [Comparison](../../../../difftest/image/color/nrgba-model/check.go) · [Reviewer control](controls/NRGBAModel/main.go)
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. Checked zero and full alpha branches and rejection of the widened-product mutation.
+
+[Model](../../../../lean/GoLean/Image/Color/NRGBAModel.lean) · [Comparison](../../../../difftest/image/color/nrgba-model/check.go)
+
+Previous evidence digest `b783f5936df171fd0237a0d8d907afaac907897fabcbaa1f252cde8730487f70`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -293,3 +325,5 @@ The same-package overlay exercises the private Go function and checks the concre
 The reviewer control runs `go run coverage/packages/image/color/controls/NRGBAModel/main.go`. For callback words (65538, 1, 0x8000ff00, 3), the exported adapter invokes the callback once and returns channels (85, 85, 0, 0). The mutant widens the product to uint64 before division and returns (170, 85, 171, 0), demonstrating that omitting the uint32 overflow changes the result.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `5f72d4e7d909d2065e6ed722e95599a6f80d112dec37d7d24631642aca5f6dc2`.

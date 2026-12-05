@@ -1,0 +1,590 @@
+{
+  "BuildMode.Set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/Modes.lean",
+    "check": "difftest/cmd/link/internal/ld/modes/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 6,376 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering all recognized target profiles, named flags, enum values, error strings and receiver state.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.Modes.buildModeSet",
+    "claim": "Parses known build flags, remaps exe to pie where required, and retains assignment when a recognized mode is unsupported.",
+    "limits": "Non-nil receivers and Go 1.27.0 gc platform policy. Each enum word and known flag are exercised; unknown flag byte strings are sampled. The comparison sets buildcfg target fields directly and does not invoke linking or model concurrency.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.Modes.buildModeSet_darwinExe"
+    ]
+  },
+  "BuildMode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/Modes.lean",
+    "check": "difftest/cmd/link/internal/ld/modes/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 6,376 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering all recognized target profiles, named flags, enum values, error strings and receiver state.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.Modes.buildModeString",
+    "claim": "Formats each uint8 build mode including the empty unset rendering and numeric fallback.",
+    "limits": "Non-nil receivers and Go 1.27.0 gc platform policy. Each enum word and known flag are exercised; unknown flag byte strings are sampled. The comparison sets buildcfg target fields directly and does not invoke linking or model concurrency.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.Modes.buildModeString_unset"
+    ]
+  },
+  "LinkMode.Set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/Modes.lean",
+    "check": "difftest/cmd/link/internal/ld/modes/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 6,376 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering all recognized target profiles, named flags, enum values, error strings and receiver state.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.Modes.linkModeSet",
+    "claim": "Parses known link flags and preserves the receiver on rejection.",
+    "limits": "Non-nil receivers and Go 1.27.0 gc platform policy. Each enum word and known flag are exercised; unknown flag byte strings are sampled. The comparison sets buildcfg target fields directly and does not invoke linking or model concurrency.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.Modes.linkModeSet_empty"
+    ]
+  },
+  "LinkMode.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/Modes.lean",
+    "check": "difftest/cmd/link/internal/ld/modes/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 6,376 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering all recognized target profiles, named flags, enum values, error strings and receiver state.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.Modes.linkModeString",
+    "claim": "Formats each uint8 link mode including numeric fallback.",
+    "limits": "Non-nil receivers and Go 1.27.0 gc platform policy. Each enum word and known flag are exercised; unknown flag byte strings are sampled. The comparison sets buildcfg target fields directly and does not invoke linking or model concurrency.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.Modes.linkModeString_auto"
+    ]
+  },
+  "mustLinkExternal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/LinkPolicy.lean",
+    "check": "difftest/cmd/link/internal/ld/link-policy/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 7,560 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), varying target fields, flags, mode, environment override, reasons, and recoverable fatal diagnostics.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.LinkPolicy.mustLinkExternal",
+    "claim": "Returns the first applicable reason forcing external linking.",
+    "limits": "Bounded linker configuration state with verbosity zero and representative package list. The Go test sets linker globals and uses the halt-on-error flag to observe the fatal diagnostic and error counter. Actual process exit, verbose logging, real object/linker setup and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.LinkPolicy.mustLinkExternal_msan"
+    ]
+  },
+  "determineLinkMode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/LinkPolicy.lean",
+    "check": "difftest/cmd/link/internal/ld/link-policy/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 7,560 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), varying target fields, flags, mode, environment override, reasons, and recoverable fatal diagnostics.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.LinkPolicy.determineLinkMode",
+    "claim": "Chooses or preserves linker mode and produces a fatal diagnostic if internal linking cannot satisfy the configuration.",
+    "limits": "Bounded linker configuration state with verbosity zero and representative package list. The Go test sets linker globals and uses the halt-on-error flag to observe the fatal diagnostic and error counter. Actual process exit, verbose logging, real object/linker setup and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.LinkPolicy.determineLinkMode_explicitExternal"
+    ]
+  },
+  "AtExit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/ExitText.lean",
+    "check": "difftest/cmd/link/internal/ld/exit-text/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 350 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering reverse callback order, registration during execution, recoverable panics, retries, byte trimming and short destinations.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.ExitText.atExit",
+    "claim": "Appends a callback to the exit queue without executing it.",
+    "limits": "Bounded callback queues with ordinary callbacks, callbacks appending one new entry, explicit panic and nil callback. Text inputs and destinations are bounded. Actual process exit, arbitrary callback side effects, nested drain calls, unbounded sizes and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.ExitText.atExit_empty"
+    ]
+  },
+  "runAtExitFuncs": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/ExitText.lean",
+    "check": "difftest/cmd/link/internal/ld/exit-text/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 350 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering reverse callback order, registration during execution, recoverable panics, retries, byte trimming and short destinations.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.ExitText.runAtExitFuncs",
+    "claim": "Executes callbacks in reverse order and clears the queue after successful completion, with panic and added-registration behavior preserved.",
+    "limits": "Bounded callback queues with ordinary callbacks, callbacks appending one new entry, explicit panic and nil callback. Text inputs and destinations are bounded. Actual process exit, arbitrary callback side effects, nested drain calls, unbounded sizes and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.ExitText.runAtExitFuncs_empty"
+    ]
+  },
+  "artrim": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/ExitText.lean",
+    "check": "difftest/cmd/link/internal/ld/exit-text/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 350 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering reverse callback order, registration during execution, recoverable panics, retries, byte trimming and short destinations.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.ExitText.artrim",
+    "claim": "Trims only leading and trailing ASCII spaces and preserves remaining bytes.",
+    "limits": "Bounded callback queues with ordinary callbacks, callbacks appending one new entry, explicit panic and nil callback. Text inputs and destinations are bounded. Actual process exit, arbitrary callback side effects, nested drain calls, unbounded sizes and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.ExitText.artrim_spaces"
+    ]
+  },
+  "stringtouint32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/ExitText.lean",
+    "check": "difftest/cmd/link/internal/ld/exit-text/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 350 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), covering reverse callback order, registration during execution, recoverable panics, retries, byte trimming and short destinations.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.ExitText.stringToUint32",
+    "claim": "Packs input into little-endian uint32 words, zero-padding partial words and preserving writes before a destination bounds panic.",
+    "limits": "Bounded callback queues with ordinary callbacks, callbacks appending one new entry, explicit panic and nil callback. Text inputs and destinations are bounded. Actual process exit, arbitrary callback side effects, nested drain calls, unbounded sizes and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.ExitText.stringToUint32_empty"
+    ]
+  },
+  "NewOutBuf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufWords.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-words/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 64 explicit traces plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Covers two genuine target byte orders, signed seeks, zero-filled gaps, overlaps, constructor and cursor state.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufWords.newOutBuf",
+    "claim": "Preserves the architecture and starts an empty output buffer.",
+    "limits": "In-memory heap-backed output buffer. Seek accepts signed offsets; writes use small nonnegative positions. File mappings, view writes, heap flush threshold, invalid writes, allocation failures and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufWords.newOutBuf_empty"
+    ]
+  },
+  "OutBuf.SeekSet": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufWords.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-words/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 64 explicit traces plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Covers two genuine target byte orders, signed seeks, zero-filled gaps, overlaps, constructor and cursor state.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufWords.seekSet",
+    "claim": "Sets the signed cursor without changing storage.",
+    "limits": "In-memory heap-backed output buffer. Seek accepts signed offsets; writes use small nonnegative positions. File mappings, view writes, heap flush threshold, invalid writes, allocation failures and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufWords.seekSet_position"
+    ]
+  },
+  "OutBuf.Offset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufWords.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-words/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 64 explicit traces plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Covers two genuine target byte orders, signed seeks, zero-filled gaps, overlaps, constructor and cursor state.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufWords.offset",
+    "claim": "Returns the current signed cursor.",
+    "limits": "In-memory heap-backed output buffer. Seek accepts signed offsets; writes use small nonnegative positions. File mappings, view writes, heap flush threshold, invalid writes, allocation failures and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufWords.offset_seekSet"
+    ]
+  },
+  "OutBuf.Write8": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufWords.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-words/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 64 explicit traces plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Covers two genuine target byte orders, signed seeks, zero-filled gaps, overlaps, constructor and cursor state.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufWords.write8",
+    "claim": "Writes one byte and advances the cursor by one.",
+    "limits": "In-memory heap-backed output buffer. Seek accepts signed offsets; writes use small nonnegative positions. File mappings, view writes, heap flush threshold, invalid writes, allocation failures and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufWords.write8_offset"
+    ]
+  },
+  "OutBuf.WriteByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufWords.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-words/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 64 explicit traces plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Covers two genuine target byte orders, signed seeks, zero-filled gaps, overlaps, constructor and cursor state.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufWords.writeByte",
+    "claim": "Writes one byte and returns nil error.",
+    "limits": "In-memory heap-backed output buffer. Seek accepts signed offsets; writes use small nonnegative positions. File mappings, view writes, heap flush threshold, invalid writes, allocation failures and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufWords.writeByte_noError"
+    ]
+  },
+  "OutBuf.Write16": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufWords.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-words/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 64 explicit traces plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Covers two genuine target byte orders, signed seeks, zero-filled gaps, overlaps, constructor and cursor state.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufWords.write16",
+    "claim": "Writes two bytes in target byte order and advances by two.",
+    "limits": "In-memory heap-backed output buffer. Seek accepts signed offsets; writes use small nonnegative positions. File mappings, view writes, heap flush threshold, invalid writes, allocation failures and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufWords.write16_offset"
+    ]
+  },
+  "OutBuf.Write32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufWords.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-words/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 64 explicit traces plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Covers two genuine target byte orders, signed seeks, zero-filled gaps, overlaps, constructor and cursor state.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufWords.write32",
+    "claim": "Writes four bytes in target byte order and advances by four.",
+    "limits": "In-memory heap-backed output buffer. Seek accepts signed offsets; writes use small nonnegative positions. File mappings, view writes, heap flush threshold, invalid writes, allocation failures and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufWords.write32_offset"
+    ]
+  },
+  "OutBuf.Write32b": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufWords.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-words/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 64 explicit traces plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Covers two genuine target byte orders, signed seeks, zero-filled gaps, overlaps, constructor and cursor state.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufWords.write32b",
+    "claim": "Writes four bytes in big-endian order and advances by four.",
+    "limits": "In-memory heap-backed output buffer. Seek accepts signed offsets; writes use small nonnegative positions. File mappings, view writes, heap flush threshold, invalid writes, allocation failures and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufWords.write32b_offset"
+    ]
+  },
+  "OutBuf.Write64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufWords.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-words/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 64 explicit traces plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Covers two genuine target byte orders, signed seeks, zero-filled gaps, overlaps, constructor and cursor state.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufWords.write64",
+    "claim": "Writes eight bytes in target byte order and advances by eight.",
+    "limits": "In-memory heap-backed output buffer. Seek accepts signed offsets; writes use small nonnegative positions. File mappings, view writes, heap flush threshold, invalid writes, allocation failures and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufWords.write64_offset"
+    ]
+  },
+  "OutBuf.Write64b": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufWords.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-words/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 64 explicit traces plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Covers two genuine target byte orders, signed seeks, zero-filled gaps, overlaps, constructor and cursor state.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufWords.write64b",
+    "claim": "Writes eight bytes in big-endian order and advances by eight.",
+    "limits": "In-memory heap-backed output buffer. Seek accepts signed offsets; writes use small nonnegative positions. File mappings, view writes, heap flush threshold, invalid writes, allocation failures and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufWords.write64b_offset"
+    ]
+  },
+  "OutBuf.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufText.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-text/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 76 explicit traces plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Includes overwrites, gaps, negative widths, zero/repeated pad, independent source and returned alias controls.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufText.write",
+    "claim": "Copies input bytes to the cursor and reports the full write count with nil error.",
+    "limits": "Bounded heap-backed output with nonnegative cursor; nonempty padding when padding is needed. The model tracks byte contents, while Go checks source copying, overlap and alias identity. File mappings, views, empty pad with required growth, invalid seeks and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufText.write_count"
+    ]
+  },
+  "OutBuf.WriteString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufText.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-text/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 76 explicit traces plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Includes overwrites, gaps, negative widths, zero/repeated pad, independent source and returned alias controls.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufText.writeString",
+    "claim": "Copies string bytes and advances the cursor by the byte length.",
+    "limits": "Bounded heap-backed output with nonnegative cursor; nonempty padding when padding is needed. The model tracks byte contents, while Go checks source copying, overlap and alias identity. File mappings, views, empty pad with required growth, invalid seeks and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufText.writeString_offset"
+    ]
+  },
+  "OutBuf.WriteStringN": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufText.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-text/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 76 explicit traces plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Includes overwrites, gaps, negative widths, zero/repeated pad, independent source and returned alias controls.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufText.writeStringN",
+    "claim": "Truncates or zero-pads to the requested byte count, rejecting negative counts before writing.",
+    "limits": "Bounded heap-backed output with nonnegative cursor; nonempty padding when padding is needed. The model tracks byte contents, while Go checks source copying, overlap and alias identity. File mappings, views, empty pad with required growth, invalid seeks and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufText.writeStringN_negative"
+    ]
+  },
+  "OutBuf.WriteStringPad": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufText.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-text/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 76 explicit traces plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Includes overwrites, gaps, negative widths, zero/repeated pad, independent source and returned alias controls.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufText.writeStringPad",
+    "claim": "Truncates or pads with a repeated nonempty pattern, rejecting negative counts before writing.",
+    "limits": "Bounded heap-backed output with nonnegative cursor; nonempty padding when padding is needed. The model tracks byte contents, while Go checks source copying, overlap and alias identity. File mappings, views, empty pad with required growth, invalid seeks and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufText.writeStringPad_negative"
+    ]
+  },
+  "OutBuf.Data": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufText.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-text/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 76 explicit traces plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Includes overwrites, gaps, negative widths, zero/repeated pad, independent source and returned alias controls.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufText.data",
+    "claim": "Returns the heap-backed output bytes without changing the cursor.",
+    "limits": "Bounded heap-backed output with nonnegative cursor; nonempty padding when padding is needed. The model tracks byte contents, while Go checks source copying, overlap and alias identity. File mappings, views, empty pad with required growth, invalid seeks and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufText.data_empty"
+    ]
+  },
+  "OutBuf.View": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufStorage.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-storage/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 523 explicit traces plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including nine true file mappings, view aliasing, cursor conversion and bounded storage/migration.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufStorage.view",
+    "claim": "Creates a view with shared output storage and the requested signed cursor.",
+    "limits": "Bounded writes below the heap flush threshold and successful native mappings. Heap migration and persisted bytes are checked using small temporary files. OS mapping failures, automatic heap threshold flush, potentially overflowing writes, and concurrent access are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufStorage.view_offset"
+    ]
+  },
+  "OutBuf.isMmapped": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufStorage.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-storage/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 523 explicit traces plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including nine true file mappings, view aliasing, cursor conversion and bounded storage/migration.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufStorage.isMmapped",
+    "claim": "Reports whether the mapped region has nonzero length.",
+    "limits": "Bounded writes below the heap flush threshold and successful native mappings. Heap migration and persisted bytes are checked using small temporary files. OS mapping failures, automatic heap threshold flush, potentially overflowing writes, and concurrent access are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufStorage.isMmapped_empty"
+    ]
+  },
+  "OutBuf.writeLoc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufStorage.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-storage/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 523 explicit traces plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including nine true file mappings, view aliasing, cursor conversion and bounded storage/migration.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufStorage.writeLoc",
+    "claim": "Selects mapped or heap storage, growing the heap with zeros where permitted and rejecting growth through views.",
+    "limits": "Bounded writes below the heap flush threshold and successful native mappings. Heap migration and persisted bytes are checked using small temporary files. OS mapping failures, automatic heap threshold flush, potentially overflowing writes, and concurrent access are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufStorage.writeLoc_mapped"
+    ]
+  },
+  "OutBuf.copyHeap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufStorage.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-storage/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 523 explicit traces plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including nine true file mappings, view aliasing, cursor conversion and bounded storage/migration.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufStorage.copyHeap",
+    "claim": "Migrates heap bytes into the file mapping while preserving the cursor, or reports unmapped state and rejects mapped views.",
+    "limits": "Bounded writes below the heap flush threshold and successful native mappings. Heap migration and persisted bytes are checked using small temporary files. OS mapping failures, automatic heap threshold flush, potentially overflowing writes, and concurrent access are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufStorage.copyHeap_unmapped"
+    ]
+  },
+  "OutBuf.Open": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufLifecycle.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-lifecycle/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 672 exhaustive bounded profiles across handle state, path availability, close mode, view, three offsets, and all byte strings of length at most two over {0,255}. Includes real file creation, truncation, retained bytes, write and close errors and view rejection.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufLifecycle.openFile",
+    "claim": "Opens and truncates output, resetting cursor and name on success and preserving state on open failure.",
+    "limits": "Bounded unmapped buffers and real files at position zero. Open failures are already-open and nonexistent-parent errors. Close failures use read-only or preclosed handles. Mapped flushes, OS-specific permission and I/O failures, arbitrary file positions, and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufLifecycle.openFile_openHandle"
+    ]
+  },
+  "OutBuf.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufLifecycle.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-lifecycle/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 672 exhaustive bounded profiles across handle state, path availability, close mode, view, three offsets, and all byte strings of length at most two over {0,255}. Includes real file creation, truncation, retained bytes, write and close errors and view rejection.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufLifecycle.close",
+    "claim": "Flushes heap bytes and closes the file, rejecting views and retaining the handle on failure.",
+    "limits": "Bounded unmapped buffers and real files at position zero. Open failures are already-open and nonexistent-parent errors. Close failures use read-only or preclosed handles. Mapped flushes, OS-specific permission and I/O failures, arbitrary file positions, and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufLifecycle.close_view"
+    ]
+  },
+  "OutBuf.ErrorClose": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/OutBufLifecycle.lean",
+    "check": "difftest/cmd/link/internal/ld/outbuf-lifecycle/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 672 exhaustive bounded profiles across handle state, path availability, close mode, view, three offsets, and all byte strings of length at most two over {0,255}. Includes real file creation, truncation, retained bytes, write and close errors and view rejection.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.OutBufLifecycle.errorClose",
+    "claim": "Closes without flushing pending heap bytes, releases the handle even on close error, and panics on views.",
+    "limits": "Bounded unmapped buffers and real files at position zero. Open failures are already-open and nonexistent-parent errors. Close failures use read-only or preclosed handles. Mapped flushes, OS-specific permission and I/O failures, arbitrary file positions, and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.OutBufLifecycle.errorClose_view"
+    ]
+  },
+  "OutBuf.WriteSym": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/SymbolOutput.lean",
+    "check": "difftest/cmd/link/internal/ld/symbol-output/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 192 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including generated and ordinary loader symbols, returned aliases, ordered blocks, and repeated or zero padding.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.SymbolOutput.writeSym",
+    "claim": "Copies ordinary external symbol data, or reserves generated symbol storage, returning the selected output window.",
+    "limits": "Bounded heap-backed output and ordered top-level loader symbols without relocations. WriteSym uses external symbol payloads and has Go alias controls. Blocks fit within a single synchronous chunk and use ordinary symbols. Relocations, generated block callbacks, subsymbols, mapped writes and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.SymbolOutput.writeSym_ordinary"
+    ]
+  },
+  "CodeblkPad": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/SymbolOutput.lean",
+    "check": "difftest/cmd/link/internal/ld/symbol-output/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 192 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including generated and ordinary loader symbols, returned aliases, ordered blocks, and repeated or zero padding.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.SymbolOutput.codeblkPad",
+    "claim": "Writes bounded text blocks from ordered symbols, padding gaps and symbol slack with the requested bytes.",
+    "limits": "Bounded heap-backed output and ordered top-level loader symbols without relocations. WriteSym uses external symbol payloads and has Go alias controls. Blocks fit within a single synchronous chunk and use ordinary symbols. Relocations, generated block callbacks, subsymbols, mapped writes and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.SymbolOutput.codeblkPad_empty"
+    ]
+  },
+  "DatblkBytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/SymbolOutput.lean",
+    "check": "difftest/cmd/link/internal/ld/symbol-output/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 192 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including generated and ordinary loader symbols, returned aliases, ordered blocks, and repeated or zero padding.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.SymbolOutput.datblkBytes",
+    "claim": "Returns bounded data blocks using zero-filled gaps and symbol slack.",
+    "limits": "Bounded heap-backed output and ordered top-level loader symbols without relocations. WriteSym uses external symbol payloads and has Go alias controls. Blocks fit within a single synchronous chunk and use ordinary symbols. Relocations, generated block callbacks, subsymbols, mapped writes and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.SymbolOutput.datblkBytes_empty"
+    ]
+  },
+  "ElfSymForReloc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/EntryGot.lean",
+    "check": "difftest/cmd/link/internal/ld/entry-got/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 252 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Includes genuine loader symbols and ELF32/64 targets, numeric and symbolic entries, errors, local indexes, GOT idempotence, and dynamic registration.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.EntryGot.elfSymForReloc",
+    "claim": "Selects the assigned local ELF symbol index when present or the ordinary index otherwise.",
+    "limits": "Bounded ordinary metadata on 386/AMD64 ELF targets and one fixture import name without library annotation. Go checks relocation and dynamic symbol bytes. Mach-O binding, other object formats, libraries and cgo exports, actual linked objects, and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.EntryGot.elfSymForReloc_local"
+    ]
+  },
+  "Entryvalue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/EntryGot.lean",
+    "check": "difftest/cmd/link/internal/ld/entry-got/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 252 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Includes genuine loader symbols and ELF32/64 targets, numeric and symbolic entries, errors, local indexes, GOT idempotence, and dynamic registration.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.EntryGot.entryvalue",
+    "claim": "Determines the linker entry address from numeric input or loader symbol metadata, including diagnostic paths.",
+    "limits": "Bounded ordinary metadata on 386/AMD64 ELF targets and one fixture import name without library annotation. Go checks relocation and dynamic symbol bytes. Mach-O binding, other object formats, libraries and cgo exports, actual linked objects, and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.EntryGot.entryvalue_empty"
+    ]
+  },
+  "AddGotSym": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/EntryGot.lean",
+    "check": "difftest/cmd/link/internal/ld/entry-got/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 252 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Includes genuine loader symbols and ELF32/64 targets, numeric and symbolic entries, errors, local indexes, GOT idempotence, and dynamic registration.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.EntryGot.addGotSym",
+    "claim": "Idempotently appends GOT storage and ELF32 or ELF64 relocation metadata for a dynamic import, registering its dynamic symbol when necessary.",
+    "limits": "Bounded ordinary metadata on 386/AMD64 ELF targets and one fixture import name without library annotation. Go checks relocation and dynamic symbol bytes. Mach-O binding, other object formats, libraries and cgo exports, actual linked objects, and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.EntryGot.addGotSym_existing"
+    ]
+  },
+  "Adddynsym": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/ELFDynamic.lean",
+    "check": "difftest/cmd/link/internal/ld/elf-dynamic/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 384 explicit profiles plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with ELF32/64 little and big endian targets, dynamic dispatch and error callbacks, symbol records, DT_NEEDED and exact relocation metadata.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.ELFDynamic.addDynsym",
+    "claim": "Dispatches dynamic symbol registration, preserving existing/external entries and emitting ELF dynamic symbol and library metadata for represented symbols.",
+    "limits": "Bounded genuine loader symbols and 386/MIPS/AMD64/PPC64 descriptors for in-memory metadata construction. ELF import or cgo-exported text symbols have a fixed name and optional fixture library. Other symbol families, target architectures, final relocation application, full linking and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.ELFDynamic.addDynsym_external"
+    ]
+  },
+  "Elfwritedynent": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/ELFDynamic.lean",
+    "check": "difftest/cmd/link/internal/ld/elf-dynamic/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 384 explicit profiles plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with ELF32/64 little and big endian targets, dynamic dispatch and error callbacks, symbol records, DT_NEEDED and exact relocation metadata.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.ELFDynamic.elfWriteDynent",
+    "claim": "Appends a dynamic tag and literal value in the selected ELF word size and target byte order.",
+    "limits": "Bounded genuine loader symbols and 386/MIPS/AMD64/PPC64 descriptors for in-memory metadata construction. ELF import or cgo-exported text symbols have a fixed name and optional fixture library. Other symbol families, target architectures, final relocation application, full linking and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.ELFDynamic.elfWriteDynent_size"
+    ]
+  },
+  "Elfwritedynentsymplus": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/ELFDynamic.lean",
+    "check": "difftest/cmd/link/internal/ld/elf-dynamic/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 384 explicit profiles plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with ELF32/64 little and big endian targets, dynamic dispatch and error callbacks, symbol records, DT_NEEDED and exact relocation metadata.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.ELFDynamic.elfWriteDynentSymPlus",
+    "claim": "Appends a dynamic tag and an address slot with a relocation carrying the requested symbol and addend.",
+    "limits": "Bounded genuine loader symbols and 386/MIPS/AMD64/PPC64 descriptors for in-memory metadata construction. ELF import or cgo-exported text symbols have a fixed name and optional fixture library. Other symbol families, target architectures, final relocation application, full linking and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.ELFDynamic.elfWriteDynentSymPlus_addend"
+    ]
+  },
+  "AddMachoSym": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/SymbolRegistration.lean",
+    "check": "difftest/cmd/link/internal/ld/symbol-registration/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 67,863 exhaustive bounded traces over sequences of up to four operations, six loader symbol shapes and three pre-states, including duplicates, interleaved calls and Mach-O class precedence.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.SymbolRegistration.addMachoSym",
+    "claim": "Assigns a dynamic symbol index, appends the symbol in registration order, and increments its class count including on duplicate registration.",
+    "limits": "Bounded registration state with genuine loader symbol IDs. PE label membership and Mach-O ordering and counters are observed. Final Mach-O sorting, emitted Mach-O/COFF data, counter overflow, invalid IDs and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.SymbolRegistration.addMachoSym_next"
+    ]
+  },
+  "AddPELabelSym": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/SymbolRegistration.lean",
+    "check": "difftest/cmd/link/internal/ld/symbol-registration/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 67,863 exhaustive bounded traces over sequences of up to four operations, six loader symbol shapes and three pre-states, including duplicates, interleaved calls and Mach-O class precedence.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.SymbolRegistration.addPELabelSym",
+    "claim": "Marks a genuine loader symbol as a PE label idempotently and preserves Mach-O registration order.",
+    "limits": "Bounded registration state with genuine loader symbol IDs. PE label membership and Mach-O ordering and counters are observed. Final Mach-O sorting, emitted Mach-O/COFF data, counter overflow, invalid IDs and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.SymbolRegistration.addPELabelSym_order"
+    ]
+  },
+  "symkind": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/MachoOrder.lean",
+    "check": "difftest/cmd/link/internal/ld/macho-order/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 144 explicit profiles plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with genuine loader metadata, varied flags, split markers, imports, repeated text symbols and macOS rename.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.MachoOrder.symkind",
+    "claim": "Classifies genuine loader symbols into local, external definition and undefined groups.",
+    "limits": "Bounded fresh collection state, loaded linker contexts and representative genuine external symbols. A fixed simple plugin prefix and the readdir_r import rename are represented. Content-hashed text, nonidentical symbols with equal sort keys, unreachable dynamic exports, other symbol classes and final output emission are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.MachoOrder.symkind_undefined"
+    ]
+  },
+  "machoShouldExport": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/MachoOrder.lean",
+    "check": "difftest/cmd/link/internal/ld/macho-order/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 144 explicit profiles plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with genuine loader metadata, varied flags, split markers, imports, repeated text symbols and macOS rename.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.MachoOrder.machoShouldExport",
+    "claim": "Selects dynamic exports using locality, plugin prefix, special Go names and writable sections.",
+    "limits": "Bounded fresh collection state, loaded linker contexts and representative genuine external symbols. A fixed simple plugin prefix and the readdir_r import rename are represented. Content-hashed text, nonidentical symbols with equal sort keys, unreachable dynamic exports, other symbol classes and final output emission are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.MachoOrder.machoShouldExport_local"
+    ]
+  },
+  "collectmachosyms": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/MachoOrder.lean",
+    "check": "difftest/cmd/link/internal/ld/macho-order/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 144 explicit profiles plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with genuine loader metadata, varied flags, split markers, imports, repeated text symbols and macOS rename.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.MachoOrder.collectmachosyms",
+    "claim": "Collects text markers, eligible text/data and imports in source order, including the represented macOS rename.",
+    "limits": "Bounded fresh collection state, loaded linker contexts and representative genuine external symbols. A fixed simple plugin prefix and the readdir_r import rename are represented. Content-hashed text, nonidentical symbols with equal sort keys, unreachable dynamic exports, other symbol classes and final output emission are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.MachoOrder.collectmachosyms_empty"
+    ]
+  },
+  "machosymorder": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/MachoOrder.lean",
+    "check": "difftest/cmd/link/internal/ld/macho-order/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 144 explicit profiles plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with genuine loader metadata, varied flags, split markers, imports, repeated text symbols and macOS rename.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.MachoOrder.machosymorder",
+    "claim": "Collects and sorts Mach-O symbols by kind and external name and assigns the resulting dynamic indexes.",
+    "limits": "Bounded fresh collection state, loaded linker contexts and representative genuine external symbols. A fixed simple plugin prefix and the readdir_r import rename are represented. Content-hashed text, nonidentical symbols with equal sort keys, unreachable dynamic exports, other symbol classes and final output emission are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.MachoOrder.machosymorder_empty"
+    ]
+  },
+  "machosymtab": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/MachoTables.lean",
+    "check": "difftest/cmd/link/internal/ld/macho-tables/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 144 explicit profiles plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including 32/64-bit records, ordinary symbol classes, middle-dot conversion, carrier sections and indirect symbol ranges.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.MachoTables.machosymtab",
+    "claim": "Emits ordered little-endian Mach-O symbol records and name bytes with visibility, section, and address fields.",
+    "limits": "Bounded ordered lists of genuine loader symbols and little-endian 386/AMD64 descriptors. The check compares symbol and string bytes and load command fields. ABI wrapper mangling, missing sections, full Mach-O image emission, unrelated architectures and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.MachoTables.machosymtab_empty"
+    ]
+  },
+  "machodysymtab": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Link/Internal/Ld/MachoTables.lean",
+    "check": "difftest/cmd/link/internal/ld/macho-tables/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 exact calls from a same-package overlay. 144 explicit profiles plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including 32/64-bit records, ordinary symbol classes, middle-dot conversion, carrier sections and indirect symbol ranges.",
+    "model_symbol": "GoLean.Cmd.Link.Internal.Ld.MachoTables.machodysymtab",
+    "claim": "Emits the Mach-O dynamic symbol load command fields for symbol ranges and the indirect symbol table.",
+    "limits": "Bounded ordered lists of genuine loader symbols and little-endian 386/AMD64 descriptors. The check compares symbol and string bytes and load command fields. ABI wrapper mangling, missing sections, full Mach-O image emission, unrelated architectures and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Cmd.Link.Internal.Ld.MachoTables.machodysymtab_length"
+    ]
+  }
+}

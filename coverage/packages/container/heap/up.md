@@ -2,7 +2,29 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `ad57403211adc408366a22897daf2d28e56821d86b85d9e66f60d0321d5c131a`
+An independent reviewer confirmed the registered theorems characterize the normal-return callback trace and checked the pinned source. All seven comparisons (462,634 profiles) and seven controls (37 fixed cases) passed on Go 1.27.0, darwin/arm64.
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Evidence SHA-256: `e6e212ebe463e6fae00dc56d3b97050da7aaf5361d5b7e0e99d8c7684ee99040`
+
+Independent revalidation passed 62,056 profiles and the registered reviewer control on Go 1.27.0 darwin/arm64. The sampled profiles used seeds 17, 2718 and 65537. The reviewer checked the normal-return callback trace against the pinned source.
+
+## Current revalidation
+
+The scoped replay passed 62,056 scenarios. The independent control rejected the wrong parent formula and a comparison at the root on three of six inputs each.
+
+The trace stops before a comparison at the root and swaps only after a true comparison with the parent. The controls reject wrong parent arithmetic and a comparison at the root. Go 1.27.0 darwin/arm64 matched Lean and the oracle on 2,056 boundaries and 60,000 scenarios using seeds 17, 2718, and 65537. All 6 control fixtures passed. The claim covers normal-return scripted callbacks.
+
+Previous fingerprint `c6cb40048e94028a9505aa28b83fdf9debb6ce330213042b3c2c00b3f1a5c1ac`.
+
+## Independent replay
+
+The pinned up terminates at the root before any Less call, otherwise visits the parent at (child minus one)/2, compares child to parent, and swaps in parent-child order before continuing. The branch theorems and one-based ancestor oracle cover the order and consumed decisions. All 2,056 boundaries and 60,000 seeded cases passed. Six controls passed, rejecting the wrong parent formula and a redundant root comparison on three cases each.
+
+The replay used Go 1.27.0 darwin/arm64, with 20,000 scenarios per seed 17, 2718 and 65537. Run `make diff TARGET=container/heap PACKAGE=container/heap SYMBOL=up`. Scope is the registered normal-return callback behavior.
+
+The independent reviewer checked the integrated Down and Init proof additions against this declaration. The executable model, differential driver, and review control match the previously reviewed evidence.
 
 I compared the integrated ToInt and URL reference-resolution changes with the scoped evidence. The previously reviewed model, Go comparison and reviewer control are unchanged. The test counts and mutation outcomes recorded in this note still apply.
 
@@ -170,3 +192,16 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off CGO_ENABLED=0 go run difftest/container/heap/up/
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent re-review
+
+I checked the scoped model and theorem statements against pinned Go 1.27.0,
+then inspected the current differential and mutation control. The model
+and its proofs characterize the claimed callback trace for this declaration.
+Delegated helpers retain their own proof obligations. The current target
+replay passed all seven heap comparisons and their registered controls.
+This verdict covers the trace and value behavior recorded above.
+
+## Exact independent replay
+
+The pinned Go and compiled Lean comparison passed 2,056 boundaries and 20,000 each from seeds 17, 2718 and 65537 on darwin/arm64. Six reviewer fixtures passed. Replacing the ancestor formula with child divided by two and comparing before checking for the root each changed three fixtures. The wrong parent formula also failed the Lean stop and swap proofs. [Comparison](../../../../difftest/container/heap/up/check.go) · [Reviewer control](../../../../difftest/container/heap/up/review/main.go)

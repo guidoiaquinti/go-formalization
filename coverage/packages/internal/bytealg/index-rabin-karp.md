@@ -1,8 +1,24 @@
 # Independent review of `internal/bytealg.IndexRabinKarp`
 
-**Verdict: FAITHFUL**
+**Verdict: HOLLOW**
 
-Evidence SHA-256: `cbe002089d25c7b5f586fd1074ef970b94e0230a631508e1fccd918ba14184cb`
+The registered theorems establish the bounds outcome and one rejected equal-hash window. A general theorem must show that rolling preserves the recomputed window hash, successful output is the first exact occurrence, and minus one means there is no matching window.
+
+The registered comparison and reviewer control passed on Go 1.27.0 and Lean 4.35.0 on darwin/arm64. The verdict records a theorem-coverage gap in the current evidence.
+
+Evidence SHA-256: `6dbec9f6fa95afbf0b2a64c7cb5e4bd12b24f8284d0727030f5b15cb87bc0e55`
+
+## Previous review history
+
+Previous verdict was FAITHFUL.
+
+## Pinned replay
+
+The full `internal/bytealg` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Internal/Bytealg/RabinKarp.lean) · [Comparison](../../../../difftest/internal/bytealg/rabin-karp/check.go)
+
+Previous evidence digest `3177557d82764f6d3452eb2977e6ed13e5a00a955558f7c5bcceed1915057d04`.
 
 ## Independent review, 2026-11-28
 

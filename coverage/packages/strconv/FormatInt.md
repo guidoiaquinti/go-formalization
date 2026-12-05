@@ -2,7 +2,15 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `19ab82efbca4b673be039f2049c9f620742650bd92e0becd2cc50e95edf4c257`
+## Pinned replay
+
+The registered comparison and independent control passed on the current tree with Go 1.27.0 darwin/arm64. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Strconv/IntegerFormat.lean) · [Comparison](../../../difftest/strconv/integer-format/check.go)
+
+Evidence SHA-256: `2b139f172e2349e5e6b9efcd753b248a99c143fe46b77e86781da232104f4728`
+
+Independent revalidation confirmed the general radix, sign, native-width and append theorems where applicable. All 64,382 Go and Lean profiles and the registered reviewer control passed.
 
 ## Independent review, 2026-11-28
 

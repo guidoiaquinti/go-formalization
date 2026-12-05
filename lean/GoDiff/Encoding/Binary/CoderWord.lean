@@ -5,7 +5,8 @@ open GoLean.Encoding.Binary
 
 private def render (r : WordCoderResult) (writing : Bool) : String :=
   let value := if writing || r.status != "ok" then "0" else toString r.value
-  let calls := (r.call.map toString).getD "-"
+  let capacity := (r.call.map toString).getD "-"
+  let calls := capacity ++ (r.argument.map (fun x => "," ++ toString x)).getD ""
   s!"{r.status}:{value}:{r.offset}:{calls}:{String.intercalate "," (r.cells.map (toString ∘ BitVec.toNat))}"
 
 def main : IO Unit := runTuple fun row => do

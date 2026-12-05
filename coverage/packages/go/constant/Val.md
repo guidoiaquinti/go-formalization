@@ -7,7 +7,13 @@ Reviewed author commit `00c5d3e` against pinned Go 1.27.0. The literal controls 
 Pinned Go and Lean agree on 352 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Four independent literal fixtures reject ten incorrect observations. String fixtures exercise one concatenation of two leaves and retain the registered concurrency and allocation scope.
 
 Run the [reviewer control](../../../../difftest/go/constant/val/review/main.go) with `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/go/constant/val/review`.
-Evidence SHA-256: `c116cc11e86d1dcb4012b2d7e532bfa3148c7086afcbfcd55a13f28f764eb7d3`
+## Pinned replay
+
+The full `go/constant` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the recorded carrier, value, and error observations.
+
+[Model](../../../../lean/GoLean/Go/Constant/Val.lean) · [Comparison](../../../../difftest/go/constant/val/check.go)
+
+Evidence SHA-256: `a83e58fdabeed5aa240c25758f319086c62c4d8c948d5354e44e7cf63ad5992f`
 
 I compared the integrated ToInt and URL reference-resolution changes with the scoped evidence. The previously reviewed model, Go comparison and reviewer control are unchanged. The test counts and mutation outcomes recorded in this note still apply.
 

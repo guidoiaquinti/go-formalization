@@ -2,7 +2,32 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `91bb9772db0294bfd6c55fcb6064934af655970fda7d40b8ab3100fa2f6ec84d`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The control detects double calls, substituting a nil argument, replacing the callback result, and swallowing a panic. The theorem preserves the callback state transition.
+
+Evidence SHA-256: `3b29c3dadc64b9ac4e32072043e41a92ba389329d5f71e40b8ef77d9970966e0`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `3d3f93339697cbfee8d843da2dc9bc8bf48b91cfeba6e6df885b79e1a66867b9`.
+
+
+## Current independent review
+
+The pinned method calls the stored callback with the original color. The general equation keeps the callback state change on success and panic, and records the original argument and exact result or panic payload. Separate nil cases leave the state and trace unchanged. Go and Lean agreed on 108 boundaries and 60,000 samples. All seven native controls passed. Calling twice failed four, and swallowing the panic failed three.
+
+The comparison and control passed on Go 1.27.0 darwin/arm64. Sampled checks used seeds 17, 2718, and 65537. The replay ran `go run ./difftest/image/color/model-func-convert/check.go` and `go run ./coverage/packages/image/color/controls/ModelFuncConvert/main.go`. [Model](../../../../lean/GoLean/Image/Color/ModelFuncConvert.lean) · [Comparison](../../../../difftest/image/color/model-func-convert/check.go) · [Reviewer control](controls/ModelFuncConvert/main.go)
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. Checked callback argument identity, invocation count, and panic propagation.
+
+[Model](../../../../lean/GoLean/Image/Color/ModelFuncConvert.lean) · [Comparison](../../../../difftest/image/color/model-func-convert/check.go)
+
+Previous evidence digest `1c9035400d60ef6b7cd8ce4a465b30b687eccac2d66b8e2d87f670e7d7abcb51`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -294,3 +319,5 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off CGO_ENABLED=0 go run coverage/packages/image/col
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `82343851b93d7f5c2d3a542fedba62068ac92673fdf1a913a877855897a8b380`.

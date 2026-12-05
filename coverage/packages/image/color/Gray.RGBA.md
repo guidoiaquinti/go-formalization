@@ -2,7 +2,32 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `edc3bb7b839b1e86be0be521e00627c14a6da3e6afc320d545396d1325f02679`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The controls distinguish channel order, opacity and exact integer premultiplication from the relevant alternate behavior for this declaration.
+
+Evidence SHA-256: `7ba66b1973ca72b7fb21f58fce03217e15b3de0b2f08be13ec5a48781b0da7ab`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `55917eaaaa5937e1cd18714f32fdc18f852e47c40b0341426139aefcbf38e6cb`.
+
+
+## Current independent review
+
+The model follows Go’s zero extension and OR with the eight-bit left shift. The exhaustive theorem establishes replication as multiplication by 257 for every receiver byte and fixes alpha at 65535. Both Go and the compiled model matched the unsigned arithmetic oracle on all 256 gray values. Replacing opaque alpha with the gray channel failed 255 of 256 control cases.
+
+The differential and registered control replay passed on Go 1.27.0 darwin/arm64 against the pinned compiled Lean executable. [Model](../../../../lean/GoLean/Image/Color/Gray.lean) · [Comparison](../../../../difftest/image/color/gray-rgba/check.go) · [Reviewer control](controls/RGBAConversions/main.go)
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. The kernel rejected replacing full opacity with zero.
+
+[Model](../../../../lean/GoLean/Image/Color/Gray.lean) · [Comparison](../../../../difftest/image/color/gray-rgba/check.go)
+
+Previous evidence SHA-256: `f1c5b461d22ad2419d37c596ffec64b61053266410732d6447775c1dbb1aa628`
 
 ## Independent revalidation, 2026-11-28
 
@@ -277,3 +302,5 @@ The registered comparison exhausts the full 256-value input domain. All 256 tupl
 The control also passed all 256 values. Deriving alpha from the widened grayscale value failed 255 inputs, including black, which must return alpha 65535. Run `go run coverage/packages/image/color/controls/RGBAConversions/main.go`. [Reviewer control](controls/RGBAConversions/main.go)
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `9ad5593acbee73e14b1457fa317a0ee74337795a6e20e098f42517f7b5a25b82`.

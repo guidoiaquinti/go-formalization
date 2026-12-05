@@ -34,10 +34,12 @@
     "model": "lean/GoLean/Strconv/IntegerFormat.lean",
     "model_symbol": "GoLean.Strconv.integerFormatUint",
     "claim": "Returns the lowercase unsigned digits for bases 2 through 36 and panics with the pinned diagnostic for other bases.",
-    "limits": "The digit loop models the optimized native decimal and power-of-two paths through their returned bytes. 4,382 boundary rows and 60,000 seeded samples per declaration with seeds 17, 2718 and 65537.",
+    "limits": "The digit loop models the optimized native decimal and power-of-two paths through their returned bytes. 4,382 boundary rows and 60,000 seeded samples per declaration with seeds 17, 2718 and 65537. Lean proves the invalid-base panic classification. The native oracle checks the exact panic diagnostic.",
     "configurations": "Pinned native internal/strconv calls compared with the Lean executable and an independent math/big radix and staged append oracle.",
     "theorems": [
-      "GoLean.Strconv.integerFormatUint_zero"
+      "GoLean.Strconv.integerFormatUint_zero",
+      "GoLean.Strconv.integerFormatUint_valid",
+      "GoLean.Strconv.integerFormatUint_invalid"
     ],
     "check": "difftest/strconv/integer-format/check.go",
     "review_sources": [
@@ -51,10 +53,12 @@
     "model": "lean/GoLean/Strconv/IntegerFormat.lean",
     "model_symbol": "GoLean.Strconv.integerFormatInt",
     "claim": "Returns the lowercase signed digits for bases 2 through 36, including the minimum signed word, and panics with the pinned diagnostic for other bases.",
-    "limits": "The digit loop models the optimized native decimal and power-of-two paths through their returned bytes. 4,382 boundary rows and 60,000 seeded samples per declaration with seeds 17, 2718 and 65537.",
+    "limits": "The digit loop models the optimized native decimal and power-of-two paths through their returned bytes. 4,382 boundary rows and 60,000 seeded samples per declaration with seeds 17, 2718 and 65537. Lean proves the invalid-base panic classification. The native oracle checks the exact panic diagnostic.",
     "configurations": "Pinned native internal/strconv calls compared with the Lean executable and an independent math/big radix and staged append oracle.",
     "theorems": [
-      "GoLean.Strconv.integerFormatInt_minimum"
+      "GoLean.Strconv.integerFormatInt_minimum",
+      "GoLean.Strconv.integerFormatInt_valid",
+      "GoLean.Strconv.integerFormatInt_invalid"
     ],
     "check": "difftest/strconv/integer-format/check.go",
     "review_sources": [
@@ -71,7 +75,8 @@
     "limits": "The model interprets 32-bit and 64-bit native integers. Direct comparison covers the host native width and omits allocation identity. 4,382 boundary rows and 60,000 seeded samples per declaration with seeds 17, 2718 and 65537.",
     "configurations": "Pinned native internal/strconv calls compared with the Lean executable and an independent math/big radix and staged append oracle.",
     "theorems": [
-      "GoLean.Strconv.integerItoa_negative"
+      "GoLean.Strconv.integerItoa_negative",
+      "GoLean.Strconv.integerItoa_decimal"
     ],
     "check": "difftest/strconv/integer-format/check.go",
     "review_sources": [
@@ -88,7 +93,9 @@
     "limits": "Valid destination geometry is modeled with all bytes through capacity. Return nilness, backing reuse and writes visible through the original backing are compared. Allocator-selected growth capacity is outside the claim. 4,382 boundary rows and 60,000 seeded samples per declaration with seeds 17, 2718 and 65537.",
     "configurations": "Pinned native internal/strconv calls compared with the Lean executable and an independent math/big radix and staged append oracle.",
     "theorems": [
-      "GoLean.Strconv.integerAppendUint_badBase"
+      "GoLean.Strconv.integerAppendUint_badBase",
+      "GoLean.Strconv.integerAppendUint_valid",
+      "GoLean.Strconv.integerAppendUint_invalid"
     ],
     "check": "difftest/strconv/integer-format/check.go",
     "review_sources": [
@@ -105,7 +112,9 @@
     "limits": "Valid destination geometry is modeled with all bytes through capacity. Return nilness, backing reuse and writes visible through the original backing are compared. Allocator-selected growth capacity is outside the claim. 4,382 boundary rows and 60,000 seeded samples per declaration with seeds 17, 2718 and 65537.",
     "configurations": "Pinned native internal/strconv calls compared with the Lean executable and an independent math/big radix and staged append oracle.",
     "theorems": [
-      "GoLean.Strconv.integerAppendInt_badBase"
+      "GoLean.Strconv.integerAppendInt_badBase",
+      "GoLean.Strconv.integerAppendInt_valid",
+      "GoLean.Strconv.integerAppendInt_invalid"
     ],
     "check": "difftest/strconv/integer-format/check.go",
     "review_sources": [
@@ -123,7 +132,8 @@
     "configurations": "Pinned direct internal/strconv calls via external test overlay, compiled Lean and independent literal-table and byte-slice oracle. 4,416 fixed rows and 60,000 samples at seeds 17, 2718 and 65537.",
     "theorems": [
       "GoLean.Internal.Strconv.parseBool_false",
-      "GoLean.Internal.Strconv.parseBool_invalid"
+      "GoLean.Internal.Strconv.parseBool_invalid",
+      "GoLean.Internal.Strconv.parseBool_spec"
     ],
     "check": "difftest/internal/strconv/bool/check.go",
     "review_sources": [
@@ -162,7 +172,8 @@
     "configurations": "Pinned direct internal/strconv calls via external test overlay, compiled Lean and independent literal-table and byte-slice oracle. 4,416 fixed rows and 60,000 samples at seeds 17, 2718 and 65537.",
     "theorems": [
       "GoLean.Internal.Strconv.appendBool_short",
-      "GoLean.Internal.Strconv.appendBool_exact"
+      "GoLean.Internal.Strconv.appendBool_exact",
+      "GoLean.Internal.Strconv.appendBool_spec"
     ],
     "check": "difftest/internal/strconv/bool/check.go",
     "review_sources": [
@@ -456,13 +467,17 @@
     "limits": "Bounded byte strings and selected valid and invalid base and width parameters. Native int is parameterized in the model and tested at 64 bits on this host. Public errors are compared by fields, sentinel and diagnostic bytes.",
     "configurations": "Pinned Go darwin/arm64 on the public entry points and an internal/strconv test overlay, compiled Lean and an arbitrary-precision arithmetic and adjacency oracle agree on 154,666 cases, including 94,666 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
     "theorems": [
-      "GoLean.Strconv.ParseIntegers.parseUint_empty"
+      "GoLean.Strconv.ParseIntegers.parseUint_empty",
+      "GoLean.Strconv.ParseIntegers.parseUint_radixAndOverflow"
     ],
     "check": "difftest/strconv/parse-integers/check.go",
     "review_sources": [
       "difftest/strconv/parse-integers/testdata/export_test.go",
-      "difftest/strconv/parse-integers/testdata/parse_integers_test.go"
-    ]
+      "difftest/strconv/parse-integers/testdata/parse_integers_test.go",
+      "difftest/strconv/parse-integers/review/testdata/integers_test.go"
+    ],
+    "control": "difftest/strconv/parse-integers/review/main.go",
+    "review": "coverage/packages/internal/strconv/ParseUint.md"
   },
   "ParseInt": {
     "go_version": "1.27.0",
@@ -472,13 +487,17 @@
     "limits": "Bounded byte strings and selected valid and invalid base and width parameters. Native int is parameterized in the model and tested at 64 bits on this host. Public errors are compared by fields, sentinel and diagnostic bytes.",
     "configurations": "Pinned Go darwin/arm64 on the public entry points and an internal/strconv test overlay, compiled Lean and an arbitrary-precision arithmetic and adjacency oracle agree on 154,666 cases, including 94,666 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
     "theorems": [
-      "GoLean.Strconv.ParseIntegers.parseInt_oneBit"
+      "GoLean.Strconv.ParseIntegers.parseInt_oneBit",
+      "GoLean.Strconv.ParseIntegers.parseInt_signedLimits"
     ],
     "check": "difftest/strconv/parse-integers/check.go",
     "review_sources": [
       "difftest/strconv/parse-integers/testdata/export_test.go",
-      "difftest/strconv/parse-integers/testdata/parse_integers_test.go"
-    ]
+      "difftest/strconv/parse-integers/testdata/parse_integers_test.go",
+      "difftest/strconv/parse-integers/review/testdata/integers_test.go"
+    ],
+    "control": "difftest/strconv/parse-integers/review/main.go",
+    "review": "coverage/packages/internal/strconv/ParseInt.md"
   },
   "Atoi": {
     "go_version": "1.27.0",
@@ -488,13 +507,17 @@
     "limits": "Bounded byte strings and selected valid and invalid base and width parameters. Native int is parameterized in the model and tested at 64 bits on this host. Public errors are compared by fields, sentinel and diagnostic bytes.",
     "configurations": "Pinned Go darwin/arm64 on the public entry points and an internal/strconv test overlay, compiled Lean and an arbitrary-precision arithmetic and adjacency oracle agree on 154,666 cases, including 94,666 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
     "theorems": [
-      "GoLean.Strconv.ParseIntegers.atoi_signOnly"
+      "GoLean.Strconv.ParseIntegers.atoi_signOnly",
+      "GoLean.Strconv.ParseIntegers.atoi_decimalPaths"
     ],
     "check": "difftest/strconv/parse-integers/check.go",
     "review_sources": [
       "difftest/strconv/parse-integers/testdata/export_test.go",
-      "difftest/strconv/parse-integers/testdata/parse_integers_test.go"
-    ]
+      "difftest/strconv/parse-integers/testdata/parse_integers_test.go",
+      "difftest/strconv/parse-integers/review/testdata/integers_test.go"
+    ],
+    "control": "difftest/strconv/parse-integers/review/main.go",
+    "review": "coverage/packages/internal/strconv/Atoi.md"
   },
   "log10Pow2": {
     "go_version": "1.27.0",

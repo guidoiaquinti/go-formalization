@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `e6ad65abc4f60686f4d2b6a16a40945d04c088616dd03965d4bb69c52b276efc`
+## Pinned replay
+
+The full `internal/bytealg` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Internal/Bytealg/Compare.lean) · [Comparison](../../../../difftest/internal/bytealg/compare/check.go)
+
+Evidence SHA-256: `bdcc9fe42f73651175a7606a9412ffb13e582974eb08ee7e65e635aab5d65ad7`
 
 ## Independent review, 2026-11-28
 
@@ -79,3 +85,5 @@ GOTOOLCHAIN=go1.27.0 go run difftest/internal/bytealg/compare/review/main.go
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Independent revalidation confirmed the pinned source correspondence and replayed the registered comparison and reviewer control with Go 1.27.0 and Lean 4.35.0 on darwin/arm64 using `make diff TARGET=internal/bytealg`. The verdict applies to the recorded scope.

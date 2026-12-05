@@ -2,7 +2,33 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `c4537348aaf93cbbf2eec694a2fb353c2c109787ff16d83af40a5b4523e10eba`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The control distinguishes native precision from byte narrowing and checks the order of saturation and alpha multiplication where applicable. An additional Go-only run matched integer arithmetic over all 16,777,216 byte triples. Expanding the 8-bit RGB result differed on 16,713,409 triples.
+
+Evidence SHA-256: `b46d0930ebdeea40218c5134fd1d3bfb7086ad0aeddb2a2fa544b836850969e7`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `9400e61e9d29a278b8fb804068fe8cf6b80ae8529a034aff601ab878c06965f5`.
+
+
+## Current independent review
+
+The source preserves sixteen-bit precision by shifting eight bits after its guarded fixed-point arithmetic. The theorem gives a channel clamp and opaque alpha for all byte triples. Converting to eight-bit RGB before expanding the channels disagreed on four of six native fixtures.
+
+Pinned Go 1.27.0 on darwin/arm64 and compiled Lean agreed on 196,951 boundary rows and 20,000 each from seeds 17, 2718, and 65537. The registered comparison and reviewer control both passed. [Model](../../../../lean/GoLean/Image/Color/YCbCr.lean) · [Comparison](../../../../difftest/image/color/ycbcr-rgba/check.go) · [Reviewer control](controls/WideRGBA/main.go)
+
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. The kernel rejected using Cb in the red calculation.
+
+[Model](../../../../lean/GoLean/Image/Color/YCbCr.lean) · [Comparison](../../../../difftest/image/color/ycbcr-rgba/check.go)
+
+Previous evidence digest `2f15b207e8028d1a3da5e07443b5095afdfb7ece9ab2e2dfb7dd72df3794b4fb`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -275,3 +301,5 @@ The comparison ran 196,951 boundary rows before deduplication, comprising 343 Ca
 The control passed six explicit fixtures. Converting to RGB bytes and widening them afterward failed four, including (Y, Cb, Cr) = (0, 127, 128), whose green word is 88. Run `go run coverage/packages/image/color/controls/WideRGBA/main.go`. [Reviewer control](controls/WideRGBA/main.go)
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `881972d528339dcbc20a203594aada7639deefef248727e1667760e9de31e619`.

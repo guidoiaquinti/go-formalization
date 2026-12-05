@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `bec1cecb26e5af9f978eb755d5b8dfd12cf9c1b0e61efc1c66e8c1ae80b98ac6`
+## Current revalidation
+
+The private join model applies the platform concatenation rules before cleanup and preserves all-empty behavior. Drive and separator branches are alternate-profile evidence. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `8c82de75140387b0cf547bbcaaaa0b65b6425f025b8605ba0bcfee8e1cc1f03b`
+
+Previous evidence digest `bec1cecb26e5af9f978eb755d5b8dfd12cf9c1b0e61efc1c66e8c1ae80b98ac6`.
 
 ## Independent revalidation, 2026-11-28
 

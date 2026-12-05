@@ -2,7 +2,33 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `d32ec954e06ad8208c1c8dc1b5b4f707cb0a07aaf5eaf4f6ca98880cad6cd858`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The controls distinguish source integer truncation from rounding and direct byte scaling.
+
+Evidence SHA-256: `dcdf2f8148a4ecbeabe09817df1080059b30be369bd1ec3d347ce4294a0efbb1`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `ca19feb9e140581b655166b7b43181723a71ff60d03364a2a86af3e6c1171f65`.
+
+
+## Current independent review
+
+The theorem splits zero maximum from the general case and proves the scaled channel deficits with truncating division. The domain covers every feasible channel and maximum pair in each position. The control checks RGB (7, 5, 1), where magenta is 72 and rounding the deficit instead gives 73.
+
+Pinned Go 1.27.0 on darwin/arm64 and compiled Lean agreed on 98,688 boundary rows and 20,000 each from seeds 17, 2718, and 65537. The registered comparison and reviewer control both passed. [Model](../../../../lean/GoLean/Image/Color/RGBToCMYK.lean) · [Comparison](../../../../difftest/image/color/rgb-to-cmyk/check.go) · [Reviewer control](controls/InkConversions/main.go)
+
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. The kernel rejected altering the black input case.
+
+[Model](../../../../lean/GoLean/Image/Color/RGBToCMYK.lean) · [Comparison](../../../../difftest/image/color/rgb-to-cmyk/check.go)
+
+Previous evidence digest `b6e777897c6bee7dbde6340c13150628f9def9af9e8f1a9a25e23e67a498e9ef`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -273,3 +299,5 @@ Go 1.27.0 and Lean agreed on 98,688 representative tuples spanning channel–max
 The independent control checks zero RGB and a rounding-sensitive triple. Go returned magenta 72 at RGB (7, 5, 1), and rounding the scaled deficit to nearest would return 73. Run `go run coverage/packages/image/color/controls/InkConversions/main.go`. [Reviewer control](controls/InkConversions/main.go)
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `0a9400f1c3440d3ba741d89d35cc1b6c9526a200ba485c43ead589cb32321840`.

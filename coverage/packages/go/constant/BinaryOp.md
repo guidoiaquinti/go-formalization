@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `d076e8e6598714bcc87e7211d8173faf623734cedeee6412873ad22f06749189`
+## Pinned replay
+
+The full `go/constant` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the recorded carrier, value, and error observations.
+
+[Model](../../../../lean/GoLean/Go/Constant/BinaryOp.lean) · [Comparison](../../../../difftest/go/constant/binary-op/check.go)
+
+Evidence SHA-256: `29b1240b0b050d32568bf47b65134193f87a0bbedabad8b3dc5bb20b2ba04efd`
 
 I compared the pinned Go 1.27.0 `value.go` dispatch with the Lean model. Go first matches operand representations and then dispatches on the matched carrier and token. Forced division of two native int64 carriers wraps the minimum value divided by minus one. The same operands with a wide second carrier produce the positive wide result. Ordinary integer quotient produces a rational carrier. The float branch rounds at its working precision and uses canonical zero or Unknown where applicable. Complex arithmetic invokes the corresponding scalar operations on cross terms and uses the squared magnitude as the divisor.
 

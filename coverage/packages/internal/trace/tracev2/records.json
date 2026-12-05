@@ -1,0 +1,94 @@
+{
+  "EventNames": {
+    "check": "difftest/internal/trace/tracev2/eventnames/check.go",
+    "claim": "Maps each exact name to the uint8 index of its last occurrence and leaves other names absent.",
+    "configurations": "Pinned Go package test overlay on darwin/arm64; 51,009 profiles across seeds 17, 103 and 2027; includes the pinned names, duplicates and index wraparound.",
+    "go_version": "1.27.0",
+    "limits": "Models map lookup and excludes iteration order and allocation identity. Names are encoded injectively per profile; the Go fixture checks map cardinality and non-nil empty maps. Other EventSpec fields are immaterial.",
+    "model": "lean/GoLean/Internal/Trace/EventNames.lean",
+    "model_symbol": "GoLean.Internal.Trace.TraceV2.eventNames",
+    "review_sources": [
+      "difftest/internal/trace/tracev2/eventnames/testdata/names_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Trace.TraceV2.eventNames_empty",
+      "GoLean.Internal.Trace.TraceV2.eventNames_singleton"
+    ]
+  },
+  "EventType.Experimental": {
+    "check": "difftest/internal/trace/tracev2/enums/check.go",
+    "claim": "Reports precisely whether an event number belongs to the reserved experimental range.",
+    "configurations": "Pinned Go package test overlay on darwin/arm64; exhaustive finite inputs with no seeds.",
+    "go_version": "1.27.0",
+    "limits": "Exhausts all 256 uint8 event codes.",
+    "model": "lean/GoLean/Internal/Trace/TraceV2Enums.lean",
+    "model_symbol": "GoLean.Internal.Trace.TraceV2.experimental",
+    "review_sources": [
+      "difftest/internal/trace/tracev2/enums/testdata/enums_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Trace.TraceV2.experimental_bounds"
+    ]
+  },
+  "Experiments": {
+    "check": "difftest/internal/trace/tracev2/enums/check.go",
+    "claim": "Returns the initial experiment labels in numeric identifier order.",
+    "configurations": "Pinned Go package test overlay on darwin/arm64; exhaustive finite inputs with no seeds.",
+    "go_version": "1.27.0",
+    "limits": "Compares every initial slice element in order. Caller mutation and slice aliasing are outside the claim.",
+    "model": "lean/GoLean/Internal/Trace/TraceV2Enums.lean",
+    "model_symbol": "GoLean.Internal.Trace.TraceV2.experiments",
+    "review_sources": [
+      "difftest/internal/trace/tracev2/enums/testdata/enums_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Trace.TraceV2.experiments_order"
+    ]
+  },
+  "GoStatus.String": {
+    "check": "difftest/internal/trace/tracev2/enums/check.go",
+    "claim": "Returns the name of a goroutine status or Bad for unknown values.",
+    "configurations": "Pinned Go package test overlay on darwin/arm64; exhaustive finite inputs with no seeds.",
+    "go_version": "1.27.0",
+    "limits": "Exhausts all 256 uint8 status codes.",
+    "model": "lean/GoLean/Internal/Trace/TraceV2Enums.lean",
+    "model_symbol": "GoLean.Internal.Trace.TraceV2.goStatusString",
+    "review_sources": [
+      "difftest/internal/trace/tracev2/enums/testdata/enums_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Trace.TraceV2.goStatusString_unknown"
+    ]
+  },
+  "ProcStatus.String": {
+    "check": "difftest/internal/trace/tracev2/enums/check.go",
+    "claim": "Returns the name of a processor status or Bad for unknown values.",
+    "configurations": "Pinned Go package test overlay on darwin/arm64; exhaustive finite inputs with no seeds.",
+    "go_version": "1.27.0",
+    "limits": "Exhausts all 256 uint8 status codes.",
+    "model": "lean/GoLean/Internal/Trace/TraceV2Enums.lean",
+    "model_symbol": "GoLean.Internal.Trace.TraceV2.procStatusString",
+    "review_sources": [
+      "difftest/internal/trace/tracev2/enums/testdata/enums_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Trace.TraceV2.procStatusString_unknown"
+    ]
+  },
+  "Specs": {
+    "check": "difftest/internal/trace/tracev2/specs/check.go",
+    "claim": "Returns the complete initial event specification slice in index order, including zero-valued reserved slots and every EventSpec field.",
+    "configurations": "Pinned Go package test overlay on darwin/arm64; exhaustive static table with no seeds.",
+    "go_version": "1.27.0",
+    "limits": "Compares all 137 entries and distinguishes nil from non-nil list fields. Backing storage, subsequent mutation and aliasing are outside the claim.",
+    "model": "lean/GoLean/Internal/Trace/TraceV2Specs.lean",
+    "model_symbol": "GoLean.Internal.Trace.TraceV2.traceV2Specs",
+    "review_sources": [
+      "difftest/internal/trace/tracev2/specs/testdata/specs_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Trace.TraceV2.traceV2Specs_length",
+      "GoLean.Internal.Trace.TraceV2.traceV2Specs_reserved_zero"
+    ]
+  }
+}

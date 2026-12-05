@@ -2,7 +2,23 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `b5ec2494edf2127ac43d4e6af1ecb076b391eff8e4c36bfae61a3643ad860e3c`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=math/bits` passed 49 differential comparisons with normal lowering and with intrinsics disabled, plus all 17 registered reviewer controls, on Go 1.27.0, darwin/arm64. The theorem maps each byte to the opposite byte position and retains bit order within it. The native controls distinguish byte order from bit reversal or a partial swap.
+
+Evidence SHA-256: `618a9b2eeaccfd45bfd9fba196c3ccc4f78055a9f75b456e0c64fdb5925ede3a`
+
+## Pinned replay
+
+The full `math/bits` verification on Go 1.27.0 darwin/arm64 passed this declaration's comparison with normal compilation and with intrinsics disabled, along with its registered reviewer control. The verdict applies to the recorded claim and execution configurations.
+
+[Model](../../../../lean/GoLean/Math/Bits/Reversal.lean) · [Comparison](../../../../difftest/math/bits/reversebytes64/check.go)
+
+I checked the pinned source and the registered theorem for the scoped result. All 49 registered comparisons, including configured source fallback runs, and all 17 reviewer controls passed on Go 1.27.0, darwin/arm64.
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Previous evidence digest `584283edcd7d18455de9d161c3a0311ce058b4462a666db653a41fd6dfe5bba7`.
 
 ## Independent revalidation, 2026-11-28
 

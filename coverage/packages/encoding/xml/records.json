@@ -1,0 +1,195 @@
+{
+  "CharData.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Xml/CharDataCopy.lean",
+    "model_symbol": "GoLean.Encoding.Xml.charDataCopy",
+    "claim": "Copy preserves nilness and all bytes. In-bounds writes to either slice leave the other slice's bytes intact.",
+    "limits": "The model projects the two slice views to nilness and visible bytes, with byte values represented by naturals. Backing storage and allocation are represented by independently writable views. Capacity, allocator failures, concurrent access and unsafe address observations are outside the claim.",
+    "configurations": "Native pinned Go CharData.Copy, with boundary inputs and 50000 sampled cases across seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Xml.charDataCopy_contents",
+      "GoLean.Encoding.Xml.charDataCopy_writes"
+    ],
+    "check": "difftest/encoding/xml/chardata-copy/check.go",
+    "control": "coverage/packages/encoding/xml/controls/CharDataCopy/main.go",
+    "review": "coverage/packages/encoding/xml/CharData.Copy.md"
+  },
+  "Comment.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Xml/TokenMethods.lean",
+    "model_symbol": "GoLean.Encoding.Xml.commentCopy",
+    "claim": "Preserve nilness and all comment bytes. In-bounds writes to either slice leave the other slice intact.",
+    "limits": "The model projects byte and attribute slices to nilness and visible contents and represents independent storage by separate write views. Strings are immutable abstract values encoded losslessly by the comparison. Capacity, allocator failures, concurrent access and unsafe address observations are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the method on 5 boundaries and 50000 sampled cases across seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Xml.commentCopy_spec"
+    ],
+    "check": "difftest/encoding/xml/token-methods/check.go",
+    "control": "coverage/packages/encoding/xml/controls/TokenMethods/main.go",
+    "review": "coverage/packages/encoding/xml/Comment.Copy.md"
+  },
+  "Directive.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Xml/TokenMethods.lean",
+    "model_symbol": "GoLean.Encoding.Xml.directiveCopy",
+    "claim": "Preserve nilness and all directive bytes. In-bounds writes to either slice leave the other slice intact.",
+    "limits": "The model projects byte and attribute slices to nilness and visible contents and represents independent storage by separate write views. Strings are immutable abstract values encoded losslessly by the comparison. Capacity, allocator failures, concurrent access and unsafe address observations are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the method on 5 boundaries and 50000 sampled cases across seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Xml.directiveCopy_spec"
+    ],
+    "check": "difftest/encoding/xml/token-methods/check.go",
+    "control": "coverage/packages/encoding/xml/controls/TokenMethods/main.go",
+    "review": "coverage/packages/encoding/xml/Directive.Copy.md"
+  },
+  "ProcInst.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Xml/TokenMethods.lean",
+    "model_symbol": "GoLean.Encoding.Xml.procInstCopy",
+    "claim": "Preserve the target string and the instruction slice nilness and bytes. In-bounds instruction writes to either slice leave the other slice intact.",
+    "limits": "The model projects byte and attribute slices to nilness and visible contents and represents independent storage by separate write views. Strings are immutable abstract values encoded losslessly by the comparison. Capacity, allocator failures, concurrent access and unsafe address observations are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the method on 5 boundaries and 50000 sampled cases across seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Xml.procInstCopy_spec"
+    ],
+    "check": "difftest/encoding/xml/token-methods/check.go",
+    "control": "coverage/packages/encoding/xml/controls/TokenMethods/main.go",
+    "review": "coverage/packages/encoding/xml/ProcInst.Copy.md"
+  },
+  "StartElement.Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Xml/TokenMethods.lean",
+    "model_symbol": "GoLean.Encoding.Xml.startElementCopy",
+    "claim": "Preserve the name and all attributes in order, returning a nonnil attribute slice even when the source has nil attributes. In-bounds attribute replacement in either slice leaves the other slice intact.",
+    "limits": "The model projects byte and attribute slices to nilness and visible contents and represents independent storage by separate write views. Strings are immutable abstract values encoded losslessly by the comparison. Capacity, allocator failures, concurrent access and unsafe address observations are outside the claim.",
+    "configurations": "Pinned native Go directly invokes the method on 5 boundaries and 50000 sampled cases across seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Xml.startElementCopy_spec"
+    ],
+    "check": "difftest/encoding/xml/token-methods/check.go",
+    "control": "coverage/packages/encoding/xml/controls/TokenMethods/main.go",
+    "review": "coverage/packages/encoding/xml/StartElement.Copy.md"
+  },
+  "StartElement.End": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Xml/TokenMethods.lean",
+    "model_symbol": "GoLean.Encoding.Xml.startElementEnd",
+    "claim": "Return an EndElement containing precisely the original name, independently of the attributes.",
+    "limits": "The model represents immutable Go strings by abstract values encoded losslessly by the comparison. Parsing is outside the claim.",
+    "configurations": "Pinned native Go directly invokes the method on 5 boundaries and 50000 sampled cases across seeds 17, 2718 and 65537.",
+    "theorems": [
+      "GoLean.Encoding.Xml.startElementEnd_spec"
+    ],
+    "check": "difftest/encoding/xml/token-methods/check.go",
+    "control": "coverage/packages/encoding/xml/controls/TokenMethods/main.go",
+    "review": "coverage/packages/encoding/xml/StartElement.End.md"
+  },
+  "CopyToken": {
+    "check": "difftest/encoding/xml/copy-token/check.go",
+    "claim": "Preserve the dynamic value type. Copy CharData, Comment, Directive, ProcInst, and StartElement with the same contents, independently writable slice views, nilness preserved for byte slices and nonnil attributes for StartElement. Return every other interface value unchanged.",
+    "configurations": "Pinned native Go directly invokes CopyToken on 6 boundaries and 50000 sampled profiles across seeds 17, 2718 and 65537. Each profile invokes all five copy branches and default cases including value and pointer types, nil interfaces, typed nil token pointers, maps, and ordinary and named byte slices.",
+    "go_version": "1.27.0",
+    "limits": "The model projects slices to nilness and visible contents with independent write views, and abstracts default values, including reference identity, as opaque tokens. Strings are immutable abstract values encoded losslessly by the comparison. Capacity, allocator failures, concurrent access and unsafe address observations are outside the claim.",
+    "model": "lean/GoLean/Encoding/Xml/CopyToken.lean",
+    "model_symbol": "GoLean.Encoding.Xml.copyToken",
+    "theorems": [
+      "GoLean.Encoding.Xml.copyToken_bytes",
+      "GoLean.Encoding.Xml.copyToken_instruction",
+      "GoLean.Encoding.Xml.copyToken_start",
+      "GoLean.Encoding.Xml.copyToken_other",
+      "GoLean.Encoding.Xml.copyToken_byteWrites"
+    ],
+    "control": "coverage/packages/encoding/xml/controls/CopyToken/main.go",
+    "review": "coverage/packages/encoding/xml/CopyToken.md"
+  },
+  "Decoder.InputOffset": {
+    "check": "difftest/encoding/xml/decoder-position/check.go",
+    "claim": "Return the stored signed int64 byte offset. A nil decoder panics.",
+    "configurations": "Pinned Go runs a native in-package overlay against the exact methods on 14 boundaries and 50000 sampled internal states across seeds 17, 2718 and 65537, including four stream positions from a fresh decoder and real XML tokens.",
+    "go_version": "1.27.0",
+    "limits": "The model represents nil dereference by a panic outcome and does not model token parsing or panic message text.",
+    "model": "lean/GoLean/Encoding/Xml/DecoderPosition.lean",
+    "model_symbol": "GoLean.Encoding.Xml.decoderInputOffset",
+    "theorems": [
+      "GoLean.Encoding.Xml.decoderInputOffset_spec"
+    ],
+    "control": "difftest/encoding/xml/decoder-position-review/main.go",
+    "review_sources": [
+      "difftest/encoding/xml/decoder-position-review/testdata/position_test.go"
+    ],
+    "review": "coverage/packages/encoding/xml/Decoder.InputOffset.md"
+  },
+  "Decoder.InputPos": {
+    "check": "difftest/encoding/xml/decoder-position/check.go",
+    "claim": "Return the stored line and the one-based column, computed by subtracting the int64 line-start offset from the int64 byte offset, converting to native int, then adding one with native signed wraparound. A nil decoder panics.",
+    "configurations": "Pinned Go runs a native in-package overlay against the exact methods on 14 boundaries and 50000 sampled internal states across seeds 17, 2718 and 65537, including four stream positions from a fresh decoder and real XML tokens.",
+    "go_version": "1.27.0",
+    "limits": "The proof covers 32-bit and 64-bit int. The fixture samples the active host width and checks public positions at real token boundaries. The model represents nil dereference by a panic outcome and does not model token parsing or panic message text.",
+    "model": "lean/GoLean/Encoding/Xml/DecoderPosition.lean",
+    "model_symbol": "GoLean.Encoding.Xml.decoderInputPos",
+    "theorems": [
+      "GoLean.Encoding.Xml.decoderInputPos_spec"
+    ],
+    "control": "difftest/encoding/xml/decoder-position-review/main.go",
+    "review_sources": [
+      "difftest/encoding/xml/decoder-position-review/testdata/position_test.go"
+    ],
+    "review": "coverage/packages/encoding/xml/Decoder.InputPos.md"
+  },
+  "Decoder.savedOffset": {
+    "check": "difftest/encoding/xml/decoder-position/check.go",
+    "claim": "Return the unread saved-buffer length, reduced by one when nextByte is nonnegative. A nil decoder or nil saved buffer panics.",
+    "configurations": "Pinned Go runs a native in-package overlay against the exact methods on 14 boundaries and 50000 sampled internal states across seeds 17, 2718 and 65537, including four stream positions from a fresh decoder and real XML tokens.",
+    "go_version": "1.27.0",
+    "limits": "The saved buffer is represented by stored length and consumed prefix with consumed ≤ length. The model represents nil dereference by a panic outcome and does not model buffer contents or panic message text.",
+    "model": "lean/GoLean/Encoding/Xml/DecoderPosition.lean",
+    "model_symbol": "GoLean.Encoding.Xml.decoderSavedOffset",
+    "theorems": [
+      "GoLean.Encoding.Xml.decoderSavedOffset_spec",
+      "GoLean.Encoding.Xml.decoderSavedOffset_panics"
+    ],
+    "control": "difftest/encoding/xml/decoder-position-review/main.go",
+    "review_sources": [
+      "difftest/encoding/xml/decoder-position-review/testdata/position_test.go"
+    ],
+    "review": "coverage/packages/encoding/xml/Decoder.savedOffset.md"
+  },
+  "Decoder.getc": {
+    "check": "difftest/encoding/xml/decoder-byte/check.go",
+    "claim": "Preserve an existing error and stop. Otherwise consume the pending byte or read once, keeping the EOF error on exhaustion. Append only freshly read bytes to a nonnil saved buffer, update signed byte and line positions on success, and panic for a nil receiver or a nil reader reached by a read.",
+    "configurations": "Pinned Go runs a native in-package overlay against the exact methods on 10 boundaries and 50000 sampled states across seeds 17, 2718 and 65537.",
+    "go_version": "1.27.0",
+    "limits": "The model covers a finite byte reader with ordinary EOF, a nil reader interface, the visible saved-buffer bytes, and arbitrary stored error identity. It abstracts other reader errors, typed-nil readers, custom reader side effects, allocation failures, concurrency and panic text. Signed offset is 64-bit and line and pending state use the native int width.",
+    "model": "lean/GoLean/Encoding/Xml/DecoderByte.lean",
+    "model_symbol": "GoLean.Encoding.Xml.decoderGetc",
+    "theorems": [
+      "GoLean.Encoding.Xml.decoderGetc_blocked",
+      "GoLean.Encoding.Xml.decoderGetc_pending",
+      "GoLean.Encoding.Xml.decoderGetc_read",
+      "GoLean.Encoding.Xml.decoderGetc_end",
+      "GoLean.Encoding.Xml.decoderGetc_panics"
+    ],
+    "control": "difftest/encoding/xml/decoder-byte-review/main.go",
+    "review_sources": [
+      "difftest/encoding/xml/decoder-byte-review/testdata/byte_test.go"
+    ],
+    "review": "coverage/packages/encoding/xml/Decoder.getc.md"
+  },
+  "Decoder.ungetc": {
+    "check": "difftest/encoding/xml/decoder-byte/check.go",
+    "claim": "Replace the pending byte, decrement the signed byte offset and decrement the native signed line only for newline. Keep line start, reader, saved bytes and stored error unchanged. A nil receiver panics.",
+    "configurations": "Pinned Go runs a native in-package overlay against the exact methods on 10 boundaries and 50000 sampled states across seeds 17, 2718 and 65537.",
+    "go_version": "1.27.0",
+    "limits": "The model represents reader position, visible saved-buffer bytes and stored error identity, excludes memory representation, concurrency and panic text, and models signed offset as 64-bit and line and pending state at native int width.",
+    "model": "lean/GoLean/Encoding/Xml/DecoderByte.lean",
+    "model_symbol": "GoLean.Encoding.Xml.decoderUngetc",
+    "theorems": [
+      "GoLean.Encoding.Xml.decoderUngetc_spec"
+    ],
+    "control": "difftest/encoding/xml/decoder-byte-review/main.go",
+    "review_sources": [
+      "difftest/encoding/xml/decoder-byte-review/testdata/byte_test.go"
+    ],
+    "review": "coverage/packages/encoding/xml/Decoder.ungetc.md"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "DrawYCbCr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/DrawYCbCr.lean",
+    "model_symbol": "GoLean.Image.drawYCbCr",
+    "claim": "Converts translated YCbCr pixels into opaque RGBA over an in-bounds rectangle and preserves other destination pixels; unsupported ratios report false and preserve the destination.",
+    "limits": "Models disjoint, well-formed planes and destination pixels at bounded coordinates, with a canonical in-bounds draw rectangle and translated source coordinates inside the source bounds. Sampling uses fixed padded strides and small planes. Go checks padding against a public-API reference; Lean models visible pixels. Aliased backing storage, invalid slices and overflow are outside the claim.",
+    "configurations": "Native pinned Go DrawYCbCr via an in-package overlay against a YCbCrAt and YCbCrToRGB reference; 51,000 cases across seeds 17, 103 and 2027.",
+    "theorems": [
+      "GoLean.Image.drawYCbCr_unsupported",
+      "GoLean.Image.drawYCbCr_supported",
+      "GoLean.Image.drawYCbCr_pixel"
+    ],
+    "check": "difftest/image/internal/imageutil/drawycbcr/check.go",
+    "review_sources": [
+      "difftest/image/internal/imageutil/drawycbcr/testdata/draw_test.go",
+      "difftest/image/internal/imageutil/drawycbcr/review/testdata/review_test.go"
+    ],
+    "control": "difftest/image/internal/imageutil/drawycbcr/review/main.go",
+    "review": "coverage/packages/image/internal/imageutil/DrawYCbCr.md"
+  }
+}

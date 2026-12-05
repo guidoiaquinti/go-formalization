@@ -2,7 +2,21 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `14497e601be2c08bb24993ce6fd30c6ea58a5500435676bcd69d06cf87fcf7b8`
+## Independent proof revalidation
+
+The general proof gives the exact prefix lookup, text-ordered tail mapping, and unchanged intervening and spare cells. The disjoint layout follows from spacing of the classified LMS positions. Replacing the inverse lookup with the original compact ID failed the general proof. The comparison passed 69,841 cases per declaration using seeds 17, 2718, and 65537.
+
+Pinned Go 1.27.0 darwin/arm64 and compiled Lean agreed. Byte symbols with signed 64-bit suffix storage. Length-matched text and logical suffix workspace with representable values and additional preserved spare cells. Unmap takes the actual LMS count and a valid compact permutation. Malformed internal states are outside scope.
+
+## Prior review history
+
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/LmsLengthUnmap.lean) · [Comparison](../../../../difftest/index/suffixarray/lms-length-unmap/check.go)
+
+Evidence SHA-256: `76f0842f0a1dc579209487d0e0be8aca4adcb247bf4391defc147faf40671cd6`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `1563f65dc10348ed11bb6fba5d18f1e0cfac8bb0e90e26ef76b287f94d96ca55`.
 

@@ -6,7 +6,7 @@ Reviewed author commit `f56c74f` against Go 1.27.0 `src/regexp/syntax/prog.go`. 
 
 Pinned Go, Lean and the author oracle agree on every byte. Ten literal reviewer cases passed on pinned Go and Lean. Replay with `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/regexp/syntax/opcode-strings/review` after building `godiff-regexp-syntax-opcode-strings`.
 
-Evidence SHA-256: `b113e699ede7d95a300be2c836652470e7c5c450d8c2d235e7d099830a2e7edd`
+Evidence SHA-256: `5493d814ff9b890cacfc98edc0d36c260ddd61ee5fb3a551a1e75217c20693aa`
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `19183b55744e3144b61dc78d75fadc2ee8b3c8d26267f28841360bff14de2b1b`.
 
@@ -75,3 +75,21 @@ The review scope matched the preceding evidence, and the full comparison and con
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `bc31875a904428a767c865ec24d018a2bf68f22f8ddac29fc13e3af3a3fc22b0`.
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `b050feeb4a9041e929119846cf37c6b9e5902b7798fbfb665643fbc3e92cfde1`.
+
+## Independent review refresh
+
+The Go 1.27.0 differential and existing control passed on the
+integrated target. The two registered theorems characterize unknown
+opcodes and the spelling of opcode 10. The other ten names remain
+unconstrained by those statements. I changed the first entry from
+`InstAlt` to `InstFork` in an isolated copy. Lean 4.35.0 accepted
+both registered proofs and a new equality asserting the mutated
+result at zero. The exhaustive differential and literal reviewer
+fixture expect `InstAlt` there. A theorem tying each known opcode to
+its exact name is still needed. [Lean model](../../../lean/GoLean/Regexp/Syntax/OpcodeStrings.lean) · [Reviewer control](../../../difftest/regexp/syntax/opcode-strings/review/main.go)
+
+## Independent re-review on 2026-12-03
+
+The new specification checks every byte against a separate list of the eleven pinned instruction names and the empty fallback. The kernel rejected the earlier opcode-zero mutation from `InstAlt` to `InstFork` in the finite table proof. The author replay exhausted all 256 inputs. I independently replayed the ten existing control rows on pinned Go and Lean. The four recorded rejection counts were 7, 1, 1 and 2 across the shared instruction/opcode driver. [Lean model](../../../../lean/GoLean/Regexp/Syntax/OpcodeStrings.lean) · [Reviewer control](../../../../difftest/regexp/syntax/opcode-strings/review/main.go)
+
+Reviewer replay used Go 1.27.0 and Lean 4.35.0 on darwin/arm64.

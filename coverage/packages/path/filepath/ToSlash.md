@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `c0b15815c03122a43a1247543a040f6816ecef995414ccbfcd91d6e54c3e105e`
+## Current revalidation
+
+The equations replace the specified separator one byte at a time and preserve all other bytes and the original length. Windows remains a modeled profile locally. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `a84ffcede0c8009030266c9823e9109c2eda537a0c376f5f86ce7b1feaf6d2dd`
+
+Previous evidence digest `c0b15815c03122a43a1247543a040f6816ecef995414ccbfcd91d6e54c3e105e`.
 
 ## Independent revalidation, 2026-11-28
 

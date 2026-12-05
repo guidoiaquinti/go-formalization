@@ -2,7 +2,29 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `24bd5be5c6d5ece0d05cba9c9d28e8c9bc2552925f3705ee38ccab132f4669f1`
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 19 comparisons and 17 controls passed. RuneStart exhausted all byte inputs. The word check compares both Lean widths and executes the eight-byte Go path on this host.
+
+Evidence SHA-256: `6a2197477d8d697979ed6444bbd725d188ac9241c01f5dd9d0dd1af7f5e1592c`
+
+
+## Current independent review
+
+The model follows Go’s signed range checks and checks the surrogate interval before the three-byte threshold. The theorem covers every modeled integer and rewrites those bounds as payload and plane quotients. The signed-shift oracle agreed on 65,543 boundary inputs and 20,000 each from seeds 17, 2718, and 65537. Returning the replacement rune width for an invalid rune disagreed on four control fixtures.
+
+The scoped comparison and shared reviewer control passed on Go 1.27.0 darwin/arm64 via `make diff TARGET=unicode/utf8 PACKAGE=unicode/utf8 SYMBOL=RuneLen`. [Model](../../../../lean/GoLean/Unicode/Utf8/RuneLen.lean) · [Comparison](../../../../difftest/unicode/utf8/runelen/check.go) · [Reviewer control](controls/RuneProperties/main.go)
+
+Previous evidence digest `ec8d82925991584d8cb06b774670b16e6453782d83be0d2ce17fe52c1d7be9eb`.
+
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control rejected its altered behavior. The registered model and evidence continue to support the scoped claim.
+
+[Model](../../../../lean/GoLean/Unicode/Utf8/RuneLen.lean) · [Comparison](../../../../difftest/unicode/utf8/runelen/check.go)
+
+Previous evidence digest `64f4c3f63f4976c412a62cd4fedba655ad81b90d79ee630eaf3f543fabde298f`.
 
 ## Independent revalidation, 2026-11-28
 

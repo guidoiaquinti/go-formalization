@@ -77,4 +77,42 @@ theorem littleUint64_prefix (input : List (BitVec 8)) :
     littleUint64 input = littleUint64 (input.take 8) :=
   readWord_prefix false 8 input
 
+/-- Successful reads reconstruct the word from the positional weight of each byte.
+The suffix is arbitrary and does not participate in reconstruction. -/
+theorem bigUint16_value (a b : BitVec 8) (rest : List (BitVec 8)) :
+    bigUint16 (a :: b :: rest) =
+      some (a.toNat * 256 + b.toNat) := by
+  simp [bigUint16, readWord] <;> omega
+
+theorem bigUint32_value (a b c d : BitVec 8) (rest : List (BitVec 8)) :
+    bigUint32 (a :: b :: c :: d :: rest) =
+      some (a.toNat * 256^3 + b.toNat * 256^2 + c.toNat * 256 +
+      d.toNat) := by
+  simp [bigUint32, readWord] <;> omega
+
+theorem bigUint64_value (a b c d e f g h : BitVec 8) (rest : List (BitVec 8)) :
+    bigUint64 (a :: b :: c :: d :: e :: f :: g :: h :: rest) =
+      some (a.toNat * 256^7 + b.toNat * 256^6 + c.toNat * 256^5 +
+      d.toNat * 256^4 + e.toNat * 256^3 + f.toNat * 256^2 +
+      g.toNat * 256 + h.toNat) := by
+  simp [bigUint64, readWord] <;> omega
+
+theorem littleUint16_value (a b : BitVec 8) (rest : List (BitVec 8)) :
+    littleUint16 (a :: b :: rest) =
+      some (a.toNat + b.toNat * 256) := by
+  simp [littleUint16, readWord] <;> omega
+
+theorem littleUint32_value (a b c d : BitVec 8) (rest : List (BitVec 8)) :
+    littleUint32 (a :: b :: c :: d :: rest) =
+      some (a.toNat + b.toNat * 256 + c.toNat * 256^2 +
+      d.toNat * 256^3) := by
+  simp [littleUint32, readWord] <;> omega
+
+theorem littleUint64_value (a b c d e f g h : BitVec 8) (rest : List (BitVec 8)) :
+    littleUint64 (a :: b :: c :: d :: e :: f :: g :: h :: rest) =
+      some (a.toNat + b.toNat * 256 + c.toNat * 256^2 +
+      d.toNat * 256^3 + e.toNat * 256^4 + f.toNat * 256^5 +
+      g.toNat * 256^6 + h.toNat * 256^7) := by
+  simp [littleUint64, readWord] <;> omega
+
 end GoLean.Encoding.Binary

@@ -69,9 +69,10 @@ func readMembers(file string) ([]member, error) {
 }
 
 type target struct {
-	Name     string
-	Focus    string
-	Packages []string
+	Name       string
+	Focus      string
+	Packages   []string
+	AllowEmpty bool `json:"allow_empty"`
 }
 
 func readTargets() ([]target, error) {

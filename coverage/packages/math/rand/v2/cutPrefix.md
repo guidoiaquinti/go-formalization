@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `f902ed9409c4547a49ee22a95684e6a8bcea7c0a8335dc6af95a0d9f59135695`
+## Pinned replay
+
+The full `math/rand/v2` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../../lean/GoLean/Math/RandV2/ChaChaFraming.lean) · [Comparison](../../../../../difftest/math/rand/v2/chacha-framing/check.go)
+
+Evidence SHA-256: `ae164ff98f4ea03f091fd1312ed528b93c5f80f5cd3c011f423643fddca6802c`
 
 The pinned function tests the prefix length and compares the exact bytes before either returning the original slice or taking its suffix. The Lean slice descriptor captures nilness and remaining capacity. The reviewer test mutates the returned suffix and confirms it shares the original backing, then checks that a mismatch preserves the original starting address. A same-capacity copied suffix fails the mutation observation.
 

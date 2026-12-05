@@ -1,0 +1,308 @@
+{
+  "Writer.startEscape": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Tabwriter/StartEscape.lean",
+    "model_symbol": "GoLean.Text.Tabwriter.startEscape",
+    "claim": "Sets the closing byte for Escape, HTML tags and HTML entities, and preserves the existing closing byte for every other opener.",
+    "limits": "Models the endChar field only. The Go fixture directly calls the method on a non-nil Writer.",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on all 65,536 pairs of previous closing byte and opener byte.",
+    "theorems": ["GoLean.Text.Tabwriter.startEscape_preserves", "GoLean.Text.Tabwriter.startEscape_openers"],
+    "check": "difftest/text/tabwriter/start-escape/check.go",
+    "review_sources": ["difftest/text/tabwriter/start-escape/testdata/start_escape_test.go"]
+  },
+  "Writer.updateWidth": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Tabwriter/EscapeWidth.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 512 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/text/tabwriter/escape-width/check.go",
+    "review_sources": [
+      "difftest/text/tabwriter/escape-width/testdata/escape_width_test.go"
+    ],
+    "model_symbol": "GoLean.Text.Tabwriter.updateWidth",
+    "claim": "Adds the rune count of the uncounted buffer suffix using native signed int arithmetic, advances the position, and panics before changes on an invalid position.",
+    "limits": "Models cell width, buffer position and closing byte. Panic presence and unchanged selected fields are checked; exact panic text is outside scope.",
+    "theorems": [
+      "GoLean.Text.Tabwriter.updateWidth_valid"
+    ]
+  },
+  "Writer.endEscape": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Tabwriter/EscapeWidth.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 512 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/text/tabwriter/escape-width/check.go",
+    "review_sources": [
+      "difftest/text/tabwriter/escape-width/testdata/escape_width_test.go"
+    ],
+    "model_symbol": "GoLean.Text.Tabwriter.endEscape",
+    "claim": "Counts the enclosed runes for Escape delimiters, with the delimiter adjustment when StripEscape is unset, counts an entity as one, and advances the position and clears the closing byte unless counting panics.",
+    "limits": "Models cell width, buffer position, closing byte and StripEscape. Exact panic text and unrelated fields are outside scope.",
+    "theorems": [
+      "GoLean.Text.Tabwriter.endEscape_entity",
+      "GoLean.Text.Tabwriter.endEscape_delimiter"
+    ]
+  },
+  "Writer.append": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Tabwriter/CellState.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 96 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/text/tabwriter/cell-state/check.go",
+    "review_sources": [
+      "difftest/text/tabwriter/cell-state/testdata/cell_state_test.go"
+    ],
+    "model_symbol": "GoLean.Text.Tabwriter.appendCell",
+    "claim": "Appends the input bytes to the buffer and adds their byte length to the cell size using native signed int arithmetic, preserving width and tab flag.",
+    "limits": "Models byte contents and current cell fields. Go tests both independent input and input sharing the buffer backing. Capacity and allocation are outside the claim.",
+    "theorems": [
+      "GoLean.Text.Tabwriter.appendCell_buffer",
+      "GoLean.Text.Tabwriter.appendCell_size"
+    ]
+  },
+  "Writer.terminateCell": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Tabwriter/CellState.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 96 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/text/tabwriter/cell-state/check.go",
+    "review_sources": [
+      "difftest/text/tabwriter/cell-state/testdata/cell_state_test.go"
+    ],
+    "model_symbol": "GoLean.Text.Tabwriter.terminateCell",
+    "claim": "Sets the tab flag, appends the cell to the last line, clears the current cell, and returns the new line length. Without a line, it panics after setting the current cell flag.",
+    "limits": "Models line and cell contents and panic presence. Exact panic text and allocation are outside scope.",
+    "theorems": [
+      "GoLean.Text.Tabwriter.terminateCell_noLine",
+      "GoLean.Text.Tabwriter.terminateCell_adds"
+    ]
+  },
+  "Writer.addLine": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Tabwriter/LineState.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on a bounded cross-product of 1,152 profiles covering an absent slot or capacities 0\u20134, prior line lengths absent or 0\u20134, both flush flags, and four values each for buffer and width capacities. No seeds.",
+    "check": "difftest/text/tabwriter/line-state/check.go",
+    "review_sources": [
+      "difftest/text/tabwriter/line-state/testdata/line_state_test.go"
+    ],
+    "model_symbol": "GoLean.Text.Tabwriter.addLine",
+    "claim": "Adds an empty line, reusing an existing slot when available. Without a flush, grows the slot capacity to the prior line length if necessary.",
+    "limits": "Models the new slot capacity and reuse decision. Go also checks empty line length, detectable inner backing identity, and previous cell contents. Outer slice growth capacity is outside scope.",
+    "theorems": [
+      "GoLean.Text.Tabwriter.addLine_flushed",
+      "GoLean.Text.Tabwriter.addLine_grows"
+    ]
+  },
+  "Writer.reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Tabwriter/LineState.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on a bounded cross-product of 1,152 profiles covering an absent slot or capacities 0\u20134, prior line lengths absent or 0\u20134, both flush flags, and four values each for buffer and width capacities. No seeds.",
+    "check": "difftest/text/tabwriter/line-state/check.go",
+    "review_sources": [
+      "difftest/text/tabwriter/line-state/testdata/line_state_test.go"
+    ],
+    "model_symbol": "GoLean.Text.Tabwriter.resetWriter",
+    "claim": "Clears buffered lengths, position, current cell, and escape state, then creates one empty line using the first reusable slot. Retains buffer and width slice capacities.",
+    "limits": "Models selected writer state and capacities. Go additionally checks backing storage identity and sampled formatting configuration fields.",
+    "theorems": [
+      "GoLean.Text.Tabwriter.resetWriter_state"
+    ]
+  },
+  "Writer.Init": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Tabwriter/InitWriter.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 180 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/text/tabwriter/init-writer/check.go",
+    "review_sources": [
+      "difftest/text/tabwriter/init-writer/testdata/init_writer_test.go"
+    ],
+    "model_symbol": "GoLean.Text.Tabwriter.initWriter",
+    "claim": "Rejects negative dimensions before mutation. Otherwise stores the writer and formatting settings, clears right alignment for tab padding, resets formatting state, and returns the same receiver.",
+    "limits": "Models output identity as a token and panic as absence. Go checks the exact panic, receiver identity and retained backing storage. Nil receiver behavior is outside scope.",
+    "theorems": [
+      "GoLean.Text.Tabwriter.initWriter_negative",
+      "GoLean.Text.Tabwriter.initWriter_tab"
+    ]
+  },
+  "NewWriter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Tabwriter/InitWriter.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 180 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/text/tabwriter/init-writer/check.go",
+    "review_sources": [
+      "difftest/text/tabwriter/init-writer/testdata/init_writer_test.go"
+    ],
+    "model_symbol": "GoLean.Text.Tabwriter.newWriter",
+    "claim": "Creates and initializes a fresh Writer using Init semantics and propagates negative configuration panics.",
+    "limits": "Models Init on zero state. Go observes distinct receiver identity, nil initial backing slices, and exact panic text.",
+    "theorems": [
+      "GoLean.Text.Tabwriter.newWriter_fromZero"
+    ]
+  },
+  "Writer.write0": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Tabwriter/Output.lean",
+    "check": "difftest/text/tabwriter/output/check.go",
+    "review_sources": [
+      "difftest/text/tabwriter/output/testdata/output_test.go"
+    ],
+    "model_symbol": "GoLean.Text.Tabwriter.write0",
+    "claim": "Makes one write and panics with the wrapped destination error or io.ErrShortWrite for a count mismatch without a destination error.",
+    "limits": "Models successful, short, overreported, and failed callback returns as modes. Go checks the exact wrapper and error identity. Destination panics are outside scope.",
+    "theorems": [
+      "GoLean.Text.Tabwriter.write0_destinationError",
+      "GoLean.Text.Tabwriter.write0_countMismatch"
+    ],
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 4 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0)."
+  },
+  "Writer.writeN": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Tabwriter/Output.lean",
+    "check": "difftest/text/tabwriter/output/check.go",
+    "review_sources": [
+      "difftest/text/tabwriter/output/testdata/output_test.go"
+    ],
+    "model_symbol": "GoLean.Text.Tabwriter.writeN",
+    "claim": "Writes repeated full chunks and a final prefix, including one empty write for a zero count, and stops on a destination failure.",
+    "limits": "Requires a nonempty chunk and bounded counts for operational tests. Go checks ordered write contents and panic categories, including bounds panic for negative counts.",
+    "theorems": [
+      "GoLean.Text.Tabwriter.writeN_zero"
+    ],
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 112 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0)."
+  },
+  "Writer.writePadding": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Tabwriter/Output.lean",
+    "check": "difftest/text/tabwriter/output/check.go",
+    "review_sources": [
+      "difftest/text/tabwriter/output/testdata/output_test.go"
+    ],
+    "model_symbol": "GoLean.Text.Tabwriter.writePadding",
+    "claim": "Pads with the configured byte or tabs rounded to the cell grid. Zero tab width skips padding; negative required padding panics.",
+    "limits": "Models uniform pad bytes, nonnegative widths and no intermediate signed overflow. Go checks ordered writes and panic kinds from the helper and destination.",
+    "theorems": [
+      "GoLean.Text.Tabwriter.writePadding_tabsZero"
+    ],
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 120 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0)."
+  },
+  "Writer.handlePanic": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Tabwriter/HandlePanic.lean",
+    "model_symbol": "GoLean.Text.Tabwriter.handlePanic",
+    "claim": "Leaves state and error unchanged if nothing is recovered. On recovery, resets state for Flush, unwraps output errors, and re-panics with operation context for other values.",
+    "limits": "Models preformatted unexpected panic payloads, selected writer state and error identity via tokens. Go checks deferred recovery, exact repanic text, error identity and buffer reuse for the tested profiles.",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on Flush, Write and Other, with 15 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Tabwriter.handlePanic_noPanic",
+      "GoLean.Text.Tabwriter.handlePanic_flushOutput",
+      "GoLean.Text.Tabwriter.handlePanic_unexpected"
+    ],
+    "check": "difftest/text/tabwriter/handle-panic/check.go",
+    "review_sources": [
+      "difftest/text/tabwriter/handle-panic/testdata/handle_panic_test.go"
+    ]
+  },
+  "Writer.dump": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Tabwriter/Dump.lean",
+    "model_symbol": "GoLean.Text.Tabwriter.dump",
+    "claim": "Prints zero-based line numbers and bracketed cell bytes from consecutive buffer slices, followed by a blank line, without changing buffer or cell contents.",
+    "limits": "Models valid slice lengths and exact output bytes. Go captures the pinned runtime print stream in one child process. Invalid cell sizes and runtime output failure are outside the claim.",
+    "configurations": "Pinned Go in-package overlay against a direct formatting contract and compiled Lean on four fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Tabwriter.dump_noLines",
+      "GoLean.Text.Tabwriter.dump_singleCell"
+    ],
+    "check": "difftest/text/tabwriter/dump/check.go",
+    "review_sources": [
+      "difftest/text/tabwriter/dump/testdata/dump_test.go"
+    ]
+  },
+  "Writer.writeLines": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Tabwriter/WriteLines.lean",
+    "model_symbol": "GoLean.Text.Tabwriter.writeLines",
+    "claim": "Writes the selected buffered lines with the configured padding, alignment, leading tab indentation and debug separators, and returns the byte offset after the selected content.",
+    "limits": "Models valid slice offsets and nonnegative padding with successful destination writes. Go checks the exact write call sequence and final offset. Failures, invalid offsets and signed overflow are outside scope.",
+    "configurations": "Pinned Go in-package overlay against a byte and padding transcript and compiled Lean on three fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Tabwriter.writeLines_emptyRange",
+      "GoLean.Text.Tabwriter.writeLines_lastEmpty"
+    ],
+    "check": "difftest/text/tabwriter/write-lines/check.go",
+    "review_sources": [
+      "difftest/text/tabwriter/write-lines/testdata/write_lines_test.go"
+    ]
+  },
+  "Writer.format": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Tabwriter/Format.lean",
+    "model_symbol": "GoLean.Text.Tabwriter.format",
+    "claim": "Formats each contiguous column block using the maximum of minimum and padded cell widths, optionally discards empty soft columns, and returns the final byte offset with the width stack restored.",
+    "limits": "Models valid buffered offsets, nonnegative widths and successful output. Recursion is bounded by the maximum line length. Go checks the exact write sequence, returned offset and restored width stack. Write failures and invalid internal states are outside scope.",
+    "configurations": "Pinned Go in-package overlay against a per-row contiguous-block width oracle and compiled Lean on three fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Tabwriter.format_emptyRange"
+    ],
+    "check": "difftest/text/tabwriter/format/check.go",
+    "review_sources": [
+      "difftest/text/tabwriter/format/testdata/format_test.go"
+    ]
+  },
+  "Writer.flushNoDefers": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Tabwriter/Flush.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 96 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/text/tabwriter/flush/check.go",
+    "review_sources": [
+      "difftest/text/tabwriter/flush/testdata/flush_test.go"
+    ],
+    "model_symbol": "GoLean.Text.Tabwriter.flushNoDefers",
+    "claim": "Finishes an incomplete escape and cell, emits buffered lines, and resets after successful writes. Wrapped output errors panic before reset.",
+    "limits": "Models valid buffered offsets and the observed cell and buffer state. The Go comparison uses one buffered line and injected short writes or destination errors; transient line and width stack state on failure is outside scope.",
+    "theorems": [
+      "GoLean.Text.Tabwriter.flushNoDefers_noLines"
+    ]
+  },
+  "Writer.flush": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Tabwriter/Flush.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 96 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/text/tabwriter/flush/check.go",
+    "review_sources": [
+      "difftest/text/tabwriter/flush/testdata/flush_test.go"
+    ],
+    "model_symbol": "GoLean.Text.Tabwriter.flush",
+    "claim": "Flushes buffered data, returns wrapped output errors and clears state even on those errors.",
+    "limits": "Uses the flushNoDefers and handlePanic models. Tests successful writes and wrapped output failures; unexpected panics are outside scope.",
+    "theorems": [
+      "GoLean.Text.Tabwriter.flush_preservesCode"
+    ]
+  },
+  "Writer.Flush": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Tabwriter/Flush.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 96 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/text/tabwriter/flush/check.go",
+    "review_sources": [
+      "difftest/text/tabwriter/flush/testdata/flush_test.go"
+    ],
+    "model_symbol": "GoLean.Text.Tabwriter.publicFlush",
+    "claim": "Delegates to the internal flush, preserving output bytes, error identity and reset behavior.",
+    "limits": "Same tested profiles as the internal flush. Unexpected panics are outside scope.",
+    "theorems": [
+      "GoLean.Text.Tabwriter.publicFlush_delegates"
+    ]
+  },
+  "Writer.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Tabwriter/Write.lean",
+    "model_symbol": "GoLean.Text.Tabwriter.writerWrite",
+    "claim": "Consumes input into cells and lines, interprets literal and HTML escapes, flushes on formfeeds and single-cell newlines, and reports the consumed count and output errors.",
+    "limits": "Models valid buffered offsets with no width overflow. The Go comparison uses one Write call from a fresh writer with fixed dimensions and variable escape and debug flags. Checks exact attempted writes, retained buffer and cell state, and error identity. Unexpected destination panics, interrupted width stack and multi-call profiles are outside the comparison.",
+    "configurations": "Pinned Go in-package overlay against constructed transition profiles and compiled Lean on 288 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Tabwriter.writerWrite_empty"
+    ],
+    "check": "difftest/text/tabwriter/write/check.go",
+    "review_sources": [
+      "difftest/text/tabwriter/write/testdata/write_test.go"
+    ]
+  }
+}

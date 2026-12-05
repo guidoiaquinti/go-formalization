@@ -1,0 +1,47 @@
+package comment
+
+import (
+	"bytes"
+	"testing"
+)
+
+func TestGoLeanTextPrinterBlockReview(t *testing.T) {
+	para := func(text string) *Paragraph { return &Paragraph{Text: []Text{Plain(text)}} }
+	cases := []struct {
+		name  string
+		block Block
+		want  string
+	}{
+		{"heading", &Heading{Text: []Text{Plain("Title"), Italic(" here")}}, "P# Title here\n"},
+		{"paragraph", para("Paragraph"), "PParagraph\n"},
+		{"code blank line", &Code{Text: "first \t\n\nlast"}, "C:first\n\nC:last\n"},
+		{"empty code", &Code{}, ""},
+		{"loose items", &List{ForceBlankBetween: true, Items: []*ListItem{
+			{Content: []Block{para("one")}}, {Number: "02", Content: []Block{para("two")}},
+		}}, "P  - one\nP\nP 02. two\n"},
+		{"continuation paragraph", &List{Items: []*ListItem{
+			{Content: []Block{para("first"), para("next")}},
+		}}, "P  - first\n\nP    next\n"},
+		{"nil interface", nil, "?<nil>\n"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			p := &textPrinter{width: -1, prefix: "P", codePrefix: "C:"}
+			var out bytes.Buffer
+			p.block(&out, c.block)
+			if got := out.String(); got != c.want {
+				t.Fatalf("got %q, want %q", got, c.want)
+			}
+		})
+	}
+	t.Run("wrong content retains marker", func(t *testing.T) {
+		p := &textPrinter{width: -1, prefix: "P"}
+		var out bytes.Buffer
+		defer func() {
+			if recover() == nil || out.String() != "P  - " {
+				t.Fatalf("want panic with the marker retained, got %q", out.String())
+			}
+		}()
+		p.block(&out, &List{Items: []*ListItem{{Content: []Block{&Code{Text: "unexpected"}}}}})
+	})
+}

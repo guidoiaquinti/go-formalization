@@ -1,0 +1,84 @@
+{
+  "CollectPods": {
+    "check": "difftest/internal/coverage/pods/directories/check.go",
+    "claim": "Skips directory entries, joins file paths, assigns origins by input directory index, and groups matching files. The first directory error discards previous discoveries.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay over a real temporary directory tree; 51,012 directory lists across seeds 17, 103 and 2027, including order, repeated paths, subdirectories, non-ASCII names and read errors.",
+    "go_version": "1.27.0",
+    "limits": "Models directory snapshots and failure paths on slash-based filesystems, with each Go path byte represented as one Lean character. Go also checks missing-path and not-a-directory error classes. Warning output, filesystem races and other host error details are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/PodsDirectories.lean",
+    "model_symbol": "GoLean.Internal.Coverage.Pods.collectPods",
+    "review_sources": [
+      "difftest/internal/coverage/pods/directories/testdata/directories_test.go",
+      "difftest/internal/coverage/pods/directories/review/testdata/review_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.Pods.collectPods_empty",
+      "GoLean.Internal.Coverage.Pods.collectPods_firstError",
+      "GoLean.Internal.Coverage.Pods.collectPods_spec"
+    ],
+    "control": "difftest/internal/coverage/pods/directories/review/main.go",
+    "review": "coverage/packages/internal/coverage/pods/CollectPods.md"
+  },
+  "CollectPodsFromFiles": {
+    "check": "difftest/internal/coverage/pods/collect/check.go",
+    "claim": "Groups explicit coverage files by tag with unassigned origins and deterministic ordering.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 profiles across seeds 17, 103 and 2027 and fixed nil, duplicate, orphan, Unicode and PID boundaries.",
+    "go_version": "1.27.0",
+    "limits": "Models slash-based filenames and the pinned 64-bit PID limit. The comparison covers grouping with warnings disabled. Filesystem effects, stderr, malformed origin vectors and allocation identity are outside the claim. The grouping theorems use the modeled filename parsers. Correspondence with Go regexp, filepath.Base and strconv.Atoi is sampled by the native comparison.",
+    "model": "lean/GoLean/Internal/Coverage/Pods.lean",
+    "model_symbol": "GoLean.Internal.Coverage.Pods.collectPodsFromFiles",
+    "review_sources": [
+      "difftest/internal/coverage/pods/collect/testdata/collect_test.go",
+      "difftest/internal/coverage/pods/collect/review/testdata/review_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.Pods.collectPodsFromFiles_empty",
+      "GoLean.Internal.Coverage.Pods.collectPodsFromFiles_membership",
+      "GoLean.Internal.Coverage.Pods.collectPodsFromFiles_sorted",
+      "GoLean.Internal.Coverage.Pods.collectPodsFromFiles_unassigned",
+      "GoLean.Internal.Coverage.Pods.collectPodsFromFiles_distinct"
+    ],
+    "control": "difftest/internal/coverage/pods/collect/review/main.go",
+    "review": "coverage/packages/internal/coverage/pods/CollectPodsFromFiles.md"
+  },
+  "collectPodsImpl": {
+    "check": "difftest/internal/coverage/pods/collect/check.go",
+    "claim": "Keeps the first metadata path per tag, associates counters by parsed tag and process ID, and sorts by origin and path.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 profiles across seeds 17, 103 and 2027 and fixed nil, duplicate, orphan, Unicode and PID boundaries.",
+    "go_version": "1.27.0",
+    "limits": "Models slash-based filenames and the pinned 64-bit PID limit. The comparison covers grouping with warnings disabled. Filesystem effects, stderr, malformed origin vectors and allocation identity are outside the claim. The grouping theorems use the modeled filename parsers. Correspondence with Go regexp, filepath.Base and strconv.Atoi is sampled by the native comparison.",
+    "model": "lean/GoLean/Internal/Coverage/Pods.lean",
+    "model_symbol": "GoLean.Internal.Coverage.Pods.collectPodsImpl",
+    "review_sources": [
+      "difftest/internal/coverage/pods/collect/testdata/collect_test.go",
+      "difftest/internal/coverage/pods/collect/review/testdata/review_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.Pods.collectPodsImpl_empty",
+      "GoLean.Internal.Coverage.Pods.collectPodsImpl_membership",
+      "GoLean.Internal.Coverage.Pods.collectPodsImpl_sorted",
+      "GoLean.Internal.Coverage.Pods.collectPodsImpl_distinct"
+    ],
+    "control": "difftest/internal/coverage/pods/collect/review/main.go",
+    "review": "coverage/packages/internal/coverage/pods/collectPodsImpl.md"
+  },
+  "warning": {
+    "check": "difftest/internal/coverage/pods/warning/check.go",
+    "claim": "Writes the warning prefix, the formatted message, and one final newline to stderr.",
+    "configurations": "Pinned Go package test overlay on darwin/arm64; 51,008 profiles across seeds 17, 103 and 2027, including empty messages, non-UTF-8 bytes and embedded newlines.",
+    "go_version": "1.27.0",
+    "limits": "Models stderr framing over preformatted bytes. Go checks format forwarding against fmt.Sprintf. Formatting internals, write failures and interleaving with concurrent output are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/PodsWarning.lean",
+    "model_symbol": "GoLean.Internal.Coverage.Pods.warning",
+    "review_sources": [
+      "difftest/internal/coverage/pods/warning/testdata/warning_test.go",
+      "difftest/internal/coverage/pods/warning/review/testdata/review_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.Pods.warning_length",
+      "GoLean.Internal.Coverage.Pods.warning_framing"
+    ],
+    "control": "difftest/internal/coverage/pods/warning/review/main.go",
+    "review": "coverage/packages/internal/coverage/pods/warning.md"
+  }
+}

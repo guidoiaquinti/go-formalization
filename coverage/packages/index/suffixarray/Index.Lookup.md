@@ -2,7 +2,21 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `789d3b3afd9e68884f3f1e108bfd409b4cebf954b887ba8b14e3357fb995c91b`
+## Independent proof revalidation
+
+The general proof composes the matching window with a signed-limit prefix of its visible offsets and native-width conversion. It covers the empty result and receiver guards. Reversing the result after reading the offsets failed the general proof.
+
+Go 1.27.0 darwin/arm64 and compiled Lean agreed on 65,772 rows using seeds 17, 2718, and 65537. All six independent controls passed. Well-formed complete sorted suffix indices in either representation, zero index, and nil receiver fault or short-circuit. Raw bytes with feasible sizes. Concurrency, corrupted suffix indices and allocator failures are outside scope. The proof composes the matching view with a signed-limit prefix of its visible offsets. Concrete result allocation and alias isolation are tested natively.
+
+## Prior review history
+
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/Lookup.lean) · [Comparison](../../../../difftest/index/suffixarray/lookup/check.go)
+
+Evidence SHA-256: `5d729a3da7eb3864045fb474556efd86dc4059a91c26d278689d58d3b1b8f897`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `97c85949294903ba02452601a754bd1f223309c4c9a245fb05d6c6de1062f8e7`.
 

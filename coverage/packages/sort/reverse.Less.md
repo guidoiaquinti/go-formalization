@@ -2,7 +2,18 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `2c244fc6375e0bf7612696fa3c1e724962f7ff6f4ffecf07468d44cb7fcf17d4`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=sort` passed 34 differential comparisons and 19 reviewer controls on Go 1.27.0, darwin/arm64. The native evidence checks reflection or reversed dispatch, exact callback order, and propagated panic values within the registered scope.
+
+Evidence SHA-256: `d6dff181f4d4dadcd8d2352b94473a749c98c6042588ec417789ff975a35b57b`
+
+## Pinned replay
+
+The full `sort` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Sort/ComparisonEntrypoints.lean) · [Comparison](../../../difftest/sort/comparison-entrypoints/check.go)
+
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `8d03150ea38ee4ebb31d82ae8c62d7e3049bc5c1d66b0401c5ff6e506718b5a0`.
 
@@ -91,3 +102,13 @@ I ran `go run ./difftest/sort/comparison-entrypoints/review` on darwin/arm64. Te
 The domain covers the modeled reflected lengths and indexed comparator outcomes. Concurrent collection changes are outside scope.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent pinned replay
+
+I checked the pinned Go 1.27.0 source and the registered Lean theorem for the scoped claim. The comparison passed 20 fixed cases and 60,000 sampled cases with seeds 17, 2718 and 65537 on darwin/arm64. The registered independent control passed and rejected its mutations. [Model](../../../lean/GoLean/Sort/ComparisonEntrypoints.lean) · [Comparison](../../../difftest/sort/comparison-entrypoints/check.go) · [Control](../../../difftest/sort/comparison-entrypoints/review/main.go)
+
+The theorem records the reversed call and nil-dispatch case. Lean records panic as a category and the Go comparison checks payload identity.
+
+Previous evidence SHA-256 `b4b990d2d3a27e4e546fc657ed57ef208e6a446d8f4f9266b3a3727929d95bbe`.
+
+Previous evidence digest `987dac634cd0b3ff25dac28cfdd0170690ecd4ddde46e80a4827fa741e27a6c4`.

@@ -2,7 +2,23 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `51e6b2aad98d6f8ea277c24f5bc35bb2e74df214a8358544e94f83ddfc51dc1c`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=math/bits` passed 49 differential comparisons with normal lowering and with intrinsics disabled, plus all 17 registered reviewer controls, on Go 1.27.0, darwin/arm64. The theorem reconstructs the unsigned product from both words in high/low order. The control checks the high word against truncation and swapped-result variants.
+
+Evidence SHA-256: `61d3d8fbf59fa30aa1d59b5724e826512aa20e8a13612898fb9c143d8a88b841`
+
+## Pinned replay
+
+The full `math/bits` verification on Go 1.27.0 darwin/arm64 passed this declaration's comparison with normal compilation and with intrinsics disabled, along with its registered reviewer control. The verdict applies to the recorded claim and execution configurations.
+
+[Model](../../../../lean/GoLean/Math/Bits/Arithmetic.lean) · [Comparison](../../../../difftest/math/bits/mul32/check.go)
+
+I checked the pinned source and the registered theorem for the scoped result. All 49 registered comparisons, including configured source fallback runs, and all 17 reviewer controls passed on Go 1.27.0, darwin/arm64.
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Previous evidence digest `c96ef16aed99020eb90a9a102453b0582083ef5fb60d1d74eaf3163e1818e499`.
 
 ## Independent revalidation, 2026-11-28
 

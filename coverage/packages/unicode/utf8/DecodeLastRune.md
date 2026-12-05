@@ -2,7 +2,29 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `93df5242906f82560ef533c2b6c06ebcc05605a96fcbe8f40b68f2166ec86cb9`
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 19 comparisons and 17 controls passed. RuneStart exhausted all byte inputs. The word check compares both Lean widths and executes the eight-byte Go path on this host.
+
+Evidence SHA-256: `53f83928985530fd162330e85ae6c8e7d7a8271d56ca12365238986166eee212`
+
+
+## Current independent review
+
+The theorem reduces the slice decoder to the string decoder. Both choose the same backward candidate and retain the decoded result only if it reaches the slice end. Returning the first scalar disagreed on seven controls and rejecting any invalid preceding byte disagreed on one.
+
+The comparison passed 65,807 boundary cases and 20,000 each from seeds 17, 2718, and 65537 on Go 1.27.0 darwin/arm64. The registered control passed in the same scoped run via `make diff TARGET=unicode/utf8 PACKAGE=unicode/utf8 SYMBOL=DecodeLastRune`. [Model](../../../../lean/GoLean/Unicode/Utf8/DecodeLastRune.lean) · [Comparison](../../../../difftest/unicode/utf8/decode-last-rune/check.go) · [Reviewer control](controls/DecodeLastRune/main.go)
+
+Previous evidence digest `5a3320f3163e647747bbcd050cc9d1dc7a7d7a545941fc017068b2979a8bb623`.
+
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control rejected its altered behavior. The registered model and evidence continue to support the scoped claim.
+
+[Model](../../../../lean/GoLean/Unicode/Utf8/DecodeLastRune.lean) · [Comparison](../../../../difftest/unicode/utf8/decode-last-rune/check.go)
+
+Previous evidence digest `4a4c8babc732211d00aefa18c0634329489edf8ec5acc923f4f61a0fee133563`.
 
 ## Independent revalidation, 2026-11-28
 

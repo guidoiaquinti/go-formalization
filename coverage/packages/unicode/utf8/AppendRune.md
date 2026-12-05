@@ -2,7 +2,24 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `2d640f24b0952f269e3f78e50c27abb519c0ae95298d952b1910f28dfbd4669e`
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 19 comparisons and 17 controls passed. RuneStart exhausted all byte inputs. The word check compares both Lean widths and executes the eight-byte Go path on this host.
+
+Evidence SHA-256: `3120a49b8574683cf5aa2ee941a8db203b7e83d697924acae769c16359e79421`
+
+
+## Independent replay
+
+The Go ASCII fast path appends one byte. Its delegated switch appends each valid scalar by width and replaces invalid inputs with U+FFFD. The Lean prefix and suffix theorem captures the returned bytes, with base-64 arithmetic for continuation byte payloads. Nine fixtures passed at both tested capacities. Dropping the prefix failed seven fixtures, and skipping invalid runes failed three. Allocation and aliasing remain outside the claim. [Pinned source](https://github.com/golang/go/blob/go1.27.0/src/unicode/utf8/utf8.go#L410) · [Lean model](../../../../lean/GoLean/Unicode/Utf8/AppendRune.lean)
+
+The comparison passed 340 boundary cases and 60,000 cases across seeds 17, 2718 and 65537 on Go 1.27.0 darwin/arm64. The registered reviewer control passed. [Comparison](../../../../difftest/unicode/utf8/append-rune/check.go) · [Reviewer control](../../../../coverage/packages/unicode/utf8/controls/AppendRune/main.go)
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control rejected its altered behavior. The registered model and evidence continue to support the scoped claim.
+
+[Model](../../../../lean/GoLean/Unicode/Utf8/AppendRune.lean) · [Comparison](../../../../difftest/unicode/utf8/append-rune/check.go)
 
 ## Independent revalidation, 2026-11-28
 
@@ -249,3 +266,5 @@ The comparison called Go's AppendRune directly. Go and Lean agreed with the orac
 The independent control passed nine literal fixtures at both tested destination capacities. Dropping the prefix failed seven fixtures and skipping invalid runes failed three. Run `go run coverage/packages/unicode/utf8/controls/AppendRune/main.go`.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `2ec2fcc00cfe35726cfdbf4abb22c2c589a3b0be2bce3d8efb8b4ac2aeba8e9f`.

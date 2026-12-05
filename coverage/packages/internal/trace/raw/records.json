@@ -1,0 +1,304 @@
+{
+  "Reader.Version": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Raw/ReaderVersion.lean",
+    "model_symbol": "GoLean.Internal.Trace.Raw.readerVersion",
+    "claim": "Returns the exact unsigned 32-bit trace version stored in a non-nil Reader.",
+    "limits": "Models the version field only. Header parsing, nil receivers, and concurrent access are outside the claim.",
+    "configurations": "Pinned Go in-package overlay and compiled Lean against the stored value on 258 fixed cases and 60,000 cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Raw.readerVersion_spec"
+    ],
+    "check": "difftest/internal/trace/raw/reader-version/check.go",
+    "review_sources": [
+      "difftest/internal/trace/raw/reader-version/testdata/reader_version_test.go",
+      "difftest/internal/trace/raw/reader-version/control/testdata/version_test.go"
+    ],
+    "control": "difftest/internal/trace/raw/reader-version/control/main.go",
+    "review": "coverage/packages/internal/trace/raw/Reader.Version.md"
+  },
+  "TextReader.Version": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Raw/ReaderVersion.lean",
+    "model_symbol": "GoLean.Internal.Trace.Raw.textReaderVersion",
+    "claim": "Returns the exact unsigned 32-bit trace version stored in a non-nil TextReader.",
+    "limits": "Models the version field only. Header parsing, nil receivers, and concurrent access are outside the claim.",
+    "configurations": "Pinned Go in-package overlay and compiled Lean against the stored value on 258 fixed cases and 60,000 cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Raw.textReaderVersion_spec"
+    ],
+    "check": "difftest/internal/trace/raw/reader-version/check.go",
+    "review_sources": [
+      "difftest/internal/trace/raw/reader-version/testdata/reader_version_test.go",
+      "difftest/internal/trace/raw/reader-version/control/testdata/version_test.go"
+    ],
+    "control": "difftest/internal/trace/raw/reader-version/control/main.go",
+    "review": "coverage/packages/internal/trace/raw/TextReader.Version.md"
+  },
+  "Event.EncodedSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Raw/EncodedSize.lean",
+    "model_symbol": "GoLean.Internal.Trace.Raw.eventEncodedSize",
+    "claim": "Counts one event byte, the unsigned varint bytes for every argument, and for data-bearing events the unsigned varint length prefix and all payload bytes.",
+    "limits": "Models valid event spec lookups through the resolved HasData flag. Assumes the total fits Go int. Invalid lookups, nil receivers, and allocation are outside scope.",
+    "configurations": "Pinned Go in-package overlay with current-version EvStack and EvString, and compiled Lean compared with the bit-length formula. 176 fixed cases and 60,000 cases across PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Raw.eventEncodedSize_wireLength"
+    ],
+    "check": "difftest/internal/trace/raw/encoded-size/check.go",
+    "review_sources": [
+      "difftest/internal/trace/raw/encoded-size/testdata/encoded_size_test.go"
+    ]
+  },
+  "NewTextWriter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Raw/NewTextWriter.lean",
+    "model_symbol": "GoLean.Internal.Trace.Raw.newTextWriter",
+    "claim": "Writes one decimal text trace header, returns no writer on a write error, and otherwise retains the supplied version and writer regardless of the count.",
+    "limits": "The Lean callback abstracts one Write call with a natural count and a Boolean error. The Go fixture separately checks error and writer identity and write count. Nil writers, panics, and allocation are outside scope.",
+    "configurations": "Pinned Go in-package overlay and compiled Lean against the contract for 1,542 fixed profiles and 54,000 profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Raw.newTextWriter_spec"
+    ],
+    "check": "difftest/internal/trace/raw/new-text-writer/check.go",
+    "review_sources": [
+      "difftest/internal/trace/raw/new-text-writer/testdata/new_text_writer_test.go"
+    ]
+  },
+  "NewWriter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Raw/NewWriter.lean",
+    "model_symbol": "GoLean.Internal.Trace.Raw.newWriter",
+    "claim": "Writes the binary trace header once, returns the write error, and initializes a writer retaining the supplied writer, version, and version spec slice even on write failure.",
+    "limits": "Lean represents spec slices by optional identifiers, the buffer by length, and write errors by a Boolean. The Go fixture compares writer and error identity, nil buffer, and spec slice identity. Nil writers, panics, and allocation are outside scope.",
+    "configurations": "Pinned Go in-package overlay against the constructor contract and compiled Lean on 1,542 fixed profiles and 54,000 profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Raw.newWriter_spec"
+    ],
+    "check": "difftest/internal/trace/raw/new-writer/check.go",
+    "review_sources": [
+      "difftest/internal/trace/raw/new-writer/testdata/new_writer_test.go"
+    ]
+  },
+  "NewReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Raw/NewReader.lean",
+    "model_symbol": "GoLean.Internal.Trace.Raw.newReader",
+    "claim": "Returns no reader on a header error and otherwise initializes the reader with the buffered stream, parsed version, and version spec table.",
+    "limits": "Uses the existing ASCII header scanner model. Lean represents stream and spec identity with tokens and errors with categories. Go also checks reuse of a default buffered stream and preserved trailing bytes. Arbitrary io.Reader failures and Unicode format scanning are outside scope.",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 139 fixed profiles and 60,000 cases across PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Raw.newReader_spec"
+    ],
+    "check": "difftest/internal/trace/version/read-header/check.go",
+    "review_sources": [
+      "difftest/internal/trace/version/read-header/testdata/new_reader_test.go",
+      "difftest/internal/trace/version/read-header/testdata/read_header_test.go"
+    ]
+  },
+  "readToken": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Raw/ReadToken.lean",
+    "model_symbol": "GoLean.Internal.Trace.Raw.readToken",
+    "claim": "Skips leading Unicode whitespace, discards leading comments, and splits the remaining bytes at the first whitespace or comment delimiter. The delimiter stays in the remainder.",
+    "limits": "Models Go strings as byte lists and reuses the repository UTF-8 decoder and Unicode whitespace model. Proves leading comment suppression and reconstruction; exact delimiter placement is tested.",
+    "configurations": "Pinned Go in-package overlay and compiled Lean against a strings-based split. 316 fixed cases, including all single bytes and Unicode White_Space runes, and 60,000 cases across PCG seed pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Raw.readToken_comment",
+      "GoLean.Internal.Trace.Raw.readToken_reconstruct"
+    ],
+    "check": "difftest/internal/trace/raw/read-token/check.go",
+    "review_sources": [
+      "difftest/internal/trace/raw/read-token/testdata/read_token_test.go"
+    ]
+  },
+  "readArg": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Raw/ReadArg.lean",
+    "model_symbol": "GoLean.Internal.Trace.Raw.readArg",
+    "claim": "Reads the next token, splits at the first equals byte, and parses the value as decimal uint64. Errors preserve the complete input as the remainder and include the value returned by ParseUint when applicable.",
+    "limits": "Reuses the tokenizer and integer parsing models. Lean represents error categories, while the Go fixture checks the exact error text.",
+    "configurations": "Pinned Go in-package overlay and compiled Lean compared with the strings and strconv composition. 20 fixed cases and 60,000 cases across PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Raw.readArg_error_rest"
+    ],
+    "check": "difftest/internal/trace/raw/read-arg/check.go",
+    "review_sources": [
+      "difftest/internal/trace/raw/read-arg/testdata/read_arg_test.go"
+    ]
+  },
+  "TextReader.nextLine": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Raw/NextLine.lean",
+    "model_symbol": "GoLean.Internal.Trace.Raw.nextLine",
+    "claim": "Skips blank and comment lines, returns the first line with a token unchanged, and returns the scanner error or EOF if the scanner stops first.",
+    "limits": "The model consumes scanner-emitted texts and represents terminal errors by presence. The Go fixture uses CRLF input, checks error identity and the remaining scanner line count. Scanner buffering and token size limits are delegated.",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 164 fixed cases and 60,000 cases across PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Raw.nextLine_skip",
+      "GoLean.Internal.Trace.Raw.nextLine_keep"
+    ],
+    "check": "difftest/internal/trace/raw/next-line/check.go",
+    "review_sources": [
+      "difftest/internal/trace/raw/next-line/testdata/next_line_test.go"
+    ]
+  },
+  "readArgs": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Raw/ReadArgs.lean",
+    "model_symbol": "GoLean.Internal.Trace.Raw.readArgs",
+    "claim": "Consumes decimal uint64 arguments in the exact requested name order and permits only Unicode whitespace after the last argument. The first failure returns no partial list.",
+    "limits": "Reuses the readArg and Unicode whitespace models. Lean models error categories and represents the nil successful result by an empty list. Go checks exact error text and nilness.",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 60 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Raw.readArgs_length"
+    ],
+    "check": "difftest/internal/trace/raw/read-args/check.go",
+    "review_sources": [
+      "difftest/internal/trace/raw/read-args/testdata/read_args_test.go"
+    ]
+  },
+  "readData": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Raw/ReadData.lean",
+    "model_symbol": "GoLean.Internal.Trace.Raw.readData",
+    "claim": "Splits at the first equals byte, requires a whitespace-trimmed data key, and returns all bytes from unquoting the whitespace-trimmed value. Reports malformed fields separately from invalid quoted values.",
+    "limits": "Reuses Lean TrimSpace and Unquote models. Errors are represented by category in Lean. The Go fixture compares exact error text and nilness.",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on 14 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Raw.readData_missingEquals",
+      "GoLean.Internal.Trace.Raw.readData_payload"
+    ],
+    "check": "difftest/internal/trace/raw/read-data/check.go",
+    "review_sources": [
+      "difftest/internal/trace/raw/read-data/testdata/read_data_test.go"
+    ]
+  },
+  "Reader.readArgs": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Raw/ReaderReadArgs.lean",
+    "model_symbol": "GoLean.Internal.Trace.Raw.readerReadArgs",
+    "claim": "Reads the requested number of unsigned varints, returning their values in order. A nonpositive count reads nothing. The first decode error is returned without partial values, with already consumed bytes removed.",
+    "limits": "Reuses the byte-stream ReadUvarint model and represents errors by category. The Go fixture compares exact error identity, nilness and all remaining bytes. Differential coverage uses EOF-terminated readers.",
+    "configurations": "Pinned Go in-package overlay against a sequential binary.ReadUvarint contract and compiled Lean on 40 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Raw.readerReadArgs_zero",
+      "GoLean.Internal.Trace.Raw.readerReadArgs_firstError"
+    ],
+    "check": "difftest/internal/trace/raw/reader-read-args/check.go",
+    "review_sources": [
+      "difftest/internal/trace/raw/reader-read-args/testdata/reader_read_args_test.go"
+    ]
+  },
+  "Reader.readData": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Raw/ReaderReadData.lean",
+    "model_symbol": "GoLean.Internal.Trace.Raw.readerReadData",
+    "claim": "Reads an unsigned varint length, converts it to the native signed int width, and consumes that many payload bytes if positive. Decode and payload failures return no partial payload and preserve the original error.",
+    "limits": "Models terminal errors as categories and successful zero-length payloads as empty lists. The Go fixture compares error identity, nilness and all remaining bytes using EOF-terminated readers at the native int width.",
+    "configurations": "Pinned Go in-package overlay against a varint-prefix and payload-slicing contract and compiled Lean on 16 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Raw.readerReadData_prefixError",
+      "GoLean.Internal.Trace.Raw.readerReadData_zero"
+    ],
+    "check": "difftest/internal/trace/raw/reader-read-data/check.go",
+    "review_sources": [
+      "difftest/internal/trace/raw/reader-read-data/testdata/reader_read_data_test.go"
+    ]
+  },
+  "Writer.WriteEvent": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Raw/WriterWriteEvent.lean",
+    "model_symbol": "GoLean.Internal.Trace.Raw.writerWriteEvent",
+    "claim": "Rejects version mismatches before writing. Otherwise writes the event byte and applicable varints, clears its buffer after the first write, and writes the payload separately when required and the first write succeeds.",
+    "limits": "Models valid spec lookup and sufficient arguments through supplied metadata. Go compares full write transcripts, error identity and buffer bytes. Writer panics, short writes and invalid event shape are outside scope.",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on EvStack, EvString, and EvFrequency, with 72 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Raw.writerWriteEvent_mismatch",
+      "GoLean.Internal.Trace.Raw.writerWriteEvent_bufferCleared"
+    ],
+    "check": "difftest/internal/trace/raw/writer-write-event/check.go",
+    "review_sources": [
+      "difftest/internal/trace/raw/writer-write-event/testdata/write_event_test.go"
+    ]
+  },
+  "NewTextReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Raw/NewTextReader.lean",
+    "model_symbol": "GoLean.Internal.Trace.Raw.newTextReader",
+    "claim": "Skips blank lines and leading comments, parses and validates the text trace header, and initializes a reader with the selected version, spec slice, and event-name map while retaining later lines.",
+    "limits": "Lean consumes scanner-emitted texts and models error categories, version and remaining lines. Go checks error identity or text, spec slice and name map. Scanner buffering and token limits are delegated.",
+    "configurations": "Pinned Go in-package overlay against a fields-based header contract and compiled Lean on 78 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Raw.newTextReader_empty",
+      "GoLean.Internal.Trace.Raw.newTextReader_supported"
+    ],
+    "check": "difftest/internal/trace/raw/new-text-reader/check.go",
+    "review_sources": [
+      "difftest/internal/trace/raw/new-text-reader/testdata/new_text_reader_test.go"
+    ]
+  },
+  "Event.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Raw/EventString.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on Stack, String and Frequency profiles. 48 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/raw/event-string/check.go",
+    "review_sources": [
+      "difftest/internal/trace/raw/event-string/testdata/event_string_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Raw.eventString",
+    "claim": "Formats event names and decimal arguments, groups stack fields four per line, and appends quoted data when the payload is non-nil.",
+    "limits": "Models resolved event metadata and inputs with sufficient fixed arguments. Go checks exact bytes, distinguishing absent and empty payloads. Invalid spec indices and insufficient arguments are outside scope.",
+    "theorems": [
+      "GoLean.Internal.Trace.Raw.eventString_dataSuffix"
+    ]
+  },
+  "TextWriter.WriteEvent": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Raw/EventString.lean",
+    "configurations": "Pinned Go in-package overlay and compiled Lean on Stack, String and Frequency profiles. 48 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "check": "difftest/internal/trace/raw/event-string/check.go",
+    "review_sources": [
+      "difftest/internal/trace/raw/event-string/testdata/event_string_test.go"
+    ],
+    "model_symbol": "GoLean.Internal.Trace.Raw.textWriterWriteEvent",
+    "claim": "Rejects version mismatches before writing. Otherwise writes the event text plus a newline in one call and returns the original write error.",
+    "limits": "Uses the Event.String model and represents errors by category. The Go fixture compares exact bytes, mismatch text, and write error identity. Writer panics and short writes are outside scope.",
+    "theorems": [
+      "GoLean.Internal.Trace.Raw.textWriterWriteEvent_mismatch",
+      "GoLean.Internal.Trace.Raw.textWriterWriteEvent_line"
+    ]
+  },
+  "Reader.ReadEvent": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Raw/ReaderReadEvent.lean",
+    "model_symbol": "GoLean.Internal.Trace.Raw.readerReadEvent",
+    "claim": "Reads the event type, fixed arguments, optional groups of four stack arguments, and optional length-prefixed payload. Returns a zero event on failure and consumes only bytes read by the failing operation and its predecessors.",
+    "limits": "Models valid spec metadata through a supplied lookup and errors by category. Go checks exact error identity or text, slice nilness and all remaining bytes. Differential coverage uses EOF-terminated readers at the native int width.",
+    "configurations": "Pinned Go in-package overlay against a varint-based framing contract and compiled Lean on Stack, String, Frequency, reserved and out-of-range event bytes. 13 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Raw.readerReadEvent_empty",
+      "GoLean.Internal.Trace.Raw.readerReadEvent_reservedType"
+    ],
+    "check": "difftest/internal/trace/raw/reader-read-event/check.go",
+    "review_sources": [
+      "difftest/internal/trace/raw/reader-read-event/testdata/read_event_test.go"
+    ]
+  },
+  "TextReader.ReadEvent": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Raw/TextReaderReadEvent.lean",
+    "model_symbol": "GoLean.Internal.Trace.Raw.textReaderReadEvent",
+    "claim": "Reads the next text event by name and parses its ordered arguments, optional stack frames, and optional quoted data. Returns a zero event on failure and preserves subsequent scanner lines.",
+    "limits": "Models initialized event metadata by lookup, scanner input by emitted lines, and failures by category. The Go fixture compares error identity for terminal errors, contextual message prefixes, result nilness and remaining line count.",
+    "configurations": "Pinned Go in-package overlay against constructed Stack, String, Frequency and error profiles and compiled Lean on six fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Raw.textReaderReadEvent_empty",
+      "GoLean.Internal.Trace.Raw.textReaderReadEvent_unknown"
+    ],
+    "check": "difftest/internal/trace/raw/text-reader-read-event/check.go",
+    "review_sources": [
+      "difftest/internal/trace/raw/text-reader-read-event/testdata/read_event_test.go"
+    ]
+  }
+}

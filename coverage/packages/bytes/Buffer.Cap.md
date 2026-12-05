@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `c81fbe5abfd547cdedb9c130fb44013e64e828eaf5aad98cc685f1b3cd681ba3`
+## Pinned replay
+
+The full `bytes` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Bytes/BufferCap.lean) · [Comparison](../../../difftest/bytes/buffer-cap/check.go)
+
+Evidence SHA-256: `6dd0f84723480e32b6ae29a62fbc726ab7f85e8d5b3d243ac7a7145a6f61ab48`
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `3aa0406cc6a02be971ebf98460318ba0ffd594b11c4b77d32381fb35f81899a5`.
 

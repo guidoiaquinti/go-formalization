@@ -1,0 +1,333 @@
+{
+  "moveToFrontDecoder.Decode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/MTFDecode.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.mtfDecode",
+    "claim": "Returns the indexed byte and moves it to the front of the same slice, preserving the order of other bytes. Invalid indices panic before changing the slice.",
+    "limits": "Lean represents bounds panic as none and the mutation by replacement contents. Go additionally checks backing storage on both sides of the receiver slice.",
+    "configurations": "Pinned in-package Go overlay and compiled Lean on 786 fixed cases and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Bzip2.mtfDecode_front",
+      "GoLean.Compress.Bzip2.mtfDecode_negative"
+    ],
+    "check": "difftest/compress/bzip2/mtf-decode/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/mtf-decode/testdata/mtf_decode_test.go"
+    ]
+  },
+  "moveToFrontDecoder.First": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/MTFDecode.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.mtfFirst",
+    "claim": "Returns the first byte without changing the slice and panics on an empty slice.",
+    "limits": "Lean represents the bounds panic as none.",
+    "configurations": "Pinned in-package Go overlay and compiled Lean on 786 fixed cases and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Bzip2.mtfFirst_cons"
+    ],
+    "check": "difftest/compress/bzip2/mtf-decode/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/mtf-decode/testdata/mtf_decode_test.go"
+    ]
+  },
+  "newMTFDecoder": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/MTFDecode.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.newMTFDecoder",
+    "claim": "Retains the caller’s slice descriptor and backing storage at lengths up to 256 and panics at larger lengths.",
+    "limits": "Lean models byte contents and nilness. The Go comparison additionally exercises capacity and backing-storage aliasing.",
+    "configurations": "Pinned in-package Go overlay and compiled Lean on 786 fixed cases and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Bzip2.newMTFDecoder_valid"
+    ],
+    "check": "difftest/compress/bzip2/mtf-decode/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/mtf-decode/testdata/mtf_decode_test.go"
+    ]
+  },
+  "newMTFDecoderWithRange": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/MTFDecode.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.newMTFDecoderWithRange",
+    "claim": "Allocates the sequence of bytes from zero through size minus one for sizes zero through 256 and panics for negative or larger sizes.",
+    "limits": "Lean models byte contents and panic. Go additionally checks length, capacity and a non-nil empty result.",
+    "configurations": "Pinned in-package Go overlay and compiled Lean on 786 fixed cases and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Bzip2.newMTFDecoderWithRange_valid"
+    ],
+    "check": "difftest/compress/bzip2/mtf-decode/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/mtf-decode/testdata/mtf_decode_test.go"
+    ]
+  },
+  "newBitReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/BitReader.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.newBitReader",
+    "claim": "Starts with an empty register and retains a ByteReader directly or wraps a Reader in a buffered adapter.",
+    "limits": "The stream is finite bytes followed by EOF. Non-EOF reader errors and buffered Read-ahead are outside the model. The Go constructor check observes concrete reader identity and adapter type.",
+    "configurations": "110 fixed and 60,000 randomized six-operation sequences from PCG seed pairs (17,0), (103,0), (2027,0), using direct and adapted readers and widths from 0 to 72.",
+    "theorems": [
+      "GoLean.Compress.Bzip2.newBitReader_emptyRegister"
+    ],
+    "check": "difftest/compress/bzip2/bit-reader/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/bit-reader/testdata/bit_reader_test.go"
+    ]
+  },
+  "bitReader.ReadBits64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/BitReader.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.bitReaderReadBits64",
+    "claim": "Consumes bits most-significant first using the uint64 register and returns zero on short input, retaining any bits already buffered.",
+    "limits": "The stream is finite bytes followed by EOF. Non-EOF reader errors and buffered Read-ahead are outside the model. The Go constructor check observes concrete reader identity and adapter type.",
+    "configurations": "110 fixed and 60,000 randomized six-operation sequences from PCG seed pairs (17,0), (103,0), (2027,0), using direct and adapted readers and widths from 0 to 72.",
+    "theorems": [
+      "GoLean.Compress.Bzip2.bitReaderReadBits64_exhausted"
+    ],
+    "check": "difftest/compress/bzip2/bit-reader/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/bit-reader/testdata/bit_reader_test.go"
+    ]
+  },
+  "bitReader.ReadBits": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/BitReader.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.bitReaderReadBits",
+    "claim": "Returns the buffered read converted to a native signed int and retains the ReadBits64 state transition.",
+    "limits": "The stream is finite bytes followed by EOF. Non-EOF reader errors and buffered Read-ahead are outside the model. The Go constructor check observes concrete reader identity and adapter type.",
+    "configurations": "110 fixed and 60,000 randomized six-operation sequences from PCG seed pairs (17,0), (103,0), (2027,0), using direct and adapted readers and widths from 0 to 72.",
+    "theorems": [
+      "GoLean.Compress.Bzip2.bitReaderReadBits_state"
+    ],
+    "check": "difftest/compress/bzip2/bit-reader/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/bit-reader/testdata/bit_reader_test.go"
+    ]
+  },
+  "bitReader.ReadBit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/BitReader.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.bitReaderReadBit",
+    "claim": "Consumes one bit and returns whether that bit is nonzero.",
+    "limits": "The stream is finite bytes followed by EOF. Non-EOF reader errors and buffered Read-ahead are outside the model. The Go constructor check observes concrete reader identity and adapter type.",
+    "configurations": "110 fixed and 60,000 randomized six-operation sequences from PCG seed pairs (17,0), (103,0), (2027,0), using direct and adapted readers and widths from 0 to 72.",
+    "theorems": [
+      "GoLean.Compress.Bzip2.bitReaderReadBit_usesOne"
+    ],
+    "check": "difftest/compress/bzip2/bit-reader/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/bit-reader/testdata/bit_reader_test.go"
+    ]
+  },
+  "bitReader.Err": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/BitReader.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.bitReaderErr",
+    "claim": "Reports no error initially and keeps unexpected EOF after a read runs out of input, including after later successful buffered reads.",
+    "limits": "The stream is finite bytes followed by EOF. Non-EOF reader errors and buffered Read-ahead are outside the model. The Go constructor check observes concrete reader identity and adapter type.",
+    "configurations": "110 fixed and 60,000 randomized six-operation sequences from PCG seed pairs (17,0), (103,0), (2027,0), using direct and adapted readers and widths from 0 to 72.",
+    "theorems": [
+      "GoLean.Compress.Bzip2.bitReaderErr_initial"
+    ],
+    "check": "difftest/compress/bzip2/bit-reader/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/bit-reader/testdata/bit_reader_test.go"
+    ]
+  },
+  "init@bzip2.go:477": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/CRC.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.initCRC",
+    "claim": "Builds all 256 entries of the non-reflected bzip2 CRC table with polynomial 0x04c11db7.",
+    "limits": "Checks every table entry. Go observes the initialized package table.",
+    "configurations": "All 256 lookup entries, 259 fixed updates and 60,000 randomized updates using PCG seed pairs (17,0), (103,0), and (2027,0), checked against an independent bitwise oracle.",
+    "theorems": [
+      "GoLean.Compress.Bzip2.initCRC_size"
+    ],
+    "check": "difftest/compress/bzip2/crc/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/crc/testdata/crc_test.go"
+    ]
+  },
+  "updateCRC": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/CRC.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.updateCRC",
+    "claim": "Updates the non-reflected bzip2 CRC from an arbitrary initial word; empty input is the identity.",
+    "limits": "Update equivalence is sampled. Go also checks a two-chunk split for each input.",
+    "configurations": "All 256 lookup entries, 259 fixed updates and 60,000 randomized updates using PCG seed pairs (17,0), (103,0), and (2027,0), checked against an independent bitwise oracle.",
+    "theorems": [
+      "GoLean.Compress.Bzip2.updateCRC_empty"
+    ],
+    "check": "difftest/compress/bzip2/crc/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/crc/testdata/crc_test.go"
+    ]
+  },
+  "NewReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/Header.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.newReader",
+    "claim": "Constructs a fresh reader without consuming input.",
+    "limits": "The model represents table length, finite byte input and EOF. Go checks table allocation and reuse and observes byte consumption using a direct ByteReader; setup excludes other I/O errors.",
+    "configurations": "48 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), (2027,0), covering all valid levels, optional magic, malformed and short headers, allocation and reuse.",
+    "theorems": [
+      "GoLean.Compress.Bzip2.newReader_pending"
+    ],
+    "check": "difftest/compress/bzip2/header/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/header/testdata/header_test.go"
+    ]
+  },
+  "StructuralError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/Header.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.structuralError",
+    "claim": "Prefixes the exact detail bytes with bzip2 data invalid: and a space.",
+    "limits": "The model represents table length, finite byte input and EOF. Go checks table allocation and reuse and observes byte consumption using a direct ByteReader; setup excludes other I/O errors.",
+    "configurations": "48 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), (2027,0), covering all valid levels, optional magic, malformed and short headers, allocation and reuse.",
+    "theorems": [
+      "GoLean.Compress.Bzip2.structuralError_preserves_detail"
+    ],
+    "check": "difftest/compress/bzip2/header/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/header/testdata/header_test.go"
+    ]
+  },
+  "reader.setup": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/Header.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.readerSetup",
+    "claim": "Validates optional magic, Huffman encoding and level in order; resets CRC and sizes the block table only on success.",
+    "limits": "The model represents table length, finite byte input and EOF. Go checks table allocation and reuse and observes byte consumption using a direct ByteReader; setup excludes other I/O errors.",
+    "configurations": "48 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), (2027,0), covering all valid levels, optional magic, malformed and short headers, allocation and reuse.",
+    "theorems": [
+      "GoLean.Compress.Bzip2.readerSetup_levelOne"
+    ],
+    "check": "difftest/compress/bzip2/header/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/header/testdata/header_test.go"
+    ]
+  },
+  "inverseBWT": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/InverseBWT.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.inverseBWT",
+    "claim": "Packs a stable sorted-column permutation into the upper 24 bits, preserves the original low bytes, converts the histogram to inclusive counts, and returns the first link selected by the origin.",
+    "limits": "Requires a valid origin, a matching histogram, and byte-only initial words below the 24-bit index limit. The comparison checks the packed table and counts, rather than the subsequent traversal.",
+    "configurations": "270 fixed and 60,000 randomized blocks, with PCG seed pairs (17,0), (103,0), (2027,0), against a stable-sort oracle.",
+    "theorems": [
+      "GoLean.Compress.Bzip2.inverseBWT_singleton"
+    ],
+    "check": "difftest/compress/bzip2/inverse-bwt/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/inverse-bwt/testdata/inverse_bwt_test.go"
+    ]
+  },
+  "reader.readFromBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/ReadFromBlock.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.readFromBlock",
+    "claim": "Follows packed links, expands four-byte runs with count markers, and carries pending output across calls without writing beyond the returned prefix.",
+    "limits": "Checks well-formed RLE data with valid packed links. Models the output prefix rather than a mutable Go destination; Go checks the unwritten suffix independently.",
+    "configurations": "260 fixed and 60,000 randomized chunk sequences from PCG seed pairs (17,0), (103,0), (2027,0), including empty output, each count byte and resumed reads.",
+    "theorems": [
+      "GoLean.Compress.Bzip2.readFromBlock_emptyBuffer"
+    ],
+    "check": "difftest/compress/bzip2/read-from-block/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/read-from-block/testdata/read_from_block_test.go"
+    ]
+  },
+  "newHuffmanTree": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/Huffman.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.newHuffmanTree",
+    "claim": "Constructs the reflected canonical Huffman tree from complete code lengths. Panics when there are fewer than two symbols.",
+    "limits": "Lean uses a recursive tree and a supplied bit stream; Go additionally checks node layout and direct versus refill decoding. Partial allocations, malformed length sets beyond fixed rejection cases, and EOF behavior are outside the comparison.",
+    "configurations": "16 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), (2027,0), with complete codes up to depth 32, against shortest-first canonical assignment with reflected code bits.",
+    "theorems": [
+      "GoLean.Compress.Bzip2.newHuffmanTree_empty"
+    ],
+    "check": "difftest/compress/bzip2/huffman/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/huffman/testdata/huffman_test.go"
+    ]
+  },
+  "buildHuffmanNode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/Huffman.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.buildHuffmanNode",
+    "claim": "Partitions sorted codes by successive bits, skips common leading levels, and rejects empty and equal-code inputs.",
+    "limits": "Lean uses a recursive tree and a supplied bit stream; Go additionally checks node layout and direct versus refill decoding. Partial allocations, malformed length sets beyond fixed rejection cases, and EOF behavior are outside the comparison.",
+    "configurations": "16 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), (2027,0), with complete codes up to depth 32, against shortest-first canonical assignment with reflected code bits.",
+    "theorems": [
+      "GoLean.Compress.Bzip2.buildHuffmanNode_empty"
+    ],
+    "check": "difftest/compress/bzip2/huffman/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/huffman/testdata/huffman_test.go"
+    ]
+  },
+  "huffmanTree.Decode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/Huffman.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.huffmanDecode",
+    "claim": "Follows the bit-selected edges to the corresponding symbol, consuming exactly its path length in a valid tree.",
+    "limits": "Lean uses a recursive tree and a supplied bit stream; Go additionally checks node layout and direct versus refill decoding. Partial allocations, malformed length sets beyond fixed rejection cases, and EOF behavior are outside the comparison.",
+    "configurations": "16 fixed and 60,000 randomized cases from PCG seed pairs (17,0), (103,0), (2027,0), with complete codes up to depth 32, against shortest-first canonical assignment with reflected code bits.",
+    "theorems": [
+      "GoLean.Compress.Bzip2.huffmanDecode_one"
+    ],
+    "check": "difftest/compress/bzip2/huffman/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/huffman/testdata/huffman_test.go"
+    ]
+  },
+  "reader.read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/ReadFlow.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.readerReadInternal",
+    "claim": "Returns pending output and updates its checksum, or checks the exhausted block and handles end markers, file checksum, EOF and continuation headers.",
+    "limits": "Nonempty block loading is delegated and not exercised. Covers finite byte sources, byte-aligned test streams, a predecoded block and immediate EOF or checksum errors.",
+    "configurations": "44 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), (2027,0), including empty concatenated streams, truncations, malformed headers, invalid end markers and checksum errors.",
+    "theorems": [
+      "GoLean.Compress.Bzip2.readerReadInternal_empty"
+    ],
+    "check": "difftest/compress/bzip2/read-flow/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/read-flow/testdata/read_flow_test.go"
+    ]
+  },
+  "reader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/ReadFlow.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.readerRead",
+    "claim": "Returns EOF for a finished reader, performs initial header setup when needed, and gives bit reader EOF errors priority over structural errors.",
+    "limits": "Nonempty block loading is delegated and not exercised. Covers finite byte sources, byte-aligned test streams, a predecoded block and immediate EOF or checksum errors.",
+    "configurations": "44 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), (2027,0), including empty concatenated streams, truncations, malformed headers, invalid end markers and checksum errors.",
+    "theorems": [
+      "GoLean.Compress.Bzip2.readerRead_eof"
+    ],
+    "check": "difftest/compress/bzip2/read-flow/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/read-flow/testdata/read_flow_test.go"
+    ]
+  },
+  "reader.readBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Bzip2/ReadBlock.lean",
+    "model_symbol": "GoLean.Compress.Bzip2.readBlock",
+    "claim": "Loads the expected block CRC, resets the running block CRC, folds the block checksum into the file CRC, and rejects invalid block prelude fields in source order.",
+    "limits": "Covers randomized flag, symbol bitmap, Huffman tree count, unary selector bounds and initial code length. Successful entropy decoding, delta lengths, inverse BWT integration and truncation are outside this comparison.",
+    "configurations": "Five fixed and 60,000 randomized block preludes using PCG seed pairs (17,0), (103,0), and (2027,0). Each test checks the structural error and three checksum fields.",
+    "theorems": [
+      "GoLean.Compress.Bzip2.readBlock_resetsCRC"
+    ],
+    "check": "difftest/compress/bzip2/read-block/check.go",
+    "review_sources": [
+      "difftest/compress/bzip2/read-block/testdata/read_block_test.go"
+    ]
+  }
+}

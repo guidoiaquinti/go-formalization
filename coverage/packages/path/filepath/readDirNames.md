@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `32374c780e6e99c64042a76be2585e0b968a105d6eba8f92e2b16839dea81ce4`
+## Current revalidation
+
+The model sorts successful names by raw byte order, propagates open and read outcomes and suppresses close failure. Native fixtures check the ordinary directory outcomes. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `e011619bbe505e57a4de12cdc8757172ae5839083722e0321cd9a0e5adc4f043`
+
+Previous evidence digest `32374c780e6e99c64042a76be2585e0b968a105d6eba8f92e2b16839dea81ce4`.
 
 ## Independent revalidation, 2026-11-28
 

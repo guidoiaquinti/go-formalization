@@ -1,0 +1,58 @@
+package comment
+
+import "testing"
+
+func TestGoLeanPrinterCommentReview(t *testing.T) {
+	para := func(text string) *Paragraph { return &Paragraph{Text: []Text{Plain(text)}} }
+	var nilPrinter *Printer
+	cases := []struct {
+		name    string
+		printer *Printer
+		doc     Doc
+		want    string
+	}{
+		{"stable groups", nilPrinter, Doc{Content: []Block{para("see")}, Links: []*LinkDef{
+			{Text: "z", URL: "https://example.test/unused-1"},
+			{Text: "a", URL: "https://example.test/used-1", Used: true},
+			{Text: "a", URL: "https://example.test/unused-2"},
+			{Text: "z", URL: "https://example.test/used-2", Used: true},
+		}}, "see\n\n[a]: https://example.test/used-1\n[z]: https://example.test/used-2\n\n[z]: https://example.test/unused-1\n[a]: https://example.test/unused-2\n"},
+		{"only unused", nilPrinter, Doc{Links: []*LinkDef{{Text: "label", URL: "https://example.test/page"}}},
+			"\n[label]: https://example.test/page\n"},
+		{"heading first", nilPrinter, Doc{Content: []Block{&Heading{Text: []Text{Plain("Title")}}, para("body")}},
+			"# Title\n\nbody\n"},
+		{"tight later list", nilPrinter,
+			Doc{Content: []Block{para("intro"), &List{Items: []*ListItem{{Content: []Block{para("item")}}}}}},
+			"intro\n  - item\n"},
+		{"forced later list", nilPrinter,
+			Doc{Content: []Block{para("intro"), &List{ForceBlankBefore: true, Items: []*ListItem{{Content: []Block{para("item")}}}}}},
+			"intro\n\n  - item\n"},
+		{"ignores printer options", &Printer{TextPrefix: "ignored", TextCodePrefix: "also ignored", TextWidth: 1},
+			Doc{Content: []Block{para("first paragraph"), &Code{Text: "code"}}}, "first paragraph\n\n\tcode\n"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			if got := string(c.printer.Comment(&c.doc)); got != c.want {
+				t.Fatalf("got %q, want %q", got, c.want)
+			}
+		})
+	}
+	t.Run("empty returns nil", func(t *testing.T) {
+		if got := nilPrinter.Comment(&Doc{Content: []Block{&Code{}}}); got != nil {
+			t.Fatalf("got %v, want nil", got)
+		}
+	})
+	for name, doc := range map[string]*Doc{
+		"nil document":   nil,
+		"nil definition": {Links: []*LinkDef{{Text: "valid", Used: true}, nil}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			defer func() {
+				if recover() == nil {
+					t.Fatal("expected a panic")
+				}
+			}()
+			nilPrinter.Comment(doc)
+		})
+	}
+}

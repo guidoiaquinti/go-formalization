@@ -2,7 +2,18 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `22418df38c7cdf119f82c326fe93a5b41c5230d6467c38df60a23467144bb4ad`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=sort` passed 34 differential comparisons and 19 reviewer controls on Go 1.27.0, darwin/arm64. The kernel covers the first nonpositive comparison and the found flag under the stated partition predicate. The additional Go-only probe passed 48 native-extrema profiles with callback bounds enforced.
+
+Evidence SHA-256: `52b60a75536a83f431da1ca6259b4d7e0491e23654713ebb595bd588a36877ce`
+
+## Pinned replay
+
+The full `sort` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Sort/Find.lean) · [Comparison](../../../difftest/sort/find/check.go)
+
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `917ada9bcb537eaa41a0a137d1a56b7b44cd3c20a7aa4c43c627f9f7bcd38a2b`.
 
@@ -286,3 +297,13 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off CGO_ENABLED=0 go run coverage/packages/sort/cont
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent pinned replay
+
+I checked the pinned Go 1.27.0 source and the registered Lean theorem for the scoped claim. The comparison passed 10 fixed cases and 60,000 sampled cases with seeds 17, 2718 and 65537 on darwin/arm64. The registered independent control passed and rejected its mutations. [Model](../../../lean/GoLean/Sort/Find.lean) · [Comparison](../../../difftest/sort/find/check.go) · [Control](../../../coverage/packages/sort/controls/SearchFind/main.go)
+
+The control caught dropping the final equality recheck on three of six cases. The theorem concerns the returned index and flag for a partitioned sign predicate.
+
+Previous evidence SHA-256 `f5e498b0a8b450ecff85d622da28c3e0f488bcd8ddcecf96458d124e344ed551`.
+
+Previous evidence digest `4930623461c0420397aaeb739bd61c8fb36b08d26aca826a0eee8f8d2cc532c3`.

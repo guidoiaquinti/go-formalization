@@ -380,6 +380,22 @@
       "difftest/internal/gcmref/ghash.go"
     ]
   },
+  "gcmCounterCryptGeneric": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/CounterCryptGeneric.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Aes.Gcm.counterCryptGeneric",
+    "claim": "Encrypts and increments the counter before XOR for each full or partial source block. Short destinations retain previous output writes and the final counter advance.",
+    "limits": "Public AES supplies zero-key encryption masks to the Lean model, which checks the counter loop against direct internal Go. Source, destination and counter storage are separate. Overlap, nil pointers, AES internals and timing are outside the comparison.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 48 boundaries and 17,000 cases per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.counterCryptGeneric_empty",
+      "GoLean.Crypto.Internal.Fips140.Aes.Gcm.counterCryptGeneric_shortFirst"
+    ],
+    "check": "difftest/crypto/internal/fips140/aes/gcm/counter-crypt-generic/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/aes/gcm/counter-crypt-generic/testdata/counter_test.go"
+    ]
+  },
   "gcmInc32": {
     "go_version": "1.27.0",
     "model": "lean/GoLean/Crypto/Internal/Fips140/Aes/Gcm/Inc32.lean",

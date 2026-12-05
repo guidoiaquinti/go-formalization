@@ -2,7 +2,25 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `f1891155961401e99e3fafd48c1bdb81e22b89eaa4b0223bbb684033be0526e7`
+An independent reviewer confirmed the registered theorems characterize the normal-return callback trace and checked the pinned source. All seven comparisons (462,634 profiles) and seven controls (37 fixed cases) passed on Go 1.27.0, darwin/arm64.
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Evidence SHA-256: `043692843799330acc5322c5683a34a7e5feb03143b9bfb44b6cee637f9e6df0`
+
+Independent revalidation passed 61,032 profiles and the registered reviewer control on Go 1.27.0 darwin/arm64. The sampled profiles used seeds 17, 2718 and 65537. The reviewer checked the normal-return callback trace against the pinned source.
+
+## Current revalidation
+
+The source calls Len once and visits parents in descending order. The proof carries comparison replies across sifts. The controls reject ascending scheduling and resetting replies. Go 1.27.0 darwin/arm64 matched Lean and the oracle on 1,032 boundaries and 60,000 scenarios using seeds 17, 2718, and 65537. All 4 control fixtures passed. The claim covers normal-return scripted callbacks.
+
+Previous fingerprint `6081cd464e11f5a04e7b4191075c0eada5bede2c04261e5ed2da5f920a400ec7`.
+
+## Independent replay
+
+The pinned Init schedules parents from n/2 minus one through zero after a single Len call. init_decreasing_parents states this order and the running comparison cursor, which the one-based oracle checks in the complete trace. All 1,032 boundary cases and 60,000 seeded cases passed. Four controls passed, rejecting root-first scheduling on two cases and resetting replies on one.
+
+The replay used Go 1.27.0 darwin/arm64, with 20,000 scenarios per seed 17, 2718 and 65537. Run `make diff TARGET=container/heap PACKAGE=container/heap SYMBOL=Init`. Scope is the registered normal-return callback behavior.
 
 I compared the integrated ToInt and URL reference-resolution changes with the scoped evidence. The previously reviewed model, Go comparison and reviewer control are unchanged. The test counts and mutation outcomes recorded in this note still apply.
 
@@ -164,3 +182,38 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off CGO_ENABLED=0 go run difftest/container/heap/ini
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Prior proof gap
+
+The differential and control still pass against Go 1.27.0. The
+`init_sifts` theorem delegates its entire traversal to `initSifts`.
+Its theorem statement leaves that helper's callback-script consumption
+and parent order unconstrained. I changed the helper to restart each
+parent with the original script. All three registered theorem
+statements and proofs compiled unchanged. The exact differential
+rejected the change. For length 4 with only the first comparison
+true, the first sift compares index 3 with 1 and swaps them. At the
+root, Go then compares siblings 2 and 1, selects child 1 and compares
+it to 0. The mutant rewinds the script, selects child 2 and compares
+it to 0. The registered Go control independently rejects a script
+reset on one of its four fixtures. A theorem tying each parent step
+to the preceding sift's consumed comparisons is still needed.
+[Exact comparison](../../../../difftest/container/heap/init/check.go) · [Reviewer control](../../../../difftest/container/heap/init/review/main.go)
+
+## Re-review of the repaired proof
+
+The new full-trace theorem specifies the decreasing parent schedule as
+a reversed range and uses the original comparison script shifted by
+the accumulated count of Less calls. Swap consumes no bit. I reapplied
+the script-reset mutation. Lean rejected the changed recursive step
+when proving the schedule equivalence. The exact Go 1.27.0 darwin/arm64
+comparison passed 1,032 boundary and 60,000 seeded cases (17, 2718,
+65537). The existing four-fixture reviewer control also passed.
+
+```sh
+make diff TARGET=container/heap PACKAGE=container/heap SYMBOL=Init
+```
+
+## Exact independent replay
+
+The pinned Go and compiled Lean comparison passed 1,032 boundaries and 20,000 each from seeds 17, 2718 and 65537 on darwin/arm64. Four reviewer fixtures passed. Visiting parents from the root first changed two fixtures, and resetting comparison replies changed one. Reapplying the latter mutation to Lean failed the proof connecting the implementation to the decreasing parent schedule and accumulated Less count. [Comparison](../../../../difftest/container/heap/init/check.go) · [Reviewer control](../../../../difftest/container/heap/init/review/main.go)

@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `c6b18ecfb856114979a7d01e7ce929f49bac3591db958ba422d73660d13f95db`
+## Pinned replay
+
+The full `internal/bytealg` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Internal/Bytealg/RuntimeMemory.lean) · [Comparison](../../../../difftest/internal/bytealg/runtime-memory/check.go)
+
+Evidence SHA-256: `7f2359bd1cda58067e8d80f05caf194c22fa0031e54476103a5964efee2fe78e`
 
 ## Independent review, 2026-11-28
 
@@ -69,3 +75,5 @@ The author tested 5,125 boundary cases and 60,000 samples using seeds 17, 2718 a
 Pointer faults, invalid memory, timing and other unexecuted targets remain outside scope.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Independent revalidation confirmed the pinned source correspondence and replayed the registered comparison and reviewer control with Go 1.27.0 and Lean 4.35.0 on darwin/arm64 using `make diff TARGET=internal/bytealg`. The verdict applies to the recorded scope.

@@ -2,7 +2,15 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `fe3daa8dd92d8373d092a8ee62d18dc0da15e5b528daa11a82ca56c1a63c6620`
+## Pinned replay
+
+The registered comparison and independent control passed on the current tree with Go 1.27.0 darwin/arm64. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Internal/Strconv/Bool.lean) · [Comparison](../../../../difftest/internal/strconv/bool/check.go)
+
+Evidence SHA-256: `ac3cd6d0fae811a755a605061d578768b833644172defb67dd863180971a99c1`
+
+Independent revalidation passed 64,416 profiles and the registered reviewer control on Go 1.27.0 darwin/arm64. The sampled profiles used seeds 17, 2718 and 65537.
 
 ## Independent review, 2026-11-28
 

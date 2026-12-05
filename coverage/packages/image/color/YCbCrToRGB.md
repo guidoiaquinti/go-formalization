@@ -2,7 +2,33 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `22e23985ff6a8009022c8ae4d5dd8766b2d9dedb59ae4100c778f2cfe7cba060`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The controls distinguish the rounding adjustment and saturating narrowing from floor and wrapping variants.
+
+Evidence SHA-256: `b289e80dcef1153a6ebe64265374fc018e06262222cac8f6e982546f7ab949ca`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `915eb255f0cea5960a8ce71d70efa192dbe35673b388cf1ec08bd49f50543a9b`.
+
+
+## Current independent review
+
+The theorem characterizes the high-byte guard and signed shift as bounded channels with a luminance-dependent rounding term. Substituting a constant rounding term disagreed on three native fixtures, and allowing the channels to wrap disagreed on four.
+
+Pinned Go 1.27.0 on darwin/arm64 and compiled Lean agreed on 65,879 boundary rows and 20,000 each from seeds 17, 2718, and 65537. The registered comparison and reviewer control both passed. [Model](../../../../lean/GoLean/Image/Color/YCbCrToRGB.lean) · [Comparison](../../../../difftest/image/color/ycbcr-to-rgb/check.go) · [Reviewer control](controls/YCbCrConversions/main.go)
+
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. The kernel rejected using Cb in the red calculation.
+
+[Model](../../../../lean/GoLean/Image/Color/YCbCrToRGB.lean) · [Comparison](../../../../difftest/image/color/ycbcr-to-rgb/check.go)
+
+Previous evidence digest `cf7575589965cbec80006c011c11a782d580937e8d4a9937d39ec684be950a4b`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -273,3 +299,5 @@ Go 1.27.0 and Lean agreed on 65,879 boundary rows before deduplication, 343 Cart
 The shared control passed nine fixtures. Substituting the constant 32768 for the luminance-dependent adjustment failed three. For (10, 129, 127), the correct output is (8, 10, 11) and the constant adjustment yields (9, 10, 12). Replacing saturation with unsigned narrowing failed four, including (128, 0, 255), whose red and blue saturate in opposite directions. Run `go run coverage/packages/image/color/controls/YCbCrConversions/main.go`. [Reviewer control](controls/YCbCrConversions/main.go)
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `828396ec80b0c9d9e58e9816d8b5ed847ee56836e9bc2ff8318956e8292fe029`.

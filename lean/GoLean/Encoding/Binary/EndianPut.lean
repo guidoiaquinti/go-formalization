@@ -77,4 +77,49 @@ theorem littlePutUint64_suffix (word : BitVec 64) (input : List (BitVec 8))
     (fits : 8 ≤ input.length) : (littlePutUint64 word input).2.drop 8 = input.drop 8 :=
   putWord_suffix false 8 word.toNat input fits
 
+/-- Successful stores select the exact byte lanes in destination order. -/
+theorem bigPutUint16_success (word : BitVec 16) (input : List (BitVec 8))
+    (fits : 2 ≤ input.length) :
+    bigPutUint16 word input =
+      (true, [BitVec.ofNat 8 (word.toNat / 256^1), BitVec.ofNat 8 word.toNat] ++ input.drop 2) := by
+  simp [bigPutUint16, putWord, wordBytes, List.range_succ, Nat.not_lt.mpr fits]
+
+theorem bigPutUint32_success (word : BitVec 32) (input : List (BitVec 8))
+    (fits : 4 ≤ input.length) :
+    bigPutUint32 word input =
+      (true, [BitVec.ofNat 8 (word.toNat / 256^3), BitVec.ofNat 8 (word.toNat / 256^2),
+        BitVec.ofNat 8 (word.toNat / 256^1), BitVec.ofNat 8 word.toNat] ++ input.drop 4) := by
+  simp [bigPutUint32, putWord, wordBytes, List.range_succ, Nat.not_lt.mpr fits]
+
+theorem bigPutUint64_success (word : BitVec 64) (input : List (BitVec 8))
+    (fits : 8 ≤ input.length) :
+    bigPutUint64 word input =
+      (true, [BitVec.ofNat 8 (word.toNat / 256^7), BitVec.ofNat 8 (word.toNat / 256^6),
+        BitVec.ofNat 8 (word.toNat / 256^5), BitVec.ofNat 8 (word.toNat / 256^4),
+        BitVec.ofNat 8 (word.toNat / 256^3), BitVec.ofNat 8 (word.toNat / 256^2),
+        BitVec.ofNat 8 (word.toNat / 256^1), BitVec.ofNat 8 word.toNat] ++ input.drop 8) := by
+  simp [bigPutUint64, putWord, wordBytes, List.range_succ, Nat.not_lt.mpr fits]
+
+theorem littlePutUint16_success (word : BitVec 16) (input : List (BitVec 8))
+    (fits : 2 ≤ input.length) :
+    littlePutUint16 word input =
+      (true, [BitVec.ofNat 8 word.toNat, BitVec.ofNat 8 (word.toNat / 256^1)] ++ input.drop 2) := by
+  simp [littlePutUint16, putWord, wordBytes, List.range_succ, Nat.not_lt.mpr fits]
+
+theorem littlePutUint32_success (word : BitVec 32) (input : List (BitVec 8))
+    (fits : 4 ≤ input.length) :
+    littlePutUint32 word input =
+      (true, [BitVec.ofNat 8 word.toNat, BitVec.ofNat 8 (word.toNat / 256^1),
+        BitVec.ofNat 8 (word.toNat / 256^2), BitVec.ofNat 8 (word.toNat / 256^3)] ++ input.drop 4) := by
+  simp [littlePutUint32, putWord, wordBytes, List.range_succ, Nat.not_lt.mpr fits]
+
+theorem littlePutUint64_success (word : BitVec 64) (input : List (BitVec 8))
+    (fits : 8 ≤ input.length) :
+    littlePutUint64 word input =
+      (true, [BitVec.ofNat 8 word.toNat, BitVec.ofNat 8 (word.toNat / 256^1),
+        BitVec.ofNat 8 (word.toNat / 256^2), BitVec.ofNat 8 (word.toNat / 256^3),
+        BitVec.ofNat 8 (word.toNat / 256^4), BitVec.ofNat 8 (word.toNat / 256^5),
+        BitVec.ofNat 8 (word.toNat / 256^6), BitVec.ofNat 8 (word.toNat / 256^7)] ++ input.drop 8) := by
+  simp [littlePutUint64, putWord, wordBytes, List.range_succ, Nat.not_lt.mpr fits]
+
 end GoLean.Encoding.Binary

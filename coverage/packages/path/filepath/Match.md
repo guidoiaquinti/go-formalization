@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `bb68d6f475e03fa4cb4c85de7711971fd0d39c48d1422faa2f3abc188295ea45`
+## Current revalidation
+
+The matching evidence distinguishes initial and retry candidates, requires final name exhaustion and preserves the pinned error order. The fixtures exercise literals, classes and separator boundaries. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `7e2fbf36600d99f730304d96400c15386497e89909743952dbbe11ae1c15d3fe`
+
+Previous evidence digest `bb68d6f475e03fa4cb4c85de7711971fd0d39c48d1422faa2f3abc188295ea45`.
 
 ## Independent revalidation, 2026-11-28
 

@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `e86f65a16c88ea71f10cfb4016a61c0c61427ea824e4aa6effa29bc788c796e2`
+## Pinned replay
+
+The full `strings` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Strings/LongestCommonSuffix.lean) · [Comparison](../../../difftest/strings/longest-common-suffix/check.go)
+
+Evidence SHA-256: `b656edd74e97b26fd404bd73b9d8d701002d0d42be7c770f485ab59b080cd26b`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `1891f693f600fd2f0e96504eef57dbf87ea49dfad7022cb8be79755654f88e58`.
 

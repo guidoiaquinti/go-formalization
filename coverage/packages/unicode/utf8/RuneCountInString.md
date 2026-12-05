@@ -2,7 +2,24 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `399014f97a63669a57dea130685b51f6f5e7405d7b79ff46c0bdac89a5ad87a4`
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 19 comparisons and 17 controls passed. RuneStart exhausted all byte inputs. The word check compares both Lean widths and executes the eight-byte Go path on this host.
+
+Evidence SHA-256: `9d269f28b309b9191211d8de04ffa3c28631db2f74e4535eff1f22aac9bf2a7b`
+
+
+## Independent replay
+
+The string range counts one step per decoded width. The Lean recurrence implements the same lead and continuation ranges, including rejecting overlong, surrogate, out-of-range and truncated sequences with width one. Each step removes at least one byte, giving the registered length bound. The native control passed nine counts and the bound. Returning byte length failed three fixtures, and counting only rune starts failed five. [Pinned source](https://github.com/golang/go/blob/go1.27.0/src/unicode/utf8/utf8.go#L447) · [Lean model](../../../../lean/GoLean/Unicode/Utf8/RuneCount.lean)
+
+The comparison passed 65,822 boundary cases and 60,000 cases across seeds 17, 2718 and 65537 on Go 1.27.0 darwin/arm64. The registered reviewer control passed. [Comparison](../../../../difftest/unicode/utf8/rune-count/check.go) · [Reviewer control](../../../../coverage/packages/unicode/utf8/controls/RuneCount/main.go)
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control rejected its altered behavior. The registered model and evidence continue to support the scoped claim.
+
+[Model](../../../../lean/GoLean/Unicode/Utf8/RuneCount.lean) · [Comparison](../../../../difftest/unicode/utf8/rune-count/check.go)
 
 ## Independent revalidation, 2026-11-28
 
@@ -304,3 +321,5 @@ GOWORK=off GOTOOLCHAIN=go1.27.0 go run coverage/packages/unicode/utf8/controls/R
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `303133dd59d7f0fa618d5d5ace8e409692b5793d7144c37ec1424dc60c3784b3`.

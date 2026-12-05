@@ -74,6 +74,72 @@ def cleanPath (windows : Bool) (path : List (BitVec 8)) : List (BitVec 8) :=
       else final
     fromSlash separator (path.take volume ++ safe)
 
+/-- Resolve a single slash-separated component in forward output order. -/
+private def resolveComponent (rooted : Bool) (out : List (List (BitVec 8))) (part : List (BitVec 8)) :
+    List (List (BitVec 8)) :=
+  if part = [] ∨ part = [46#8] then out
+  else if part = [46#8, 46#8] then
+    match out.getLast? with
+    | none => if rooted then [] else [part]
+    | some last => if last = [46#8, 46#8] then out ++ [part] else out.dropLast
+  else out ++ [part]
+
+private theorem components_slash (pending path : List (BitVec 8)) :
+    components false pending path = List.splitOnPPrepend (· == slash) path pending := by
+  induction path generalizing pending with
+  | nil => rfl
+  | cons byte rest ih =>
+    simp [components, isSeparator, List.splitOnPPrepend_cons_eq_ite, ih]
+
+private theorem resolve_step (rooted : Bool) (initial : List (BitVec 8))
+    (state : CleanState) (part : List (BitVec 8)) :
+    (cleanStep slash rooted initial state part).stack.reverse =
+      resolveComponent rooted state.stack.reverse part := by
+  rcases state with ⟨stack, backing⟩
+  by_cases ignored : part = [] ∨ part = [46#8]
+  · rcases ignored with rfl | rfl <;> simp [cleanStep, resolveComponent]
+  · have intermediate : part.isEmpty = false ∧ (part == [46#8]) = false := by
+      simpa using ignored
+    by_cases parent : part = [46#8, 46#8]
+    · subst part
+      cases stack with
+      | nil => cases rooted <;> simp [cleanStep, resolveComponent, addComponent]
+      | cons top rest =>
+        by_cases topParent : top = [46#8, 46#8] <;>
+          simp [cleanStep, resolveComponent, addComponent, topParent]
+    · simp [cleanStep, resolveComponent, addComponent, ignored, intermediate, parent]
+
+private theorem resolve_fold (rooted : Bool) (initial : List (BitVec 8))
+    (parts : List (List (BitVec 8))) (state : CleanState) :
+    (parts.foldl (cleanStep slash rooted initial) state).stack.reverse =
+      parts.foldl (resolveComponent rooted) state.stack.reverse := by
+  induction parts generalizing state with
+  | nil => rfl
+  | cons part rest ih =>
+    simp only [List.foldl_cons, ih, resolve_step]
+
+/-- Split the original bytes at slashes, cancel parent components against
+the preceding ordinary component, and retain unresolved parents only for
+relative paths. Render the remaining components in their original order. -/
+def slashCleanSpec (path : List (BitVec 8)) : List (BitVec 8) :=
+  let rooted := path.head?.any (· == slash)
+  let parts := path.splitOnP (· == slash)
+  let resolved := parts.foldl (resolveComponent rooted) []
+  let body := List.intercalate [slash] resolved
+  if rooted then slash :: body else if body.isEmpty then [46#8] else body
+
+theorem cleanPath_slash_spec (path : List (BitVec 8)) :
+    cleanPath false path = slashCleanSpec path := by
+  cases path with
+  | nil => decide
+  | cons byte rest =>
+    simp only [cleanPath, Bool.false_eq_true, ite_false, volumeName_unix, List.length_nil,
+      List.drop_zero, List.isEmpty_cons, List.head?_cons, Option.any_some,
+      isSeparator, Bool.false_and, Bool.or_false, List.take_zero, List.nil_append,
+      fromSlash_nativeSlash, render, resolve_fold, components_slash,
+      List.splitOnPPrepend_nil_right, slashCleanSpec, List.reverse_nil]
+    by_cases equal : byte = slash <;> simp [equal]
+
 theorem cleanPath_empty (windows : Bool) : cleanPath windows [] = [46] := by
   cases windows <;> decide
 

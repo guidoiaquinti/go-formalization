@@ -1,0 +1,4 @@
+{
+  "name": "godiff-fnv-state32",
+  "root": "GoDiff.Hash.Fnv.State32"
+}

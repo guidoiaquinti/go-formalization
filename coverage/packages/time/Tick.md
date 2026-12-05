@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `d9182a16078ca20679b290697da62cbf68b7aedca70a2bc02a48b70c670eed90`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/TimerConstructors.lean) · [Comparison](../../../difftest/time/timer-constructors/check.go)
+
+Evidence SHA-256: `651b4c453b7d54db704893396b17957823170ca3e39ca802ccd67d26f559c788`
 
 The nonpositive guard returns nil instead of entering NewTicker. The negative-duration fixture rejects forwarding that panic. A positive four-nanosecond channel rejects one-shot behavior because a second event is required.
 

@@ -2,7 +2,25 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `3751900db925e5cc56420d3b544820ec7182b3965ae95031f7f0989670ada938`
+## Independent proof revalidation
+
+The proof checks exact length, backing and bounds for both view widths, including spare capacity. Clipping by visible length failed the general subview proof.
+
+Pinned Go 1.27.0 darwin/arm64 and compiled Lean agreed. Pinned native direct Go via a same-package overlay. Independent signed arithmetic and view geometry oracle. Includes pointer aliasing where capacity is positive, both storage widths, alternate backing states, signed extrema and spare capacity. 56,448 boundaries and 60,000 samples at seeds 17, 2718 and 65537.
+
+Legal slice backing geometry and feasible lengths, including explicit nil and nonnil empty storage. Observes nil-receiver and bounds panic classes. Concurrency, corruption of slice headers and intentional mutation of the public Bytes result are outside scope.
+
+## Prior review history
+
+Previous verdict was FAITHFUL.
+
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/Accessors.lean) · [Comparison](../../../../difftest/index/suffixarray/accessors/check.go)
+
+Evidence SHA-256: `fc9a07cef472a89ffdaf279fabdd8020e5dfaaa303aed789336c832aa0570342`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `dcf86b381b82e21d4713a581a09b9c5a78cd6bb6a0011e3914437e7b50e9bdcd`.
 

@@ -74,10 +74,11 @@
     "model": "lean/GoLean/Strconv/IntegerFormat.lean",
     "model_symbol": "GoLean.Strconv.publicFormatUint",
     "claim": "Returns the lowercase unsigned digits for bases 2 through 36 and panics with the pinned diagnostic for other bases.",
-    "limits": "The digit loop models the optimized native decimal and power-of-two paths through their returned bytes. 4,382 boundary rows and 60,000 seeded samples per declaration with seeds 17, 2718 and 65537.",
+    "limits": "The digit loop models the optimized native decimal and power-of-two paths through their returned bytes. Lean proves panic classification for invalid bases; the Go oracle checks the exact panic diagnostic. 4,382 boundary rows and 60,000 seeded samples per declaration with seeds 17, 2718 and 65537.",
     "configurations": "Pinned native strconv calls compared with the Lean executable and an independent math/big radix and staged append oracle.",
     "theorems": [
-      "GoLean.Strconv.publicFormatUint_same"
+      "GoLean.Strconv.publicFormatUint_valid",
+      "GoLean.Strconv.publicFormatUint_invalid"
     ],
     "check": "difftest/strconv/integer-format/check.go",
     "review_sources": [
@@ -91,10 +92,11 @@
     "model": "lean/GoLean/Strconv/IntegerFormat.lean",
     "model_symbol": "GoLean.Strconv.publicFormatInt",
     "claim": "Returns the lowercase signed digits for bases 2 through 36, including the minimum signed word, and panics with the pinned diagnostic for other bases.",
-    "limits": "The digit loop models the optimized native decimal and power-of-two paths through their returned bytes. 4,382 boundary rows and 60,000 seeded samples per declaration with seeds 17, 2718 and 65537.",
+    "limits": "The digit loop models the optimized native decimal and power-of-two paths through their returned bytes. Lean proves panic classification for invalid bases; the Go oracle checks the exact panic diagnostic. 4,382 boundary rows and 60,000 seeded samples per declaration with seeds 17, 2718 and 65537.",
     "configurations": "Pinned native strconv calls compared with the Lean executable and an independent math/big radix and staged append oracle.",
     "theorems": [
-      "GoLean.Strconv.publicFormatInt_same"
+      "GoLean.Strconv.publicFormatInt_valid",
+      "GoLean.Strconv.publicFormatInt_invalid"
     ],
     "check": "difftest/strconv/integer-format/check.go",
     "review_sources": [
@@ -111,7 +113,7 @@
     "limits": "The model interprets 32-bit and 64-bit native integers. Direct comparison covers the host native width and omits allocation identity. 4,382 boundary rows and 60,000 seeded samples per declaration with seeds 17, 2718 and 65537.",
     "configurations": "Pinned native strconv calls compared with the Lean executable and an independent math/big radix and staged append oracle.",
     "theorems": [
-      "GoLean.Strconv.publicItoa_same"
+      "GoLean.Strconv.publicItoa_decimal"
     ],
     "check": "difftest/strconv/integer-format/check.go",
     "review_sources": [
@@ -128,7 +130,8 @@
     "limits": "Valid destination geometry is modeled with all bytes through capacity. Return nilness, backing reuse and writes visible through the original backing are compared. Allocator-selected growth capacity is outside the claim. 4,382 boundary rows and 60,000 seeded samples per declaration with seeds 17, 2718 and 65537.",
     "configurations": "Pinned native strconv calls compared with the Lean executable and an independent math/big radix and staged append oracle.",
     "theorems": [
-      "GoLean.Strconv.publicAppendUint_same"
+      "GoLean.Strconv.publicAppendUint_valid",
+      "GoLean.Strconv.publicAppendUint_invalid"
     ],
     "check": "difftest/strconv/integer-format/check.go",
     "review_sources": [
@@ -145,7 +148,8 @@
     "limits": "Valid destination geometry is modeled with all bytes through capacity. Return nilness, backing reuse and writes visible through the original backing are compared. Allocator-selected growth capacity is outside the claim. 4,382 boundary rows and 60,000 seeded samples per declaration with seeds 17, 2718 and 65537.",
     "configurations": "Pinned native strconv calls compared with the Lean executable and an independent math/big radix and staged append oracle.",
     "theorems": [
-      "GoLean.Strconv.publicAppendInt_same"
+      "GoLean.Strconv.publicAppendInt_valid",
+      "GoLean.Strconv.publicAppendInt_invalid"
     ],
     "check": "difftest/strconv/integer-format/check.go",
     "review_sources": [
@@ -574,90 +578,120 @@
     "model": "lean/GoLean/Strconv/NumberErrors.lean",
     "model_symbol": "GoLean.Strconv.NumberErrors.numErrorError",
     "claim": "Formats the conversion function, quoted input, and underlying error bytes. Calls the underlying error once and propagates a panic.",
-    "limits": "Models string clone by its contents and preserves opaque error identities. The Go bridge checks independent storage for nonempty cloned inputs. Panic outcome and callback count are checked with mock errors.",
+    "limits": "Lean models the callback result and panic as separate outcomes. Go checks the exact callback count and panic value.",
     "configurations": "Direct public Go method and private same-package bridges, compiled Lean, and independent byte, sentinel, and formatting checks. 60,720 inputs including 720 boundaries and 20,000 per seed 17, 2718, and 65537.",
     "theorems": [
-      "GoLean.Strconv.NumberErrors.numErrorError_bytes"
+      "GoLean.Strconv.NumberErrors.numErrorError_bytes",
+      "GoLean.Strconv.NumberErrors.numErrorError_panic"
     ],
     "check": "difftest/strconv/number-errors/check.go",
     "review_sources": [
-      "difftest/strconv/internal/quotecheck/quote.go"
-    ]
+      "difftest/strconv/internal/quotecheck/quote.go",
+      "difftest/strconv/number-errors/testdata/export_test.go",
+      "difftest/strconv/number-errors/review/testdata/errors_test.go"
+    ],
+    "control": "difftest/strconv/number-errors/review/main.go",
+    "review": "coverage/packages/strconv/NumError.Error.md"
   },
   "syntaxError": {
     "go_version": "1.27.0",
     "model": "lean/GoLean/Strconv/NumberErrors.lean",
     "model_symbol": "GoLean.Strconv.NumberErrors.syntaxError",
     "claim": "Preserves function and input bytes and wraps the exact public ErrSyntax sentinel in a fresh NumError.",
-    "limits": "Models string clone by its contents and preserves opaque error identities. The Go bridge checks independent storage for nonempty cloned inputs. Panic outcome and callback count are checked with mock errors.",
+    "limits": "Lean models bytes and the sentinel tag. Go checks object identity and backing storage for a nonempty string.",
     "configurations": "Direct public Go method and private same-package bridges, compiled Lean, and independent byte, sentinel, and formatting checks. 60,720 inputs including 720 boundaries and 20,000 per seed 17, 2718, and 65537.",
     "theorems": [
-      "GoLean.Strconv.NumberErrors.syntaxError_fields"
+      "GoLean.Strconv.NumberErrors.syntaxError_fields",
+      "GoLean.Strconv.NumberErrors.syntaxError_value"
     ],
     "check": "difftest/strconv/number-errors/check.go",
     "review_sources": [
-      "difftest/strconv/internal/quotecheck/quote.go"
-    ]
+      "difftest/strconv/internal/quotecheck/quote.go",
+      "difftest/strconv/number-errors/testdata/export_test.go",
+      "difftest/strconv/number-errors/review/testdata/errors_test.go"
+    ],
+    "control": "difftest/strconv/number-errors/review/main.go",
+    "review": "coverage/packages/strconv/syntaxError.md"
   },
   "rangeError": {
     "go_version": "1.27.0",
     "model": "lean/GoLean/Strconv/NumberErrors.lean",
     "model_symbol": "GoLean.Strconv.NumberErrors.rangeError",
     "claim": "Preserves function and input bytes and wraps the exact public ErrRange sentinel in a fresh NumError.",
-    "limits": "Models string clone by its contents and preserves opaque error identities. The Go bridge checks independent storage for nonempty cloned inputs. Panic outcome and callback count are checked with mock errors.",
+    "limits": "Lean models bytes and the sentinel tag. Go checks object identity and backing storage for a nonempty string.",
     "configurations": "Direct public Go method and private same-package bridges, compiled Lean, and independent byte, sentinel, and formatting checks. 60,720 inputs including 720 boundaries and 20,000 per seed 17, 2718, and 65537.",
     "theorems": [
-      "GoLean.Strconv.NumberErrors.rangeError_fields"
+      "GoLean.Strconv.NumberErrors.rangeError_fields",
+      "GoLean.Strconv.NumberErrors.rangeError_value"
     ],
     "check": "difftest/strconv/number-errors/check.go",
     "review_sources": [
-      "difftest/strconv/internal/quotecheck/quote.go"
-    ]
+      "difftest/strconv/internal/quotecheck/quote.go",
+      "difftest/strconv/number-errors/testdata/export_test.go",
+      "difftest/strconv/number-errors/review/testdata/errors_test.go"
+    ],
+    "control": "difftest/strconv/number-errors/review/main.go",
+    "review": "coverage/packages/strconv/rangeError.md"
   },
   "baseError": {
     "go_version": "1.27.0",
     "model": "lean/GoLean/Strconv/NumberErrors.lean",
     "model_symbol": "GoLean.Strconv.NumberErrors.baseError",
     "claim": "Preserves function and input bytes and formats the supplied native signed base in the error cause.",
-    "limits": "Models string clone by its contents and preserves opaque error identities. The Go bridge checks independent storage for nonempty cloned inputs. Panic outcome and callback count are checked with mock errors.",
+    "limits": "Lean models the message and clone contents. Go checks object identity, nonempty string storage and signed numbers at the host width.",
     "configurations": "Direct public Go method and private same-package bridges, compiled Lean, and independent byte, sentinel, and formatting checks. 60,720 inputs including 720 boundaries and 20,000 per seed 17, 2718, and 65537.",
     "theorems": [
-      "GoLean.Strconv.NumberErrors.baseError_fields"
+      "GoLean.Strconv.NumberErrors.baseError_fields",
+      "GoLean.Strconv.NumberErrors.baseError_message"
     ],
     "check": "difftest/strconv/number-errors/check.go",
     "review_sources": [
-      "difftest/strconv/internal/quotecheck/quote.go"
-    ]
+      "difftest/strconv/internal/quotecheck/quote.go",
+      "difftest/strconv/number-errors/testdata/export_test.go",
+      "difftest/strconv/number-errors/review/testdata/errors_test.go"
+    ],
+    "control": "difftest/strconv/number-errors/review/main.go",
+    "review": "coverage/packages/strconv/baseError.md"
   },
   "bitSizeError": {
     "go_version": "1.27.0",
     "model": "lean/GoLean/Strconv/NumberErrors.lean",
     "model_symbol": "GoLean.Strconv.NumberErrors.bitSizeError",
     "claim": "Preserves function and input bytes and formats the supplied native signed bit size in the error cause.",
-    "limits": "Models string clone by its contents and preserves opaque error identities. The Go bridge checks independent storage for nonempty cloned inputs. Panic outcome and callback count are checked with mock errors.",
+    "limits": "Lean models the message and clone contents. Go checks object identity, nonempty string storage and signed numbers at the host width.",
     "configurations": "Direct public Go method and private same-package bridges, compiled Lean, and independent byte, sentinel, and formatting checks. 60,720 inputs including 720 boundaries and 20,000 per seed 17, 2718, and 65537.",
     "theorems": [
-      "GoLean.Strconv.NumberErrors.bitSizeError_fields"
+      "GoLean.Strconv.NumberErrors.bitSizeError_fields",
+      "GoLean.Strconv.NumberErrors.bitSizeError_message"
     ],
     "check": "difftest/strconv/number-errors/check.go",
     "review_sources": [
-      "difftest/strconv/internal/quotecheck/quote.go"
-    ]
+      "difftest/strconv/internal/quotecheck/quote.go",
+      "difftest/strconv/number-errors/testdata/export_test.go",
+      "difftest/strconv/number-errors/review/testdata/errors_test.go"
+    ],
+    "control": "difftest/strconv/number-errors/review/main.go",
+    "review": "coverage/packages/strconv/bitSizeError.md"
   },
   "toError": {
     "go_version": "1.27.0",
     "model": "lean/GoLean/Strconv/NumberErrors.lean",
     "model_symbol": "GoLean.Strconv.NumberErrors.toError",
     "claim": "Converts the four internal sentinel values to public NumError wrappers and preserves other error interfaces exactly.",
-    "limits": "Models string clone by its contents and preserves opaque error identities. The Go bridge checks independent storage for nonempty cloned inputs. Panic outcome and callback count are checked with mock errors.",
+    "limits": "Lean represents recognized sentinels by tags and passthrough values by opaque identities. Go checks interface identity without invoking arbitrary error callbacks.",
     "configurations": "Direct public Go method and private same-package bridges, compiled Lean, and independent byte, sentinel, and formatting checks. 60,720 inputs including 720 boundaries and 20,000 per seed 17, 2718, and 65537.",
     "theorems": [
-      "GoLean.Strconv.NumberErrors.toError_otherIdentity"
+      "GoLean.Strconv.NumberErrors.toError_otherIdentity",
+      "GoLean.Strconv.NumberErrors.toError_sentinels"
     ],
     "check": "difftest/strconv/number-errors/check.go",
     "review_sources": [
-      "difftest/strconv/internal/quotecheck/quote.go"
-    ]
+      "difftest/strconv/internal/quotecheck/quote.go",
+      "difftest/strconv/number-errors/testdata/export_test.go",
+      "difftest/strconv/number-errors/review/testdata/errors_test.go"
+    ],
+    "control": "difftest/strconv/number-errors/review/main.go",
+    "review": "coverage/packages/strconv/toError.md"
   },
   "ParseUint": {
     "go_version": "1.27.0",
@@ -667,13 +701,17 @@
     "limits": "Bounded byte strings and selected valid and invalid base and width parameters. Native int is parameterized in the model and tested at 64 bits on this host. Public errors are compared by fields, sentinel and diagnostic bytes.",
     "configurations": "Pinned Go darwin/arm64 on the public entry points and an internal/strconv test overlay, compiled Lean and an arbitrary-precision arithmetic and adjacency oracle agree on 154,666 cases, including 94,666 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
     "theorems": [
-      "GoLean.Strconv.ParseIntegers.publicParseUint_success"
+      "GoLean.Strconv.ParseIntegers.publicParseUint_success",
+      "GoLean.Strconv.ParseIntegers.publicParseUint_outcome"
     ],
     "check": "difftest/strconv/parse-integers/check.go",
     "review_sources": [
       "difftest/strconv/parse-integers/testdata/export_test.go",
-      "difftest/strconv/parse-integers/testdata/parse_integers_test.go"
-    ]
+      "difftest/strconv/parse-integers/testdata/parse_integers_test.go",
+      "difftest/strconv/parse-integers/review/testdata/integers_test.go"
+    ],
+    "control": "difftest/strconv/parse-integers/review/main.go",
+    "review": "coverage/packages/strconv/ParseUint.md"
   },
   "ParseInt": {
     "go_version": "1.27.0",
@@ -683,13 +721,17 @@
     "limits": "Bounded byte strings and selected valid and invalid base and width parameters. Native int is parameterized in the model and tested at 64 bits on this host. Public errors are compared by fields, sentinel and diagnostic bytes.",
     "configurations": "Pinned Go darwin/arm64 on the public entry points and an internal/strconv test overlay, compiled Lean and an arbitrary-precision arithmetic and adjacency oracle agree on 154,666 cases, including 94,666 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
     "theorems": [
-      "GoLean.Strconv.ParseIntegers.publicParseInt_success"
+      "GoLean.Strconv.ParseIntegers.publicParseInt_success",
+      "GoLean.Strconv.ParseIntegers.publicParseInt_outcome"
     ],
     "check": "difftest/strconv/parse-integers/check.go",
     "review_sources": [
       "difftest/strconv/parse-integers/testdata/export_test.go",
-      "difftest/strconv/parse-integers/testdata/parse_integers_test.go"
-    ]
+      "difftest/strconv/parse-integers/testdata/parse_integers_test.go",
+      "difftest/strconv/parse-integers/review/testdata/integers_test.go"
+    ],
+    "control": "difftest/strconv/parse-integers/review/main.go",
+    "review": "coverage/packages/strconv/ParseInt.md"
   },
   "Atoi": {
     "go_version": "1.27.0",
@@ -699,13 +741,17 @@
     "limits": "Bounded byte strings and selected valid and invalid base and width parameters. Native int is parameterized in the model and tested at 64 bits on this host. Public errors are compared by fields, sentinel and diagnostic bytes.",
     "configurations": "Pinned Go darwin/arm64 on the public entry points and an internal/strconv test overlay, compiled Lean and an arbitrary-precision arithmetic and adjacency oracle agree on 154,666 cases, including 94,666 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
     "theorems": [
-      "GoLean.Strconv.ParseIntegers.publicAtoi_success"
+      "GoLean.Strconv.ParseIntegers.publicAtoi_success",
+      "GoLean.Strconv.ParseIntegers.publicAtoi_outcome"
     ],
     "check": "difftest/strconv/parse-integers/check.go",
     "review_sources": [
       "difftest/strconv/parse-integers/testdata/export_test.go",
-      "difftest/strconv/parse-integers/testdata/parse_integers_test.go"
-    ]
+      "difftest/strconv/parse-integers/testdata/parse_integers_test.go",
+      "difftest/strconv/parse-integers/review/testdata/integers_test.go"
+    ],
+    "control": "difftest/strconv/parse-integers/review/main.go",
+    "review": "coverage/packages/strconv/Atoi.md"
   },
   "ParseFloat": {
     "go_version": "1.27.0",

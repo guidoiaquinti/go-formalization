@@ -80,6 +80,15 @@ make verify
 
 Include updates to the generated `coverage/README.md` and `lean/GoLean.lean` with the record and evidence. For local iteration, `make verify TARGET=math/bits` runs the shared coverage check, Lean build and proof audit, and Go tooling tests, then runs differential drivers, source fallbacks and reviewer controls for the selected target. To build only the selected target’s registered drivers and run their differential checks, use `make diff TARGET=math/bits`. CI uses plain `make verify` to run all registered evidence on each platform, with up to four differential commands running concurrently per platform.
 
+For a quick check of registered evidence while iterating, use the package import path and exact inventory symbol, including the receiver for a method.
+
+```sh
+make diff TARGET=crypto PACKAGE=crypto/dsa SYMBOL=fermatInverse
+```
+
+This builds the selected declaration's Lean executable and runs its comparison, registered source fallback and reviewer control when present. A shared driver can exercise several declarations in the same run. Run the normal verification before handing off the contribution.
+
+
 ## Review a contribution
 
 A reviewer who did not write the model checks the pinned source correspondence, tests the theorem claims on Go, and tries a plausible broken implementation. Check whether the model omits any source branches, intermediate operations, or externally visible effects relevant to the claim. Verify that the Go check exercises the theorem’s conclusion and covers its hypotheses. Record the scope, commands, cases or seeds, and a concrete input or failure count showing what the properties detect. [Worked review](coverage/packages/math/bits/ReverseBytes16.md)

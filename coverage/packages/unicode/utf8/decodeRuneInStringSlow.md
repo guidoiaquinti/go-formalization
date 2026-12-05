@@ -2,7 +2,29 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `192cc173f637dbadf5601bc90e1a74ede22e37a03c70316cf9783d6b803096c6`
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 19 comparisons and 17 controls passed. RuneStart exhausted all byte inputs. The word check compares both Lean widths and executes the eight-byte Go path on this host.
+
+Evidence SHA-256: `2c1e1e50eea197d55670fde7d214f4f696a0604638633e10ba976f78ddba884c`
+
+
+## Current independent review
+
+The theorem equates the slow helper with the public string decoder and proves direct ASCII calls return width one. The pinned table distinguishes ASCII and invalid cases before checking continuation bytes. Rejecting ASCII failed two of 11 private fixtures, and collapsing a correctly encoded replacement rune to width one failed one.
+
+The comparison passed 65,801 boundary cases and 20,000 each from seeds 17, 2718, and 65537 on Go 1.27.0 darwin/arm64. The registered control passed in the same scoped run via `make diff TARGET=unicode/utf8 PACKAGE=unicode/utf8 SYMBOL=decodeRuneInStringSlow`. [Model](../../../../lean/GoLean/Unicode/Utf8/DecodeRuneInStringSlow.lean) · [Comparison](../../../../difftest/unicode/utf8/decode-rune-in-string-slow/check.go) · [Reviewer control](../../../../difftest/unicode/utf8/decode-rune-in-string-slow/review/main.go)
+
+Previous evidence digest `da20e7ece6df6d73296271cc5a16bc4c5ec8be04df59b22fbdef60b4085a09cb`.
+
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control rejected its altered behavior. The registered model and evidence continue to support the scoped claim.
+
+[Model](../../../../lean/GoLean/Unicode/Utf8/DecodeRuneInStringSlow.lean) · [Comparison](../../../../difftest/unicode/utf8/decode-rune-in-string-slow/check.go)
+
+Previous evidence digest `08b78068d8c0226c48c236e093de38f2c188ef022d75e826adfab47e62a25b83`.
 
 ## Independent revalidation, 2026-11-28
 

@@ -30,7 +30,7 @@ func snapshot(status, value string, offset int, capArg string, raw []byte) strin
 
 func main() {
 	var cases []fixture
-	var mutations [6]int
+	var mutations [7]int
 	for _, width := range []int{2, 4, 8} {
 		// Position the signed high bit entirely beyond the logical one-byte buffer.
 		raw := make([]byte, width+3)
@@ -53,8 +53,10 @@ func main() {
 		bump[1], bump[len(bump)-1] = 165, 90
 		capArg := strconv.Itoa(len(raw) - 1)
 		failed := snapshot("callback", "0", 1, capArg, bump)
-		makeCase(3, 0, 1, sign|1, failed, failed, failed, failed)
-		success := snapshot("ok", "0", width+1, capArg, bump)
+		writeCall := capArg + "," + strconv.FormatUint(sign|1, 10)
+		failedWrite := snapshot("callback", "0", 1, writeCall, bump)
+		makeCase(3, 0, 1, sign|1, failed, failed, failedWrite, failedWrite)
+		success := snapshot("ok", "0", width+1, writeCall, bump)
 		makeCase(2, 0, 1, sign|1,
 			snapshot("ok", strconv.FormatUint((sign-1)*2+1, 10), width+1, capArg, bump),
 			snapshot("ok", "-1", width+1, capArg, bump), success, success)
@@ -79,6 +81,9 @@ func main() {
 		if rs != rd {
 			mutations[4]++
 		}
+		if failedWrite != snapshot("callback", "0", 1, capArg+",1", bump) {
+			mutations[6] += 2
+		}
 		if failed != snapshot("callback", "0", 1, strconv.Itoa(width), bump) {
 			mutations[5] += 4
 		}
@@ -96,7 +101,7 @@ func main() {
 			log.Fatalf("case %d: Lean %q, want %q", i, got, cases[i].Want)
 		}
 	}
-	if mutations != [6]int{12, 12, 12, 12, 3, 12} {
+	if mutations != [7]int{12, 12, 12, 12, 3, 12, 6} {
 		log.Fatalf("incorrect mutant rejections %v", mutations)
 	}
 	f, err := os.CreateTemp("", "golean-coder-word-review-")

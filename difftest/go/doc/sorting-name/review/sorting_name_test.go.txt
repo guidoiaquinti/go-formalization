@@ -1,0 +1,45 @@
+package doc
+
+import (
+	"go/ast"
+	"go/token"
+	"testing"
+)
+
+func TestGoLeanSortingNameReview(t *testing.T) {
+	value := func(names ...*ast.Ident) ast.Spec { return &ast.ValueSpec{Names: names} }
+	decl := func(specs ...ast.Spec) *ast.GenDecl {
+		return &ast.GenDecl{Tok: token.IMPORT, Specs: specs}
+	}
+	cases := []struct {
+		name          string
+		decl          *ast.GenDecl
+		want          string
+		panicExpected bool
+	}{
+		{"multiple specs", decl(value(ast.NewIdent("Ignored")), (*ast.ValueSpec)(nil)), "", false},
+		{"first name", decl(value(ast.NewIdent("É\x00\xff"), ast.NewIdent("Last"))), "É\x00\xff", false},
+		{"nil later name", decl(value(ast.NewIdent("First"), nil)), "First", false},
+		{"empty first name", decl(value(ast.NewIdent(""), ast.NewIdent("Later"))), "", false},
+		{"no specs", decl(), "", false},
+		{"nil spec interface", decl(nil), "", false},
+		{"typed nil other", decl((*ast.TypeSpec)(nil)), "", false},
+		{"ordinary other", decl(&ast.TypeSpec{Name: ast.NewIdent("Type")}), "", false},
+		{"nil declaration", nil, "", true},
+		{"nil value", decl((*ast.ValueSpec)(nil)), "", true},
+		{"missing first name", decl(value()), "", true},
+		{"nil first name", decl(value(nil, ast.NewIdent("Later"))), "", true},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			got, panicked := func() (got string, panicked bool) {
+				defer func() { panicked = recover() != nil }()
+				got = sortingName(c.decl)
+				return
+			}()
+			if got != c.want || panicked != c.panicExpected {
+				t.Fatalf("got %q panic=%t, want %q panic=%t", got, panicked, c.want, c.panicExpected)
+			}
+		})
+	}
+}

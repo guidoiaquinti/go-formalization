@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `80a22791c0678b74e3b29c6f14141843761b6d1dc990065d64349faeba49cc33`
+## Pinned replay
+
+The full `go/constant` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the recorded carrier, value, and error observations.
+
+[Model](../../../../lean/GoLean/Go/Constant/ToInt.lean) · [Comparison](../../../../difftest/go/constant/to-int/check.go)
+
+Evidence SHA-256: `37eafb2e531174034b2364cde6d1a088ead2d4c996c68dc1baa0ac8369f96e57`
 
 The Go 1.27.0 source preserves the existing integer carrier, converts an integral rational using its numerator, and otherwise handles eligible float values by exact conversion followed by two 508-bit directed rounding passes. The Lean model derives the binary exponent from exact fraction terms, then tests the integer value at each of the same grid points in source order. The guarded exponent bounds and the failure of a noninteger grid point are observable in the differential. The model delegates complex reduction to its ToFloat model. It propagates a panic from the imaginary Sign check.
 

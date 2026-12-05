@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `16f6233034a0a75a5ff433e27f23ce6093aa8608143fd576dc9857e9d558e9f4`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/ZoneFiles.lean) · [Comparison](../../../difftest/time/zone-files/check.go)
+
+Evidence SHA-256: `618b4326dfa10d783600ae8a0a2109cd0c17e7b72ee0671e98cc912dcb93002b`
 
 The negative offset is relative to end, allowing a populated prefix before a short-read error. Controls distinguish seeking from the wrong origin, silently accepting a partial read, and skipping the seek on an empty buffer. The native replay checks copied data, untouched suffix and exact error branches.
 

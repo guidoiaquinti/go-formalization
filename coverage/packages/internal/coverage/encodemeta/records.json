@@ -1,0 +1,183 @@
+{
+  "CoverageMetaDataBuilder.AddFunc": {
+    "check": "difftest/internal/coverage/encodemeta/builder/check.go",
+    "claim": "Registers a descriptor with the next index, interns names, encodes the units and literal flag, and updates the rolling hash.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 profiles across seeds 17, 103 and 2027, including empty paths, equal names, empty units and uint32 extremes.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded sequential builder updates, descriptor bytes, and hash input. Allocation identity, custom hash failures, oversized tables and concurrency are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeMetaBuilder.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeMeta.addFunc",
+    "review_sources": [
+      "difftest/internal/coverage/encodemeta/builder/testdata/builder_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeMeta.addFunc_index"
+    ]
+  },
+  "CoverageMetaDataBuilder.Emit": {
+    "check": "difftest/internal/coverage/encodemeta/emit/check.go",
+    "claim": "Emits the metadata header, descriptor offsets, string table and payloads, returns the digest, and patches the length after a successful seek.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 profiles across seeds 17, 103 and 2027, covering empty and multiple-function tables.",
+    "go_version": "1.27.0",
+    "limits": "Models fresh builders and valid bounded targets with successful writes. The comparison also exercises a final seek failure, retaining the zero header length. Other sink failures, debug output and length overflow are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeMetaEmit.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeMeta.emit",
+    "review_sources": [
+      "difftest/internal/coverage/encodemeta/emit/testdata/emit_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeMeta.emit_checksum",
+      "GoLean.Internal.Coverage.EncodeMeta.emit_finalOffset"
+    ]
+  },
+  "CoverageMetaDataBuilder.emitFunc": {
+    "check": "difftest/internal/coverage/encodemeta/emitparts/check.go",
+    "claim": "Writes the encoded descriptor, advances the reported offset on success, and returns the sink or short-write error on failure.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,048 profiles across seeds 17, 103 and 2027, covering sticky errors and successful, partial, and failed writes.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded sequential offsets and scripted sink responses. No int64 or uint32 overflow profiles for computed offsets; errors are represented by categories.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeMetaEmitParts.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeMeta.emitFunc",
+    "review_sources": [
+      "difftest/internal/coverage/encodemeta/emitparts/testdata/emitparts_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeMeta.emitFunc_success"
+    ]
+  },
+  "CoverageMetaDataBuilder.emitFuncOffsets": {
+    "check": "difftest/internal/coverage/encodemeta/emitparts/check.go",
+    "claim": "Writes each descriptor offset and returns the advanced offset, attempting all offset writes while retaining the first error.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,048 profiles across seeds 17, 103 and 2027, covering sticky errors and successful, partial, and failed writes.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded sequential offsets and scripted sink responses. No int64 or uint32 overflow profiles for computed offsets; errors are represented by categories.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeMetaEmitParts.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeMeta.emitFuncOffsets",
+    "review_sources": [
+      "difftest/internal/coverage/encodemeta/emitparts/testdata/emitparts_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeMeta.emitFuncOffsets_empty"
+    ]
+  },
+  "CoverageMetaDataBuilder.reportWriteError": {
+    "check": "difftest/internal/coverage/encodemeta/emitparts/check.go",
+    "claim": "Retains the first non-nil write error.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,048 profiles across seeds 17, 103 and 2027, covering sticky errors and successful, partial, and failed writes.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded sequential offsets and scripted sink responses. No int64 or uint32 overflow profiles for computed offsets; errors are represented by categories.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeMetaEmitParts.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeMeta.reportWriteError",
+    "review_sources": [
+      "difftest/internal/coverage/encodemeta/emitparts/testdata/emitparts_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeMeta.reportWriteError_sticky"
+    ]
+  },
+  "CoverageMetaDataBuilder.wrUint32": {
+    "check": "difftest/internal/coverage/encodemeta/emitparts/check.go",
+    "claim": "Writes the little-endian uint32 and records sink errors or a short write without replacing an earlier error.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,048 profiles across seeds 17, 103 and 2027, covering sticky errors and successful, partial, and failed writes.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded sequential offsets and scripted sink responses. No int64 or uint32 overflow profiles for computed offsets; errors are represented by categories.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeMetaEmitParts.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeMeta.wrUint32",
+    "review_sources": [
+      "difftest/internal/coverage/encodemeta/emitparts/testdata/emitparts_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeMeta.wrUint32_bytes"
+    ]
+  },
+  "CoverageMetaFileWriter.Write": {
+    "check": "difftest/internal/coverage/encodemeta/file/check.go",
+    "claim": "Writes the metadata header, blob offsets and lengths, string table and payloads, and reports errors from flushing the buffered file.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,009 profiles across seeds 17, 103 and 2027, covering empty blobs and files, partial sink errors and short writes.",
+    "go_version": "1.27.0",
+    "limits": "Models fresh file writers and files fitting in one buffer flush. Large writes, modified string tables, debug logging and integer overflow are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeMetaFile.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeMeta.writeFile",
+    "review_sources": [
+      "difftest/internal/coverage/encodemeta/file/testdata/file_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeMeta.writeFile_accepts"
+    ]
+  },
+  "HashFuncDesc": {
+    "check": "difftest/internal/coverage/encodemeta/builder/check.go",
+    "claim": "Returns the FNV-1a 128-bit digest of the function descriptor byte stream.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 profiles across seeds 17, 103 and 2027, including empty paths, equal names, empty units and uint32 extremes.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded sequential builder updates, descriptor bytes, and hash input. Allocation identity, custom hash failures, oversized tables and concurrency are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeMetaBuilder.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeMeta.hashDescriptor",
+    "review_sources": [
+      "difftest/internal/coverage/encodemeta/builder/testdata/builder_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeMeta.hashDescriptor_empty"
+    ]
+  },
+  "NewCoverageMetaDataBuilder": {
+    "check": "difftest/internal/coverage/encodemeta/builder/check.go",
+    "claim": "Rejects an empty package path and initializes the string table and hash input for a nonempty path.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 profiles across seeds 17, 103 and 2027, including empty paths, equal names, empty units and uint32 extremes.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded sequential builder updates, descriptor bytes, and hash input. Allocation identity, custom hash failures, oversized tables and concurrency are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeMetaBuilder.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeMeta.newBuilder",
+    "review_sources": [
+      "difftest/internal/coverage/encodemeta/builder/testdata/builder_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeMeta.newBuilder_invalid"
+    ]
+  },
+  "NewCoverageMetaFileWriter": {
+    "check": "difftest/internal/coverage/encodemeta/file/check.go",
+    "claim": "Initializes the filename, scratch and string table containing only the empty string.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,009 profiles across seeds 17, 103 and 2027, covering empty blobs and files, partial sink errors and short writes.",
+    "go_version": "1.27.0",
+    "limits": "Models fresh file writers and files fitting in one buffer flush. Large writes, modified string tables, debug logging and integer overflow are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeMetaFile.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeMeta.newFileWriter",
+    "review_sources": [
+      "difftest/internal/coverage/encodemeta/file/testdata/file_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeMeta.newFileWriter_table"
+    ]
+  },
+  "h32": {
+    "check": "difftest/internal/coverage/encodemeta/builder/check.go",
+    "claim": "Feeds the little-endian bytes of the uint32 into the hash.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 profiles across seeds 17, 103 and 2027, including empty paths, equal names, empty units and uint32 extremes.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded sequential builder updates, descriptor bytes, and hash input. Allocation identity, custom hash failures, oversized tables and concurrency are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeMetaBuilder.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeMeta.h32",
+    "review_sources": [
+      "difftest/internal/coverage/encodemeta/builder/testdata/builder_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeMeta.h32_length"
+    ]
+  },
+  "hashFuncDesc": {
+    "check": "difftest/internal/coverage/encodemeta/builder/check.go",
+    "claim": "Feeds names, the five encoded fields per unit, and the literal flag into the hash in sequence.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 profiles across seeds 17, 103 and 2027, including empty paths, equal names, empty units and uint32 extremes.",
+    "go_version": "1.27.0",
+    "limits": "Models bounded sequential builder updates, descriptor bytes, and hash input. Allocation identity, custom hash failures, oversized tables and concurrency are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/EncodeMetaBuilder.lean",
+    "model_symbol": "GoLean.Internal.Coverage.EncodeMeta.hashFuncDesc",
+    "review_sources": [
+      "difftest/internal/coverage/encodemeta/builder/testdata/builder_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.EncodeMeta.hashFuncDesc_empty"
+    ]
+  }
+}

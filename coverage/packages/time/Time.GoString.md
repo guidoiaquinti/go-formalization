@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `0f5068e4094f587948858f4dec941fe84c897a5d08f6162f689c084b8594f73e`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/DebugStrings.lean) · [Comparison](../../../difftest/time/debug-strings/check.go)
+
+Evidence SHA-256: `d11b765f0264f4cb53ad3d21938b26acfe2e3b439dc0877d79b12018d8a8d236`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `b71858237d64571228cb8033df2c58b60d0aaedc3a27add1ac39702a913a7c97`.
 

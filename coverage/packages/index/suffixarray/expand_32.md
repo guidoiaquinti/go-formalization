@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `d4dafd33fddb4c34612aa22ed74ac6b1698b84f791ddd2dee284ac91e24cb079`
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/ExpandLms.lean) · [Comparison](../../../../difftest/index/suffixarray/expand-lms/check.go)
+
+Evidence SHA-256: `aeec497708d53d03f367f5ae53b3e043d30e17d31df9a10ec868380d5f395cd5`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `5161dcaa68db6157740f2ebb5a1ad73d80827c8c9f5b20e3fafc5c62ed42008c`.
 

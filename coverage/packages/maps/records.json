@@ -1,0 +1,177 @@
+{
+  "Equal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Maps/Equality.lean",
+    "model_symbol": "GoLean.Maps.Equality.equal",
+    "claim": "For maps with the same length, reports true exactly when every left key has a right entry and its value compares equal.",
+    "limits": "Models each map by its entries and parameterizes Go equality, including nonreflexive keys and values. Native tests use named float64 maps with integer-valued floats and NaN. Dynamic comparison panics from interface-typed values and concurrent mutation are outside this claim.",
+    "configurations": "Direct Go and compiled Lean compared with the literal-entry oracle on 60,064 map pairs, including 64 boundary pairs and 20,000 each from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Maps.Equality.equal_true"
+    ],
+    "check": "difftest/maps/equality/check.go",
+    "control": "difftest/maps/equality/review/main.go",
+    "review": "coverage/packages/maps/Equal.md"
+  },
+  "EqualFunc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Maps/Equality.lean",
+    "model_symbol": "GoLean.Maps.Equality.equalFunc",
+    "claim": "Rejects unequal lengths and missing keys without comparing the affected values. Compares present values in left-to-right argument order, stopping on false or panic.",
+    "limits": "The model represents one permissible left-map iteration order and comparison outcomes, with no promise about map order or callback count. Native samples use a pure asymmetric comparator over int and []int values and deterministic nil-callback guard cases. Callback mutation and dynamic key comparison panics are outside the claim.",
+    "configurations": "Direct Go and compiled Lean compared with the literal-entry oracle on 60,069 map pairs, including 64 boundary pairs, four nil-callback cases, one early-rejection callback-count case, and 20,000 each from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Maps.Equality.equalFunc_true",
+      "GoLean.Maps.Equality.equalFunc_mismatch",
+      "GoLean.Maps.Equality.equalFunc_missingFirst",
+      "GoLean.Maps.Equality.equalFunc_firstPanic",
+      "GoLean.Maps.Equality.equalFunc_firstFalse"
+    ],
+    "check": "difftest/maps/equality/check.go",
+    "control": "difftest/maps/equality/review/main.go",
+    "review": "coverage/packages/maps/EqualFunc.md"
+  },
+  "Copy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Maps/Write.lean",
+    "model_symbol": "GoLean.Maps.Write.copy",
+    "claim": "Copies source entries over destination entries, preserving destination-only keys and panicking on a write to a nil destination.",
+    "limits": "Integer keys and values, distinct source and destination maps, and a sequential scripted producer. Observes map contents, nilness, and panic occurrence. Allocation, callback reentrancy, and panic payload are outside scope.",
+    "configurations": "Direct pinned Go, compiled Lean and a map assignment oracle on 16 boundary cases and 60,000 sampled profiles per declaration using PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Maps.Write.copy_empty",
+      "GoLean.Maps.Write.copy_cons",
+      "GoLean.Maps.Write.copy_nil"
+    ],
+    "check": "difftest/maps/write/check.go",
+    "control": "difftest/maps/write/review/main.go",
+    "review": "coverage/packages/maps/Copy.md"
+  },
+  "Insert": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Maps/Write.lean",
+    "model_symbol": "GoLean.Maps.Write.insert",
+    "claim": "Consumes entries in order, overwrites repeated keys, and retains writes before a producer panic. Panics when the first yielded entry is written to a nil map.",
+    "limits": "Integer keys and values, distinct source and destination maps, and a sequential scripted producer. Observes map contents, nilness, and panic occurrence. Allocation, callback reentrancy, and panic payload are outside scope.",
+    "configurations": "Direct pinned Go, compiled Lean and a map assignment oracle on 16 boundary cases and 60,000 sampled profiles per declaration using PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Maps.Write.insert_empty",
+      "GoLean.Maps.Write.insert_nil",
+      "GoLean.Maps.Write.insert_step",
+      "GoLean.Maps.Write.insert_overwrite_twice"
+    ],
+    "check": "difftest/maps/write/check.go",
+    "control": "difftest/maps/write/review/main.go",
+    "review": "coverage/packages/maps/Insert.md"
+  },
+  "Collect": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Maps/Write.lean",
+    "model_symbol": "GoLean.Maps.Write.collect",
+    "claim": "Allocates a nonnil map, inserts entries in order, and returns it on normal completion. Propagates a producer panic.",
+    "limits": "Integer keys and values, distinct source and destination maps, and a sequential scripted producer. Observes map contents, nilness, and panic occurrence. Allocation, callback reentrancy, and panic payload are outside scope.",
+    "configurations": "Direct pinned Go, compiled Lean and a map assignment oracle on 16 boundary cases and 60,000 sampled profiles per declaration using PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Maps.Write.collect_empty",
+      "GoLean.Maps.Write.collect_insert",
+      "GoLean.Maps.Write.collect_lastWrite"
+    ],
+    "check": "difftest/maps/write/check.go",
+    "control": "difftest/maps/write/review/main.go",
+    "review": "coverage/packages/maps/Collect.md"
+  },
+  "All": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Maps/Iterate.lean",
+    "model_symbol": "GoLean.Maps.Iterate.all",
+    "claim": "Yields each key and its associated value until the callback first returns false or the entries are exhausted.",
+    "limits": "Integer keys and values without mutation during iteration. Lean models one invocation from a permissible order of the entries present at that invocation. Go also checks live capture and reuse between invocations. Nil callbacks, panic identity and concurrent mutation are outside scope.",
+    "configurations": "Direct pinned Go and compiled Lean on 16 boundary cases and 60,000 profiles per declaration using PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Maps.Iterate.all_stops",
+      "GoLean.Maps.Iterate.all_complete",
+      "GoLean.Maps.Iterate.all_prefix"
+    ],
+    "check": "difftest/maps/iterate/check.go",
+    "control": "difftest/maps/iterate/review/main.go",
+    "review": "coverage/packages/maps/All.md"
+  },
+  "Keys": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Maps/Iterate.lean",
+    "model_symbol": "GoLean.Maps.Iterate.keys",
+    "claim": "Yields the keys until the callback first returns false or the entries are exhausted.",
+    "limits": "Integer keys and values without mutation during iteration. Lean models one invocation from a permissible order of the entries present at that invocation. Go also checks live capture and reuse between invocations. Nil callbacks, panic identity and concurrent mutation are outside scope.",
+    "configurations": "Direct pinned Go and compiled Lean on 16 boundary cases and 60,000 profiles per declaration using PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Maps.Iterate.keys_projection"
+    ],
+    "check": "difftest/maps/iterate/check.go",
+    "control": "difftest/maps/iterate/review/main.go",
+    "review": "coverage/packages/maps/Keys.md"
+  },
+  "Values": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Maps/Iterate.lean",
+    "model_symbol": "GoLean.Maps.Iterate.values",
+    "claim": "Yields the values, retaining multiplicity, until the callback first returns false or the entries are exhausted.",
+    "limits": "Integer keys and values without mutation during iteration. Lean models one invocation from a permissible order of the entries present at that invocation. Go also checks live capture and reuse between invocations. Nil callbacks, panic identity and concurrent mutation are outside scope.",
+    "configurations": "Direct pinned Go and compiled Lean on 16 boundary cases and 60,000 profiles per declaration using PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Maps.Iterate.values_projection"
+    ],
+    "check": "difftest/maps/iterate/check.go",
+    "control": "difftest/maps/iterate/review/main.go",
+    "review": "coverage/packages/maps/Values.md"
+  },
+  "Clone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Maps/CloneDelete.lean",
+    "model_symbol": "GoLean.Maps.CloneDelete.clone",
+    "claim": "Preserves nilness and all key-value entries. Returns a distinct map for nonnil inputs, with entries copied by ordinary assignment.",
+    "limits": "Lean abstracts storage and reference identity. The comparison uses integer maps, and the native control separately observes pointer and slice sharing.",
+    "configurations": "Direct pinned Go and compiled Lean on 16 boundary cases and 60,000 cases using PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Maps.CloneDelete.clone_nil",
+      "GoLean.Maps.CloneDelete.clone_some"
+    ],
+    "check": "difftest/maps/clone-delete/check.go",
+    "control": "difftest/maps/clone-delete/review/main.go",
+    "review": "coverage/packages/maps/Clone.md"
+  },
+  "DeleteFunc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Maps/CloneDelete.lean",
+    "model_symbol": "GoLean.Maps.CloneDelete.deleteFunc",
+    "claim": "For a pure predicate, retains exactly the entries whose predicate returns false, preserving nilness.",
+    "limits": "Sequential integer maps and a pure normally returning predicate. Callback panic, mutation, and iteration order are outside scope.",
+    "configurations": "Direct pinned Go and compiled Lean on 16 boundary cases and 60,000 cases using PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Maps.CloneDelete.deleteFunc_nil",
+      "GoLean.Maps.CloneDelete.deleteFunc_keep",
+      "GoLean.Maps.CloneDelete.deleteFunc_some"
+    ],
+    "check": "difftest/maps/clone-delete/check.go",
+    "control": "difftest/maps/clone-delete/review/main.go",
+    "review": "coverage/packages/maps/DeleteFunc.md"
+  },
+  "clone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Maps/CloneDelete.lean",
+    "model_symbol": "GoLean.Maps.CloneDelete.clonePrivate",
+    "claim": "For the tested map carrier, preserves the concrete map type and entries in a distinct map. Calling directly with a typed nil map panics on the pinned Go implementation.",
+    "limits": "Named integer maps and typed nil maps. Models entry contents or a panic, with map type and storage independence checked by the direct Go overlay. Runtime directory layout and panic payload are outside scope.",
+    "configurations": "Direct pinned private maps.clone via a same-package overlay and compiled Lean on 16 boundary cases and 60,000 cases using PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Maps.CloneDelete.clonePrivate_nil",
+      "GoLean.Maps.CloneDelete.clonePrivate_some"
+    ],
+    "check": "difftest/maps/clone-delete/check.go",
+    "review_sources": [
+      "difftest/maps/clone-delete/testdata/clone_test.go",
+      "difftest/maps/clone-delete/review-private/testdata/clone_test.go"
+    ],
+    "control": "difftest/maps/clone-delete/review-private/main.go",
+    "review": "coverage/packages/maps/clone-private.md"
+  }
+}

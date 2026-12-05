@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `e0189339a72bb4dc8d8b272f23f2651b2cd90ed294f06dcde12245bd45aa53b1`
+## Pinned replay
+
+The full `math/rand/v2` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../../lean/GoLean/Math/RandV2/Ziggurat.lean) · [Comparison](../../../../../difftest/math/rand/v2/ziggurat/check.go)
+
+Evidence SHA-256: `99871eec8fb13cd9008b98de51a16c3a9d2c823ba1e414b6cac71c86fcbf32d2`
 
 Go chooses the normal strip and signed magnitude, then checks its cutoff and tail. The control distinguishes a rejected proposal with a retry and the negative tail after two extra draws. Dropping the negative sign fails the negative-tail fixture.
 

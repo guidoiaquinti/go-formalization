@@ -1,3 +1,5 @@
+import Init.Data.List.Nat.Range
+
 namespace GoLean.Encoding.Json
 
 -- Pinned Go 1.27.0 Unicode 17.0.0 ranges from unicode/tables.go, _L and _N.
@@ -811,6 +813,120 @@ private def inRanges (n : Nat) (ranges : Array (Nat × Nat × Nat)) :
       else (n - first) % stride == 0
 
 def isTagLetter (r : Nat) : Bool := inRanges r letters 16 0 letters.size
+
+/-- The selected code point belongs to one of the pinned Letter ranges. -/
+def InLetterRanges (r : Nat) : Prop :=
+  ∃ i < letters.size,
+    let (lo, hi, stride) := letters[i]!
+    lo ≤ r ∧ r ≤ hi ∧ (r - lo) % stride = 0
+
+private def intervalContains (r : Nat) (range : Nat × Nat × Nat) : Prop :=
+  range.1 ≤ r ∧ r ≤ range.2.1 ∧ (r - range.1) % range.2.2 = 0
+
+private theorem letters_valid :
+    (List.range letters.size).all (fun i => (letters[i]!).1 ≤ (letters[i]!).2.1) = true := by
+  decide +kernel
+
+private theorem letters_adjacent :
+    (List.range (letters.size - 1)).all
+      (fun i => (letters[i]!).2.1 < (letters[i + 1]!).1) = true := by
+  decide +kernel
+
+private theorem letter_ordered (i j : Nat) (earlier : i < j) (valid : j < letters.size) :
+    (letters[i]!).2.1 < (letters[j]!).1 := by
+  induction j with
+  | zero => omega
+  | succ j ih =>
+    have adjacent := of_decide_eq_true
+      (List.all_eq_true.mp letters_adjacent j (List.mem_range.mpr (by omega)))
+    by_cases same : i = j
+    · simpa [same] using adjacent
+    · have wellFormed := of_decide_eq_true
+        (List.all_eq_true.mp letters_valid j (List.mem_range.mpr (by omega)))
+      exact Nat.lt_trans (ih (by omega) (by omega)) (Nat.lt_of_le_of_lt wellFormed adjacent)
+
+private theorem search_ranges_spec (r : Nat) (ranges : Array (Nat × Nat × Nat))
+    (wellFormed : ∀ i, i < ranges.size → (ranges[i]!).1 ≤ (ranges[i]!).2.1)
+    (ordered : ∀ i j, i < j → j < ranges.size → (ranges[i]!).2.1 < (ranges[j]!).1)
+    (fuel lo hi : Nat) (valid : hi ≤ ranges.size) (enough : hi - lo < 2 ^ fuel) :
+    inRanges r ranges fuel lo hi = true ↔
+      ∃ i, lo ≤ i ∧ i < hi ∧ intervalContains r ranges[i]! := by
+  induction fuel generalizing lo hi with
+  | zero =>
+    simp [inRanges]
+    omega
+  | succ fuel ih =>
+    by_cases empty : hi ≤ lo
+    · simp [inRanges, empty]
+      omega
+    · let mid := lo + (hi - lo) / 2
+      have midLower : lo ≤ mid := by dsimp [mid]; omega
+      have midUpper : mid < hi := by dsimp [mid]; omega
+      have midValid : mid < ranges.size := by omega
+      rw [Nat.pow_succ] at enough
+      have enoughLeft : mid - lo < 2 ^ fuel := by dsimp [mid]; omega
+      have enoughRight : hi - (mid + 1) < 2 ^ fuel := by dsimp [mid]; omega
+      rw [inRanges, ite_eq_right empty]
+      change (if r < (ranges[mid]!).1 then inRanges r ranges fuel lo mid
+        else if (ranges[mid]!).2.1 < r then inRanges r ranges fuel (mid + 1) hi
+        else ((r - (ranges[mid]!).1) % (ranges[mid]!).2.2 == 0)) = true ↔ _
+      by_cases below : r < (ranges[mid]!).1
+      · rw [ite_eq_left below, ih lo mid (by omega) enoughLeft]
+        constructor
+        · rintro ⟨i, left, right, member⟩
+          exact ⟨i, left, by omega, member⟩
+        · rintro ⟨i, left, right, member⟩
+          have earlier : i < mid := by
+            by_cases same : i = mid
+            · subst i
+              exact False.elim (Nat.not_lt_of_ge member.1 below)
+            · by_cases before : i < mid
+              · exact before
+              · have gap := ordered mid i (by omega) (by omega)
+                have midShape := wellFormed mid midValid
+                have start := member.1
+                omega
+          exact ⟨i, left, earlier, member⟩
+      · by_cases above : (ranges[mid]!).2.1 < r
+        · rw [ite_eq_right below, ite_eq_left above, ih (mid + 1) hi valid enoughRight]
+          constructor
+          · rintro ⟨i, left, right, member⟩
+            exact ⟨i, by omega, right, member⟩
+          · rintro ⟨i, left, right, member⟩
+            have later : mid + 1 ≤ i := by
+              by_cases same : i = mid
+              · subst i
+                exact False.elim (Nat.not_lt_of_ge member.2.1 above)
+              · by_cases after : mid < i
+                · omega
+                · have gap := ordered i mid (by omega) midValid
+                  have midShape := wellFormed mid midValid
+                  have finish := member.2.1
+                  omega
+            exact ⟨i, later, right, member⟩
+        · rw [ite_eq_right below, ite_eq_right above, beq_iff_eq]
+          constructor
+          · intro stride
+            exact ⟨mid, midLower, midUpper, Nat.le_of_not_gt below, Nat.le_of_not_gt above, stride⟩
+          · rintro ⟨i, left, right, member⟩
+            by_cases earlier : i < mid
+            · have gap := ordered i mid earlier midValid
+              have finish := member.2.1
+              omega
+            · by_cases later : mid < i
+              · have gap := ordered mid i later (by omega)
+                have start := member.1
+                omega
+              · have same : i = mid := by omega
+                subst i
+                exact member.2.2
+
+set_option maxRecDepth 8192 in
+theorem isTagLetter_spec (r : Nat) : isTagLetter r = true ↔ InLetterRanges r := by
+  simpa only [isTagLetter, InLetterRanges, intervalContains, Nat.zero_le, true_and] using
+    search_ranges_spec r letters
+      (fun i h => of_decide_eq_true (List.all_eq_true.mp letters_valid i (List.mem_range.mpr h)))
+      letter_ordered 16 0 letters.size (Nat.le_refl _) (by decide +kernel)
 
 /-- Go 1.27.0 encoding/json/v2/fields.go:642–644. -/
 def isTagLetterOrDigit (r : Int) : Bool :=

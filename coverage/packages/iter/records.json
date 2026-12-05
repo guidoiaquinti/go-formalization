@@ -1,0 +1,82 @@
+{
+  "Pull": {
+    "check": "difftest/iter/pull/check.go",
+    "claim": "Serial next and stop calls over finite cooperative producers return values in order, yield zeros after termination, and start, resume and finish the producer at the observed call boundaries.",
+    "configurations": "Pinned Go on darwin/arm64; 768 exhaustive seven-operation scripts for six lengths and 60,000 sampled scripts with seeds 17, 2718 and 65537.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential cooperative iteration with ordinary returns and deferred completion. Excludes panic, Goexit, invalid yield use, racing callers and runtime coroutine identity. Lean proves the transcript equivalent to a cursor over the original values for every finite script, including counts for resume and completion at every call boundary.",
+    "model": "lean/GoLean/Iter/Pull.lean",
+    "model_symbol": "GoLean.Iter.pull",
+    "theorems": [
+      "GoLean.Iter.pull_first",
+      "GoLean.Iter.pull_stop_fresh",
+      "GoLean.Iter.pull_transcript"
+    ],
+    "review": "coverage/packages/iter/Pull.md",
+    "control": "coverage/packages/iter/controls/Handoff/main.go",
+    "review_sources": [
+      "coverage/packages/iter/controls/Handoff/handoff_test.go.txt",
+      "difftest/iter/coro/testdata/export_coro_test.go"
+    ]
+  },
+  "Pull2": {
+    "check": "difftest/iter/pull/check.go",
+    "claim": "Serial next and stop calls over finite cooperative producers return values in order, yield zeros after termination, and start, resume and finish the producer at the observed call boundaries.",
+    "configurations": "Pinned Go on darwin/arm64; 768 exhaustive seven-operation scripts for six lengths and 60,000 sampled scripts with seeds 17, 2718 and 65537.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential cooperative iteration with ordinary returns and deferred completion. Excludes panic, Goexit, invalid yield use, racing callers and runtime coroutine identity. Lean proves the transcript equivalent to a cursor over the original values for every finite script, including counts for resume and completion at every call boundary.",
+    "model": "lean/GoLean/Iter/Pull.lean",
+    "model_symbol": "GoLean.Iter.pull2",
+    "theorems": [
+      "GoLean.Iter.pull2_first",
+      "GoLean.Iter.pull2_stop_fresh",
+      "GoLean.Iter.pull2_transcript"
+    ],
+    "review": "coverage/packages/iter/Pull2.md",
+    "control": "coverage/packages/iter/controls/Handoff/main.go",
+    "review_sources": [
+      "coverage/packages/iter/controls/Handoff/handoff_test.go.txt",
+      "difftest/iter/coro/testdata/export_coro_test.go"
+    ]
+  },
+  "coroswitch": {
+    "check": "difftest/iter/coro/check.go",
+    "claim": "Transfers control to the waiting caller or worker, suspending the other until the next handoff or worker return.",
+    "configurations": "Pinned Go on darwin/arm64 via direct calls in an iter test overlay; 51,008 traces across seeds 17, 103 and 2027 and boundaries from zero to seven yields.",
+    "go_version": "1.27.0",
+    "limits": "Models valid serial calls with two cooperative participants and normal callback return. The Go fixture separately checks that the callback receives its own handle. Scheduler internals, thread locks, fatal misuse, panics and Goexit are outside the claim.",
+    "model": "lean/GoLean/Iter/Coro.lean",
+    "model_symbol": "GoLean.Iter.Coro.coroswitch",
+    "review_sources": [
+      "difftest/iter/coro/testdata/coro_test.go",
+      "difftest/iter/coro/testdata/export_coro_test.go",
+      "coverage/packages/iter/controls/Handoff/handoff_test.go.txt"
+    ],
+    "theorems": [
+      "GoLean.Iter.Coro.coroswitch_twice",
+      "GoLean.Iter.Coro.coroswitch_handoff",
+      "GoLean.Iter.Coro.coroswitch_after_worker_return"
+    ],
+    "review": "coverage/packages/iter/coroswitch.md",
+    "control": "coverage/packages/iter/controls/Handoff/main.go"
+  },
+  "newcoro": {
+    "check": "difftest/iter/coro/check.go",
+    "claim": "Creates a coroutine whose callback is blocked until the caller first switches to it.",
+    "configurations": "Pinned Go on darwin/arm64 via direct calls in an iter test overlay; 51,008 traces across seeds 17, 103 and 2027 and boundaries from zero to seven yields.",
+    "go_version": "1.27.0",
+    "limits": "Models valid serial calls with two cooperative participants and normal callback return. The Go fixture separately checks that the callback receives its own handle. Scheduler internals, thread locks, fatal misuse, panics and Goexit are outside the claim.",
+    "model": "lean/GoLean/Iter/Coro.lean",
+    "model_symbol": "GoLean.Iter.Coro.newcoro",
+    "review_sources": [
+      "difftest/iter/coro/testdata/coro_test.go",
+      "difftest/iter/coro/testdata/export_coro_test.go",
+      "coverage/packages/iter/controls/Newcoro/newcoro_test.go.txt"
+    ],
+    "theorems": [
+      "GoLean.Iter.Coro.newcoro_startsBlocked"
+    ],
+    "review": "coverage/packages/iter/newcoro.md",
+    "control": "coverage/packages/iter/controls/Newcoro/main.go"
+  }
+}

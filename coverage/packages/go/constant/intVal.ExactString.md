@@ -12,7 +12,13 @@ Pinned Go 1.27.0 and Lean passed 336 fixed cases and 60,000 seeded cases at seed
 GOTOOLCHAIN=go1.27.0 go run ./difftest/go/constant/integer-render/review
 ```
 
-Evidence SHA-256: `a7fb6149f7a476c349193bf2f86381bf46d8d3831b40190baa6e6f0e3e3b530b`
+## Pinned replay
+
+The full `go/constant` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the recorded carrier, value, and error observations.
+
+[Model](../../../../lean/GoLean/Go/Constant/IntegerRender.lean) · [Comparison](../../../../difftest/go/constant/integer-render/check.go)
+
+Evidence SHA-256: `3cca4fac444ab97c7ce6dca58af3ee32600d63be7a06b237ae760431c7fa0686`
 
 I compared the integrated ToInt and URL reference-resolution changes with the scoped evidence. The previously reviewed model, Go comparison and reviewer control are unchanged. The test counts and mutation outcomes recorded in this note still apply.
 

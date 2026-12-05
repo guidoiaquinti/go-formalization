@@ -8,7 +8,13 @@ Pinned Go and Lean matched 32,256 fixed rows and 60,000 sampled rows at seeds 17
 
 Scope covers raw string and slice values for generic helpers and the native signed word for conversion. Native checks exact sentinels and result bytes, with panic payload and slice backing outside scope.
 
-Evidence SHA-256: `a9a2517478f9d7e51570d8fcb1a969e5c283f1dcac68b76faa50595244d3121c`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/ParseComponents.lean) · [Comparison](../../../difftest/time/parse-components/check.go)
+
+Evidence SHA-256: `1050299937f43544785f30047f0611512d085c6889ca7cb00d3d6d56cbc2fd5e`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `f2631d76963f69dc565cd711e430585f452f8bb701fe154efa3977ddea6246ad`.
 

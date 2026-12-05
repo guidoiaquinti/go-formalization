@@ -1,0 +1,433 @@
+{
+  "digest.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/State.lean",
+    "model_symbol": "GoLean.Hash.CRC32.reset",
+    "claim": "Clears the receiver checksum word to zero while preserving its table pointer. A nil receiver panics.",
+    "limits": "Projects nullable receiver state to its raw 32-bit word and abstract table identity. Sum projects bytes and capacity-dependent reuse. Excludes panic payloads, allocation failure, concurrent mutation, and the algorithm for updating the CRC.",
+    "configurations": "Direct in-package Go 1.27.0 on darwin/arm64. 51,264 profiles per method, including nil receiver, all 256 one-byte words, seven word boundaries, and 17,000 arbitrary words and prefix/capacity shapes per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Hash.CRC32.reset_clearsWord",
+      "GoLean.Hash.CRC32.reset_nil"
+    ],
+    "check": "difftest/hash/crc32/state/check.go",
+    "review_sources": [
+      "difftest/hash/crc32/state/testdata/state_test.go",
+      "difftest/hash/crc32/state/review/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/hash/crc32/digest.Reset.md",
+    "control": "difftest/hash/crc32/state/review/main.go"
+  },
+  "digest.Sum32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/State.lean",
+    "model_symbol": "GoLean.Hash.CRC32.sum32",
+    "claim": "Returns the raw stored checksum word without mutating receiver state. A nil receiver panics.",
+    "limits": "Projects nullable receiver state to its raw 32-bit word and abstract table identity. Sum projects bytes and capacity-dependent reuse. Excludes panic payloads, allocation failure, concurrent mutation, and the algorithm for updating the CRC.",
+    "configurations": "Direct in-package Go 1.27.0 on darwin/arm64. 51,264 profiles per method, including nil receiver, all 256 one-byte words, seven word boundaries, and 17,000 arbitrary words and prefix/capacity shapes per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Hash.CRC32.sum32_rawWord",
+      "GoLean.Hash.CRC32.sum32_nil"
+    ],
+    "check": "difftest/hash/crc32/state/check.go",
+    "review_sources": [
+      "difftest/hash/crc32/state/testdata/state_test.go",
+      "difftest/hash/crc32/state/review/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/hash/crc32/digest.Sum32.md",
+    "control": "difftest/hash/crc32/state/review/main.go"
+  },
+  "digest.Sum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/State.lean",
+    "model_symbol": "GoLean.Hash.CRC32.sum",
+    "claim": "Appends four big-endian checksum bytes to the supplied prefix. Reuses the input array when capacity suffices, preserves the prefix and spare tail, and leaves the old array unchanged when it grows. A nil receiver panics before writing the array.",
+    "limits": "Projects nullable receiver state to its raw 32-bit word and abstract table identity. Sum projects bytes and capacity-dependent reuse. Excludes panic payloads, allocation failure, concurrent mutation, and the algorithm for updating the CRC.",
+    "configurations": "Direct in-package Go 1.27.0 on darwin/arm64. 51,264 profiles per method, including nil receiver, all 256 one-byte words, seven word boundaries, and 17,000 arbitrary words and prefix/capacity shapes per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Hash.CRC32.sum_nil",
+      "GoLean.Hash.CRC32.sum_bigEndian",
+      "GoLean.Hash.CRC32.sum_exactFit"
+    ],
+    "check": "difftest/hash/crc32/state/check.go",
+    "review_sources": [
+      "difftest/hash/crc32/state/testdata/state_test.go",
+      "difftest/hash/crc32/state/review/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/hash/crc32/digest.Sum.md",
+    "control": "difftest/hash/crc32/state/review/main.go"
+  },
+  "digest.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/State.lean",
+    "model_symbol": "GoLean.Hash.CRC32.size",
+    "claim": "Returns four for every receiver, including nil, without mutating receiver state.",
+    "limits": "Projects nullable receiver state to its raw 32-bit word and abstract table identity. Sum projects bytes and capacity-dependent reuse. Excludes panic payloads, allocation failure, concurrent mutation, and the algorithm for updating the CRC.",
+    "configurations": "Direct in-package Go 1.27.0 on darwin/arm64. 51,264 profiles per method, including nil receiver, all 256 one-byte words, seven word boundaries, and 17,000 arbitrary words and prefix/capacity shapes per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Hash.CRC32.size_fixed"
+    ],
+    "check": "difftest/hash/crc32/state/check.go",
+    "review_sources": [
+      "difftest/hash/crc32/state/testdata/state_test.go",
+      "difftest/hash/crc32/state/review/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/hash/crc32/digest.Size.md",
+    "control": "difftest/hash/crc32/state/review/main.go"
+  },
+  "digest.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/State.lean",
+    "model_symbol": "GoLean.Hash.CRC32.blockSize",
+    "claim": "Returns one for every receiver, including nil, without mutating receiver state.",
+    "limits": "Projects nullable receiver state to its raw 32-bit word and abstract table identity. Sum projects bytes and capacity-dependent reuse. Excludes panic payloads, allocation failure, concurrent mutation, and the algorithm for updating the CRC.",
+    "configurations": "Direct in-package Go 1.27.0 on darwin/arm64. 51,264 profiles per method, including nil receiver, all 256 one-byte words, seven word boundaries, and 17,000 arbitrary words and prefix/capacity shapes per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Hash.CRC32.blockSize_fixed"
+    ],
+    "check": "difftest/hash/crc32/state/check.go",
+    "review_sources": [
+      "difftest/hash/crc32/state/testdata/state_test.go",
+      "difftest/hash/crc32/state/review/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/hash/crc32/digest.BlockSize.md",
+    "control": "difftest/hash/crc32/state/review/main.go"
+  },
+  "simpleMakeTable": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/Generic.lean",
+    "model_symbol": "GoLean.Hash.CRC32.simpleMakeTable",
+    "claim": "Allocates a fresh table of 256 reflected polynomial remainders. Entry i applies eight right-shift and conditional XOR steps to byte i.",
+    "limits": "Models table contents as an indexed function. Allocation freshness is checked by paired native calls. Go checks every entry in every profile, and Lean checks all entries for seven boundary polynomials and a sampled entry per additional polynomial.",
+    "configurations": "52,792 table profiles on pinned Go 1.27.0 darwin/arm64 through direct in-package fixture. Every byte for seven boundary polynomials and 17,000 additional profiles per PCG seed (17,0), (103,0), and (2027,0). Update additionally checks known, empty and nil-table cases.",
+    "theorems": [
+      "GoLean.Hash.CRC32.simpleMakeTable_topBit",
+      "GoLean.Hash.CRC32.simpleMakeTable_zeroEntry"
+    ],
+    "check": "difftest/hash/crc32/generic/check.go",
+    "review_sources": [
+      "difftest/hash/crc32/generic/testdata/generic_test.go",
+      "difftest/hash/crc32/generic/review/testdata/generic_test.go"
+    ],
+    "review": "coverage/packages/hash/crc32/simpleMakeTable.md",
+    "control": "difftest/hash/crc32/generic/review/main.go"
+  },
+  "simpleUpdate": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/Generic.lean",
+    "model_symbol": "GoLean.Hash.CRC32.simpleUpdate",
+    "claim": "Complements the input word, updates it by table lookup and right shift for each byte, then complements the result. A nil table is unused on empty input and causes panic on a nonempty input. Updates compose over concatenated inputs without modifying the table or input bytes.",
+    "limits": "Models generated tables and raw 32-bit starting words, nil-table panic, and finite byte lists. The Lean fold and split law apply to any byte-indexed table. Native fixtures sample generated tables. Panic payload, allocation and concurrent modification are outside scope.",
+    "configurations": "52,797 update profiles on pinned Go 1.27.0 darwin/arm64 through direct in-package fixture. Every byte for seven boundary polynomials and 17,000 additional profiles per PCG seed (17,0), (103,0), and (2027,0). Update additionally checks known, empty and nil-table cases.",
+    "theorems": [
+      "GoLean.Hash.CRC32.simpleUpdate_empty",
+      "GoLean.Hash.CRC32.simpleUpdate_missingTable",
+      "GoLean.Hash.CRC32.simpleUpdate_single",
+      "GoLean.Hash.CRC32.simpleUpdate_append"
+    ],
+    "check": "difftest/hash/crc32/generic/check.go",
+    "review_sources": [
+      "difftest/hash/crc32/generic/testdata/generic_test.go",
+      "difftest/hash/crc32/generic/review/testdata/generic_test.go"
+    ],
+    "review": "coverage/packages/hash/crc32/simpleUpdate.md",
+    "control": "difftest/hash/crc32/generic/review/main.go"
+  },
+  "MakeTable": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/Generic.lean",
+    "model_symbol": "GoLean.Hash.CRC32.makeTable",
+    "claim": "Returns a table with all 256 reflected polynomial remainders, sharing the IEEE and Castagnoli tables and allocating a fresh table for each other polynomial.",
+    "limits": "Models the selected table identity by a tag. Go checks pointer identity and every table entry in every profile, and Lean checks all entries for seven boundary polynomials and a sampled entry per additional polynomial. Architecture dispatch and once-initializer internals are outside scope.",
+    "configurations": "52,792 table profiles on pinned Go 1.27.0 darwin/arm64 through direct in-package fixture. Every byte for seven boundary polynomials and 17,000 additional profiles per PCG seed (17,0), (103,0), and (2027,0). Update additionally checks known, empty and nil-table cases.",
+    "theorems": [
+      "GoLean.Hash.CRC32.makeTable_ieee",
+      "GoLean.Hash.CRC32.makeTable_castagnoli",
+      "GoLean.Hash.CRC32.makeTable_custom"
+    ],
+    "check": "difftest/hash/crc32/generic/check.go",
+    "review_sources": [
+      "difftest/hash/crc32/generic/testdata/generic_test.go",
+      "difftest/hash/crc32/generic/review/testdata/generic_test.go"
+    ],
+    "review": "coverage/packages/hash/crc32/MakeTable.md",
+    "control": "difftest/hash/crc32/generic/review/main.go"
+  },
+  "digest.AppendBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/Binary.lean",
+    "model_symbol": "GoLean.Hash.CRC32.appendBinary",
+    "claim": "Preserves the input prefix and appends the CRC-32 version marker, IEEE table checksum and accumulator in big-endian order without error.",
+    "limits": "Projects bytes, error classes and accumulator updates for nonnil receivers. The supplied table checksum is computed from every table word in the independent Go oracle and may represent a nil table. Native Go checks error messages and unchanged pointers. Allocation, backing aliasing, and nil-receiver behavior are outside scope.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct in-package fixture. Four fixed and 51,000 sampled profiles from PCG seeds (17,0), (103,0), and (2027,0), checking nil, IEEE, Castagnoli, and Koopman tables.",
+    "theorems": [
+      "GoLean.Hash.CRC32.appendBinary_bytes"
+    ],
+    "check": "difftest/hash/crc32/binary/check.go",
+    "control": "difftest/hash/crc32/binary/review/main.go",
+    "review_sources": [
+      "difftest/hash/crc32/binary/review/testdata/binary_test.go",
+      "difftest/hash/crc32/binary/testdata/binary_test.go"
+    ],
+    "review": "coverage/packages/hash/crc32/digest.AppendBinary.md"
+  },
+  "digest.MarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/Binary.lean",
+    "model_symbol": "GoLean.Hash.CRC32.marshalBinary",
+    "claim": "Returns the CRC-32 version marker, IEEE table checksum and accumulator in big-endian order without error.",
+    "limits": "Projects bytes, error classes and accumulator updates for nonnil receivers. The supplied table checksum is computed from every table word in the independent Go oracle and may represent a nil table. Native Go checks error messages and unchanged pointers. Allocation, backing aliasing, and nil-receiver behavior are outside scope.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct in-package fixture. Four fixed and 51,000 sampled profiles from PCG seeds (17,0), (103,0), and (2027,0), checking nil, IEEE, Castagnoli, and Koopman tables.",
+    "theorems": [
+      "GoLean.Hash.CRC32.marshalBinary_bytes"
+    ],
+    "check": "difftest/hash/crc32/binary/check.go",
+    "control": "difftest/hash/crc32/binary/review/main.go",
+    "review_sources": [
+      "difftest/hash/crc32/binary/review/testdata/binary_test.go",
+      "difftest/hash/crc32/binary/testdata/binary_test.go"
+    ],
+    "review": "coverage/packages/hash/crc32/digest.MarshalBinary.md"
+  },
+  "digest.UnmarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/Binary.lean",
+    "model_symbol": "GoLean.Hash.CRC32.unmarshalBinary",
+    "claim": "Checks marker, total length and table checksum in order, preserves the accumulator on error, and installs the decoded big-endian accumulator on success.",
+    "limits": "Projects bytes, error classes and accumulator updates for nonnil receivers. The supplied table checksum is computed from every table word in the independent Go oracle and may represent a nil table. Native Go checks error messages and unchanged pointers. Allocation, backing aliasing, and nil-receiver behavior are outside scope.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct in-package fixture. Four fixed and 51,000 sampled profiles from PCG seeds (17,0), (103,0), and (2027,0), checking nil, IEEE, Castagnoli, and Koopman tables.",
+    "theorems": [
+      "GoLean.Hash.CRC32.unmarshalBinary_spec"
+    ],
+    "check": "difftest/hash/crc32/binary/check.go",
+    "control": "difftest/hash/crc32/binary/review/main.go",
+    "review_sources": [
+      "difftest/hash/crc32/binary/review/testdata/binary_test.go",
+      "difftest/hash/crc32/binary/testdata/binary_test.go"
+    ],
+    "review": "coverage/packages/hash/crc32/digest.UnmarshalBinary.md"
+  },
+  "New": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/NewClone.lean",
+    "check": "difftest/hash/crc32/new-clone/check.go",
+    "control": "difftest/hash/crc32/new-clone/review/main.go",
+    "review_sources": [
+      "difftest/hash/crc32/new-clone/testdata/new_clone_test.go",
+      "difftest/hash/crc32/new-clone/review/testdata/new_clone_test.go"
+    ],
+    "model_symbol": "GoLean.Hash.CRC32.NewClone.newDigest",
+    "claim": "Constructs an independent zero accumulator retaining the exact input table pointer, and initializes IEEE only for the predefined IEEETable pointer.",
+    "limits": "Models table identity, zero word and final IEEE initialization status. Native checks observe allocation independence and initialized status. Architecture-specific implementation selection, resource exhaustion and synchronization internals are excluded.",
+    "configurations": "Pinned Go overlay in a fresh process. Eight profiles cover nil, IEEETable, a distinct equal-content table and a distinct zero table in both cold and warm states. The independent shared control confirms the cold equal-content case.",
+    "theorems": [
+      "GoLean.Hash.CRC32.NewClone.newDigest_spec"
+    ],
+    "review": "coverage/packages/hash/crc32/New.md"
+  },
+  "NewIEEE": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/NewClone.lean",
+    "check": "difftest/hash/crc32/new-clone/check.go",
+    "control": "difftest/hash/crc32/new-clone/review/main.go",
+    "review_sources": [
+      "difftest/hash/crc32/new-clone/testdata/new_clone_test.go",
+      "difftest/hash/crc32/new-clone/review/testdata/new_clone_test.go"
+    ],
+    "model_symbol": "GoLean.Hash.CRC32.NewClone.newIEEE",
+    "claim": "Constructs an independent zero accumulator using IEEETable and initializes IEEE if needed.",
+    "limits": "Models the final IEEE initialization status and raw zero state. Native checks observe allocation independence and initialized status. Architecture-specific implementation selection, resource exhaustion and synchronization internals are excluded.",
+    "configurations": "Pinned Go and compiled Lean in an initialized profile. Independent Go overlay in a fresh process observes cold and repeated initialized calls.",
+    "theorems": [
+      "GoLean.Hash.CRC32.NewClone.newIEEE_spec"
+    ],
+    "review": "coverage/packages/hash/crc32/NewIEEE.md"
+  },
+  "digest.Clone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/NewClone.lean",
+    "check": "difftest/hash/crc32/new-clone/check.go",
+    "control": "difftest/hash/crc32/new-clone/review/main.go",
+    "review_sources": [
+      "difftest/hash/crc32/new-clone/testdata/new_clone_test.go",
+      "difftest/hash/crc32/new-clone/review/testdata/new_clone_test.go"
+    ],
+    "model_symbol": "GoLean.Hash.CRC32.NewClone.clone",
+    "claim": "Returns an independent digest with identical raw accumulator and table pointer and no error. A typed nil receiver panics.",
+    "limits": "Models digest word, table identity and nil-receiver panic. Native checks observe absence of an error, reference independence and unchanged IEEE initialization status. Panic payload, allocation failure and concrete addresses are excluded.",
+    "configurations": "Pinned Go package overlay. One typed nil receiver, 263 fixed accumulator words and 51,000 sampled words across nil, IEEE, an equal-content copy and a zero table. PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Hash.CRC32.NewClone.clone_spec"
+    ],
+    "review": "coverage/packages/hash/crc32/digest.Clone.md"
+  },
+  "simplePopulateTable": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/TableBuild.lean",
+    "model_symbol": "GoLean.Hash.CRC32.simplePopulateTable",
+    "claim": "Overwrites all 256 entries of the supplied table with the reflected polynomial remainders. A nil table pointer panics.",
+    "limits": "Models the final contents of the supplied table for every old value and represents nil panic as absence. The native overlay starts with prefilled storage and directly checks the nil pointer case. Panic payload, concrete layout, and concurrent access are outside scope.",
+    "configurations": "Native Go 1.27.0 package overlay with 205 polynomial profiles, all 256 indices per profile, and one nil destination. Seven boundary polynomials and 66 sampled profiles per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Hash.CRC32.simplePopulateTable_entries",
+      "GoLean.Hash.CRC32.simplePopulateTable_nil"
+    ],
+    "check": "difftest/hash/crc32/table-build/check.go",
+    "control": "difftest/hash/crc32/table-build/control/main.go",
+    "review_sources": [
+      "difftest/hash/crc32/table-build/testdata/table_test.go",
+      "difftest/hash/crc32/table-build/control/testdata/table_test.go"
+    ],
+    "review": "coverage/packages/hash/crc32/simplePopulateTable.md"
+  },
+  "slicingMakeTable": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/TableBuild.lean",
+    "model_symbol": "GoLean.Hash.CRC32.slicingMakeTable",
+    "claim": "Row zero contains the 256 reflected polynomial remainders; each later row advances the previous row by one zero byte.",
+    "limits": "Models all eight rows and 256 columns. Native observations use direct normal-order bit division for every cell. Fresh backing storage is checked in Go; concrete addresses and allocation failure are outside the claim.",
+    "configurations": "Native Go 1.27.0 package overlay with all 2,048 output entries for 205 polynomials. Seven boundary polynomials and 66 sampled profiles per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Hash.CRC32.slicingMakeTable_entries"
+    ],
+    "check": "difftest/hash/crc32/table-build/check.go",
+    "control": "difftest/hash/crc32/table-build/control/main.go",
+    "review_sources": [
+      "difftest/hash/crc32/table-build/testdata/table_test.go",
+      "difftest/hash/crc32/table-build/control/testdata/table_test.go"
+    ],
+    "review": "coverage/packages/hash/crc32/slicingMakeTable.md"
+  },
+  "tableSum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/TableSum.lean",
+    "model_symbol": "GoLean.Hash.CRC32.tableSum",
+    "claim": "Computes the IEEE checksum over all 256 table words in index order with big-endian bytes. A nil table supplies an empty byte sequence.",
+    "limits": "Lean proves the byte layout feeding the portable recurrence. Native Go exercises its selected IEEE implementation. Architecture-specific equivalence, allocation identity, and resource exhaustion are outside the kernel proof.",
+    "configurations": "Direct pinned Go 1.27.0 darwin/arm64 overlay and compiled Lean. Four fixed table cases, 24 independently sampled full tables from PCG seeds (17,0), (103,0), (2027,0), and 51,000 distinct generated tables from (17,1), (103,1), (2027,1).",
+    "theorems": [
+      "GoLean.Hash.CRC32.tableSum_nil",
+      "GoLean.Hash.CRC32.tableSum_bytes"
+    ],
+    "check": "difftest/hash/crc32/table-sum/check.go",
+    "control": "difftest/hash/crc32/binary/review/main.go",
+    "review_sources": [
+      "difftest/hash/crc32/table-sum/testdata/table_sum_test.go",
+      "difftest/hash/crc32/binary/testdata/binary_test.go",
+      "difftest/hash/crc32/binary/review/testdata/binary_test.go"
+    ],
+    "review": "coverage/packages/hash/crc32/tableSum.md"
+  },
+  "slicingUpdate": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/SlicingUpdate.lean",
+    "model_symbol": "GoLean.Hash.CRC32.slicingUpdate",
+    "claim": "Returns the starting CRC for an empty slice, and panics on nonempty input with a nil table. Below length 16 it uses the byte recurrence. At length 16 and above it processes eight-byte groups until at most eight bytes remain, using row zero for the byte tail.",
+    "limits": "The model covers arbitrary table values and byte lists, projecting nil-table panic as no result. Native tests observe unmodified input and table, comparing generated polynomial tables to normal-order bit division and a separate distinct-row table to an indexed arithmetic oracle. Panic payload, allocation and concurrent effects are outside scope.",
+    "configurations": "Pinned native Go 1.27.0 in-package overlay. 94 boundary profiles and 17,000 inputs per PCG seed (17,0), (103,0), and (2027,0), with both polynomial-generated and deliberately distinct rows.",
+    "theorems": [
+      "GoLean.Hash.CRC32.slicingUpdate_empty",
+      "GoLean.Hash.CRC32.slicingUpdate_nil",
+      "GoLean.Hash.CRC32.slicingUpdate_short",
+      "GoLean.Hash.CRC32.slicingUpdate_groups"
+    ],
+    "check": "difftest/hash/crc32/slicing-update/check.go",
+    "control": "difftest/hash/crc32/slicing-update/control/main.go",
+    "review_sources": [
+      "difftest/hash/crc32/slicing-update/testdata/update_test.go",
+      "difftest/hash/crc32/slicing-update/control/testdata/update_test.go"
+    ],
+    "review": "coverage/packages/hash/crc32/slicingUpdate.md"
+  },
+  "update": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/Dispatch.lean",
+    "check": "difftest/hash/crc32/dispatch/check.go",
+    "control": "difftest/hash/crc32/dispatch/review/main.go",
+    "review_sources": [
+      "difftest/hash/crc32/dispatch/testdata/dispatch_test.go",
+      "difftest/hash/crc32/dispatch/review/testdata/dispatch_test.go"
+    ],
+    "model_symbol": "GoLean.Hash.CRC32.Dispatch.update",
+    "claim": "Dispatches to the initialized Castagnoli cache or the IEEE backend by table pointer. The IEEE arm initializes only when requested. Otherwise evaluates the generic table recurrence.",
+    "limits": "Models pointer cases, initialization and word results through the portable table recurrence. Generated tables include equal-content distinct IEEE and Castagnoli copies and a custom polynomial. Go exercises the selected hardware or portable implementations; their arithmetic equivalence is tested, with machine instructions, synchronization internals and panic payload excluded.",
+    "configurations": "Exact Go 1.27.0 overlay against reflected bit-by-bit division. 24 boundary and 51,000 sampled profiles per warm call mode across PCG seeds (17,0), (103,0), and (2027,0), and five shared cold or nil-entry boundaries. Separate fresh-process controls observe initialization and delegated calls.",
+    "theorems": [
+      "GoLean.Hash.CRC32.Dispatch.update_spec"
+    ],
+    "review": "coverage/packages/hash/crc32/update-private.md"
+  },
+  "Update": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/Dispatch.lean",
+    "check": "difftest/hash/crc32/dispatch/check.go",
+    "control": "difftest/hash/crc32/dispatch/review/main.go",
+    "review_sources": [
+      "difftest/hash/crc32/dispatch/testdata/dispatch_test.go",
+      "difftest/hash/crc32/dispatch/review/testdata/dispatch_test.go"
+    ],
+    "model_symbol": "GoLean.Hash.CRC32.Dispatch.publicUpdate",
+    "claim": "Updates the supplied checksum and permits the private dispatcher to initialize IEEE when the argument is IEEETable.",
+    "limits": "Models pointer cases, initialization and word results through the portable table recurrence. Generated tables include equal-content distinct IEEE and Castagnoli copies and a custom polynomial. Go exercises the selected hardware or portable implementations; their arithmetic equivalence is tested, with machine instructions, synchronization internals and panic payload excluded.",
+    "configurations": "Exact Go 1.27.0 overlay against reflected bit-by-bit division. 24 boundary and 51,000 sampled profiles per warm call mode across PCG seeds (17,0), (103,0), and (2027,0), and five shared cold or nil-entry boundaries. Separate fresh-process controls observe initialization and delegated calls.",
+    "theorems": [
+      "GoLean.Hash.CRC32.Dispatch.publicUpdate_spec"
+    ],
+    "review": "coverage/packages/hash/crc32/Update.md"
+  },
+  "Checksum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/Dispatch.lean",
+    "check": "difftest/hash/crc32/dispatch/check.go",
+    "control": "difftest/hash/crc32/dispatch/review/main.go",
+    "review_sources": [
+      "difftest/hash/crc32/dispatch/testdata/dispatch_test.go",
+      "difftest/hash/crc32/dispatch/review/testdata/dispatch_test.go"
+    ],
+    "model_symbol": "GoLean.Hash.CRC32.Dispatch.checksum",
+    "claim": "Starts from zero and follows Update, including lazy initialization for IEEETable.",
+    "limits": "Models pointer cases, initialization and word results through the portable table recurrence. Generated tables include equal-content distinct IEEE and Castagnoli copies and a custom polynomial. Go exercises the selected hardware or portable implementations; their arithmetic equivalence is tested, with machine instructions, synchronization internals and panic payload excluded.",
+    "configurations": "Exact Go 1.27.0 overlay against reflected bit-by-bit division. 24 boundary and 51,000 sampled profiles per warm call mode across PCG seeds (17,0), (103,0), and (2027,0), and five shared cold or nil-entry boundaries. Separate fresh-process controls observe initialization and delegated calls.",
+    "theorems": [
+      "GoLean.Hash.CRC32.Dispatch.checksum_spec"
+    ],
+    "review": "coverage/packages/hash/crc32/Checksum.md"
+  },
+  "ChecksumIEEE": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/Dispatch.lean",
+    "check": "difftest/hash/crc32/dispatch/check.go",
+    "control": "difftest/hash/crc32/dispatch/review/main.go",
+    "review_sources": [
+      "difftest/hash/crc32/dispatch/testdata/dispatch_test.go",
+      "difftest/hash/crc32/dispatch/review/testdata/dispatch_test.go"
+    ],
+    "model_symbol": "GoLean.Hash.CRC32.Dispatch.checksumIEEE",
+    "claim": "Ensures IEEE is initialized, then dispatches directly to the IEEE backend with zero initial checksum.",
+    "limits": "Models pointer cases, initialization and word results through the portable table recurrence. Generated tables include equal-content distinct IEEE and Castagnoli copies and a custom polynomial. Go exercises the selected hardware or portable implementations; their arithmetic equivalence is tested, with machine instructions, synchronization internals and panic payload excluded.",
+    "configurations": "Exact Go 1.27.0 overlay against reflected bit-by-bit division. 24 boundary and 51,000 sampled profiles per warm call mode across PCG seeds (17,0), (103,0), and (2027,0), and five shared cold or nil-entry boundaries. Separate fresh-process controls observe initialization and delegated calls.",
+    "theorems": [
+      "GoLean.Hash.CRC32.Dispatch.checksumIEEE_spec"
+    ],
+    "review": "coverage/packages/hash/crc32/ChecksumIEEE.md"
+  },
+  "digest.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/CRC32/Dispatch.lean",
+    "check": "difftest/hash/crc32/dispatch/check.go",
+    "control": "difftest/hash/crc32/dispatch/review/main.go",
+    "review_sources": [
+      "difftest/hash/crc32/dispatch/testdata/dispatch_test.go",
+      "difftest/hash/crc32/dispatch/review/testdata/dispatch_test.go"
+    ],
+    "model_symbol": "GoLean.Hash.CRC32.Dispatch.write",
+    "claim": "Updates the accumulator without requesting IEEE initialization, preserves the table pointer, and returns the input length with nil error. Before-assignment panics preserve the existing digest.",
+    "limits": "Models pointer cases, initialization and word results through the portable table recurrence. Generated tables include equal-content distinct IEEE and Castagnoli copies and a custom polynomial. Go exercises the selected hardware or portable implementations; their arithmetic equivalence is tested, with machine instructions, synchronization internals and panic payload excluded.",
+    "configurations": "Exact Go 1.27.0 overlay against reflected bit-by-bit division. 24 boundary and 51,000 sampled profiles per warm call mode across PCG seeds (17,0), (103,0), and (2027,0), and five shared cold or nil-entry boundaries. Separate fresh-process controls observe initialization and delegated calls.",
+    "theorems": [
+      "GoLean.Hash.CRC32.Dispatch.write_spec",
+      "GoLean.Hash.CRC32.Dispatch.write_nil"
+    ],
+    "review": "coverage/packages/hash/crc32/digest.Write.md"
+  }
+}

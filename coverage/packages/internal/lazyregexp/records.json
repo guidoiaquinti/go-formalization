@@ -1,0 +1,182 @@
+{
+  "New": {
+    "check": "difftest/internal/lazyregexp/lifecycle/check.go",
+    "claim": "Stores the source lazily or immediately compiles it in the test profile, propagating compilation failure.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,016 lifecycle scripts across seeds 17, 103 and 2027, forcing both inTest values.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential calls and the delegated regexp.Compile validity outcome. Compiler internals, detected executable name, panic text and concurrent calls are outside the claim.",
+    "model": "lean/GoLean/Internal/LazyRegexp/Lifecycle.lean",
+    "model_symbol": "GoLean.Internal.LazyRegexp.newRegexp",
+    "review_sources": [
+      "difftest/internal/lazyregexp/lifecycle/testdata/lifecycle_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.LazyRegexp.newRegexp_lazy"
+    ]
+  },
+  "Regexp.FindAllString": {
+    "check": "difftest/internal/lazyregexp/operations/check.go",
+    "claim": "Returns successive matched strings up to the requested limit, preserving the absence of matches.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,160 profiles across seeds 17, 103 and 2027, rotating first use across operations in eager and lazy modes.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential calls with valid patterns and supplied Go syntax compiler instructions and metadata. Compiler internals, full Unicode replacement-name classification, result aliasing and concurrency are outside the claim.",
+    "model": "lean/GoLean/Regexp/FindAll.lean",
+    "model_symbol": "GoLean.Regexp.FindAll.findAll",
+    "review_sources": [
+      "difftest/internal/lazyregexp/operations/testdata/operations_test.go"
+    ],
+    "theorems": [
+      "GoLean.Regexp.FindAll.findAll_zero"
+    ]
+  },
+  "Regexp.FindString": {
+    "check": "difftest/internal/lazyregexp/operations/check.go",
+    "claim": "Returns the first matched string, or empty when no match is found.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,160 profiles across seeds 17, 103 and 2027, rotating first use across operations in eager and lazy modes.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential calls with valid patterns and supplied Go syntax compiler instructions and metadata. Compiler internals, full Unicode replacement-name classification, result aliasing and concurrency are outside the claim.",
+    "model": "lean/GoLean/Regexp/Find.lean",
+    "model_symbol": "GoLean.Regexp.Find.findString",
+    "review_sources": [
+      "difftest/internal/lazyregexp/operations/testdata/operations_test.go"
+    ],
+    "theorems": [
+      "GoLean.Regexp.Find.findString_short"
+    ]
+  },
+  "Regexp.FindStringSubmatch": {
+    "check": "difftest/internal/lazyregexp/operations/check.go",
+    "claim": "Returns matched strings and empty strings for unmatched groups.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,160 profiles across seeds 17, 103 and 2027, rotating first use across operations in eager and lazy modes.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential calls with valid patterns and supplied Go syntax compiler instructions and metadata. Compiler internals, full Unicode replacement-name classification, result aliasing and concurrency are outside the claim.",
+    "model": "lean/GoLean/Regexp/Find.lean",
+    "model_symbol": "GoLean.Regexp.Find.findStringSubmatch",
+    "review_sources": [
+      "difftest/internal/lazyregexp/operations/testdata/operations_test.go"
+    ],
+    "theorems": [
+      "GoLean.Regexp.Find.findStringSubmatch_short"
+    ]
+  },
+  "Regexp.FindStringSubmatchIndex": {
+    "check": "difftest/internal/lazyregexp/operations/check.go",
+    "claim": "Returns the byte index pairs for the full match and captures, including unmatched groups.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,160 profiles across seeds 17, 103 and 2027, rotating first use across operations in eager and lazy modes.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential calls with valid patterns and supplied Go syntax compiler instructions and metadata. Compiler internals, full Unicode replacement-name classification, result aliasing and concurrency are outside the claim.",
+    "model": "lean/GoLean/Regexp/Find.lean",
+    "model_symbol": "GoLean.Regexp.Find.findSubmatchIndex",
+    "review_sources": [
+      "difftest/internal/lazyregexp/operations/testdata/operations_test.go"
+    ],
+    "theorems": [
+      "GoLean.Regexp.Find.findSubmatchIndex_short"
+    ]
+  },
+  "Regexp.FindSubmatch": {
+    "check": "difftest/internal/lazyregexp/operations/check.go",
+    "claim": "Returns full-match and capture bytes, preserving nil unmatched groups.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,160 profiles across seeds 17, 103 and 2027, rotating first use across operations in eager and lazy modes.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential calls with valid patterns and supplied Go syntax compiler instructions and metadata. Compiler internals, full Unicode replacement-name classification, result aliasing and concurrency are outside the claim.",
+    "model": "lean/GoLean/Regexp/Find.lean",
+    "model_symbol": "GoLean.Regexp.Find.findSubmatch",
+    "review_sources": [
+      "difftest/internal/lazyregexp/operations/testdata/operations_test.go"
+    ],
+    "theorems": [
+      "GoLean.Regexp.Find.findSubmatch_short"
+    ]
+  },
+  "Regexp.MatchString": {
+    "check": "difftest/internal/lazyregexp/operations/check.go",
+    "claim": "Reports whether the compiled regexp matches anywhere in the input.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,160 profiles across seeds 17, 103 and 2027, rotating first use across operations in eager and lazy modes.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential calls with valid patterns and supplied Go syntax compiler instructions and metadata. Compiler internals, full Unicode replacement-name classification, result aliasing and concurrency are outside the claim.",
+    "model": "lean/GoLean/Regexp/Match.lean",
+    "model_symbol": "GoLean.Regexp.Match.methodMatch",
+    "review_sources": [
+      "difftest/internal/lazyregexp/operations/testdata/operations_test.go"
+    ],
+    "theorems": [
+      "GoLean.Regexp.Match.methodMatch_short"
+    ]
+  },
+  "Regexp.ReplaceAll": {
+    "check": "difftest/internal/lazyregexp/operations/check.go",
+    "claim": "Replaces successive matches using the byte template and expands capture references.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,160 profiles across seeds 17, 103 and 2027, rotating first use across operations in eager and lazy modes.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential calls with valid patterns and supplied Go syntax compiler instructions and metadata. Compiler internals, full Unicode replacement-name classification, result aliasing and concurrency are outside the claim.",
+    "model": "lean/GoLean/Regexp/ReplaceSplit.lean",
+    "model_symbol": "GoLean.Regexp.ReplaceSplit.replaceTemplate",
+    "review_sources": [
+      "difftest/internal/lazyregexp/operations/testdata/operations_test.go"
+    ],
+    "theorems": [
+      "GoLean.Regexp.ReplaceSplit.replaceTemplate_short"
+    ]
+  },
+  "Regexp.ReplaceAllString": {
+    "check": "difftest/internal/lazyregexp/operations/check.go",
+    "claim": "Replaces successive matches using the string template and expands capture references.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,160 profiles across seeds 17, 103 and 2027, rotating first use across operations in eager and lazy modes.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential calls with valid patterns and supplied Go syntax compiler instructions and metadata. Compiler internals, full Unicode replacement-name classification, result aliasing and concurrency are outside the claim.",
+    "model": "lean/GoLean/Regexp/ReplaceSplit.lean",
+    "model_symbol": "GoLean.Regexp.ReplaceSplit.replaceTemplate",
+    "review_sources": [
+      "difftest/internal/lazyregexp/operations/testdata/operations_test.go"
+    ],
+    "theorems": [
+      "GoLean.Regexp.ReplaceSplit.replaceTemplate_short"
+    ]
+  },
+  "Regexp.SubexpNames": {
+    "check": "difftest/internal/lazyregexp/operations/check.go",
+    "claim": "Returns the delegated compiler-provided capture names in order.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,160 profiles across seeds 17, 103 and 2027, rotating first use across operations in eager and lazy modes.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential calls with valid patterns and supplied Go syntax compiler instructions and metadata. Compiler internals, full Unicode replacement-name classification, result aliasing and concurrency are outside the claim.",
+    "model": "lean/GoLean/Internal/LazyRegexp/Names.lean",
+    "model_symbol": "GoLean.Internal.LazyRegexp.subexpNames",
+    "review_sources": [
+      "difftest/internal/lazyregexp/operations/testdata/operations_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.LazyRegexp.subexpNames_preserves"
+    ]
+  },
+  "Regexp.build": {
+    "check": "difftest/internal/lazyregexp/lifecycle/check.go",
+    "claim": "Delegates compilation and clears the pending source only after success, retaining it on panic.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,016 lifecycle scripts across seeds 17, 103 and 2027, forcing both inTest values.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential calls and the delegated regexp.Compile validity outcome. Compiler internals, detected executable name, panic text and concurrent calls are outside the claim.",
+    "model": "lean/GoLean/Internal/LazyRegexp/Lifecycle.lean",
+    "model_symbol": "GoLean.Internal.LazyRegexp.build",
+    "review_sources": [
+      "difftest/internal/lazyregexp/lifecycle/testdata/lifecycle_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.LazyRegexp.build_invalid"
+    ]
+  },
+  "Regexp.re": {
+    "check": "difftest/internal/lazyregexp/lifecycle/check.go",
+    "claim": "Runs the build through the once guard and returns the cached regexp, including no retry after a panic.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,016 lifecycle scripts across seeds 17, 103 and 2027, forcing both inTest values.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential calls and the delegated regexp.Compile validity outcome. Compiler internals, detected executable name, panic text and concurrent calls are outside the claim.",
+    "model": "lean/GoLean/Internal/LazyRegexp/Lifecycle.lean",
+    "model_symbol": "GoLean.Internal.LazyRegexp.re",
+    "review_sources": [
+      "difftest/internal/lazyregexp/lifecycle/testdata/lifecycle_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.LazyRegexp.re_once"
+    ]
+  }
+}

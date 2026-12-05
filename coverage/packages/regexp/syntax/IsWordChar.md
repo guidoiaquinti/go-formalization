@@ -2,7 +2,7 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `bd88d783a8d29bc43f15b030d016789d2cb370a48742cb4ee6a389db6c031776`
+Evidence SHA-256: `1de95572434525d7556da2b04b96bed25648aa744b6fc0765c1267070c9580ad`
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `436c93a9032b586a4b2bf2fde051eaefa89309a1be2aa4755d363cc009af589d`.
 
@@ -75,3 +75,21 @@ The review scope matched the preceding evidence, and the full comparison and con
 The entry recognizes only ASCII letters, digits and underscore. The independent controls reject omitting underscore and allowing the Unicode Kelvin sign. The pinned Go and Lean replay passed 101,765 fixtures, including 60,000 samples at seeds 17, 2718 and 65537. [Model](../../../lean/GoLean/Regexp/Syntax/EmptyWidth.lean) · [Comparison](../../../difftest/regexp/syntax/empty-width/check.go)
 
 The independent command `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/regexp/syntax/empty-width/review` matched seven native and Lean fixtures and rejected nine altered outcomes across the group. The cases include negative nonsentinels, newline and word contexts, high Arg bits, synthetic instruction fields, and nil receivers. [Reviewer control](../../../difftest/regexp/syntax/empty-width/review/main.go)
+
+## Independent review refresh
+
+The Go 1.27.0 differential and existing control passed on the
+integrated target. The registered theorems specify underscore and a
+single non-ASCII rune. They leave the claimed ASCII ranges
+unconstrained. I raised the lowercase lower bound from 97 to 98 in
+an isolated copy. Lean 4.35.0 accepted both registered proofs and a
+new equality rejecting lowercase `a`. The differential independently
+expects `a` to be a word character and includes it in the boundary
+fixtures. A theorem stating exact ASCII membership for arbitrary
+signed runes is still needed. [Lean model](../../../lean/GoLean/Regexp/Syntax/EmptyWidth.lean) · [Comparison](../../../difftest/regexp/syntax/empty-width/check.go)
+
+## Independent re-review on 2026-12-03
+
+The new specification proves equivalence for every signed integer to membership in an independently constructed finite alphabet. It includes exactly 26 uppercase letters, 26 lowercase letters, ten digits and underscore. The kernel rejected the earlier mutation that raised the lowercase lower bound from 97 to 98 and excluded `a`. The author replay passed the shared 101,765 profiles. I independently replayed all seven control rows, with nine altered outcomes rejected across the shared group. [Lean model](../../../../lean/GoLean/Regexp/Syntax/EmptyWidth.lean) · [Reviewer control](../../../../difftest/regexp/syntax/empty-width/review/main.go)
+
+Reviewer replay used Go 1.27.0 and Lean 4.35.0 on darwin/arm64.

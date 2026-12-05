@@ -1,0 +1,453 @@
+{
+  "List.Len": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Operations.lean",
+    "check": "difftest/container/list/list-operations/check.go",
+    "review_sources": [
+      "difftest/container/list/list-operations/testdata/operations_test.go",
+      "difftest/container/list/list-operations/review/testdata/operations_test.go"
+    ],
+    "model_symbol": "GoLean.Container.LinkedList.listLen",
+    "claim": "Returns the stored receiver length exactly; a nil receiver panics.",
+    "limits": "Models field projection and panic without the panic payload. Signed Go int values project to Lean Int after conversion. No claim about how the stored value was maintained.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,007 profiles: nil receiver, six signed integer boundaries, and 17,000 stored int values per PCG seed (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Container.LinkedList.listLen_stored",
+      "GoLean.Container.LinkedList.listLen_nil"
+    ],
+    "review": "coverage/packages/container/list/List.Len.md",
+    "control": "difftest/container/list/list-operations/review/main.go"
+  },
+  "Element.Next": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Operations.lean",
+    "check": "difftest/container/list/list-operations/check.go",
+    "review_sources": [
+      "difftest/container/list/list-operations/testdata/operations_test.go",
+      "difftest/container/list/list-operations/review/testdata/operations_test.go"
+    ],
+    "model_symbol": "GoLean.Container.LinkedList.elementNext",
+    "claim": "A nil receiver panics. An element without an owner or pointing forward to its owner sentinel returns nil. Otherwise it returns the stored forward pointer.",
+    "limits": "Models local pointer equality and owner-sentinel identities. Excludes panic payloads, concurrency, mutation, and addresses beyond identity.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 13 exhaustive local profiles: nil receiver, three owner tokens, and four forward pointer tokens including nil, either sentinel, and self.",
+    "theorems": [
+      "GoLean.Container.LinkedList.elementNext_noOwner",
+      "GoLean.Container.LinkedList.elementNext_end",
+      "GoLean.Container.LinkedList.elementNext_link",
+      "GoLean.Container.LinkedList.elementNext_nil"
+    ],
+    "review": "coverage/packages/container/list/Element.Next.md",
+    "control": "difftest/container/list/list-operations/review/main.go"
+  },
+  "List.PushBack": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Operations.lean",
+    "check": "difftest/container/list/list-operations/check.go",
+    "review_sources": [
+      "difftest/container/list/list-operations/testdata/operations_test.go",
+      "difftest/container/list/list-operations/review/testdata/operations_test.go"
+    ],
+    "model_symbol": "GoLean.Container.LinkedList.pushBack",
+    "claim": "For a valid initialized or zero-value receiver, appends the supplied payload to the end and returns the new element bearing that payload; a nil receiver panics.",
+    "limits": "Projects receiver state to ordered payloads and the returned value. The native oracle also checks fresh element identity, linked-list invariants, ownership, length, and preservation of existing nodes. Address allocation, invalid list headers, panic payloads, and concurrency are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,005 profiles: nil receiver, four zero-value, initialized-empty, singleton or ordered boundaries, and 17,000 lists of lengths 0 to 16 with full-width native int payloads per PCG seed (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Container.LinkedList.pushBack_appends",
+      "GoLean.Container.LinkedList.pushBack_zero",
+      "GoLean.Container.LinkedList.pushBack_nil"
+    ],
+    "review": "coverage/packages/container/list/List.PushBack.md",
+    "control": "difftest/container/list/list-operations/review/main.go"
+  },
+  "List.Front": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Ends.lean",
+    "model_symbol": "GoLean.Container.LinkedList.listFront",
+    "claim": "A nil receiver panics. A receiver with zero stored length returns nil. For any nonzero stored length, it returns the sentinel\u2019s stored forward pointer, including nil.",
+    "limits": "Models local signed length and pointer identities. The fixtures include synthetic headers. Panic payload, other header fields, concurrent mutation, and whole-list invariants are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 81 cases per method, including a nil receiver and the full cross product of five lengths (MinInt, -1, 0, 1, MaxInt) and four identities each for the forward and backward pointers.",
+    "theorems": [
+      "GoLean.Container.LinkedList.listFront_spec"
+    ],
+    "check": "difftest/container/list/list-ends/check.go",
+    "review_sources": [
+      "difftest/container/list/list-ends/testdata/ends_test.go",
+      "difftest/container/list/list-ends/review/testdata/ends_test.go"
+    ],
+    "control": "difftest/container/list/list-ends/review/main.go",
+    "review": "coverage/packages/container/list/List.Front.md"
+  },
+  "List.Back": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Ends.lean",
+    "model_symbol": "GoLean.Container.LinkedList.listBack",
+    "claim": "A nil receiver panics. A receiver with zero stored length returns nil. For any nonzero stored length, it returns the sentinel\u2019s stored backward pointer, including nil.",
+    "limits": "Models local signed length and pointer identities. The fixtures include synthetic headers. Panic payload, other header fields, concurrent mutation, and whole-list invariants are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 81 cases per method, including a nil receiver and the full cross product of five lengths (MinInt, -1, 0, 1, MaxInt) and four identities each for the forward and backward pointers.",
+    "theorems": [
+      "GoLean.Container.LinkedList.listBack_spec"
+    ],
+    "check": "difftest/container/list/list-ends/check.go",
+    "review_sources": [
+      "difftest/container/list/list-ends/testdata/ends_test.go",
+      "difftest/container/list/list-ends/review/testdata/ends_test.go"
+    ],
+    "control": "difftest/container/list/list-ends/review/main.go",
+    "review": "coverage/packages/container/list/List.Back.md"
+  },
+  "List.Init": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Initialization.lean",
+    "model_symbol": "GoLean.Container.LinkedList.listInit",
+    "claim": "A nil receiver panics. Init resets the receiver length to zero and sets both sentinel links to itself, preserving the sentinel owner and payload, existing nodes, and the returned receiver identity.",
+    "limits": "Models the receiver header with abstract pointer and payload tokens. Go directly checks the returned pointer and previously linked node state as separate invariants. Excludes panic payloads, concurrency, and allocation addresses.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 321 profiles, one nil receiver plus all combinations of five signed lengths (MinInt, -1, 0, 1, MaxInt), four pointer identities per link, two sentinel owners, and two payloads, including synthetic headers.",
+    "theorems": [
+      "GoLean.Container.LinkedList.listInit_nil",
+      "GoLean.Container.LinkedList.listInit_reset"
+    ],
+    "check": "difftest/container/list/list-initialization/check.go",
+    "review_sources": [
+      "difftest/container/list/list-initialization/testdata/initialization_test.go",
+      "difftest/container/list/list-initialization/review/testdata/initialization_test.go"
+    ],
+    "review": "coverage/packages/container/list/List.Init.md",
+    "control": "difftest/container/list/list-initialization/review/main.go"
+  },
+  "List.lazyInit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Initialization.lean",
+    "model_symbol": "GoLean.Container.LinkedList.listLazyInit",
+    "claim": "A nil receiver panics. A nil forward link causes the length and both sentinel links to reset through Init, preserving other fields. A nonnil forward link leaves the receiver header unchanged, regardless of length or backward link.",
+    "limits": "Models local header state with pointer and payload tokens. Go checks the sentinel owner and payload and the untouched existing nodes. Excludes panic payloads and concurrency.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 321 profiles, one nil receiver plus all combinations of five signed lengths (MinInt, -1, 0, 1, MaxInt), four pointer identities per link, two sentinel owners, and two payloads, including synthetic headers.",
+    "theorems": [
+      "GoLean.Container.LinkedList.listLazyInit_nil",
+      "GoLean.Container.LinkedList.listLazyInit_emptyLink",
+      "GoLean.Container.LinkedList.listLazyInit_linked"
+    ],
+    "check": "difftest/container/list/list-initialization/check.go",
+    "review_sources": [
+      "difftest/container/list/list-initialization/testdata/initialization_test.go",
+      "difftest/container/list/list-initialization/review/testdata/initialization_test.go"
+    ],
+    "review": "coverage/packages/container/list/List.lazyInit.md",
+    "control": "difftest/container/list/list-initialization/review/main.go"
+  },
+  "Element.Prev": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Initialization.lean",
+    "model_symbol": "GoLean.Container.LinkedList.elementPrev",
+    "claim": "A nil receiver panics. An element without an owner or pointing backward to its owner sentinel returns nil. Otherwise it returns the stored backward pointer.",
+    "limits": "Reuses the neighbor selection of Element.Next with backward-link input. Models local pointer equality and owner-sentinel identities. Excludes panic payloads, concurrency and concrete addresses.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 13 exhaustive local profiles: nil receiver, three owner tokens, and four backward pointer tokens including nil, either sentinel, and self.",
+    "theorems": [
+      "GoLean.Container.LinkedList.elementPrev_nil",
+      "GoLean.Container.LinkedList.elementPrev_noOwner",
+      "GoLean.Container.LinkedList.elementPrev_atFront",
+      "GoLean.Container.LinkedList.elementPrev_link"
+    ],
+    "check": "difftest/container/list/list-initialization/check.go",
+    "review_sources": [
+      "difftest/container/list/list-initialization/testdata/initialization_test.go",
+      "difftest/container/list/list-initialization/review/testdata/initialization_test.go"
+    ],
+    "review": "coverage/packages/container/list/Element.Prev.md",
+    "control": "difftest/container/list/list-initialization/review/main.go"
+  },
+  "New": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Initialization.lean",
+    "model_symbol": "GoLean.Container.LinkedList.listNew",
+    "claim": "Returns an initialized empty list with length zero, self-linked sentinel, nil sentinel owner and nil payload.",
+    "limits": "Models initialization after allocation with the supplied fresh sentinel identity. The native fixture also checks that successive calls allocate distinct nonnil lists. Allocation internals and concrete addresses are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. One deterministic profile for a zero-valued allocation; the native fixture constructs two lists and checks both.",
+    "theorems": [
+      "GoLean.Container.LinkedList.listNew_empty"
+    ],
+    "check": "difftest/container/list/list-initialization/check.go",
+    "review_sources": [
+      "difftest/container/list/list-initialization/testdata/initialization_test.go",
+      "difftest/container/list/list-initialization/review/testdata/initialization_test.go"
+    ],
+    "review": "coverage/packages/container/list/New.md",
+    "control": "difftest/container/list/list-initialization/review/main.go"
+  },
+  "List.insert": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Insertion.lean",
+    "model_symbol": "GoLean.Container.LinkedList.insertNode",
+    "claim": "Splices the supplied element immediately after the anchor, preserving its payload, writes both reciprocal links, sets ownership, increments length and returns the same element.",
+    "limits": "Models pointer identities as tokens and allocation as a supplied fresh identity. Tests validate all observed nodes by identity, payload, links and ownership. The splice assumes a valid initialized ring with representable length and a detached fresh element; the wrappers additionally cover public zero-value initialization and nil paths listed in their claims. Malformed graphs, length overflow, allocation failures, other nil-receiver behaviors and panic payloads are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,010 profiles per declaration: ten boundaries and 17,000 samples each for PCG seeds (17,0), (103,0), and (2027,0), with node counts 0\u20138 and native-width signed payloads.",
+    "theorems": [
+      "GoLean.Container.LinkedList.insertNode_splice"
+    ],
+    "check": "difftest/container/list/list-insertion/check.go",
+    "review_sources": [
+      "difftest/container/list/list-insertion/testdata/insertion_test.go",
+      "difftest/container/list/list-insertion/review/testdata/insertion_test.go"
+    ],
+    "review": "coverage/packages/container/list/List.insert.md",
+    "control": "difftest/container/list/list-insertion/review/main.go"
+  },
+  "List.insertValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Insertion.lean",
+    "model_symbol": "GoLean.Container.LinkedList.insertValue",
+    "claim": "Creates a fresh element with the supplied payload, splices it after the anchor with reciprocal links and ownership, increments length and returns that element.",
+    "limits": "Models pointer identities as tokens and allocation as a supplied fresh identity. Tests validate all observed nodes by identity, payload, links and ownership. The splice assumes a valid initialized ring with representable length and a detached fresh element; the wrappers additionally cover public zero-value initialization and nil paths listed in their claims. Malformed graphs, length overflow, allocation failures, other nil-receiver behaviors and panic payloads are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,010 profiles per declaration: ten boundaries and 17,000 samples each for PCG seeds (17,0), (103,0), and (2027,0), with node counts 0\u20138 and native-width signed payloads.",
+    "theorems": [
+      "GoLean.Container.LinkedList.insertValue_splice"
+    ],
+    "check": "difftest/container/list/list-insertion/check.go",
+    "review_sources": [
+      "difftest/container/list/list-insertion/testdata/insertion_test.go",
+      "difftest/container/list/list-insertion/review/testdata/insertion_test.go"
+    ],
+    "review": "coverage/packages/container/list/List.insertValue.md",
+    "control": "difftest/container/list/list-insertion/review/main.go"
+  },
+  "List.PushFront": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Insertion.lean",
+    "model_symbol": "GoLean.Container.LinkedList.pushFront",
+    "claim": "A nil receiver panics. Otherwise lazily initializes a zero-valued receiver and inserts a fresh element before all existing elements, preserving their order. Returns the new element with the supplied payload.",
+    "limits": "Models pointer identities as tokens and allocation as a supplied fresh identity. Tests validate all observed nodes by identity, payload, links and ownership. The splice assumes a valid initialized ring with representable length and a detached fresh element; the wrappers additionally cover public zero-value initialization and nil paths listed in their claims. Malformed graphs, length overflow, allocation failures, other nil-receiver behaviors and panic payloads are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,010 profiles per declaration: ten boundaries and 17,000 samples each for PCG seeds (17,0), (103,0), and (2027,0), with node counts 0\u20138 and native-width signed payloads.",
+    "theorems": [
+      "GoLean.Container.LinkedList.pushFront_nil",
+      "GoLean.Container.LinkedList.pushFront_zero",
+      "GoLean.Container.LinkedList.pushFront_linked"
+    ],
+    "check": "difftest/container/list/list-insertion/check.go",
+    "review_sources": [
+      "difftest/container/list/list-insertion/testdata/insertion_test.go",
+      "difftest/container/list/list-insertion/review/testdata/insertion_test.go"
+    ],
+    "review": "coverage/packages/container/list/List.PushFront.md",
+    "control": "difftest/container/list/list-insertion/review/main.go"
+  },
+  "List.InsertBefore": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Insertion.lean",
+    "model_symbol": "GoLean.Container.LinkedList.insertBefore",
+    "claim": "A nil mark panics. A foreign or detached mark returns nil and leaves the list unchanged. An owned mark inserts a fresh element immediately before it and returns the new element with the supplied payload.",
+    "limits": "Models pointer identities as tokens and allocation as a supplied fresh identity. Tests validate all observed nodes by identity, payload, links and ownership. The splice assumes a valid initialized ring with representable length and a detached fresh element; the wrappers additionally cover public zero-value initialization and nil paths listed in their claims. Malformed graphs, length overflow, allocation failures, other nil-receiver behaviors and panic payloads are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,010 profiles per declaration: ten boundaries and 17,000 samples each for PCG seeds (17,0), (103,0), and (2027,0), with node counts 0\u20138 and native-width signed payloads.",
+    "theorems": [
+      "GoLean.Container.LinkedList.insertBefore_nilMark",
+      "GoLean.Container.LinkedList.insertBefore_foreign",
+      "GoLean.Container.LinkedList.insertBefore_owned"
+    ],
+    "check": "difftest/container/list/list-insertion/check.go",
+    "review_sources": [
+      "difftest/container/list/list-insertion/testdata/insertion_test.go",
+      "difftest/container/list/list-insertion/review/testdata/insertion_test.go"
+    ],
+    "review": "coverage/packages/container/list/List.InsertBefore.md",
+    "control": "difftest/container/list/list-insertion/review/main.go"
+  },
+  "List.InsertAfter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Insertion.lean",
+    "model_symbol": "GoLean.Container.LinkedList.insertAfter",
+    "claim": "A nil mark panics. A foreign or detached mark returns nil and leaves the list unchanged. An owned mark inserts a fresh element immediately after it and returns the new element with the supplied payload.",
+    "limits": "Models pointer identities as tokens and allocation as a supplied fresh identity. Tests validate all observed nodes by identity, payload, links and ownership. The splice assumes a valid initialized ring with representable length and a detached fresh element; the wrappers additionally cover public zero-value initialization and nil paths listed in their claims. Malformed graphs, length overflow, allocation failures, other nil-receiver behaviors and panic payloads are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,010 profiles per declaration: ten boundaries and 17,000 samples each for PCG seeds (17,0), (103,0), and (2027,0), with node counts 0\u20138 and native-width signed payloads.",
+    "theorems": [
+      "GoLean.Container.LinkedList.insertAfter_nilMark",
+      "GoLean.Container.LinkedList.insertAfter_foreign",
+      "GoLean.Container.LinkedList.insertAfter_owned"
+    ],
+    "check": "difftest/container/list/list-insertion/check.go",
+    "review_sources": [
+      "difftest/container/list/list-insertion/testdata/insertion_test.go",
+      "difftest/container/list/list-insertion/review/testdata/insertion_test.go"
+    ],
+    "review": "coverage/packages/container/list/List.InsertAfter.md",
+    "control": "difftest/container/list/list-insertion/review/main.go"
+  },
+  "List.move": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Movement.lean",
+    "model_symbol": "GoLean.Container.LinkedList.moveNode",
+    "claim": "If the element and anchor are the same, leaves the list unchanged. Otherwise detaches the existing element and reinserts it immediately after the anchor, keeping owner, payload and receiver length.",
+    "limits": "Models pointer identities and ordered field writes on a nonnil receiver with a valid initialized ring. Private methods use linked member elements and a valid member or sentinel anchor where applicable. The public checks include nil elements and marks and foreign or detached operands. Payloads are native signed ints. Malformed headers, nil receivers, concurrent access, allocation addresses and panic payloads are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,010 profiles per declaration: ten boundaries and 17,000 trials each for PCG seed pairs (17, mode), (103, mode), and (2027, mode). Mode is 0 for move, 1 for MoveToFront, 2 for MoveToBack, 3 for MoveBefore, 4 for MoveAfter, 5 for remove, and 6 for Remove. Fixtures vary list lengths up to eight, native-width payloads, and pointer identity or ownership. The independent order-sequence oracle checks the full observed node stores.",
+    "theorems": [
+      "GoLean.Container.LinkedList.moveNode_same",
+      "GoLean.Container.LinkedList.moveNode_length",
+      "GoLean.Container.LinkedList.moveNode_anchorLinks",
+      "GoLean.Container.LinkedList.moveNode_preservesPayload",
+      "GoLean.Container.LinkedList.moveNode_fields"
+    ],
+    "check": "difftest/container/list/list-movement/check.go",
+    "review_sources": [
+      "difftest/container/list/list-movement/testdata/movement_test.go",
+      "difftest/container/list/list-movement/review/testdata/movement_test.go"
+    ],
+    "review": "coverage/packages/container/list/List.move.md",
+    "control": "difftest/container/list/list-movement/review/main.go"
+  },
+  "List.MoveToFront": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Movement.lean",
+    "model_symbol": "GoLean.Container.LinkedList.moveToFront",
+    "claim": "Panics for a nil element. A foreign, detached or already-first element leaves the list unchanged. Otherwise moves the element immediately after the root sentinel, preserving its payload and identity.",
+    "limits": "Models pointer identities and ordered field writes on a nonnil receiver with a valid initialized ring. Private methods use linked member elements and a valid member or sentinel anchor where applicable. The public checks include nil elements and marks and foreign or detached operands. Payloads are native signed ints. Malformed headers, nil receivers, concurrent access, allocation addresses and panic payloads are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,010 profiles per declaration: ten boundaries and 17,000 trials each for PCG seed pairs (17, mode), (103, mode), and (2027, mode). Mode is 0 for move, 1 for MoveToFront, 2 for MoveToBack, 3 for MoveBefore, 4 for MoveAfter, 5 for remove, and 6 for Remove. Fixtures vary list lengths up to eight, native-width payloads, and pointer identity or ownership. The independent order-sequence oracle checks the full observed node stores.",
+    "theorems": [
+      "GoLean.Container.LinkedList.moveToFront_owned",
+      "GoLean.Container.LinkedList.moveToFront_result"
+    ],
+    "check": "difftest/container/list/list-movement/check.go",
+    "review_sources": [
+      "difftest/container/list/list-movement/testdata/movement_test.go",
+      "difftest/container/list/list-movement/review/testdata/movement_test.go"
+    ],
+    "review": "coverage/packages/container/list/List.MoveToFront.md",
+    "control": "difftest/container/list/list-movement/review/main.go"
+  },
+  "List.MoveToBack": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Movement.lean",
+    "model_symbol": "GoLean.Container.LinkedList.moveToBack",
+    "claim": "Panics for a nil element. A foreign, detached or already-last element leaves the list unchanged. Otherwise moves the element immediately after the current tail, preserving its payload and identity.",
+    "limits": "Models pointer identities and ordered field writes on a nonnil receiver with a valid initialized ring. Private methods use linked member elements and a valid member or sentinel anchor where applicable. The public checks include nil elements and marks and foreign or detached operands. Payloads are native signed ints. Malformed headers, nil receivers, concurrent access, allocation addresses and panic payloads are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,010 profiles per declaration: ten boundaries and 17,000 trials each for PCG seed pairs (17, mode), (103, mode), and (2027, mode). Mode is 0 for move, 1 for MoveToFront, 2 for MoveToBack, 3 for MoveBefore, 4 for MoveAfter, 5 for remove, and 6 for Remove. Fixtures vary list lengths up to eight, native-width payloads, and pointer identity or ownership. The independent order-sequence oracle checks the full observed node stores.",
+    "theorems": [
+      "GoLean.Container.LinkedList.moveToBack_owned",
+      "GoLean.Container.LinkedList.moveToBack_result"
+    ],
+    "check": "difftest/container/list/list-movement/check.go",
+    "review_sources": [
+      "difftest/container/list/list-movement/testdata/movement_test.go",
+      "difftest/container/list/list-movement/review/testdata/movement_test.go"
+    ],
+    "review": "coverage/packages/container/list/List.MoveToBack.md",
+    "control": "difftest/container/list/list-movement/review/main.go"
+  },
+  "List.MoveBefore": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Movement.lean",
+    "model_symbol": "GoLean.Container.LinkedList.moveBefore",
+    "claim": "Leaves the list unchanged for a foreign or detached element, foreign or detached mark, or equal element and mark. Panics when a nil operand is inspected. Otherwise moves the existing element before the mark.",
+    "limits": "Models pointer identities and ordered field writes on a nonnil receiver with a valid initialized ring. Private methods use linked member elements and a valid member or sentinel anchor where applicable. The public checks include nil elements and marks and foreign or detached operands. Payloads are native signed ints. Malformed headers, nil receivers, concurrent access, allocation addresses and panic payloads are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,010 profiles per declaration: ten boundaries and 17,000 trials each for PCG seed pairs (17, mode), (103, mode), and (2027, mode). Mode is 0 for move, 1 for MoveToFront, 2 for MoveToBack, 3 for MoveBefore, 4 for MoveAfter, 5 for remove, and 6 for Remove. Fixtures vary list lengths up to eight, native-width payloads, and pointer identity or ownership. The independent order-sequence oracle checks the full observed node stores.",
+    "theorems": [
+      "GoLean.Container.LinkedList.moveBefore_owned",
+      "GoLean.Container.LinkedList.moveBefore_foreign",
+      "GoLean.Container.LinkedList.moveBefore_result"
+    ],
+    "check": "difftest/container/list/list-movement/check.go",
+    "review_sources": [
+      "difftest/container/list/list-movement/testdata/movement_test.go",
+      "difftest/container/list/list-movement/review/testdata/movement_test.go"
+    ],
+    "review": "coverage/packages/container/list/List.MoveBefore.md",
+    "control": "difftest/container/list/list-movement/review/main.go"
+  },
+  "List.MoveAfter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Movement.lean",
+    "model_symbol": "GoLean.Container.LinkedList.moveAfter",
+    "claim": "Leaves the list unchanged for a foreign or detached element, foreign or detached mark, or equal element and mark. Panics when a nil operand is inspected. Otherwise moves the existing element after the mark.",
+    "limits": "Models pointer identities and ordered field writes on a nonnil receiver with a valid initialized ring. Private methods use linked member elements and a valid member or sentinel anchor where applicable. The public checks include nil elements and marks and foreign or detached operands. Payloads are native signed ints. Malformed headers, nil receivers, concurrent access, allocation addresses and panic payloads are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,010 profiles per declaration: ten boundaries and 17,000 trials each for PCG seed pairs (17, mode), (103, mode), and (2027, mode). Mode is 0 for move, 1 for MoveToFront, 2 for MoveToBack, 3 for MoveBefore, 4 for MoveAfter, 5 for remove, and 6 for Remove. Fixtures vary list lengths up to eight, native-width payloads, and pointer identity or ownership. The independent order-sequence oracle checks the full observed node stores.",
+    "theorems": [
+      "GoLean.Container.LinkedList.moveAfter_owned",
+      "GoLean.Container.LinkedList.moveAfter_foreign",
+      "GoLean.Container.LinkedList.moveAfter_result"
+    ],
+    "check": "difftest/container/list/list-movement/check.go",
+    "review_sources": [
+      "difftest/container/list/list-movement/testdata/movement_test.go",
+      "difftest/container/list/list-movement/review/testdata/movement_test.go"
+    ],
+    "review": "coverage/packages/container/list/List.MoveAfter.md",
+    "control": "difftest/container/list/list-movement/review/main.go"
+  },
+  "List.remove": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Movement.lean",
+    "model_symbol": "GoLean.Container.LinkedList.removeNode",
+    "claim": "Rejoins the neighbors, decrements length, and clears both links and owner of the removed element while retaining its payload.",
+    "limits": "Models pointer identities and ordered field writes on a nonnil receiver with a valid initialized ring. Private methods use linked member elements and a valid member or sentinel anchor where applicable. The public checks include nil elements and marks and foreign or detached operands. Payloads are native signed ints. Malformed headers, nil receivers, concurrent access, allocation addresses and panic payloads are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,010 profiles per declaration: ten boundaries and 17,000 trials each for PCG seed pairs (17, mode), (103, mode), and (2027, mode). Mode is 0 for move, 1 for MoveToFront, 2 for MoveToBack, 3 for MoveBefore, 4 for MoveAfter, 5 for remove, and 6 for Remove. Fixtures vary list lengths up to eight, native-width payloads, and pointer identity or ownership. The independent order-sequence oracle checks the full observed node stores.",
+    "theorems": [
+      "GoLean.Container.LinkedList.removeNode_detaches",
+      "GoLean.Container.LinkedList.removeNode_fields"
+    ],
+    "check": "difftest/container/list/list-movement/check.go",
+    "review_sources": [
+      "difftest/container/list/list-movement/testdata/movement_test.go",
+      "difftest/container/list/list-movement/review/testdata/movement_test.go"
+    ],
+    "review": "coverage/packages/container/list/List.remove-private.md",
+    "control": "difftest/container/list/list-movement/review/main.go"
+  },
+  "List.Remove": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Movement.lean",
+    "model_symbol": "GoLean.Container.LinkedList.remove",
+    "claim": "Panics for a nil element. Returns the element payload. For an owned element, reconnects the neighbors, decrements length and clears the detached element links and owner. Foreign or detached elements do not change the receiver.",
+    "limits": "Models pointer identities and ordered field writes on a nonnil receiver with a valid initialized ring. Private methods use linked member elements and a valid member or sentinel anchor where applicable. The public checks include nil elements and marks and foreign or detached operands. Payloads are native signed ints. Malformed headers, nil receivers, concurrent access, allocation addresses and panic payloads are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,010 profiles per declaration: ten boundaries and 17,000 trials each for PCG seed pairs (17, mode), (103, mode), and (2027, mode). Mode is 0 for move, 1 for MoveToFront, 2 for MoveToBack, 3 for MoveBefore, 4 for MoveAfter, 5 for remove, and 6 for Remove. Fixtures vary list lengths up to eight, native-width payloads, and pointer identity or ownership. The independent order-sequence oracle checks the full observed node stores.",
+    "theorems": [
+      "GoLean.Container.LinkedList.remove_owned",
+      "GoLean.Container.LinkedList.remove_foreign",
+      "GoLean.Container.LinkedList.remove_nil"
+    ],
+    "check": "difftest/container/list/list-movement/check.go",
+    "review_sources": [
+      "difftest/container/list/list-movement/testdata/movement_test.go",
+      "difftest/container/list/list-movement/review/testdata/movement_test.go"
+    ],
+    "review": "coverage/packages/container/list/List.Remove-public.md",
+    "control": "difftest/container/list/list-movement/review/main.go"
+  },
+  "List.PushBackList": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Copy.lean",
+    "model_symbol": "GoLean.Container.LinkedList.pushBackList",
+    "claim": "Copies exactly the original source length and payload order into fresh elements after the original destination elements, including self-copy. Preserves original element identities and distinct source state. A nil receiver panics; a nil source panics after initializing the nonnil receiver.",
+    "limits": "Models valid initialized and zero-value lists as ordered identity and payload pairs with an initialization bit. The bounded loop uses the original source traversal, assigning distinct fresh identities by final copied segment order. Lean proves the exact projected destination and distinct source states. Go compares these projections using native pointers and also checks reciprocal links, ownership and length. Excludes malformed lists, concurrent mutation, allocation failure and panic payload. Payloads are sampled native int values; the operations do not inspect their types.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,013 profiles per method, including 13 nil, zero, signed payload, separate list and self-copy boundaries and 17,000 bounded list pairs for each PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Container.LinkedList.pushBackList_separate",
+      "GoLean.Container.LinkedList.pushBackList_self",
+      "GoLean.Container.LinkedList.pushBackList_nilSource",
+      "GoLean.Container.LinkedList.pushBackList_nilReceiver"
+    ],
+    "check": "difftest/container/list/list-copy/check.go",
+    "review_sources": [
+      "difftest/container/list/list-copy/testdata/copy_test.go",
+      "difftest/container/list/list-copy/review/testdata/copy_test.go"
+    ],
+    "review": "coverage/packages/container/list/List.PushBackList.md",
+    "control": "difftest/container/list/list-copy/review/main.go"
+  },
+  "List.PushFrontList": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Container/List/Copy.lean",
+    "model_symbol": "GoLean.Container.LinkedList.pushFrontList",
+    "claim": "Copies exactly the original source length and payload order into fresh elements before the original destination elements, including self-copy. Preserves original element identities and distinct source state. A nil receiver panics; a nil source panics after initializing the nonnil receiver.",
+    "limits": "Models valid initialized and zero-value lists as ordered identity and payload pairs with an initialization bit. The bounded loop uses the original source traversal, assigning distinct fresh identities by final copied segment order. Lean proves the exact projected destination and distinct source states. Go compares these projections using native pointers and also checks reciprocal links, ownership and length. Excludes malformed lists, concurrent mutation, allocation failure and panic payload. Payloads are sampled native int values; the operations do not inspect their types.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,013 profiles per method, including 13 nil, zero, signed payload, separate list and self-copy boundaries and 17,000 bounded list pairs for each PCG seed (17,1), (103,1), and (2027,1).",
+    "theorems": [
+      "GoLean.Container.LinkedList.pushFrontList_separate",
+      "GoLean.Container.LinkedList.pushFrontList_self",
+      "GoLean.Container.LinkedList.pushFrontList_nilSource",
+      "GoLean.Container.LinkedList.pushFrontList_nilReceiver"
+    ],
+    "check": "difftest/container/list/list-copy/check.go",
+    "review_sources": [
+      "difftest/container/list/list-copy/testdata/copy_test.go",
+      "difftest/container/list/list-copy/review/testdata/copy_test.go"
+    ],
+    "review": "coverage/packages/container/list/List.PushFrontList.md",
+    "control": "difftest/container/list/list-copy/review/main.go"
+  }
+}

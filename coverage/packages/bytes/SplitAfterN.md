@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `763a3ffc7a0f7d81b6075a7f1da6ac36ed1ca0bebdcbd5196cd6b06ea9ce6d9a`
+## Pinned replay
+
+The full `bytes` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Bytes/SplitAfterN.lean) · [Comparison](../../../difftest/bytes/split-after-n/check.go)
+
+Evidence SHA-256: `cae19b9c7f69261ff33412deaded3fe4cd74352dce12944b4f6b51a4fc080722`
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `2940239f4315ba409ded2f5d8881448a3026399acf6a1952cf30de420f52083e`.
 

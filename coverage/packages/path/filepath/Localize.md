@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `b56e60239a1f331380f4d4ec78cbe2746c885855d9b0b48d9abe2635cb8c51af`
+## Current revalidation
+
+The model validates the raw io/fs path before platform conversion. Alternate device and separator behavior is checked in model profiles, with the OS predicate supplied. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `73a608b7bbba439b93445c4335819524bdeefebf285bf512a3b2b1b3c1f2d674`
+
+Previous evidence digest `b56e60239a1f331380f4d4ec78cbe2746c885855d9b0b48d9abe2635cb8c51af`.
 
 ## Independent revalidation, 2026-11-28
 

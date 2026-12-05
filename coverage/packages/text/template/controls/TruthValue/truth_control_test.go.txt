@@ -1,0 +1,43 @@
+package template
+
+import (
+	"reflect"
+	"testing"
+)
+
+func TestGoLeanTruthControl(t *testing.T) {
+	check := func(label string, got, ok, want bool) {
+		t.Helper()
+		if got != want || !ok {
+			t.Errorf("%s: got (%t,%t), want (%t,true)", label, got, ok, want)
+		}
+	}
+	var boxedFalse any = false
+	var typedNil *int
+	for _, row := range []struct {
+		label string
+		input any
+		want  bool
+	}{
+		{"nil public interface", nil, false},
+		{"public false payload", boxedFalse, false},
+		{"public typed nil pointer", typedNil, false},
+		{"public reflect.Value as a struct", reflect.Value{}, true},
+	} {
+		got, ok := IsTrue(row.input)
+		check(row.label, got, ok, row.want)
+	}
+	for _, row := range []struct {
+		label string
+		input reflect.Value
+		want  bool
+	}{
+		{"private boxed false", reflect.ValueOf(&boxedFalse).Elem(), true},
+		{"private empty struct", reflect.ValueOf(struct{}{}), true},
+		{"private imaginary component", reflect.ValueOf(complex(0.0, -1.0)), true},
+		{"private empty nonnil slice", reflect.ValueOf([]int{}), false},
+	} {
+		got, ok := isTrue(row.input)
+		check(row.label, got, ok, row.want)
+	}
+}

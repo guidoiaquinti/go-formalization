@@ -1,0 +1,219 @@
+{
+  "NewGraph": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Go/Internal/Mvs/GraphState.lean",
+    "model_symbol": "GoLean.Cmd.Go.Internal.Mvs.newGraph",
+    "claim": "Stores the supplied ordered root slice with clipped capacity, marks the roots reachable, and selects versions according to the supplied comparator.",
+    "limits": "The model uses logical maps and abstracts slice backing storage. The Go fixture compares slice nilness and capacity, selection and requirement state, and the callback trace. Concurrency and externally mutated inputs are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct package fixture. 972 deterministic profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,972 graphs with up to three updates each.",
+    "theorems": [
+      "GoLean.Cmd.Go.Internal.Mvs.newGraph_noRequirements"
+    ],
+    "check": "difftest/cmd/go/internal/mvs/graph-state/check.go"
+  },
+  "Graph.Require": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Go/Internal/Mvs/GraphState.lean",
+    "model_symbol": "GoLean.Cmd.Go.Internal.Mvs.graphRequire",
+    "claim": "Stores an ordered requirement slice for each reachable module version once, marks dependencies reachable, updates path selections and rejects unreachable or duplicate parents.",
+    "limits": "The model uses logical maps and abstracts slice backing storage. The Go fixture compares slice nilness and capacity, selection and requirement state, and the callback trace. Concurrency and externally mutated inputs are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct package fixture. 972 deterministic profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,972 graphs with up to three updates each.",
+    "theorems": [
+      "GoLean.Cmd.Go.Internal.Mvs.graphRequire_unreachable"
+    ],
+    "check": "difftest/cmd/go/internal/mvs/graph-state/check.go"
+  },
+  "Graph.RequiredBy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Go/Internal/Mvs/GraphState.lean",
+    "model_symbol": "GoLean.Cmd.Go.Internal.Mvs.graphRequiredBy",
+    "claim": "Reports whether requirements were recorded and returns the original ordered nil or nonnil slice with capacity clipped to permit safe append.",
+    "limits": "The model uses logical maps and abstracts slice backing storage. The Go fixture compares slice nilness and capacity, selection and requirement state, and the callback trace. Concurrency and externally mutated inputs are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct package fixture. 972 deterministic profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,972 graphs with up to three updates each.",
+    "theorems": [
+      "GoLean.Cmd.Go.Internal.Mvs.graphRequiredBy_empty"
+    ],
+    "check": "difftest/cmd/go/internal/mvs/graph-state/check.go"
+  },
+  "Graph.Selected": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Go/Internal/Mvs/GraphState.lean",
+    "model_symbol": "GoLean.Cmd.Go.Internal.Mvs.graphSelected",
+    "claim": "Returns the comparator-selected version, retaining the incumbent on ties, or the sentinel none for an absent selection.",
+    "limits": "The model uses logical maps and abstracts slice backing storage. The Go fixture compares slice nilness and capacity, selection and requirement state, and the callback trace. Concurrency and externally mutated inputs are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct package fixture. 972 deterministic profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,972 graphs with up to three updates each.",
+    "theorems": [
+      "GoLean.Cmd.Go.Internal.Mvs.graphSelected_empty"
+    ],
+    "check": "difftest/cmd/go/internal/mvs/graph-state/check.go"
+  },
+  "Graph.BuildList": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Go/Internal/Mvs/GraphTraversal.lean",
+    "model_symbol": "GoLean.Cmd.Go.Internal.Mvs.graphBuildList",
+    "claim": "Lists selected versions in first-occurrence root path order, then lexical path order; omits paths without a selected version.",
+    "limits": "The model uses logical maps, lexical path ranks and a bounded graph queue. The fixture covers up to four paths, two versions per path plus none, cycles, reconvergence, and duplicate roots. Concurrent mutation and callback-driven edits are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct package fixture. 360 deterministic profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,360 graphs.",
+    "theorems": [
+      "GoLean.Cmd.Go.Internal.Mvs.graphBuildList_noSelected"
+    ],
+    "check": "difftest/cmd/go/internal/mvs/graph-traversal/check.go"
+  },
+  "Graph.FindPath": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Go/Internal/Mvs/GraphTraversal.lean",
+    "model_symbol": "GoLean.Cmd.Go.Internal.Mvs.graphFindPath",
+    "claim": "Returns a shortest matching path using root and edge encounter order to break ties, including none versions, or nil when no match exists.",
+    "limits": "The model uses logical maps, lexical path ranks and a bounded graph queue. The fixture covers up to four paths, two versions per path plus none, cycles, reconvergence, and duplicate roots. Concurrent mutation and callback-driven edits are outside the comparison. Predicates are pure membership tests, and exact invocation order is checked.",
+    "configurations": "Native Go 1.27.0 direct package fixture. 360 deterministic profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,360 graphs.",
+    "theorems": [
+      "GoLean.Cmd.Go.Internal.Mvs.graphFindPath_empty"
+    ],
+    "check": "difftest/cmd/go/internal/mvs/graph-traversal/check.go"
+  },
+  "Graph.WalkBreadthFirst": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Go/Internal/Mvs/GraphTraversal.lean",
+    "model_symbol": "GoLean.Cmd.Go.Internal.Mvs.graphWalkBreadthFirst",
+    "claim": "Visits non-none module versions in breadth-first order, deduplicating discovered dependencies; the pinned implementation visits duplicate root occurrences separately.",
+    "limits": "The model uses logical maps, lexical path ranks and a bounded graph queue. The fixture covers up to four paths, two versions per path plus none, cycles, reconvergence, and duplicate roots. Concurrent mutation and callback-driven edits are outside the comparison. A dedicated pinned replay records the conflict with the documented callback-once behavior.",
+    "configurations": "Native Go 1.27.0 direct package fixture. 360 deterministic profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,360 graphs. One duplicate-root contract replay.",
+    "theorems": [
+      "GoLean.Cmd.Go.Internal.Mvs.graphWalkBreadthFirst_empty",
+      "GoLean.Cmd.Go.Internal.Mvs.graphWalkBreadthFirst_duplicateRoot"
+    ],
+    "check": "difftest/cmd/go/internal/mvs/graph-traversal/check.go"
+  },
+  "NewBuildListError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Go/Internal/Mvs/ErrorOverride.lean",
+    "model_symbol": "GoLean.Cmd.Go.Internal.Mvs.newBuildListError",
+    "claim": "Records each path step and classifies adjacent edges by the supplied callback; the pinned constructor panics on an empty path.",
+    "limits": "The model describes UTF-8 paths, version strings and cause shapes exercised by the fixture. The Go comparison observes exact formatting, stack contents, callback arguments and underlying error identity. Other custom error behaviors and nil receivers are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct package fixture. 9,624 deterministic profiles over every path through length three in a six-module universe, each adjacent version-change mask or nil callback, eight causes, and empty stored stacks. No seeds.",
+    "theorems": [
+      "GoLean.Cmd.Go.Internal.Mvs.newBuildListError_empty"
+    ],
+    "check": "difftest/cmd/go/internal/mvs/error-override/check.go"
+  },
+  "BuildListError.Module": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Go/Internal/Mvs/ErrorOverride.lean",
+    "model_symbol": "GoLean.Cmd.Go.Internal.Mvs.buildListErrorModule",
+    "claim": "Returns the last module in the stored stack or the zero module for an empty stack.",
+    "limits": "The model describes UTF-8 paths, version strings and cause shapes exercised by the fixture. The Go comparison observes exact formatting, stack contents, callback arguments and underlying error identity. Other custom error behaviors and nil receivers are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct package fixture. 9,624 deterministic profiles over every path through length three in a six-module universe, each adjacent version-change mask or nil callback, eight causes, and empty stored stacks. No seeds.",
+    "theorems": [
+      "GoLean.Cmd.Go.Internal.Mvs.buildListErrorModule_empty"
+    ],
+    "check": "difftest/cmd/go/internal/mvs/error-override/check.go"
+  },
+  "BuildListError.Unwrap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Go/Internal/Mvs/ErrorOverride.lean",
+    "model_symbol": "GoLean.Cmd.Go.Internal.Mvs.buildListErrorUnwrap",
+    "claim": "Returns the original underlying error, including nil.",
+    "limits": "The model describes UTF-8 paths, version strings and cause shapes exercised by the fixture. The Go comparison observes exact formatting, stack contents, callback arguments and underlying error identity. Other custom error behaviors and nil receivers are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct package fixture. 9,624 deterministic profiles over every path through length three in a six-module universe, each adjacent version-change mask or nil callback, eight causes, and empty stored stacks. No seeds.",
+    "theorems": [
+      "GoLean.Cmd.Go.Internal.Mvs.buildListErrorUnwrap_cause"
+    ],
+    "check": "difftest/cmd/go/internal/mvs/error-override/check.go"
+  },
+  "BuildListError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Go/Internal/Mvs/ErrorOverride.lean",
+    "model_symbol": "GoLean.Cmd.Go.Internal.Mvs.buildListErrorError",
+    "claim": "Formats the visible chain, omitting unversioned leading modules and handling module errors, replacements and invalid versions.",
+    "limits": "The model describes UTF-8 paths, version strings and cause shapes exercised by the fixture. The Go comparison observes exact formatting, stack contents, callback arguments and underlying error identity. Other custom error behaviors and nil receivers are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct package fixture. 9,624 deterministic profiles over every path through length three in a six-module universe, each adjacent version-change mask or nil callback, eight causes, and empty stored stacks. No seeds.",
+    "theorems": [
+      "GoLean.Cmd.Go.Internal.Mvs.buildListErrorError_empty"
+    ],
+    "check": "difftest/cmd/go/internal/mvs/error-override/check.go"
+  },
+  "override.Required": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Go/Internal/Mvs/ErrorOverride.lean",
+    "model_symbol": "GoLean.Cmd.Go.Internal.Mvs.overrideRequired",
+    "claim": "Returns the override list for an exact module match and otherwise delegates once, preserving the returned slice and error.",
+    "limits": "Lean models a supplied provider result and tracks delegation. Go verifies nilness, backing slice identity, error identity and exact callback argument. Concurrent provider behavior is outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct package fixture. 1,152 deterministic profiles over all pairs of six modules, nil or zero to two entries from each provider, and two provider outcomes. No seeds.",
+    "theorems": [
+      "GoLean.Cmd.Go.Internal.Mvs.overrideRequired_target"
+    ],
+    "check": "difftest/cmd/go/internal/mvs/error-override/check.go"
+  },
+  "BuildList": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Go/Internal/Mvs/Resolution.lean",
+    "model_symbol": "GoLean.Cmd.Go.Internal.Mvs.publicBuildList",
+    "claim": "Resolves the highest version per reachable path, starts the result with the targets, and reports a shortest requirement path to an error.",
+    "limits": "The model uses logical maps, a finite module universe, and stable synchronous callback results. The Go scheduler runs normally; callback timing, concurrent provider changes and unbounded graphs are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct fixture. Exhausts 2,500 small graphs with two paths, two versions each, every four-node nil-or-single-edge graph and four root requirement sets; additional deterministic boundary cases. No seeds.",
+    "theorems": [
+      "GoLean.Cmd.Go.Internal.Mvs.publicBuildList_empty"
+    ],
+    "check": "difftest/cmd/go/internal/mvs/resolution/check.go"
+  },
+  "buildList": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Go/Internal/Mvs/Resolution.lean",
+    "model_symbol": "GoLean.Cmd.Go.Internal.Mvs.buildList",
+    "claim": "Resolves requirement and upgrade edges and reports a shortest error path marking explicit upgrade edges.",
+    "limits": "The model uses logical maps, a finite module universe, and stable synchronous callback results. The Go scheduler runs normally; callback timing, concurrent provider changes and unbounded graphs are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct fixture. Exhausts 2,500 small graphs with two paths, two versions each, every four-node nil-or-single-edge graph and four root requirement sets; additional deterministic boundary cases. No seeds.",
+    "theorems": [
+      "GoLean.Cmd.Go.Internal.Mvs.buildList_empty"
+    ],
+    "check": "difftest/cmd/go/internal/mvs/resolution/check.go"
+  },
+  "Req": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Go/Internal/Mvs/Resolution.lean",
+    "model_symbol": "GoLean.Cmd.Go.Internal.Mvs.req",
+    "claim": "Returns a path-sorted minimal requirement list given the selected versions, preserving explicitly requested base paths.",
+    "limits": "The model uses logical maps, a finite module universe, and stable synchronous callback results. The Go scheduler runs normally; callback timing, concurrent provider changes and unbounded graphs are outside the comparison. Includes required bases, duplicates, unknown bases, and BuildList error passthrough.",
+    "configurations": "Native Go 1.27.0 direct fixture. Exhausts 2,500 small graphs with two paths, two versions each, every four-node nil-or-single-edge graph and four root requirement sets; additional deterministic boundary cases. No seeds.",
+    "theorems": [
+      "GoLean.Cmd.Go.Internal.Mvs.req_buildFailure"
+    ],
+    "check": "difftest/cmd/go/internal/mvs/resolution/check.go"
+  },
+  "Upgrade": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Go/Internal/Mvs/Resolution.lean",
+    "model_symbol": "GoLean.Cmd.Go.Internal.Mvs.upgrade",
+    "claim": "Retains ordinary requirements, adds missing upgrade paths, and applies the highest explicit upgrade choice per path.",
+    "limits": "The model uses logical maps, a finite module universe, and stable synchronous callback results. The Go scheduler runs normally; callback timing, concurrent provider changes and unbounded graphs are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct fixture. Exhausts 2,500 small graphs with two paths, two versions each, every four-node nil-or-single-edge graph and four root requirement sets; additional deterministic boundary cases. No seeds.",
+    "theorems": [
+      "GoLean.Cmd.Go.Internal.Mvs.upgrade_initialError"
+    ],
+    "check": "difftest/cmd/go/internal/mvs/resolution/check.go"
+  },
+  "UpgradeAll": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Go/Internal/Mvs/Resolution.lean",
+    "model_symbol": "GoLean.Cmd.Go.Internal.Mvs.upgradeAll",
+    "claim": "Applies available upgrades to reachable modules while retaining the target; reports callback failures in requirement order.",
+    "limits": "The model uses logical maps, a finite module universe, and stable synchronous callback results. The Go scheduler runs normally; callback timing, concurrent provider changes and unbounded graphs are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct fixture. Exhausts 2,500 small graphs with two paths, two versions each, every four-node nil-or-single-edge graph and four root requirement sets; additional deterministic boundary cases. No seeds.",
+    "theorems": [
+      "GoLean.Cmd.Go.Internal.Mvs.upgradeAll_ignoresTargetCallback"
+    ],
+    "check": "difftest/cmd/go/internal/mvs/resolution/check.go"
+  },
+  "Downgrade": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmd/Go/Internal/Mvs/Resolution.lean",
+    "model_symbol": "GoLean.Cmd.Go.Internal.Mvs.downgrade",
+    "claim": "Lowers excluded modules and their dependents to compatible previous versions, then recomputes the build list with the actual selected versions.",
+    "limits": "The model uses logical maps, a finite module universe, and stable synchronous callback results. The Go scheduler runs normally; callback timing, concurrent provider changes and unbounded graphs are outside the comparison. The previous-version provider is finite and descending. Includes exclusions, skipped versions and previous-version errors.",
+    "configurations": "Native Go 1.27.0 direct fixture. Exhausts 2,500 small graphs with two paths, two versions each, every four-node nil-or-single-edge graph and four root requirement sets; additional deterministic boundary cases. No seeds.",
+    "theorems": [
+      "GoLean.Cmd.Go.Internal.Mvs.downgrade_buildFailure"
+    ],
+    "check": "difftest/cmd/go/internal/mvs/resolution/check.go"
+  }
+}

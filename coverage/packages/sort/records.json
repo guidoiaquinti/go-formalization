@@ -527,7 +527,7 @@
     "model": "lean/GoLean/Sort/LocalSorts.lean",
     "model_symbol": "GoLean.Sort.siftDown",
     "claim": "Moves the root down its larger-child path while strict signed comparisons require exchanges, preferring the left child on a tie.",
-    "limits": "Nonnegative heap offset and end, 0 \u2264 lo \u2264 hi, first+hi within the input and child index arithmetic representable. Indexed storage contains signed Go ints. Nonpanicking Less compares the current values and Swap exchanges them. The full ordered callback argument trace is retained. Checks 17,087 fixed and 60,000 sampled rows per variant, seeds 17, 2718 and 65537.",
+    "limits": "Nonnegative heap offset and end, 0 ≤ lo ≤ hi, first+hi within the input and child index arithmetic representable. Indexed storage contains signed Go ints. Nonpanicking Less compares the current values and Swap exchanges them. The full ordered callback argument trace is retained. Checks 17,087 fixed and 60,000 sampled rows per variant, seeds 17, 2718 and 65537.",
     "configurations": "Pinned same-package overlay invokes both the interface and function-callback helpers directly. Compares signed final values and every Less and Swap argument. Independent oracle sorts the subrange for insertion and heap sort and uses hole filling for sift-down.",
     "theorems": [
       "GoLean.Sort.siftDown_no_child"
@@ -544,7 +544,7 @@
     "model": "lean/GoLean/Sort/LocalSorts.lean",
     "model_symbol": "GoLean.Sort.siftDownFunc",
     "claim": "Moves the root down its larger-child path while strict signed comparisons require exchanges, preferring the left child on a tie.",
-    "limits": "Nonnegative heap offset and end, 0 \u2264 lo \u2264 hi, first+hi within the input and child index arithmetic representable. Indexed storage contains signed Go ints. Nonpanicking Less compares the current values and Swap exchanges them. The full ordered callback argument trace is retained. Checks 17,087 fixed and 60,000 sampled rows per variant, seeds 17, 2718 and 65537.",
+    "limits": "Nonnegative heap offset and end, 0 ≤ lo ≤ hi, first+hi within the input and child index arithmetic representable. Indexed storage contains signed Go ints. Nonpanicking Less compares the current values and Swap exchanges them. The full ordered callback argument trace is retained. Checks 17,087 fixed and 60,000 sampled rows per variant, seeds 17, 2718 and 65537.",
     "configurations": "Pinned same-package overlay invokes both the interface and function-callback helpers directly. Compares signed final values and every Less and Swap argument. Independent oracle sorts the subrange for insertion and heap sort and uses hole filling for sift-down.",
     "theorems": [
       "GoLean.Sort.siftDownFunc_same"
@@ -594,13 +594,12 @@
   "xorshift.Next": {
     "go_version": "1.27.0",
     "model": "lean/GoLean/Sort/BreakPatterns.lean",
-    "model_symbol": "GoLean.Sort.xorshiftNext",
+    "model_symbol": "GoLean.Sort.xorshiftStep",
     "claim": "Stores and returns the next 64-bit state after the successive 13-left, 7-right and 17-left xor shifts.",
     "limits": "Covers nonnil receivers, including zero and all 64-bit input words as the model domain. Checks 130 boundaries on 64-bit Go and 60,000 samples at seeds 17, 2718 and 65537.",
     "configurations": "The pinned same-package overlay calls all four private Go declarations directly. Uses a finite-word arithmetic oracle, a doubling oracle for power selection and modular arithmetic for exact swap destinations. The checker uses the native word width and checks returned and stored xorshift state independently.",
     "theorems": [
-      "GoLean.Sort.xorshiftNext_zero",
-      "GoLean.Sort.xorshiftNext_one"
+      "GoLean.Sort.xorshiftStep_spec"
     ],
     "check": "difftest/sort/break-patterns/check.go",
     "review_sources": [
@@ -617,9 +616,7 @@
     "limits": "Covers signed native int inputs. The model is parameterized by native width. Checks 390 boundaries on 64-bit Go and 60,000 samples at seeds 17, 2718 and 65537.",
     "configurations": "The pinned same-package overlay calls all four private Go declarations directly. Uses a finite-word arithmetic oracle, a doubling oracle for power selection and modular arithmetic for exact swap destinations. The checker uses the native word width and checks returned and stored xorshift state independently.",
     "theorems": [
-      "GoLean.Sort.nextPowerOfTwo_zero",
-      "GoLean.Sort.nextPowerOfTwo_strictAtEight",
-      "GoLean.Sort.nextPowerOfTwo_signedMin"
+      "GoLean.Sort.nextPowerOfTwo_spec"
     ],
     "check": "difftest/sort/break-patterns/check.go",
     "review_sources": [
@@ -668,7 +665,7 @@
     "model": "lean/GoLean/Sort/RangeMoves.lean",
     "model_symbol": "GoLean.Sort.reverseRange",
     "claim": "Emits the inward pairwise swaps that reverse a half-open interval.",
-    "limits": "0 \u2264 a \u2264 b \u2264 slice length. Assumes a nonpanicking indexed Swap and representable int arithmetic. Callback effects are represented by the exact ordered trace. Checks 455 geometries through width 12 and 60,000 samples through width 96 per variant at seeds 17, 2718 and 65537.",
+    "limits": "0 ≤ a ≤ b ≤ slice length. Assumes a nonpanicking indexed Swap and representable int arithmetic. Callback effects are represented by the exact ordered trace. Checks 455 geometries through width 12 and 60,000 samples through width 96 per variant at seeds 17, 2718 and 65537.",
     "configurations": "Pinned Go calls the exact private interface and function-callback declarations with a same-package overlay. The checker compares the complete native Swap trace to Lean and the native final permutation to independent index formulas. Len and Less are forbidden.",
     "theorems": [
       "GoLean.Sort.reverseRange_length"
@@ -685,7 +682,7 @@
     "model": "lean/GoLean/Sort/RangeMoves.lean",
     "model_symbol": "GoLean.Sort.reverseRangeFunc",
     "claim": "Emits the inward pairwise swaps that reverse a half-open interval.",
-    "limits": "0 \u2264 a \u2264 b \u2264 slice length. Assumes a nonpanicking indexed Swap and representable int arithmetic. Callback effects are represented by the exact ordered trace. Checks 455 geometries through width 12 and 60,000 samples through width 96 per variant at seeds 17, 2718 and 65537.",
+    "limits": "0 ≤ a ≤ b ≤ slice length. Assumes a nonpanicking indexed Swap and representable int arithmetic. Callback effects are represented by the exact ordered trace. Checks 455 geometries through width 12 and 60,000 samples through width 96 per variant at seeds 17, 2718 and 65537.",
     "configurations": "Pinned Go calls the exact private interface and function-callback declarations with a same-package overlay. The checker compares the complete native Swap trace to Lean and the native final permutation to independent index formulas. Len and Less are forbidden.",
     "theorems": [
       "GoLean.Sort.reverseRangeFunc_same"
@@ -736,7 +733,7 @@
     "model": "lean/GoLean/Sort/RangeMoves.lean",
     "model_symbol": "GoLean.Sort.rotate",
     "claim": "Emits the block-exchange swaps that rotate two consecutive blocks in place, with at most the range width many swaps.",
-    "limits": "0 \u2264 a < m < b \u2264 slice length, plus the terminating all-empty a = m = b case. A single empty block is outside the source precondition. Assumes a nonpanicking indexed Swap and representable int arithmetic. Callback effects are represented by the exact ordered trace. Checks 1,092 geometries through width 12 and 60,000 samples through width 96 per variant at seeds 17, 2718 and 65537.",
+    "limits": "0 ≤ a < m < b ≤ slice length, plus the terminating all-empty a = m = b case. A single empty block is outside the source precondition. Assumes a nonpanicking indexed Swap and representable int arithmetic. Callback effects are represented by the exact ordered trace. Checks 1,092 geometries through width 12 and 60,000 samples through width 96 per variant at seeds 17, 2718 and 65537.",
     "configurations": "Pinned Go calls the exact private interface and function-callback declarations with a same-package overlay. The checker compares the complete native Swap trace to Lean and the native final permutation to independent index formulas. Len and Less are forbidden.",
     "theorems": [
       "GoLean.Sort.rotate_width_bound"
@@ -753,7 +750,7 @@
     "model": "lean/GoLean/Sort/RangeMoves.lean",
     "model_symbol": "GoLean.Sort.rotateFunc",
     "claim": "Emits the block-exchange swaps that rotate two consecutive blocks in place, with at most the range width many swaps.",
-    "limits": "0 \u2264 a < m < b \u2264 slice length, plus the terminating all-empty a = m = b case. A single empty block is outside the source precondition. Assumes a nonpanicking indexed Swap and representable int arithmetic. Callback effects are represented by the exact ordered trace. Checks 1,092 geometries through width 12 and 60,000 samples through width 96 per variant at seeds 17, 2718 and 65537.",
+    "limits": "0 ≤ a < m < b ≤ slice length, plus the terminating all-empty a = m = b case. A single empty block is outside the source precondition. Assumes a nonpanicking indexed Swap and representable int arithmetic. Callback effects are represented by the exact ordered trace. Checks 1,092 geometries through width 12 and 60,000 samples through width 96 per variant at seeds 17, 2718 and 65537.",
     "configurations": "Pinned Go calls the exact private interface and function-callback declarations with a same-package overlay. The checker compares the complete native Swap trace to Lean and the native final permutation to independent index formulas. Len and Less are forbidden.",
     "theorems": [
       "GoLean.Sort.rotateFunc_same"

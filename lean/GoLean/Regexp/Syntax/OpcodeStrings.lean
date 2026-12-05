@@ -29,6 +29,21 @@ theorem instOpString_outside (op : BitVec 8) (outside : 11 ≤ op.toNat) :
 
 theorem instOpString_last : instOpString 10 = "InstRuneAnyNotNL" := rfl
 
+private def expectedInstOpNames : List String :=
+  ["InstAlt", "InstAltMatch", "InstCapture", "InstEmptyWidth", "InstMatch", "InstFail",
+   "InstNop", "InstRune", "InstRune1", "InstRuneAny", "InstRuneAnyNotNL"]
+
+/-- Every byte has the exact assigned spelling or the empty fallback. -/
+theorem instOpString_spec (op : BitVec 8) :
+    instOpString op = (expectedInstOpNames[op.toNat]?).getD "" := by
+  by_cases inside : op.toNat < 11
+  · have table : ∀ i : Fin 11,
+        instOpString (BitVec.ofNat 8 i.val) = (expectedInstOpNames[i.val]?).getD "" := by decide
+    simpa using table ⟨op.toNat, inside⟩
+  · have outside : 11 ≤ op.toNat := Nat.not_lt.mp inside
+    have noIndex : expectedInstOpNames.length ≤ op.toNat := outside
+    simp [instOpString_outside op outside, List.getElem?_eq_none noIndex]
+
 theorem opString_pseudo : opString 128 = "opPseudo" := rfl
 
 theorem opString_last : opString 19 = "Alternate" := rfl

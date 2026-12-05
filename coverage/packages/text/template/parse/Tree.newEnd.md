@@ -1,0 +1,9 @@
+# Independent review of `text/template/parse.Tree.newEnd`
+
+**Verdict: FAITHFUL**
+
+Evidence SHA-256: `5f6af747a270a73dc42f021c8f5638bf819630ff42b15eab9e9bc86c8375e96f`
+
+The pinned source allocates a node with the supplied receiver pointer, position and any payload, and the constructor-specific node tag. The Lean equations establish the exact fields and an identity newer than any prior live node in its allocation model. Native controls check repeated calls return distinct pointers, including calls with a nil tree receiver.
+
+The comparison passed 51,294 profiles for this constructor on Go 1.27.0 darwin/arm64, with PCG seeds 17, 103 and 2027 on stream 0. The independent shared control rejects wrong tags, zeroed positions, dropped receiver pointers and reused nodes. It also checks payload loss for Boolean and line-bearing nodes.

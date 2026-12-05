@@ -1329,7 +1329,7 @@
     "model": "lean/GoLean/Runtime/SliceCapacity.lean",
     "model_symbol": "GoLean.Runtime.SliceCapacity.nextslicecap",
     "claim": "Returns the positive requested length when it exceeds the signed doubled capacity, doubles capacities below 256 on the small-growth branch, and otherwise iterates smooth growth with Go word-overflow handling.",
-    "limits": "Signed 64-bit growth requests, 0 \u2264 old capacity < requested length \u2264 MaxInt64. The model has an explicit 256-step budget that errors if exceeded. The native replay checks an arbitrary-precision recurrence with explicit overflow correction. The differential is sampled.",
+    "limits": "Signed 64-bit growth requests, 0 ≤ old capacity < requested length ≤ MaxInt64. The model has an explicit 256-step budget that errors if exceeded. The native replay checks an arbitrary-precision recurrence with explicit overflow correction. The differential is sampled.",
     "configurations": "Pinned Go 1.27.0 on darwin/arm64. The same-package native bridge invokes the original runtime declarations directly for 65,536 exhaustive small-size rows, 93 boundary rows and 75,000 sampled rows using seeds 17, 2718 and 65537.",
     "theorems": [
       "GoLean.Runtime.SliceCapacity.nextslicecap_direct"
@@ -2167,7 +2167,7 @@
   },
   "atomicOffAddr.StoreMarked": {
     "check": "difftest/runtime/atomic-offaddr/check.go",
-    "claim": "Stores the two\u2019s-complement negation of the relative address word.",
+    "claim": "Stores the two’s-complement negation of the relative address word.",
     "configurations": "Pinned Go 1.27.0 on darwin/arm64. Direct same-package overlay and compiled Lean agree on 512 boundary and 60,000 seeded rows (17, 2718, 65537).",
     "go_version": "1.27.0",
     "limits": "Models and tests sequential calls with no competing atomic writer. Covers ordinary and arbitrary raw encodings, including zero, the signed minimum and wrapping arena offsets. The harness selects the arena offset for arm64 and amd64 and checks it against the native runtime constant. CAS contention and concurrent memory ordering are outside scope.",
@@ -3772,5 +3772,1529 @@
     ],
     "control": "difftest/runtime/span-state/review/main.go",
     "review": "coverage/packages/runtime/mSpanStateBox.set.md"
+  },
+  "Func.Entry": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/FuncMetadata.lean",
+    "model_symbol": "GoLean.Runtime.FuncMetadata.entry",
+    "claim": "Returns the resolved function entry address for genuine non-inlined descriptors.",
+    "limits": "Three native non-inlined fixtures and two source PCs per fixture plus the nil receiver, with no random seeds. Addresses are actual process-local values, file names compare by basename. PC table decoding, inlined descriptors, paths and trimming, name rewriting, foreign PCs, unsafe descriptors and toolchain/platform invariance are outside scope.",
+    "configurations": "Direct pinned public API calls on a function, a concrete value method and a closure, obtaining PCs through runtime.Caller. Reflect function pointers, static symbol names and line directives specify the expected outcomes. Lean uses resolved metadata as input.",
+    "theorems": [
+      "GoLean.Runtime.FuncMetadata.entry_present"
+    ],
+    "check": "difftest/runtime/func-metadata/check.go"
+  },
+  "Func.Name": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/FuncMetadata.lean",
+    "model_symbol": "GoLean.Runtime.FuncMetadata.name",
+    "claim": "Returns the resolved printable symbol name for genuine non-inlined descriptors and an empty string on a nil receiver.",
+    "limits": "Three native non-inlined fixtures and two source PCs per fixture plus the nil receiver, with no random seeds. Addresses are actual process-local values, file names compare by basename. PC table decoding, inlined descriptors, paths and trimming, name rewriting, foreign PCs, unsafe descriptors and toolchain/platform invariance are outside scope.",
+    "configurations": "Direct pinned public API calls on a function, a concrete value method and a closure, obtaining PCs through runtime.Caller. Reflect function pointers, static symbol names and line directives specify the expected outcomes. Lean uses resolved metadata as input.",
+    "theorems": [
+      "GoLean.Runtime.FuncMetadata.name_values"
+    ],
+    "check": "difftest/runtime/func-metadata/check.go"
+  },
+  "Func.FileLine": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/FuncMetadata.lean",
+    "model_symbol": "GoLean.Runtime.FuncMetadata.fileLine",
+    "claim": "Returns the source basename and line at each fixture PC within a genuine non-inlined function descriptor.",
+    "limits": "Three native non-inlined fixtures and two source PCs per fixture plus the nil receiver, with no random seeds. Addresses are actual process-local values, file names compare by basename. PC table decoding, inlined descriptors, paths and trimming, name rewriting, foreign PCs, unsafe descriptors and toolchain/platform invariance are outside scope.",
+    "configurations": "Direct pinned public API calls on a function, a concrete value method and a closure, obtaining PCs through runtime.Caller. Reflect function pointers, static symbol names and line directives specify the expected outcomes. Lean uses resolved metadata as input.",
+    "theorems": [
+      "GoLean.Runtime.FuncMetadata.fileLine_first"
+    ],
+    "check": "difftest/runtime/func-metadata/check.go"
+  },
+  "Caller": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/CallStack.lean",
+    "model_symbol": "GoLean.Runtime.CallStack.caller",
+    "claim": "Skip zero selects the direct caller, skip steps select successive frames, and a past-stack skip returns no frame.",
+    "limits": "A fixed native three-frame non-inlined fixture chain, all prefix sizes and skips within that chain plus an exhausted skip, and exact fixture PCs, entries and two out-of-text addresses. No random seeds. Abstracts from low-level unwinding, inline metadata, arbitrary PCs in Go text, foreign code and other goroutines. File observations compare basenames.",
+    "configurations": "Pinned native public runtime APIs, with CallersFrames resolving return PCs. Independent source line directives, fixture names and reflect entry addresses check the projections. Lean operates on the corresponding resolved abstract stack.",
+    "theorems": [
+      "GoLean.Runtime.CallStack.caller_zero"
+    ],
+    "check": "difftest/runtime/call-stack/check.go"
+  },
+  "Callers": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/CallStack.lean",
+    "model_symbol": "GoLean.Runtime.CallStack.callers",
+    "claim": "Writes the bounded prefix of frames after skipping, with an empty destination writing nothing.",
+    "limits": "A fixed native three-frame non-inlined fixture chain, all prefix sizes and skips within that chain plus an exhausted skip, and exact fixture PCs, entries and two out-of-text addresses. No random seeds. Abstracts from low-level unwinding, inline metadata, arbitrary PCs in Go text, foreign code and other goroutines. File observations compare basenames.",
+    "configurations": "Pinned native public runtime APIs, with CallersFrames resolving return PCs. Independent source line directives, fixture names and reflect entry addresses check the projections. Lean operates on the corresponding resolved abstract stack.",
+    "theorems": [
+      "GoLean.Runtime.CallStack.callers_zero"
+    ],
+    "check": "difftest/runtime/call-stack/check.go"
+  },
+  "FuncForPC": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/CallStack.lean",
+    "model_symbol": "GoLean.Runtime.CallStack.funcForPC",
+    "claim": "Resolves fixture entry and in-function PCs to their non-inlined function and returns nil for the two tested invalid extremes.",
+    "limits": "A fixed native three-frame non-inlined fixture chain, all prefix sizes and skips within that chain plus an exhausted skip, and exact fixture PCs, entries and two out-of-text addresses. No random seeds. Abstracts from low-level unwinding, inline metadata, arbitrary PCs in Go text, foreign code and other goroutines. File observations compare basenames.",
+    "configurations": "Pinned native public runtime APIs, with CallersFrames resolving return PCs. Independent source line directives, fixture names and reflect entry addresses check the projections. Lean operates on the corresponding resolved abstract stack.",
+    "theorems": [
+      "GoLean.Runtime.CallStack.funcForPC_head"
+    ],
+    "check": "difftest/runtime/call-stack/check.go"
+  },
+  "CallersFrames": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/CallersFrames.lean",
+    "model_symbol": "GoLean.Runtime.CallersFrames.callersFrames",
+    "claim": "Prepares independent iteration over the supplied PC sequence without mutating its entries.",
+    "limits": "All lists of length zero through four over three non-inline return PCs and invalid zero, plus four prefixes of a compiler-produced inline chain and three sequences using a runtime.main frame. No seeds. Starts from resolved frame labels. Out of scope are missing explicit virtual PCs before a subsequent raw PC, cgo symbolization, PC-table decoding, concurrent mutation, architecture variation and full source paths.",
+    "configurations": "Pinned native public runtime APIs, genuine stack captures, static fixture names and line directives, exact normalized PCs and reflect entry addresses. Checks all Next calls including repeated exhaustion.",
+    "theorems": [
+      "GoLean.Runtime.CallersFrames.callersFrames_preserves"
+    ],
+    "check": "difftest/runtime/callers-frames/check.go"
+  },
+  "Frames.Next": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/CallersFrames.lean",
+    "model_symbol": "GoLean.Runtime.CallersFrames.next",
+    "claim": "Returns the next resolved frame in order, skips invalid zero addresses, reports whether a further frame exists, and returns a zero frame on exhaustion.",
+    "limits": "All lists of length zero through four over three non-inline return PCs and invalid zero, plus four prefixes of a compiler-produced inline chain and three sequences using a runtime.main frame. No seeds. Starts from resolved frame labels. Out of scope are missing explicit virtual PCs before a subsequent raw PC, cgo symbolization, PC-table decoding, concurrent mutation, architecture variation and full source paths.",
+    "configurations": "Pinned native public runtime APIs, genuine stack captures, static fixture names and line directives, exact normalized PCs and reflect entry addresses. Checks all Next calls including repeated exhaustion.",
+    "theorems": [
+      "GoLean.Runtime.CallersFrames.next_single",
+      "GoLean.Runtime.CallersFrames.next_exhausted"
+    ],
+    "check": "difftest/runtime/callers-frames/check.go"
+  },
+  "GOMAXPROCS": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/SchedulerQueries.lean",
+    "model_symbol": "GoLean.Runtime.SchedulerQueries.gomaxprocs",
+    "claim": "Returns the previous native processor setting, leaves it unchanged for nonpositive requests, and sets it for bounded positive requests.",
+    "limits": "Current settings 1–4 and all requests -2 through 4, including repeated same-value updates. Excludes automatic default updates, wasm clamping, very large values, and concurrent calls. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native public runtime APIs, independent bounded state and OS observations, and goroutine barriers with cleanup. Original scheduler processor setting restored before the subprocess exits.",
+    "theorems": [
+      "GoLean.Runtime.SchedulerQueries.gomaxprocs_query"
+    ],
+    "check": "difftest/runtime/scheduler-queries/check.go"
+  },
+  "NumCPU": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/SchedulerQueries.lean",
+    "model_symbol": "GoLean.Runtime.SchedulerQueries.numCPU",
+    "claim": "Returns the startup count of available logical CPUs across changes to the scheduler processor setting.",
+    "limits": "One native startup CPU count checked at four GOMAXPROCS settings. The external count assumes stable CPU availability and uses Darwin getconf _NPROCESSORS_ONLN or Linux thread affinity from procfs. Changing affinity or CPU availability is out of scope. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native public runtime APIs, independent bounded state and OS observations, and goroutine barriers with cleanup. Original scheduler processor setting restored before the subprocess exits.",
+    "theorems": [
+      "GoLean.Runtime.SchedulerQueries.numCPU_snapshot"
+    ],
+    "check": "difftest/runtime/scheduler-queries/check.go"
+  },
+  "NumGoroutine": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/SchedulerQueries.lean",
+    "model_symbol": "GoLean.Runtime.SchedulerQueries.numGoroutine",
+    "claim": "Counts the main goroutine and bounded live user goroutines held at a barrier, then returns to one after cleanup.",
+    "limits": "A dedicated standalone driver with one scheduler processor and 0–8 controlled workers. Excludes concurrent creation and retirement during sampling, detailed runtime-system accounting and scheduler races. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native public runtime APIs, independent bounded state and OS observations, and goroutine barriers with cleanup. Original scheduler processor setting restored before the subprocess exits.",
+    "theorems": [
+      "GoLean.Runtime.SchedulerQueries.numGoroutine_active"
+    ],
+    "check": "difftest/runtime/scheduler-queries/check.go"
+  },
+  "TypeAssertionError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/ErrorFormat.lean",
+    "model_symbol": "GoLean.Runtime.ErrorFormat.assertionError",
+    "claim": "Formats failed type assertions using resolved interface and type names, missing method and same-name disambiguation.",
+    "limits": "Six genuine panics cover nil, typed source interface, different names, missing methods, different scopes and different packages. Type metadata decoding, invalid descriptors and arbitrary panic values are out of scope.",
+    "configurations": "Pinned native public assertion-errors and a runtime test-only bridge to the other exact declarations. Both compiled implementations compare against static error strings or strconv.FormatUint and suffix length.",
+    "theorems": [
+      "GoLean.Runtime.ErrorFormat.assertion_nil"
+    ],
+    "check": "difftest/runtime/error-format/check.go"
+  },
+  "errorString.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/ErrorFormat.lean",
+    "model_symbol": "GoLean.Runtime.ErrorFormat.errorString",
+    "claim": "Prepends the runtime error prefix to the underlying message.",
+    "limits": "Five deterministic textual messages cover empty, UTF-8, padding, a tab and an existing prefix. Raw invalid UTF-8 and unbounded size are outside the comparison.",
+    "configurations": "Pinned native public assertion-errors and a runtime test-only bridge to the other exact declarations. Both compiled implementations compare against static error strings or strconv.FormatUint and suffix length.",
+    "theorems": [
+      "GoLean.Runtime.ErrorFormat.errorString_prefix"
+    ],
+    "check": "difftest/runtime/error-format/check.go"
+  },
+  "plainError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/ErrorFormat.lean",
+    "model_symbol": "GoLean.Runtime.ErrorFormat.plainError",
+    "claim": "Returns the underlying message unchanged.",
+    "limits": "Five deterministic textual messages cover empty, UTF-8, padding, a tab and an existing prefix. Raw invalid UTF-8 and unbounded size are outside the comparison.",
+    "configurations": "Pinned native public assertion-errors and a runtime test-only bridge to the other exact declarations. Both compiled implementations compare against static error strings or strconv.FormatUint and suffix length.",
+    "theorems": [
+      "GoLean.Runtime.ErrorFormat.plainError_identity"
+    ],
+    "check": "difftest/runtime/error-format/check.go"
+  },
+  "itoa": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/ErrorFormat.lean",
+    "model_symbol": "GoLean.Runtime.ErrorFormat.itoa",
+    "claim": "Writes unsigned decimal digits at the end of the supplied buffer and returns an alias of that suffix.",
+    "limits": "189 boundary rows at capacities 20, 21 and 64 plus 60,000 uint64 rows and capacities 20–64 drawn from PCG seeds (17,0), (103,0), (2027,0). Excludes buffers shorter than the documented minimum. Lean models suffix offset and contents, Go also checks alias and untouched prefix.",
+    "configurations": "Pinned native public assertion-errors and a runtime test-only bridge to the other exact declarations. Both compiled implementations compare against static error strings or strconv.FormatUint and suffix length.",
+    "theorems": [
+      "GoLean.Runtime.ErrorFormat.itoa_zero"
+    ],
+    "check": "difftest/runtime/error-format/check.go"
+  },
+  "appendIntStr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/BoundsFormat.lean",
+    "model_symbol": "GoLean.Runtime.BoundsFormat.appendIntStr",
+    "claim": "Preserves the supplied prefix and appends the decimal form of the signed or unsigned 64-bit input.",
+    "limits": "78 explicit rows and 60,000 PCG rows (seeds (17,0), (103,0), (2027,0)), with signed extremal values, both signedness flags and three textual prefixes. Buffer identity and invalid UTF-8 prefixes are outside scope.",
+    "configurations": "Pinned native direct calls via a runtime test-only bridge plus genuine panics. Both compiled implementations compare against native strconv, independently constructed expected strings and fixture data.",
+    "theorems": [
+      "GoLean.Runtime.BoundsFormat.append_zero"
+    ],
+    "check": "difftest/runtime/bounds-format/check.go"
+  },
+  "boundsError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/BoundsFormat.lean",
+    "model_symbol": "GoLean.Runtime.BoundsFormat.boundsError",
+    "claim": "Formats the pinned runtime bounds code and signedness with the corresponding decimal values and negative variants.",
+    "limits": "81 constructed errors spanning the nine valid code choices and 15 genuine index, slice and conversion panics. Negative values for conversion and invalid codes are excluded.",
+    "configurations": "Pinned native direct calls via a runtime test-only bridge plus genuine panics. Both compiled implementations compare against native strconv, independently constructed expected strings and fixture data.",
+    "theorems": [
+      "GoLean.Runtime.BoundsFormat.bounds_negative_index"
+    ],
+    "check": "difftest/runtime/bounds-format/check.go"
+  },
+  "boundsError.RuntimeError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/BoundsFormat.lean",
+    "model_symbol": "GoLean.Runtime.BoundsFormat.boundsRuntimeError",
+    "claim": "Implements the runtime error marker and returns normally.",
+    "limits": "81 constructed bounds errors and 15 genuine panic values.",
+    "configurations": "Pinned native direct calls via a runtime test-only bridge plus genuine panics. Both compiled implementations compare against native strconv, independently constructed expected strings and fixture data.",
+    "theorems": [
+      "GoLean.Runtime.BoundsFormat.bounds_marker"
+    ],
+    "check": "difftest/runtime/bounds-format/check.go"
+  },
+  "errorAddressString.Addr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/BoundsFormat.lean",
+    "model_symbol": "GoLean.Runtime.BoundsFormat.address",
+    "claim": "Returns the stored uintptr address.",
+    "limits": "16 constructed values, including zero and maximum uintptr. Actual fault handling is outside scope.",
+    "configurations": "Pinned native direct calls via a runtime test-only bridge plus genuine panics. Both compiled implementations compare against native strconv, independently constructed expected strings and fixture data.",
+    "theorems": [
+      "GoLean.Runtime.BoundsFormat.address_stored"
+    ],
+    "check": "difftest/runtime/bounds-format/check.go"
+  },
+  "errorAddressString.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/BoundsFormat.lean",
+    "model_symbol": "GoLean.Runtime.BoundsFormat.addressError",
+    "claim": "Prepends the runtime error prefix to the stored message.",
+    "limits": "16 constructed values over four text messages and four uintptr addresses; no actual fault handling.",
+    "configurations": "Pinned native direct calls via a runtime test-only bridge plus genuine panics. Both compiled implementations compare against native strconv, independently constructed expected strings and fixture data.",
+    "theorems": [
+      "GoLean.Runtime.BoundsFormat.address_text"
+    ],
+    "check": "difftest/runtime/bounds-format/check.go"
+  },
+  "errorAddressString.RuntimeError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/BoundsFormat.lean",
+    "model_symbol": "GoLean.Runtime.BoundsFormat.addressRuntimeError",
+    "claim": "Implements the runtime error marker and returns normally.",
+    "limits": "16 constructed values; no forced memory faults.",
+    "configurations": "Pinned native direct calls via a runtime test-only bridge plus genuine panics. Both compiled implementations compare against native strconv, independently constructed expected strings and fixture data.",
+    "theorems": [
+      "GoLean.Runtime.BoundsFormat.address_marker"
+    ],
+    "check": "difftest/runtime/bounds-format/check.go"
+  },
+  "plainError.RuntimeError": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/BoundsFormat.lean",
+    "model_symbol": "GoLean.Runtime.BoundsFormat.plainRuntimeError",
+    "claim": "Implements the runtime error marker and returns normally.",
+    "limits": "Four constructed messages including empty and Unicode.",
+    "configurations": "Pinned native direct calls via a runtime test-only bridge plus genuine panics. Both compiled implementations compare against native strconv, independently constructed expected strings and fixture data.",
+    "theorems": [
+      "GoLean.Runtime.BoundsFormat.plain_marker"
+    ],
+    "check": "difftest/runtime/bounds-format/check.go"
+  },
+  "GOROOT": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/BuildQueries.lean",
+    "model_symbol": "GoLean.Runtime.BuildQueries.goroot",
+    "claim": "Returns a nonempty startup GOROOT or the link-time root, including the empty root with trimpath.",
+    "limits": "Four startup environment profiles in each of two binaries, with later Setenv and Unsetenv tested in the child. Windows environment normalization and non-native targets are outside scope. Eight subprocess profiles and three phases each, no seeds.",
+    "configurations": "Pinned native public runtime APIs, toolchain root from the verifier or go env, pinned version and executable build metadata, and the directly known absence of C calls in pure Go.",
+    "theorems": [
+      "GoLean.Runtime.BuildQueries.goroot_fallback",
+      "GoLean.Runtime.BuildQueries.goroot_startup"
+    ],
+    "check": "difftest/runtime/build-queries/check.go",
+    "review": "coverage/packages/runtime/GOROOT.md",
+    "control": "coverage/packages/runtime/controls/GOROOT/main.go"
+  },
+  "Version": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/BuildQueries.lean",
+    "model_symbol": "GoLean.Runtime.BuildQueries.version",
+    "claim": "Returns the independently pinned build version string across process environment and trimpath profiles.",
+    "limits": "One native Go release with normalized experiment flags, ordinary and trimpath binaries. Development versions and compiler experiment suffixes are outside scope. Eight subprocess profiles and three phases each, no seeds.",
+    "configurations": "Pinned native public runtime APIs, toolchain root from the verifier or go env, pinned version and executable build metadata, and the directly known absence of C calls in pure Go.",
+    "theorems": [
+      "GoLean.Runtime.BuildQueries.version_build"
+    ],
+    "check": "difftest/runtime/build-queries/check.go",
+    "review": "coverage/packages/runtime/Version.md",
+    "control": "coverage/packages/runtime/controls/Version/main.go"
+  },
+  "NumCgoCall": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/BuildQueries.lean",
+    "model_symbol": "GoLean.Runtime.BuildQueries.numCgoCall",
+    "claim": "Returns zero in the checked cgo-disabled processes before and after bounded Go work.",
+    "limits": "The normalized verifier disables cgo. Enabled cgo, nonzero counters, counter concurrency, thread retirement and signed overflow are outside the verified domain. Eight subprocess profiles and three phases each, no seeds.",
+    "configurations": "Pinned native public runtime APIs, toolchain root from the verifier or go env, pinned version and executable build metadata, and the directly known absence of C calls in pure Go.",
+    "theorems": [
+      "GoLean.Runtime.BuildQueries.numCgoCall_zero"
+    ],
+    "check": "difftest/runtime/build-queries/check.go"
+  },
+  "Func.raw": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/FuncDescriptors.lean",
+    "model_symbol": "GoLean.Runtime.FuncDescriptors.raw",
+    "claim": "Preserves descriptor pointer identity, including on an inline descriptor.",
+    "limits": "Three ordinary function descriptors and one compiler-produced inline descriptor. Additional Go-only nil identity check. No fabricated pointers. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native direct in-package fixture bridge with genuine public descriptor lookup, independent reflect entries, static source directives and native findfunc module checks. Lean abstracts metadata to addresses, bounds and line labels.",
+    "theorems": [
+      "GoLean.Runtime.FuncDescriptors.raw_identity"
+    ],
+    "check": "difftest/runtime/func-descriptors/check.go"
+  },
+  "Func.funcInfo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/FuncDescriptors.lean",
+    "model_symbol": "GoLean.Runtime.FuncDescriptors.funcInfo",
+    "claim": "Returns the descriptor address and associates it with its module when that address lies within the pinned module PC line table.",
+    "limits": "Three genuine ordinary descriptors resolve to the main module; the inline descriptor retains its address without a module. Multiple modules and invalid descriptors are outside scope. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native direct in-package fixture bridge with genuine public descriptor lookup, independent reflect entries, static source directives and native findfunc module checks. Lean abstracts metadata to addresses, bounds and line labels.",
+    "theorems": [
+      "GoLean.Runtime.FuncDescriptors.funcInfo_inside"
+    ],
+    "check": "difftest/runtime/func-descriptors/check.go"
+  },
+  "Func.startLine": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/FuncDescriptors.lean",
+    "model_symbol": "GoLean.Runtime.FuncDescriptors.startLine",
+    "claim": "Selects the recorded ordinary start line or the synthesized inline start line.",
+    "limits": "Three ordinary fixture lines and one compiler-produced inline fixture line under the native pinned compiler. Invalid descriptors and different compiler inlining decisions are outside scope. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native direct in-package fixture bridge with genuine public descriptor lookup, independent reflect entries, static source directives and native findfunc module checks. Lean abstracts metadata to addresses, bounds and line labels.",
+    "theorems": [
+      "GoLean.Runtime.FuncDescriptors.startLine_variants"
+    ],
+    "check": "difftest/runtime/func-descriptors/check.go"
+  },
+  "Stack": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/StackThread.lean",
+    "model_symbol": "GoLean.Runtime.StackThread.stack",
+    "claim": "Writes the bounded prefix of the current goroutine stack and returns the byte count without changing the unwritten suffix.",
+    "limits": "Current goroutine only. All capacities from zero through full fixture trace length plus one, nil and nonnil empty buffers, and a 4096-byte buffer. Lean uses already rendered bytes after independent header and frame order checks; full formatting and all-goroutine snapshots are outside scope. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native public runtime.Stack on the current goroutine and in-package test-only observations of external depth and thread links for normal public lock and unlock calls.",
+    "theorems": [
+      "GoLean.Runtime.StackThread.stack_zero"
+    ],
+    "check": "difftest/runtime/stack-thread/check.go"
+  },
+  "LockOSThread": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/StackThread.lean",
+    "model_symbol": "GoLean.Runtime.StackThread.lock",
+    "claim": "Increments bounded external lock depth and links the current goroutine and OS thread.",
+    "limits": "Eight bounded traces, depth up to three, internal depth zero. Direct state and same-thread identity checked across yields; template thread initialization, overflow and other scheduler interactions are outside scope. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native public runtime.Stack on the current goroutine and in-package test-only observations of external depth and thread links for normal public lock and unlock calls.",
+    "theorems": [
+      "GoLean.Runtime.StackThread.lock_linked"
+    ],
+    "check": "difftest/runtime/stack-thread/check.go"
+  },
+  "UnlockOSThread": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/StackThread.lean",
+    "model_symbol": "GoLean.Runtime.StackThread.unlock",
+    "claim": "Decrements nonzero external depth, unwires the goroutine and thread at depth zero, and leaves an unlocked goroutine unchanged.",
+    "limits": "Eight bounded traces including redundant unlock, nested unlock, and reuse after release, with no internal lock. Worker lock state is restored before the goroutine is joined. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native public runtime.Stack on the current goroutine and in-package test-only observations of external depth and thread links for normal public lock and unlock calls.",
+    "theorems": [
+      "GoLean.Runtime.StackThread.unlock_final",
+      "GoLean.Runtime.StackThread.unlock_unlinked"
+    ],
+    "check": "difftest/runtime/stack-thread/check.go"
+  },
+  "Gosched": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/GoroutineControl.lean",
+    "model_symbol": "GoLean.Runtime.GoroutineControl.gosched",
+    "claim": "After an ordinary yield, the goroutine resumes its continuation and normal deferred calls run at frame return.",
+    "limits": "75 exact traces across one to five frames, zero to four defers per frame, and one to three yields. Scheduler dispatch ordering, fairness, timeouts and concurrency with unrelated goroutines are outside scope. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native public runtime calls in dedicated goroutines, starting at an explicit release barrier and joined through a registered completion defer. Exact traces compared with an independently assembled expectation.",
+    "theorems": [
+      "GoLean.Runtime.GoroutineControl.gosched_continuation"
+    ],
+    "check": "difftest/runtime/goroutine-control/check.go"
+  },
+  "Goexit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/GoroutineControl.lean",
+    "model_symbol": "GoLean.Runtime.GoroutineControl.goexit",
+    "claim": "Terminates the goroutine without continuing from the call, runs registered defers in unwind order, and yields nil from recover in those defers.",
+    "limits": "25 exact traces across one to five frames and zero to four defers per frame. Excludes panic during cleanup, active panic at entry, main goroutine termination, and runtime-internal defer representation. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native public runtime calls in dedicated goroutines, starting at an explicit release barrier and joined through a registered completion defer. Exact traces compared with an independently assembled expectation.",
+    "theorems": [
+      "GoLean.Runtime.GoroutineControl.goexit_discards_continuation",
+      "GoLean.Runtime.GoroutineControl.goexit_two_defers"
+    ],
+    "check": "difftest/runtime/goroutine-control/check.go"
+  },
+  "SetDefaultGOMAXPROCS": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/ProfileDefault.lean",
+    "model_symbol": "GoLean.Runtime.ProfileDefault.setDefaultGOMAXPROCS",
+    "claim": "Immediately restores the platform CPU default after an explicit processor setting, regardless of startup GOMAXPROCS.",
+    "limits": "Nine rows across unset, 1, and 3 startup values and explicit settings 1, 4, and the startup CPU count. Container limits and periodic updates disabled in the owned subprocesses. Dynamic affinity, automatic update behavior, and cgroup limits remain outside scope. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native public runtime APIs, owned subprocess environments and synchronized fixture goroutines. Expectations use the settled NumCPU count or the number of registered fixture workers and known stack symbols.",
+    "theorems": [
+      "GoLean.Runtime.ProfileDefault.setDefault_uses_platform"
+    ],
+    "check": "difftest/runtime/profile-default/check.go"
+  },
+  "GoroutineProfile": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/ProfileDefault.lean",
+    "model_symbol": "GoLean.Runtime.ProfileDefault.goroutineProfile",
+    "claim": "Reports the stationary goroutine count, writes complete available records only when the buffer is sufficient, and leaves unwritten records unchanged.",
+    "limits": "30 destination-size cases for zero to four controlled workers plus five nil-slice Go checks. Successful captures resolve the fixture worker and current goroutine PCs, and Go checks cleared record padding. The model abstracts from stack walking, collection ordering, races and records deeper than the bounded fixture. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native public runtime APIs, owned subprocess environments and synchronized fixture goroutines. Expectations use the settled NumCPU count or the number of registered fixture workers and known stack symbols.",
+    "theorems": [
+      "GoLean.Runtime.ProfileDefault.goroutineProfile_short",
+      "GoLean.Runtime.ProfileDefault.goroutineProfile_exact"
+    ],
+    "check": "difftest/runtime/profile-default/check.go"
+  },
+  "ThreadCreateProfile": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/ProfileBuffers.lean",
+    "model_symbol": "GoLean.Runtime.ProfileBuffers.threadCreateProfile",
+    "claim": "Reports the current snapshot record count and writes records only when the destination is sufficient.",
+    "limits": "A dedicated process holds two workers on distinct OS threads. Six destination sizes relative to a genuine count sample, plus a Go-only nil query. Does not assume the same count or creation order across calls; requires a valid stack PC in the successful profile. Deterministic fixtures with no random seeds. Abstracted stack collection and decoding.",
+    "configurations": "Pinned native public runtime APIs in owned subprocesses. Validates the per-call counted size gate against the public contract and checks genuine fixture observations separately.",
+    "theorems": [
+      "GoLean.Runtime.ProfileBuffers.thread_short"
+    ],
+    "check": "difftest/runtime/profile-buffers/check.go"
+  },
+  "BlockProfile": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/ProfileBuffers.lean",
+    "model_symbol": "GoLean.Runtime.ProfileBuffers.blockProfile",
+    "claim": "Reports and copies a settled block profile only into a sufficient buffer, preserving all unwritten records.",
+    "limits": "Dedicated process samples three proven blocked receives and then disables sampling. Includes an empty profile and every capacity through the observed nonempty profile count plus one. Tests positive sampled records and fixture frame membership, without asserting unrelated event count/order or cycle magnitudes. Deterministic fixtures with no random seeds. Abstracted stack collection and decoding.",
+    "configurations": "Pinned native public runtime APIs in owned subprocesses. Validates the per-call counted size gate against the public contract and checks genuine fixture observations separately.",
+    "theorems": [
+      "GoLean.Runtime.ProfileBuffers.block_exact"
+    ],
+    "check": "difftest/runtime/profile-buffers/check.go"
+  },
+  "SetBlockProfileRate": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/ProfileRates.lean",
+    "model_symbol": "GoLean.Runtime.ProfileRates.setBlockProfileRate",
+    "claim": "Stores zero for disabled sampling, one for recording all events, or the converted bounded cycle interval with floor one.",
+    "limits": "Ten native rate transitions, including negative values and positive conversions with bounded exact products. Uses actual ticks-per-second and a test-only raw rate observer. Excludes large overflow, fractional rounding edge cases, and event sampling comparisons. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native public APIs in an owned test-only subprocess. Rate settings are restored or disabled before process exit and the blocking worker is joined.",
+    "theorems": [
+      "GoLean.Runtime.ProfileRates.block_disabled"
+    ],
+    "check": "difftest/runtime/profile-rates/check.go"
+  },
+  "SetMutexProfileFraction": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/ProfileRates.lean",
+    "model_symbol": "GoLean.Runtime.ProfileRates.setMutexProfileFraction",
+    "claim": "Returns the previous fraction, stores a nonnegative argument, and treats negative arguments as queries.",
+    "limits": "Nine sequential calls cover disabled, record-all, larger fraction, repeat and negative queries. Concurrency and random event sampling math are outside scope. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native public APIs in an owned test-only subprocess. Rate settings are restored or disabled before process exit and the blocking worker is joined.",
+    "theorems": [
+      "GoLean.Runtime.ProfileRates.mutex_fraction_query"
+    ],
+    "check": "difftest/runtime/profile-rates/check.go"
+  },
+  "MutexProfile": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/ProfileRates.lean",
+    "model_symbol": "GoLean.Runtime.ProfileRates.mutexProfile",
+    "claim": "Copies complete mutex profile records only into sufficient destinations and preserves the rest.",
+    "limits": "Settled subprocess profile from one controlled contended mutex. All sizes through snapshot record count plus one, and genuine release fixture PC membership. Counts and durations of unrelated records are unspecified. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native public APIs in an owned test-only subprocess. Rate settings are restored or disabled before process exit and the blocking worker is joined.",
+    "theorems": [
+      "GoLean.Runtime.ProfileRates.mutex_profile_short"
+    ],
+    "check": "difftest/runtime/profile-rates/check.go"
+  },
+  "CPUProfile": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/ProfileRates.lean",
+    "model_symbol": "GoLean.Runtime.ProfileRates.cpuProfile",
+    "claim": "Panics with the documented obsolete entry-point text.",
+    "limits": "Single native direct call recovered as a string panic, with no CPU profiling enabled. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native public APIs in an owned test-only subprocess. Rate settings are restored or disabled before process exit and the blocking worker is joined.",
+    "theorems": [
+      "GoLean.Runtime.ProfileRates.cpu_profile_panics"
+    ],
+    "check": "difftest/runtime/profile-rates/check.go"
+  },
+  "gogetenv": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/StartupEnv.lean",
+    "model_symbol": "GoLean.Runtime.StartupEnv.gogetenv",
+    "claim": "Returns the first matching case-sensitive startup key value after the separator or an empty string on absence.",
+    "limits": "55 rows from five synthetic environments and 11 keys, covering missing, empty, prefix, case, duplicates, embedded equals and Unicode. Windows case folding, uninitialized runtime and non-text environment entries are outside scope. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native direct runtime calls through test-only bridges. Owned child processes have synthetic environments only and check startup snapshots before and after Setenv and Unsetenv.",
+    "theorems": [
+      "GoLean.Runtime.StartupEnv.gogetenv_empty"
+    ],
+    "check": "difftest/runtime/startup-env/check.go"
+  },
+  "getGodebugEarly": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/StartupEnv.lean",
+    "model_symbol": "GoLean.Runtime.StartupEnv.getGodebugEarly",
+    "claim": "Selects the first raw GODEBUG entry on a supported startup platform, distinguishing support from presence.",
+    "limits": "Five owned native Unix-like environment vectors including absent, explicit empty, prefix neighbors and ordered duplicates. Other platform startup conventions and individual debug option parsing are outside scope. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native direct runtime calls through test-only bridges. Owned child processes have synthetic environments only and check startup snapshots before and after Setenv and Unsetenv.",
+    "theorems": [
+      "GoLean.Runtime.StartupEnv.getGodebugEarly_supported"
+    ],
+    "check": "difftest/runtime/startup-env/check.go"
+  },
+  "parseByteCount": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/DebugParsers.lean",
+    "model_symbol": "GoLean.Runtime.DebugParsers.parseByteCount",
+    "claim": "Parses supported decimal and binary byte units within int64, including observed plus and signed-zero spellings.",
+    "limits": "72 explicit syntax and overflow boundaries plus 60,000 generated rows with PCG seeds (17,0), (103,0), (2027,0). Input strings are bounded native text, without invalid UTF-8.",
+    "configurations": "Pinned native direct runtime calls through test-only bridges for pure parser and diagnostic fields. Startup parsing exercised through genuine runtime initialization in owned subprocesses with synthetic environments.",
+    "theorems": [
+      "GoLean.Runtime.DebugParsers.parseByteCount_empty"
+    ],
+    "check": "difftest/runtime/debug-parsers/check.go"
+  },
+  "parsegodebug": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/DebugParsers.lean",
+    "model_symbol": "GoLean.Runtime.DebugParsers.parsegodebug",
+    "claim": "Applies diagnostic option assignments in startup or incremental order, with invalid inputs and already-seen keys handled as in the pinned source.",
+    "limits": "30 rows for only atomic tracebacklabels and an unknown synthetic telemetry key. Runtime safety settings, other options, untrusted environment values and scheduler effects are excluded.",
+    "configurations": "Pinned native direct runtime calls through test-only bridges for pure parser and diagnostic fields. Startup parsing exercised through genuine runtime initialization in owned subprocesses with synthetic environments.",
+    "theorems": [
+      "GoLean.Runtime.DebugParsers.parsegodebug_seen"
+    ],
+    "check": "difftest/runtime/debug-parsers/check.go"
+  },
+  "parseRuntimeDebugVars": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/DebugParsers.lean",
+    "model_symbol": "GoLean.Runtime.DebugParsers.parseRuntimeDebugVars",
+    "claim": "Applies the observed boot diagnostic defaults and overrides, including the profiler stack depth cap.",
+    "limits": "Five isolated native boot environments cover tracebacklabels and profstackdepth, with no compile-time overrides for these options. Other options, initialization internals and scheduler effects are excluded.",
+    "configurations": "Pinned native direct runtime calls through test-only bridges for pure parser and diagnostic fields. Startup parsing exercised through genuine runtime initialization in owned subprocesses with synthetic environments.",
+    "theorems": [
+      "GoLean.Runtime.DebugParsers.parseRuntimeDebugVars_cap"
+    ],
+    "check": "difftest/runtime/debug-parsers/check.go"
+  },
+  "environ": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/EnvReparse.lean",
+    "model_symbol": "GoLean.Runtime.EnvReparse.environ",
+    "claim": "Returns the runtime startup environment entries in original order.",
+    "limits": "Two owned process environments include ordered duplicates, empty and Unicode values, embedded equals and a bare entry. Go also checks stable backing identity and contents after synthetic process environment mutations. The model projects contents only. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native direct runtime calls through test-only bridges. Owned child processes have synthetic environments only. Telemetry and the synthetic link default are restored after each reparse call.",
+    "theorems": [
+      "GoLean.Runtime.EnvReparse.environ_preserves"
+    ],
+    "check": "difftest/runtime/env-reparse/check.go",
+    "control": "difftest/runtime/env-reparse/review/main.go",
+    "review_sources": [
+      "difftest/runtime/env-reparse/review/testdata/env_review_test.go"
+    ],
+    "review": "coverage/packages/runtime/environ.md"
+  },
+  "reparsedebugvars": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/EnvReparse.lean",
+    "model_symbol": "GoLean.Runtime.EnvReparse.reparsedebugvars",
+    "claim": "Reparses atomic diagnostic fields with environment precedence, then link defaults, then zero reset for unseen keys.",
+    "limits": "Ten synthetic setting pairs in each of two owned subprocesses. Only tracebacklabels and traceallocfree are changed; the fixture also checks the profiler depth and unchanged safety default. Other settings, global races and startup reconfiguration are outside scope. Deterministic fixtures with no random seeds.",
+    "configurations": "Pinned native direct runtime calls through test-only bridges. Owned child processes have synthetic environments only. Telemetry and the synthetic link default are restored after each reparse call.",
+    "theorems": [
+      "GoLean.Runtime.EnvReparse.reparse_env_seen",
+      "GoLean.Runtime.EnvReparse.reparse_default_seen",
+      "GoLean.Runtime.EnvReparse.reparse_unseen_reset"
+    ],
+    "check": "difftest/runtime/env-reparse/check.go",
+    "control": "difftest/runtime/env-reparse/review/main.go",
+    "review_sources": [
+      "difftest/runtime/env-reparse/review/testdata/env_review_test.go"
+    ],
+    "review": "coverage/packages/runtime/reparsedebugvars.md"
+  },
+  "StackRecord.Stack": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/StackRecord.lean",
+    "model_symbol": "GoLean.Runtime.StackRecord.stack",
+    "claim": "Returns the prefix before the first zero PC, or all slots when there is no zero.",
+    "limits": "Every first-zero position and full records, with three tails and large native values, one genuine captured profile stack, and 60,000 generated records. PCG seeds (17,0), (103,0), (2027,0). Lean models logical view contents only; Go checks view capacity and backing alias, including zero-length views. Nil receiver and concurrent mutation outside scope.",
+    "configurations": "Pinned native public method directly called on constructed stack record values and a genuine runtime.Callers result. The driver compares Go and Lean against the independently selected first zero position.",
+    "theorems": [
+      "GoLean.Runtime.StackRecord.stack_prefix",
+      "GoLean.Runtime.StackRecord.stack_full"
+    ],
+    "check": "difftest/runtime/stack-record/check.go",
+    "review": "coverage/packages/runtime/StackRecord.Stack.md",
+    "control": "coverage/packages/runtime/controls/StackPrefixes/main.go"
+  },
+  "MemProfileRecord.Stack": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/MemProfileStack.lean",
+    "model_symbol": "GoLean.Runtime.MemProfileStack.stack",
+    "claim": "Returns the PC prefix before the first zero slot or all slots when no zero appears, independently of memory accounting fields.",
+    "limits": "Every first-zero position and full records with three counter profiles, one genuine runtime.Callers capture, and 60,000 generated records. PCG seeds (17,0), (103,0), (2027,0). Lean models logical view contents and Go checks capacity and backing alias. Profiler sampling and concurrent or nil records are outside scope.",
+    "configurations": "Pinned native public method directly called on constructed runtime.MemProfileRecord and a record populated with actual runtime.Callers PCs. Go and Lean compare with independently chosen prefix boundaries.",
+    "theorems": [
+      "GoLean.Runtime.MemProfileStack.stack_prefix",
+      "GoLean.Runtime.MemProfileStack.stack_full"
+    ],
+    "check": "difftest/runtime/mem-profile-stack/check.go",
+    "review": "coverage/packages/runtime/MemProfileRecord.Stack.md",
+    "control": "coverage/packages/runtime/controls/StackPrefixes/main.go"
+  },
+  "MemProfileRecord.InUseBytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/MemProfileInUse.lean",
+    "model_symbol": "GoLean.Runtime.MemProfileInUse.inUseBytes",
+    "claim": "Returns allocated minus freed byte counters using signed 64-bit wraparound.",
+    "limits": "81 boundary profiles and 60,000 generated records. The four counters vary independently across their signed 64-bit representation, including negative values and overflow. PCG seeds (17,0), (103,0), (2027,0). Live profiling, nil receivers and concurrent mutation outside scope.",
+    "configurations": "Pinned native public method directly called on memory record values. Go and Lean compare with math/big exact signed subtraction reduced to the representable 64-bit range.",
+    "theorems": [
+      "GoLean.Runtime.MemProfileInUse.inUseBytes_signed"
+    ],
+    "check": "difftest/runtime/mem-profile-in-use/check.go",
+    "control": "coverage/packages/runtime/controls/MemProfileInUse/main.go",
+    "review": "coverage/packages/runtime/MemProfileRecord.InUseBytes.md"
+  },
+  "MemProfileRecord.InUseObjects": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/MemProfileInUse.lean",
+    "model_symbol": "GoLean.Runtime.MemProfileInUse.inUseObjects",
+    "claim": "Returns allocated minus freed object counters using signed 64-bit wraparound.",
+    "limits": "81 boundary profiles and 60,000 generated records. The four counters vary independently across their signed 64-bit representation, including negative values and overflow. PCG seeds (17,0), (103,0), (2027,0). Live profiling, nil receivers and concurrent mutation outside scope.",
+    "configurations": "Pinned native public method directly called on memory record values. Go and Lean compare with math/big exact signed subtraction reduced to the representable 64-bit range.",
+    "theorems": [
+      "GoLean.Runtime.MemProfileInUse.inUseObjects_signed"
+    ],
+    "check": "difftest/runtime/mem-profile-in-use/check.go",
+    "control": "coverage/packages/runtime/controls/MemProfileInUse/main.go",
+    "review": "coverage/packages/runtime/MemProfileRecord.InUseObjects.md"
+  },
+  "copyMemProfileRecord": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/ProfileRecordCopy.lean",
+    "model_symbol": "GoLean.Runtime.ProfileRecordCopy.copyMemProfileRecord",
+    "claim": "Transfers object counters, computes byte counters via signed 64-bit multiplication, and copies a padded or truncated 32-slot stack.",
+    "limits": "156 explicit records including sizes 0–40, all overlap sizes 0–31, embedded zero, native maximum PC slots, wrapped arithmetic, and a real runtime.Callers stack. 60,000 generated records with PCG seeds (17,0), (103,0), (2027,0). Uninstrumented Go path only; excludes sanitizers and nil destinations.",
+    "configurations": "Pinned native exact calls through test-only bridge with typed profile records, an independent math/big oracle and direct destination slot expectations. Go checks independent source preservation and overlap behavior; Lean projects destination contents.",
+    "theorems": [
+      "GoLean.Runtime.ProfileRecordCopy.copyMemProfileRecord_accounting",
+      "GoLean.Runtime.ProfileRecordCopy.copyMemProfileRecord_slot"
+    ],
+    "check": "difftest/runtime/profile-record-copy/check.go",
+    "review": "coverage/packages/runtime/copyMemProfileRecord.md",
+    "control": "difftest/runtime/profile-record-copy/review/main.go",
+    "review_sources": [
+      "difftest/runtime/profile-record-copy/review/testdata/profile_record_copy_review_test.go"
+    ]
+  },
+  "copyBlockProfileRecord": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/ProfileRecordCopy.lean",
+    "model_symbol": "GoLean.Runtime.ProfileRecordCopy.copyBlockProfileRecord",
+    "claim": "Transfers count and cycle fields and copies a padded or truncated 32-slot stack without changing individual PCs.",
+    "limits": "156 explicit records including sizes 0–40, all overlap sizes 0–31, embedded zero, native maximum PC slots, wrapped arithmetic, and a real runtime.Callers stack. 60,000 generated records with PCG seeds (17,0), (103,0), (2027,0). Uninstrumented Go path only; excludes sanitizers and nil destinations.",
+    "configurations": "Pinned native exact calls through test-only bridge with typed profile records, an independent math/big oracle and direct destination slot expectations. Go checks independent source preservation and overlap behavior; Lean projects destination contents.",
+    "theorems": [
+      "GoLean.Runtime.ProfileRecordCopy.copyBlockProfileRecord_accounting",
+      "GoLean.Runtime.ProfileRecordCopy.copyBlockProfileRecord_slot"
+    ],
+    "check": "difftest/runtime/profile-record-copy/check.go",
+    "review": "coverage/packages/runtime/copyBlockProfileRecord.md",
+    "control": "difftest/runtime/profile-record-copy/review/main.go",
+    "review_sources": [
+      "difftest/runtime/profile-record-copy/review/testdata/profile_record_copy_review_test.go"
+    ]
+  },
+  "MemProfile": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/MemProfile.lean",
+    "model_symbol": "GoLean.Runtime.MemProfile.memProfile",
+    "claim": "Filters settled allocation sites for inuseZero and copies full records into sufficient buffers without writing any result when the buffer is short.",
+    "limits": "Two flag settings and six capacities for each, plus nil Go queries. Owned subprocess records one retained and one reclaimed allocation site at full sampling; Go checks their genuine PCs and counters and compares every fitting buffer as a full multiset of byte counters, object counters and 32 raw stack slots. Site order, concurrent events, pre-first-GC fallback, and collection or sampling internals are outside scope. No random seeds.",
+    "configurations": "Pinned native public runtime.MemProfile in an owned process using synthetic startup sampling settings, manually settled GC cycles, and independent allocation-site membership and buffer checks. Lean models the gate and selection of complete records in the settled observed input profile.",
+    "theorems": [
+      "GoLean.Runtime.MemProfile.memProfile_all",
+      "GoLean.Runtime.MemProfile.memProfile_live",
+      "GoLean.Runtime.MemProfile.memProfile_short",
+      "GoLean.Runtime.MemProfile.memProfile_filtered_short"
+    ],
+    "check": "difftest/runtime/mem-profile/check.go",
+    "review": "coverage/packages/runtime/MemProfile.md",
+    "control": "difftest/runtime/mem-profile/review/main.go"
+  },
+  "funcNameForPrint": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/FunctionName.lean",
+    "model_symbol": "GoLean.Runtime.FunctionName.funcNameForPrint",
+    "claim": "Preserves unparameterized names and replaces each balanced compiler-style shape group with an ellipsis while preserving surrounding name text.",
+    "limits": "120 explicit textual cases, three genuine function metadata names, and 60,000 names with zero to two balanced outer groups and nested brackets. PCG seeds (17,0), (103,0), (2027,0). Malformed brackets, more than two outer groups, and raw invalid UTF-8 are outside scope.",
+    "configurations": "Pinned native exact direct calls via a runtime test-only bridge. Go and Lean compare against independently assembled outputs with genuine compiler function labels separately checked.",
+    "theorems": [
+      "GoLean.Runtime.FunctionName.funcNameForPrint_plain",
+      "GoLean.Runtime.FunctionName.funcNameForPrint_group",
+      "GoLean.Runtime.FunctionName.funcNameForPrint_nested_group",
+      "GoLean.Runtime.FunctionName.funcNameForPrint_two_groups"
+    ],
+    "check": "difftest/runtime/function-name/check.go",
+    "review": "coverage/packages/runtime/funcNameForPrint.md",
+    "control": "difftest/runtime/function-name/review/main.go",
+    "review_sources": [
+      "difftest/runtime/function-name/review/testdata/function_name_review_test.go"
+    ]
+  },
+  "funcNamePiecesForPrint": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/FunctionNamePieces.lean",
+    "model_symbol": "GoLean.Runtime.FunctionNamePieces.funcNamePiecesForPrint",
+    "claim": "Returns the exact five printable name pieces, replacing each supported outer shape group with an ellipsis and preserving surrounding text.",
+    "limits": "180 explicit textual profiles plus 60,000 generated names across PCG seeds (17,0), (103,0), (2027,0). Balanced names with zero to two outer groups, including nested brackets, UTF-8, and empty delimiters. Malformed brackets, more than two outer groups and invalid UTF-8 are outside scope.",
+    "configurations": "Pinned native exact direct calls via the Go runtime native test bridge. Go and Lean compare each return field against output independently constructed from the input fragments.",
+    "theorems": [
+      "GoLean.Runtime.FunctionNamePieces.funcNamePiecesForPrint_plain",
+      "GoLean.Runtime.FunctionNamePieces.funcNamePiecesForPrint_one",
+      "GoLean.Runtime.FunctionNamePieces.funcNamePiecesForPrint_two"
+    ],
+    "check": "difftest/runtime/function-name-pieces/check.go",
+    "review": "coverage/packages/runtime/funcNamePiecesForPrint.md",
+    "control": "difftest/runtime/function-name-pieces/review/main.go",
+    "review_sources": [
+      "difftest/runtime/function-name-pieces/review/testdata/function_name_pieces_review_test.go"
+    ]
+  },
+  "fmtNSAsMS": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/NanosecondsFormat.lean",
+    "model_symbol": "GoLean.Runtime.NanosecondsFormat.fmtNSAsMS",
+    "claim": "Formats uint64 nanoseconds as truncated milliseconds with two-digit precision below 10ms and whole milliseconds otherwise, storing zero at the buffer start and other results in the suffix.",
+    "limits": "57 explicit boundaries and 60,000 cases across PCG seeds (17,0), (103,0), (2027,0), with suitable buffers of 16–40 bytes. Go also checks alias, buffer offsets and untouched neighboring contents. Undersized buffers and GC integration are outside scope.",
+    "configurations": "Pinned native exact direct calls via test-only runtime bridge. Go and Lean compare with independently formatted expected strings and buffer offsets.",
+    "theorems": [
+      "GoLean.Runtime.NanosecondsFormat.fmtNSAsMS_zero",
+      "GoLean.Runtime.NanosecondsFormat.fmtNSAsMS_whole",
+      "GoLean.Runtime.NanosecondsFormat.fmtNSAsMS_fraction"
+    ],
+    "check": "difftest/runtime/nanoseconds-format/check.go",
+    "review": "coverage/packages/runtime/fmtNSAsMS.md",
+    "control": "difftest/runtime/nanoseconds-format/review/main.go",
+    "review_sources": [
+      "difftest/runtime/nanoseconds-format/review/testdata/nanoseconds_format_review_test.go"
+    ]
+  },
+  "printFuncName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/PrintFunctionName.lean",
+    "model_symbol": "GoLean.Runtime.PrintFunctionName.printFuncName",
+    "claim": "Emits panic for the exact internal panic function name. Preserves other plain names and replaces each balanced type argument group with an ellipsis marker, preserving text around the groups.",
+    "limits": "Models emitted text for ordinary UTF-8 names with up to two balanced type argument groups. The native check captures the exact declaration through the goroutine-local runtime buffer. Actual stderr routing, malformed names and panic-time logging are outside scope.",
+    "configurations": "1,365 deterministic rows on native Go 1.27.0. Includes exact and near-miss panic names, nested groups, Unicode and punctuation. No seeds.",
+    "theorems": [
+      "GoLean.Runtime.PrintFunctionName.printFuncName_panic",
+      "GoLean.Runtime.PrintFunctionName.printFuncName_plain",
+      "GoLean.Runtime.PrintFunctionName.printFuncName_one",
+      "GoLean.Runtime.PrintFunctionName.printFuncName_two"
+    ],
+    "check": "difftest/runtime/print-function-name/check.go",
+    "review": "coverage/packages/runtime/printFuncName.md",
+    "control": "difftest/runtime/print-function-name/control/main.go",
+    "review_sources": [
+      "difftest/runtime/print-function-name/control/testdata/control_test.go"
+    ]
+  },
+  "printint": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/PrintInt.lean",
+    "model_symbol": "GoLean.Runtime.PrintInt.printint",
+    "claim": "Emits the decimal digits of the signed 64-bit integer magnitude, prefixed with a minus sign exactly for negative values. Handles the full magnitude of the signed minimum.",
+    "limits": "Models emitted bytes and uses mathematical magnitude for Go unsigned conversion and negation. Reuses the bounded decimal formatter. Actual stderr routing and panic-time logging are outside scope.",
+    "configurations": "60,625 rows on native Go 1.27.0. Exhausts -256 through 256, crosses positive and negative powers of ten and signed extrema, and samples the 64-bit domain with PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Runtime.PrintInt.printint_nonnegative",
+      "GoLean.Runtime.PrintInt.printint_negative",
+      "GoLean.Runtime.PrintInt.printint_minimum"
+    ],
+    "check": "difftest/runtime/print-int/check.go",
+    "review": "coverage/packages/runtime/printint.md",
+    "control": "difftest/runtime/print-int/review/main.go",
+    "review_sources": [
+      "difftest/runtime/print-int/review/testdata/print_int_review_test.go"
+    ]
+  },
+  "printuint": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/PrintUint.lean",
+    "model_symbol": "GoLean.Runtime.PrintUint.printuint",
+    "claim": "Emits only the decimal digits of an unsigned 64-bit input, including a single zero for zero and the complete 20-digit maximum.",
+    "limits": "Models the emitted suffix of the fixed 20-byte buffer. Reuses the bounded decimal formatter. Actual stderr routing and panic-time logging are outside scope.",
+    "configurations": "60,574 rows on native Go 1.27.0. Exhausts 0 through 512, crosses powers of ten and the signed-to-unsigned boundary, includes unsigned extrema, and samples the 64-bit domain with PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Runtime.PrintUint.printuint_suffix",
+      "GoLean.Runtime.PrintUint.printuint_small",
+      "GoLean.Runtime.PrintUint.printuint_maximum"
+    ],
+    "check": "difftest/runtime/print-uint/check.go",
+    "review": "coverage/packages/runtime/printuint.md",
+    "control": "difftest/runtime/print-uint/review/main.go",
+    "review_sources": [
+      "difftest/runtime/print-uint/review/testdata/print_uint_review_test.go"
+    ]
+  },
+  "printbool": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/PrintBool.lean",
+    "model_symbol": "GoLean.Runtime.PrintBool.printbool",
+    "claim": "Emits exactly the lowercase Boolean spelling, without a separator or newline.",
+    "limits": "Models emitted bytes under the normal printing path. Actual stderr routing and panic-time logging are outside scope.",
+    "configurations": "Exhaustive false and true inputs on native Go 1.27.0. No seeds.",
+    "theorems": [
+      "GoLean.Runtime.PrintBool.printbool_false",
+      "GoLean.Runtime.PrintBool.printbool_true"
+    ],
+    "check": "difftest/runtime/print-bool/check.go",
+    "review": "coverage/packages/runtime/printbool.md",
+    "control": "difftest/runtime/print-bool/review/main.go",
+    "review_sources": [
+      "difftest/runtime/print-bool/review/testdata/print_bool_review_test.go"
+    ]
+  },
+  "printstring": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/PrintString.lean",
+    "model_symbol": "GoLean.Runtime.PrintString.printstring",
+    "claim": "Emits the exact raw bytes of the input Go string, including embedded NUL or malformed UTF-8 bytes, without adding bytes.",
+    "limits": "Models emitted bytes under the normal printing path with enough output capacity. Buffer truncation, actual stderr routing and panic-time logging are outside scope.",
+    "configurations": "60,262 rows on native Go 1.27.0. All 256 one-byte strings, six fixed witnesses, and 60,000 byte strings of lengths 0 to 32 using PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Runtime.PrintString.printstring_preserves_bytes"
+    ],
+    "check": "difftest/runtime/print-string/check.go",
+    "review": "coverage/packages/runtime/printstring.md",
+    "control": "difftest/runtime/print-string/review/main.go",
+    "review_sources": [
+      "difftest/runtime/print-string/review/testdata/print_string_review_test.go"
+    ]
+  },
+  "printnl": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/PrintNewline.lean",
+    "model_symbol": "GoLean.Runtime.PrintNewline.printnl",
+    "claim": "Appends exactly one line-feed byte to the goroutine-local print buffer when capacity permits. A full buffer retains its contents.",
+    "limits": "Models normal printing into a nonnil goroutine-local buffer. Actual stderr routing and panic-time logging are outside scope.",
+    "configurations": "Four deterministic profiles on native Go 1.27.0 with empty and nonempty raw byte prefixes, exact and extra capacity and a full buffer. No seeds.",
+    "theorems": [
+      "GoLean.Runtime.PrintNewline.printnl_full",
+      "GoLean.Runtime.PrintNewline.printnl_fits"
+    ],
+    "check": "difftest/runtime/print-newline/check.go",
+    "review": "coverage/packages/runtime/printnl.md",
+    "control": "difftest/runtime/print-newline/review/main.go",
+    "review_sources": [
+      "difftest/runtime/print-newline/review/testdata/print_newline_review_test.go"
+    ]
+  },
+  "printsp": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/PrintSpace.lean",
+    "model_symbol": "GoLean.Runtime.PrintSpace.printsp",
+    "claim": "Appends exactly one ASCII space byte to the goroutine-local print buffer when capacity permits. A full buffer retains its contents.",
+    "limits": "Models normal printing into a nonnil goroutine-local buffer. Actual stderr routing and panic-time logging are outside scope.",
+    "configurations": "Four deterministic profiles on native Go 1.27.0 with empty and nonempty raw byte prefixes, exact and extra capacity and a full buffer. No seeds.",
+    "theorems": [
+      "GoLean.Runtime.PrintSpace.printsp_full",
+      "GoLean.Runtime.PrintSpace.printsp_fits"
+    ],
+    "check": "difftest/runtime/print-space/check.go",
+    "review": "coverage/packages/runtime/printsp.md",
+    "control": "difftest/runtime/print-space/review/main.go",
+    "review_sources": [
+      "difftest/runtime/print-space/review/testdata/print_space_review_test.go"
+    ]
+  },
+  "printhexopts": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/PrintHexOptions.lean",
+    "model_symbol": "GoLean.Runtime.PrintHexOptions.printhexopts",
+    "claim": "Emits lowercase hexadecimal digits, zero-padded to the requested minimum width when necessary, with an optional 0x before the digit field.",
+    "limits": "Models uint64 inputs and signed widths no greater than 98, for either prefix flag. Covers emitted bytes on the normal printing path with enough output capacity. Wider requests, actual stderr routing and panic-time logging are outside scope.",
+    "configurations": "61,152 rows on native Go 1.27.0. Twelve widths and both flags cover every base-16 power boundary, zero and maximum. An additional 60,000 cases use PCG seeds (17,0), (103,0), (2027,0) with widths -2 to 98.",
+    "theorems": [
+      "GoLean.Runtime.PrintHexOptions.printhexopts_prefix",
+      "GoLean.Runtime.PrintHexOptions.printhexopts_width",
+      "GoLean.Runtime.PrintHexOptions.printhexopts_single",
+      "GoLean.Runtime.PrintHexOptions.printhexopts_maximum"
+    ],
+    "check": "difftest/runtime/print-hex-options/check.go",
+    "review": "coverage/packages/runtime/printhexopts.md",
+    "control": "difftest/runtime/print-hex-options/review/main.go",
+    "review_sources": [
+      "difftest/runtime/print-hex-options/review/testdata/print_hex_options_review_test.go"
+    ]
+  },
+  "printhex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/PrintHex.lean",
+    "model_symbol": "GoLean.Runtime.PrintHex.printhex",
+    "claim": "Emits a mandatory lowercase 0x prefix followed by hexadecimal digits zero-padded to the runtime minimum width when necessary.",
+    "limits": "Models uint64 inputs and signed width settings no greater than 98 on the normal printing path. Go restores the width setting after each fixture. Runtime locking policy, wider requests, stderr routing and panic-time logging are outside scope.",
+    "configurations": "60,576 rows on native Go 1.27.0. Twelve widths cover every base-16 power boundary, zero and maximum. An additional 60,000 cases use PCG seeds (17,0), (103,0), (2027,0) with widths -2 to 98.",
+    "theorems": [
+      "GoLean.Runtime.PrintHex.printhex_prefix",
+      "GoLean.Runtime.PrintHex.printhex_width"
+    ],
+    "check": "difftest/runtime/print-hex/check.go",
+    "review": "coverage/packages/runtime/printhex.md",
+    "control": "difftest/runtime/print-hex/control/main.go",
+    "review_sources": [
+      "difftest/runtime/print-hex/control/testdata/control_test.go"
+    ]
+  },
+  "printquoted": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/PrintQuoted.lean",
+    "model_symbol": "GoLean.Runtime.PrintQuoted.printquoted",
+    "claim": "Emits a double-quoted diagnostic string with printable ASCII preserved except quote and backslash, named newline/return/tab escapes, and lowercase hex escapes selected by rune or malformed input byte.",
+    "limits": "Models complete diagnostic text under normal printing with sufficient output capacity. Reuses pinned UTF-8 decoding and hexadecimal digit formatting models. Actual stderr routing, lock policy and panic-time logging are outside scope.",
+    "configurations": "60,265 cases on native Go 1.27.0. All 256 one-byte strings, nine fixed witnesses, and 60,000 byte strings of lengths 0 to 32 using PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Runtime.PrintQuoted.printquoted_empty",
+      "GoLean.Runtime.PrintQuoted.printquoted_printable",
+      "GoLean.Runtime.PrintQuoted.printquoted_named",
+      "GoLean.Runtime.PrintQuoted.printquoted_replacement",
+      "GoLean.Runtime.PrintQuoted.printquoted_boundaries",
+      "GoLean.Runtime.PrintQuoted.printquoted_control",
+      "GoLean.Runtime.PrintQuoted.printquoted_nonASCII",
+      "GoLean.Runtime.PrintQuoted.printquoted_invalid",
+      "GoLean.Runtime.PrintQuoted.printquoted_del",
+      "GoLean.Runtime.PrintQuoted.printquoted_named_before",
+      "GoLean.Runtime.PrintQuoted.printquoted_newline",
+      "GoLean.Runtime.PrintQuoted.printquoted_return",
+      "GoLean.Runtime.PrintQuoted.printquoted_tab",
+      "GoLean.Runtime.PrintQuoted.printquoted_quote",
+      "GoLean.Runtime.PrintQuoted.printquoted_backslash"
+    ],
+    "check": "difftest/runtime/print-quoted/check.go",
+    "review": "coverage/packages/runtime/printquoted.md",
+    "control": "difftest/runtime/print-quoted/control/main.go",
+    "review_sources": [
+      "difftest/runtime/print-quoted/control/testdata/control_test.go"
+    ]
+  },
+  "printuintptr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/PrintUintptr.lean",
+    "model_symbol": "GoLean.Runtime.PrintUintptr.printuintptr",
+    "claim": "Formats a native unsigned word as a mandatory 0x prefix and lowercase hexadecimal digits, with the runtime minimum digit width preserved.",
+    "limits": "Models integer values representable as uintptr, without pointer conversions. Covers widths no greater than 98, sufficient output capacity and normal printing. Lock policy, wider widths, stderr routing and panic-time logging are outside scope.",
+    "configurations": "60,576 rows on 64-bit native Go 1.27.0. Twelve widths up to 98 cover zero, the maximum native word and every native base-16 power boundary. 60,000 masked native-word cases use PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Runtime.PrintUintptr.printuintptr_prefix",
+      "GoLean.Runtime.PrintUintptr.printuintptr_width"
+    ],
+    "check": "difftest/runtime/print-uintptr/check.go",
+    "review": "coverage/packages/runtime/printuintptr.md",
+    "control": "difftest/runtime/print-uintptr/review/main.go",
+    "review_sources": [
+      "difftest/runtime/print-uintptr/review/testdata/print_uintptr_review_test.go"
+    ]
+  },
+  "printfloat64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/PrintFloat64.lean",
+    "model_symbol": "GoLean.Runtime.PrintFloat64.printfloat64",
+    "claim": "Emits binary64 shortest general-format text without extra bytes, preserving the sign of zero and infinity and rendering NaNs as NaN.",
+    "limits": "Models normal printing with enough destination capacity. Reuses the Lean binary64 formatter selected by shortest general-format AppendFloat. Actual stderr routing and panic-time logging are outside scope.",
+    "configurations": "80,492 rows on native Go 1.27.0. All exponent fields crossed with two signs and five fractions, general-format transition neighborhoods, and 60,000 raw carriers from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Runtime.PrintFloat64.printfloat64_dispatch",
+      "GoLean.Runtime.PrintFloat64.printfloat64_zero",
+      "GoLean.Runtime.PrintFloat64.printfloat64_negative_zero",
+      "GoLean.Runtime.PrintFloat64.printfloat64_infinities",
+      "GoLean.Runtime.PrintFloat64.printfloat64_nan"
+    ],
+    "check": "difftest/runtime/print-float64/check.go",
+    "review": "coverage/packages/runtime/printfloat64.md",
+    "control": "difftest/runtime/print-float64/control/main.go",
+    "review_sources": [
+      "difftest/runtime/print-float64/control/testdata/control_test.go"
+    ]
+  },
+  "printfloat32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/PrintFloat32.lean",
+    "model_symbol": "GoLean.Runtime.PrintFloat32.printfloat32",
+    "claim": "Emits binary32 shortest general-format text without extra bytes, preserving sign on zeros and infinities and rendering NaNs as NaN.",
+    "limits": "Models normal printing with enough destination capacity. Reuses the Lean binary32 formatter and models the widening/narrowing pair by the original binary32 carrier. Actual stderr routing and panic-time logging are outside scope.",
+    "configurations": "62,572 rows on native Go 1.27.0. All exponent fields crossed with two signs and five fractions, general-format transition neighborhoods, and 60,000 raw carriers from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Runtime.PrintFloat32.printfloat32_dispatch",
+      "GoLean.Runtime.PrintFloat32.printfloat32_zero",
+      "GoLean.Runtime.PrintFloat32.printfloat32_negative_zero",
+      "GoLean.Runtime.PrintFloat32.printfloat32_infinities",
+      "GoLean.Runtime.PrintFloat32.printfloat32_nan",
+      "GoLean.Runtime.PrintFloat32.printfloat32_finite"
+    ],
+    "check": "difftest/runtime/print-float32/check.go",
+    "review": "coverage/packages/runtime/printfloat32.md",
+    "control": "difftest/runtime/print-float32/review/main.go",
+    "review_sources": [
+      "difftest/runtime/print-float32/review/testdata/print_float32_review_test.go"
+    ]
+  },
+  "printcomplex128": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/PrintComplex128.lean",
+    "model_symbol": "GoLean.Runtime.PrintComplex128.printcomplex128",
+    "claim": "Emits binary64 shortest general-format components inside parentheses, followed by i for the imaginary component. Inserts a plus only when the imaginary text lacks an existing sign.",
+    "limits": "Models normal printing with enough destination capacity. Reuses the Lean binary64 formatter. Actual stderr routing and panic-time logging are outside scope.",
+    "configurations": "60,225 rows on native Go 1.27.0. Crosses 15 bit-pattern boundaries for each component and adds 60,000 raw carrier pairs from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Runtime.PrintComplex128.printcomplex128_dispatch",
+      "GoLean.Runtime.PrintComplex128.printcomplex128_signed",
+      "GoLean.Runtime.PrintComplex128.printcomplex128_unsigned",
+      "GoLean.Runtime.PrintComplex128.printcomplex128_negative_zero"
+    ],
+    "check": "difftest/runtime/print-complex128/check.go",
+    "review": "coverage/packages/runtime/printcomplex128.md",
+    "control": "difftest/runtime/print-complex128/review/main.go",
+    "review_sources": [
+      "difftest/runtime/print-complex128/review/testdata/print_complex128_review_test.go"
+    ]
+  },
+  "printcomplex64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/PrintComplex64.lean",
+    "model_symbol": "GoLean.Runtime.PrintComplex64.printcomplex64",
+    "claim": "Emits binary32 shortest general-format components inside parentheses, followed by i for the imaginary component. Inserts a plus only when the imaginary text lacks an existing sign.",
+    "limits": "Models normal printing with enough destination capacity. Reuses the Lean binary32 formatter and models the widening/narrowing pair by original binary32 carriers. Actual stderr routing and panic-time logging are outside scope.",
+    "configurations": "60,225 rows on native Go 1.27.0. Crosses 15 bit-pattern boundaries for each component and adds 60,000 raw carrier pairs from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Runtime.PrintComplex64.printcomplex64_signed",
+      "GoLean.Runtime.PrintComplex64.printcomplex64_unsigned",
+      "GoLean.Runtime.PrintComplex64.printcomplex64_negative_zero",
+      "GoLean.Runtime.PrintComplex64.printcomplex64_finite"
+    ],
+    "check": "difftest/runtime/print-complex64/check.go",
+    "control": "difftest/runtime/print-complex64/review/main.go",
+    "review": "coverage/packages/runtime/printcomplex64.md"
+  },
+  "printindented": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/PrintIndented.lean",
+    "model_symbol": "GoLean.Runtime.PrintIndented.printindented",
+    "claim": "Preserves the input bytes in order and inserts a horizontal tab after each line-feed byte, including consecutive or trailing line feeds.",
+    "limits": "Models emitted bytes under the normal printing path with enough output capacity. Buffer truncation, stderr routing and panic-time logging are outside scope.",
+    "configurations": "60,265 cases on native Go 1.27.0. All 256 one-byte strings, nine fixed witnesses, and 60,000 byte strings of lengths 0 to 32 using PCG seeds (17,0), (103,0), (2027,0), with line-feed-biased sampling.",
+    "theorems": [
+      "GoLean.Runtime.PrintIndented.printindented_empty",
+      "GoLean.Runtime.PrintIndented.printindented_newline",
+      "GoLean.Runtime.PrintIndented.printindented_other",
+      "GoLean.Runtime.PrintIndented.printindented_append"
+    ],
+    "check": "difftest/runtime/print-indented/check.go",
+    "control": "difftest/runtime/print-indented/review/main.go",
+    "review": "coverage/packages/runtime/printindented.md"
+  },
+  "printanycustomtype": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Runtime/PrintAnyCustomType.lean",
+    "model_symbol": "GoLean.Runtime.PrintAnyCustomType.printanycustomtype",
+    "claim": "Emits the runtime type name and parenthesized scalar diagnostic. Strings preserve raw bytes and add a tab after each newline inside quotes. Numeric and Boolean values use the corresponding runtime printer, with one pair of parentheses for complex values.",
+    "limits": "Genuine named scalar interface values only. Models a supplied runtime type name and typed value after interface unpacking. The compiler lowers the uintptr case to decimal printuint. The default address-bearing branch, nil interfaces, raw layout, buffer truncation, stderr routing and panic-time logging are outside scope.",
+    "configurations": "60,192 profiles on native Go 1.27.0. All seventeen named scalar kinds, 192 deterministic boundary witnesses, and 60,000 cases across PCG seeds (17,0), (103,0), (2027,0). Native int and uintptr track word size.",
+    "theorems": [
+      "GoLean.Runtime.PrintAnyCustomType.printanycustomtype_text",
+      "GoLean.Runtime.PrintAnyCustomType.printanycustomtype_boolean",
+      "GoLean.Runtime.PrintAnyCustomType.printanycustomtype_signed",
+      "GoLean.Runtime.PrintAnyCustomType.printanycustomtype_unsigned",
+      "GoLean.Runtime.PrintAnyCustomType.printanycustomtype_uintptr",
+      "GoLean.Runtime.PrintAnyCustomType.printanycustomtype_float32",
+      "GoLean.Runtime.PrintAnyCustomType.printanycustomtype_float64",
+      "GoLean.Runtime.PrintAnyCustomType.printanycustomtype_complex64",
+      "GoLean.Runtime.PrintAnyCustomType.printanycustomtype_complex128"
+    ],
+    "check": "difftest/runtime/print-any-custom-type/check.go",
+    "review_sources": [
+      "difftest/runtime/print-any-custom-type/testdata/capture_test.go",
+      "difftest/runtime/print-any-custom-type/testdata/print_any_custom_type_test.go",
+      "difftest/runtime/print-any-custom-type/control/testdata/review_test.go"
+    ],
+    "control": "difftest/runtime/print-any-custom-type/control/main.go",
+    "review": "coverage/packages/runtime/printanycustomtype.md"
+  },
+  "printpointer": {
+    "check": "difftest/runtime/print-pointer/check.go",
+    "claim": "Emits the native pointer carrier as lowercase hexadecimal with a mandatory 0x prefix and the runtime minimum digit width.",
+    "configurations": "Exact in-package Go 1.27.0. 60,140 profiles with 140 nil, object-address, and width boundaries plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Seeds fix object offsets and widths, not process addresses.",
+    "go_version": "1.27.0",
+    "limits": "Projects nil or genuine object pointers to their current native uintptr carriers. Models normal captured output, excluding address allocation, truncation, logging and raw memory operations.",
+    "model": "lean/GoLean/Runtime/PrintPointer.lean",
+    "model_symbol": "GoLean.Runtime.PrintPointer.printpointer",
+    "review_sources": [
+      "difftest/runtime/print-pointer/testdata/capture_test.go",
+      "difftest/runtime/print-pointer/testdata/print_pointer_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.PrintPointer.printpointer_prefix",
+      "GoLean.Runtime.PrintPointer.printpointer_width"
+    ],
+    "control": "difftest/runtime/print-pointer/review/main.go",
+    "review": "coverage/packages/runtime/printpointer.md"
+  },
+  "printslice": {
+    "check": "difftest/runtime/print-slice/check.go",
+    "claim": "Emits decimal length and capacity as [length/capacity], immediately followed by the backing pointer in lowercase hexadecimal with a mandatory 0x prefix and the inherited minimum digit width.",
+    "configurations": "Exact in-package Go 1.27.0. 60,140 profiles: 140 nil, empty, offset, capacity and width boundaries plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Seeds fix offsets, lengths, capacities and widths, not process addresses.",
+    "go_version": "1.27.0",
+    "limits": "Projects slice header metadata and the current native address of nil or genuine byte slices. Models normal captured output. Pointer allocation and layout, truncation and stderr routing are outside scope.",
+    "model": "lean/GoLean/Runtime/PrintSlice.lean",
+    "model_symbol": "GoLean.Runtime.PrintSlice.printslice",
+    "review_sources": [
+      "difftest/runtime/print-slice/testdata/capture_test.go",
+      "difftest/runtime/print-slice/testdata/print_slice_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.PrintSlice.printslice_spec"
+    ],
+    "control": "difftest/runtime/print-slice/review/main.go",
+    "review": "coverage/packages/runtime/printslice.md"
+  },
+  "funcname": {
+    "check": "difftest/runtime/raw-function-name/check.go",
+    "claim": "Returns empty for invalid runtime function metadata or the reserved zero offset. Otherwise returns the raw name bytes up to the NUL terminator at the selected offset.",
+    "configurations": "Exact in-package Go 1.27.0. Sixteen deterministic cases: seven genuine functions and methods with each recorded offset and with a static descriptor using zero offset, plus two missing-PC controls. No seeds.",
+    "go_version": "1.27.0",
+    "limits": "Projects validity and a bounded read-only window of trusted module name metadata. The window preserves the reserved-zero convention and terminator. Invalid offsets, allocation and name rendering for user-facing messages are outside scope.",
+    "model": "lean/GoLean/Runtime/RawFunctionName.lean",
+    "model_symbol": "GoLean.Runtime.RawFunctionName.funcname",
+    "review_sources": [
+      "difftest/runtime/raw-function-name/testdata/capture_test.go",
+      "difftest/runtime/raw-function-name/testdata/raw_function_name_test.go",
+      "difftest/runtime/raw-function-name/control/testdata/control_capture_test.go",
+      "difftest/runtime/raw-function-name/control/testdata/control_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.RawFunctionName.funcname_invalid",
+      "GoLean.Runtime.RawFunctionName.funcname_zero",
+      "GoLean.Runtime.RawFunctionName.funcname_bytes"
+    ],
+    "control": "difftest/runtime/raw-function-name/control/main.go",
+    "review": "coverage/packages/runtime/funcname.md"
+  },
+  "funcpkgpath": {
+    "check": "difftest/runtime/function-package-path/check.go",
+    "claim": "On a nonempty normalized function name, returns the prefix ending just before the first dot after the last slash, or the full name if that dot is absent. If the name has no slash, scans from byte zero. An empty name causes a fatal bounds failure.",
+    "configurations": "Exact in-package Go 1.27.0. Twelve deterministic functions from seven packages including generic, Unicode and bound method fixtures. No random seeds.",
+    "go_version": "1.27.0",
+    "limits": "Projects funcNameForPrint output and models byte-level package extraction. Replay covers genuine nonempty function metadata. An isolated exploratory check of empty metadata terminated with fatal error: index out of range; the passing differential excludes process termination and names without a genuine period separator.",
+    "model": "lean/GoLean/Runtime/FunctionPackagePath.lean",
+    "model_symbol": "GoLean.Runtime.FunctionPackagePath.funcpkgpath",
+    "review_sources": [
+      "difftest/runtime/function-package-path/testdata/capture_test.go",
+      "difftest/runtime/function-package-path/testdata/function_package_path_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.FunctionPackagePath.funcpkgpath_empty",
+      "GoLean.Runtime.FunctionPackagePath.funcpkgpath_no_slash",
+      "GoLean.Runtime.FunctionPackagePath.funcpkgpath_last_slash"
+    ],
+    "control": "difftest/runtime/function-package-path/review/main.go",
+    "review": "coverage/packages/runtime/funcpkgpath.md"
+  },
+  "funcInfo.valid": {
+    "check": "difftest/runtime/function-info-valid/check.go",
+    "claim": "Reports whether the function pointer is non-nil, regardless of the module pointer.",
+    "configurations": "Exact in-package Go 1.27.0; all four combinations of nil and genuine non-nil function and module pointers. No random seeds.",
+    "go_version": "1.27.0",
+    "limits": "Projects pointer presence only. Covers the complete projected input domain. Does not inspect pointer referents or load symbol metadata.",
+    "model": "lean/GoLean/Runtime/FunctionInfoValid.lean",
+    "model_symbol": "GoLean.Runtime.FunctionInfoValid.valid",
+    "review_sources": [
+      "difftest/runtime/function-info-valid/testdata/capture_test.go",
+      "difftest/runtime/function-info-valid/testdata/function_info_valid_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.FunctionInfoValid.valid_eq_true_iff"
+    ],
+    "control": "difftest/runtime/function-info-valid/review/main.go",
+    "review": "coverage/packages/runtime/funcInfo.valid.md"
+  },
+  "funcInfo._Func": {
+    "check": "difftest/runtime/function-info-cast/check.go",
+    "claim": "Preserves the address and nilness of the stored function pointer when exposing it as a *Func, regardless of the module pointer.",
+    "configurations": "Exact in-package Go 1.27.0; nil and three distinct genuine linked function addresses crossed with nil and non-nil module pointers. Eight deterministic profiles; no seeds.",
+    "go_version": "1.27.0",
+    "limits": "Models opaque pointer identity. The comparison checks address equality without dereferencing or using the returned descriptor. Concrete addresses are sampled; nilness and module-pointer presence are crossed exhaustively.",
+    "model": "lean/GoLean/Runtime/FunctionInfoCast.lean",
+    "model_symbol": "GoLean.Runtime.FunctionInfoCast.asFunc",
+    "review_sources": [
+      "difftest/runtime/function-info-cast/testdata/capture_test.go",
+      "difftest/runtime/function-info-cast/testdata/function_info_cast_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.FunctionInfoCast.asFunc_identity"
+    ],
+    "control": "difftest/runtime/function-info-cast/review/main.go",
+    "review": "coverage/packages/runtime/funcInfo._Func.md"
+  },
+  "_func.isInlined": {
+    "check": "difftest/runtime/function-inlined/check.go",
+    "claim": "Reports inline metadata exactly when the function entry offset has all 32 bits set.",
+    "configurations": "Exact in-package Go 1.27.0; 69 boundary and single-bit profiles plus 20,000 each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "go_version": "1.27.0",
+    "limits": "Projects the unsigned entry offset of a non-nil descriptor. The comparison uses a test-only unregistered static descriptor. Allocation, nil receivers, and reinterpreting the descriptor are outside scope.",
+    "model": "lean/GoLean/Runtime/FunctionInlined.lean",
+    "model_symbol": "GoLean.Runtime.FunctionInlined.isInlined",
+    "review_sources": [
+      "difftest/runtime/function-inlined/testdata/capture_test.go",
+      "difftest/runtime/function-inlined/testdata/function_inlined_test.go",
+      "difftest/runtime/function-inlined/control/testdata/control_capture_test.go",
+      "difftest/runtime/function-inlined/control/testdata/control_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.FunctionInlined.isInlined_iff"
+    ],
+    "control": "difftest/runtime/function-inlined/control/main.go",
+    "review": "coverage/packages/runtime/_func.isInlined.md"
+  },
+  "moduledata.funcName": {
+    "check": "difftest/runtime/module-function-name/check.go",
+    "claim": "Returns empty bytes for reserved offset zero and otherwise returns bytes starting at the selected offset up to the first NUL in a valid name table.",
+    "configurations": "Exact in-package Go 1.27.0; five offset, empty-name, and Unicode boundaries plus 20,000 each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "go_version": "1.27.0",
+    "limits": "Models byte content on bounded ordinary NUL-terminated tables. Bounds failures, missing terminators, backing storage aliasing, and table construction are outside scope.",
+    "model": "lean/GoLean/Runtime/ModuleFunctionName.lean",
+    "model_symbol": "GoLean.Runtime.ModuleFunctionName.funcName",
+    "review_sources": [
+      "difftest/runtime/module-function-name/testdata/capture_test.go",
+      "difftest/runtime/module-function-name/testdata/module_function_name_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.ModuleFunctionName.funcName_zero",
+      "GoLean.Runtime.ModuleFunctionName.funcName_bytes"
+    ],
+    "control": "difftest/runtime/module-function-name/review/main.go",
+    "review": "coverage/packages/runtime/moduledata.funcName.md"
+  },
+  "srcFunc.name": {
+    "check": "difftest/runtime/source-function-name/check.go",
+    "claim": "Returns empty bytes without module metadata or for reserved offset zero. With metadata and a valid nonzero offset, returns bytes through the first NUL, excluding the terminator.",
+    "configurations": "Exact in-package Go 1.27.0; seven dedicated boundaries plus 20,000 each from PCG seeds (17,0), (103,0), and (2027,0), with optional module metadata.",
+    "go_version": "1.27.0",
+    "limits": "Models byte content on bounded ordinary NUL-terminated tables. Bounds failures, missing terminators, backing storage aliasing, and table construction are outside scope.",
+    "model": "lean/GoLean/Runtime/SourceFunctionName.lean",
+    "model_symbol": "GoLean.Runtime.SourceFunctionName.name",
+    "review_sources": [
+      "difftest/runtime/source-function-name/testdata/capture_test.go",
+      "difftest/runtime/source-function-name/testdata/source_function_name_test.go",
+      "difftest/runtime/source-function-name/control/testdata/control_capture_test.go",
+      "difftest/runtime/source-function-name/control/testdata/control_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.SourceFunctionName.name_missing",
+      "GoLean.Runtime.SourceFunctionName.name_zero",
+      "GoLean.Runtime.SourceFunctionName.name_bytes"
+    ],
+    "control": "difftest/runtime/source-function-name/control/main.go",
+    "review": "coverage/packages/runtime/srcFunc.name.md"
+  },
+  "funcInfo.srcFunc": {
+    "check": "difftest/runtime/source-function-descriptor/check.go",
+    "claim": "Returns a zero source descriptor when the function pointer is nil. Otherwise preserves the module pointer identity, name offset, start line, and function ID.",
+    "configurations": "Exact in-package Go 1.27.0; nine static metadata boundaries, one genuine linked descriptor, and 20,000 each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "go_version": "1.27.0",
+    "limits": "Models pointer presence, opaque module identity and metadata fields. Tests signed field copying on a static unregistered descriptor without dereferencing any offsets, and checks one linked descriptor. Module discovery and interpreting returned offsets are outside scope.",
+    "model": "lean/GoLean/Runtime/SourceFunctionDescriptor.lean",
+    "model_symbol": "GoLean.Runtime.SourceFunctionDescriptor.srcFunc",
+    "review_sources": [
+      "difftest/runtime/source-function-descriptor/testdata/capture_test.go",
+      "difftest/runtime/source-function-descriptor/testdata/source_function_descriptor_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.SourceFunctionDescriptor.srcFunc_missing",
+      "GoLean.Runtime.SourceFunctionDescriptor.srcFunc_present"
+    ],
+    "control": "difftest/runtime/source-function-descriptor/review/main.go",
+    "review": "coverage/packages/runtime/funcInfo.srcFunc.md"
+  },
+  "pcvalueCacheKey": {
+    "check": "difftest/runtime/pcvalue-cache-key/check.go",
+    "claim": "Returns the parity of the pointer-sized block containing the program counter, producing a cache bucket of zero or one.",
+    "configurations": "Exact in-package Go 1.27.0; 128 lower and upper boundaries plus three profiles around each native bit, and 20,000 each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "go_version": "1.27.0",
+    "limits": "Models unsigned PC arithmetic and positive pointer size in bytes. Comparison exercises the running architecture's uintptr width. Cache lookup, metadata parsing and address validity are outside scope.",
+    "model": "lean/GoLean/Runtime/PCValueCacheKey.lean",
+    "model_symbol": "GoLean.Runtime.PCValueCacheKey.key",
+    "review_sources": [
+      "difftest/runtime/pcvalue-cache-key/testdata/capture_test.go",
+      "difftest/runtime/pcvalue-cache-key/testdata/pcvalue_cache_key_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.PCValueCacheKey.key_of_block",
+      "GoLean.Runtime.PCValueCacheKey.key_lt_two"
+    ],
+    "control": "difftest/runtime/pcvalue-cache-key/review/main.go",
+    "review": "coverage/packages/runtime/pcvalueCacheKey.md"
+  },
+  "pcdatastart": {
+    "check": "difftest/runtime/pcdata-start/check.go",
+    "claim": "For an in-bounds index, reads and returns the selected uint32 offset in the trailing PC data table.",
+    "configurations": "Exact in-package Go 1.27.0; 36 table-length and index boundaries, plus 20,000 each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "go_version": "1.27.0",
+    "limits": "Models the in-bounds lookup in an already constructed trailing table. Native fixtures are unregistered static descriptors with validated layout, one to eight entries, and offsets bounded to 16 bits. Invalid indices, table construction and decoding PC data are outside scope.",
+    "model": "lean/GoLean/Runtime/PCDataStart.lean",
+    "model_symbol": "GoLean.Runtime.PCDataStart.start",
+    "review_sources": [
+      "difftest/runtime/pcdata-start/testdata/capture_test.go",
+      "difftest/runtime/pcdata-start/testdata/pcdata_start_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.PCDataStart.start_at"
+    ],
+    "control": "difftest/runtime/pcdata-start/review/main.go",
+    "review": "coverage/packages/runtime/pcdatastart.md"
+  },
+  "funcInfo.entry": {
+    "check": "difftest/runtime/function-info-entry/check.go",
+    "claim": "For contiguous native non-Wasm text, returns the module text base plus the unsigned entry offset with native word-size wraparound.",
+    "configurations": "Exact in-package Go 1.27.0; three genuine linked PCs, 20 static address boundary cases, and 20,000 each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "go_version": "1.27.0",
+    "limits": "Models the contiguous native text mapping only. Static fixtures do address arithmetic without dereferencing their returned addresses. Nil descriptors, multiple text sections, Wasm, and PC discovery are outside scope.",
+    "model": "lean/GoLean/Runtime/FunctionInfoEntry.lean",
+    "model_symbol": "GoLean.Runtime.FunctionInfoEntry.entry",
+    "review_sources": [
+      "difftest/runtime/function-info-entry/testdata/capture_test.go",
+      "difftest/runtime/function-info-entry/testdata/function_info_entry_test.go",
+      "difftest/runtime/function-info-entry/control/testdata/function_info_entry_control_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.FunctionInfoEntry.entry_without_wrap",
+      "GoLean.Runtime.FunctionInfoEntry.entry_with_one_wrap"
+    ],
+    "control": "difftest/runtime/function-info-entry/control/main.go",
+    "review": "coverage/packages/runtime/funcInfo.entry.md"
+  },
+  "moduledata.textAddr": {
+    "check": "difftest/runtime/module-text-addr/check.go",
+    "claim": "On native mappings with address arithmetic in bounds, uses the contiguous text base plus offset for zero or one section, or relocates the offset using the first containing section, including the final endpoint. An uncovered offset falls back to the contiguous address when that result remains in range.",
+    "configurations": "Exact in-package Go 1.27.0; thirteen explicit contiguous, gap and section-boundary profiles, plus 20,000 each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "go_version": "1.27.0",
+    "limits": "Models bounded native arithmetic with valid section maps and results within etext for multi-section cases. Tests detached synthetic descriptors, without mapping or reading executable memory. Word wraparound, Wasm, and fatal out-of-range behavior are outside scope.",
+    "model": "lean/GoLean/Runtime/ModuleTextAddr.lean",
+    "model_symbol": "GoLean.Runtime.ModuleTextAddr.textAddr",
+    "review_sources": [
+      "difftest/runtime/module-text-addr/testdata/capture_test.go",
+      "difftest/runtime/module-text-addr/testdata/module_text_addr_test.go",
+      "difftest/runtime/module-text-addr/control/testdata/module_text_addr_control_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.ModuleTextAddr.textAddr_contiguous",
+      "GoLean.Runtime.ModuleTextAddr.textAddr_first",
+      "GoLean.Runtime.ModuleTextAddr.textAddr_last",
+      "GoLean.Runtime.ModuleTextAddr.textAddr_gap"
+    ],
+    "control": "difftest/runtime/module-text-addr/control/main.go",
+    "review": "coverage/packages/runtime/moduledata.textAddr.md"
+  },
+  "findmoduledatap": {
+    "check": "difftest/runtime/find-module-data/check.go",
+    "claim": "Returns the first linked module whose half-open text address range contains the supplied PC, or nil if no range contains it.",
+    "configurations": "Exact in-package Go 1.27.0; linked runtime ranges, two global and four per-range boundary profiles, and 20,000 each from PCG seeds (17,0), (103,0), and (2027,0), half drawn from linked ranges.",
+    "go_version": "1.27.0",
+    "limits": "Models an ordered snapshot of linked module ranges. Native comparison uses the executable's actual linked modules, without mutating module lists or resolving PCs to symbols. Concurrent module loading and overlap outside the native fixture are outside the comparison.",
+    "model": "lean/GoLean/Runtime/FindModuleData.lean",
+    "model_symbol": "GoLean.Runtime.FindModuleData.findModule",
+    "review_sources": [
+      "difftest/runtime/find-module-data/testdata/capture_test.go",
+      "difftest/runtime/find-module-data/testdata/find_module_data_test.go",
+      "difftest/runtime/find-module-data/control/testdata/find_module_data_control_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.FindModuleData.findModule_missing",
+      "GoLean.Runtime.FindModuleData.findModule_first"
+    ],
+    "control": "difftest/runtime/find-module-data/control/main.go",
+    "review": "coverage/packages/runtime/findmoduledatap.md"
+  },
+  "moduledata.textOff": {
+    "check": "difftest/runtime/module-text-off/check.go",
+    "claim": "On native mappings with bounded section arithmetic, returns the uint32 offset relative to the contiguous text base or the containing relocated section. Gaps before a later section return false; the final section includes its endpoint and PCs beyond it use the contiguous fallback.",
+    "configurations": "Exact in-package Go 1.27.0; thirteen explicit contiguous, gap and section-boundary profiles, plus 20,000 each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "go_version": "1.27.0",
+    "limits": "Models bounded native section limits and uint32 output truncation, including contiguous subtraction below base. Tests detached synthetic descriptors without mapping or reading executable memory. Wasm, native section endpoint wraparound and malformed layouts are outside scope.",
+    "model": "lean/GoLean/Runtime/ModuleTextOff.lean",
+    "model_symbol": "GoLean.Runtime.ModuleTextOff.textOff",
+    "review_sources": [
+      "difftest/runtime/module-text-off/testdata/capture_test.go",
+      "difftest/runtime/module-text-off/testdata/module_text_off_test.go",
+      "difftest/runtime/module-text-off/control/testdata/module_text_off_control_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.ModuleTextOff.textOff_contiguous",
+      "GoLean.Runtime.ModuleTextOff.textOff_section",
+      "GoLean.Runtime.ModuleTextOff.textOff_last",
+      "GoLean.Runtime.ModuleTextOff.textOff_gap",
+      "GoLean.Runtime.ModuleTextOff.textOff_after_last"
+    ],
+    "control": "difftest/runtime/module-text-off/control/main.go",
+    "review": "coverage/packages/runtime/moduledata.textOff.md"
+  },
+  "_func.funcInfo": {
+    "check": "difftest/runtime/raw-function-info/check.go",
+    "claim": "Preserves the raw function descriptor pointer and pairs it with the first linked module whose nonempty PC/line table contains the address. Uses a nil module pointer when none matches.",
+    "configurations": "Exact in-package Go 1.27.0; exhausts function table entries in the linked executable excluding the terminal sentinel, and checks nil and a detached static descriptor. No random seeds.",
+    "go_version": "1.27.0",
+    "limits": "Models an ordered snapshot of nonempty half-open PC/line table address windows. Checks genuine linked descriptors without mutating module tables. Native tests do not exercise concurrent loading or overlapping table storage.",
+    "model": "lean/GoLean/Runtime/RawFunctionInfo.lean",
+    "model_symbol": "GoLean.Runtime.RawFunctionInfo.funcInfo",
+    "review_sources": [
+      "difftest/runtime/raw-function-info/testdata/capture_test.go",
+      "difftest/runtime/raw-function-info/testdata/raw_function_info_test.go",
+      "difftest/runtime/raw-function-info/control/testdata/control_capture_test.go",
+      "difftest/runtime/raw-function-info/control/testdata/control_external_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.RawFunctionInfo.funcInfo_missing",
+      "GoLean.Runtime.RawFunctionInfo.funcInfo_first"
+    ],
+    "control": "difftest/runtime/raw-function-info/control/main.go",
+    "review": "coverage/packages/runtime/_func.funcInfo.md"
+  },
+  "runtime_FrameStartLine": {
+    "check": "difftest/runtime/frame-start-line/check.go",
+    "claim": "Returns the recorded start line of a present frame, independently of the current execution line.",
+    "configurations": "Exact in-package Go 1.27.0; one genuine CallersFrames frame, 25 native integer boundary combinations, and 20,000 each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "go_version": "1.27.0",
+    "limits": "Models the two line fields of a nonnil frame. Native comparison uses both constructed frames and a genuine frame with a source-line witness. Nil receivers and frame metadata construction are outside scope.",
+    "model": "lean/GoLean/Runtime/FrameStartLine.lean",
+    "model_symbol": "GoLean.Runtime.FrameStartLine.startLine",
+    "review_sources": [
+      "difftest/runtime/frame-start-line/testdata/capture_test.go",
+      "difftest/runtime/frame-start-line/testdata/frame_start_line_test.go",
+      "difftest/runtime/frame-start-line/control/testdata/frame_start_line_control_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.FrameStartLine.startLine_exact"
+    ],
+    "control": "difftest/runtime/frame-start-line/control/main.go",
+    "review": "coverage/packages/runtime/runtime_FrameStartLine.md"
+  },
+  "runtime_FrameSymbolName": {
+    "check": "difftest/runtime/frame-symbol-name/check.go",
+    "claim": "Returns Frame.Function without valid function metadata. With valid metadata, returns the raw resolved symbol name, preserving generic shape text rather than using the display name.",
+    "configurations": "Exact in-package Go 1.27.0; six native ordinary and generic profiles (including altered display fields), four explicit fallback profiles, and 20,000 each from PCG seeds (17,0), (103,0), and (2027,0) for ordinary generated fallback names.",
+    "go_version": "1.27.0",
+    "limits": "Projects successful inline-unwinder and name-table resolution to raw bytes. Genuine native profiles are non-inlined frames with independently spelled ordinary and generic names. Unwind mechanics, inline-stack reconstruction and malformed descriptors are outside scope.",
+    "model": "lean/GoLean/Runtime/FrameSymbolName.lean",
+    "model_symbol": "GoLean.Runtime.FrameSymbolName.symbolName",
+    "review_sources": [
+      "difftest/runtime/frame-symbol-name/testdata/capture_test.go",
+      "difftest/runtime/frame-symbol-name/testdata/frame_symbol_name_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.FrameSymbolName.symbolName_missing",
+      "GoLean.Runtime.FrameSymbolName.symbolName_resolved"
+    ],
+    "control": "difftest/runtime/frame-symbol-name/review/main.go",
+    "review": "coverage/packages/runtime/runtime_FrameSymbolName.md"
+  },
+  "funcfile": {
+    "check": "difftest/runtime/function-file/check.go",
+    "claim": "Returns the NUL-terminated filename selected by the compilation-unit and file index. Returns a question mark for a missing function or the reserved all-ones file offset.",
+    "configurations": "Exact in-package Go 1.27.0; four explicit missing, zero, sentinel and nonzero offset witnesses, plus 20,000 each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "go_version": "1.27.0",
+    "limits": "Models bounded nonnegative in-table index sums, ordinary complete NUL-terminated filename tables, and the sentinel. Tests detached synthetic descriptors. Invalid or overflowing indices, backing string aliasing, and metadata construction are outside scope.",
+    "model": "lean/GoLean/Runtime/FunctionFile.lean",
+    "model_symbol": "GoLean.Runtime.FunctionFile.fileName",
+    "review_sources": [
+      "difftest/runtime/function-file/testdata/capture_test.go",
+      "difftest/runtime/function-file/testdata/function_file_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.FunctionFile.fileName_missing",
+      "GoLean.Runtime.FunctionFile.fileName_sentinel",
+      "GoLean.Runtime.FunctionFile.fileName_selected"
+    ],
+    "control": "difftest/runtime/function-file/review/main.go",
+    "review": "coverage/packages/runtime/funcfile.md"
+  },
+  "funcline1": {
+    "check": "difftest/runtime/function-line-lookup/check.go",
+    "claim": "Returns the resolved filename and line, or question mark and zero when function metadata or a PC stream result is missing, or the file number reaches the filename-table bound.",
+    "configurations": "Exact in-package Go 1.27.0; 26 deterministic profiles covering strict and nonstrict lookup, three genuine source witnesses and all presence combinations of their optional PC streams, plus absent descriptors. No seeds.",
+    "go_version": "1.27.0",
+    "limits": "Projects the PC stream and filename lookups. Native uses linked source positions and detached copies with optional stream offsets cleared. The out-of-range file-number guard is proved and omitted from native cases. Malformed streams, decoding and fatal lookup behavior are outside scope.",
+    "model": "lean/GoLean/Runtime/FunctionLineLookup.lean",
+    "model_symbol": "GoLean.Runtime.FunctionLineLookup.functionLine",
+    "review_sources": [
+      "difftest/runtime/function-line-lookup/testdata/capture_test.go",
+      "difftest/runtime/function-line-lookup/testdata/function_line_lookup_test.go"
+    ],
+    "theorems": [
+      "GoLean.Runtime.FunctionLineLookup.functionLine_no_descriptor",
+      "GoLean.Runtime.FunctionLineLookup.functionLine_no_file",
+      "GoLean.Runtime.FunctionLineLookup.functionLine_no_line",
+      "GoLean.Runtime.FunctionLineLookup.functionLine_outside",
+      "GoLean.Runtime.FunctionLineLookup.functionLine_resolved"
+    ],
+    "control": "difftest/runtime/function-line-lookup/review/main.go",
+    "review": "coverage/packages/runtime/funcline1.md"
   }
 }

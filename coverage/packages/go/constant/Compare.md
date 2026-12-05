@@ -7,7 +7,13 @@ Reviewed author commit `774aa5a` against pinned Go 1.27.0. The comparison preser
 Pinned Go and Lean agree on 594 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Fourteen independent literal fixtures reject six faulty comparison variants. Inexact promotion and invalid pair/operator paths remain outside scope.
 
 Run the [reviewer control](../../../../difftest/go/constant/compare/review/main.go) with `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/go/constant/compare/review`.
-Evidence SHA-256: `6b97d987a1e8a5c19b0f9bf20c791f54a5fd994a4c3216bf4dabd4a4f127615c`
+## Pinned replay
+
+The full `go/constant` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the recorded carrier, value, and error observations.
+
+[Model](../../../../lean/GoLean/Go/Constant/Compare.lean) · [Comparison](../../../../difftest/go/constant/compare/check.go)
+
+Evidence SHA-256: `65384609e91f9033285572282efaf645726bb1113f3576f9c3a9198fef3cac43`
 
 I compared the integrated ToInt and URL reference-resolution changes with the scoped evidence. The previously reviewed model, Go comparison and reviewer control are unchanged. The test counts and mutation outcomes recorded in this note still apply.
 

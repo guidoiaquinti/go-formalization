@@ -21,7 +21,10 @@
     "limits": "Legal slice backing geometry and feasible lengths, including explicit nil and nonnil empty storage. Observes nil-receiver and bounds panic classes. Concurrency, corruption of slice headers and intentional mutation of the public Bytes result are outside scope.",
     "configurations": "Pinned native direct Go via a same-package overlay. Independent signed arithmetic and view geometry oracle. Includes pointer aliasing where capacity is positive, both storage widths, alternate backing states, signed extrema and spare capacity. 56,448 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
     "theorems": [
-      "GoLean.Index.Suffixarray.intsGet_negative"
+      "GoLean.Index.Suffixarray.intsGet_nil",
+      "GoLean.Index.Suffixarray.intsGet_read32",
+      "GoLean.Index.Suffixarray.intsGet_read64",
+      "GoLean.Index.Suffixarray.intsGet_bounds"
     ],
     "check": "difftest/index/suffixarray/accessors/check.go",
     "review": "coverage/packages/index/suffixarray/ints.get.md",
@@ -35,7 +38,10 @@
     "limits": "Legal slice backing geometry and feasible lengths, including explicit nil and nonnil empty storage. Observes nil-receiver and bounds panic classes. Concurrency, corruption of slice headers and intentional mutation of the public Bytes result are outside scope.",
     "configurations": "Pinned native direct Go via a same-package overlay. Independent signed arithmetic and view geometry oracle. Includes pointer aliasing where capacity is positive, both storage widths, alternate backing states, signed extrema and spare capacity. 56,448 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
     "theorems": [
-      "GoLean.Index.Suffixarray.intsSet_truncates"
+      "GoLean.Index.Suffixarray.intsSet_nil",
+      "GoLean.Index.Suffixarray.intsSet_write32",
+      "GoLean.Index.Suffixarray.intsSet_write64",
+      "GoLean.Index.Suffixarray.intsSet_bounds"
     ],
     "check": "difftest/index/suffixarray/accessors/check.go",
     "review": "coverage/packages/index/suffixarray/ints.set.md",
@@ -49,7 +55,9 @@
     "limits": "Legal slice backing geometry and feasible lengths, including explicit nil and nonnil empty storage. Observes nil-receiver and bounds panic classes. Concurrency, corruption of slice headers and intentional mutation of the public Bytes result are outside scope.",
     "configurations": "Pinned native direct Go via a same-package overlay. Independent signed arithmetic and view geometry oracle. Includes pointer aliasing where capacity is positive, both storage widths, alternate backing states, signed extrema and spare capacity. 56,448 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
     "theorems": [
-      "GoLean.Index.Suffixarray.intsSlice_spare"
+      "GoLean.Index.Suffixarray.intsSlice_nil",
+      "GoLean.Index.Suffixarray.intsSlice_view32",
+      "GoLean.Index.Suffixarray.intsSlice_view64"
     ],
     "check": "difftest/index/suffixarray/accessors/check.go",
     "review": "coverage/packages/index/suffixarray/ints.slice.md",
@@ -77,7 +85,8 @@
     "limits": "Legal slice backing geometry and feasible lengths, including explicit nil and nonnil empty storage. Observes nil-receiver and bounds panic classes. Concurrency, corruption of slice headers and intentional mutation of the public Bytes result are outside scope.",
     "configurations": "Pinned native direct Go via a same-package overlay. Independent signed arithmetic and view geometry oracle. Includes pointer aliasing where capacity is positive, both storage widths, alternate backing states, signed extrema and spare capacity. 56,448 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
     "theorems": [
-      "GoLean.Index.Suffixarray.indexAt_spare"
+      "GoLean.Index.Suffixarray.indexAt_nil",
+      "GoLean.Index.Suffixarray.indexAt_suffix"
     ],
     "check": "difftest/index/suffixarray/accessors/check.go",
     "review": "coverage/packages/index/suffixarray/Index.at.md",
@@ -88,10 +97,14 @@
     "model": "lean/GoLean/Index/Suffixarray/Lookup.lean",
     "model_symbol": "GoLean.Index.Suffixarray.lookupAll",
     "claim": "Returns the exact alias range of the matching suffixes in suffix-array order, including the insertion-position view when there are no matches and the entire range for an empty needle.",
-    "limits": "Well-formed complete sorted suffix indices in either representation, zero index, and nil receiver fault or short-circuit. Raw bytes with feasible sizes. Concurrency, corrupted suffix indices and allocator failures are outside scope.",
+    "limits": "Well-formed complete sorted suffix indices in either representation, zero index, and nil receiver fault or short-circuit. Raw bytes with feasible sizes. Concurrency, corrupted suffix indices and allocator failures are outside scope. The proof derives the matching partition from lexicographically sorted suffix views and proves exact backing windows for both legal representations. Pointer identity is checked natively.",
     "configurations": "Pinned native private and public Go entry via same-package overlay. Lexicographic suffixes supplied independently and exact cut checked by a linear raw prefix oracle. Checks alias and pointer geometry, result isolation, signed limits, nil and empty. 5,772 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
     "theorems": [
-      "GoLean.Index.Suffixarray.lookupAll_banana"
+      "GoLean.Index.Suffixarray.lookupAll_banana",
+      "GoLean.Index.Suffixarray.lookupAll_nil",
+      "GoLean.Index.Suffixarray.lookupAll_emptyNeedle",
+      "GoLean.Index.Suffixarray.lookupAll_view32",
+      "GoLean.Index.Suffixarray.lookupAll_view64"
     ],
     "check": "difftest/index/suffixarray/lookup/check.go",
     "review_sources": [
@@ -107,12 +120,14 @@
     "model": "lean/GoLean/Index/Suffixarray/Lookup.lean",
     "model_symbol": "GoLean.Index.Suffixarray.indexLookup",
     "claim": "Returns a fresh slice of the first matching offsets in suffix-array order, clipped to a positive limit and unrestricted for negative limits. Returns nil on no matches, empty needles or zero limits.",
-    "limits": "Well-formed complete sorted suffix indices in either representation, zero index, and nil receiver fault or short-circuit. Raw bytes with feasible sizes. Concurrency, corrupted suffix indices and allocator failures are outside scope.",
+    "limits": "Well-formed complete sorted suffix indices in either representation, zero index, and nil receiver fault or short-circuit. Raw bytes with feasible sizes. Concurrency, corrupted suffix indices and allocator failures are outside scope. The proof composes the matching view with a signed-limit prefix of its visible offsets. Concrete result allocation and alias isolation are tested natively.",
     "configurations": "Pinned native private and public Go entry via same-package overlay. Lexicographic suffixes supplied independently and exact cut checked by a linear raw prefix oracle. Checks alias and pointer geometry, result isolation, signed limits, nil and empty. 5,772 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
     "theorems": [
       "GoLean.Index.Suffixarray.indexLookup_empty",
       "GoLean.Index.Suffixarray.indexLookup_zero",
-      "GoLean.Index.Suffixarray.indexLookup_bananaLimited"
+      "GoLean.Index.Suffixarray.indexLookup_bananaLimited",
+      "GoLean.Index.Suffixarray.indexLookup_view",
+      "GoLean.Index.Suffixarray.indexLookup_nil"
     ],
     "check": "difftest/index/suffixarray/lookup/check.go",
     "review_sources": [
@@ -131,6 +146,7 @@
     "limits": "Valid slice geometry and finite feasible arrays. The frequency and bucket slices are disjoint when frequency is nonnil. Nil frequency uses the bucket itself. Includes cached values, short views, invalid integer symbols, signed counter wrap, and the bounds panic class. Arbitrary overlapping nonnil inputs and concurrent writes are outside scope.",
     "configurations": "Pinned same-package private Go overlay. An independent histogram and unsigned cumulative oracle checks full backing, partial panic writes, selected capacity and frequency output alias. 2,908 boundaries and 60,000 samples per declaration at 17, 2718 and 65537.",
     "theorems": [
+      "GoLean.Index.Suffixarray.freqByte32_spec",
       "GoLean.Index.Suffixarray.freqByte32_cached"
     ],
     "check": "difftest/index/suffixarray/buckets/check.go",
@@ -148,6 +164,7 @@
     "limits": "Valid slice geometry and finite feasible arrays. The frequency and bucket slices are disjoint when frequency is nonnil. Nil frequency uses the bucket itself. Includes cached values, short views, invalid integer symbols, signed counter wrap, and the bounds panic class. Arbitrary overlapping nonnil inputs and concurrent writes are outside scope.",
     "configurations": "Pinned same-package private Go overlay. An independent histogram and unsigned cumulative oracle checks full backing, partial panic writes, selected capacity and frequency output alias. 2,908 boundaries and 60,000 samples per declaration at 17, 2718 and 65537.",
     "theorems": [
+      "GoLean.Index.Suffixarray.bucketMinByte32_spec",
       "GoLean.Index.Suffixarray.bucketMinByte32_first"
     ],
     "check": "difftest/index/suffixarray/buckets/check.go",
@@ -165,6 +182,7 @@
     "limits": "Valid slice geometry and finite feasible arrays. The frequency and bucket slices are disjoint when frequency is nonnil. Nil frequency uses the bucket itself. Includes cached values, short views, invalid integer symbols, signed counter wrap, and the bounds panic class. Arbitrary overlapping nonnil inputs and concurrent writes are outside scope.",
     "configurations": "Pinned same-package private Go overlay. An independent histogram and unsigned cumulative oracle checks full backing, partial panic writes, selected capacity and frequency output alias. 2,908 boundaries and 60,000 samples per declaration at 17, 2718 and 65537.",
     "theorems": [
+      "GoLean.Index.Suffixarray.bucketMaxByte32_spec",
       "GoLean.Index.Suffixarray.bucketMaxByte32_first"
     ],
     "check": "difftest/index/suffixarray/buckets/check.go",
@@ -182,6 +200,7 @@
     "limits": "Valid slice geometry and finite feasible arrays. The frequency and bucket slices are disjoint when frequency is nonnil. Nil frequency uses the bucket itself. Includes cached values, short views, invalid integer symbols, signed counter wrap, and the bounds panic class. Arbitrary overlapping nonnil inputs and concurrent writes are outside scope.",
     "configurations": "Pinned same-package private Go overlay. An independent histogram and unsigned cumulative oracle checks full backing, partial panic writes, selected capacity and frequency output alias. 2,908 boundaries and 60,000 samples per declaration at 17, 2718 and 65537.",
     "theorems": [
+      "GoLean.Index.Suffixarray.freqByte64_spec",
       "GoLean.Index.Suffixarray.freqByte64_cached"
     ],
     "check": "difftest/index/suffixarray/buckets/check.go",
@@ -199,6 +218,7 @@
     "limits": "Valid slice geometry and finite feasible arrays. The frequency and bucket slices are disjoint when frequency is nonnil. Nil frequency uses the bucket itself. Includes cached values, short views, invalid integer symbols, signed counter wrap, and the bounds panic class. Arbitrary overlapping nonnil inputs and concurrent writes are outside scope.",
     "configurations": "Pinned same-package private Go overlay. An independent histogram and unsigned cumulative oracle checks full backing, partial panic writes, selected capacity and frequency output alias. 2,908 boundaries and 60,000 samples per declaration at 17, 2718 and 65537.",
     "theorems": [
+      "GoLean.Index.Suffixarray.bucketMinByte64_spec",
       "GoLean.Index.Suffixarray.bucketMinByte64_first"
     ],
     "check": "difftest/index/suffixarray/buckets/check.go",
@@ -216,6 +236,7 @@
     "limits": "Valid slice geometry and finite feasible arrays. The frequency and bucket slices are disjoint when frequency is nonnil. Nil frequency uses the bucket itself. Includes cached values, short views, invalid integer symbols, signed counter wrap, and the bounds panic class. Arbitrary overlapping nonnil inputs and concurrent writes are outside scope.",
     "configurations": "Pinned same-package private Go overlay. An independent histogram and unsigned cumulative oracle checks full backing, partial panic writes, selected capacity and frequency output alias. 2,908 boundaries and 60,000 samples per declaration at 17, 2718 and 65537.",
     "theorems": [
+      "GoLean.Index.Suffixarray.bucketMaxByte64_spec",
       "GoLean.Index.Suffixarray.bucketMaxByte64_first"
     ],
     "check": "difftest/index/suffixarray/buckets/check.go",
@@ -233,6 +254,7 @@
     "limits": "Valid slice geometry and finite feasible arrays. The frequency and bucket slices are disjoint when frequency is nonnil. Nil frequency uses the bucket itself. Includes cached values, short views, invalid integer symbols, signed counter wrap, and the bounds panic class. Arbitrary overlapping nonnil inputs and concurrent writes are outside scope.",
     "configurations": "Pinned same-package private Go overlay. An independent histogram and unsigned cumulative oracle checks full backing, partial panic writes, selected capacity and frequency output alias. 2,908 boundaries and 60,000 samples per declaration at 17, 2718 and 65537.",
     "theorems": [
+      "GoLean.Index.Suffixarray.freq32_spec",
       "GoLean.Index.Suffixarray.freq32_cached"
     ],
     "check": "difftest/index/suffixarray/buckets/check.go",
@@ -250,6 +272,7 @@
     "limits": "Valid slice geometry and finite feasible arrays. The frequency and bucket slices are disjoint when frequency is nonnil. Nil frequency uses the bucket itself. Includes cached values, short views, invalid integer symbols, signed counter wrap, and the bounds panic class. Arbitrary overlapping nonnil inputs and concurrent writes are outside scope.",
     "configurations": "Pinned same-package private Go overlay. An independent histogram and unsigned cumulative oracle checks full backing, partial panic writes, selected capacity and frequency output alias. 2,908 boundaries and 60,000 samples per declaration at 17, 2718 and 65537.",
     "theorems": [
+      "GoLean.Index.Suffixarray.bucketMin32_spec",
       "GoLean.Index.Suffixarray.bucketMin32_prefix"
     ],
     "check": "difftest/index/suffixarray/buckets/check.go",
@@ -267,6 +290,7 @@
     "limits": "Valid slice geometry and finite feasible arrays. The frequency and bucket slices are disjoint when frequency is nonnil. Nil frequency uses the bucket itself. Includes cached values, short views, invalid integer symbols, signed counter wrap, and the bounds panic class. Arbitrary overlapping nonnil inputs and concurrent writes are outside scope.",
     "configurations": "Pinned same-package private Go overlay. An independent histogram and unsigned cumulative oracle checks full backing, partial panic writes, selected capacity and frequency output alias. 2,908 boundaries and 60,000 samples per declaration at 17, 2718 and 65537.",
     "theorems": [
+      "GoLean.Index.Suffixarray.bucketMax32_spec",
       "GoLean.Index.Suffixarray.bucketMax32_prefix"
     ],
     "check": "difftest/index/suffixarray/buckets/check.go",
@@ -284,6 +308,7 @@
     "limits": "Valid slice geometry and finite feasible arrays. The frequency and bucket slices are disjoint when frequency is nonnil. Nil frequency uses the bucket itself. Includes cached values, short views, invalid integer symbols, signed counter wrap, and the bounds panic class. Arbitrary overlapping nonnil inputs and concurrent writes are outside scope.",
     "configurations": "Pinned same-package private Go overlay. An independent histogram and unsigned cumulative oracle checks full backing, partial panic writes, selected capacity and frequency output alias. 2,908 boundaries and 60,000 samples per declaration at 17, 2718 and 65537.",
     "theorems": [
+      "GoLean.Index.Suffixarray.freq64_spec",
       "GoLean.Index.Suffixarray.freq64_cached"
     ],
     "check": "difftest/index/suffixarray/buckets/check.go",
@@ -301,6 +326,7 @@
     "limits": "Valid slice geometry and finite feasible arrays. The frequency and bucket slices are disjoint when frequency is nonnil. Nil frequency uses the bucket itself. Includes cached values, short views, invalid integer symbols, signed counter wrap, and the bounds panic class. Arbitrary overlapping nonnil inputs and concurrent writes are outside scope.",
     "configurations": "Pinned same-package private Go overlay. An independent histogram and unsigned cumulative oracle checks full backing, partial panic writes, selected capacity and frequency output alias. 2,908 boundaries and 60,000 samples per declaration at 17, 2718 and 65537.",
     "theorems": [
+      "GoLean.Index.Suffixarray.bucketMin64_spec",
       "GoLean.Index.Suffixarray.bucketMin64_prefix"
     ],
     "check": "difftest/index/suffixarray/buckets/check.go",
@@ -318,6 +344,7 @@
     "limits": "Valid slice geometry and finite feasible arrays. The frequency and bucket slices are disjoint when frequency is nonnil. Nil frequency uses the bucket itself. Includes cached values, short views, invalid integer symbols, signed counter wrap, and the bounds panic class. Arbitrary overlapping nonnil inputs and concurrent writes are outside scope.",
     "configurations": "Pinned same-package private Go overlay. An independent histogram and unsigned cumulative oracle checks full backing, partial panic writes, selected capacity and frequency output alias. 2,908 boundaries and 60,000 samples per declaration at 17, 2718 and 65537.",
     "theorems": [
+      "GoLean.Index.Suffixarray.bucketMax64_spec",
       "GoLean.Index.Suffixarray.bucketMax64_prefix"
     ],
     "check": "difftest/index/suffixarray/buckets/check.go",
@@ -335,7 +362,8 @@
     "limits": "Legal buffer geometry with finite I/O. Reader returns bounded chunks and EOF or a fixed error at exhaustion. Writer records the offered alias and returns zero with nil or a fixed error. Also covers nil I/O interfaces and bounds panic classes. Arbitrary callback mutation or panic, concurrent access, and unbounded zero progress are outside scope.",
     "configurations": "Pinned exact private Go via same-package overlay. Independent framing oracle checks return values, error identity and full scratch, offered lengths/capacities/aliases and I/O trace. 5,944 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
     "theorems": [
-      "GoLean.Index.Suffixarray.writeInt_keepsPadding"
+      "GoLean.Index.Suffixarray.writeInt_keepsPadding",
+      "GoLean.Index.Suffixarray.writeInt_spec"
     ],
     "check": "difftest/index/suffixarray/integer-io/check.go",
     "review_sources": [
@@ -355,7 +383,10 @@
     "configurations": "Pinned exact private Go via same-package overlay. Independent framing oracle checks return values, error identity and full scratch, offered lengths/capacities/aliases and I/O trace. 5,944 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
     "theorems": [
       "GoLean.Index.Suffixarray.readInt_staleAfterError",
-      "GoLean.Index.Suffixarray.readInt_shortView"
+      "GoLean.Index.Suffixarray.readInt_shortView",
+      "GoLean.Index.Suffixarray.readInt_bounds",
+      "GoLean.Index.Suffixarray.readInt_nilReader",
+      "GoLean.Index.Suffixarray.readInt_frame"
     ],
     "check": "difftest/index/suffixarray/integer-io/check.go",
     "review_sources": [
@@ -393,8 +424,8 @@
     "limits": "Finite feasible slices of signed 32-bit words with valid backing geometry, including empty/nil, spare capacity, and arbitrary ID contents. Scoped to sequential calls and the bounds panic class.",
     "configurations": "Pinned native exact private declaration via same-package overlay. Independent filter and tail-copy oracle observes all visible and spare cells. 27,308 boundaries and 60,000 cases at seeds 17, 2718 and 65537.",
     "theorems": [
-      "GoLean.Index.Suffixarray.mapLms32_compacts",
-      "GoLean.Index.Suffixarray.mapLms32_empty"
+      "GoLean.Index.Suffixarray.mapLms32_spec",
+      "GoLean.Index.Suffixarray.mapLms32_ignoresCount"
     ],
     "check": "difftest/index/suffixarray/map-lms/check.go",
     "control": "difftest/index/suffixarray/map-lms/review/main.go",
@@ -408,7 +439,7 @@
     "limits": "Finite feasible slices of signed 64-bit words with valid backing geometry, including empty/nil, spare capacity, and arbitrary ID contents. Scoped to sequential calls and the bounds panic class.",
     "configurations": "Pinned native exact private declaration via same-package overlay. Independent filter and tail-copy oracle observes all visible and spare cells. 27,308 boundaries and 60,000 cases at seeds 17, 2718 and 65537.",
     "theorems": [
-      "GoLean.Index.Suffixarray.mapLms64_compacts",
+      "GoLean.Index.Suffixarray.mapLms64_spec",
       "GoLean.Index.Suffixarray.mapLms64_ignoresCount"
     ],
     "check": "difftest/index/suffixarray/map-lms/check.go",
@@ -420,10 +451,10 @@
     "model": "lean/GoLean/Index/Suffixarray/ExpandLms.lean",
     "model_symbol": "GoLean.Index.Suffixarray.expandByte32",
     "claim": "Stable expansion from a compacted sorted LMS suffix prefix into the upper ends of symbol buckets for byte symbols and signed 32-bit suffix and bucket cells. Clears the other suffix-array slots and tracks the exact remaining bucket boundaries.",
-    "limits": "Nonempty lawful compacted LMS prefixes with length-matched suffix storage, nonnegative alphabet cells, disjoint writable views and representable indices. Frequency mode is nil, cold sentinel or exact warm counts. Model and observation include retained spare bucket and frequency words. Malformed internal states and allocator identity are outside scope.",
+    "limits": "Nonempty lawful compacted LMS prefixes with length-matched suffix storage, nonnegative alphabet cells, disjoint writable views and representable indices. Frequency mode is nil, cold sentinel or exact warm counts. Model and observation include retained spare bucket and frequency words. Malformed internal states and allocator identity are outside scope. The new kernel proof characterizes placement and clearing under an explicit descending, non-overwriting reservation schedule. Deriving that schedule from the lawful LMS prefix and bucket counts remains open.",
     "configurations": "Pinned same-package native calls, compiled Lean and independent bucket grouping oracle. 8,178 fixed rows exhaust ternary texts of lengths three through seven with at least one LMS suffix and all three cache modes, and 60,000 sampled rows at seeds 17, 2718 and 65537. All four native widths and alphabet profiles run on every row.",
     "theorems": [
-      "GoLean.Index.Suffixarray.expandByte32_places"
+      "GoLean.Index.Suffixarray.expandByte32_spec"
     ],
     "check": "difftest/index/suffixarray/expand-lms/check.go",
     "review_sources": [
@@ -438,10 +469,10 @@
     "model": "lean/GoLean/Index/Suffixarray/ExpandLms.lean",
     "model_symbol": "GoLean.Index.Suffixarray.expandByte64",
     "claim": "Stable expansion from a compacted sorted LMS suffix prefix into the upper ends of symbol buckets for byte symbols and signed 64-bit suffix and bucket cells. Clears the other suffix-array slots and tracks the exact remaining bucket boundaries.",
-    "limits": "Nonempty lawful compacted LMS prefixes with length-matched suffix storage, nonnegative alphabet cells, disjoint writable views and representable indices. Frequency mode is nil, cold sentinel or exact warm counts. Model and observation include retained spare bucket and frequency words. Malformed internal states and allocator identity are outside scope.",
+    "limits": "Nonempty lawful compacted LMS prefixes with length-matched suffix storage, nonnegative alphabet cells, disjoint writable views and representable indices. Frequency mode is nil, cold sentinel or exact warm counts. Model and observation include retained spare bucket and frequency words. Malformed internal states and allocator identity are outside scope. The new kernel proof characterizes placement and clearing under an explicit descending, non-overwriting reservation schedule. Deriving that schedule from the lawful LMS prefix and bucket counts remains open.",
     "configurations": "Pinned same-package native calls, compiled Lean and independent bucket grouping oracle. 8,178 fixed rows exhaust ternary texts of lengths three through seven with at least one LMS suffix and all three cache modes, and 60,000 sampled rows at seeds 17, 2718 and 65537. All four native widths and alphabet profiles run on every row.",
     "theorems": [
-      "GoLean.Index.Suffixarray.expandByte64_places"
+      "GoLean.Index.Suffixarray.expandByte64_spec"
     ],
     "check": "difftest/index/suffixarray/expand-lms/check.go",
     "review_sources": [
@@ -456,10 +487,10 @@
     "model": "lean/GoLean/Index/Suffixarray/ExpandLms.lean",
     "model_symbol": "GoLean.Index.Suffixarray.expand32",
     "claim": "Stable expansion from a compacted sorted LMS suffix prefix into the upper ends of symbol buckets for signed 32-bit alphabet, suffix and bucket cells. Clears the other suffix-array slots and tracks the exact remaining bucket boundaries.",
-    "limits": "Nonempty lawful compacted LMS prefixes with length-matched suffix storage, nonnegative alphabet cells, disjoint writable views and representable indices. Frequency mode is nil, cold sentinel or exact warm counts. Model and observation include retained spare bucket and frequency words. Malformed internal states and allocator identity are outside scope.",
+    "limits": "Nonempty lawful compacted LMS prefixes with length-matched suffix storage, nonnegative alphabet cells, disjoint writable views and representable indices. Frequency mode is nil, cold sentinel or exact warm counts. Model and observation include retained spare bucket and frequency words. Malformed internal states and allocator identity are outside scope. The new kernel proof characterizes placement and clearing under an explicit descending, non-overwriting reservation schedule. Deriving that schedule from the lawful LMS prefix and bucket counts remains open.",
     "configurations": "Pinned same-package native calls, compiled Lean and independent bucket grouping oracle. 8,178 fixed rows exhaust ternary texts of lengths three through seven with at least one LMS suffix and all three cache modes, and 60,000 sampled rows at seeds 17, 2718 and 65537. All four native widths and alphabet profiles run on every row.",
     "theorems": [
-      "GoLean.Index.Suffixarray.expand32_places"
+      "GoLean.Index.Suffixarray.expand32_spec"
     ],
     "check": "difftest/index/suffixarray/expand-lms/check.go",
     "review_sources": [
@@ -474,10 +505,10 @@
     "model": "lean/GoLean/Index/Suffixarray/ExpandLms.lean",
     "model_symbol": "GoLean.Index.Suffixarray.expand64",
     "claim": "Stable expansion from a compacted sorted LMS suffix prefix into the upper ends of symbol buckets for signed 64-bit alphabet, suffix and bucket cells. Clears the other suffix-array slots and tracks the exact remaining bucket boundaries.",
-    "limits": "Nonempty lawful compacted LMS prefixes with length-matched suffix storage, nonnegative alphabet cells, disjoint writable views and representable indices. Frequency mode is nil, cold sentinel or exact warm counts. Model and observation include retained spare bucket and frequency words. Malformed internal states and allocator identity are outside scope.",
+    "limits": "Nonempty lawful compacted LMS prefixes with length-matched suffix storage, nonnegative alphabet cells, disjoint writable views and representable indices. Frequency mode is nil, cold sentinel or exact warm counts. Model and observation include retained spare bucket and frequency words. Malformed internal states and allocator identity are outside scope. The new kernel proof characterizes placement and clearing under an explicit descending, non-overwriting reservation schedule. Deriving that schedule from the lawful LMS prefix and bucket counts remains open.",
     "configurations": "Pinned same-package native calls, compiled Lean and independent bucket grouping oracle. 8,178 fixed rows exhaust ternary texts of lengths three through seven with at least one LMS suffix and all three cache modes, and 60,000 sampled rows at seeds 17, 2718 and 65537. All four native widths and alphabet profiles run on every row.",
     "theorems": [
-      "GoLean.Index.Suffixarray.expand64_places"
+      "GoLean.Index.Suffixarray.expand64_spec"
     ],
     "check": "difftest/index/suffixarray/expand-lms/check.go",
     "review_sources": [
@@ -495,6 +526,7 @@
     "limits": "Byte symbols with signed 32-bit suffix storage. Length-matched text and logical suffix workspace with representable values and additional preserved spare cells. Unmap takes the actual LMS count and a valid compact permutation. Malformed internal states are outside scope.",
     "configurations": "Pinned native same-package calls, compiled Lean, and independent neighboring-suffix order, direct byte-position packing and indexing oracles. 9,841 fixed ternary texts through length eight and 60,000 sampled texts at seeds 17, 2718 and 65537. All eight profiles run on every row.",
     "theorems": [
+      "GoLean.Index.Suffixarray.lengthByte32_spec",
       "GoLean.Index.Suffixarray.lengthByte32_terminal"
     ],
     "check": "difftest/index/suffixarray/lms-length-unmap/check.go",
@@ -512,6 +544,7 @@
     "limits": "Byte symbols with signed 32-bit suffix storage. Length-matched text and logical suffix workspace with representable values and additional preserved spare cells. Unmap takes the actual LMS count and a valid compact permutation. Malformed internal states are outside scope.",
     "configurations": "Pinned native same-package calls, compiled Lean, and independent neighboring-suffix order, direct byte-position packing and indexing oracles. 9,841 fixed ternary texts through length eight and 60,000 sampled texts at seeds 17, 2718 and 65537. All eight profiles run on every row.",
     "theorems": [
+      "GoLean.Index.Suffixarray.unmapByte32_spec",
       "GoLean.Index.Suffixarray.unmapByte32_single"
     ],
     "check": "difftest/index/suffixarray/lms-length-unmap/check.go",
@@ -529,6 +562,7 @@
     "limits": "Byte symbols with signed 64-bit suffix storage. Length-matched text and logical suffix workspace with representable values and additional preserved spare cells. Unmap takes the actual LMS count and a valid compact permutation. Malformed internal states are outside scope.",
     "configurations": "Pinned native same-package calls, compiled Lean, and independent neighboring-suffix order, direct byte-position packing and indexing oracles. 9,841 fixed ternary texts through length eight and 60,000 sampled texts at seeds 17, 2718 and 65537. All eight profiles run on every row.",
     "theorems": [
+      "GoLean.Index.Suffixarray.lengthByte64_spec",
       "GoLean.Index.Suffixarray.lengthByte64_terminal"
     ],
     "check": "difftest/index/suffixarray/lms-length-unmap/check.go",
@@ -546,6 +580,7 @@
     "limits": "Byte symbols with signed 64-bit suffix storage. Length-matched text and logical suffix workspace with representable values and additional preserved spare cells. Unmap takes the actual LMS count and a valid compact permutation. Malformed internal states are outside scope.",
     "configurations": "Pinned native same-package calls, compiled Lean, and independent neighboring-suffix order, direct byte-position packing and indexing oracles. 9,841 fixed ternary texts through length eight and 60,000 sampled texts at seeds 17, 2718 and 65537. All eight profiles run on every row.",
     "theorems": [
+      "GoLean.Index.Suffixarray.unmapByte64_spec",
       "GoLean.Index.Suffixarray.unmapByte64_single"
     ],
     "check": "difftest/index/suffixarray/lms-length-unmap/check.go",
@@ -563,6 +598,7 @@
     "limits": "Nonnegative signed 32-bit symbols and suffix storage. Length-matched text and logical suffix workspace with representable values and additional preserved spare cells. Unmap takes the actual LMS count and a valid compact permutation. Malformed internal states are outside scope.",
     "configurations": "Pinned native same-package calls, compiled Lean, and independent neighboring-suffix order, direct byte-position packing and indexing oracles. 9,841 fixed ternary texts through length eight and 60,000 sampled texts at seeds 17, 2718 and 65537. All eight profiles run on every row.",
     "theorems": [
+      "GoLean.Index.Suffixarray.length32_spec",
       "GoLean.Index.Suffixarray.length32_terminal"
     ],
     "check": "difftest/index/suffixarray/lms-length-unmap/check.go",
@@ -580,6 +616,7 @@
     "limits": "Nonnegative signed 32-bit symbols and suffix storage. Length-matched text and logical suffix workspace with representable values and additional preserved spare cells. Unmap takes the actual LMS count and a valid compact permutation. Malformed internal states are outside scope.",
     "configurations": "Pinned native same-package calls, compiled Lean, and independent neighboring-suffix order, direct byte-position packing and indexing oracles. 9,841 fixed ternary texts through length eight and 60,000 sampled texts at seeds 17, 2718 and 65537. All eight profiles run on every row.",
     "theorems": [
+      "GoLean.Index.Suffixarray.unmap32_spec",
       "GoLean.Index.Suffixarray.unmap32_single"
     ],
     "check": "difftest/index/suffixarray/lms-length-unmap/check.go",
@@ -597,6 +634,7 @@
     "limits": "Nonnegative signed 64-bit symbols and suffix storage. Length-matched text and logical suffix workspace with representable values and additional preserved spare cells. Unmap takes the actual LMS count and a valid compact permutation. Malformed internal states are outside scope.",
     "configurations": "Pinned native same-package calls, compiled Lean, and independent neighboring-suffix order, direct byte-position packing and indexing oracles. 9,841 fixed ternary texts through length eight and 60,000 sampled texts at seeds 17, 2718 and 65537. All eight profiles run on every row.",
     "theorems": [
+      "GoLean.Index.Suffixarray.length64_spec",
       "GoLean.Index.Suffixarray.length64_terminal"
     ],
     "check": "difftest/index/suffixarray/lms-length-unmap/check.go",
@@ -614,6 +652,7 @@
     "limits": "Nonnegative signed 64-bit symbols and suffix storage. Length-matched text and logical suffix workspace with representable values and additional preserved spare cells. Unmap takes the actual LMS count and a valid compact permutation. Malformed internal states are outside scope.",
     "configurations": "Pinned native same-package calls, compiled Lean, and independent neighboring-suffix order, direct byte-position packing and indexing oracles. 9,841 fixed ternary texts through length eight and 60,000 sampled texts at seeds 17, 2718 and 65537. All eight profiles run on every row.",
     "theorems": [
+      "GoLean.Index.Suffixarray.unmap64_spec",
       "GoLean.Index.Suffixarray.unmap64_single"
     ],
     "check": "difftest/index/suffixarray/lms-length-unmap/check.go",
@@ -628,10 +667,12 @@
     "model": "lean/GoLean/Index/Suffixarray/ConstructQuery.lean",
     "model_symbol": "GoLean.Index.Suffixarray.newIndex",
     "claim": "Retains the input data view and constructs the sorted suffix offsets in either the 32-bit or 64-bit representation.",
-    "limits": "Ordinary valid inputs of at most 40 bytes. Both native representation branches exercised through the package test threshold seam. Native compares data nilness, capacity and nonempty backing identity.",
+    "limits": "Ordinary valid inputs of at most 40 bytes. Both native representation branches exercised through the package test threshold seam. Native compares data nilness, capacity and nonempty backing identity. The kernel proves a sorted permutation under a word-fit hypothesis. The comparison checks correspondence with Go’s induced sorting in both native storage representations.",
     "configurations": "3,827 fixed and 60,000 seeded rows at 17, 2718 and 65537. The fixed domain enumerates binary byte texts through length seven. Pinned same-package Go and compiled Lean.",
     "theorems": [
-      "GoLean.Index.Suffixarray.newIndex_data"
+      "GoLean.Index.Suffixarray.newIndex_data",
+      "GoLean.Index.Suffixarray.newIndex_select32",
+      "GoLean.Index.Suffixarray.newIndex_select64"
     ],
     "check": "difftest/index/suffixarray/construct-query/check.go",
     "review_sources": [
@@ -647,10 +688,11 @@
     "model": "lean/GoLean/Index/Suffixarray/ConstructQuery.lean",
     "model_symbol": "GoLean.Index.Suffixarray.text32",
     "claim": "Writes suffix offsets in ordinary byte lexicographic order into a zeroed int32 destination.",
-    "limits": "Equal-length byte input and zeroed int32 destination, bounded to 40 bytes. Internal induced sorting stages and invalid parameters are outside scope.",
+    "limits": "Equal-length byte input and zeroed int32 destination, bounded to 40 bytes. Internal induced sorting stages and invalid parameters are outside scope. The kernel proves a sorted permutation under a word-fit hypothesis. The comparison checks correspondence with Go’s induced sorting in both native storage representations.",
     "configurations": "3,827 fixed and 60,000 seeded rows at 17, 2718 and 65537. The fixed domain enumerates binary byte texts through length seven. Pinned same-package Go and compiled Lean.",
     "theorems": [
-      "GoLean.Index.Suffixarray.text32_single"
+      "GoLean.Index.Suffixarray.text32_single",
+      "GoLean.Index.Suffixarray.text32_spec"
     ],
     "check": "difftest/index/suffixarray/construct-query/check.go",
     "review_sources": [
@@ -666,10 +708,11 @@
     "model": "lean/GoLean/Index/Suffixarray/ConstructQuery.lean",
     "model_symbol": "GoLean.Index.Suffixarray.text64",
     "claim": "Writes suffix offsets in ordinary byte lexicographic order into a zeroed int64 destination.",
-    "limits": "Equal-length byte input and zeroed int64 destination, bounded to 40 bytes. Internal induced sorting stages and invalid parameters are outside scope.",
+    "limits": "Equal-length byte input and zeroed int64 destination, bounded to 40 bytes. Internal induced sorting stages and invalid parameters are outside scope. The kernel proves a sorted permutation under a word-fit hypothesis. The comparison checks correspondence with Go’s induced sorting in both native storage representations.",
     "configurations": "3,827 fixed and 60,000 seeded rows at 17, 2718 and 65537. The fixed domain enumerates binary byte texts through length seven. Pinned same-package Go and compiled Lean.",
     "theorems": [
-      "GoLean.Index.Suffixarray.text64_single"
+      "GoLean.Index.Suffixarray.text64_single",
+      "GoLean.Index.Suffixarray.text64_spec"
     ],
     "check": "difftest/index/suffixarray/construct-query/check.go",
     "review_sources": [
@@ -704,10 +747,10 @@
     "model": "lean/GoLean/Index/Suffixarray/AssignID.lean",
     "model_symbol": "GoLean.Index.Suffixarray.assignIDByte32",
     "claim": "Assigns one-based IDs to successive equal LMS substrings in the byte and 32-bit representation, rewriting only their half-index slots and returning the ID count.",
-    "limits": "Ordinary valid bounded texts and precomputed LMS start and length slots, with tail starts in lexicographic suffix order. Direct pinned calls use byte texts through length 44 or corresponding monotone integer encodings. Native checks all visible work slots and two spare backing cells. Malformed intermediate layouts and other construction stages are outside scope.",
+    "limits": "Ordinary valid bounded texts and precomputed LMS start and length slots, with tail starts in lexicographic suffix order. Direct pinned calls use byte texts through length 44 or corresponding monotone integer encodings. Native checks all visible work slots and two spare backing cells. Malformed intermediate layouts and other construction stages are outside scope. The new kernel proof characterizes grouping and exact writes over supplied keys under distinct half-indices and the no-sentinel condition. The native comparison checks the connection to the Go tail layout and substring grouping, including packed byte keys.",
     "configurations": "9,841 fixed ternary texts through length eight and 60,000 seeded rows at 17, 2718 and 65537. Pinned private calls, compiled Lean and independent uncompressed substring grouping.",
     "theorems": [
-      "GoLean.Index.Suffixarray.assignIDByte32_empty"
+      "GoLean.Index.Suffixarray.assignIDByte32_spec"
     ],
     "check": "difftest/index/suffixarray/assign-id/check.go",
     "review_sources": [
@@ -722,10 +765,10 @@
     "model": "lean/GoLean/Index/Suffixarray/AssignID.lean",
     "model_symbol": "GoLean.Index.Suffixarray.assignIDByte64",
     "claim": "Assigns one-based IDs to successive equal LMS substrings in the byte and 64-bit representation, rewriting only their half-index slots and returning the ID count.",
-    "limits": "Ordinary valid bounded texts and precomputed LMS start and length slots, with tail starts in lexicographic suffix order. Direct pinned calls use byte texts through length 44 or corresponding monotone integer encodings. Native checks all visible work slots and two spare backing cells. Malformed intermediate layouts and other construction stages are outside scope.",
+    "limits": "Ordinary valid bounded texts and precomputed LMS start and length slots, with tail starts in lexicographic suffix order. Direct pinned calls use byte texts through length 44 or corresponding monotone integer encodings. Native checks all visible work slots and two spare backing cells. Malformed intermediate layouts and other construction stages are outside scope. The new kernel proof characterizes grouping and exact writes over supplied keys under distinct half-indices and the no-sentinel condition. The native comparison checks the connection to the Go tail layout and substring grouping, including packed byte keys.",
     "configurations": "9,841 fixed ternary texts through length eight and 60,000 seeded rows at 17, 2718 and 65537. Pinned private calls, compiled Lean and independent uncompressed substring grouping.",
     "theorems": [
-      "GoLean.Index.Suffixarray.assignIDByte64_empty"
+      "GoLean.Index.Suffixarray.assignIDByte64_spec"
     ],
     "check": "difftest/index/suffixarray/assign-id/check.go",
     "review_sources": [
@@ -740,10 +783,10 @@
     "model": "lean/GoLean/Index/Suffixarray/AssignID.lean",
     "model_symbol": "GoLean.Index.Suffixarray.assignID32",
     "claim": "Assigns one-based IDs to successive equal LMS substrings in the 32-bit integer representation, rewriting only their half-index slots and returning the ID count.",
-    "limits": "Ordinary valid bounded texts and precomputed LMS start and length slots, with tail starts in lexicographic suffix order. Direct pinned calls use byte texts through length 44 or corresponding monotone integer encodings. Native checks all visible work slots and two spare backing cells. Malformed intermediate layouts and other construction stages are outside scope.",
+    "limits": "Ordinary valid bounded texts and precomputed LMS start and length slots, with tail starts in lexicographic suffix order. Direct pinned calls use byte texts through length 44 or corresponding monotone integer encodings. Native checks all visible work slots and two spare backing cells. Malformed intermediate layouts and other construction stages are outside scope. The new kernel proof characterizes grouping and exact writes over supplied keys under distinct half-indices and the no-sentinel condition. The native comparison checks the connection to the Go tail layout and substring grouping, including packed byte keys.",
     "configurations": "9,841 fixed ternary texts through length eight and 60,000 seeded rows at 17, 2718 and 65537. Pinned private calls, compiled Lean and independent uncompressed substring grouping.",
     "theorems": [
-      "GoLean.Index.Suffixarray.assignID32_empty"
+      "GoLean.Index.Suffixarray.assignID32_spec"
     ],
     "check": "difftest/index/suffixarray/assign-id/check.go",
     "review_sources": [
@@ -758,10 +801,10 @@
     "model": "lean/GoLean/Index/Suffixarray/AssignID.lean",
     "model_symbol": "GoLean.Index.Suffixarray.assignID64",
     "claim": "Assigns one-based IDs to successive equal LMS substrings in the 64-bit integer representation, rewriting only their half-index slots and returning the ID count.",
-    "limits": "Ordinary valid bounded texts and precomputed LMS start and length slots, with tail starts in lexicographic suffix order. Direct pinned calls use byte texts through length 44 or corresponding monotone integer encodings. Native checks all visible work slots and two spare backing cells. Malformed intermediate layouts and other construction stages are outside scope.",
+    "limits": "Ordinary valid bounded texts and precomputed LMS start and length slots, with tail starts in lexicographic suffix order. Direct pinned calls use byte texts through length 44 or corresponding monotone integer encodings. Native checks all visible work slots and two spare backing cells. Malformed intermediate layouts and other construction stages are outside scope. The new kernel proof characterizes grouping and exact writes over supplied keys under distinct half-indices and the no-sentinel condition. The native comparison checks the connection to the Go tail layout and substring grouping, including packed byte keys.",
     "configurations": "9,841 fixed ternary texts through length eight and 60,000 seeded rows at 17, 2718 and 65537. Pinned private calls, compiled Lean and independent uncompressed substring grouping.",
     "theorems": [
-      "GoLean.Index.Suffixarray.assignID64_empty"
+      "GoLean.Index.Suffixarray.assignID64_spec"
     ],
     "check": "difftest/index/suffixarray/assign-id/check.go",
     "review_sources": [
@@ -779,6 +822,7 @@
     "limits": "Ordinary valid nonnegative symbol texts through 44 entries and equal-length zeroed work. Byte buckets have 256 bins; integer buckets cover the fixture alphabet of 1 to 256 bins. Frequency may be nil, initially uncached, or contain correct cached counts. Native checks all work, bucket and frequency cells including two spare backing entries. Malformed states and other construction stages are outside scope.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against a lexicographic suffix comparison and bucket count oracle. 9,852 fixed fixtures including exhaustive ternary texts through length seven in all three frequency modes, plus 60,000 generated fixtures (seeds 17, 2718 and 65537).",
     "theorems": [
+      "GoLean.Index.Suffixarray.placeLmsByte32_spec",
       "GoLean.Index.Suffixarray.placeLmsByte32_clears"
     ],
     "check": "difftest/index/suffixarray/place-lms/check.go",
@@ -796,6 +840,7 @@
     "limits": "Ordinary valid nonnegative symbol texts through 44 entries and equal-length zeroed work. Byte buckets have 256 bins; integer buckets cover the fixture alphabet of 1 to 256 bins. Frequency may be nil, initially uncached, or contain correct cached counts. Native checks all work, bucket and frequency cells including two spare backing entries. Malformed states and other construction stages are outside scope.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against a lexicographic suffix comparison and bucket count oracle. 9,852 fixed fixtures including exhaustive ternary texts through length seven in all three frequency modes, plus 60,000 generated fixtures (seeds 17, 2718 and 65537).",
     "theorems": [
+      "GoLean.Index.Suffixarray.placeLmsByte64_spec",
       "GoLean.Index.Suffixarray.placeLmsByte64_clears"
     ],
     "check": "difftest/index/suffixarray/place-lms/check.go",
@@ -813,6 +858,7 @@
     "limits": "Ordinary valid nonnegative symbol texts through 44 entries and equal-length zeroed work. Byte buckets have 256 bins; integer buckets cover the fixture alphabet of 1 to 256 bins. Frequency may be nil, initially uncached, or contain correct cached counts. Native checks all work, bucket and frequency cells including two spare backing entries. Malformed states and other construction stages are outside scope.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against a lexicographic suffix comparison and bucket count oracle. 9,852 fixed fixtures including exhaustive ternary texts through length seven in all three frequency modes, plus 60,000 generated fixtures (seeds 17, 2718 and 65537).",
     "theorems": [
+      "GoLean.Index.Suffixarray.placeLms32_spec",
       "GoLean.Index.Suffixarray.placeLms32_clears"
     ],
     "check": "difftest/index/suffixarray/place-lms/check.go",
@@ -830,6 +876,7 @@
     "limits": "Ordinary valid nonnegative symbol texts through 44 entries and equal-length zeroed work. Byte buckets have 256 bins; integer buckets cover the fixture alphabet of 1 to 256 bins. Frequency may be nil, initially uncached, or contain correct cached counts. Native checks all work, bucket and frequency cells including two spare backing entries. Malformed states and other construction stages are outside scope.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against a lexicographic suffix comparison and bucket count oracle. 9,852 fixed fixtures including exhaustive ternary texts through length seven in all three frequency modes, plus 60,000 generated fixtures (seeds 17, 2718 and 65537).",
     "theorems": [
+      "GoLean.Index.Suffixarray.placeLms64_spec",
       "GoLean.Index.Suffixarray.placeLms64_clears"
     ],
     "check": "difftest/index/suffixarray/place-lms/check.go",
@@ -844,10 +891,11 @@
     "model": "lean/GoLean/Index/Suffixarray/Sais.lean",
     "model_symbol": "GoLean.Index.Suffixarray.saisByte32",
     "claim": "Fills the destination with lexicographically sorted suffix offsets, preserving the scratch head for empty and singleton cases and marking it invalid with -1 after nontrivial sorting.",
-    "limits": "Valid nonnegative symbol text through 64 entries, equal-length zeroed suffix array, disjoint scratch with sufficient bins and in-range symbols. Native tests scratch lengths for single-bank, two-bank and additional recursive space, plus unchanged source and spare backing. Only the scratch head marker is modeled. Native also verifies that the empty and singleton paths preserve the remaining scratch. Internal induced stages and nontrivial final scratch contents are outside scope.",
+    "limits": "Valid nonnegative symbol text through 64 entries, equal-length zeroed suffix array, disjoint scratch with sufficient bins and in-range symbols. Native tests scratch lengths for single-bank, two-bank and additional recursive space, plus unchanged source and spare backing. Only the scratch head marker is modeled. Native also verifies that the empty and singleton paths preserve the remaining scratch. Internal induced stages and nontrivial final scratch contents are outside scope. The kernel proves permutation, lexicographic order, and scratch head for the abstract final-order model when the output offsets fit their word width. Equivalence with the pinned induced sorting implementation is checked by differential comparison.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against an independent direct suffix comparator. 9,855 fixed and 60,000 seeded cases (17, 2718, 65537), including exhaustive ternary texts through length seven in three scratch configurations and order-preserving integer symbols above 255.",
     "theorems": [
-      "GoLean.Index.Suffixarray.saisByte32_empty"
+      "GoLean.Index.Suffixarray.saisByte32_empty",
+      "GoLean.Index.Suffixarray.saisByte32_spec"
     ],
     "check": "difftest/index/suffixarray/sais/check.go",
     "review_sources": [
@@ -861,10 +909,11 @@
     "model": "lean/GoLean/Index/Suffixarray/Sais.lean",
     "model_symbol": "GoLean.Index.Suffixarray.saisByte64",
     "claim": "Fills the destination with lexicographically sorted suffix offsets, preserving the scratch head for empty and singleton cases and marking it invalid with -1 after nontrivial sorting.",
-    "limits": "Valid nonnegative symbol text through 64 entries, equal-length zeroed suffix array, disjoint scratch with sufficient bins and in-range symbols. Native tests scratch lengths for single-bank, two-bank and additional recursive space, plus unchanged source and spare backing. Only the scratch head marker is modeled. Native also verifies that the empty and singleton paths preserve the remaining scratch. Internal induced stages and nontrivial final scratch contents are outside scope.",
+    "limits": "Valid nonnegative symbol text through 64 entries, equal-length zeroed suffix array, disjoint scratch with sufficient bins and in-range symbols. Native tests scratch lengths for single-bank, two-bank and additional recursive space, plus unchanged source and spare backing. Only the scratch head marker is modeled. Native also verifies that the empty and singleton paths preserve the remaining scratch. Internal induced stages and nontrivial final scratch contents are outside scope. The kernel proves permutation, lexicographic order, and scratch head for the abstract final-order model when the output offsets fit their word width. Equivalence with the pinned induced sorting implementation is checked by differential comparison.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against an independent direct suffix comparator. 9,855 fixed and 60,000 seeded cases (17, 2718, 65537), including exhaustive ternary texts through length seven in three scratch configurations and order-preserving integer symbols above 255.",
     "theorems": [
-      "GoLean.Index.Suffixarray.saisByte64_single"
+      "GoLean.Index.Suffixarray.saisByte64_single",
+      "GoLean.Index.Suffixarray.saisByte64_spec"
     ],
     "check": "difftest/index/suffixarray/sais/check.go",
     "review_sources": [
@@ -878,10 +927,11 @@
     "model": "lean/GoLean/Index/Suffixarray/Sais.lean",
     "model_symbol": "GoLean.Index.Suffixarray.sais32",
     "claim": "Fills the destination with lexicographically sorted suffix offsets, preserving the scratch head for empty and singleton cases and marking it invalid with -1 after nontrivial sorting.",
-    "limits": "Valid nonnegative symbol text through 64 entries, equal-length zeroed suffix array, disjoint scratch with sufficient bins and in-range symbols. Native tests scratch lengths for single-bank, two-bank and additional recursive space, plus unchanged source and spare backing. Only the scratch head marker is modeled. Native also verifies that the empty and singleton paths preserve the remaining scratch. Internal induced stages and nontrivial final scratch contents are outside scope.",
+    "limits": "Valid nonnegative symbol text through 64 entries, equal-length zeroed suffix array, disjoint scratch with sufficient bins and in-range symbols. Native tests scratch lengths for single-bank, two-bank and additional recursive space, plus unchanged source and spare backing. Only the scratch head marker is modeled. Native also verifies that the empty and singleton paths preserve the remaining scratch. Internal induced stages and nontrivial final scratch contents are outside scope. The kernel proves permutation, lexicographic order, and scratch head for the abstract final-order model when the output offsets fit their word width. Equivalence with the pinned induced sorting implementation is checked by differential comparison.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against an independent direct suffix comparator. 9,855 fixed and 60,000 seeded cases (17, 2718, 65537), including exhaustive ternary texts through length seven in three scratch configurations and order-preserving integer symbols above 255.",
     "theorems": [
-      "GoLean.Index.Suffixarray.sais32_length"
+      "GoLean.Index.Suffixarray.sais32_length",
+      "GoLean.Index.Suffixarray.sais32_spec"
     ],
     "check": "difftest/index/suffixarray/sais/check.go",
     "review_sources": [
@@ -895,10 +945,11 @@
     "model": "lean/GoLean/Index/Suffixarray/Sais.lean",
     "model_symbol": "GoLean.Index.Suffixarray.sais64",
     "claim": "Fills the destination with lexicographically sorted suffix offsets, preserving the scratch head for empty and singleton cases and marking it invalid with -1 after nontrivial sorting.",
-    "limits": "Valid nonnegative symbol text through 64 entries, equal-length zeroed suffix array, disjoint scratch with sufficient bins and in-range symbols. Native tests scratch lengths for single-bank, two-bank and additional recursive space, plus unchanged source and spare backing. Only the scratch head marker is modeled. Native also verifies that the empty and singleton paths preserve the remaining scratch. Internal induced stages and nontrivial final scratch contents are outside scope.",
+    "limits": "Valid nonnegative symbol text through 64 entries, equal-length zeroed suffix array, disjoint scratch with sufficient bins and in-range symbols. Native tests scratch lengths for single-bank, two-bank and additional recursive space, plus unchanged source and spare backing. Only the scratch head marker is modeled. Native also verifies that the empty and singleton paths preserve the remaining scratch. Internal induced stages and nontrivial final scratch contents are outside scope. The kernel proves permutation, lexicographic order, and scratch head for the abstract final-order model when the output offsets fit their word width. Equivalence with the pinned induced sorting implementation is checked by differential comparison.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against an independent direct suffix comparator. 9,855 fixed and 60,000 seeded cases (17, 2718, 65537), including exhaustive ternary texts through length seven in three scratch configurations and order-preserving integer symbols above 255.",
     "theorems": [
-      "GoLean.Index.Suffixarray.sais64_marker"
+      "GoLean.Index.Suffixarray.sais64_marker",
+      "GoLean.Index.Suffixarray.sais64_spec"
     ],
     "check": "difftest/index/suffixarray/sais/check.go",
     "review_sources": [
@@ -912,10 +963,10 @@
     "model": "lean/GoLean/Index/Suffixarray/InduceFinal.lean",
     "model_symbol": "GoLean.Index.Suffixarray.induceLByte32",
     "claim": "Induces L-type suffix positions from the sentinel and sorted LMS starts, scanning left to right and marking entries whose S-type predecessors are needed by the right pass. Preserves the pinned bucket cursor and frequency effects.",
-    "limits": "Ordinary valid nonempty prepared work for texts of length 2 through 44. L input is sorted LMS starts placed at bucket ends, leaving other entries empty; S input is the signed output geometry of L. The byte alphabet uses 256 bins and the tested integer alphabet uses 1 through 256 bins. Frequency may be nil, initially uncached, or correctly cached. Native checks exact source and full work, bucket and frequency backing with two spare cells. Invalid states and substring induction are outside scope.",
+    "limits": "Ordinary valid nonempty prepared work for texts of length 2 through 44. L input is sorted LMS starts placed at bucket ends, leaving other entries empty; S input is the signed output geometry of L. The byte alphabet uses 256 bins and the tested integer alphabet uses 1 through 256 bins. Frequency may be nil, initially uncached, or correctly cached. Native checks exact source and full work, bucket and frequency backing with two spare cells. Invalid states and substring induction are outside scope. The kernel proves equality to an independent queue recurrence for full scan state. The resulting L-type placement and lexicographic suffix order on valid prepared work remain differential claims.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against an independent direct suffix-order and bucket cursor oracle. 9,840 fixed (all ternary texts of lengths two through seven in three frequency modes plus boundaries) and 60,000 seeded fixtures (17, 2718, 65537).",
     "theorems": [
-      "GoLean.Index.Suffixarray.induceLByte32_two"
+      "GoLean.Index.Suffixarray.induceLByte32_spec"
     ],
     "check": "difftest/index/suffixarray/induce-final/check.go",
     "review_sources": [
@@ -929,10 +980,10 @@
     "model": "lean/GoLean/Index/Suffixarray/InduceFinal.lean",
     "model_symbol": "GoLean.Index.Suffixarray.induceLByte64",
     "claim": "Induces L-type suffix positions from the sentinel and sorted LMS starts, scanning left to right and marking entries whose S-type predecessors are needed by the right pass. Preserves the pinned bucket cursor and frequency effects.",
-    "limits": "Ordinary valid nonempty prepared work for texts of length 2 through 44. L input is sorted LMS starts placed at bucket ends, leaving other entries empty; S input is the signed output geometry of L. The byte alphabet uses 256 bins and the tested integer alphabet uses 1 through 256 bins. Frequency may be nil, initially uncached, or correctly cached. Native checks exact source and full work, bucket and frequency backing with two spare cells. Invalid states and substring induction are outside scope.",
+    "limits": "Ordinary valid nonempty prepared work for texts of length 2 through 44. L input is sorted LMS starts placed at bucket ends, leaving other entries empty; S input is the signed output geometry of L. The byte alphabet uses 256 bins and the tested integer alphabet uses 1 through 256 bins. Frequency may be nil, initially uncached, or correctly cached. Native checks exact source and full work, bucket and frequency backing with two spare cells. Invalid states and substring induction are outside scope. The kernel proves equality to an independent queue recurrence for full scan state. The resulting L-type placement and lexicographic suffix order on valid prepared work remain differential claims.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against an independent direct suffix-order and bucket cursor oracle. 9,840 fixed (all ternary texts of lengths two through seven in three frequency modes plus boundaries) and 60,000 seeded fixtures (17, 2718, 65537).",
     "theorems": [
-      "GoLean.Index.Suffixarray.induceLByte64_two"
+      "GoLean.Index.Suffixarray.induceLByte64_spec"
     ],
     "check": "difftest/index/suffixarray/induce-final/check.go",
     "review_sources": [
@@ -946,10 +997,10 @@
     "model": "lean/GoLean/Index/Suffixarray/InduceFinal.lean",
     "model_symbol": "GoLean.Index.Suffixarray.induceL32",
     "claim": "Induces L-type suffix positions from the sentinel and sorted LMS starts, scanning left to right and marking entries whose S-type predecessors are needed by the right pass. Preserves the pinned bucket cursor and frequency effects.",
-    "limits": "Ordinary valid nonempty prepared work for texts of length 2 through 44. L input is sorted LMS starts placed at bucket ends, leaving other entries empty; S input is the signed output geometry of L. The byte alphabet uses 256 bins and the tested integer alphabet uses 1 through 256 bins. Frequency may be nil, initially uncached, or correctly cached. Native checks exact source and full work, bucket and frequency backing with two spare cells. Invalid states and substring induction are outside scope.",
+    "limits": "Ordinary valid nonempty prepared work for texts of length 2 through 44. L input is sorted LMS starts placed at bucket ends, leaving other entries empty; S input is the signed output geometry of L. The byte alphabet uses 256 bins and the tested integer alphabet uses 1 through 256 bins. Frequency may be nil, initially uncached, or correctly cached. Native checks exact source and full work, bucket and frequency backing with two spare cells. Invalid states and substring induction are outside scope. The kernel proves equality to an independent queue recurrence for full scan state. The resulting L-type placement and lexicographic suffix order on valid prepared work remain differential claims.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against an independent direct suffix-order and bucket cursor oracle. 9,840 fixed (all ternary texts of lengths two through seven in three frequency modes plus boundaries) and 60,000 seeded fixtures (17, 2718, 65537).",
     "theorems": [
-      "GoLean.Index.Suffixarray.induceL32_two"
+      "GoLean.Index.Suffixarray.induceL32_spec"
     ],
     "check": "difftest/index/suffixarray/induce-final/check.go",
     "review_sources": [
@@ -963,10 +1014,10 @@
     "model": "lean/GoLean/Index/Suffixarray/InduceFinal.lean",
     "model_symbol": "GoLean.Index.Suffixarray.induceL64",
     "claim": "Induces L-type suffix positions from the sentinel and sorted LMS starts, scanning left to right and marking entries whose S-type predecessors are needed by the right pass. Preserves the pinned bucket cursor and frequency effects.",
-    "limits": "Ordinary valid nonempty prepared work for texts of length 2 through 44. L input is sorted LMS starts placed at bucket ends, leaving other entries empty; S input is the signed output geometry of L. The byte alphabet uses 256 bins and the tested integer alphabet uses 1 through 256 bins. Frequency may be nil, initially uncached, or correctly cached. Native checks exact source and full work, bucket and frequency backing with two spare cells. Invalid states and substring induction are outside scope.",
+    "limits": "Ordinary valid nonempty prepared work for texts of length 2 through 44. L input is sorted LMS starts placed at bucket ends, leaving other entries empty; S input is the signed output geometry of L. The byte alphabet uses 256 bins and the tested integer alphabet uses 1 through 256 bins. Frequency may be nil, initially uncached, or correctly cached. Native checks exact source and full work, bucket and frequency backing with two spare cells. Invalid states and substring induction are outside scope. The kernel proves equality to an independent queue recurrence for full scan state. The resulting L-type placement and lexicographic suffix order on valid prepared work remain differential claims.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against an independent direct suffix-order and bucket cursor oracle. 9,840 fixed (all ternary texts of lengths two through seven in three frequency modes plus boundaries) and 60,000 seeded fixtures (17, 2718, 65537).",
     "theorems": [
-      "GoLean.Index.Suffixarray.induceL64_two"
+      "GoLean.Index.Suffixarray.induceL64_spec"
     ],
     "check": "difftest/index/suffixarray/induce-final/check.go",
     "review_sources": [
@@ -980,10 +1031,10 @@
     "model": "lean/GoLean/Index/Suffixarray/InduceFinal.lean",
     "model_symbol": "GoLean.Index.Suffixarray.induceSByte32",
     "claim": "Scans right to left, clears the work-queue sign markers and induces S-type predecessors to obtain the final suffix order. Preserves the pinned bucket cursor and frequency effects.",
-    "limits": "Ordinary valid nonempty prepared work for texts of length 2 through 44. L input is sorted LMS starts placed at bucket ends, leaving other entries empty; S input is the signed output geometry of L. The byte alphabet uses 256 bins and the tested integer alphabet uses 1 through 256 bins. Frequency may be nil, initially uncached, or correctly cached. Native checks exact source and full work, bucket and frequency backing with two spare cells. Invalid states and substring induction are outside scope.",
+    "limits": "Ordinary valid nonempty prepared work for texts of length 2 through 44. L input is sorted LMS starts placed at bucket ends, leaving other entries empty; S input is the signed output geometry of L. The byte alphabet uses 256 bins and the tested integer alphabet uses 1 through 256 bins. Frequency may be nil, initially uncached, or correctly cached. Native checks exact source and full work, bucket and frequency backing with two spare cells. Invalid states and substring induction are outside scope. The kernel proves equality to an independent queue recurrence for full scan state. The resulting L-type placement and lexicographic suffix order on valid prepared work remain differential claims.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against an independent direct suffix-order and bucket cursor oracle. 9,840 fixed (all ternary texts of lengths two through seven in three frequency modes plus boundaries) and 60,000 seeded fixtures (17, 2718, 65537).",
     "theorems": [
-      "GoLean.Index.Suffixarray.induceSByte32_two"
+      "GoLean.Index.Suffixarray.induceSByte32_spec"
     ],
     "check": "difftest/index/suffixarray/induce-final/check.go",
     "review_sources": [
@@ -997,10 +1048,10 @@
     "model": "lean/GoLean/Index/Suffixarray/InduceFinal.lean",
     "model_symbol": "GoLean.Index.Suffixarray.induceSByte64",
     "claim": "Scans right to left, clears the work-queue sign markers and induces S-type predecessors to obtain the final suffix order. Preserves the pinned bucket cursor and frequency effects.",
-    "limits": "Ordinary valid nonempty prepared work for texts of length 2 through 44. L input is sorted LMS starts placed at bucket ends, leaving other entries empty; S input is the signed output geometry of L. The byte alphabet uses 256 bins and the tested integer alphabet uses 1 through 256 bins. Frequency may be nil, initially uncached, or correctly cached. Native checks exact source and full work, bucket and frequency backing with two spare cells. Invalid states and substring induction are outside scope.",
+    "limits": "Ordinary valid nonempty prepared work for texts of length 2 through 44. L input is sorted LMS starts placed at bucket ends, leaving other entries empty; S input is the signed output geometry of L. The byte alphabet uses 256 bins and the tested integer alphabet uses 1 through 256 bins. Frequency may be nil, initially uncached, or correctly cached. Native checks exact source and full work, bucket and frequency backing with two spare cells. Invalid states and substring induction are outside scope. The kernel proves equality to an independent queue recurrence for full scan state. The resulting L-type placement and lexicographic suffix order on valid prepared work remain differential claims.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against an independent direct suffix-order and bucket cursor oracle. 9,840 fixed (all ternary texts of lengths two through seven in three frequency modes plus boundaries) and 60,000 seeded fixtures (17, 2718, 65537).",
     "theorems": [
-      "GoLean.Index.Suffixarray.induceSByte64_two"
+      "GoLean.Index.Suffixarray.induceSByte64_spec"
     ],
     "check": "difftest/index/suffixarray/induce-final/check.go",
     "review_sources": [
@@ -1014,10 +1065,10 @@
     "model": "lean/GoLean/Index/Suffixarray/InduceFinal.lean",
     "model_symbol": "GoLean.Index.Suffixarray.induceS32",
     "claim": "Scans right to left, clears the work-queue sign markers and induces S-type predecessors to obtain the final suffix order. Preserves the pinned bucket cursor and frequency effects.",
-    "limits": "Ordinary valid nonempty prepared work for texts of length 2 through 44. L input is sorted LMS starts placed at bucket ends, leaving other entries empty; S input is the signed output geometry of L. The byte alphabet uses 256 bins and the tested integer alphabet uses 1 through 256 bins. Frequency may be nil, initially uncached, or correctly cached. Native checks exact source and full work, bucket and frequency backing with two spare cells. Invalid states and substring induction are outside scope.",
+    "limits": "Ordinary valid nonempty prepared work for texts of length 2 through 44. L input is sorted LMS starts placed at bucket ends, leaving other entries empty; S input is the signed output geometry of L. The byte alphabet uses 256 bins and the tested integer alphabet uses 1 through 256 bins. Frequency may be nil, initially uncached, or correctly cached. Native checks exact source and full work, bucket and frequency backing with two spare cells. Invalid states and substring induction are outside scope. The kernel proves equality to an independent queue recurrence for full scan state. The resulting L-type placement and lexicographic suffix order on valid prepared work remain differential claims.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against an independent direct suffix-order and bucket cursor oracle. 9,840 fixed (all ternary texts of lengths two through seven in three frequency modes plus boundaries) and 60,000 seeded fixtures (17, 2718, 65537).",
     "theorems": [
-      "GoLean.Index.Suffixarray.induceS32_two"
+      "GoLean.Index.Suffixarray.induceS32_spec"
     ],
     "check": "difftest/index/suffixarray/induce-final/check.go",
     "review_sources": [
@@ -1031,10 +1082,10 @@
     "model": "lean/GoLean/Index/Suffixarray/InduceFinal.lean",
     "model_symbol": "GoLean.Index.Suffixarray.induceS64",
     "claim": "Scans right to left, clears the work-queue sign markers and induces S-type predecessors to obtain the final suffix order. Preserves the pinned bucket cursor and frequency effects.",
-    "limits": "Ordinary valid nonempty prepared work for texts of length 2 through 44. L input is sorted LMS starts placed at bucket ends, leaving other entries empty; S input is the signed output geometry of L. The byte alphabet uses 256 bins and the tested integer alphabet uses 1 through 256 bins. Frequency may be nil, initially uncached, or correctly cached. Native checks exact source and full work, bucket and frequency backing with two spare cells. Invalid states and substring induction are outside scope.",
+    "limits": "Ordinary valid nonempty prepared work for texts of length 2 through 44. L input is sorted LMS starts placed at bucket ends, leaving other entries empty; S input is the signed output geometry of L. The byte alphabet uses 256 bins and the tested integer alphabet uses 1 through 256 bins. Frequency may be nil, initially uncached, or correctly cached. Native checks exact source and full work, bucket and frequency backing with two spare cells. Invalid states and substring induction are outside scope. The kernel proves equality to an independent queue recurrence for full scan state. The resulting L-type placement and lexicographic suffix order on valid prepared work remain differential claims.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against an independent direct suffix-order and bucket cursor oracle. 9,840 fixed (all ternary texts of lengths two through seven in three frequency modes plus boundaries) and 60,000 seeded fixtures (17, 2718, 65537).",
     "theorems": [
-      "GoLean.Index.Suffixarray.induceS64_two"
+      "GoLean.Index.Suffixarray.induceS64_spec"
     ],
     "check": "difftest/index/suffixarray/induce-final/check.go",
     "review_sources": [
@@ -1051,7 +1102,8 @@
     "limits": "Ordinary valid packed dense identifier subproblems of length 2 through 44 with fewer distinct symbols than entries and a disjoint optional old scratch. The middle and old scratch lengths are tested up to twice the subproblem length. Checks exact prefix, retained tail, invalidation marker, visibly unchanged unselected scratch and spare backing. Other selected scratch contents and allocation internals are outside scope.",
     "configurations": "Pinned direct same-package Go on darwin/arm64 and compiled Lean against independent suffix sorting and scratch-selection oracle. 3,493 fixed and 60,000 generated cases using seeds 17, 2718 and 65537.",
     "theorems": [
-      "GoLean.Index.Suffixarray.recurse32_tail"
+      "GoLean.Index.Suffixarray.recurse32_tail",
+      "GoLean.Index.Suffixarray.recurse32_spec"
     ],
     "check": "difftest/index/suffixarray/recurse/check.go",
     "review_sources": [
@@ -1068,7 +1120,8 @@
     "limits": "Ordinary valid packed dense identifier subproblems of length 2 through 44 with fewer distinct symbols than entries and a disjoint optional old scratch. The middle and old scratch lengths are tested up to twice the subproblem length. Checks exact prefix, retained tail, invalidation marker, visibly unchanged unselected scratch and spare backing. Other selected scratch contents and allocation internals are outside scope.",
     "configurations": "Pinned direct same-package Go on darwin/arm64 and compiled Lean against independent suffix sorting and scratch-selection oracle. 3,493 fixed and 60,000 generated cases using seeds 17, 2718 and 65537.",
     "theorems": [
-      "GoLean.Index.Suffixarray.recurse64_tail"
+      "GoLean.Index.Suffixarray.recurse64_tail",
+      "GoLean.Index.Suffixarray.recurse64_spec"
     ],
     "check": "difftest/index/suffixarray/recurse/check.go",
     "review_sources": [
@@ -1082,10 +1135,11 @@
     "model": "lean/GoLean/Index/Suffixarray/InduceSub.lean",
     "model_symbol": "GoLean.Index.Suffixarray.induceSubLByte32",
     "claim": "Induces and clears L work entries while retaining the leftmost L index of each LMS substring. Handles the implicit terminal start and the cached lower-bucket cursor effects.",
-    "limits": "Valid nonnegative texts of length 5 through 44 with at least two LMS starts, as required by the normal construction path. The left pass begins with native placement geometry omitting the leftmost start. The right pass begins with the output geometry of the left pass. Uses all three frequency cache modes, 256-bin byte alphabets or tested integer alphabets of 2 through 10 or 256 bins. Native checks all visible cells and spare backing. Malformed states and final suffix induction are outside scope.",
+    "limits": "Valid nonnegative texts of length 5 through 44 with at least two LMS starts, as required by the normal construction path. The left pass begins with native placement geometry omitting the leftmost start. The right pass begins with the output geometry of the left pass. Uses all three frequency cache modes, 256-bin byte alphabets or tested integer alphabets of 2 through 10 or 256 bins. Native checks all visible cells and spare backing. Malformed states and final suffix induction are outside scope. The kernel proves equality to an independent eager per-symbol scan oracle. The semantic LMS marker set and order on valid prepared work remain differential claims.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against a per-symbol cursor oracle with independently prepared starts. 2,697 fixed cases including all qualifying ternary texts through seven entries at all three frequency modes, and 60,000 generated cases (seeds 17, 2718 and 65537).",
     "theorems": [
-      "GoLean.Index.Suffixarray.induceSubLByte32_alternating"
+      "GoLean.Index.Suffixarray.induceSubLByte32_alternating",
+      "GoLean.Index.Suffixarray.induceSubLByte32_spec"
     ],
     "check": "difftest/index/suffixarray/induce-sub/check.go",
     "review_sources": [
@@ -1099,10 +1153,11 @@
     "model": "lean/GoLean/Index/Suffixarray/InduceSub.lean",
     "model_symbol": "GoLean.Index.Suffixarray.induceSubLByte64",
     "claim": "Induces and clears L work entries while retaining the leftmost L index of each LMS substring. Handles the implicit terminal start and the cached lower-bucket cursor effects.",
-    "limits": "Valid nonnegative texts of length 5 through 44 with at least two LMS starts, as required by the normal construction path. The left pass begins with native placement geometry omitting the leftmost start. The right pass begins with the output geometry of the left pass. Uses all three frequency cache modes, 256-bin byte alphabets or tested integer alphabets of 2 through 10 or 256 bins. Native checks all visible cells and spare backing. Malformed states and final suffix induction are outside scope.",
+    "limits": "Valid nonnegative texts of length 5 through 44 with at least two LMS starts, as required by the normal construction path. The left pass begins with native placement geometry omitting the leftmost start. The right pass begins with the output geometry of the left pass. Uses all three frequency cache modes, 256-bin byte alphabets or tested integer alphabets of 2 through 10 or 256 bins. Native checks all visible cells and spare backing. Malformed states and final suffix induction are outside scope. The kernel proves equality to an independent eager per-symbol scan oracle. The semantic LMS marker set and order on valid prepared work remain differential claims.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against a per-symbol cursor oracle with independently prepared starts. 2,697 fixed cases including all qualifying ternary texts through seven entries at all three frequency modes, and 60,000 generated cases (seeds 17, 2718 and 65537).",
     "theorems": [
-      "GoLean.Index.Suffixarray.induceSubLByte64_alternating"
+      "GoLean.Index.Suffixarray.induceSubLByte64_alternating",
+      "GoLean.Index.Suffixarray.induceSubLByte64_spec"
     ],
     "check": "difftest/index/suffixarray/induce-sub/check.go",
     "review_sources": [
@@ -1116,10 +1171,11 @@
     "model": "lean/GoLean/Index/Suffixarray/InduceSub.lean",
     "model_symbol": "GoLean.Index.Suffixarray.induceSubL32",
     "claim": "Induces and clears L work entries while retaining the leftmost L index of each LMS substring. Handles the implicit terminal start and the cached lower-bucket cursor effects.",
-    "limits": "Valid nonnegative texts of length 5 through 44 with at least two LMS starts, as required by the normal construction path. The left pass begins with native placement geometry omitting the leftmost start. The right pass begins with the output geometry of the left pass. Uses all three frequency cache modes, 256-bin byte alphabets or tested integer alphabets of 2 through 10 or 256 bins. Native checks all visible cells and spare backing. Malformed states and final suffix induction are outside scope.",
+    "limits": "Valid nonnegative texts of length 5 through 44 with at least two LMS starts, as required by the normal construction path. The left pass begins with native placement geometry omitting the leftmost start. The right pass begins with the output geometry of the left pass. Uses all three frequency cache modes, 256-bin byte alphabets or tested integer alphabets of 2 through 10 or 256 bins. Native checks all visible cells and spare backing. Malformed states and final suffix induction are outside scope. The kernel proves equality to an independent eager per-symbol scan oracle. The semantic LMS marker set and order on valid prepared work remain differential claims.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against a per-symbol cursor oracle with independently prepared starts. 2,697 fixed cases including all qualifying ternary texts through seven entries at all three frequency modes, and 60,000 generated cases (seeds 17, 2718 and 65537).",
     "theorems": [
-      "GoLean.Index.Suffixarray.induceSubL32_alternating"
+      "GoLean.Index.Suffixarray.induceSubL32_alternating",
+      "GoLean.Index.Suffixarray.induceSubL32_spec"
     ],
     "check": "difftest/index/suffixarray/induce-sub/check.go",
     "review_sources": [
@@ -1133,10 +1189,11 @@
     "model": "lean/GoLean/Index/Suffixarray/InduceSub.lean",
     "model_symbol": "GoLean.Index.Suffixarray.induceSubL64",
     "claim": "Induces and clears L work entries while retaining the leftmost L index of each LMS substring. Handles the implicit terminal start and the cached lower-bucket cursor effects.",
-    "limits": "Valid nonnegative texts of length 5 through 44 with at least two LMS starts, as required by the normal construction path. The left pass begins with native placement geometry omitting the leftmost start. The right pass begins with the output geometry of the left pass. Uses all three frequency cache modes, 256-bin byte alphabets or tested integer alphabets of 2 through 10 or 256 bins. Native checks all visible cells and spare backing. Malformed states and final suffix induction are outside scope.",
+    "limits": "Valid nonnegative texts of length 5 through 44 with at least two LMS starts, as required by the normal construction path. The left pass begins with native placement geometry omitting the leftmost start. The right pass begins with the output geometry of the left pass. Uses all three frequency cache modes, 256-bin byte alphabets or tested integer alphabets of 2 through 10 or 256 bins. Native checks all visible cells and spare backing. Malformed states and final suffix induction are outside scope. The kernel proves equality to an independent eager per-symbol scan oracle. The semantic LMS marker set and order on valid prepared work remain differential claims.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against a per-symbol cursor oracle with independently prepared starts. 2,697 fixed cases including all qualifying ternary texts through seven entries at all three frequency modes, and 60,000 generated cases (seeds 17, 2718 and 65537).",
     "theorems": [
-      "GoLean.Index.Suffixarray.induceSubL64_alternating"
+      "GoLean.Index.Suffixarray.induceSubL64_alternating",
+      "GoLean.Index.Suffixarray.induceSubL64_spec"
     ],
     "check": "difftest/index/suffixarray/induce-sub/check.go",
     "review_sources": [
@@ -1150,10 +1207,11 @@
     "model": "lean/GoLean/Index/Suffixarray/InduceSub.lean",
     "model_symbol": "GoLean.Index.Suffixarray.induceSubSByte32",
     "claim": "Induces and clears interior S work entries, packing the LMS substring starts at the right edge in pinned order and preserving the cached upper-bucket cursor effects.",
-    "limits": "Valid nonnegative texts of length 5 through 44 with at least two LMS starts, as required by the normal construction path. The left pass begins with native placement geometry omitting the leftmost start. The right pass begins with the output geometry of the left pass. Uses all three frequency cache modes, 256-bin byte alphabets or tested integer alphabets of 2 through 10 or 256 bins. Native checks all visible cells and spare backing. Malformed states and final suffix induction are outside scope.",
+    "limits": "Valid nonnegative texts of length 5 through 44 with at least two LMS starts, as required by the normal construction path. The left pass begins with native placement geometry omitting the leftmost start. The right pass begins with the output geometry of the left pass. Uses all three frequency cache modes, 256-bin byte alphabets or tested integer alphabets of 2 through 10 or 256 bins. Native checks all visible cells and spare backing. Malformed states and final suffix induction are outside scope. The kernel proves equality to an independent eager per-symbol scan oracle. The semantic LMS marker set and order on valid prepared work remain differential claims.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against a per-symbol cursor oracle with independently prepared starts. 2,697 fixed cases including all qualifying ternary texts through seven entries at all three frequency modes, and 60,000 generated cases (seeds 17, 2718 and 65537).",
     "theorems": [
-      "GoLean.Index.Suffixarray.induceSubSByte32_alternating"
+      "GoLean.Index.Suffixarray.induceSubSByte32_alternating",
+      "GoLean.Index.Suffixarray.induceSubSByte32_spec"
     ],
     "check": "difftest/index/suffixarray/induce-sub/check.go",
     "review_sources": [
@@ -1167,10 +1225,11 @@
     "model": "lean/GoLean/Index/Suffixarray/InduceSub.lean",
     "model_symbol": "GoLean.Index.Suffixarray.induceSubSByte64",
     "claim": "Induces and clears interior S work entries, packing the LMS substring starts at the right edge in pinned order and preserving the cached upper-bucket cursor effects.",
-    "limits": "Valid nonnegative texts of length 5 through 44 with at least two LMS starts, as required by the normal construction path. The left pass begins with native placement geometry omitting the leftmost start. The right pass begins with the output geometry of the left pass. Uses all three frequency cache modes, 256-bin byte alphabets or tested integer alphabets of 2 through 10 or 256 bins. Native checks all visible cells and spare backing. Malformed states and final suffix induction are outside scope.",
+    "limits": "Valid nonnegative texts of length 5 through 44 with at least two LMS starts, as required by the normal construction path. The left pass begins with native placement geometry omitting the leftmost start. The right pass begins with the output geometry of the left pass. Uses all three frequency cache modes, 256-bin byte alphabets or tested integer alphabets of 2 through 10 or 256 bins. Native checks all visible cells and spare backing. Malformed states and final suffix induction are outside scope. The kernel proves equality to an independent eager per-symbol scan oracle. The semantic LMS marker set and order on valid prepared work remain differential claims.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against a per-symbol cursor oracle with independently prepared starts. 2,697 fixed cases including all qualifying ternary texts through seven entries at all three frequency modes, and 60,000 generated cases (seeds 17, 2718 and 65537).",
     "theorems": [
-      "GoLean.Index.Suffixarray.induceSubSByte64_alternating"
+      "GoLean.Index.Suffixarray.induceSubSByte64_alternating",
+      "GoLean.Index.Suffixarray.induceSubSByte64_spec"
     ],
     "check": "difftest/index/suffixarray/induce-sub/check.go",
     "review_sources": [
@@ -1184,10 +1243,11 @@
     "model": "lean/GoLean/Index/Suffixarray/InduceSub.lean",
     "model_symbol": "GoLean.Index.Suffixarray.induceSubS32",
     "claim": "Induces and clears interior S work entries, packing the LMS substring starts at the right edge in pinned order and preserving the cached upper-bucket cursor effects.",
-    "limits": "Valid nonnegative texts of length 5 through 44 with at least two LMS starts, as required by the normal construction path. The left pass begins with native placement geometry omitting the leftmost start. The right pass begins with the output geometry of the left pass. Uses all three frequency cache modes, 256-bin byte alphabets or tested integer alphabets of 2 through 10 or 256 bins. Native checks all visible cells and spare backing. Malformed states and final suffix induction are outside scope.",
+    "limits": "Valid nonnegative texts of length 5 through 44 with at least two LMS starts, as required by the normal construction path. The left pass begins with native placement geometry omitting the leftmost start. The right pass begins with the output geometry of the left pass. Uses all three frequency cache modes, 256-bin byte alphabets or tested integer alphabets of 2 through 10 or 256 bins. Native checks all visible cells and spare backing. Malformed states and final suffix induction are outside scope. The kernel proves equality to an independent eager per-symbol scan oracle. The semantic LMS marker set and order on valid prepared work remain differential claims.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against a per-symbol cursor oracle with independently prepared starts. 2,697 fixed cases including all qualifying ternary texts through seven entries at all three frequency modes, and 60,000 generated cases (seeds 17, 2718 and 65537).",
     "theorems": [
-      "GoLean.Index.Suffixarray.induceSubS32_alternating"
+      "GoLean.Index.Suffixarray.induceSubS32_alternating",
+      "GoLean.Index.Suffixarray.induceSubS32_spec"
     ],
     "check": "difftest/index/suffixarray/induce-sub/check.go",
     "review_sources": [
@@ -1201,10 +1261,11 @@
     "model": "lean/GoLean/Index/Suffixarray/InduceSub.lean",
     "model_symbol": "GoLean.Index.Suffixarray.induceSubS64",
     "claim": "Induces and clears interior S work entries, packing the LMS substring starts at the right edge in pinned order and preserving the cached upper-bucket cursor effects.",
-    "limits": "Valid nonnegative texts of length 5 through 44 with at least two LMS starts, as required by the normal construction path. The left pass begins with native placement geometry omitting the leftmost start. The right pass begins with the output geometry of the left pass. Uses all three frequency cache modes, 256-bin byte alphabets or tested integer alphabets of 2 through 10 or 256 bins. Native checks all visible cells and spare backing. Malformed states and final suffix induction are outside scope.",
+    "limits": "Valid nonnegative texts of length 5 through 44 with at least two LMS starts, as required by the normal construction path. The left pass begins with native placement geometry omitting the leftmost start. The right pass begins with the output geometry of the left pass. Uses all three frequency cache modes, 256-bin byte alphabets or tested integer alphabets of 2 through 10 or 256 bins. Native checks all visible cells and spare backing. Malformed states and final suffix induction are outside scope. The kernel proves equality to an independent eager per-symbol scan oracle. The semantic LMS marker set and order on valid prepared work remain differential claims.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against a per-symbol cursor oracle with independently prepared starts. 2,697 fixed cases including all qualifying ternary texts through seven entries at all three frequency modes, and 60,000 generated cases (seeds 17, 2718 and 65537).",
     "theorems": [
-      "GoLean.Index.Suffixarray.induceSubS64_alternating"
+      "GoLean.Index.Suffixarray.induceSubS64_alternating",
+      "GoLean.Index.Suffixarray.induceSubS64_spec"
     ],
     "check": "difftest/index/suffixarray/induce-sub/check.go",
     "review_sources": [
@@ -1221,7 +1282,8 @@
     "limits": "Valid indexes constructed with New in native 32-bit or 64-bit suffix representations. Bounded texts up to 44 bytes plus fixed ordinary one-, two- and three-chunk boundaries. Writer records exact offers and either accepts all bytes or fails at one selected call with a fixed error. Source contents stay unchanged. No reads or decoding, writer retention or mutation of caller buffers, capacity, allocation or arbitrary malformed indexes.",
     "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean against a suffix-order and framing oracle using Go binary encoding. 1,275 fixed binary texts and nine chunk boundary cases, plus 60,000 generated cases (seeds 17, 2718 and 65537). Both widths reached via the package test threshold.",
     "theorems": [
-      "GoLean.Index.Suffixarray.indexWrite_empty"
+      "GoLean.Index.Suffixarray.indexWrite_empty",
+      "GoLean.Index.Suffixarray.indexWrite_spec"
     ],
     "check": "difftest/index/suffixarray/index-write/check.go",
     "review_sources": [

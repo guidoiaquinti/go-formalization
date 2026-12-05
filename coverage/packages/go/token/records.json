@@ -1,0 +1,939 @@
+{
+  "FileSet.Position": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileSetPosition.lean",
+    "model_symbol": "GoLean.Go.Token.fileSetPosition",
+    "claim": "Returns the adjusted position for a registered file or the zero position for NoPos or a miss.",
+    "limits": "Lean uses a nonoverlapping registry and delegates line resolution. Go checks primed lookups, gaps, file removals and adjusted line directives. Cache updates, tree internals and concurrent operations are outside the comparison.",
+    "configurations": "Native Go 1.27.0 public FileSet.Position. 60,135 profiles: 135 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), plus nil receiver with NoPos checked in Go.",
+    "theorems": [
+      "GoLean.Go.Token.fileSetPosition_adjusted"
+    ],
+    "check": "difftest/go/token/file-set-position/check.go"
+  },
+  "FileSet.Iterate": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileSetIterate.lean",
+    "model_symbol": "GoLean.Go.Token.fileSetIterate",
+    "claim": "Visits files in ascending base order and stops when the callback rejects a file. The pinned behavior also permits callbacks to remove the current file or append a highest-base file.",
+    "limits": "Lean models the ordered registry and a supplied callback plan with three supported actions. Go exercises callback mutation from the same goroutine. Other mutation patterns, panic cleanup, and concurrent calls are outside the comparison.",
+    "configurations": "Native Go 1.27.0 public FileSet.Iterate. 189 deterministic profiles over zero to six files, nine stop modes and three callback actions. No seeds.",
+    "theorems": [
+      "GoLean.Go.Token.fileSetIterate_empty",
+      "GoLean.Go.Token.fileSetIterate_stops"
+    ],
+    "check": "difftest/go/token/file-set-iterate/check.go"
+  },
+  "FileSet.File": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileSetPosition.lean",
+    "model_symbol": "GoLean.Go.Token.fileSetFile",
+    "claim": "Returns the registered file whose interval contains the position, including EOF, or nil for NoPos and a miss.",
+    "limits": "Lean uses a nonoverlapping registry and delegates line resolution to File.PositionFor. Go checks primed lookups, gaps, both modes, and file removal. Cache updates, tree internals and concurrent operations are outside the comparison.",
+    "configurations": "Native Go 1.27.0 public FileSet.File. 60,135 profiles: 135 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), plus nil receiver with NoPos checked in Go.",
+    "theorems": [
+      "GoLean.Go.Token.fileSetFile_noPos"
+    ],
+    "check": "difftest/go/token/file-set-position/check.go"
+  },
+  "FileSet.PositionFor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileSetPosition.lean",
+    "model_symbol": "GoLean.Go.Token.fileSetPositionFor",
+    "claim": "Resolves the containing file and returns its raw or adjusted position. Returns the zero position for NoPos or a miss.",
+    "limits": "Lean uses a nonoverlapping registry and delegates line resolution to File.PositionFor. Go checks primed lookups, gaps, both modes, and file removal. Cache updates, tree internals and concurrent operations are outside the comparison.",
+    "configurations": "Native Go 1.27.0 public FileSet.PositionFor. 60,135 profiles: 135 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), plus nil receiver with NoPos checked in Go.",
+    "theorems": [
+      "GoLean.Go.Token.fileSetPositionFor_empty"
+    ],
+    "check": "difftest/go/token/file-set-position/check.go"
+  },
+  "FileSet.AddFile": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileSetUpdates.lean",
+    "model_symbol": "GoLean.Go.Token.fileSetAddFile",
+    "claim": "Selects the recorded base for negative requests, validates base, size and end in order, and registers the allocated file on success.",
+    "limits": "Go checks public state, the file interval, metadata, initialized lines and panic text. Lean abstracts the tree and cache by identities, and assumes a nonnegative starting base. Concurrent registration and tree internals are outside the comparison.",
+    "configurations": "Native Go 1.27.0 public FileSet.AddFile. 60,324 profiles: 324 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileSetAddFile_wrongBase"
+    ],
+    "check": "difftest/go/token/file-set-updates/check.go"
+  },
+  "FileSet.RemoveFile": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileSetUpdates.lean",
+    "model_symbol": "GoLean.Go.Token.fileSetRemoveFile",
+    "claim": "Removes only the matching file identity, clears a matching last-file cache entry and retains the next base.",
+    "limits": "Go verifies membership and lookup after removing an existing or foreign file, including a foreign file with the same base. Lean abstracts the tree and cache by identities. Nil pointers and concurrency are outside the comparison.",
+    "configurations": "Native Go 1.27.0 public FileSet.RemoveFile. 60,324 profiles: 324 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileSetRemoveFile_base",
+      "GoLean.Go.Token.fileSetRemoveFile_cached"
+    ],
+    "check": "difftest/go/token/file-set-updates/check.go"
+  },
+  "NewFileSet": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/NewFileSet.lean",
+    "model_symbol": "GoLean.Go.Token.newFileSet",
+    "claim": "Constructs an empty file set with base one and no last file.",
+    "limits": "Lean models the constructor state. Go checks the initial state by public lookup and iteration, and verifies that registration in one constructed set leaves another empty. Mutex internals are outside the comparison.",
+    "configurations": "Native Go 1.27.0 public NewFileSet. One deterministic constructor state plus a Go-only independence check. Shared driver also runs seeded FileSet.Base profiles.",
+    "theorems": [
+      "GoLean.Go.Token.newFileSet_initial"
+    ],
+    "check": "difftest/go/token/new-file-set/check.go"
+  },
+  "FileSet.Base": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/NewFileSet.lean",
+    "model_symbol": "GoLean.Go.Token.fileSetBase",
+    "claim": "Returns the stored minimum base for the next registered file, including the zero-value state. Removing the last file does not reset that minimum.",
+    "limits": "Lean projects base from a supplied state. Go checks registration and removal through public methods. Invalid registration, nil receiver behavior and concurrent operations are outside the comparison.",
+    "configurations": "Native Go 1.27.0 public FileSet.Base. 60,017 additional profiles: one zero value, 16 boundary observations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileSetBase_stored"
+    ],
+    "check": "difftest/go/token/new-file-set/check.go"
+  },
+  "File.Line": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FilePosition.lean",
+    "model_symbol": "GoLean.Go.Token.fileLine",
+    "claim": "Returns the adjusted line number for a file position, or zero for NoPos.",
+    "limits": "Go compares sorted line and directive tables, including missing line entries, column zero and clamped positions. Lean assumes line and column arithmetic fits its Go word. Nil input is checked only for NoPos.",
+    "configurations": "Native Go 1.27.0 public File.Line. 60,168 profiles: 168 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), plus Go-only nil receiver with NoPos.",
+    "theorems": [
+      "GoLean.Go.Token.fileLine_noPos",
+      "GoLean.Go.Token.fileLine_adjusted"
+    ],
+    "check": "difftest/go/token/file-position/check.go",
+    "control": "coverage/packages/go/token/controls/FileLines/main.go",
+    "review": "coverage/packages/go/token/File.Line.md"
+  },
+  "searchInts": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/SearchInts.lean",
+    "model_symbol": "GoLean.Go.Token.searchInts",
+    "claim": "Returns the largest index with value at most the target in a sorted integer slice, or -1 when no element qualifies.",
+    "limits": "Lean follows the midpoint loop with a natural half-sum and a fuel bound. Go probes sorted slices via a package overlay. Unsorted slices and infeasibly large slices are outside the comparison.",
+    "configurations": "Native Go 1.27.0 go/token overlay. 60,036 profiles: 36 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.searchInts_empty",
+      "GoLean.Go.Token.searchInts_highestDuplicate"
+    ],
+    "check": "difftest/go/token/search-ints/check.go"
+  },
+  "File.Position": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FilePosition.lean",
+    "model_symbol": "GoLean.Go.Token.filePosition",
+    "claim": "Resolves file positions using adjusted filename, line and column information, equivalent to PositionFor with adjusted set to true.",
+    "limits": "Go compares sorted line and directive tables, including missing line entries, column zero, and clamped out-of-range positions. Lean uses filename tags and assumes line/column arithmetic does not wrap. Nil receiver is checked only for NoPos in Go. Concurrency is outside the comparison.",
+    "configurations": "Native Go 1.27.0 public File.Position. 60,168 profiles: 168 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), plus Go-only nil receiver with NoPos.",
+    "theorems": [
+      "GoLean.Go.Token.filePosition_adjusted"
+    ],
+    "check": "difftest/go/token/file-position/check.go",
+    "control": "coverage/packages/go/token/controls/FileLines/main.go",
+    "review": "coverage/packages/go/token/File.Position.md"
+  },
+  "File.PositionFor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FilePosition.lean",
+    "model_symbol": "GoLean.Go.Token.filePositionFor",
+    "claim": "Returns a zero position for NoPos; otherwise clamps offsets and resolves raw or adjusted filename, line and column information according to the requested mode.",
+    "limits": "Go compares sorted line and directive tables, including missing line entries, column zero, and clamped out-of-range positions. Lean uses filename tags and assumes line/column arithmetic does not wrap. Nil receiver is checked only for NoPos in Go. Concurrency is outside the comparison.",
+    "configurations": "Native Go 1.27.0 public File.PositionFor. 60,168 profiles: 168 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0), plus Go-only nil receiver with NoPos.",
+    "theorems": [
+      "GoLean.Go.Token.filePositionFor_noPos",
+      "GoLean.Go.Token.filePositionFor_directiveModes"
+    ],
+    "check": "difftest/go/token/file-position/check.go",
+    "control": "coverage/packages/go/token/controls/FileLines/main.go",
+    "review": "coverage/packages/go/token/File.PositionFor.md"
+  },
+  "File.AddLineInfo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileLineInfo.lean",
+    "model_symbol": "GoLean.Go.Token.fileAddLineInfo",
+    "claim": "Uses the same admission rule as AddLineColumnInfo and stores column one for accepted entries.",
+    "limits": "Go compares the private table after invoking the public method in an overlay. Lean uses filename tags. Alternative position resolution, nil receiver behavior and concurrency are outside the comparison.",
+    "configurations": "Native Go 1.27.0 public File.AddLineInfo. 60,576 profiles: 576 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileAddLineInfo_legacy"
+    ],
+    "check": "difftest/go/token/file-line-info/check.go",
+    "control": "coverage/packages/go/token/controls/FileLines/main.go",
+    "review": "coverage/packages/go/token/File.AddLineInfo.md"
+  },
+  "File.AddLineColumnInfo": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileLineInfo.lean",
+    "model_symbol": "GoLean.Go.Token.fileAddLineColumnInfo",
+    "claim": "Appends the unchanged alternative position if its offset is below the file size and larger than the previous offset, or if there is no previous offset. Rejected calls preserve the table.",
+    "limits": "Go compares the private table after invoking the public method in an overlay. Lean uses filename tags. Alternative position resolution, nil receiver behavior and concurrency are outside the comparison.",
+    "configurations": "Native Go 1.27.0 public File.AddLineColumnInfo. 60,576 profiles: 576 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileAddLineColumnInfo_rejectEnd",
+      "GoLean.Go.Token.fileAddLineColumnInfo_accept",
+      "GoLean.Go.Token.fileAddLineColumnInfo_rejectPrevious"
+    ],
+    "check": "difftest/go/token/file-line-info/check.go",
+    "control": "coverage/packages/go/token/controls/FileLines/main.go",
+    "review": "coverage/packages/go/token/File.AddLineColumnInfo.md"
+  },
+  "File.SetLinesForContent": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileContentMerge.lean",
+    "model_symbol": "GoLean.Go.Token.fileSetLinesForContent",
+    "claim": "Records byte zero for nonempty content and the byte after each LF when that byte exists. Empty content installs a nil table.",
+    "limits": "Lean models table contents and nilness. Go uses byte content matching the registered size and checks CRLF, raw bytes and line directives. Mismatched sizes and concurrency are outside the comparison.",
+    "configurations": "Native Go 1.27.0 public File.SetLinesForContent. 60,196 profiles: 196 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileSetLinesForContent_empty",
+      "GoLean.Go.Token.fileSetLinesForContent_trailingLF",
+      "GoLean.Go.Token.fileSetLinesForContent_internalLF"
+    ],
+    "check": "difftest/go/token/file-content-merge/check.go",
+    "control": "coverage/packages/go/token/controls/FileLines/main.go",
+    "review": "coverage/packages/go/token/File.SetLinesForContent.md"
+  },
+  "File.MergeLine": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileContentMerge.lean",
+    "model_symbol": "GoLean.Go.Token.fileMergeLine",
+    "claim": "Removes the start offset of the line after the requested line. Out-of-range requests panic and leave the table intact.",
+    "limits": "Lean models table contents and both panic bounds. Go also checks exact panic text and preservation of capacity and the backing array. Nil receivers and concurrency are outside the comparison.",
+    "configurations": "Native Go 1.27.0 public File.MergeLine. 60,196 profiles: 196 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileMergeLine_zero",
+      "GoLean.Go.Token.fileMergeLine_first",
+      "GoLean.Go.Token.fileMergeLine_high"
+    ],
+    "check": "difftest/go/token/file-content-merge/check.go",
+    "control": "coverage/packages/go/token/controls/FileLines/main.go",
+    "review": "coverage/packages/go/token/File.MergeLine.md"
+  },
+  "File.AddLine": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileLineUpdates.lean",
+    "model_symbol": "GoLean.Go.Token.fileAddLine",
+    "claim": "Appends an offset below file size when there is no previous offset or it is strictly larger than the previous offset; otherwise preserves the line table.",
+    "limits": "Lean models table contents and nilness. Go includes negative offsets, duplicates, size boundaries and nil or empty tables. Capacity and concurrent updates are outside the claim.",
+    "configurations": "Native Go 1.27.0 public File.AddLine. 60,224 profiles: 224 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileAddLine_rejectSize",
+      "GoLean.Go.Token.fileAddLine_accept",
+      "GoLean.Go.Token.fileAddLine_rejectPrevious"
+    ],
+    "check": "difftest/go/token/file-line-updates/check.go",
+    "control": "coverage/packages/go/token/controls/FileLines/main.go",
+    "review": "coverage/packages/go/token/File.AddLine.md"
+  },
+  "File.SetLines": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileLineUpdates.lean",
+    "model_symbol": "GoLean.Go.Token.fileSetLines",
+    "claim": "Installs nil, empty or strictly increasing offset tables under the file size; returns false and retains the old table on validation failure.",
+    "limits": "Lean models table contents and nilness. Go also checks backing array identity after successful nonempty installation. Concurrent updates and caller mutation are outside the comparison.",
+    "configurations": "Native Go 1.27.0 public File.SetLines. 60,224 profiles: 224 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileSetLines_empty",
+      "GoLean.Go.Token.fileSetLines_rejectSize",
+      "GoLean.Go.Token.fileSetLines_sortedExample",
+      "GoLean.Go.Token.fileSetLines_duplicateExample"
+    ],
+    "check": "difftest/go/token/file-line-updates/check.go",
+    "control": "coverage/packages/go/token/controls/FileLines/main.go",
+    "review": "coverage/packages/go/token/File.SetLines.md"
+  },
+  "File.LineCount": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileLines.lean",
+    "model_symbol": "GoLean.Go.Token.fileLineCount",
+    "claim": "Returns the number of stored line offsets, with length zero for nil and empty tables.",
+    "limits": "Lean observes a line table snapshot. Go checks the zero value and the default and replaced line tables. Concurrent calls and nil receivers are outside the comparison.",
+    "configurations": "Native Go 1.27.0 public File.LineCount. 60,006 shared profiles plus a Go-only initial AddFile check. 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileLineCount_length"
+    ],
+    "check": "difftest/go/token/file-lines/check.go",
+    "control": "coverage/packages/go/token/controls/FileLines/main.go",
+    "review": "coverage/packages/go/token/File.LineCount.md"
+  },
+  "File.Lines": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileLines.lean",
+    "model_symbol": "GoLean.Go.Token.fileLines",
+    "claim": "Returns the stored line table with unchanged nilness, offsets and capacity.",
+    "limits": "Lean observes a line table snapshot. Go also checks backing array identity for nonempty tables. Concurrent calls, nil receivers and caller mutations are outside the comparison.",
+    "configurations": "Native Go 1.27.0 public File.Lines. 60,006 shared profiles plus a Go-only initial AddFile check. 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileLines_stored"
+    ],
+    "check": "difftest/go/token/file-lines/check.go",
+    "control": "coverage/packages/go/token/controls/FileLines/main.go",
+    "review": "coverage/packages/go/token/File.Lines.md"
+  },
+  "File.Pos": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FilePosOffset.lean",
+    "model_symbol": "GoLean.Go.Token.filePos",
+    "claim": "Clamps an offset to the file's range before adding the base.",
+    "limits": "Lean assumes the base and accepted size of a registered file. Go tests clamping and round trips. Nil receivers and FileSet registration are outside the claim.",
+    "configurations": "Native Go 1.27.0 public File.Pos. 60,281 profiles: zero-value file, 280 boundary combinations, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.filePos_negative",
+      "GoLean.Go.Token.filePos_inRange",
+      "GoLean.Go.Token.filePos_above"
+    ],
+    "check": "difftest/go/token/file-pos-offset/check.go",
+    "control": "coverage/packages/go/token/controls/FileLines/main.go",
+    "review": "coverage/packages/go/token/File.Pos.md"
+  },
+  "File.Offset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FilePosOffset.lean",
+    "model_symbol": "GoLean.Go.Token.fileOffset",
+    "claim": "Subtracts the file base using native signed arithmetic and clamps the resulting offset to the file's range.",
+    "limits": "Checks the pinned wraparound for synthetic negative Pos inputs as well as registered positions. Those negative inputs cannot be produced by FileSet. Nil receivers and FileSet registration are outside the claim.",
+    "configurations": "Native Go 1.27.0 public File.Offset. 60,281 profiles: zero-value file, 280 boundary combinations, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileOffset_wrappedMinimum",
+      "GoLean.Go.Token.fileOffset_beforeStart",
+      "GoLean.Go.Token.fileOffset_clampExample"
+    ],
+    "check": "difftest/go/token/file-pos-offset/check.go",
+    "control": "coverage/packages/go/token/controls/FileLines/main.go",
+    "review": "coverage/packages/go/token/File.Offset.md"
+  },
+  "File.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileBase.lean",
+    "model_symbol": "GoLean.Go.Token.fileSize",
+    "claim": "Returns the stored byte size, regardless of the file's name or base. A nil receiver panics.",
+    "limits": "Go checks the zero value and files registered with nonnegative sizes. Registration validation, offset conversion and line tables are outside the claim.",
+    "configurations": "Native Go 1.27.0 public File.Size. 60,024 profiles: nil and zero receivers, 20 boundary registrations, two automatic bases, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileSize_stored",
+      "GoLean.Go.Token.fileSize_nil"
+    ],
+    "check": "difftest/go/token/file-base/check.go",
+    "control": "difftest/go/token/file-base/control/main.go",
+    "review": "coverage/packages/go/token/File.Size.md"
+  },
+  "File.Name": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileBase.lean",
+    "model_symbol": "GoLean.Go.Token.fileName",
+    "claim": "Returns the stored filename byte for byte, regardless of its base or size. A nil receiver panics.",
+    "limits": "Go includes blank, Unicode, malformed, and NUL-containing names. Arbitrary names outside boundary cases are sampled.",
+    "configurations": "Native Go 1.27.0 public File.Name. 60,024 profiles: nil and zero receivers, 20 boundary registrations, two automatic bases, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileName_stored",
+      "GoLean.Go.Token.fileName_nil"
+    ],
+    "check": "difftest/go/token/file-base/check.go",
+    "control": "difftest/go/token/file-base/control/main.go",
+    "review": "coverage/packages/go/token/File.Name.md"
+  },
+  "File.Base": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileBase.lean",
+    "model_symbol": "GoLean.Go.Token.fileBase",
+    "claim": "Returns a file's stored base, independently of its name and size. A nil receiver panics.",
+    "limits": "Lean models the signed field projection and nil panic class. Go checks the zero value and files with explicit and automatic bases. File-set registration, overflow and position translation are outside the claim.",
+    "configurations": "Native Go 1.27.0 public File.Base. 60,024 profiles: nil and zero receivers, 20 boundary registrations, two automatic bases, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileBase_stored",
+      "GoLean.Go.Token.fileBase_nil"
+    ],
+    "check": "difftest/go/token/file-base/check.go",
+    "control": "difftest/go/token/file-base/control/main.go",
+    "review": "coverage/packages/go/token/File.Base.md"
+  },
+  "Pos.IsValid": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/PositionIsValid.lean",
+    "model_symbol": "GoLean.Go.Token.posIsValid",
+    "claim": "Rejects NoPos and returns true for every other signed Pos value in the pinned implementation.",
+    "limits": "Lean proves the predicate for arbitrary signed integers. Go includes synthetic negative Pos values, which are outside the file-set position range. Go exhausts the signed 16-bit subdomain, checks native signed extrema and samples other native int values.",
+    "configurations": "Native Go 1.27.0 public Pos.IsValid. 125,540 profiles: 65,536 signed 16-bit inputs, four signed word edges, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.posIsValid_iff"
+    ],
+    "review": "coverage/packages/go/token/Pos.IsValid.md",
+    "control": "difftest/go/token/token-is-keyword/review-pos-valid/main.go",
+    "check": "difftest/go/token/token-is-keyword/check.go"
+  },
+  "Position.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/PositionIsValid.lean",
+    "model_symbol": "GoLean.Go.Token.positionString",
+    "claim": "Formats valid positions with an optional filename and nonzero column, returns the filename or dash for invalid positions, and ignores Offset.",
+    "limits": "Lean reuses the go/types formatter and proves offset independence and the unnamed invalid fallback. Go exercises signed native integer fields with blank and colon-containing filenames. Arbitrary filename bytes and values beyond the boundary matrix are not exhausted.",
+    "configurations": "Native Go 1.27.0 public Position.String. 60,250 value profiles: 250 boundary positions and 20,000 each from PCG seeds (17,0), (103,0), (2027,0). The shared driver also replays the IsValid nil-receiver profile.",
+    "theorems": [
+      "GoLean.Go.Token.positionString_offset",
+      "GoLean.Go.Token.positionString_noLocation"
+    ],
+    "check": "difftest/go/token/position-is-valid/check.go"
+  },
+  "Position.IsValid": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/PositionIsValid.lean",
+    "model_symbol": "GoLean.Go.Token.positionIsValid",
+    "claim": "A non-nil position is valid exactly when its line is positive. A nil receiver panics.",
+    "limits": "Lean models the signed line check and nil panic class. Go crosses offset, column, line and filename presence at focused boundaries and samples native signed integer values.",
+    "configurations": "Native Go 1.27.0 public Position.IsValid. 60,251 profiles: one nil receiver, 250 boundary positions, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.positionIsValid_iff",
+      "GoLean.Go.Token.positionIsValid_nil"
+    ],
+    "check": "difftest/go/token/position-is-valid/check.go"
+  },
+  "IsExported": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Types/ObjectID.lean",
+    "model_symbol": "GoLean.Go.Types.ObjectID.isExported",
+    "claim": "Decodes the first rune and reports whether it belongs to Unicode uppercase letter category Lu, without inspecting the remaining bytes.",
+    "limits": "Lean reuses the same pinned first-rune and uppercase model as go/types. Its theorem proves suffix independence for ASCII first bytes; Go compares raw byte strings and selected Unicode uppercase, lowercase and titlecase runes. The full Unicode domain is sampled.",
+    "configurations": "Native Go 1.27.0 public IsExported. 93,281 raw byte strings per predicate, including 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with strings of length 0–20.",
+    "theorems": [
+      "GoLean.Go.Types.ObjectID.isExported_ascii_suffix"
+    ],
+    "check": "difftest/go/token/lookup/check.go"
+  },
+  "IsIdentifier": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/Lookup.lean",
+    "model_symbol": "GoLean.Go.Token.isIdentifier",
+    "claim": "Rejects empty names and exact keywords. Accepts Unicode letters or underscore first, with decimal digits additionally accepted after the first rune.",
+    "limits": "Lean uses pinned Unicode 17.0 letter and digit tables and the existing UTF-8 decoder. Go includes malformed byte strings, valid Unicode identifier examples and lexical boundary inputs. Arbitrary strings and the Unicode alphabet outside those fixtures are sampled.",
+    "configurations": "Native Go 1.27.0 public IsIdentifier. 93,281 raw byte strings per predicate, including 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with strings of length 0–20.",
+    "theorems": [
+      "GoLean.Go.Token.isIdentifier_empty",
+      "GoLean.Go.Token.isIdentifier_keyword"
+    ],
+    "check": "difftest/go/token/lookup/check.go"
+  },
+  "IsKeyword": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/Lookup.lean",
+    "model_symbol": "GoLean.Go.Token.isKeyword",
+    "claim": "Recognizes exactly the 25 Go keyword spellings as case-sensitive byte sequences.",
+    "limits": "Lean uses the pinned keyword table. Go checks every keyword, single-byte substitutions and deletions around keywords, and samples arbitrary raw byte strings.",
+    "configurations": "Native Go 1.27.0 package-level IsKeyword. 93,281 profiles, including 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with strings of length 0–20.",
+    "theorems": [
+      "GoLean.Go.Token.isKeyword_found",
+      "GoLean.Go.Token.isKeyword_missing"
+    ],
+    "check": "difftest/go/token/lookup/check.go"
+  },
+  "Token.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TokenIsKeyword.lean",
+    "model_symbol": "GoLean.Go.Token.tokenString",
+    "claim": "Uses the exact token spelling or constant name for known tokens and formats unknown signed values and empty table slots as token(n).",
+    "limits": "Lean proves every exact indexed spelling and sentinel fallback and the decimal fallback outside the table. Go exhausts the signed 16-bit subdomain, checks native signed extrema and samples other native int values.",
+    "configurations": "Native Go 1.27.0 public Token.String. 125,540 profiles: 65,536 signed 16-bit inputs, four signed word edges, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.tokenString_negative",
+      "GoLean.Go.Token.tokenString_upper",
+      "GoLean.Go.Token.tokenString_spec"
+    ],
+    "check": "difftest/go/token/token-is-keyword/check.go",
+    "review": "coverage/packages/go/token/Token.String.md",
+    "control": "difftest/go/token/token-is-keyword/review-spelling-precedence/main.go"
+  },
+  "Lookup": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/Lookup.lean",
+    "model_symbol": "GoLean.Go.Token.tokenLookup",
+    "claim": "Maps the 25 exact Go keyword spellings to their tokens and returns IDENT for all other byte strings.",
+    "limits": "Lean uses a pinned ordered keyword table rather than Go's hash map layout. Go checks every keyword, all single-byte substitutions and deletions around keywords, and samples arbitrary raw byte strings.",
+    "configurations": "Native Go 1.27.0 public Lookup. 93,281 profiles, including 20,000 each from PCG seeds (17,0), (103,0), (2027,0), with strings of length 0–20.",
+    "theorems": [
+      "GoLean.Go.Token.tokenLookup_keyword",
+      "GoLean.Go.Token.tokenLookup_fallback"
+    ],
+    "check": "difftest/go/token/lookup/check.go"
+  },
+  "Token.Precedence": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TokenIsKeyword.lean",
+    "model_symbol": "GoLean.Go.Token.tokenPrecedence",
+    "claim": "Assigns each binary operator its precedence level 1 through 5 and returns zero for every other signed token.",
+    "limits": "Lean proves exact precedence for each binary operator class and zero for all other signed tokens. Go exhausts the signed 16-bit subdomain, checks native signed extrema and samples other native int values.",
+    "configurations": "Native Go 1.27.0 public Token.Precedence. 125,540 profiles: 65,536 signed 16-bit inputs, four signed word edges, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.tokenPrecedence_range",
+      "GoLean.Go.Token.tokenPrecedence_spec"
+    ],
+    "check": "difftest/go/token/token-is-keyword/check.go",
+    "review": "coverage/packages/go/token/Token.Precedence.md",
+    "control": "difftest/go/token/token-is-keyword/review-spelling-precedence/main.go"
+  },
+  "Token.IsOperator": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TokenIsKeyword.lean",
+    "model_symbol": "GoLean.Go.Token.tokenIsOperator",
+    "claim": "Classifies all operator and delimiter token values, including the out-of-range TILDE token, and rejects other signed token values.",
+    "limits": "Lean proves the predicate for arbitrary signed integers. Go exhausts the signed 16-bit subdomain, checks native signed extrema and samples other native int values.",
+    "configurations": "Native Go 1.27.0 public Token.IsOperator. 125,540 profiles: 65,536 signed 16-bit inputs, four signed word edges, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.tokenIsOperator_iff"
+    ],
+    "check": "difftest/go/token/token-is-keyword/check.go",
+    "review": "coverage/packages/go/token/Token.IsOperator.md",
+    "control": "difftest/go/token/token-is-keyword/review/main.go"
+  },
+  "Token.IsLiteral": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TokenIsKeyword.lean",
+    "model_symbol": "GoLean.Go.Token.tokenIsLiteral",
+    "claim": "Classifies exactly the identifier and five basic literal token values, excluding both sentinels and every other signed token value.",
+    "limits": "Lean proves the interval for arbitrary signed integers. Go exhausts the signed 16-bit subdomain, checks native signed extrema and samples other native int values.",
+    "configurations": "Native Go 1.27.0 public Token.IsLiteral. 125,540 profiles: 65,536 signed 16-bit inputs, four signed word edges, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.tokenIsLiteral_iff"
+    ],
+    "check": "difftest/go/token/token-is-keyword/check.go",
+    "review": "coverage/packages/go/token/Token.IsLiteral.md",
+    "control": "difftest/go/token/token-is-keyword/review/main.go"
+  },
+  "Token.IsKeyword": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TokenIsKeyword.lean",
+    "model_symbol": "GoLean.Go.Token.tokenIsKeyword",
+    "claim": "Classifies exactly the 25 Go keyword token values, excluding both sentinels and every other signed token value.",
+    "limits": "Lean proves the interval for arbitrary signed integers. Go exhausts the signed 16-bit subdomain, checks native signed extrema and samples other native int values.",
+    "configurations": "Native Go 1.27.0 public Token.IsKeyword. 125,540 profiles: 65,536 signed 16-bit inputs, four signed word edges, and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.tokenIsKeyword_iff"
+    ],
+    "check": "difftest/go/token/token-is-keyword/check.go",
+    "review": "coverage/packages/go/token/Token.IsKeyword.md",
+    "control": "difftest/go/token/token-is-keyword/review/main.go"
+  },
+  "File.End": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileEndDisplay.lean",
+    "model_symbol": "GoLean.Go.Token.fileEnd",
+    "claim": "Returns the registered base plus the file size. A nil receiver panics.",
+    "limits": "Go checks registered files whose base plus size fits in a native word, as well as a zero-value file and nil receiver. File-set registration is outside the claim.",
+    "configurations": "Native Go 1.27.0 public File.End. 60,254 profiles including 252 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileEnd_stored",
+      "GoLean.Go.Token.fileEnd_nil"
+    ],
+    "check": "difftest/go/token/file-end-display/check.go",
+    "control": "coverage/packages/go/token/controls/FileLines/main.go",
+    "review": "coverage/packages/go/token/File.End.md"
+  },
+  "File.LineStart": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileEndDisplay.lean",
+    "model_symbol": "GoLean.Go.Token.fileLineStart",
+    "claim": "Returns base plus the stored physical line offset for a valid one-based line number. Panics for invalid line numbers and ignores alternative positions.",
+    "limits": "Go checks exact panic text, line-table boundaries and alternative position information. Nil receivers and concurrent table changes are outside the comparison.",
+    "configurations": "Native Go 1.27.0 public File.LineStart. 60,253 profiles including 252 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileLineStart_first",
+      "GoLean.Go.Token.fileLineStart_later",
+      "GoLean.Go.Token.fileLineStart_invalid"
+    ],
+    "check": "difftest/go/token/file-end-display/check.go",
+    "control": "coverage/packages/go/token/controls/FileLines/main.go",
+    "review": "coverage/packages/go/token/File.LineStart.md"
+  },
+  "File.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileEndDisplay.lean",
+    "model_symbol": "GoLean.Go.Token.fileString",
+    "claim": "Returns the stored filename bytes followed by the decimal base and end in name(base-end) form. A nil receiver panics.",
+    "limits": "Go checks blank and malformed filename bytes, registered and zero-value files, and nil receiver panic class. Arbitrary names and concurrency are outside the comparison.",
+    "configurations": "Native Go 1.27.0 public File.String. 60,254 profiles including 252 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileString_nil"
+    ],
+    "check": "difftest/go/token/file-end-display/check.go"
+  },
+  "File.fixOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FilePosOffset.lean",
+    "model_symbol": "GoLean.Go.Token.fileFixOffset",
+    "claim": "Clamps an offset to zero through file size with debug disabled.",
+    "limits": "Lean requires a nonnegative size in the bounds theorem. Go directly calls the helper with negative, interior, EOF and past-EOF offsets. Debug-only panic behavior is outside the claim.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 61,792 profiles: 1,792 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileFixOffset_bounds"
+    ],
+    "check": "difftest/go/token/file-position-private/check.go"
+  },
+  "File.position": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FilePosition.lean",
+    "model_symbol": "GoLean.Go.Token.filePositionInternal",
+    "claim": "Clamps the translated offset and resolves the filename, line and column without treating NoPos as a special case.",
+    "limits": "Lean uses line and directive tables and assumes no line or column arithmetic overflow. Go directly calls the private method for raw and adjusted modes, including positions before the file and NoPos. Nil receivers and concurrency are outside the claim.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 61,792 profiles: 1,792 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.filePositionInternal_emptyLines"
+    ],
+    "check": "difftest/go/token/file-position-private/check.go"
+  },
+  "File.unpack": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FilePosition.lean",
+    "model_symbol": "GoLean.Go.Token.fileUnpack",
+    "claim": "Resolves the raw or adjusted filename, line and column at a given offset.",
+    "limits": "Go directly calls unpack in both modes with no table or a small sorted line table and a directive with zero or nonzero column. Lean assumes line and column arithmetic fits. Concurrency is outside the comparison.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 61,792 profiles: 1,792 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileUnpack_emptyLines"
+    ],
+    "check": "difftest/go/token/file-position-private/check.go"
+  },
+  "searchLineInfos": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FilePosition.lean",
+    "model_symbol": "GoLean.Go.Token.searchLineInfos",
+    "claim": "Returns the first exact offset match in a sorted directive table or the predecessor of the insertion position, with -1 for no predecessor.",
+    "limits": "Go directly invokes the private search on empty and fixed sorted tables, including duplicate exact entries. Lean models the same insertion-point result with linear search. Arbitrary sorted nonempty table shapes are outside the comparison.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 61,792 profiles: 1,792 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.searchLineInfos_empty",
+      "GoLean.Go.Token.searchLineInfos_firstDuplicate"
+    ],
+    "check": "difftest/go/token/file-position-private/check.go"
+  },
+  "File.key": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeLocate.lean",
+    "model_symbol": "GoLean.Go.Token.fileKey",
+    "claim": "Returns a file's inclusive start and end as its interval key.",
+    "limits": "Go constructs file metadata whose base plus size fits in a native word. Nil receivers and malformed overflowing file metadata are outside the comparison.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 60,084 profiles: 84 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.fileKey_bounds"
+    ],
+    "check": "difftest/go/token/tree-locate/check.go"
+  },
+  "compareKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeLocate.lean",
+    "model_symbol": "GoLean.Go.Token.compareKey",
+    "claim": "Orders disjoint intervals and compares overlapping intervals as equal, including touching endpoints.",
+    "limits": "Go probes valid closed intervals against a shifted comparison key, including endpoints and native signed extrema. Reversed intervals are outside the comparison.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 60,084 profiles: 84 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.compareKey_touch"
+    ],
+    "check": "difftest/go/token/tree-locate/check.go"
+  },
+  "tree.locate": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeLocate.lean",
+    "model_symbol": "GoLean.Go.Token.treeLocate",
+    "claim": "Returns the link containing the matching node or its insertion link and parent on a miss.",
+    "limits": "Lean models recursive tree descent. Go probes empty and three-node trees by exact link address, node identity and parent. Arbitrary deeper trees, balancing and concurrent mutation are outside the comparison.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 60,084 profiles: 84 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.treeLocate_empty"
+    ],
+    "check": "difftest/go/token/tree-locate/check.go"
+  },
+  "node.safeHeight": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeNodeState.lean",
+    "model_symbol": "GoLean.Go.Token.nodeSafeHeight",
+    "claim": "Returns -1 for a nil node and the cached int32 height otherwise.",
+    "limits": "Go probes both nil receivers and synthetic heights. Height recomputation and concurrency are outside this claim.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 60,200 profiles: 200 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.nodeSafeHeight_nil"
+    ],
+    "check": "difftest/go/token/tree-node-state/check.go"
+  },
+  "node.setLeft": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeNodeState.lean",
+    "model_symbol": "GoLean.Go.Token.nodeSetLeft",
+    "claim": "Sets the left link and the new child’s parent link when the child exists; keeps the right link.",
+    "limits": "Go probes exact links with a nil or separate child, including a previous parent and existing child links. Aliasing between receiver and child, whole-tree balancing and concurrency are outside the comparison.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 60,200 profiles: 200 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.nodeSetLeft_keepsRight"
+    ],
+    "check": "difftest/go/token/tree-node-state/check.go"
+  },
+  "node.setRight": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeNodeState.lean",
+    "model_symbol": "GoLean.Go.Token.nodeSetRight",
+    "claim": "Sets the right link and the new child’s parent link when the child exists; keeps the left link.",
+    "limits": "Go probes exact links with a nil or separate child, including a previous parent and existing child links. Aliasing between receiver and child, whole-tree balancing and concurrency are outside the comparison.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 60,200 profiles: 200 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.nodeSetRight_keepsLeft"
+    ],
+    "check": "difftest/go/token/tree-node-state/check.go"
+  },
+  "node.update": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeNodeState.lean",
+    "model_symbol": "GoLean.Go.Token.nodeUpdate",
+    "claim": "Sets cached height to one plus the larger child height and balance to right minus left, using native int32 wraparound.",
+    "limits": "Go probes synthetic int32 heights, including nil children and signed extrema. Actual tree balance and concurrency are outside the comparison.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 60,200 profiles: 200 boundary combinations and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Token.nodeUpdate_leaf"
+    ],
+    "check": "difftest/go/token/tree-node-state/check.go"
+  },
+  "tree.setRoot": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeRotations.lean",
+    "model_symbol": "GoLean.Go.Token.treeSetRoot",
+    "claim": "Replaces the tree root and clears the new root's parent when non-nil.",
+    "limits": "Go tests nil and non-nil replacement and a previous parent link. Concurrency is outside the comparison.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 48 deterministic profiles of the operation within a shared 168-profile driver. No seeds.",
+    "theorems": [
+      "GoLean.Go.Token.treeSetRoot_nil"
+    ],
+    "check": "difftest/go/token/tree-rotations/check.go"
+  },
+  "tree.replaceChild": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeRotations.lean",
+    "model_symbol": "GoLean.Go.Token.treeReplaceChild",
+    "claim": "Replaces the matching root or child link, updating the new parent relationship, and panics on a mismatched old link.",
+    "limits": "Go probes valid and corrupt root, left and right attachments. Concurrency is outside the comparison.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 72 deterministic profiles of the operation within a shared 168-profile driver. No seeds.",
+    "theorems": [
+      "GoLean.Go.Token.treeReplaceChild_root"
+    ],
+    "check": "difftest/go/token/tree-rotations/check.go"
+  },
+  "tree.rotateLeft": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeRotations.lean",
+    "model_symbol": "GoLean.Go.Token.treeRotateLeft",
+    "claim": "Promotes the right child, moves its left subtree to the former root's right, and updates the former root and promoted node in order.",
+    "limits": "Go probes rotations at all three parent-link positions and all nil/present combinations of three terminal subtrees. Lean assumes the Go balance checks pass. Arbitrary subtree heights and malformed trees are outside the comparison.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 24 deterministic profiles of the operation within a shared 168-profile driver. No seeds.",
+    "theorems": [
+      "GoLean.Go.Token.treeRotateLeft_pair"
+    ],
+    "check": "difftest/go/token/tree-rotations/check.go"
+  },
+  "tree.rotateRight": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeRotations.lean",
+    "model_symbol": "GoLean.Go.Token.treeRotateRight",
+    "claim": "Promotes the left child, moves its right subtree to the former root's left, and updates the former root and promoted node in order.",
+    "limits": "Go probes rotations at all three parent-link positions and all nil/present combinations of three terminal subtrees. Lean assumes the Go balance checks pass. Arbitrary subtree heights and malformed trees are outside the comparison.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 24 deterministic profiles of the operation within a shared 168-profile driver. No seeds.",
+    "theorems": [
+      "GoLean.Go.Token.treeRotateRight_pair"
+    ],
+    "check": "difftest/go/token/tree-rotations/check.go"
+  },
+  "node.next": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeTraversal.lean",
+    "model_symbol": "GoLean.Go.Token.nodeNext",
+    "claim": "Returns the in-order successor by descending into a right subtree or ascending the parent chain.",
+    "limits": "Go checks exact successor identity for all nodes in the fixture shapes. Deeper, malformed and concurrently modified trees are outside the comparison.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 3,474 deterministic profiles across 16 stable tree shapes, all fixture nodes, links and stop points, plus nil and empty trees. No seeds.",
+    "theorems": [
+      "GoLean.Go.Token.nodeNext_emptyLinks"
+    ],
+    "check": "difftest/go/token/tree-traversal/check.go"
+  },
+  "tree.nextAfter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeTraversal.lean",
+    "model_symbol": "GoLean.Go.Token.treeNextAfter",
+    "claim": "Returns the next node after a found node or the successor of a missing link's insertion location.",
+    "limits": "Go checks a root link, child links and missing child links, with exact pointer identity. Malformed links and concurrent mutation are outside the comparison.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 3,474 deterministic profiles across 16 stable tree shapes, all fixture nodes, links and stop points, plus nil and empty trees. No seeds.",
+    "theorems": [
+      "GoLean.Go.Token.treeNextAfter_noParent"
+    ],
+    "check": "difftest/go/token/tree-traversal/check.go"
+  },
+  "tree.all": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeTraversal.lean",
+    "model_symbol": "GoLean.Go.Token.treeAll",
+    "claim": "Visits nodes in ascending order in a stable tree and stops as soon as the callback returns false.",
+    "limits": "Go checks empty and nil trees, as well as each stop point for the fixture shapes. This model excludes mutation during callbacks, which is covered separately for selected public FileSet.Iterate profiles.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 3,474 deterministic profiles across 16 stable tree shapes, all fixture nodes, links and stop points, plus nil and empty trees. No seeds.",
+    "theorems": [
+      "GoLean.Go.Token.treeAll_nil"
+    ],
+    "check": "difftest/go/token/tree-traversal/check.go"
+  },
+  "tree.add": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeInsertion.lean",
+    "model_symbol": "GoLean.Go.Token.treeAdd",
+    "claim": "Inserts missing intervals, ignores the same file pointer, and panics when an overlapping interval belongs to a different file.",
+    "limits": "Go probes repeated and same-base different pointers in an overlay. Lean consumes interval lookup results; arbitrary larger trees and concurrency are outside the comparison.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 17 deterministic profiles of the operation within a shared 49-profile driver. No seeds.",
+    "theorems": [
+      "GoLean.Go.Token.treeAdd_duplicate"
+    ],
+    "check": "difftest/go/token/tree-insertion/check.go"
+  },
+  "tree.set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeInsertion.lean",
+    "model_symbol": "GoLean.Go.Token.treeSet",
+    "claim": "Inserts at an empty link and rebalances from the initialized leaf, or panics when the link is occupied.",
+    "limits": "Go checks nil and occupied insertion links, exact file identities, links and cached metadata. Larger trees and malformed pointers are outside the comparison.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 17 deterministic profiles of the operation within a shared 49-profile driver. No seeds.",
+    "theorems": [
+      "GoLean.Go.Token.treeSet_occupied"
+    ],
+    "check": "difftest/go/token/tree-insertion/check.go"
+  },
+  "tree.rebalanceUp": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeInsertion.lean",
+    "model_symbol": "GoLean.Go.Token.treeRebalanceUp",
+    "claim": "Updates the starting node and ancestors, performs single or double rotations as needed, and stops when the subtree height is unchanged.",
+    "limits": "Lean bounds the walk by the finite node array. Go invokes rebalanceUp directly following a raw leaf insertion, covering all single and double rotations up to three nodes. Deletion-driven updates and larger trees are outside the comparison.",
+    "configurations": "Native Go 1.27.0 go/token in-package overlay. 15 deterministic profiles of the operation within a shared 49-profile driver. No seeds.",
+    "theorems": [
+      "GoLean.Go.Token.treeRebalanceUp_nil"
+    ],
+    "check": "difftest/go/token/tree-insertion/check.go"
+  },
+  "tree.delete": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeDeletion.lean",
+    "model_symbol": "GoLean.Go.Token.treeDelete",
+    "claim": "Removes the selected file identity, restores the AVL topology and clears the detached node. A nil link panics.",
+    "limits": "Lean assumes valid finite AVL topology, allocated identities, and a selected link; it models links and metadata without running Go assertions. Larger and malformed trees and concurrent calls are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct in-package calls. All AVL shapes up to seven ordered node identities, selecting every node for delete and deleteMin, every two-child node for deleteSwap, plus a nil delete link for each shape. No seeds.",
+    "theorems": [
+      "GoLean.Go.Token.treeDelete_missing"
+    ],
+    "check": "difftest/go/token/tree-deletion/check.go"
+  },
+  "tree.deleteMin": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeDeletion.lean",
+    "model_symbol": "GoLean.Go.Token.treeDeleteMin",
+    "claim": "Splices the leftmost node out of the selected subtree, reparents its right child and returns the original removed node.",
+    "limits": "Lean assumes valid finite AVL topology, allocated identities, and a selected link; it models links and metadata without running Go assertions. Larger and malformed trees and concurrent calls are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct in-package calls. All AVL shapes up to seven ordered node identities, selecting every node for delete and deleteMin, every two-child node for deleteSwap, plus a nil delete link for each shape. No seeds.",
+    "theorems": [
+      "GoLean.Go.Token.treeDeleteMin_leftmost"
+    ],
+    "check": "difftest/go/token/tree-deletion/check.go"
+  },
+  "tree.deleteSwap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeDeletion.lean",
+    "model_symbol": "GoLean.Go.Token.treeDeleteSwap",
+    "claim": "Replaces a selected two-child node with its in-order successor and rebalances from the lowest affected node.",
+    "limits": "Lean assumes valid finite AVL topology, allocated identities, and a selected link; it models links and metadata without running Go assertions. Larger and malformed trees and concurrent calls are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct in-package calls. All AVL shapes up to seven ordered node identities, selecting every node for delete and deleteMin, every two-child node for deleteSwap, plus a nil delete link for each shape. No seeds.",
+    "theorems": [
+      "GoLean.Go.Token.treeDeleteSwap_immediateSuccessor"
+    ],
+    "check": "difftest/go/token/tree-deletion/check.go"
+  },
+  "node.check": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeCheck.lean",
+    "model_symbol": "GoLean.Go.Token.nodeCheck",
+    "claim": "Returns without performing validation because the pinned compile-time debugging guard is false.",
+    "limits": "The disabled branch is outside scope. The model captures return behavior; Go exercises nil and inconsistent nonnil nodes.",
+    "configurations": "25 deterministic direct Go 1.27.0 receiver and parent profiles within a shared 1,950-profile check.",
+    "theorems": [
+      "GoLean.Go.Token.nodeCheck_returns"
+    ],
+    "check": "difftest/go/token/tree-check/check.go"
+  },
+  "node.checkBalance": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/TreeCheck.lean",
+    "model_symbol": "GoLean.Go.Token.nodeCheckBalance",
+    "claim": "Accepts matching height and balance within the permitted range or panics at the first failing metadata check.",
+    "limits": "The model treats supplied child heights as mathematical integers. Int32 overflow and concurrent changes are outside the comparison.",
+    "configurations": "1,925 deterministic direct Go 1.27.0 in-package profiles: nil or child heights 0 through 3, node height -1 through 5, and balance -5 through 5.",
+    "theorems": [
+      "GoLean.Go.Token.nodeCheckBalance_leaf"
+    ],
+    "check": "difftest/go/token/tree-check/check.go"
+  },
+  "init@token.go:284": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/Lookup.lean",
+    "model_symbol": "GoLean.Go.Token.keywordTable",
+    "claim": "Builds exactly the 25 pinned keyword spelling and token pairs.",
+    "limits": "Go initializes the map during package startup; the fixture exhaustively inspects the resulting internal map. Allocation details are outside the comparison.",
+    "configurations": "Native Go 1.27.0 package initialization and in-package inspection, 25 deterministic entries plus cardinality.",
+    "theorems": [
+      "GoLean.Go.Token.keywordTable_count"
+    ],
+    "check": "difftest/go/token/keyword-init/check.go"
+  },
+  "FileSet.AddExistingFiles": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileSetState.lean",
+    "model_symbol": "GoLean.Go.Token.fileSetAddExistingFiles",
+    "claim": "Registers original disjoint file identities, ignores repeated identities, preserves the cache and advances the next base to the maximum end plus one.",
+    "limits": "The model assumes nonoverlapping well-formed file intervals and abstracts the AVL tree. Overlap, integer overflow and concurrent changes are outside the comparison.",
+    "configurations": "Native Go 1.27.0 in-package fixture over all subsets of three disjoint intervals, all initial cache choices, and nil, empty and populated metadata slices. No seeds. Exhausts lists of up to three additions including duplicates and insertion out of order. 1,280 profiles in a shared 2,296-profile check.",
+    "theorems": [
+      "GoLean.Go.Token.fileSetAddExistingFiles_empty"
+    ],
+    "check": "difftest/go/token/file-set-state/check.go"
+  },
+  "FileSet.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileSetState.lean",
+    "model_symbol": "GoLean.Go.Token.fileSetRead",
+    "claim": "Returns the decoder error without updating the set; on successful decode it adds the files, adopts the decoded base and clears the cache.",
+    "limits": "The model assumes valid disjoint decoded entries and abstracts callback execution and locks. Invalid encodings and concurrent mutations are outside the comparison.",
+    "configurations": "Native Go 1.27.0 in-package fixture over all subsets of three disjoint intervals, all initial cache choices, and nil, empty and populated metadata slices. No seeds. Exhausts disjoint incoming subsets, both callback outcomes and two decoded bases. 216 profiles in a shared 2,296-profile check.",
+    "theorems": [
+      "GoLean.Go.Token.fileSetRead_decodeError",
+      "GoLean.Go.Token.fileSetRead_resetsCache"
+    ],
+    "check": "difftest/go/token/file-set-state/check.go"
+  },
+  "FileSet.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileSetState.lean",
+    "model_symbol": "GoLean.Go.Token.fileSetWrite",
+    "claim": "Passes the base and ordered file metadata snapshots to the encoder, with detached line and directive slices, and returns its error.",
+    "limits": "The Lean model uses immutable snapshots. Go additionally checks callback count, slice isolation and that the set lock is released before encoding. Concurrent writes and external encodings are outside the comparison.",
+    "configurations": "Native Go 1.27.0 in-package fixture over all subsets of three disjoint intervals, all initial cache choices, and nil, empty and populated metadata slices. No seeds. Both callback outcomes. 40 profiles in a shared 2,296-profile check.",
+    "theorems": [
+      "GoLean.Go.Token.fileSetWrite_encoderError",
+      "GoLean.Go.Token.fileSetWrite_snapshot"
+    ],
+    "check": "difftest/go/token/file-set-state/check.go"
+  },
+  "FileSet.file": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Token/FileSetState.lean",
+    "model_symbol": "GoLean.Go.Token.fileSetFilePrivate",
+    "claim": "Returns the matching file identity on a cache or tree hit, updating the cache on a tree hit and retaining it on a miss.",
+    "limits": "The model assumes disjoint intervals and a valid initial cache, and abstracts the AVL tree and synchronization. Concurrent calls and malformed state are outside the comparison.",
+    "configurations": "Native Go 1.27.0 in-package fixture over all subsets of three disjoint intervals, all initial cache choices, and nil, empty and populated metadata slices. No seeds. Exhausts positions -1 through 36, including NoPos, gaps, boundaries and EOF. 760 profiles in a shared 2,296-profile check.",
+    "theorems": [
+      "GoLean.Go.Token.fileSetFilePrivate_empty"
+    ],
+    "check": "difftest/go/token/file-set-state/check.go"
+  }
+}

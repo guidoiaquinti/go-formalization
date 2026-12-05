@@ -2,7 +2,33 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `1b01145727fc002ca8434ba9cfa568dfd929af0805444e91342c1f8a3d68c7fd`
+## Current revalidation
+
+The signed model uses the unsigned decoder count unchanged and inverts the low-bit sign representation. The same slice boundaries exercise both functions. All 18 target comparisons and 18 reviewer controls passed on pinned Go 1.27.0, darwin/arm64.
+
+Evidence SHA-256: `01c11685e8acdf7b1bb5cf282ca0f2ed82326cdbf568f466ed4c5298b4e55d35`
+
+## Earlier revalidation
+
+The independent review found the registered claim, proof and comparator inputs identical to the previous review. The comparison and control passed again on Go 1.27.0 darwin/arm64.
+
+Previous evidence digest `e86f3d611b305341b2802ea347658fb07a8e9db93251de65213dbf71d88d761f`.
+
+
+## Earlier revalidation
+
+The independent review checked general signed zigzag decoding and preservation of the unsigned decoder count. The delegated equation applies to every unsigned decoder result. The pinned comparison passed 3,330 boundary and 60,000 seeded cases, and all 11 controls passed. Go 1.27.0 darwin/arm64. Sampled seeds were 17, 2718, and 65537.
+
+Previous evidence digest `8ad66e036f7023f2b6d86d8006dfee4bc6e86f92af5743b7ce161efdc063d298`.
+
+
+## Pinned replay
+
+The full `encoding/binary` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Encoding/Binary/VarintDecode.lean) · [Comparison](../../../../difftest/encoding/binary/varint-decode/check.go)
+
+Previous evidence digest `ef955cbd11a4e8d6b992e05da203121e4594dac51c5fdf2999b74390ae4ead57`.
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `ca18a2dc34aa981a2540f023e28a324f007b5db43f0fd15dcc001201af40efc5`.
 

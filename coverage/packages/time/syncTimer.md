@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `e326e73b5cddfd8e4ce63f04c3c9ef41b7eb127284f0c9278c380d956aaf4e6e`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/RuntimeTimers.lean) · [Comparison](../../../difftest/time/runtime-timers/check.go)
+
+Evidence SHA-256: `5a0ad5d7d5ac0c697d7ea2f08b3a64387a2dd7dacdfcf26cfe8e44a6ee8363cb`
 
 The unsafe channel representation is projected to identity. A fixed unbuffered channel rejects a nil pointer outcome, and the direct probe distinguishes a separate channel of the same capacity.
 

@@ -2,7 +2,33 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `1860ba23572172faad99e33042ba69fa2c44921f7c97e5b4952feff0f997d4e5`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=internal/dag` passed 15 differential comparisons and the shared reviewer control on Go 1.27.0, darwin/arm64. The source returns the stored Boolean value. A temporary copy of pinned Go using only key presence failed the native false-edge fixture.
+
+Evidence SHA-256: `b625f8579a6a660a65fcdb8bf9624f6a92d239a1163de6aa6ca393f38dfad142`
+
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 15 comparisons and the shared control passed. This includes 23,402 exact-cover cases under the recorded topological insertion assumption. The unrestricted reduction gap remains tracked.
+
+Previous evidence digest `97c13ab954283aca05f9958e7ff6d133000e1b88684aadcc45c60d3d90a15a49`.
+
+
+## Current independent review
+
+The theorem separates nil receiver panic from missing and nil rows, and requires a present destination with value true. The control uses one explicitly false and one true entry and distinguishes returning key presence alone.
+
+Go 1.27.0 on darwin/arm64 agreed with the compiled Lean evidence on 492 lookup states. The native comparison (`go run ./difftest/internal/dag/graph-hasedge`) and the independent control (`go run ./difftest/internal/dag/review`) both passed. [Model](../../../../lean/GoLean/Internal/Dag/HasEdge.lean) · [Comparison](../../../../difftest/internal/dag/graph-hasedge/check.go) · [Reviewer control](../../../../difftest/internal/dag/review/main.go)
+
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control distinguished a false edge from an absent entry and a true edge.
+
+[Model](../../../../lean/GoLean/Internal/Dag/HasEdge.lean) · [Comparison](../../../../difftest/internal/dag/graph-hasedge/check.go)
+
+Previous evidence digest `95b88b50dfcfb2899d481d6632eb08995e09f2ee05ea821b265cd9b74920d187`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -318,3 +344,5 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/internal/dag/review
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `7496a50c215562ab6de5458aeb67a0f29fd17e092c532589c9765f4c982a43a0`.

@@ -1,0 +1,62 @@
+package comment
+
+import (
+	"reflect"
+	"testing"
+)
+
+func TestGoLeanParseLinkedTextReview(t *testing.T) {
+	t.Run("explicit_precedence", func(t *testing.T) {
+		def := &LinkDef{URL: "https://example.test/guide"}
+		lookups := 0
+		d := &parseDoc{
+			Parser: &Parser{Words: map[string]string{"Guide": ""}},
+			lookupSym: func(recv, name string) bool {
+				lookups++
+				return recv == "" && name == "Guide"
+			},
+			links: map[string]*LinkDef{"Guide": def},
+		}
+		got := d.parseLinkedText("Read [Guide].")
+		want := []Text{Plain("Read "), &Link{Text: []Text{Plain("Guide")}, URL: def.URL}, Plain(".")}
+		if !reflect.DeepEqual(got, want) || lookups != 0 || !def.Used {
+			t.Fatalf("explicit definition did not win: got %#v, lookups=%d, used=%t", got, lookups, def.Used)
+		}
+	})
+
+	t.Run("partial_used_on_panic", func(t *testing.T) {
+		first, later, earlier := &LinkDef{}, &LinkDef{}, &LinkDef{Used: true}
+		d := &parseDoc{links: map[string]*LinkDef{"Guide": first, "Alias": first, "Later": later, "Earlier": earlier}}
+		panicked := func() (panicked bool) {
+			defer func() { panicked = recover() != nil }()
+			d.parseLinkedText("Read [Guide] [Later]")
+			return false
+		}()
+		if !panicked || !first.Used || !d.links["Alias"].Used || later.Used || !earlier.Used {
+			t.Fatalf("panic=%t first/alias=%t later=%t earlier=%t", panicked, first.Used, later.Used, earlier.Used)
+		}
+	})
+
+	t.Run("normalized_key_original_label", func(t *testing.T) {
+		def := &LinkDef{URL: "https://example.test/guide"}
+		d := &parseDoc{Parser: &Parser{}, links: map[string]*LinkDef{"Read the guide": def}}
+		got := d.parseLinkedText("[Read\tthe\nguide]")
+		want := []Text{&Link{Text: []Text{Plain("Read\tthe\nguide")}, URL: def.URL}}
+		if !reflect.DeepEqual(got, want) || !def.Used {
+			t.Fatalf("got %#v, matched=%t", got, def.Used)
+		}
+	})
+
+	t.Run("doc_link_and_surrounding_words", func(t *testing.T) {
+		d := &parseDoc{
+			Parser:    &Parser{Words: map[string]string{"Guide": ""}},
+			lookupSym: func(recv, name string) bool { return recv == "" && name == "Guide" },
+		}
+		got := d.parseLinkedText("Guide [Guide] map[Guide]Type")
+		want := []Text{Italic("Guide"), Plain(" "), &DocLink{Text: []Text{Plain("Guide")}, Name: "Guide"},
+			Plain(" map["), Italic("Guide"), Plain("]Type")}
+		if !reflect.DeepEqual(got, want) {
+			t.Fatalf("got %#v, want %#v", got, want)
+		}
+	})
+}

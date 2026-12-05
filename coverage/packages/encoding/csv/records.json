@@ -1,0 +1,257 @@
+{
+  "validDelim": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Csv/Lexical.lean",
+    "model_symbol": "GoLean.Encoding.Csv.validDelim",
+    "claim": "Accepts valid Unicode scalars except NUL, quote, CR, LF and RuneError.",
+    "limits": "Tests lexical decisions only. Writer buffering, escaping and record handling are outside this comparison.",
+    "configurations": "130 fixed and 60,000 randomized delimiter and byte-string pairs from PCG seed pairs (17,0), (103,0), and (2027,0), including invalid UTF-8 and non-ASCII delimiters.",
+    "theorems": [
+      "GoLean.Encoding.Csv.validDelim_replacement"
+    ],
+    "check": "difftest/encoding/csv/lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/csv/lexical/testdata/lexical_test.go"
+    ]
+  },
+  "lengthNL": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Csv/Lexical.lean",
+    "model_symbol": "GoLean.Encoding.Csv.lengthNL",
+    "claim": "Reports a one-byte suffix exactly when the final byte is LF.",
+    "limits": "Tests lexical decisions only. Writer buffering, escaping and record handling are outside this comparison.",
+    "configurations": "130 fixed and 60,000 randomized delimiter and byte-string pairs from PCG seed pairs (17,0), (103,0), and (2027,0), including invalid UTF-8 and non-ASCII delimiters.",
+    "theorems": [
+      "GoLean.Encoding.Csv.lengthNL_empty"
+    ],
+    "check": "difftest/encoding/csv/lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/csv/lexical/testdata/lexical_test.go"
+    ]
+  },
+  "nextRune": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Csv/Lexical.lean",
+    "model_symbol": "GoLean.Encoding.Csv.nextRune",
+    "claim": "Returns the first UTF-8 rune or RuneError for empty or malformed input.",
+    "limits": "Tests lexical decisions only. Writer buffering, escaping and record handling are outside this comparison.",
+    "configurations": "130 fixed and 60,000 randomized delimiter and byte-string pairs from PCG seed pairs (17,0), (103,0), and (2027,0), including invalid UTF-8 and non-ASCII delimiters.",
+    "theorems": [
+      "GoLean.Encoding.Csv.nextRune_empty"
+    ],
+    "check": "difftest/encoding/csv/lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/csv/lexical/testdata/lexical_test.go"
+    ]
+  },
+  "Writer.fieldNeedsQuotes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Csv/Lexical.lean",
+    "model_symbol": "GoLean.Encoding.Csv.fieldNeedsQuotes",
+    "claim": "Quotes nonempty fields containing the delimiter, quote or line break, beginning with Unicode whitespace, or equal to the Postgres terminator.",
+    "limits": "Tests lexical decisions only. Writer buffering, escaping and record handling are outside this comparison.",
+    "configurations": "130 fixed and 60,000 randomized delimiter and byte-string pairs from PCG seed pairs (17,0), (103,0), and (2027,0), including invalid UTF-8 and non-ASCII delimiters.",
+    "theorems": [
+      "GoLean.Encoding.Csv.fieldNeedsQuotes_terminator"
+    ],
+    "check": "difftest/encoding/csv/lexical/check.go",
+    "review_sources": [
+      "difftest/encoding/csv/lexical/testdata/lexical_test.go"
+    ]
+  },
+  "NewWriter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Csv/Writer.lean",
+    "model_symbol": "GoLean.Encoding.Csv.newWriter",
+    "claim": "Creates an empty writer with comma delimiter, LF line endings and no error.",
+    "limits": "The compared records fit in the writer buffer. Sink failures are injected at flush with an accepted byte count; implicit flush and short writes without sink errors are outside this comparison.",
+    "configurations": "40 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering quoting, invalid delimiters, both line endings, repeated flush and sink errors.",
+    "theorems": [
+      "GoLean.Encoding.Csv.newWriter_defaults"
+    ],
+    "check": "difftest/encoding/csv/writer/check.go"
+  },
+  "Writer.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Csv/Writer.lean",
+    "model_symbol": "GoLean.Encoding.Csv.writerWrite",
+    "claim": "Validates the delimiter and buffers the escaped record in the selected LF or CRLF mode.",
+    "limits": "The compared records fit in the writer buffer. Sink failures are injected at flush with an accepted byte count; implicit flush and short writes without sink errors are outside this comparison.",
+    "configurations": "40 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering quoting, invalid delimiters, both line endings, repeated flush and sink errors.",
+    "theorems": [
+      "GoLean.Encoding.Csv.writerWrite_disabledDelim"
+    ],
+    "check": "difftest/encoding/csv/writer/check.go"
+  },
+  "Writer.Flush": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Csv/Writer.lean",
+    "model_symbol": "GoLean.Encoding.Csv.writerFlush",
+    "claim": "Writes pending data, preserves an accepted prefix on failure, and keeps a stored sink error.",
+    "limits": "The compared records fit in the writer buffer. Sink failures are injected at flush with an accepted byte count; implicit flush and short writes without sink errors are outside this comparison.",
+    "configurations": "40 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering quoting, invalid delimiters, both line endings, repeated flush and sink errors.",
+    "theorems": [
+      "GoLean.Encoding.Csv.writerFlush_sticky"
+    ],
+    "check": "difftest/encoding/csv/writer/check.go"
+  },
+  "Writer.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Csv/Writer.lean",
+    "model_symbol": "GoLean.Encoding.Csv.writerError",
+    "claim": "Reports the stored sink error without flushing buffered output.",
+    "limits": "The compared records fit in the writer buffer. Sink failures are injected at flush with an accepted byte count; implicit flush and short writes without sink errors are outside this comparison.",
+    "configurations": "40 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering quoting, invalid delimiters, both line endings, repeated flush and sink errors.",
+    "theorems": [
+      "GoLean.Encoding.Csv.writerError_initial"
+    ],
+    "check": "difftest/encoding/csv/writer/check.go"
+  },
+  "Writer.WriteAll": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Csv/Writer.lean",
+    "model_symbol": "GoLean.Encoding.Csv.writerWriteAll",
+    "claim": "Writes all supplied records until the first error, then flushes only when all writes succeeded.",
+    "limits": "The compared records fit in the writer buffer. Sink failures are injected at flush with an accepted byte count; implicit flush and short writes without sink errors are outside this comparison.",
+    "configurations": "40 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering quoting, invalid delimiters, both line endings, repeated flush and sink errors.",
+    "theorems": [
+      "GoLean.Encoding.Csv.writerWriteAll_empty"
+    ],
+    "check": "difftest/encoding/csv/writer/check.go"
+  },
+  "NewReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Csv/ReaderLines.lean",
+    "model_symbol": "GoLean.Encoding.Csv.newReader",
+    "claim": "Initializes a CSV reader with comma delimiter and zero line and input offset, without consuming input.",
+    "limits": "Finite byte sources ending at EOF. Buffer fragmentation is abstracted in Lean and exercised natively on long lines. Parse-error causes are sampled with the field-count sentinel, bare quote and nil.",
+    "configurations": "Six fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), including empty, short and long lines, CRLF and error formatting branches.",
+    "theorems": [
+      "GoLean.Encoding.Csv.newReader_comma"
+    ],
+    "check": "difftest/encoding/csv/reader-lines/check.go",
+    "review_sources": [
+      "difftest/encoding/csv/reader-lines/testdata/reader_lines_test.go"
+    ]
+  },
+  "Reader.InputOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Csv/ReaderLines.lean",
+    "model_symbol": "GoLean.Encoding.Csv.readerInputOffset",
+    "claim": "Reports the cumulative physical bytes consumed, including bytes removed by newline normalization.",
+    "limits": "Finite byte sources ending at EOF. Buffer fragmentation is abstracted in Lean and exercised natively on long lines. Parse-error causes are sampled with the field-count sentinel, bare quote and nil.",
+    "configurations": "Six fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), including empty, short and long lines, CRLF and error formatting branches.",
+    "theorems": [
+      "GoLean.Encoding.Csv.readerInputOffset_initial"
+    ],
+    "check": "difftest/encoding/csv/reader-lines/check.go",
+    "review_sources": [
+      "difftest/encoding/csv/reader-lines/testdata/reader_lines_test.go"
+    ]
+  },
+  "Reader.readLine": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Csv/ReaderLines.lean",
+    "model_symbol": "GoLean.Encoding.Csv.readerReadLine",
+    "claim": "Reads one physical line, advances the line and raw offset, normalizes CRLF and drops a final CR at EOF.",
+    "limits": "Finite byte sources ending at EOF. Buffer fragmentation is abstracted in Lean and exercised natively on long lines. Parse-error causes are sampled with the field-count sentinel, bare quote and nil.",
+    "configurations": "Six fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), including empty, short and long lines, CRLF and error formatting branches.",
+    "theorems": [
+      "GoLean.Encoding.Csv.readerReadLine_crlf"
+    ],
+    "check": "difftest/encoding/csv/reader-lines/check.go",
+    "review_sources": [
+      "difftest/encoding/csv/reader-lines/testdata/reader_lines_test.go"
+    ]
+  },
+  "ParseError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Csv/ReaderLines.lean",
+    "model_symbol": "GoLean.Encoding.Csv.parseErrorError",
+    "claim": "Formats field-count, single-line and multiline parse errors using their recorded line and byte column.",
+    "limits": "Finite byte sources ending at EOF. Buffer fragmentation is abstracted in Lean and exercised natively on long lines. Parse-error causes are sampled with the field-count sentinel, bare quote and nil.",
+    "configurations": "Six fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), including empty, short and long lines, CRLF and error formatting branches.",
+    "theorems": [
+      "GoLean.Encoding.Csv.parseErrorError_fieldCount"
+    ],
+    "check": "difftest/encoding/csv/reader-lines/check.go",
+    "review_sources": [
+      "difftest/encoding/csv/reader-lines/testdata/reader_lines_test.go"
+    ]
+  },
+  "ParseError.Unwrap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Csv/ReaderLines.lean",
+    "model_symbol": "GoLean.Encoding.Csv.parseErrorUnwrap",
+    "claim": "Returns the original underlying error, including nil.",
+    "limits": "Finite byte sources ending at EOF. Buffer fragmentation is abstracted in Lean and exercised natively on long lines. Parse-error causes are sampled with the field-count sentinel, bare quote and nil.",
+    "configurations": "Six fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), including empty, short and long lines, CRLF and error formatting branches.",
+    "theorems": [
+      "GoLean.Encoding.Csv.parseErrorUnwrap_cause"
+    ],
+    "check": "difftest/encoding/csv/reader-lines/check.go",
+    "review_sources": [
+      "difftest/encoding/csv/reader-lines/testdata/reader_lines_test.go"
+    ]
+  },
+  "Reader.FieldPos": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Csv/Records.lean",
+    "model_symbol": "GoLean.Encoding.Csv.readerFieldPos",
+    "claim": "Returns the start line and byte column of the selected field, with a bounds panic for invalid indices.",
+    "limits": "Finite input ending at EOF. Lean abstracts storage reuse and compares logical fields; Go checks direct readRecord and reuse separately. Underlying non-EOF errors are outside the comparison.",
+    "configurations": "144 fixed and 60,000 randomized inputs using PCG seed pairs (17,0), (103,0), and (2027,0), comparing records, positions, errors, byte offsets and negotiated field counts.",
+    "theorems": [
+      "GoLean.Encoding.Csv.readerFieldPos_negative"
+    ],
+    "check": "difftest/encoding/csv/records/check.go",
+    "review_sources": [
+      "difftest/encoding/csv/records/testdata/records_test.go"
+    ]
+  },
+  "Reader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Csv/Records.lean",
+    "model_symbol": "GoLean.Encoding.Csv.readerRead",
+    "claim": "Returns the next record or partial record with its error and advances the reader offset and field-count state.",
+    "limits": "Finite input ending at EOF. Lean abstracts storage reuse and compares logical fields; Go checks direct readRecord and reuse separately. Underlying non-EOF errors are outside the comparison.",
+    "configurations": "144 fixed and 60,000 randomized inputs using PCG seed pairs (17,0), (103,0), and (2027,0), comparing records, positions, errors, byte offsets and negotiated field counts.",
+    "theorems": [
+      "GoLean.Encoding.Csv.readerRead_invalid"
+    ],
+    "check": "difftest/encoding/csv/records/check.go",
+    "review_sources": [
+      "difftest/encoding/csv/records/testdata/records_test.go"
+    ]
+  },
+  "Reader.ReadAll": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Csv/Records.lean",
+    "model_symbol": "GoLean.Encoding.Csv.readerReadAll",
+    "claim": "Returns all records on EOF and discards collected records if parsing fails.",
+    "limits": "Finite input ending at EOF. Lean abstracts storage reuse and compares logical fields; Go checks direct readRecord and reuse separately. Underlying non-EOF errors are outside the comparison.",
+    "configurations": "144 fixed and 60,000 randomized inputs using PCG seed pairs (17,0), (103,0), and (2027,0), comparing records, positions, errors, byte offsets and negotiated field counts.",
+    "theorems": [
+      "GoLean.Encoding.Csv.readerReadAll_invalid"
+    ],
+    "check": "difftest/encoding/csv/records/check.go",
+    "review_sources": [
+      "difftest/encoding/csv/records/testdata/records_test.go"
+    ]
+  },
+  "Reader.readRecord": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Csv/Records.lean",
+    "model_symbol": "GoLean.Encoding.Csv.readerReadRecord",
+    "claim": "Parses quoted and unquoted fields with configured delimiter, comments, whitespace, lazy quotes, field positions and field-count checks.",
+    "limits": "Finite input ending at EOF. Lean abstracts storage reuse and compares logical fields; Go checks direct readRecord and reuse separately. Underlying non-EOF errors are outside the comparison.",
+    "configurations": "144 fixed and 60,000 randomized inputs using PCG seed pairs (17,0), (103,0), and (2027,0), comparing records, positions, errors, byte offsets and negotiated field counts.",
+    "theorems": [
+      "GoLean.Encoding.Csv.readerReadRecord_invalid"
+    ],
+    "check": "difftest/encoding/csv/records/check.go",
+    "review_sources": [
+      "difftest/encoding/csv/records/testdata/records_test.go"
+    ]
+  }
+}

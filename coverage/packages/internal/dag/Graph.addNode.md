@@ -2,7 +2,33 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `10569ccfd21008891e0b9223607a615f2e810943b6c636110186b6f650a40c2c`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=internal/dag` passed 15 differential comparisons and the shared reviewer control on Go 1.27.0, darwin/arm64. The source checks duplicate membership before writing and orders rank assignment, node append, then row allocation. The control checks the surviving rank and node writes after the final nil-map panic.
+
+Evidence SHA-256: `6dfd338c20dd318281eb823b6bf4b31d9a40e5d896fb791e88edf4470a93d235`
+
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 15 comparisons and the shared control passed. This includes 23,402 exact-cover cases under the recorded topological insertion assumption. The unrestricted reduction gap remains tracked.
+
+Previous evidence digest `cf43f0b78e4affcac911e88b3a35f1e7f703b0f4eaa708ac02a30cebe257e74a`.
+
+
+## Current independent review
+
+The theorem checks existing label rejection, rank assignment from the old node length, append, and the replacement of the new label row with an empty map. It also checks the partially updated state on an edges-map panic. The native control distinguishes an off-by-one rank and checks that byLabel and Nodes retain writes before the panic.
+
+Go 1.27.0 on darwin/arm64 agreed with the compiled Lean evidence on 100 boundaries and 60,000 samples. The sampled cases used seeds 17, 2718, and 65537. The native comparison (`go run ./difftest/internal/dag/graph-addnode`) and the independent control (`go run ./difftest/internal/dag/review`) both passed. [Model](../../../../lean/GoLean/Internal/Dag/AddNode.lean) · [Comparison](../../../../difftest/internal/dag/graph-addnode/check.go) · [Reviewer control](../../../../difftest/internal/dag/review/main.go)
+
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control checked duplicate handling and the writes retained after a nil-map panic.
+
+[Model](../../../../lean/GoLean/Internal/Dag/AddNode.lean) · [Comparison](../../../../difftest/internal/dag/graph-addnode/check.go)
+
+Previous evidence digest `cbc78621c0417d8b77e3e7db330b274fec45c558d273ac45123cf60050093c4a`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -318,3 +344,5 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/internal/dag/review
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `b65504d7dbadf61fd7af8d99225dcda2dee38e3a40c78831115fb82af60a80ed`.

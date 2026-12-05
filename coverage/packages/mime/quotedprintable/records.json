@@ -1,0 +1,184 @@
+{
+  "fromHex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Mime/QuotedPrintable/Helpers.lean",
+    "model_symbol": "GoLean.Mime.QuotedPrintable.fromHex",
+    "claim": "Decodes upper- and lowercase hexadecimal digits and reports the exact invalid byte.",
+    "limits": "Models byte values and projects hexadecimal errors to the offending byte or unexpected EOF. Native checks compare error text. Rune samples include all byte-valued runes and seeded signed int32 values.",
+    "configurations": "Pinned Go package overlay. All 65,536 byte pairs, all 256 one-byte inputs and the empty input. Runes sampled with PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Mime.QuotedPrintable.fromHex_lowercase"
+    ],
+    "check": "difftest/mime/quotedprintable/helpers/check.go"
+  },
+  "readHexByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Mime/QuotedPrintable/Helpers.lean",
+    "model_symbol": "GoLean.Mime.QuotedPrintable.readHexByte",
+    "claim": "Combines two valid nibbles, detects short inputs first and returns the first invalid nibble error.",
+    "limits": "Models byte values and projects hexadecimal errors to the offending byte or unexpected EOF. Native checks compare error text. Rune samples include all byte-valued runes and seeded signed int32 values.",
+    "configurations": "Pinned Go package overlay. All 65,536 byte pairs, all 256 one-byte inputs and the empty input. Runes sampled with PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Mime.QuotedPrintable.readHexByte_short",
+      "GoLean.Mime.QuotedPrintable.readHexByte_first_error"
+    ],
+    "check": "difftest/mime/quotedprintable/helpers/check.go"
+  },
+  "isQPDiscardWhitespace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Mime/QuotedPrintable/Helpers.lean",
+    "model_symbol": "GoLean.Mime.QuotedPrintable.isQPDiscardWhitespace",
+    "claim": "Recognizes exactly CR, LF, space and horizontal tab.",
+    "limits": "Models byte values and projects hexadecimal errors to the offending byte or unexpected EOF. Native checks compare error text. Rune samples include all byte-valued runes and seeded signed int32 values.",
+    "configurations": "Pinned Go package overlay. All 65,536 byte pairs, all 256 one-byte inputs and the empty input. Runes sampled with PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Mime.QuotedPrintable.isQPDiscardWhitespace_values"
+    ],
+    "check": "difftest/mime/quotedprintable/helpers/check.go"
+  },
+  "isWhitespace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Mime/QuotedPrintable/Helpers.lean",
+    "model_symbol": "GoLean.Mime.QuotedPrintable.isWhitespace",
+    "claim": "Recognizes exactly space and horizontal tab.",
+    "limits": "Models byte values and projects hexadecimal errors to the offending byte or unexpected EOF. Native checks compare error text. Rune samples include all byte-valued runes and seeded signed int32 values.",
+    "configurations": "Pinned Go package overlay. All 65,536 byte pairs, all 256 one-byte inputs and the empty input. Runes sampled with PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Mime.QuotedPrintable.isWhitespace_values"
+    ],
+    "check": "difftest/mime/quotedprintable/helpers/check.go"
+  },
+  "NewWriter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Mime/QuotedPrintable/WriterBuffer.lean",
+    "model_symbol": "GoLean.Mime.QuotedPrintable.newWriter",
+    "claim": "Initializes an empty text-mode writer and retains the underlying writer.",
+    "limits": "Models active buffered bytes and Boolean callback failure. Comparisons exercise valid buffer positions with sufficient space, preserve the exact sentinel, and inspect attempted writes. Callback panics and reentrancy are outside the claim.",
+    "configurations": "Pinned Go package overlay. 66 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Mime.QuotedPrintable.newWriter_initial"
+    ],
+    "check": "difftest/mime/quotedprintable/writer-buffer/check.go"
+  },
+  "Writer.flush": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Mime/QuotedPrintable/WriterBuffer.lean",
+    "model_symbol": "GoLean.Mime.QuotedPrintable.flush",
+    "claim": "Writes the active buffer and clears it only when the callback succeeds.",
+    "limits": "Models active buffered bytes and Boolean callback failure. Comparisons exercise valid buffer positions with sufficient space, preserve the exact sentinel, and inspect attempted writes. Callback panics and reentrancy are outside the claim.",
+    "configurations": "Pinned Go package overlay. 66 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Mime.QuotedPrintable.flush_failure"
+    ],
+    "check": "difftest/mime/quotedprintable/writer-buffer/check.go"
+  },
+  "Writer.insertCRLF": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Mime/QuotedPrintable/WriterBuffer.lean",
+    "model_symbol": "GoLean.Mime.QuotedPrintable.insertCRLF",
+    "claim": "Appends CRLF to the active buffer and flushes it.",
+    "limits": "Models active buffered bytes and Boolean callback failure. Comparisons exercise valid buffer positions with sufficient space, preserve the exact sentinel, and inspect attempted writes. Callback panics and reentrancy are outside the claim.",
+    "configurations": "Pinned Go package overlay. 66 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Mime.QuotedPrintable.insertCRLF_attempt"
+    ],
+    "check": "difftest/mime/quotedprintable/writer-buffer/check.go"
+  },
+  "Writer.insertSoftLineBreak": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Mime/QuotedPrintable/WriterBuffer.lean",
+    "model_symbol": "GoLean.Mime.QuotedPrintable.insertSoftLineBreak",
+    "claim": "Appends an equals sign and CRLF, and flushes the active buffer.",
+    "limits": "Models active buffered bytes and Boolean callback failure. Comparisons exercise valid buffer positions with sufficient space, preserve the exact sentinel, and inspect attempted writes. Callback panics and reentrancy are outside the claim.",
+    "configurations": "Pinned Go package overlay. 66 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Mime.QuotedPrintable.insertSoftLineBreak_attempt"
+    ],
+    "check": "difftest/mime/quotedprintable/writer-buffer/check.go"
+  },
+  "Writer.encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Mime/QuotedPrintable/WriterBuffer.lean",
+    "model_symbol": "GoLean.Mime.QuotedPrintable.encode",
+    "claim": "Appends an uppercase hexadecimal escape after inserting a soft line break when necessary.",
+    "limits": "Models active buffered bytes and Boolean callback failure. Comparisons exercise valid buffer positions with sufficient space, preserve the exact sentinel, and inspect attempted writes. Callback panics and reentrancy are outside the claim.",
+    "configurations": "Pinned Go package overlay. 66 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Mime.QuotedPrintable.encode_zero"
+    ],
+    "check": "difftest/mime/quotedprintable/writer-buffer/check.go"
+  },
+  "Writer.checkLastByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Mime/QuotedPrintable/WriterBuffer.lean",
+    "model_symbol": "GoLean.Mime.QuotedPrintable.checkLastByte",
+    "claim": "Escapes the trailing byte if it is space or horizontal tab.",
+    "limits": "Models active buffered bytes and Boolean callback failure. Comparisons exercise valid buffer positions with sufficient space, preserve the exact sentinel, and inspect attempted writes. Callback panics and reentrancy are outside the claim.",
+    "configurations": "Pinned Go package overlay. 66 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Mime.QuotedPrintable.checkLastByte_empty"
+    ],
+    "check": "difftest/mime/quotedprintable/writer-buffer/check.go"
+  },
+  "Writer.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Mime/QuotedPrintable/WriterBuffer.lean",
+    "model_symbol": "GoLean.Mime.QuotedPrintable.close",
+    "claim": "Escapes trailing whitespace and flushes pending bytes while propagating the first writer error.",
+    "limits": "Models active buffered bytes and Boolean callback failure. Comparisons exercise valid buffer positions with sufficient space, preserve the exact sentinel, and inspect attempted writes. Callback panics and reentrancy are outside the claim.",
+    "configurations": "Pinned Go package overlay. 66 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Mime.QuotedPrintable.close_empty"
+    ],
+    "check": "difftest/mime/quotedprintable/writer-buffer/check.go"
+  },
+  "Writer.write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Mime/QuotedPrintable/Write.lean",
+    "model_symbol": "GoLean.Mime.QuotedPrintable.writePlain",
+    "claim": "Writes the plain-byte path, normalizing line endings, handling trailing whitespace and inserting soft breaks.",
+    "limits": "Models valid initial buffer positions and scripted synchronous callback failures. The Go comparison checks buffered bytes, callback payloads, counts and exact sentinel. Callback panic and reentrancy are outside the claim.",
+    "configurations": "Pinned Go package overlay. 72 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Mime.QuotedPrintable.writePlain_empty",
+      "GoLean.Mime.QuotedPrintable.writePlain_crlf"
+    ],
+    "check": "difftest/mime/quotedprintable/write/check.go"
+  },
+  "Writer.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Mime/QuotedPrintable/Write.lean",
+    "model_symbol": "GoLean.Mime.QuotedPrintable.write",
+    "claim": "Batches plain bytes and escapes the remaining bytes, returning the accepted count and writer error while preserving buffered progress.",
+    "limits": "Models valid initial buffer positions and scripted synchronous callback failures. The Go comparison checks buffered bytes, callback payloads, counts and exact sentinel. Callback panic and reentrancy are outside the claim.",
+    "configurations": "Pinned Go package overlay. 72 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Mime.QuotedPrintable.write_empty"
+    ],
+    "check": "difftest/mime/quotedprintable/write/check.go"
+  },
+  "NewReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Mime/QuotedPrintable/Read.lean",
+    "model_symbol": "GoLean.Mime.QuotedPrintable.newReader",
+    "claim": "Starts with no pending bytes or errors and a 4096-byte buffered source.",
+    "limits": "Models finite buffered line replies and projected errors. The differential checks state and destination, including 4096-byte fragments. Callback panics and unbounded readers are outside the claim.",
+    "configurations": "Pinned Go package overlay. 72 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Mime.QuotedPrintable.newReader_initial"
+    ],
+    "check": "difftest/mime/quotedprintable/read/check.go"
+  },
+  "Reader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Mime/QuotedPrintable/Read.lean",
+    "model_symbol": "GoLean.Mime.QuotedPrintable.readerRead",
+    "claim": "Decodes quoted-printable lines with pinned whitespace, soft-break, hex escape and error behavior.",
+    "limits": "Models finite buffered line replies and projected errors. The differential checks state and destination, including 4096-byte fragments. Callback panics and unbounded readers are outside the claim.",
+    "configurations": "Pinned Go package overlay. 72 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Mime.QuotedPrintable.readerRead_zero"
+    ],
+    "check": "difftest/mime/quotedprintable/read/check.go"
+  }
+}

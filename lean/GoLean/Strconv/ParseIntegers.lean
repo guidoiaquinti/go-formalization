@@ -154,4 +154,74 @@ theorem publicAtoi_success (width : Nat) (input : List Nat)
     (h : (atoi width input).2 = .ok) : (publicAtoi width input).2 = none := by
   simp [publicAtoi, wrapped, h]
 
+theorem parseUint_radixAndOverflow :
+    parseUint 64 [48, 120, 70] 0 8 = (15, .ok) ∧
+    parseUint 64 [50, 53, 54, 120] 10 8 = (255, .range) ∧
+    parseUint 64 [49, 95] 0 8 = (0, .syntax) ∧
+    parseUint 64 [49] 1 65 = (0, .base) := by
+  decide
+
+theorem parseInt_signedLimits :
+    parseInt 64 [45, 49, 50, 56] 10 8 = (-128, .ok) ∧
+    parseInt 64 [45, 49, 50, 57] 10 8 = (-128, .range) ∧
+    parseInt 64 [49, 50, 56] 10 8 = (127, .range) := by
+  decide
+
+theorem atoi_decimalPaths :
+    atoi 64 [45, 52, 50] = (-42, .ok) ∧
+    atoi 64 [52, 95, 50] = (0, .syntax) ∧
+    atoi 32 [50, 49, 52, 55, 52, 56, 51, 54, 52, 56] = (2147483647, .range) := by
+  decide
+
+theorem publicParseUint_outcome (width : Nat) (input : List Nat) (base size : Int) :
+    publicParseUint width input base size =
+      let (value, status) := parseUint width input base size
+      let error (reason : NumberErrors.Incoming) :=
+        match NumberErrors.toError width "ParseUint".toUTF8.data.toList
+          (input.map UInt8.ofNat) base size reason with
+        | .inl _ => none
+        | .inr err => some err
+      (value, match status with
+        | .ok => none
+        | .range => error .range
+        | .syntax => error .syntax
+        | .base => error .base
+        | .size => error .bitSize) := by
+  rcases h : parseUint width input base size with ⟨value, status⟩
+  cases status <;> simp [publicParseUint, wrapped, h]
+
+theorem publicParseInt_outcome (width : Nat) (input : List Nat) (base size : Int) :
+    publicParseInt width input base size =
+      let (value, status) := parseInt width input base size
+      let error (reason : NumberErrors.Incoming) :=
+        match NumberErrors.toError width "ParseInt".toUTF8.data.toList
+          (input.map UInt8.ofNat) base size reason with
+        | .inl _ => none
+        | .inr err => some err
+      (value, match status with
+        | .ok => none
+        | .range => error .range
+        | .syntax => error .syntax
+        | .base => error .base
+        | .size => error .bitSize) := by
+  rcases h : parseInt width input base size with ⟨value, status⟩
+  cases status <;> simp [publicParseInt, wrapped, h]
+
+theorem publicAtoi_outcome (width : Nat) (input : List Nat) :
+    publicAtoi width input =
+      let (value, status) := atoi width input
+      let error (reason : NumberErrors.Incoming) :=
+        match NumberErrors.toError width "Atoi".toUTF8.data.toList
+          (input.map UInt8.ofNat) 0 0 reason with
+        | .inl _ => none
+        | .inr err => some err
+      (value, match status with
+        | .ok => none
+        | .range => error .range
+        | .syntax => error .syntax
+        | .base => error .base
+        | .size => error .bitSize) := by
+  rcases h : atoi width input with ⟨value, status⟩
+  cases status <;> simp [publicAtoi, wrapped, h]
+
 end GoLean.Strconv.ParseIntegers

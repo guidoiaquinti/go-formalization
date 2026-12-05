@@ -38,4 +38,25 @@ theorem intDataSize_pointer (kind : FastKind) :
 
 theorem intDataSize_unsupported : intDataSize .unsupported = (0, none) := rfl
 
+private def widthSpec (kind : FastKind) : Nat :=
+  if kind ∈ [FastKind.bool, .int8, .uint8] then 1
+  else if kind ∈ [FastKind.int16, .uint16] then 2
+  else if kind ∈ [FastKind.int32, .uint32, .float32] then 4
+  else if kind ∈ [FastKind.int64, .uint64, .float64] then 8
+  else 0
+
+private theorem width_spec (kind : FastKind) : fastWidth kind = widthSpec kind := by
+  cases kind <;> decide
+
+/-- Every fast-path shape has a fixed scalar width or uses the length of
+its byte view. Only a predeclared byte view returns its original alias. -/
+theorem intDataSize_spec (data : FastData) :
+    intDataSize data =
+      match data with
+      | .atom kind | .pointer kind => (widthSpec kind, none)
+      | .elements kind length => (length * widthSpec kind, none)
+      | .bytes view => (view.length, some view)
+      | .unsupported => (0, none) := by
+  cases data <;> simp [intDataSize, width_spec, Nat.mul_comm]
+
 end GoLean.Encoding.Binary

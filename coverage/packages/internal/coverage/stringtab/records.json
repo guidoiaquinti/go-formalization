@@ -1,0 +1,122 @@
+{
+  "Writer.InitWriter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/StringTable.lean",
+    "model_symbol": "GoLean.Internal.Coverage.StringTable.initWriter",
+    "claim": "Initializes the lookup map and scratch while retaining the entry list and frozen flag.",
+    "limits": "Models byte strings and sequential writer state. Native checks start from a zero-value writer and cover successful or rejected insertion. Allocation failure and concurrent calls are outside the claim.",
+    "configurations": "Pinned Go package overlay. 32 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.StringTable.initWriter_entries"
+    ],
+    "check": "difftest/internal/coverage/stringtab/state/check.go"
+  },
+  "Writer.Freeze": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/StringTable.lean",
+    "model_symbol": "GoLean.Internal.Coverage.StringTable.freeze",
+    "claim": "Prevents future insertion while allowing lookups of existing entries.",
+    "limits": "Models byte strings and sequential writer state. Native checks start from a zero-value writer and cover successful or rejected insertion. Allocation failure and concurrent calls are outside the claim.",
+    "configurations": "Pinned Go package overlay. 32 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.StringTable.freeze_flag"
+    ],
+    "check": "difftest/internal/coverage/stringtab/state/check.go"
+  },
+  "Writer.Nentries": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/StringTable.lean",
+    "model_symbol": "GoLean.Internal.Coverage.StringTable.nentries",
+    "claim": "Returns the number of entries as a uint32.",
+    "limits": "Models byte strings and sequential writer state. Native checks start from a zero-value writer and cover successful or rejected insertion. Allocation failure and concurrent calls are outside the claim.",
+    "configurations": "Pinned Go package overlay. 32 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.StringTable.nentries_value"
+    ],
+    "check": "difftest/internal/coverage/stringtab/state/check.go"
+  },
+  "Writer.Lookup": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/StringTable.lean",
+    "model_symbol": "GoLean.Internal.Coverage.StringTable.lookup",
+    "claim": "Returns an existing index or appends a new entry, and panics if frozen and the entry is missing.",
+    "limits": "Models byte strings and sequential writer state. Native checks start from a zero-value writer and cover successful or rejected insertion. Allocation failure and concurrent calls are outside the claim.",
+    "configurations": "Pinned Go package overlay. 32 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.StringTable.lookup_new_frozen"
+    ],
+    "check": "difftest/internal/coverage/stringtab/state/check.go"
+  },
+  "Writer.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/StringTable.lean",
+    "model_symbol": "GoLean.Internal.Coverage.StringTable.size",
+    "claim": "Returns the encoded size with uint32 arithmetic and retains the most recent ULEB128 scratch bytes.",
+    "limits": "Models byte strings and sequential writer state. Native checks start from a zero-value writer and cover successful or rejected insertion. Allocation failure and concurrent calls are outside the claim.",
+    "configurations": "Pinned Go package overlay. 32 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.StringTable.size_empty"
+    ],
+    "check": "difftest/internal/coverage/stringtab/state/check.go"
+  },
+  "Writer.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/StringTableWire.lean",
+    "model_symbol": "GoLean.Internal.Coverage.StringTable.write",
+    "claim": "Writes the ULEB128 count and length-prefixed byte strings, stopping on a callback error or short write.",
+    "limits": "Models bounded sequential tables, valid uint32 Get indices and synchronous callbacks. The Go comparison uses two-entry tables and truncated encodings with slice capacity equal to length. Spare-capacity behavior, allocation failures, oversized counts and concurrent calls are outside the claim.",
+    "configurations": "Pinned Go package overlay. 80 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.StringTable.write_first_error"
+    ],
+    "check": "difftest/internal/coverage/stringtab/wire/check.go"
+  },
+  "NewReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/StringTableWire.lean",
+    "model_symbol": "GoLean.Internal.Coverage.StringTable.newReader",
+    "claim": "Retains the supplied slice reader and starts with no entries.",
+    "limits": "Models bounded sequential tables, valid uint32 Get indices and synchronous callbacks. The Go comparison uses two-entry tables and truncated encodings with slice capacity equal to length. Spare-capacity behavior, allocation failures, oversized counts and concurrent calls are outside the claim.",
+    "configurations": "Pinned Go package overlay. 80 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.StringTable.newReader_empty"
+    ],
+    "check": "difftest/internal/coverage/stringtab/wire/check.go"
+  },
+  "Reader.Entries": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/StringTableWire.lean",
+    "model_symbol": "GoLean.Internal.Coverage.StringTable.entries",
+    "claim": "Returns the number of decoded entries.",
+    "limits": "Models bounded sequential tables, valid uint32 Get indices and synchronous callbacks. The Go comparison uses two-entry tables and truncated encodings with slice capacity equal to length. Spare-capacity behavior, allocation failures, oversized counts and concurrent calls are outside the claim.",
+    "configurations": "Pinned Go package overlay. 80 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.StringTable.entries_value"
+    ],
+    "check": "difftest/internal/coverage/stringtab/wire/check.go"
+  },
+  "Reader.Get": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/StringTableWire.lean",
+    "model_symbol": "GoLean.Internal.Coverage.StringTable.get",
+    "claim": "Returns the indexed string or panics when the index is outside the table.",
+    "limits": "Models bounded sequential tables, valid uint32 Get indices and synchronous callbacks. The Go comparison uses two-entry tables and truncated encodings with slice capacity equal to length. Spare-capacity behavior, allocation failures, oversized counts and concurrent calls are outside the claim.",
+    "configurations": "Pinned Go package overlay. 80 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.StringTable.get_empty"
+    ],
+    "check": "difftest/internal/coverage/stringtab/wire/check.go"
+  },
+  "Reader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/StringTableWire.lean",
+    "model_symbol": "GoLean.Internal.Coverage.StringTable.read",
+    "claim": "Decodes the count and length-prefixed strings, preserving completed entries and consumed cursor progress on truncated input.",
+    "limits": "Models bounded sequential tables, valid uint32 Get indices and synchronous callbacks. The Go comparison uses two-entry tables and truncated encodings with slice capacity equal to length. Spare-capacity behavior, allocation failures, oversized counts and concurrent calls are outside the claim.",
+    "configurations": "Pinned Go package overlay. 80 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.StringTable.read_empty"
+    ],
+    "check": "difftest/internal/coverage/stringtab/wire/check.go"
+  }
+}

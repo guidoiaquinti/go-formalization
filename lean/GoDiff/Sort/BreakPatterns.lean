@@ -10,7 +10,9 @@ def main : IO Unit := runTuple fun row => do
   match kind with
   | 0 =>
     let state ← wordInput 64 a
-    return toString (xorshiftNext state).toNat
+    let (stored, returned) := xorshiftStep state
+    if stored != returned then throw (IO.userError "xorshift observations differ")
+    return toString returned.toNat
   | 1 => return toString (nextPowerOfTwo (BitVec.ofInt width a)).toNat
   | _ =>
     let trace := if kind = 2 then breakPatterns width a.toNat b.toNat

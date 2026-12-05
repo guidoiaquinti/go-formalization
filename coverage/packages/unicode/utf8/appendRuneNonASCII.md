@@ -2,7 +2,24 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `d3c8dd0eb79a5d7126e57e1fe26f25eea4516379c790a8cd896c487335bf1750`
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 19 comparisons and 17 controls passed. RuneStart exhausted all byte inputs. The word check compares both Lean widths and executes the eight-byte Go path on this host.
+
+Evidence SHA-256: `347c636d9af8734b9ca0b3bc48e66a41de78c5e7fe9cf22dec7224296930903a`
+
+
+## Independent replay
+
+The Go switch includes direct ASCII calls in its two-byte branch. The Lean ASCII theorem describes the concrete two-byte payload, and the complementary theorem preserves the prefix and appends the scalar or replacement encoding. Nine native overlay fixtures passed. Substituting the public ASCII behavior and skipping invalid inputs each failed three. [Pinned source](https://github.com/golang/go/blob/go1.27.0/src/unicode/utf8/utf8.go#L418) · [Lean model](../../../../lean/GoLean/Unicode/Utf8/AppendRuneNonASCII.lean)
+
+The comparison passed 286 boundary cases and 60,000 cases across seeds 17, 2718 and 65537 on Go 1.27.0 darwin/arm64. The registered reviewer control passed. [Comparison](../../../../difftest/unicode/utf8/append-rune-non-ascii/check.go) · [Reviewer control](../../../../difftest/unicode/utf8/append-rune-non-ascii/review/main.go)
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control rejected its altered behavior. The registered model and evidence continue to support the scoped claim.
+
+[Model](../../../../lean/GoLean/Unicode/Utf8/AppendRuneNonASCII.lean) · [Comparison](../../../../difftest/unicode/utf8/append-rune-non-ascii/check.go)
 
 ## Independent revalidation, 2026-11-28
 
@@ -239,3 +256,5 @@ The direct same-package overlay on darwin/arm64 matched Go, Lean, and the byte o
 The independent control passed nine literal fixtures. Routing ASCII through the public fast path failed three. Skipping invalid inputs failed three. Run `go run difftest/unicode/utf8/append-rune-non-ascii/review/main.go`.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `9c4c6c5f505a542d0958dabc99cf4ae35d9830c9201347dc53c7475f62980a48`.

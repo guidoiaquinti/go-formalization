@@ -2,7 +2,33 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `24451f2d0ed8d3c68a03c9e75a5582154b2b166ceb9f832d1367bb58fb8db133`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The controls distinguish source integer truncation from rounding and direct byte scaling.
+
+Evidence SHA-256: `0565d3821999d57d0287d2f13e33683a8d4b621af43a5b9638cc84b8d0592095`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `30b34245b8709411cfae8379d3883c606b50803ed1450f7638a6fd213a1c814b`.
+
+
+## Current independent review
+
+The theorem uses the same widened multiplication as the pinned source and accounts for division and the final eight-bit shift. Direct byte scaling gives 233 on the red channel for CMYK (9, 0, 255, 13). The native fixture requires 234.
+
+Pinned Go 1.27.0 on darwin/arm64 and compiled Lean agreed on 65,536 boundary rows and 20,000 each from seeds 17, 2718, and 65537. The registered comparison and reviewer control both passed. [Model](../../../../lean/GoLean/Image/Color/CMYKToRGB.lean) · [Comparison](../../../../difftest/image/color/cmyk-to-rgb/check.go) · [Reviewer control](controls/InkConversions/main.go)
+
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. The kernel rejected shifting the red conversion by seven bits.
+
+[Model](../../../../lean/GoLean/Image/Color/CMYKToRGB.lean) · [Comparison](../../../../difftest/image/color/cmyk-to-rgb/check.go)
+
+Previous evidence digest `28046cc830c2817ec8c6b44f92d3bb1f35842458c152f65b740671fac6d2f737`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -273,3 +299,5 @@ Go 1.27.0 and Lean agreed on 65,536 tuples spanning all ink–black byte pairs i
 The independent control checks full black and a tuple that distinguishes widened scaling from byte-level multiplication. Go returned red 234 for cyan 9 and black 13. Direct byte scaling yields 233. Run `go run coverage/packages/image/color/controls/InkConversions/main.go`. [Reviewer control](controls/InkConversions/main.go)
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `c57c5e2e7914b895c66b979672d150b97cb9c67a8468b3f64a258be5bb0407a4`.

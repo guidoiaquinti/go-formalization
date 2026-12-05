@@ -2,7 +2,29 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `61e70d65cc5d6bd8d4ad55451b7961dab596b9be1458f948efa215edcaba39e6`
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 19 comparisons and 17 controls passed. RuneStart exhausted all byte inputs. The word check compares both Lean widths and executes the eight-byte Go path on this host.
+
+Evidence SHA-256: `c7cc47ec29d37110d8dbf41d89fa358bee0bc242bc914c815e0d0f76efb63307`
+
+
+## Current independent replay
+
+Go 1.27.0 on darwin/arm64 agreed on 66,604 boundary inputs and 60,000 samples, using 20,000 samples each from seeds 17, 2718, and 65537. The model preserves the strict length guards for one, two, and repeatedly four native words. Each packed mask checks the high bit of every byte lane, so the model uses a bytewise ASCII predicate. The theorems establish ASCII acceptance and conditional valid and malformed non-ASCII head steps. The driver checks acceptance of whole inputs against an independent scalar oracle. All nine controls passed, including one distinguishing an unchecked ASCII skip and one distinguishing rejection of encoded U+FFFD.
+
+```sh
+GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/unicode/utf8/valid
+GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./coverage/packages/unicode/utf8/controls/Valid
+```
+
+[Comparison](../../../../difftest/unicode/utf8/valid/check.go) · [Reviewer control](controls/Valid/main.go)
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control rejected its altered behavior. The registered model and evidence continue to support the scoped claim.
+
+[Model](../../../../lean/GoLean/Unicode/Utf8/Valid.lean) · [Comparison](../../../../difftest/unicode/utf8/valid/check.go)
 
 ## Independent revalidation, 2026-11-28
 
@@ -247,3 +269,5 @@ The direct darwin/arm64 comparison checks the returned boolean against a scalar-
 The independent control passed nine literal fixtures and checked the input bytes after the call. Skipping a word without checking its high bits and rejecting a valid encoded U+FFFD each failed one fixture. Run `go run coverage/packages/unicode/utf8/controls/Valid/main.go`.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `60c2d9af3befbdd4064e2b24e044f2371972b4cc93cc5d44aa03920fafcab86a`.

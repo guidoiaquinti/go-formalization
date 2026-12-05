@@ -2,7 +2,32 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `f63db1433ad406a6aa665399529de7130d38661ae5ae7d24a2b5f0b3e3465515`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The control distinguishes native precision from byte narrowing and checks the order of saturation and alpha multiplication where applicable.
+
+Evidence SHA-256: `709262251964da755c6bb86b95b57ba4b00cfc4bb02b1aa48e39c16333170913`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `e5eddc71dc3fe6065d3955a240b7dfd49fd692467af51efc5de12f9f0057db19`.
+
+
+## Current independent review
+
+The source widens one uint16 into three identical RGB channels and returns opaque alpha. The theorem preserves the full unsigned value and the 65535 alpha constant. Both Go and the compiled model matched the oracle on all 65,536 gray values. Truncating to the low byte failed 65,280 of 65,536 control cases.
+
+The differential and registered control replay passed on Go 1.27.0 darwin/arm64 against the pinned compiled Lean executable. [Model](../../../../lean/GoLean/Image/Color/Gray16.lean) · [Comparison](../../../../difftest/image/color/gray16-rgba/check.go) · [Reviewer control](controls/WideRGBA/main.go)
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. The kernel rejected replacing full opacity with zero.
+
+[Model](../../../../lean/GoLean/Image/Color/Gray16.lean) · [Comparison](../../../../difftest/image/color/gray16-rgba/check.go)
+
+Previous evidence SHA-256: `4afd3560e0a3bf13a7ac684bbf8402aec3bbccb8c3a85b81b295cf588b8f01bd`
 
 ## Independent revalidation, 2026-11-28
 
@@ -275,3 +300,5 @@ The registered comparison exhausts all 65,536 input values. Go and Lean agreed o
 The control also passed all 65,536 input values. Taking only the low byte failed 65,280 values, including 0x0100, which returns 256 in each RGB position. Run `go run coverage/packages/image/color/controls/WideRGBA/main.go`. [Reviewer control](controls/WideRGBA/main.go)
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `c10ae83b19bd9fcd723cff5bc34037222de3f8654b9d995cb93e4b6b804ae425`.

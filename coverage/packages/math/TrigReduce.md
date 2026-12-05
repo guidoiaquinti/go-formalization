@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `805aa21e2d0cdbb2a7c46b2288f0dadd88c0102c8351ef916f52ff68356f3b4c`
+## Pinned replay
+
+The full `math` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Math/TrigReduce.lean) · [Comparison](../../../difftest/math/trig-reduce/check.go)
+
+Evidence SHA-256: `bbd758becca897ccbaf1219edf50e658bba4271bbb8d80a5334c07e24cc3dc3e`
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `2c6230a6986ac1e991b660bb0557129cedecbf614f00c56f428c835c5956d85b`.
 

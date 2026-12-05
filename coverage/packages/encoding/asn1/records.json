@@ -1,0 +1,929 @@
+{
+  "BitString.At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/BitString.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.bitStringAt",
+    "claim": "Returns the indexed bit in most-significant-bit order or zero for an out-of-range index.",
+    "limits": "Only well-formed BitString values are exercised. Out-of-range positions include native MinInt.",
+    "configurations": "Native Go 1.27.0 direct fixture. 1,560 boundary profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 52,560 cases over zero to 32 bytes and all valid padding widths.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.bitStringAt_negative"
+    ],
+    "check": "difftest/encoding/asn1/bit-string/check.go"
+  },
+  "BitString.RightAlign": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/BitString.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.bitStringRightAlign",
+    "claim": "Moves unused padding to the beginning and reuses input storage for already aligned values.",
+    "limits": "Only well-formed BitString values are exercised. The Go comparison checks input aliasing and nil zero-value behavior.",
+    "configurations": "Native Go 1.27.0 direct fixture. 1,560 boundary profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 52,560 cases over zero to 32 bytes and all valid padding widths.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.bitStringRightAlign_aligned"
+    ],
+    "check": "difftest/encoding/asn1/bit-string/check.go"
+  },
+  "parseBitString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/BitString.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.parseBitString",
+    "claim": "For well-formed ASN.1 BIT STRING content, returns bytes after the padding octet and the exact number of meaningful bits, sharing the input storage.",
+    "limits": "Lean includes the source validation guards. The Go comparison covers well-formed content only, including the empty value; rejection behavior is outside the tested domain.",
+    "configurations": "Native Go 1.27.0 direct fixture. 1,560 boundary profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 52,560 cases over zero to 32 bytes and all valid padding widths.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.parseBitString_emptyValue"
+    ],
+    "check": "difftest/encoding/asn1/bit-string/check.go"
+  },
+  "ObjectIdentifier.Equal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/OID.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.objectIdentifierEqual",
+    "claim": "Reports equality exactly when arc sequences have the same elements in the same order.",
+    "limits": "Both receivers contain valid nonnegative object identifiers.",
+    "configurations": "Native Go 1.27.0 direct fixture. 648 deterministic boundary profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,648 cases.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.objectIdentifierEqual_self"
+    ],
+    "check": "difftest/encoding/asn1/oid/check.go"
+  },
+  "ObjectIdentifier.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/OID.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.objectIdentifierString",
+    "claim": "Formats valid arcs as decimal numerals separated by periods.",
+    "limits": "Comparison covers valid nonnegative object identifiers of two to eight arcs.",
+    "configurations": "Native Go 1.27.0 direct fixture. 648 deterministic boundary profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,648 cases.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.objectIdentifierString_example"
+    ],
+    "check": "difftest/encoding/asn1/oid/check.go"
+  },
+  "makeObjectIdentifier": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/OID.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.makeObjectIdentifier",
+    "claim": "Produces an encoder whose content combines the first arcs as 40 times the first plus the second, then emits each subidentifier in base 128.",
+    "limits": "Tests valid object identifiers whose combined first component and other arcs fit nonnegative int32. Go checks encoder Len, emitted bytes and surrounding guard bytes.",
+    "configurations": "Native Go 1.27.0 direct fixture. 648 deterministic boundary profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,648 cases.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.makeObjectIdentifier_pair"
+    ],
+    "check": "difftest/encoding/asn1/oid/check.go"
+  },
+  "appendBase128Int": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/OID.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.appendBase128Int",
+    "claim": "Appends high-to-low seven-bit groups, setting continuation on all but the last group and preserving the prefix.",
+    "limits": "Tests nonnegative int64 inputs. Go checks reuse when the preallocated prefix has sufficient capacity and allocation when full.",
+    "configurations": "Native Go 1.27.0 direct fixture. 648 deterministic boundary profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,648 cases.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.appendBase128Int_zero"
+    ],
+    "check": "difftest/encoding/asn1/oid/check.go"
+  },
+  "parseBool": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/PrimitiveValues.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.parseBool",
+    "claim": "Decodes the canonical false and true content octets.",
+    "limits": "The Go comparison exhausts well-formed Boolean content. Rejection cases are outside scope.",
+    "configurations": "Native Go 1.27.0 direct fixture. Both valid octets, no seeds.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.parseBool_canonical"
+    ],
+    "check": "difftest/encoding/asn1/primitive-values/check.go"
+  },
+  "base128IntLength": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/OID.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.base128IntLength",
+    "claim": "Returns the number of seven-bit groups in the canonical base-128 representation, counting zero as one group.",
+    "limits": "The comparison covers nonnegative signed 64-bit inputs.",
+    "configurations": "Native Go 1.27.0 direct fixture. 168 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,168 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.base128IntLength_zero"
+    ],
+    "check": "difftest/encoding/asn1/primitive-values/check.go"
+  },
+  "parseBase128Int": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/PrimitiveValues.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.parseBase128Int",
+    "claim": "Decodes a canonical base-128 integer from the supplied start offset and returns the offset immediately after the final group.",
+    "limits": "The comparison covers nonnegative int32 values at offsets between well-formed adjacent components. Rejection cases are outside scope.",
+    "configurations": "Native Go 1.27.0 direct fixture. 168 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,168 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.parseBase128Int_zero"
+    ],
+    "check": "difftest/encoding/asn1/primitive-values/check.go"
+  },
+  "checkInteger": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/SignedInteger.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.checkInteger",
+    "claim": "Accepts canonical signed integer content, including either sign and every representational width through eight bytes.",
+    "limits": "Only nonempty, canonical encodings of native-independent signed int64 values are compared. Rejection cases are outside scope.",
+    "configurations": "Native Go 1.27.0 direct fixture. 300 deterministic profiles covering one-byte values, transitions, and extrema plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,300 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.checkInteger_single"
+    ],
+    "check": "difftest/encoding/asn1/signed-integer/check.go"
+  },
+  "int64Encoder.Encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/SignedInteger.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.int64EncoderEncode",
+    "claim": "Writes exactly the minimal big-endian signed two’s-complement bytes for a signed int64.",
+    "limits": "The Go fixture uses a destination with spare tail bytes and checks the prefix and tail guards. Short and malformed destination slices are outside scope.",
+    "configurations": "Native Go 1.27.0 direct fixture. 300 deterministic profiles covering one-byte values, transitions, and extrema plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,300 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.int64EncoderEncode_length"
+    ],
+    "check": "difftest/encoding/asn1/signed-integer/check.go"
+  },
+  "int64Encoder.Len": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/SignedInteger.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.int64EncoderLen",
+    "claim": "Returns the minimal number of bytes required for the signed two’s-complement representation.",
+    "limits": "Covers the full signed int64 range and every sign transition width.",
+    "configurations": "Native Go 1.27.0 direct fixture. 300 deterministic profiles covering one-byte values, transitions, and extrema plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,300 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.int64EncoderLen_single"
+    ],
+    "check": "difftest/encoding/asn1/signed-integer/check.go"
+  },
+  "parseInt64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/SignedInteger.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.parseInt64",
+    "claim": "Decodes canonical big-endian two’s-complement bytes into a signed int64.",
+    "limits": "The comparison uses canonical encodings of values within the int64 range. Rejection cases are outside scope.",
+    "configurations": "Native Go 1.27.0 direct fixture. 300 deterministic profiles covering one-byte values, transitions, and extrema plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,300 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.parseInt64_negativeOne"
+    ],
+    "check": "difftest/encoding/asn1/signed-integer/check.go"
+  },
+  "makeBigInt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/BigInteger.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.makeBigInt",
+    "claim": "Encodes the input as the shortest signed big-endian two’s-complement sequence, including the sign-preserving leading octet when needed.",
+    "limits": "Non-nil input values only. Go also checks encoder length, guard bytes, and preservation of the input integer.",
+    "configurations": "Native Go 1.27.0 direct fixture. 640 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,640 canonical content profiles up to 65 bytes.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.makeBigInt_negativeOne"
+    ],
+    "check": "difftest/encoding/asn1/big-integer/check.go"
+  },
+  "parseBigInt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/BigInteger.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.parseBigInt",
+    "claim": "Decodes canonical big-endian two’s-complement bytes to a signed big integer.",
+    "limits": "Canonical bytes only. Go checks preservation of the input slice.",
+    "configurations": "Native Go 1.27.0 direct fixture. 640 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,640 canonical content profiles up to 65 bytes.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.parseBigInt_negativeOne"
+    ],
+    "check": "difftest/encoding/asn1/big-integer/check.go"
+  },
+  "parseInt32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/BigInteger.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.parseInt32",
+    "claim": "Decodes canonical signed INTEGER content that fits int32, and returns a range error for canonical content that does not.",
+    "limits": "Only canonical content is exercised; syntactically invalid inputs are outside scope.",
+    "configurations": "Native Go 1.27.0 direct fixture. 640 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,640 canonical content profiles up to 65 bytes.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.parseInt32_negativeOne"
+    ],
+    "check": "difftest/encoding/asn1/big-integer/check.go"
+  },
+  "isPrintable": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/StringEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.isPrintable",
+    "claim": "Classifies PrintableString characters with independent asterisk and ampersand compatibility flags.",
+    "limits": "All 256 byte values and all four flag combinations.",
+    "configurations": "Native Go 1.27.0 direct fixture. Exhausts 1,024 deterministic byte and flag profiles; no seeds.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.isPrintable_asterisk"
+    ],
+    "check": "difftest/encoding/asn1/string-encoders/check.go"
+  },
+  "makePrintableString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/StringEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.makePrintableString",
+    "claim": "Preserves bytes in the selected PrintableString repertoire, allowing asterisk and rejecting ampersand, and reports a StructuralError otherwise.",
+    "limits": "Valid UTF-8 Go string input, including ASCII repertoire rejection and ordinary non-ASCII text.",
+    "configurations": "Native Go 1.27.0 direct fixture. 140 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,140 strings.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.makePrintableString_override"
+    ],
+    "check": "difftest/encoding/asn1/string-encoders/check.go"
+  },
+  "makeIA5String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/StringEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.makeIA5String",
+    "claim": "Returns an encoder that copies ASCII bytes and rejects any byte above 127.",
+    "limits": "Valid UTF-8 Go string input, including all ASCII bytes and non-ASCII text.",
+    "configurations": "Native Go 1.27.0 direct fixture. 140 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,140 strings.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.makeIA5String_boundary"
+    ],
+    "check": "difftest/encoding/asn1/string-encoders/check.go"
+  },
+  "makeNumericString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/StringEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.makeNumericString",
+    "claim": "Returns an encoder for strings containing only digits and spaces and rejects characters outside that repertoire.",
+    "limits": "Valid UTF-8 Go string input, including ASCII and non-ASCII repertoire rejection.",
+    "configurations": "Native Go 1.27.0 direct fixture. 140 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,140 strings.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.makeNumericString_spaceDigit"
+    ],
+    "check": "difftest/encoding/asn1/string-encoders/check.go"
+  },
+  "makeUTF8String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/StringEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.makeUTF8String",
+    "claim": "Returns an encoder preserving the input string bytes and byte length.",
+    "limits": "The fixture tests valid UTF-8 Go string inputs. Arbitrary invalid UTF-8 sequences are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct fixture. 140 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,140 strings.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.makeUTF8String_length"
+    ],
+    "check": "difftest/encoding/asn1/string-encoders/check.go"
+  },
+  "parseIA5String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/StringDecoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.parseIA5String",
+    "claim": "Decodes well-formed IA5String bytes as the same ASCII characters.",
+    "limits": "All ASCII singleton content and valid longer strings. The Go comparison also checks result independence from the input slice.",
+    "configurations": "Native Go 1.27.0 direct fixture. 129 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,129 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.parseIA5String_ASCII"
+    ],
+    "check": "difftest/encoding/asn1/string-decoders/check.go"
+  },
+  "parseNumericString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/StringDecoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.parseNumericString",
+    "claim": "Decodes NumericString content, preserving digit and space characters.",
+    "limits": "Well-formed inputs contain only ASCII digits and spaces. The Go comparison also checks result independence from the input slice.",
+    "configurations": "Native Go 1.27.0 direct fixture. 13 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,013 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.parseNumericString_empty"
+    ],
+    "check": "difftest/encoding/asn1/string-decoders/check.go"
+  },
+  "parsePrintableString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/StringDecoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.parsePrintableString",
+    "claim": "Decodes PrintableString content, including the accepted asterisk and ampersand compatibility bytes.",
+    "limits": "Only the accepted repertoire is compared. The Go comparison also checks result independence from the input slice.",
+    "configurations": "Native Go 1.27.0 direct fixture. 78 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,078 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.parsePrintableString_compatibility"
+    ],
+    "check": "difftest/encoding/asn1/string-decoders/check.go"
+  },
+  "parseUTF8String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/StringDecoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.parseUTF8String",
+    "claim": "Decodes well-formed UTF-8 content without changing its bytes.",
+    "limits": "Only valid UTF-8 is exercised, across the one- to four-byte scalar widths. The Go comparison also checks result independence from the input slice.",
+    "configurations": "Native Go 1.27.0 direct fixture. 140 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,140 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.parseUTF8String_empty"
+    ],
+    "check": "difftest/encoding/asn1/string-decoders/check.go"
+  },
+  "parseT61String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/StringDecoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.parseT61String",
+    "claim": "Decodes each T61String byte by mapping it to the same-valued Latin-1 scalar and emits UTF-8.",
+    "limits": "Models the pinned Latin-1 interpretation and covers all single byte values. The Go comparison also checks result independence from the input slice.",
+    "configurations": "Native Go 1.27.0 direct fixture. 257 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,257 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.parseT61String_latin1"
+    ],
+    "check": "difftest/encoding/asn1/string-decoders/check.go"
+  },
+  "parseBMPString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/StringDecoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.parseBMPString",
+    "claim": "Decodes valid big-endian UCS-2 code units to UTF-8, stripping one terminal zero code unit and preserving other zeros.",
+    "limits": "Only even-length valid BMP content is exercised, excluding reserved noncharacters and surrogates. The Go comparison also checks result independence from the input slice.",
+    "configurations": "Native Go 1.27.0 direct fixture. 37 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,037 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.parseBMPString_oneTerminator"
+    ],
+    "check": "difftest/encoding/asn1/string-decoders/check.go"
+  },
+  "byteEncoder.Len": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/LeafEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.byteEncoderLen",
+    "claim": "Reports a one-byte encoded length.",
+    "limits": "All byte values; valid destinations have one byte or more. Go checks guard bytes around the destination.",
+    "configurations": "Native Go 1.27.0 direct fixture. 768 exhaustive byte and destination-size profiles, no seeds.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.byteEncoderLen_one"
+    ],
+    "check": "difftest/encoding/asn1/leaf-encoders/check.go"
+  },
+  "byteEncoder.Encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/LeafEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.byteEncoderEncode",
+    "claim": "Writes the literal byte into the first destination position.",
+    "limits": "All byte values; valid destinations have one byte or more. Go checks guard bytes around the destination.",
+    "configurations": "Native Go 1.27.0 direct fixture. 768 exhaustive byte and destination-size profiles, no seeds.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.byteEncoderEncode_write"
+    ],
+    "check": "difftest/encoding/asn1/leaf-encoders/check.go"
+  },
+  "bytesEncoder.Len": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/LeafEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.bytesEncoderLen",
+    "claim": "Reports the payload length in bytes.",
+    "limits": "Disjoint buffers with adequate destination length; nil and empty payloads are included. Go checks guard bytes around the destination.",
+    "configurations": "Native Go 1.27.0 direct fixture. 72 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,072 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.bytesEncoderLen_empty"
+    ],
+    "check": "difftest/encoding/asn1/leaf-encoders/check.go"
+  },
+  "bytesEncoder.Encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/LeafEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.bytesEncoderEncode",
+    "claim": "Copies payload bytes and preserves any spare destination tail.",
+    "limits": "Disjoint buffers with adequate destination length; nil and empty payloads are included. Go checks guard bytes around the destination.",
+    "configurations": "Native Go 1.27.0 direct fixture. 72 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,072 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.bytesEncoderEncode_tail"
+    ],
+    "check": "difftest/encoding/asn1/leaf-encoders/check.go"
+  },
+  "stringEncoder.Len": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/LeafEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.stringEncoderLen",
+    "claim": "Reports the byte length of the string.",
+    "limits": "Valid UTF-8 strings and adequate destination length. Go checks guard bytes around the destination.",
+    "configurations": "Native Go 1.27.0 direct fixture. 30 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,030 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.stringEncoderLen_byteLength"
+    ],
+    "check": "difftest/encoding/asn1/leaf-encoders/check.go"
+  },
+  "stringEncoder.Encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/LeafEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.stringEncoderEncode",
+    "claim": "Copies string bytes and preserves any spare destination tail.",
+    "limits": "Valid UTF-8 strings and adequate destination length. Go checks guard bytes around the destination.",
+    "configurations": "Native Go 1.27.0 direct fixture. 30 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,030 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.stringEncoderEncode_tail"
+    ],
+    "check": "difftest/encoding/asn1/leaf-encoders/check.go"
+  },
+  "bitStringEncoder.Len": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/LeafEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.bitStringEncoderLen",
+    "claim": "Reports the number of payload bytes plus one padding octet.",
+    "limits": "Canonical BitString inputs and disjoint, adequately sized destination storage. Go checks guard bytes around the destination.",
+    "configurations": "Native Go 1.27.0 direct fixture. 513 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,513 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.bitStringEncoderLen_header"
+    ],
+    "check": "difftest/encoding/asn1/leaf-encoders/check.go"
+  },
+  "bitStringEncoder.Encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/LeafEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.bitStringEncoderEncode",
+    "claim": "Writes the unused-bit count followed by the payload bytes and preserves any spare destination tail.",
+    "limits": "Canonical BitString inputs and disjoint, adequately sized destination storage. Go checks guard bytes around the destination.",
+    "configurations": "Native Go 1.27.0 direct fixture. 513 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,513 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.bitStringEncoderEncode_empty"
+    ],
+    "check": "difftest/encoding/asn1/leaf-encoders/check.go"
+  },
+  "multiEncoder.Len": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/CompositeEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.multiEncoderLen",
+    "claim": "Sums the reported child lengths in order.",
+    "limits": "The model compares returning, length-consistent child callbacks and sufficient destination storage. Go checks unchanged destination guard and spare bytes.",
+    "configurations": "Native Go 1.27.0 direct fixture. 198 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,198 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.multiEncoderLen_empty"
+    ],
+    "check": "difftest/encoding/asn1/composite-encoders/check.go"
+  },
+  "multiEncoder.Encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/CompositeEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.multiEncoderEncode",
+    "claim": "Concatenates child encodings in order and advances by each reported child length.",
+    "limits": "The model compares returning, length-consistent child callbacks and sufficient destination storage. Go checks unchanged destination guard and spare bytes.",
+    "configurations": "Native Go 1.27.0 direct fixture. 198 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,198 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.multiEncoderEncode_empty"
+    ],
+    "check": "difftest/encoding/asn1/composite-encoders/check.go"
+  },
+  "setEncoder.Len": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/CompositeEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.setEncoderLen",
+    "claim": "Sums the reported child lengths.",
+    "limits": "Valid complete child TLVs. Go checks the exact callback order and uses the DER padded-octet ordering as an independent specification. Go checks unchanged destination guard and spare bytes.",
+    "configurations": "Native Go 1.27.0 direct fixture. 198 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,198 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.setEncoderLen_empty"
+    ],
+    "check": "difftest/encoding/asn1/composite-encoders/check.go"
+  },
+  "setEncoder.Encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/CompositeEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.setEncoderEncode",
+    "claim": "Encodes each complete child TLV, sorts the encoded octets, and writes the sorted concatenation.",
+    "limits": "Valid complete child TLVs. Go checks the exact callback order and uses the DER padded-octet ordering as an independent specification. Go checks unchanged destination guard and spare bytes.",
+    "configurations": "Native Go 1.27.0 direct fixture. 198 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,198 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.setEncoderEncode_sort"
+    ],
+    "check": "difftest/encoding/asn1/composite-encoders/check.go"
+  },
+  "taggedEncoder.Len": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/CompositeEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.taggedEncoderLen",
+    "claim": "Adds the encoded header length and the body length.",
+    "limits": "The model takes the prepared header and body, as the Go encoder does. Go exercises short and long tag and length fields. Go checks unchanged destination guard and spare bytes.",
+    "configurations": "Native Go 1.27.0 direct fixture. 198 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,198 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.taggedEncoderLen_parts"
+    ],
+    "check": "difftest/encoding/asn1/composite-encoders/check.go"
+  },
+  "taggedEncoder.Encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/CompositeEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.taggedEncoderEncode",
+    "claim": "Writes the header before encoding the body at the reported header offset.",
+    "limits": "The model takes the prepared header and body, as the Go encoder does. Go exercises short and long tag and length fields. Go checks unchanged destination guard and spare bytes.",
+    "configurations": "Native Go 1.27.0 direct fixture. 198 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,198 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.taggedEncoderEncode_emptyBody"
+    ],
+    "check": "difftest/encoding/asn1/composite-encoders/check.go"
+  },
+  "oidEncoder.Len": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/CompositeEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.oidEncoderLen",
+    "claim": "Sums the base-128 widths of the combined first component and all later arcs.",
+    "limits": "Valid OIDs whose combined first component and subsequent arcs fit nonnegative int32. Go checks unchanged destination guard and spare bytes.",
+    "configurations": "Native Go 1.27.0 direct fixture. 162 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,162 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.oidEncoderLen_boundary"
+    ],
+    "check": "difftest/encoding/asn1/composite-encoders/check.go"
+  },
+  "oidEncoder.Encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/CompositeEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.oidEncoderEncode",
+    "claim": "Writes base-128 components in arc order with the first two arcs combined.",
+    "limits": "Valid OIDs whose combined first component and subsequent arcs fit nonnegative int32. Go checks unchanged destination guard and spare bytes.",
+    "configurations": "Native Go 1.27.0 direct fixture. 162 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,162 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.oidEncoderEncode_boundary"
+    ],
+    "check": "difftest/encoding/asn1/composite-encoders/check.go"
+  },
+  "lengthLength": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/TagLength.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.lengthLength",
+    "claim": "Counts the minimal number of base-256 octets for a nonnegative length, counting zero as one.",
+    "limits": "Lengths from zero through 65,536.",
+    "configurations": "Native Go 1.27.0 direct fixture. 512 deterministic boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,512 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.lengthLength_zero"
+    ],
+    "check": "difftest/encoding/asn1/tag-length/check.go"
+  },
+  "appendLength": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/TagLength.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.appendLength",
+    "claim": "Appends the minimal big-endian length octets after the existing destination prefix.",
+    "limits": "Lengths from zero through 65,536; Go checks allocation and reuse of a supplied prefix.",
+    "configurations": "Native Go 1.27.0 direct fixture. 512 deterministic boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,512 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.appendLength_length"
+    ],
+    "check": "difftest/encoding/asn1/tag-length/check.go"
+  },
+  "appendTagAndLength": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/TagLength.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.appendTagAndLength",
+    "claim": "Appends an identifier with class and constructed bits, the canonical short or long tag, and the canonical DER length.",
+    "limits": "Ordinary tags and lengths, including the 30/31 and 127/128 transitions; Go checks prefix and buffer identity.",
+    "configurations": "Native Go 1.27.0 direct fixture. 512 deterministic boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,512 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.appendTagAndLength_boundary"
+    ],
+    "check": "difftest/encoding/asn1/tag-length/check.go"
+  },
+  "parseTagAndLength": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/TagLength.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.parseTagAndLength",
+    "claim": "Reads class, constructed bit, tag, and length from a canonical header at its supplied offset and stops at the first payload byte.",
+    "limits": "Only canonical identifier and length octets with small complete payload regions are exercised. Payload type interpretation and rejection behavior are outside scope.",
+    "configurations": "Native Go 1.27.0 direct fixture. 512 deterministic boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,512 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.parseTagAndLength_boundary"
+    ],
+    "check": "difftest/encoding/asn1/tag-length/check.go"
+  },
+  "appendTwoDigits": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/TimeEncoding.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.appendTwoDigits",
+    "claim": "Appends the final two decimal digits, with leading zeroes when needed.",
+    "limits": "Nonnegative inputs from 0 to 9999.",
+    "configurations": "Native Go 1.27.0 direct fixture. Exhausts 0 through 9999 and three prefix arrangements, 30,000 deterministic profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.appendTwoDigits_zero"
+    ],
+    "check": "difftest/encoding/asn1/time-encoding/check.go"
+  },
+  "appendFourDigits": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/TimeEncoding.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.appendFourDigits",
+    "claim": "Appends four decimal digits, with leading zeroes when needed.",
+    "limits": "Nonnegative inputs from 0 to 9999.",
+    "configurations": "Native Go 1.27.0 direct fixture. Exhausts 0 through 9999 and three prefix arrangements, 30,000 deterministic profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.appendFourDigits_two"
+    ],
+    "check": "difftest/encoding/asn1/time-encoding/check.go"
+  },
+  "appendTimeCommon": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/TimeEncoding.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.appendTimeCommon",
+    "claim": "Appends local month, day, hour, minute and second, then Z or the signed timezone offset at minute precision.",
+    "limits": "The model consumes normalized local fields and fixed-zone offsets. Subminute offsets and fractional seconds are truncated as in pinned Go.",
+    "configurations": "Native Go 1.27.0 direct fixture. 435 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,435 time profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.appendTimeCommon_smallOffset"
+    ],
+    "check": "difftest/encoding/asn1/time-encoding/check.go"
+  },
+  "appendUTCTime": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/TimeEncoding.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.appendUTCTime",
+    "claim": "Appends the two-digit local year and common time suffix for 1950 through 2049, returning a StructuralError otherwise.",
+    "limits": "The fixture tests ordinary calendar years and both UTC-year endpoints with fixed zones.",
+    "configurations": "Native Go 1.27.0 direct fixture. 435 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,435 time profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.appendUTCTime_2050"
+    ],
+    "check": "difftest/encoding/asn1/time-encoding/check.go"
+  },
+  "appendGeneralizedTime": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/TimeEncoding.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.appendGeneralizedTime",
+    "claim": "Appends a four-digit local year and common time suffix for years 0 through 9999, returning a StructuralError otherwise.",
+    "limits": "The fixture tests ordinary calendar years, representability endpoints and fixed-zone time offsets.",
+    "configurations": "Native Go 1.27.0 direct fixture. 435 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,435 time profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.appendGeneralizedTime_0000"
+    ],
+    "check": "difftest/encoding/asn1/time-encoding/check.go"
+  },
+  "outsideUTCRange": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/TimeEncoding.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.outsideUTCRange",
+    "claim": "Reports whether the local calendar year falls outside 1950 through 2049.",
+    "limits": "The model consumes the local year and does not model timezone conversion.",
+    "configurations": "Native Go 1.27.0 direct fixture. 435 boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,435 time profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.outsideUTCRange_1950"
+    ],
+    "check": "difftest/encoding/asn1/time-encoding/check.go"
+  },
+  "makeUTCTime": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/TimeValues.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.makeUTCTime",
+    "claim": "Returns an encoder containing the pinned UTCTime bytes, or a structural error for years outside 1950 through 2049.",
+    "limits": "Fixed-zone clocks and normalized dates, with second precision and destination guard bytes.",
+    "configurations": "Native Go 1.27.0 direct fixture. 107 deterministic boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,107 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.makeUTCTime_append"
+    ],
+    "check": "difftest/encoding/asn1/time-values/check.go"
+  },
+  "makeGeneralizedTime": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/TimeValues.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.makeGeneralizedTime",
+    "claim": "Returns an encoder containing the pinned GeneralizedTime bytes, or a structural error for years outside 0 through 9999.",
+    "limits": "Fixed-zone clocks and normalized dates. The pinned encoder emits second precision and omits fractional seconds.",
+    "configurations": "Native Go 1.27.0 direct fixture. 107 deterministic boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,107 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.makeGeneralizedTime_append"
+    ],
+    "check": "difftest/encoding/asn1/time-values/check.go"
+  },
+  "parseUTCTime": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/TimeValues.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.parseUTCTime",
+    "claim": "Decodes canonical UTCTime content and maps its two-digit year to 1950 through 2049. The pinned implementation can change the numeric offset during the century shift when a matching local timezone changes offsets.",
+    "limits": "Lean models normalized timestamps under fixed UTC local time. Go directly compares canonical timestamps with seconds, Z and normalized numeric offsets under that configuration. A separate public fixture pins the Europe/Amsterdam offset discrepancy.",
+    "configurations": "Native Go 1.27.0 direct fixture. 51 deterministic boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,051 profiles. One public timezone-dependent contract replay.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.parseUTCTime_pivot"
+    ],
+    "check": "difftest/encoding/asn1/time-values/check.go",
+    "review_sources": [
+      "difftest/encoding/asn1/time-values/testdata/utc_location_test.go"
+    ]
+  },
+  "parseGeneralizedTime": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/TimeValues.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.parseGeneralizedTime",
+    "claim": "Decodes canonical four-digit GeneralizedTime content, optional decimal fraction, and its UTC or fixed-zone offset.",
+    "limits": "Canonical, round-tripping timestamp layouts. Zone identity and rejection behavior are outside scope.",
+    "configurations": "Native Go 1.27.0 direct fixture. 93 deterministic boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,093 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.parseGeneralizedTime_fraction"
+    ],
+    "check": "difftest/encoding/asn1/time-values/check.go"
+  },
+  "StructuralError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/Metadata.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.structuralErrorError",
+    "claim": "Prefixes the diagnostic text with the ASN.1 structural error label and preserves all message bytes.",
+    "limits": "UTF-8 message strings, including empty, multibyte and control characters.",
+    "configurations": "Native Go 1.27.0 direct fixture. 8 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), totaling 51,008 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.structuralErrorError_empty"
+    ],
+    "check": "difftest/encoding/asn1/metadata/check.go"
+  },
+  "SyntaxError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/Metadata.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.syntaxErrorError",
+    "claim": "Prefixes the diagnostic text with the ASN.1 syntax error label and preserves all message bytes.",
+    "limits": "UTF-8 message strings, including empty, multibyte and control characters.",
+    "configurations": "Native Go 1.27.0 direct fixture. 8 boundaries plus 17,000 per PCG seed (17,0), (103,0), (2027,0), totaling 51,008 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.syntaxErrorError_empty"
+    ],
+    "check": "difftest/encoding/asn1/metadata/check.go"
+  },
+  "invalidUnmarshalError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/Metadata.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.invalidUnmarshalErrorError",
+    "claim": "Formats the absent type, nonpointer type, and typed nil pointer error branches.",
+    "limits": "The model consumes reflection-rendered type names and pointer classification. Nil error receivers are outside scope.",
+    "configurations": "Native Go 1.27.0 direct fixture. 91 deterministic profiles over 45 reflected types, their pointers, and an absent type.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.invalidUnmarshalErrorError_nil"
+    ],
+    "check": "difftest/encoding/asn1/metadata/check.go"
+  },
+  "isNumeric": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/StringEncoders.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.isNumeric",
+    "claim": "Recognizes ASCII digits and space as the NumericString repertoire.",
+    "limits": "All byte values.",
+    "configurations": "Native Go 1.27.0 direct fixture. 256 exhaustive deterministic byte profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.isNumeric_space"
+    ],
+    "check": "difftest/encoding/asn1/metadata/check.go"
+  },
+  "canHaveDefaultValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/Metadata.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.canHaveDefaultValue",
+    "claim": "Reports whether the reflected kind supports ASN.1 default-value installation through a signed integer.",
+    "limits": "The fixture exhausts pinned reflect.Kind values, including Invalid.",
+    "configurations": "Native Go 1.27.0 direct fixture. 27 exhaustive deterministic kind profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.canHaveDefaultValue_outside"
+    ],
+    "check": "difftest/encoding/asn1/metadata/check.go"
+  },
+  "getUniversalType": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/Metadata.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.getUniversalType",
+    "claim": "Classifies exact special ASN.1 types before ordinary reflect.Kind and distinguishes byte slices, SET-suffix named slices and ordinary sequences.",
+    "limits": "The model consumes normalized reflection metadata. The fixture includes every nonnil kind, named lookalikes, generic slices and all exact special types.",
+    "configurations": "Native Go 1.27.0 direct fixture. 45 deterministic reflected type profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.getUniversalType_bytesBeforeSET"
+    ],
+    "check": "difftest/encoding/asn1/metadata/check.go"
+  },
+  "parseFieldParameters": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/FieldValues.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.parseFieldParameters",
+    "claim": "Parses supported comma-separated field options; ignores unknown tokens and applies later recognized assignments.",
+    "limits": "Ordinary field metadata, including repeated options and unrecognized words.",
+    "configurations": "Native Go 1.27.0 direct fixture. 420 deterministic boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,420 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.parseFieldParameters_explicit"
+    ],
+    "check": "difftest/encoding/asn1/field-values/check.go"
+  },
+  "setDefaultValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/FieldValues.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.setDefaultValue",
+    "claim": "Reports optionality and installs the supplied default in settable signed integer fields, with the destination width conversion.",
+    "limits": "Settable field values only. Covers signed and unsupported kinds, missing defaults and native int width.",
+    "configurations": "Native Go 1.27.0 direct fixture. 320 deterministic boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,320 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.setDefaultValue_required"
+    ],
+    "check": "difftest/encoding/asn1/field-values/check.go"
+  },
+  "invalidLength": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/FieldValues.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.invalidLength",
+    "claim": "Identifies nonnegative offsets and lengths whose end lies past the supplied slice limit.",
+    "limits": "Small nonnegative offsets and lengths. Native integer overflow is outside scope.",
+    "configurations": "Native Go 1.27.0 direct fixture. 225 deterministic boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,225 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.invalidLength_fits"
+    ],
+    "check": "difftest/encoding/asn1/field-values/check.go"
+  },
+  "stripTagAndLength": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/FieldValues.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.stripTagAndLength",
+    "claim": "Returns the original suffix after a canonical tag-and-length header.",
+    "limits": "Valid complete small TLVs; Go checks that the returned suffix aliases the original buffer.",
+    "configurations": "Native Go 1.27.0 direct fixture. 36 deterministic boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,036 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.stripTagAndLength_octet"
+    ],
+    "check": "difftest/encoding/asn1/field-values/check.go"
+  },
+  "parseObjectIdentifier": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/FieldValues.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.parseObjectIdentifier",
+    "claim": "Decodes canonical base-128 components and splits the first component into the first two object identifier arcs.",
+    "limits": "Valid OIDs whose combined first component and later arcs fit nonnegative int32.",
+    "configurations": "Native Go 1.27.0 direct fixture. 42 deterministic boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,042 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.parseObjectIdentifier_boundary"
+    ],
+    "check": "difftest/encoding/asn1/field-values/check.go"
+  },
+  "Marshal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/MarshalValues.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.marshal",
+    "claim": "Encodes supported Boolean, integer, string, octet string, bit string, OID, integer slice and fixed struct values as DER using the default parameters.",
+    "limits": "Canonical valid fixture family with nonnil slices and one fixed two-field struct. Other reflective types, arbitrary nesting and invalid parameter combinations are outside scope.",
+    "configurations": "Native Go 1.27.0 in-package fixture. 199 deterministic boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,199 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.marshal_false"
+    ],
+    "check": "difftest/encoding/asn1/marshal-values/check.go"
+  },
+  "MarshalWithParams": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/MarshalValues.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.marshalWithParams",
+    "claim": "Applies supported field parameter strings to DER encoding, covering omission, tagging, string type selection and SET ordering.",
+    "limits": "Canonical valid fixture family with nonnil slices and one fixed two-field struct. Other reflective types, arbitrary nesting and invalid parameter combinations are outside scope.",
+    "configurations": "Native Go 1.27.0 in-package fixture. 199 deterministic boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,199 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.marshalWithParams_false"
+    ],
+    "check": "difftest/encoding/asn1/marshal-values/check.go"
+  },
+  "makeBody": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/MarshalValues.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.makeBody",
+    "claim": "Encodes supported primitive contents and ordered struct or integer slice children, sorting SET elements by DER bytes.",
+    "limits": "Canonical valid fixture family with nonnil slices and one fixed two-field struct. Other reflective types, arbitrary nesting and invalid parameter combinations are outside scope.",
+    "configurations": "Native Go 1.27.0 in-package fixture. 199 deterministic boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,199 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.makeBody_false"
+    ],
+    "check": "difftest/encoding/asn1/marshal-values/check.go"
+  },
+  "makeField": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/MarshalValues.lean",
+    "model_symbol": "GoLean.Encoding.ASN1.makeField",
+    "claim": "Encodes supported fields as DER TLVs, applying optional/default/empty omission and universal, implicit or explicit tags.",
+    "limits": "Canonical valid fixture family with nonnil slices and one fixed two-field struct. Other reflective types, arbitrary nesting and invalid parameter combinations are outside scope.",
+    "configurations": "Native Go 1.27.0 in-package fixture. 199 deterministic boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 51,199 profiles.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.makeField_false"
+    ],
+    "check": "difftest/encoding/asn1/marshal-values/check.go"
+  },
+  "Unmarshal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/UnmarshalBounded.lean",
+    "check": "difftest/encoding/asn1/unmarshal-bounded/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an encoding/asn1 test overlay. 1,296 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Encoding.ASN1.unmarshal",
+    "claim": "Runs the default-field unmarshal with empty params, validates the recipient, and returns unconsumed bytes only on success.",
+    "limits": "Shallow bool, int64 and []int64 recipients, plus nil, typed-nil and nonpointer arguments. Bounded canonical bodies and ordinary missing or mismatched tags only.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.unmarshal_empty_params"
+    ]
+  },
+  "UnmarshalWithParams": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/UnmarshalBounded.lean",
+    "check": "difftest/encoding/asn1/unmarshal-bounded/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an encoding/asn1 test overlay. 1,296 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Encoding.ASN1.unmarshalWithParams",
+    "claim": "Validates the recipient, applies the top-level parameters and returns the suffix beginning at the decoded offset on success.",
+    "limits": "Uses shallow bool, int64 and []int64, plus invalid recipients. Tests ordinary context, application, private, explicit and optional/default tags.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.unmarshalWithParams_invalid"
+    ]
+  },
+  "parseField": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/UnmarshalBounded.lean",
+    "check": "difftest/encoding/asn1/unmarshal-bounded/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an encoding/asn1 test overlay. 1,296 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Encoding.ASN1.parseField",
+    "claim": "Parses shallow bool, int64 or []int64 fields, respecting supported top-level tags and initial offsets. Retains the old value or applies an integer default for optional absence.",
+    "limits": "Direct in-package calls using bounded canonical payloads, ordinary missing and mismatched field tags, and explicit tags around nonempty supported values. General reflection, depth limits and malformed-element error offsets are outside scope.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.parseField_required_empty"
+    ]
+  },
+  "parseSequenceOf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/ASN1/UnmarshalBounded.lean",
+    "check": "difftest/encoding/asn1/unmarshal-bounded/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an encoding/asn1 test overlay. 1,296 boundary profiles and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Encoding.ASN1.parseSequenceOf",
+    "claim": "Scans the headers of a bounded SEQUENCE OF int64 before decoding the element bodies and rejects a different child tag.",
+    "limits": "Direct in-package calls with valid canonical INTEGER payloads, empty sequences or a mismatched child tag. Other element types, resource limits and partial results on value errors are outside scope.",
+    "theorems": [
+      "GoLean.Encoding.ASN1.parseSequenceOf_empty"
+    ]
+  }
+}

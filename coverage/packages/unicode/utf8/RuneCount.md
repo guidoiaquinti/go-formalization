@@ -2,7 +2,24 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `64949bcc23073b71e55602b8d484a6e0e15cba943b0195b0a163de195246e764`
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 19 comparisons and 17 controls passed. RuneStart exhausted all byte inputs. The word check compares both Lean widths and executes the eight-byte Go path on this host.
+
+Evidence SHA-256: `0438ed6b0c8efaf96625a1e5d40a91af9f9604b35ce5be089830c312866996ac`
+
+
+## Independent replay
+
+Go counts the ASCII prefix one byte at a time and delegates the remainder to its string count. The Lean equation for the scan follows that split, and the registered theorem establishes equality with the modeled string count since ASCII has width one. The native control passed nine counts for both entry points. Returning byte length failed three fixtures, and counting only rune starts failed five. [Pinned source](https://github.com/golang/go/blob/go1.27.0/src/unicode/utf8/utf8.go#L434) · [Lean model](../../../../lean/GoLean/Unicode/Utf8/RuneCount.lean)
+
+The comparison passed 65,822 boundary cases and 60,000 cases across seeds 17, 2718 and 65537 on Go 1.27.0 darwin/arm64. The registered reviewer control passed. [Comparison](../../../../difftest/unicode/utf8/rune-count/check.go) · [Reviewer control](../../../../coverage/packages/unicode/utf8/controls/RuneCount/main.go)
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control rejected its altered behavior. The registered model and evidence continue to support the scoped claim.
+
+[Model](../../../../lean/GoLean/Unicode/Utf8/RuneCount.lean) · [Comparison](../../../../difftest/unicode/utf8/rune-count/check.go)
 
 ## Independent revalidation, 2026-11-28
 
@@ -304,3 +321,5 @@ GOWORK=off GOTOOLCHAIN=go1.27.0 go run coverage/packages/unicode/utf8/controls/R
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `62b6863d7c45f91e5bc9f1d99e8816cea0930044108da208a13f2e811005098e`.

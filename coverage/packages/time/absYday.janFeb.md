@@ -12,7 +12,13 @@ Pinned Go 1.27.0 and Lean passed 5,124 fixed rows and 60,000 samples at seeds 17
 GOTOOLCHAIN=go1.27.0 go run ./difftest/time/clock-fields/review
 ```
 
-Evidence SHA-256: `0a37da2c292b2a2df6dc1f0c5c3537326ef119f357db32ec4234b33ec314587a`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/ClockFields.lean) · [Comparison](../../../difftest/time/clock-fields/check.go)
+
+Evidence SHA-256: `5bfcfc6bcdbc932da24cbdb3cdd6a394de721b3b4f0c064eaf50892d0b550847`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `2459226a61588a9d7a6bd228c8c12c86ed5bf4e95c974c5cdfea59dccbc99488`.
 

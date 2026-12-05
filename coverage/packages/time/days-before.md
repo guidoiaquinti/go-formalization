@@ -8,7 +8,13 @@ Pinned Go and Lean matched 15,552 fixed rows and 60,000 sampled rows at seeds 17
 
 The month helpers use civil months one through twelve, and normalization uses a positive base. Native replay used signed 64-bit machine fields. The direct date helper models the uint64 day word and its modular arithmetic.
 
-Evidence SHA-256: `151de14162b8859360320c1664a29001915b43d80ab01361ecd20ab9db39a022`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/DateComponents.lean) · [Comparison](../../../difftest/time/date-components/check.go)
+
+Evidence SHA-256: `64a4d7973a9bca6bd1057583e46d8279533dbcab1002b7fb4e19ad8726d812b3`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `f4514b1e7cba88495783db98eaa621d98d21acc60b7a52bf8277d408cff51681`.
 

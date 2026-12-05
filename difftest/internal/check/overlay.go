@@ -39,14 +39,19 @@ func testInPackage(pkg, testName string, buildFlags, fixtures []string) error {
 
 	env := append(os.Environ(), "GOENV=off", "GOWORK=off", "GOOS=", "GOARCH=",
 		"GOFLAGS=", "GOEXPERIMENT=", "CGO_ENABLED=0")
-	locate := exec.Command("go", "env", "GOROOT")
-	locate.Env = append(env, "GOTOOLCHAIN="+runtime.Version())
-	locate.Stderr = os.Stderr
-	result, err := locate.Output()
-	if err != nil {
-		return fmt.Errorf("locate pinned GOROOT: %w", err)
+	// The verification runner resolves the pinned toolchain once. Standalone
+	// drivers still locate the matching toolchain with the same Go settings.
+	goroot := os.Getenv("GOLEAN_PINNED_GOROOT")
+	if goroot == "" {
+		locate := exec.Command("go", "env", "GOROOT")
+		locate.Env = append(env, "GOTOOLCHAIN="+runtime.Version())
+		locate.Stderr = os.Stderr
+		result, err := locate.Output()
+		if err != nil {
+			return fmt.Errorf("locate pinned GOROOT: %w", err)
+		}
+		goroot = strings.TrimSpace(string(result))
 	}
-	goroot := strings.TrimSpace(string(result))
 	if !filepath.IsAbs(goroot) {
 		return fmt.Errorf("expected an absolute GOROOT, got %q", goroot)
 	}

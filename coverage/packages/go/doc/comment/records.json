@@ -1,0 +1,1378 @@
+{
+  "isScheme": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/IsScheme.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.isScheme",
+    "claim": "Accepts exactly the raw byte strings file, ftp, gopher, http, https, mailto and nntp.",
+    "limits": "Models raw string bytes, including malformed UTF-8. Recognition is case-sensitive and checks the entire string. The theorem characterizes the exact set for every input.",
+    "configurations": "Pinned Go private declaration via an in-package overlay and compiled Lean. All 65,793 strings of length at most two, 244 capitalization and delimiter boundaries, and 60,000 cases across PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.isScheme_spec"
+    ],
+    "check": "difftest/go/doc/comment/is-scheme/check.go",
+    "control": "difftest/go/doc/comment/is-scheme/review/main.go",
+    "review_sources": [
+      "difftest/go/doc/comment/is-scheme/testdata/is_scheme_test.go",
+      "difftest/go/doc/comment/is-scheme/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/go/doc/comment/isScheme.md"
+  },
+  "isHeading": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/IsHeading.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.isHeading",
+    "claim": "Recognizes a raw line beginning with # and an ASCII space or tab when its suffix contains a non-whitespace character.",
+    "limits": "Models raw string bytes, including malformed UTF-8. Reuses the byte-level strings.TrimSpace model. The theorem characterizes the predicate relative to that delegate. Whole-line trimming and suffix nonspace detection are compared against pinned Go.",
+    "configurations": "Native Go 1.27.0 private function called by an in-package overlay and compiled Lean. All 65,793 strings of length at most two, 45 targeted fixtures, and 60,000 strings across PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.isHeading_spec"
+    ],
+    "check": "difftest/go/doc/comment/is-heading/check.go",
+    "control": "difftest/go/doc/comment/is-heading/review/main.go",
+    "review_sources": [
+      "difftest/go/doc/comment/is-heading/testdata/is_heading_test.go",
+      "difftest/go/doc/comment/is-heading/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/go/doc/comment/isHeading.md"
+  },
+  "Printer.headingLevel": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/HeadingLevel.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.headingLevel",
+    "claim": "For a non-nil printer, a nonpositive heading level returns 3 and a positive heading level is returned unchanged.",
+    "limits": "Models only the heading-level field of a non-nil printer. Lean proves both branches for all integers. The check samples native int inputs, including both signed extrema, their inward neighbors, and the zero and ordinary heading-level boundaries. It uses 60,014 cases with PCG seeds 17, 103 and 2027, each with stream 0. Nil receiver panics and heading rendering are outside this claim.",
+    "configurations": "Native pinned Go with the exact private method called by an in-package overlay test, and the compiled Lean model",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.headingLevel_of_nonpositive",
+      "GoLean.Go.Doc.Comment.headingLevel_of_positive"
+    ],
+    "check": "difftest/go/doc/comment/heading-level/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/heading-level/testdata/heading_level_test.go"
+    ],
+    "control": "coverage/packages/go/doc/comment/controls/HeadingLevel/main.go",
+    "review": "coverage/packages/go/doc/comment/Printer.headingLevel.md"
+  },
+  "List.BlankBefore": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/ListSpacing.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.listBlankBefore",
+    "claim": "A nil receiver panics. For a non-nil list, either force flag forces true; otherwise the first item that is nil or has a content length other than one determines the result. A nil item panics, a non-unit length returns true, and if no such item occurs the result is false.",
+    "limits": "Models panic occurrence and ordered short-circuiting. Item content is projected to its length. Panic values and rendering are outside the claim. Lean proves the result for all finite item lists. The comparison exhausts lists up to five items over nil, zero, one and two content blocks under all flag combinations, includes a nil receiver, and samples lengths up to 32 and content counts up to 64.",
+    "configurations": "Native pinned Go exported method and compiled Lean model. 5,461 fixed cases and 60,000 cases across PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.listBlankBefore_nil",
+      "GoLean.Go.Doc.Comment.listBlankBefore_result"
+    ],
+    "check": "difftest/go/doc/comment/list-spacing/check.go",
+    "control": "coverage/packages/go/doc/comment/controls/ListSpacing/main.go",
+    "review": "coverage/packages/go/doc/comment/List.BlankBefore.md"
+  },
+  "List.BlankBetween": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/ListSpacing.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.listBlankBetween",
+    "claim": "A nil receiver panics. For a non-nil list, ForceBlankBetween forces true; otherwise the first item that is nil or has a content length other than one determines the result. A nil item panics, a non-unit length returns true, and if no such item occurs the result is false.",
+    "limits": "Models panic occurrence and ordered short-circuiting. Item content is projected to its length. Panic values and rendering are outside the claim. Lean proves the result for all finite item lists. The comparison exhausts lists up to five items over nil, zero, one and two content blocks under all flag combinations, includes a nil receiver, and samples lengths up to 32 and content counts up to 64.",
+    "configurations": "Native pinned Go exported method and compiled Lean model. 5,461 fixed cases and 60,000 cases across PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.listBlankBetween_nil",
+      "GoLean.Go.Doc.Comment.listBlankBetween_result"
+    ],
+    "check": "difftest/go/doc/comment/list-spacing/check.go",
+    "control": "coverage/packages/go/doc/comment/controls/ListSpacing/main.go",
+    "review": "coverage/packages/go/doc/comment/List.BlankBetween.md"
+  },
+  "isBlank": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/IsBlank.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.isBlank",
+    "claim": "Returns true exactly for the empty string and the one-byte string containing LF.",
+    "limits": "The model represents arbitrary Go string bytes, including invalid UTF-8. Lean proves the characterization for all finite byte strings. The comparison exhausts lengths zero through two and samples lengths three through 128.",
+    "configurations": "Pinned Go go/doc/comment.isBlank via in-package test overlay and compiled Lean on darwin/arm64. 65,793 exhaustive cases and 20,000 sampled cases per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.isBlank_spec"
+    ],
+    "check": "difftest/go/doc/comment/is-blank/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/is-blank/testdata/is_blank_test.go"
+    ],
+    "control": "coverage/packages/go/doc/comment/controls/IsBlank/main.go",
+    "review": "coverage/packages/go/doc/comment/isBlank.md"
+  },
+  "commonPrefix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/LexicalBytes.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.commonPrefix",
+    "claim": "Returns the bytes of the longest shared prefix, stopping at the first differing byte or the shorter input length.",
+    "limits": "The theorem covers all finite byte sequences. The check compares a sampled raw-byte domain, including NUL, invalid UTF-8, and a mismatch inside a multibyte character. Backing storage and string header identity are outside scope.",
+    "configurations": "Exact pinned Go via a same-package overlay on darwin/arm64. Nine fixed pairs plus 60,000 randomized pairs from PCG seed pairs (17,0), (103,0), and (2027,0), with shared prefixes and independent suffixes of length 0 through 40.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.commonPrefix_spec"
+    ],
+    "check": "difftest/go/doc/comment/lexical-bytes/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/lexical-bytes/testdata/lexical_bytes_test.go"
+    ],
+    "control": "coverage/packages/go/doc/comment/controls/LexicalBytes/main.go",
+    "review": "coverage/packages/go/doc/comment/commonPrefix.md"
+  },
+  "isIdentASCII": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/LexicalBytes.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.isIdentASCII",
+    "claim": "Returns true exactly for ASCII letters, ASCII digits, and underscore.",
+    "limits": "The kernel verifies that the two 64-bit bitmap tests give the stated ranges for every possible 8-bit input. This byte predicate does not classify identifier tokens or identifier-leading positions.",
+    "configurations": "Exact pinned Go via a same-package overlay on darwin/arm64. All 256 byte values, exhaustively.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.isIdentASCII_spec"
+    ],
+    "check": "difftest/go/doc/comment/lexical-bytes/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/lexical-bytes/testdata/lexical_bytes_test.go"
+    ],
+    "control": "coverage/packages/go/doc/comment/controls/LexicalBytes/main.go",
+    "review": "coverage/packages/go/doc/comment/isIdentASCII.md"
+  },
+  "Heading.DefaultID": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/HeadingDefaultID.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.headingDefaultID",
+    "claim": "Concatenates plain and italic text and the nested text of links, trims leading and trailing Unicode whitespace, and returns the empty string if no text remains. Otherwise it returns the hdr- prefix and one byte per decoded rune, preserving ASCII letters, digits and underscore and replacing every other rune with underscore.",
+    "limits": "Models finite, acyclic headings with nonnil receiver and nonnil link pointers. A nil Text interface is ignored. Link targets and formatting metadata are outside the claim. Reuses the pinned TrimSpace, UTF-8 decoding and identifier bitmap models. The theorem characterizes the entire returned byte sequence in terms of the concatenation, trimming and decoding, replacing the bitmap test by arithmetic ranges. Invalid UTF-8 and multibyte runes split across text nodes are included.",
+    "configurations": "Native Go 1.27.0 on darwin/arm64 directly invokes (*comment.Heading).DefaultID. 317 fixed cases include all 256 singleton byte strings, all Unicode White_Space runes alone and at edges and interior, nested links, and UTF-8 across node boundaries. 60,000 randomized finite headings from PCG seed pairs (17,0), (103,0), and (2027,0) combine arbitrary bytes, Unicode and ASCII at depth up to three.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.headingDefaultID_spec"
+    ],
+    "check": "difftest/go/doc/comment/heading-default-id/check.go",
+    "control": "coverage/packages/go/doc/comment/controls/HeadingDefaultID/main.go",
+    "review": "coverage/packages/go/doc/comment/Heading.DefaultID.md"
+  },
+  "Printer.headingID": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/HeadingID.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.headingID",
+    "claim": "A nil printer panics. Without a callback, the method returns the heading's default ID or panics on a nil heading. With a callback, the method calls it once with the original heading pointer, including nil, and returns its exact result or propagates its panic.",
+    "limits": "Models callback dispatch, exact returned bytes, and panic occurrence. The callback's own computation and side effects are projected to its result and invocation. The fixture checks pointer identity, mutation of the printer callback field during the call, and propagation of a concrete panic payload. Default rendering reuses Heading.DefaultID's finite, acyclic text model. The comparison uses one Plain text node per nonnil heading.",
+    "configurations": "Native Go 1.27.0 on darwin/arm64 directly invokes (*comment.Printer).headingID in an in-package fixture. 64 fixed dispatch combinations and 60,000 randomized headings and callback results from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.headingID_nilPrinter",
+      "GoLean.Go.Doc.Comment.headingID_default",
+      "GoLean.Go.Doc.Comment.headingID_callback"
+    ],
+    "check": "difftest/go/doc/comment/heading-id/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/heading-id/testdata/heading_id_test.go"
+    ],
+    "control": "coverage/packages/go/doc/comment/controls/HeadingID/main.go",
+    "review": "coverage/packages/go/doc/comment/Printer.headingID.md"
+  },
+  "indented": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/LineLayout.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.indented",
+    "claim": "Returns true exactly when the first byte is ASCII space or horizontal tab. Empty input returns false.",
+    "limits": "Models raw bytes, including malformed UTF-8. Later bytes do not affect the result.",
+    "configurations": "Exact pinned Go via a same-package overlay on darwin/arm64. 60,272 profiles per declaration: 272 fixed cases including all singleton byte values and empty and nil cases, and 20,000 per PCG seed pair (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.indented_spec"
+    ],
+    "check": "difftest/go/doc/comment/line-layout/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/line-layout/testdata/line_layout_test.go"
+    ],
+    "control": "coverage/packages/go/doc/comment/controls/LineLayout/main.go",
+    "review": "coverage/packages/go/doc/comment/indented.md"
+  },
+  "leadingSpace": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/LineLayout.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.leadingSpace",
+    "claim": "Returns the longest prefix consisting only of ASCII spaces and horizontal tabs, including the empty prefix.",
+    "limits": "Models byte contents, including malformed UTF-8. Backing storage and string header identity are outside scope.",
+    "configurations": "Exact pinned Go via a same-package overlay on darwin/arm64. 60,272 profiles per declaration: 272 fixed cases including all singleton byte values and empty and nil cases, and 20,000 per PCG seed pair (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.leadingSpace_spec"
+    ],
+    "check": "difftest/go/doc/comment/line-layout/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/line-layout/testdata/line_layout_test.go"
+    ],
+    "control": "coverage/packages/go/doc/comment/controls/LineLayout/main.go",
+    "review": "coverage/packages/go/doc/comment/leadingSpace.md"
+  },
+  "writeNL": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/LineLayout.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.writeNL",
+    "claim": "Trims all trailing ASCII spaces and horizontal tabs from the visible buffer and appends exactly one LF byte. A nil buffer panics.",
+    "limits": "Models visible buffer contents and panic occurrence. The fixture uses a nonzero read offset for every live buffer. Capacity, allocator behavior, consumed bytes and panic payload are outside scope.",
+    "configurations": "Exact pinned Go via a same-package overlay on darwin/arm64. 60,272 profiles per declaration: 272 fixed cases including all singleton byte values and empty and nil cases, and 20,000 per PCG seed pair (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.writeNL_spec"
+    ],
+    "check": "difftest/go/doc/comment/line-layout/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/line-layout/testdata/line_layout_test.go"
+    ],
+    "control": "coverage/packages/go/doc/comment/controls/LineLayout/main.go",
+    "review": "coverage/packages/go/doc/comment/writeNL.md"
+  },
+  "wrapPenalty": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/LineLayout.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.wrapPenalty",
+    "claim": "Returns zero for a final period, comma, colon or semicolon, and 64 for any other final byte. Empty input panics.",
+    "limits": "Models raw bytes and panic occurrence. Wrapping decisions and panic payload are outside scope.",
+    "configurations": "Exact pinned Go via a same-package overlay on darwin/arm64. 60,272 profiles per declaration: 272 fixed cases including all singleton byte values and empty and nil cases, and 20,000 per PCG seed pair (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.wrapPenalty_spec"
+    ],
+    "check": "difftest/go/doc/comment/line-layout/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/line-layout/testdata/line_layout_test.go"
+    ],
+    "control": "coverage/packages/go/doc/comment/controls/LineLayout/main.go",
+    "review": "coverage/packages/go/doc/comment/wrapPenalty.md"
+  },
+  "isHost": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/URLBytes.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.isHost",
+    "claim": "Accepts exactly ASCII letters, ASCII digits and bytes in _@-.[]:.",
+    "limits": "Models only the byte predicate. The bitmap has two uint64 lanes and uses the wrapped byte shift count. The exact membership theorem covers every byte.",
+    "configurations": "Native pinned Go private calls via same-package overlay and compiled Lean compared to character ranges and literal membership over all 256 byte values.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.isHost_spec"
+    ],
+    "check": "difftest/go/doc/comment/url-bytes/check.go",
+    "control": "difftest/go/doc/comment/url-bytes/review/main.go",
+    "review_sources": [
+      "difftest/go/doc/comment/url-bytes/testdata/url_bytes_test.go",
+      "difftest/go/doc/comment/url-bytes/testdata/url_bytes_review_test.go"
+    ],
+    "review": "coverage/packages/go/doc/comment/isHost.md"
+  },
+  "isPunct": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/URLBytes.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.isPunct",
+    "claim": "Accepts exactly the six punctuation bytes .,:;?! used inside a documentation URL path.",
+    "limits": "Models only the byte predicate. The bitmap has two uint64 lanes and uses the wrapped byte shift count. The exact membership theorem covers every byte.",
+    "configurations": "Native pinned Go private calls via same-package overlay and compiled Lean compared to character ranges and literal membership over all 256 byte values.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.isPunct_spec"
+    ],
+    "check": "difftest/go/doc/comment/url-bytes/check.go",
+    "control": "difftest/go/doc/comment/url-bytes/review/main.go",
+    "review_sources": [
+      "difftest/go/doc/comment/url-bytes/testdata/url_bytes_test.go",
+      "difftest/go/doc/comment/url-bytes/testdata/url_bytes_review_test.go"
+    ],
+    "review": "coverage/packages/go/doc/comment/isPunct.md"
+  },
+  "isPath": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/URLBytes.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.isPath",
+    "claim": "Accepts exactly ASCII letters, ASCII digits and bytes in $'()*+&#=@~_/-[]{}%.",
+    "limits": "Models only the byte predicate. The bitmap has two uint64 lanes and uses the wrapped byte shift count. The exact membership theorem covers every byte.",
+    "configurations": "Native pinned Go private calls via same-package overlay and compiled Lean compared to character ranges and literal membership over all 256 byte values.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.isPath_spec"
+    ],
+    "check": "difftest/go/doc/comment/url-bytes/check.go",
+    "control": "difftest/go/doc/comment/url-bytes/review/main.go",
+    "review_sources": [
+      "difftest/go/doc/comment/url-bytes/testdata/url_bytes_test.go",
+      "difftest/go/doc/comment/url-bytes/testdata/url_bytes_review_test.go"
+    ],
+    "review": "coverage/packages/go/doc/comment/isPath.md"
+  },
+  "DocLink.DefaultURL": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/DefaultURL.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.defaultURL",
+    "claim": "Constructs the exact documentation link bytes. Local targets ignore the base and always append a fragment. Imported targets use the base slash convention, omit the fragment when the name is empty, and qualify a member with the receiver when present. A nil receiver panics.",
+    "limits": "Projects the base and three target strings to raw bytes and ignores display text, which the implementation does not read. Models concatenation without normalization, escaping, or URL validation. Panic payload, allocation and resource exhaustion are outside scope.",
+    "configurations": "Direct Go 1.27.0 on darwin/arm64. 51,253 profiles: one nil receiver, 252 exhaustive combinations over fixed boundary fields, and 17,000 arbitrary byte-string fixtures per PCG seed pair (17,0), (103,0), and (2027,0). Fixed and seeded fields include empty strings, trailing slashes, punctuation, and non-UTF-8 bytes.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.defaultURL_nil",
+      "GoLean.Go.Doc.Comment.defaultURL_layout"
+    ],
+    "check": "difftest/go/doc/comment/default-url/check.go",
+    "control": "coverage/packages/go/doc/comment/controls/DefaultURL/main.go",
+    "review": "coverage/packages/go/doc/comment/DocLink.DefaultURL.md"
+  },
+  "Plain.text": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/Markers.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.plainText",
+    "claim": "A direct call returns normally and leaves its value unchanged. Both the value and pointer types implement Text, but not Block.",
+    "limits": "Projects only normal return and receiver category in Lean. The Go comparison separately checks sealed-interface method sets and structural preservation for representative receivers. It does not invoke nil pointers to value-receiver wrappers or model Go static type checking in Lean.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. Direct same-package overlay calls cover the two projected value categories, empty and nonempty. The shared comparison includes twenty-two marker receiver profiles.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.plainText_unchanged"
+    ],
+    "check": "difftest/go/doc/comment/markers/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/markers/testdata/markers_test.go",
+      "difftest/go/doc/comment/marker-review/testdata/markers_test.go"
+    ],
+    "control": "difftest/go/doc/comment/marker-review/main.go",
+    "review": "coverage/packages/go/doc/comment/Plain.text.md"
+  },
+  "Italic.text": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/Markers.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.italicText",
+    "claim": "A direct call returns normally and leaves its value unchanged. Both the value and pointer types implement Text, but not Block.",
+    "limits": "Projects only normal return and receiver category in Lean. The Go comparison separately checks sealed-interface method sets and structural preservation for representative receivers. It does not invoke nil pointers to value-receiver wrappers or model Go static type checking in Lean.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. Direct same-package overlay calls cover the two projected value categories, empty and nonempty. The shared comparison includes twenty-two marker receiver profiles.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.italicText_unchanged"
+    ],
+    "check": "difftest/go/doc/comment/markers/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/markers/testdata/markers_test.go",
+      "difftest/go/doc/comment/marker-review/testdata/markers_test.go"
+    ],
+    "control": "difftest/go/doc/comment/marker-review/main.go",
+    "review": "coverage/packages/go/doc/comment/Italic.text.md"
+  },
+  "Link.text": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/Markers.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.linkText",
+    "claim": "A direct call returns normally and leaves its receiver unchanged, including a nil receiver. The pointer type implements Text, but the value type and opposite interface do not match.",
+    "limits": "Projects only normal return and receiver category in Lean. The Go comparison separately checks sealed-interface method sets and structural preservation for representative receivers. It does not invoke nil pointers to value-receiver wrappers or model Go static type checking in Lean.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. Direct same-package overlay calls cover all three projected pointer categories, nil, zero-valued pointee, and populated pointee. The shared comparison includes twenty-two marker receiver profiles.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.linkText_unchanged"
+    ],
+    "check": "difftest/go/doc/comment/markers/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/markers/testdata/markers_test.go",
+      "difftest/go/doc/comment/marker-review/testdata/markers_test.go"
+    ],
+    "control": "difftest/go/doc/comment/marker-review/main.go",
+    "review": "coverage/packages/go/doc/comment/Link.text.md"
+  },
+  "DocLink.text": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/Markers.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.docLinkText",
+    "claim": "A direct call returns normally and leaves its receiver unchanged, including a nil receiver. The pointer type implements Text, but the value type and opposite interface do not match.",
+    "limits": "Projects only normal return and receiver category in Lean. The Go comparison separately checks sealed-interface method sets and structural preservation for representative receivers. It does not invoke nil pointers to value-receiver wrappers or model Go static type checking in Lean.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. Direct same-package overlay calls cover all three projected pointer categories, nil, zero-valued pointee, and populated pointee. The shared comparison includes twenty-two marker receiver profiles.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.docLinkText_unchanged"
+    ],
+    "check": "difftest/go/doc/comment/markers/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/markers/testdata/markers_test.go",
+      "difftest/go/doc/comment/marker-review/testdata/markers_test.go"
+    ],
+    "control": "difftest/go/doc/comment/marker-review/main.go",
+    "review": "coverage/packages/go/doc/comment/DocLink.text.md"
+  },
+  "Code.block": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/Markers.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.codeBlock",
+    "claim": "A direct call returns normally and leaves its receiver unchanged, including a nil receiver. The pointer type implements Block, but the value type and opposite interface do not match.",
+    "limits": "Projects only normal return and receiver category in Lean. The Go comparison separately checks sealed-interface method sets and structural preservation for representative receivers. It does not invoke nil pointers to value-receiver wrappers or model Go static type checking in Lean.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. Direct same-package overlay calls cover all three projected pointer categories, nil, zero-valued pointee, and populated pointee. The shared comparison includes twenty-two marker receiver profiles.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.codeBlock_unchanged"
+    ],
+    "check": "difftest/go/doc/comment/markers/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/markers/testdata/markers_test.go",
+      "difftest/go/doc/comment/marker-review/testdata/markers_test.go"
+    ],
+    "control": "difftest/go/doc/comment/marker-review/main.go",
+    "review": "coverage/packages/go/doc/comment/Code.block.md"
+  },
+  "Heading.block": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/Markers.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.headingBlock",
+    "claim": "A direct call returns normally and leaves its receiver unchanged, including a nil receiver. The pointer type implements Block, but the value type and opposite interface do not match.",
+    "limits": "Projects only normal return and receiver category in Lean. The Go comparison separately checks sealed-interface method sets and structural preservation for representative receivers. It does not invoke nil pointers to value-receiver wrappers or model Go static type checking in Lean.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. Direct same-package overlay calls cover all three projected pointer categories, nil, zero-valued pointee, and populated pointee. The shared comparison includes twenty-two marker receiver profiles.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.headingBlock_unchanged"
+    ],
+    "check": "difftest/go/doc/comment/markers/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/markers/testdata/markers_test.go",
+      "difftest/go/doc/comment/marker-review/testdata/markers_test.go"
+    ],
+    "control": "difftest/go/doc/comment/marker-review/main.go",
+    "review": "coverage/packages/go/doc/comment/Heading.block.md"
+  },
+  "List.block": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/Markers.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.listBlock",
+    "claim": "A direct call returns normally and leaves its receiver unchanged, including a nil receiver. The pointer type implements Block, but the value type and opposite interface do not match.",
+    "limits": "Projects only normal return and receiver category in Lean. The Go comparison separately checks sealed-interface method sets and structural preservation for representative receivers. It does not invoke nil pointers to value-receiver wrappers or model Go static type checking in Lean.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. Direct same-package overlay calls cover all three projected pointer categories, nil, zero-valued pointee, and populated pointee. The shared comparison includes twenty-two marker receiver profiles.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.listBlock_unchanged"
+    ],
+    "check": "difftest/go/doc/comment/markers/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/markers/testdata/markers_test.go",
+      "difftest/go/doc/comment/marker-review/testdata/markers_test.go"
+    ],
+    "control": "difftest/go/doc/comment/marker-review/main.go",
+    "review": "coverage/packages/go/doc/comment/List.block.md"
+  },
+  "Paragraph.block": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/Markers.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.paragraphBlock",
+    "claim": "A direct call returns normally and leaves its receiver unchanged, including a nil receiver. The pointer type implements Block, but the value type and opposite interface do not match.",
+    "limits": "Projects only normal return and receiver category in Lean. The Go comparison separately checks sealed-interface method sets and structural preservation for representative receivers. It does not invoke nil pointers to value-receiver wrappers or model Go static type checking in Lean.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. Direct same-package overlay calls cover all three projected pointer categories, nil, zero-valued pointee, and populated pointee. The shared comparison includes twenty-two marker receiver profiles.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.paragraphBlock_unchanged"
+    ],
+    "check": "difftest/go/doc/comment/markers/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/markers/testdata/markers_test.go",
+      "difftest/go/doc/comment/marker-review/testdata/markers_test.go"
+    ],
+    "control": "difftest/go/doc/comment/marker-review/main.go",
+    "review": "coverage/packages/go/doc/comment/Paragraph.block.md"
+  },
+  "DefaultLookupPackage": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/DefaultLookupPackage.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.defaultLookupPackage",
+    "claim": "Returns the unchanged input and success exactly for names in the pinned single-element standard-library package table. All other inputs return an empty path and failure, including names with a slash.",
+    "limits": "Models raw Go string bytes, including malformed UTF-8. Scope is the pinned generated stdPkgs list and direct default lookup. Parser callbacks, import resolution and path normalization are outside scope.",
+    "configurations": "Pinned native Go and compiled Lean compared against membership in the source-extracted pinned table. Tests all 41 entries, nearby spellings and path separators, every one-byte input, and 51,000 cases across PCG seeds (17,0), (103,0), and (2027,0), for 51,677 profiles.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.defaultLookupPackage_hit",
+      "GoLean.Go.Doc.Comment.defaultLookupPackage_miss",
+      "GoLean.Go.Doc.Comment.defaultLookupPackage_slash"
+    ],
+    "check": "difftest/go/doc/comment/default-lookup-package/check.go",
+    "control": "coverage/packages/go/doc/comment/controls/DefaultLookupPackage/main.go",
+    "review": "coverage/packages/go/doc/comment/DefaultLookupPackage.md"
+  },
+  "Printer.docLinkURL": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/DocLinkURL.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.docLinkURL",
+    "claim": "Uses a configured callback exactly once with the original link, propagating its result or panic without computing a default URL. With no callback it uses the default URL and base. A nil printer panics before any callback, and a nil link panics only on the default route or if the callback itself panics.",
+    "limits": "Models raw string bytes, nil pointers, callback invocation and normal result versus panic. Callback internals, concrete panic values and pointer identity are outside Lean's projection. Go profiles check the pointer itself, its display text, an invocation counter and propagation of a sentinel panic.",
+    "configurations": "Pinned same-package Go overlay and compiled Lean compared on 51,900 profiles spanning nil printer and link, default layout and callbacks returning an empty string, inspecting their argument, or panicking. PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.docLinkURL_nilPrinter",
+      "GoLean.Go.Doc.Comment.docLinkURL_callback",
+      "GoLean.Go.Doc.Comment.docLinkURL_default",
+      "GoLean.Go.Doc.Comment.docLinkURL_nilLink"
+    ],
+    "check": "difftest/go/doc/comment/doc-link-url/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/doc-link-url/testdata/doc_link_url_test.go",
+      "difftest/go/doc/comment/lookup-review/testdata/lookup_test.go"
+    ],
+    "control": "difftest/go/doc/comment/lookup-review/main.go",
+    "review": "coverage/packages/go/doc/comment/Printer.docLinkURL.md"
+  },
+  "isStdPkg": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/IsStdPkg.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.isStdPkg",
+    "claim": "Returns true exactly for raw byte names in the pinned single-element standard-library package table. Any string with a slash is rejected.",
+    "limits": "Uses the exact pinned stdPkgs list and raw Go string byte ordering. Package discovery, parser callbacks and import resolution are outside scope.",
+    "configurations": "Pinned same-package Go overlay and compiled Lean compared against the table extracted from the Go AST. Covers all 41 entries, nearby spellings and separators, all one-byte strings, and 51,000 PCG profiles from seeds (17,0), (103,0), and (2027,0), for 51,677 profiles.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.isStdPkg_spec",
+      "GoLean.Go.Doc.Comment.isStdPkg_slash"
+    ],
+    "check": "difftest/go/doc/comment/is-std-pkg/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/is-std-pkg/testdata/is_std_pkg_test.go",
+      "difftest/go/doc/comment/lookup-review/testdata/lookup_test.go"
+    ],
+    "control": "difftest/go/doc/comment/lookup-review/main.go",
+    "review": "coverage/packages/go/doc/comment/isStdPkg.md"
+  },
+  "unindent": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/Unindent.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.unindent",
+    "claim": "Trims exact empty and LF-only boundary lines before computing common horizontal indentation from nonblank contributors. It removes that byte prefix, normalizes whitespace-only lines to empty, trims empty ends again, and returns a fresh slice with exact nilness, length and capacity.",
+    "limits": "Models raw string bytes, the returned slice contents and capacity, and nilness. The equivalence reuses the byte-level TrimPrefix and TrimSpace models. The same-package Go check verifies freshness by writing all accessible output slots and checks that input backing slots do not change. String backing allocation is outside scope.",
+    "configurations": "Pinned Go overlay and compiled Lean compared against an index-based expectation on 54,392 profiles, including exhaustive triples from 15 line fixtures, nil and empty input, malformed bytes, Unicode whitespace and PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.unindent_spec",
+      "GoLean.Go.Doc.Comment.unindent_spaceOnly",
+      "GoLean.Go.Doc.Comment.unindent_newlineOnly"
+    ],
+    "check": "difftest/go/doc/comment/unindent/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/unindent/testdata/fixture_test.go",
+      "difftest/go/doc/comment/indent-review/testdata/indent_test.go"
+    ],
+    "control": "difftest/go/doc/comment/indent-review/main.go",
+    "review": "coverage/packages/go/doc/comment/unindent.md"
+  },
+  "commentPrinter.indent": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/PrinterIndent.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.printerIndent",
+    "claim": "Appends the input bytes and inserts indentation after every LF, including a final LF. It leaves an empty input untouched even with a nil buffer, and panics for a nil buffer with nonempty input. The receiver is unused.",
+    "limits": "Coalesces the source Cut and buffer writes into a byte traversal. Models the unread bytes and the ability to call UnreadByte after the operation. Buffer capacity, allocation and backing storage identity are outside scope.",
+    "configurations": "Pinned Go overlay and compiled Lean compared with the literal replacement contract on 51,768 profiles with nil receiver, nil buffer, prior reads, terminal and adjacent LF, and PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.printerIndent_spec",
+      "GoLean.Go.Doc.Comment.printerIndent_nilBuffer"
+    ],
+    "check": "difftest/go/doc/comment/printer-indent/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/printer-indent/testdata/fixture_test.go",
+      "difftest/go/doc/comment/indent-review/testdata/indent_test.go"
+    ],
+    "control": "difftest/go/doc/comment/indent-review/main.go",
+    "review": "coverage/packages/go/doc/comment/commentPrinter.indent.md"
+  },
+  "ident": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/Identifier.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.ident",
+    "claim": "Returns the longest identifier prefix and reports success exactly when that prefix is nonempty. The first accepted unit is an underscore or Unicode letter. Later units also accept ASCII digits. Scanning stops at the first other unit.",
+    "limits": "Models arbitrary raw string bytes, including malformed UTF-8. Reuses the pinned UTF-8 decoder and Unicode letter classification. Lean proves an equivalent ASCII range scan, a cursor bound, a longest valid prefix, sufficiency of the byte-count fuel, and agreement of success with a nonempty prefix. String storage identity is outside scope.",
+    "configurations": "Same-package pinned Go overlay and compiled Lean compared against an independent Go rune-iteration reference. All 65,793 byte strings up to length two, 1,058 targeted category and position combinations, and 51,000 PCG profiles from seed pairs (17,0), (103,0), and (2027,0), for 117,851 profiles per declaration.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.ident_spec",
+      "GoLean.Go.Doc.Comment.ident_success",
+      "GoLean.Go.Doc.Comment.ident_longest",
+      "GoLean.Go.Doc.Comment.ident_fuel"
+    ],
+    "check": "difftest/go/doc/comment/identifier/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/identifier/testdata/identifier_test.go",
+      "difftest/go/doc/comment/lexical-review/testdata/lexical_test.go"
+    ],
+    "control": "difftest/go/doc/comment/lexical-review/main.go",
+    "review": "coverage/packages/go/doc/comment/ident.md"
+  },
+  "isName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/Identifier.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.isName",
+    "claim": "Accepts exactly a nonempty input consumed in full by identifier scanning whose first decoded rune is Unicode uppercase.",
+    "limits": "Models arbitrary raw string bytes, including malformed UTF-8. The theorem characterizes full consumption using the equivalent ASCII range scan and reuses the pinned UTF-8 decoder and Unicode category models.",
+    "configurations": "Same-package pinned Go overlay and compiled Lean compared against an independent Go rune-iteration reference. All 65,793 byte strings up to length two, 1,058 targeted category and position combinations, and 51,000 PCG profiles from seed pairs (17,0), (103,0), and (2027,0), for 117,851 profiles per declaration.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.isName_spec"
+    ],
+    "check": "difftest/go/doc/comment/identifier/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/identifier/testdata/identifier_test.go",
+      "difftest/go/doc/comment/lexical-review/testdata/lexical_test.go"
+    ],
+    "control": "difftest/go/doc/comment/lexical-review/main.go",
+    "review": "coverage/packages/go/doc/comment/isName.md"
+  },
+  "blankBefore": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/BlockHelpers.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.blankBefore",
+    "claim": "Returns true for every non-list Block value, including nil or typed nil non-list values. The list dynamic type delegates to List.BlankBefore, preserving its result or panic.",
+    "limits": "Projects the Block dynamic type to list/non-list, and list contents to item presence and block count. The delegated List.BlankBefore model is reused. Rendering, concrete addresses, panic payload, and concurrency are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,348 cases: seven non-list values, one typed nil list, 340 combinations of force flags and sequences of up to three nil/zero/single/multiple-block items, and 17,000 arbitrary list profiles per seed. PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.blankBefore_other",
+      "GoLean.Go.Doc.Comment.blankBefore_nilList",
+      "GoLean.Go.Doc.Comment.blankBefore_list"
+    ],
+    "check": "difftest/go/doc/comment/block-helpers/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/block-helpers/testdata/block_helpers_test.go",
+      "difftest/go/doc/comment/lexical-review/testdata/lexical_test.go"
+    ],
+    "control": "difftest/go/doc/comment/lexical-review/main.go",
+    "review": "coverage/packages/go/doc/comment/blankBefore.md"
+  },
+  "inc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/BlockHelpers.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.inc",
+    "claim": "Increments the rightmost byte below ASCII 9, replacing all bytes to its right with ASCII zero. If all bytes carry, prepends ASCII one and replaces every input byte with ASCII zero. Preserves all bytes to the left of the incremented byte.",
+    "limits": "Models raw bytes, with no restriction to ASCII digits or valid UTF-8. Kernel proofs cover both stopping and all-carry cases for arbitrary lengths. Allocation, storage identity and resource exhaustion are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,267 cases: all 256 one-byte strings, 11 literal boundaries, and 17,000 digit-weighted arbitrary byte strings per seed. PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.inc_withStop",
+      "GoLean.Go.Doc.Comment.inc_allCarry"
+    ],
+    "check": "difftest/go/doc/comment/block-helpers/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/block-helpers/testdata/block_helpers_test.go",
+      "difftest/go/doc/comment/lexical-review/testdata/lexical_test.go"
+    ],
+    "control": "difftest/go/doc/comment/lexical-review/main.go",
+    "review": "coverage/packages/go/doc/comment/inc.md"
+  },
+  "listMarker": {
+    "check": "difftest/go/doc/comment/list-marker/check.go",
+    "claim": "Trim Unicode whitespace around the line. Recognize an ASCII star, plus or hyphen, a Unicode bullet, or a run of ASCII digits followed by a period or closing parenthesis. Require a space or tab and non-whitespace content after the marker. Return the exact digit bytes and raw remainder on success, or empty fields and false on failure.",
+    "configurations": "Pinned Go runs a native same-package overlay on 1305 boundaries and 50000 profiles across seeds 17, 2718 and 65537, with Unicode and invalid UTF-8, numeric runs, punctuation and indentation boundaries.",
+    "go_version": "1.27.0",
+    "limits": "The model uses pinned raw-byte TrimSpace and UTF-8 decoding and abstracts allocation and string storage identity. The theorem characterizes both recognition branches and exact returned bytes relative to the delegated helpers. Native differential tests their composition.",
+    "model": "lean/GoLean/Go/Doc/Comment/ListMarker.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.listMarker",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.listMarker_spec"
+    ],
+    "control": "difftest/go/doc/comment/lexical-review/main.go",
+    "review_sources": [
+      "difftest/go/doc/comment/lexical-review/testdata/lexical_test.go"
+    ],
+    "review": "coverage/packages/go/doc/comment/listMarker.md"
+  },
+  "isList": {
+    "check": "difftest/go/doc/comment/list-marker/check.go",
+    "claim": "Return true exactly when listMarker succeeds. Do not require the original line to start with indentation.",
+    "configurations": "Pinned Go runs a native same-package overlay on 1305 boundaries and 50000 profiles across seeds 17, 2718 and 65537, with Unicode and invalid UTF-8, numeric runs, punctuation and indentation boundaries.",
+    "go_version": "1.27.0",
+    "limits": "The theorem proves the boolean projection of listMarker over raw bytes. Absolute input indentation requirements of caller methods are outside scope. Native differential tests the delegated recognition.",
+    "model": "lean/GoLean/Go/Doc/Comment/ListMarker.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.isList",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.isList_spec"
+    ],
+    "control": "difftest/go/doc/comment/lexical-review/main.go",
+    "review_sources": [
+      "difftest/go/doc/comment/lexical-review/testdata/lexical_test.go"
+    ],
+    "review": "coverage/packages/go/doc/comment/isList.md"
+  },
+  "parseDoc.heading": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/BlockConstruction.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.parseHeading",
+    "claim": "On nonempty input, discards exactly the first byte, trims Unicode whitespace from the remainder, and returns a fresh Heading containing one Plain node, including an empty Plain node when nothing remains. Empty input panics. The receiver is unused.",
+    "limits": "Lean models raw bytes, panic occurrence and the concrete Plain text projection, reusing byte-level TrimSpace. Go additionally checks runtime type, fresh heading identity, nil and populated receivers, absence of lookups, and unchanged receiver fixtures. Parser classification and concrete panic values are outside scope.",
+    "configurations": "Same-package pinned Go overlay and compiled Lean compared on 59,194 profiles, including all first byte values, Unicode whitespace and malformed UTF-8 suffixes, both receiver modes, and 51,000 PCG profiles from seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.parseHeading_empty",
+      "GoLean.Go.Doc.Comment.parseHeading_spec"
+    ],
+    "check": "difftest/go/doc/comment/block-construction/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/block-construction/testdata/fixture_test.go",
+      "difftest/go/doc/comment/block-construction-review/testdata/block_test.go"
+    ],
+    "control": "difftest/go/doc/comment/block-construction-review/main.go",
+    "review": "coverage/packages/go/doc/comment/parseDoc.heading.md"
+  },
+  "parseDoc.code": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/BlockConstruction.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.parseCode",
+    "claim": "Returns a fresh Code with each retained unindented line followed by one LF. If no lines survive unindentation, the code text is empty. The receiver is unused and the caller's line slice stays unchanged.",
+    "limits": "Lean reuses the pinned unindent model and proves the join with a final empty element is equivalent to appending LF to every retained line. Stack and backing allocation are outside the Lean projection. The Go comparison checks fresh Code identity, unchanged input backing slots, nil and populated receivers, absence of lookups, and unchanged receiver fixtures.",
+    "configurations": "Same-package pinned Go overlay and compiled Lean compared on 57,784 profiles, including exhaustive triples from 15 line fixtures with both receiver modes, nil and empty inputs, malformed UTF-8 and Unicode whitespace, and 51,000 PCG profiles from seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.parseCode_spec"
+    ],
+    "check": "difftest/go/doc/comment/block-construction/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/block-construction/testdata/fixture_test.go",
+      "difftest/go/doc/comment/block-construction-review/testdata/block_test.go"
+    ],
+    "control": "difftest/go/doc/comment/block-construction-review/main.go",
+    "review": "coverage/packages/go/doc/comment/parseDoc.code.md"
+  },
+  "splitDocName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/DocNames.lean",
+    "configurations": "Same-package Go overlay and compiled Lean. 16 fixed boundaries and 51,000 sampled profiles from PCG seeds (17,0), (103,0), and (2027,0), 51,016 per declaration.",
+    "check": "difftest/go/doc/comment/doc-names/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/doc-names/testdata/doc_names_test.go",
+      "difftest/go/doc/comment/block-construction-review/testdata/block_test.go"
+    ],
+    "model_symbol": "GoLean.Go.Doc.Comment.splitDocName",
+    "claim": "Uses the last raw dot to select a suffix. An accepted exported name returns the prefix and suffix with true, including valid bare names. Otherwise it returns the original spelling, an empty suffix and false.",
+    "limits": "The split theorems characterize the accepted and rejected outputs relative to the byte-level isName delegate and prove the bare-name branch. The comparison uses a separate Go Unicode name oracle on sampled documentation names, including invalid UTF-8 boundaries.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.splitDocName_valid",
+      "GoLean.Go.Doc.Comment.splitDocName_invalid",
+      "GoLean.Go.Doc.Comment.splitDocName_bare"
+    ],
+    "control": "difftest/go/doc/comment/block-construction-review/main.go",
+    "review": "coverage/packages/go/doc/comment/splitDocName.md"
+  },
+  "parseDoc.lookupPkg": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/DocNames.lean",
+    "configurations": "Same-package Go overlay and compiled Lean. 16 fixed boundaries and 51,000 sampled profiles from PCG seeds (17,0), (103,0), and (2027,0), 51,016 per declaration.",
+    "check": "difftest/go/doc/comment/doc-names/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/doc-names/testdata/doc_names_test.go",
+      "difftest/go/doc/comment/block-construction-review/testdata/block_test.go"
+    ],
+    "model_symbol": "GoLean.Go.Doc.Comment.lookupPkg",
+    "claim": "Checks slash-containing input as an import path before touching the receiver. Other inputs use a present callback first, preserving its hits and panics, and use the standard package table on miss or absence.",
+    "limits": "The model projects the validator to a predicate and callback effects to results, panic, and invocation. The comparison supplies an independent Go ASCII path validator and checks original callback argument, count and panic propagation. Lean does not model callback identity, side effects outside invocation, or panic payload.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.lookupPkg_slash",
+      "GoLean.Go.Doc.Comment.lookupPkg_nil",
+      "GoLean.Go.Doc.Comment.lookupPkg_callback",
+      "GoLean.Go.Doc.Comment.lookupPkg_default"
+    ],
+    "control": "difftest/go/doc/comment/block-construction-review/main.go",
+    "review": "coverage/packages/go/doc/comment/parseDoc.lookupPkg.md"
+  },
+  "isOldHeading": {
+    "check": "difftest/go/doc/comment/old-heading/check.go",
+    "claim": "Check the surrounding blank lines and the absence of space or tab indentation on the subsequent body line before recognizing an old heading. Trim the supplied line, require an uppercase Unicode letter first and a letter or decimal digit last, reject forbidden runes, and require possessive apostrophe suffixes and periods followed by bytes other than ASCII space. An out-of-range previous line access panics.",
+    "configurations": "Pinned Go runs a native same-package overlay on context, whitespace, forbidden character and punctuation boundaries and 50000 sampled profiles across seeds 17, 2718 and 65537.",
+    "go_version": "1.27.0",
+    "limits": "The model uses pinned raw-byte TrimSpace, UTF-8 decoding, Unicode classification and ContainsAny helper models. The theorem characterizes punctuation conditions and helper composition. Native differential tests their composition. Offsets are modeled at native int width. Allocation and panic text are outside scope.",
+    "model": "lean/GoLean/Go/Doc/Comment/OldHeading.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.isOldHeading",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.isOldHeading_spec",
+      "GoLean.Go.Doc.Comment.isOldHeading_context"
+    ],
+    "control": "difftest/go/doc/comment/block-construction-review/main.go",
+    "review_sources": [
+      "difftest/go/doc/comment/block-construction-review/testdata/block_test.go"
+    ],
+    "review": "coverage/packages/go/doc/comment/isOldHeading.md"
+  },
+  "parseDoc.oldHeading": {
+    "check": "difftest/go/doc/comment/old-heading/check.go",
+    "claim": "Return a Heading containing exactly one Plain text node with the raw bytes after Unicode whitespace trimming. The result is independent of the receiver and includes calls on nil receivers.",
+    "configurations": "Pinned Go runs a native same-package overlay on context, whitespace, forbidden character and punctuation boundaries and 50000 sampled profiles across seeds 17, 2718 and 65537.",
+    "go_version": "1.27.0",
+    "limits": "The theorem models the Heading variant, node count and trimmed byte content using the pinned TrimSpace model. Native comparisons check the shape, exact bytes and receiver independence. Allocation identity and parser operations outside this declaration are outside scope.",
+    "model": "lean/GoLean/Go/Doc/Comment/OldHeading.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.oldHeading",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.oldHeading_spec"
+    ],
+    "control": "difftest/go/doc/comment/block-construction-review/main.go",
+    "review_sources": [
+      "difftest/go/doc/comment/block-construction-review/testdata/block_test.go"
+    ],
+    "review": "coverage/packages/go/doc/comment/parseDoc.oldHeading.md"
+  },
+  "importPathOK": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/ImportPath.lean",
+    "check": "difftest/go/doc/comment/import-path/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/import-path/testdata/import_path_test.go",
+      "difftest/go/doc/comment/import-and-text-review/testdata/review_test.go"
+    ],
+    "model_symbol": "GoLean.Go.Doc.Comment.importPathOK",
+    "claim": "Accepts exactly ASCII letters, digits and the bytes hyphen, period, tilde, underscore and plus.",
+    "limits": "The model splits the 128-bit bitmap into Go's two 64-bit masks, including byte subtraction for the second count. The kernel checks the whitelist over all 256 byte values.",
+    "configurations": "Same-package pinned Go overlay and compiled Lean. All 256 byte values plus repeat observations in the shared path profiles. The shared profiles include all 256 singleton strings, 24 fixed boundaries and 51,000 sampled profiles from PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.importPathOK_spec"
+    ],
+    "control": "difftest/go/doc/comment/import-and-text-review/main.go",
+    "review": "coverage/packages/go/doc/comment/importPathOK.md"
+  },
+  "validImportPathElem": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/ImportPath.lean",
+    "check": "difftest/go/doc/comment/import-path/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/import-path/testdata/import_path_test.go",
+      "difftest/go/doc/comment/import-and-text-review/testdata/review_test.go"
+    ],
+    "model_symbol": "GoLean.Go.Doc.Comment.validImportPathElem",
+    "claim": "Accepts a nonempty element with no leading or trailing period and only the allowed ASCII import-path bytes.",
+    "limits": "The kernel proves the exact element rule using the byte whitelist. The differential samples elements without restricting them to valid UTF-8.",
+    "configurations": "Same-package pinned Go overlay and compiled Lean. 51,280 element profiles. The shared profiles include all 256 singleton strings, 24 fixed boundaries and 51,000 sampled profiles from PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.validImportPathElem_spec"
+    ],
+    "control": "difftest/go/doc/comment/import-and-text-review/main.go",
+    "review": "coverage/packages/go/doc/comment/validImportPathElem.md"
+  },
+  "validImportPath": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/ImportPath.lean",
+    "check": "difftest/go/doc/comment/import-path/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/import-path/testdata/import_path_test.go",
+      "difftest/go/doc/comment/import-and-text-review/testdata/review_test.go"
+    ],
+    "model_symbol": "GoLean.Go.Doc.Comment.validImportPath",
+    "claim": "Accepts import paths after the UTF-8 and path guards and validation of every slash-separated element. An initial hyphen is rejected while a later element may begin with a hyphen.",
+    "limits": "The theorem characterizes validation relative to the existing utf8.ValidString model and the component rule. A slash in valid UTF-8 is one ASCII byte, so the model splits bytes at the same boundaries as the Go rune loop. The comparison exercises the native word width.",
+    "configurations": "Same-package pinned Go overlay and compiled Lean. 51,280 path profiles. The shared profiles include all 256 singleton strings, 24 fixed boundaries and 51,000 sampled profiles from PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.validImportPath_spec"
+    ],
+    "control": "difftest/go/doc/comment/import-and-text-review/main.go",
+    "review": "coverage/packages/go/doc/comment/validImportPath.md"
+  },
+  "textPrinter.oneLongLine": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/InlineRender.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.oneLongLine",
+    "claim": "Appends the raw bytes of Plain and Italic nodes and nested link labels in source order without whitespace normalization. A nil builder panics on any write, even empty, and is untouched if there is no write. The receiver is unused.",
+    "limits": "Models an ordinary valid strings.Builder by its existing bytes and nilness. The flattening theorem reuses HeadingText. Finite acyclic text, nonnil link pointers and nil Text interfaces are modeled. Copied nonzero builders, allocation and typed nil link pointers are outside scope.",
+    "configurations": "Native pinned Go via same-package overlay and compiled Lean compared against an independent rendering oracle on 56,300 profiles per declaration. Includes all 256 leaf byte values, nested links, ordinary and callback URLs, empty writes, nils and prior reads, and 51,000 PCG profiles from seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.oneLongLine_spec",
+      "GoLean.Go.Doc.Comment.oneLongLine_nilBuilder"
+    ],
+    "check": "difftest/go/doc/comment/inline-render/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/inline-render/testdata/fixture_test.go",
+      "difftest/go/doc/comment/import-and-text-review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/comment/import-and-text-review/main.go",
+    "review": "coverage/packages/go/doc/comment/textPrinter.oneLongLine.md"
+  },
+  "mdPrinter.rawText": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/InlineRender.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.rawText",
+    "claim": "Appends the Markdown bytes of finite text nodes, escaping text markup and replacing LF with spaces. Ordinary links preserve their raw URL, and document links omit brackets for an empty resolved URL or escape its parentheses. The result preserves bytes and UnreadByte validity up to the first panic.",
+    "limits": "Models finite acyclic text with nonnil link pointers and ignored nil Text interfaces. The buffer projection covers unread bytes, nilness, and whether UnreadByte succeeds. Document URLs delegate to the pinned docLinkURL model. A callback is projected to a pure supplied result or panic, with output writes committed only up to the first panic. Callback effects and exact invocation trace, buffer allocation and typed nil link pointers are outside scope.",
+    "configurations": "Native pinned Go via same-package overlay and compiled Lean compared against an independent rendering oracle on 56,300 profiles per declaration. Includes all 256 leaf byte values, nested links, ordinary and callback URLs, empty writes, nils and prior reads, and 51,000 PCG profiles from seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.rawText_buffer_spec",
+      "GoLean.Go.Doc.Comment.rawText_nilBuffer",
+      "GoLean.Go.Doc.Comment.rawText_plain",
+      "GoLean.Go.Doc.Comment.rawText_docLink_unresolved",
+      "GoLean.Go.Doc.Comment.rawText_italic",
+      "GoLean.Go.Doc.Comment.rawText_docLink_emptyURL",
+      "GoLean.Go.Doc.Comment.rawText_link",
+      "GoLean.Go.Doc.Comment.rawText_link_bodyPanic",
+      "GoLean.Go.Doc.Comment.rawText_docLink_url",
+      "GoLean.Go.Doc.Comment.rawText_docLink_bodyPanic"
+    ],
+    "check": "difftest/go/doc/comment/inline-render/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/inline-render/testdata/fixture_test.go",
+      "difftest/go/doc/comment/import-and-text-review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/comment/import-and-text-review/main.go",
+    "review": "coverage/packages/go/doc/comment/mdPrinter.rawText.md"
+  },
+  "parseLink": {
+    "check": "difftest/go/doc/comment/paragraph/check.go",
+    "claim": "Use the first closing bracket-colon delimiter in a line starting with an opening bracket and require an adjacent ASCII space or tab and following bytes. Accept the trimmed URL when it starts with a supported scheme followed by colon-slash-slash. Return an unused definition containing the exact label bytes and trimmed URL, or nil and false.",
+    "configurations": "Pinned Go runs a native same-package overlay on 304 boundary profiles and 50000 sampled profiles across seeds 17, 2718 and 65537, checking each parseLink result plus the paragraph block, ordered definitions, map entries and reference sharing.",
+    "go_version": "1.27.0",
+    "limits": "The model uses pinned raw-byte first substring search, TrimSpace and isScheme. The proof characterizes their exact composition. The remainder of the URL is retained as bytes, with no validation beyond the source scheme check. Allocation identity is outside scope.",
+    "model": "lean/GoLean/Go/Doc/Comment/Paragraph.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.parseLink",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.parseLink_spec"
+    ],
+    "control": "difftest/go/doc/comment/import-and-text-review/main.go",
+    "review_sources": [
+      "difftest/go/doc/comment/import-and-text-review/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/go/doc/comment/parseLink.md"
+  },
+  "parseDoc.paragraph": {
+    "check": "difftest/go/doc/comment/paragraph/check.go",
+    "claim": "On any failed link definition, return one Plain paragraph of newline-joined original lines and leave state unchanged. Otherwise return nil, append every definition in input order, and update the link index with the earliest definition for each absent or nil key, preserving existing nonnil entries. On nonempty all-definition input, a nil receiver or document panics before appending, and a nil link map panics after the first append.",
+    "configurations": "Pinned Go runs a native same-package overlay on 304 boundary profiles and 50000 sampled profiles across seeds 17, 2718 and 65537, checking each parseLink result plus the paragraph block, ordered definitions, map entries and reference sharing.",
+    "go_version": "1.27.0",
+    "limits": "The model uses finite lines whose joined string fits Go int and allocation, represents document entries and index value identity by abstract reference ordinals and projects a map as entries with unique keys. Allocation addresses and failures, unobserved Go slice capacity, unrelated parser fields, concurrent access and panic text are outside scope. Native differential tests composition with parseLink.",
+    "model": "lean/GoLean/Go/Doc/Comment/Paragraph.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.paragraph",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.paragraph_fallback",
+      "GoLean.Go.Doc.Comment.paragraph_empty",
+      "GoLean.Go.Doc.Comment.paragraph_nilReceiver",
+      "GoLean.Go.Doc.Comment.paragraph_nilDoc",
+      "GoLean.Go.Doc.Comment.paragraph_nilMap",
+      "GoLean.Go.Doc.Comment.paragraph_success",
+      "GoLean.Go.Doc.Comment.paragraph_firstDefinition"
+    ],
+    "control": "difftest/go/doc/comment/import-and-text-review/main.go",
+    "review_sources": [
+      "difftest/go/doc/comment/import-and-text-review/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/go/doc/comment/parseDoc.paragraph.md"
+  },
+  "htmlPrinter.escape": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/Escape.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.htmlPrinterEscape",
+    "claim": "Appends the five exact entity spellings for literal less-than, greater-than, ampersand, and both quotes, preserving all other bytes. Clears UnreadByte validity even for empty input. A nil buffer panics and the receiver is unused.",
+    "limits": "Models direct literal formatting of arbitrary raw string bytes, including malformed UTF-8. The proof relates flushing unchanged byte spans to exact per-byte substitution. The buffer projection covers its unread bytes, nilness and UnreadByte validity. Buffer capacity, allocation and copied storage are outside scope.",
+    "configurations": "Native pinned Go via same-package overlay and compiled Lean compared against independent literal replacements on 53,112 profiles per declaration. Covers every single-byte string and eight fixed examples under all receiver, buffer and prior-read modes, plus 51,000 seeded profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.htmlPrinterEscape_spec",
+      "GoLean.Go.Doc.Comment.htmlPrinterEscape_nil"
+    ],
+    "check": "difftest/go/doc/comment/escape/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/escape/testdata/fixture_test.go",
+      "difftest/go/doc/comment/escape-review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/comment/escape-review/main.go",
+    "review": "coverage/packages/go/doc/comment/htmlPrinter.escape.md"
+  },
+  "mdPrinter.escape": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/Escape.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.mdPrinterEscape",
+    "claim": "Appends literal Markdown text with LF replaced by space and backslashes before the six pinned markup bytes, preserving other bytes. Clears UnreadByte validity even for empty input. A nil buffer panics and the receiver is unused.",
+    "limits": "Models direct literal formatting of arbitrary raw string bytes, including malformed UTF-8. The proof relates flushing unchanged byte spans to exact per-byte substitution. The buffer projection covers its unread bytes, nilness and UnreadByte validity. Buffer capacity, allocation and copied storage are outside scope.",
+    "configurations": "Native pinned Go via same-package overlay and compiled Lean compared against independent literal replacements on 53,112 profiles per declaration. Covers every single-byte string and eight fixed examples under all receiver, buffer and prior-read modes, plus 51,000 seeded profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.mdPrinterEscape_spec",
+      "GoLean.Go.Doc.Comment.mdPrinterEscape_nil",
+      "GoLean.Go.Doc.Comment.mdPrinterEscape_plain"
+    ],
+    "check": "difftest/go/doc/comment/escape/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/escape/testdata/fixture_test.go",
+      "difftest/go/doc/comment/escape-review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/comment/escape-review/main.go",
+    "review": "coverage/packages/go/doc/comment/mdPrinter.escape.md"
+  },
+  "parseDoc.docLink": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/DocLink.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.docLink",
+    "claim": "Rejects disallowed adjacent runes before any lookup. Otherwise removes one leading star, resolves names from the right, and chooses the package route for a nonempty package name or the local symbol route otherwise. Preserves lookup success, rejection, panic and invocation arguments and returns a successful link with the resolved import path, receiver and name.",
+    "limits": "Reuses the pinned UTF-8, punctuation, identifier splitting and package lookup models. Projects callbacks to a returned answer or panic and one observable invocation. Lean represents the successful link by its target fields; native checks nil failure and unset display text. Differential samples ordinary well-formed UTF-8 documentation strings. Pointer allocation, panic payloads and callback side effects beyond invocation are outside scope.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 and compiled Lean compared with the same independent routing oracle. Twenty-four fixed cases and 60,000 PCG profiles with seeds 17, 2718 and 65537, stream 0. Covers Unicode neighbors, leading stars, bare/qualified names, package fallback and slash bypass, callback outcomes and nil parser or receiver.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.docLink_rejectsBoundary",
+      "GoLean.Go.Doc.Comment.docLink_routes"
+    ],
+    "check": "difftest/go/doc/comment/doc-link/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/doc-link/testdata/doc_link_test.go",
+      "difftest/go/doc/comment/doc-link/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/comment/doc-link/review/main.go",
+    "review": "coverage/packages/go/doc/comment/parseDoc.docLink.md"
+  },
+  "parseSpans": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/ParseSpans.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.parseSpans",
+    "claim": "Partitions the prepared comment lines into ordered, nonempty, nonoverlapping code, list, heading, old heading and paragraph spans. Skips empty lines between spans and applies the pinned repair heuristics for unindented list items, the first code line and adjacent closing braces.",
+    "limits": "Reuses the pinned indentation, heading and list marker models. Models native-sized line counts with mathematical offsets and the pinned watchdog bound, assuming native int arithmetic does not overflow. Proves ordering and bounds for successful results, exact all-blank results and single indented line classification. Proves that retries and emissions cannot exhaust the watchdog. A full event specification characterizes boundaries, classification and forced retries using the modeled indentation and heading predicates. Native correspondence of the modeled Go predicates and span events is checked differentially. Native differential tests the full sequence and nilness when empty, using ordinary prepared line slices.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 and compiled Lean compared against explicit expected offsets and kinds. Twenty fixed cases including one with 256 consecutive code-block retries, and 60,000 generated ordinary line sequences using PCG seeds 17, 2718 and 65537, stream 0. Cases vary separator widths, indentation, marker kinds, adjacent code braces and list wraps.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.parseSpans_ordered",
+      "GoLean.Go.Doc.Comment.parseSpans_allBlank",
+      "GoLean.Go.Doc.Comment.parseSpans_singleIndented",
+      "GoLean.Go.Doc.Comment.parseSpans_watchdogIrrelevant",
+      "GoLean.Go.Doc.Comment.parseSpans_events"
+    ],
+    "check": "difftest/go/doc/comment/parse-spans/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/parse-spans/testdata/parse_spans_test.go",
+      "difftest/go/doc/comment/parse-spans/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/comment/parse-spans/review/main.go",
+    "review": "coverage/packages/go/doc/comment/parseSpans.md"
+  },
+  "parseDoc.list": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/ParseList.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.parseList",
+    "claim": "Uses the first line to choose numbered or bullet items, starts items only at matching markers, and flushes item paragraphs at blank lines, new items and end of input. Preserves ForceBlankBefore, marks blank separation, delegates link definitions to paragraph in order, and retains parser changes before a panic.",
+    "limits": "Reuses the pinned list marker, trim, and paragraph models. Theorems prove successful marker order and flags and exact paragraph text and unchanged parser state for all-plain layouts. Theorems also characterize state changes as ordered paragraph flushes and retention of the first panic state. Native comparison checks exact item/paragraph contents, definition effects and map identity, empty output nilness, and panic presence. The model projects nodes to their contents and omits allocation identity and panic payload. Native fixtures start with no previous link definitions.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 and compiled Lean compared with the same independent matching/grouping oracle. Twelve fixed cases and 60,000 PCG profiles with seeds 17, 2718 and 65537, stream 0. Covers mixed marker kinds, leading zeros, blank lines, Unicode content, duplicate definitions, and nil receiver, document and link map.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.parseList_empty",
+      "GoLean.Go.Doc.Comment.parseList_structure",
+      "GoLean.Go.Doc.Comment.parseList_plain",
+      "GoLean.Go.Doc.Comment.parseList_effects",
+      "GoLean.Go.Doc.Comment.parseList_firstPanic"
+    ],
+    "check": "difftest/go/doc/comment/parse-list/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/parse-list/testdata/parse_list_test.go",
+      "difftest/go/doc/comment/parse-list/review/parse_list_test.go.txt"
+    ],
+    "control": "difftest/go/doc/comment/parse-list/review/main.go",
+    "review": "coverage/packages/go/doc/comment/parseDoc.list.md"
+  },
+  "autoURL": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/AutoURL.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.autoURL",
+    "claim": "Recognizes the pinned documentation URL schemes and a nonempty host, then returns the longest accepted path prefix. Sentence punctuation may occur inside a path, while trailing punctuation and unmatched bracket groups remain outside the returned text.",
+    "limits": "Reuses the pinned scheme table and byte predicates. Lean characterizes the strictly ordered list of path endpoints by a full-prefix bracket check and non-punctuation final byte. The model describes documentation text segmentation, and the differential tests ordinary UTF-8 prose with ASCII URL text.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 and compiled Lean compared with the same independent prefix-enumeration oracle. Twenty-seven fixed cases and 60,000 PCG profiles with seeds 17, 2718 and 65537, stream 0. Covers scheme boundaries, punctuation, bracket nesting, query and fragment text, and non-ASCII continuation.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.autoURL_spec"
+    ],
+    "check": "difftest/go/doc/comment/auto-url/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/auto-url/testdata/auto_url_test.go",
+      "difftest/go/doc/comment/auto-url/review/auto_url_test.go.txt"
+    ],
+    "control": "difftest/go/doc/comment/auto-url/review/main.go",
+    "review": "coverage/packages/go/doc/comment/autoURL.md"
+  },
+  "parseDoc.parseText": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/ParseText.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.parseText",
+    "claim": "Appends plain, italic, and automatic-link nodes, preserving the existing prefix. With auto-linking enabled, recognizes a URL before consulting the word map and never rewrites that URL via the map. Curly quote substitution and the triple-backtick scan follow the pinned source.",
+    "limits": "Reuses the pinned ordinary URL and identifier models. The theorems characterize the URL-first tokenizer, quote and cursor-dependent backtick rules, newly appended plain runs, result nilness, and propagation of a tokenization panic. Native comparison checks exact text/URL nodes, auto-link flags, word lookup and quotes including the pinned nonzero-offset backtick discrepancy. Models word maps with unique keys; output allocation and backing writes on panic, panic payload, and explicit-link parsing are outside scope.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 and compiled Lean compared against explicit scene composition and fixed expectations. Ten fixed cases and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0. Covers word links, ordinary automatic URLs, quote placement, identifiers, existing output, and nil receiver or parser.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.parseText_spec",
+      "GoLean.Go.Doc.Comment.parseText_empty",
+      "GoLean.Go.Doc.Comment.parseText_tokens"
+    ],
+    "check": "difftest/go/doc/comment/parse-text/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/parse-text/testdata/parse_text_test.go",
+      "difftest/go/doc/comment/parse-text/review/parse_text_test.go.txt"
+    ],
+    "control": "difftest/go/doc/comment/parse-text/review/main.go",
+    "review": "coverage/packages/go/doc/comment/parseDoc.parseText.md"
+  },
+  "parseDoc.parseLinkedText": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/ParseLinkedText.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.parseLinkedText",
+    "claim": "Resolves bracketed text against explicit definitions before doc links, using space-normalized definition keys and original display labels. Marks selected definitions before rendering preceding text. Enables automatic linking for surrounding text and disables it in explicit and doc-link labels.",
+    "limits": "Reuses the pinned parseText and docLink models. Proves delegation when there are no candidates, exact first-definition precedence and rendering order, and preservation of used flags even across panic. The candidate proofs cover normalized delimiter-free segments, nested opening brackets and the original display span. Successful doc-link fallback proves the original label and context, rendering modes, cursor advance and unchanged used flags until the next candidate. The native comparison tests the full resulting node sequence and alias-visible Used flags. Arbitrary callback mutations, node allocation and backing identity, and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 and compiled Lean compared against explicit scenario composition. Twelve fixed cases and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0. Covers link precedence, label whitespace, nested brackets, suppressed doc links, automatic URLs, aliases, and nil receiver, parser and definition.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.parseLinkedText_noBrackets",
+      "GoLean.Go.Doc.Comment.parseLinkedText_preservesUsed",
+      "GoLean.Go.Doc.Comment.parseLinkedText_firstDefinition",
+      "GoLean.Go.Doc.Comment.parseLinkedText_marksFirstDefinition",
+      "GoLean.Go.Doc.Comment.parseLinkedText_candidate",
+      "GoLean.Go.Doc.Comment.parseLinkedText_nestedCandidate",
+      "GoLean.Go.Doc.Comment.parseLinkedText_firstDocLink"
+    ],
+    "check": "difftest/go/doc/comment/parse-linked-text/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/parse-linked-text/testdata/parse_linked_text_test.go",
+      "difftest/go/doc/comment/parse-linked-text/review/parse_linked_text_test.go.txt"
+    ],
+    "control": "difftest/go/doc/comment/parse-linked-text/review/main.go",
+    "review": "coverage/packages/go/doc/comment/parseDoc.parseLinkedText.md"
+  },
+  "wrap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/Wrap.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.wrap",
+    "claim": "Returns increasing word-index boundaries for line wrapping with the pinned lexicographic overflow and looseness score, including Unicode rune widths, punctuation penalties, and the final-line exception. The empty word slice panics, and a single word produces boundaries 0 and 1.",
+    "limits": "Reuses the pinned rune-count, wrapPenalty and binary-search models and follows the source retire/fire/hire deque. Scores and counts assume native arithmetic does not wrap. Individual empty words are outside scope. Lean proves endpoint order and bounds for successful reconstruction and the exact zero-, one- and two-word rules. General theorems equate every lexicographic scan step with Go-style deque slice operations and substitute an independent rune-prefix score without changing the result. Proving the bridge cut is monotone and deriving global optimality against all predecessor paths remain open. Native tests compare every produced score with an independent quadratic optimum and compare the exact Go and Lean breaks.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 and compiled Lean. Fourteen fixed cases and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0. Sampled positive widths through 96, up to 23 words, Unicode, punctuation, and overlong words in multiple positions. Fixed nil and empty inputs exercise the panic.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.wrap_breaks",
+      "GoLean.Go.Doc.Comment.wrap_empty",
+      "GoLean.Go.Doc.Comment.wrap_single",
+      "GoLean.Go.Doc.Comment.wrap_two",
+      "GoLean.Go.Doc.Comment.wrap_sliceDeque",
+      "GoLean.Go.Doc.Comment.wrap_sliceDeque_scores"
+    ],
+    "check": "difftest/go/doc/comment/wrap/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/wrap/testdata/wrap_test.go",
+      "difftest/go/doc/comment/wrap/review/wrap_test.go.txt"
+    ],
+    "control": "difftest/go/doc/comment/wrap/review/main.go",
+    "review": "coverage/packages/go/doc/comment/wrap.md"
+  },
+  "textPrinter.text": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/TextPrinterText.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.textPrinterText",
+    "claim": "Flattens inline text into the scratch buffer, splits it into fields and resets scratch before writing. Appends a single line when wrapping is disabled or there are no fields, otherwise uses wrap with the rune width of the indent subtracted. Only continuation lines receive the prefix and indent, and each line ends with the pinned trimmed newline.",
+    "limits": "Reuses the pinned oneLongLine, strings.Fields, wrap and writeNL models. The theorem characterizes folding rendered lines and the exact wrapping-disabled result. Models finite acyclic text with nonnil links, ignored nil text interfaces, and buffer unread bytes; excludes allocation details, typed nil links, panic payloads, and native integer overflow. Native expected break positions delegate to pinned wrap.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 and compiled Lean compared against independent field joining and rendering. Twelve fixed cases and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0. Covers nested text nodes, initially nonempty scratch/output, consumed output prefixes, Unicode whitespace and indentation, malformed and split UTF-8 bytes, no fields, and nil printer or buffer.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.textPrinterText_spec",
+      "GoLean.Go.Doc.Comment.textPrinterText_unwrapped",
+      "GoLean.Go.Doc.Comment.textPrinterText_nil"
+    ],
+    "check": "difftest/go/doc/comment/text-printer-text/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/text-printer-text/testdata/text_printer_text_test.go",
+      "difftest/go/doc/comment/text-printer-text/review/text_printer_text_test.go.txt"
+    ],
+    "control": "difftest/go/doc/comment/text-printer-text/review/main.go",
+    "review": "coverage/packages/go/doc/comment/textPrinter.text.md"
+  },
+  "textPrinter.block": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/TextPrinterBlock.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.textPrinterBlock",
+    "claim": "Writes block syntax and delegates inline wrapping for paragraphs, headings and list items. Code prefixes appear only on nonempty lines. A loose list emits inter-item blank lines and continuation paragraphs begin with four additional spaces. The model preserves writes performed before a nil-pointer or wrong-content panic.",
+    "limits": "Reuses the pinned textPrinter.text, writeNL and List.BlankBetween models. Lean proves inline dispatch and marker writes, code-line rendering, and the exact ordered list actions for every item and continuation, with prior writes preserved when a projected action panics. The native comparison exercises the composed list layout and panic effects. Models finite acyclic inline text with nonnil links, unread output bytes and scratch contents. Excludes panic payloads, allocation details and native integer overflow.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 and compiled Lean compared against an independent block-rendering expectation. Fifteen fixed cases and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0. Covers prefixes, code and list spacing, partial output, malformed block shapes, Unicode and nil receiver or output. The native oracle delegates only inline wrap break positions to pinned wrap.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.textPrinterBlock_inline",
+      "GoLean.Go.Doc.Comment.textPrinterBlock_nilInline",
+      "GoLean.Go.Doc.Comment.textPrinterBlock_codeLines",
+      "GoLean.Go.Doc.Comment.textPrinterBlock_singleItem",
+      "GoLean.Go.Doc.Comment.textPrinterBlock_listActions",
+      "GoLean.Go.Doc.Comment.textPrinterBlock_nilItem"
+    ],
+    "check": "difftest/go/doc/comment/text-printer-block/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/text-printer-block/testdata/text_printer_block_test.go",
+      "difftest/go/doc/comment/text-printer-block/review/text_printer_block_test.go.txt"
+    ],
+    "control": "difftest/go/doc/comment/text-printer-block/review/main.go",
+    "review": "coverage/packages/go/doc/comment/textPrinter.block.md"
+  },
+  "Printer.Text": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/PrinterText.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.printerText",
+    "claim": "Applies default code prefix and rune-adjusted default width, renders blocks with the pinned inter-block spacing, and appends used link definitions in encounter order after a single separator. An empty output returns a nil byte slice. Nil printer, document or definition pointers panic.",
+    "limits": "Reuses the pinned block renderer, writeNL, and blankBefore models. Lean proves the exact used-link appendix after successful block rendering and the defaults for a single first block. General theorems characterize inter-block placement and return failure for a nil definition at any position. The comparison covers complete document output and nilness. Models finite ordinary documentation blocks, with typed nil block forms and no typed nil inline links. Excludes panic payloads, private backing allocation and integer overflow.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 and compiled Lean compared with independent default, spacing and appendix expectations that delegate only block rendering. Fourteen fixed cases and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0. Covers tight and loose lists, code defaults, Unicode prefix width, used and unused links, and nil inputs.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.printerText_appendix",
+      "GoLean.Go.Doc.Comment.printerText_singleBlock",
+      "GoLean.Go.Doc.Comment.printerText_empty",
+      "GoLean.Go.Doc.Comment.printerText_nil",
+      "GoLean.Go.Doc.Comment.printerText_placements",
+      "GoLean.Go.Doc.Comment.printerText_nilDefinition"
+    ],
+    "check": "difftest/go/doc/comment/printer-text/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/printer-text/testdata/printer_text_test.go",
+      "difftest/go/doc/comment/printer-text/review/printer_text_test.go.txt"
+    ],
+    "control": "difftest/go/doc/comment/printer-text/review/main.go",
+    "review": "coverage/packages/go/doc/comment/Printer.Text.md"
+  },
+  "commentPrinter.text": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/CommentPrinterText.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.commentPrinterText",
+    "claim": "Renders plain and italic bytes with indentation after every LF, recurses into link labels, brackets explicit links and documentation links, and ignores nil interface nodes. Appends to the existing unread buffer and preserves completed writes before a panic, including the opening bracket of a nil DocLink. Preserves UnreadByte eligibility exactly when no bytes are written. A nil printer receiver is usable, and a nil buffer panics at the first required write.",
+    "limits": "Finite acyclic inline trees and ordinary bytes.Buffer writes. Buffer capacity, allocation failures, panic payload, and stack exhaustion are outside scope. Link metadata unused by this declaration is projected out.",
+    "configurations": "Same-package pinned Go 1.27.0 darwin/arm64 versus independent recursive rendering oracle and compiled Lean. Twelve fixed and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0, covering nested links, typed nils, invalid UTF-8 bytes, LF boundaries and nil receivers or buffers.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.commentPrinterText_spec",
+      "GoLean.Go.Doc.Comment.commentPrinterText_nilBuffer"
+    ],
+    "check": "difftest/go/doc/comment/comment-printer-text/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/comment-printer-text/testdata/comment_printer_text_test.go",
+      "difftest/go/doc/comment/comment-printer-text/review/comment_printer_text_test.go.txt"
+    ],
+    "control": "difftest/go/doc/comment/comment-printer-text/review/main.go",
+    "review": "coverage/packages/go/doc/comment/commentPrinter.text.md"
+  },
+  "commentPrinter.block": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/CommentPrinterBlock.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.commentPrinterBlock",
+    "claim": "Renders paragraphs and headings with a final newline, code with tabs on nonempty lines, and numbered or bullet list items with pinned loose spacing and four-space paragraph continuation. Maintains prior bytes and preserves successful writes before a panic, including typed-nil blocks and non-paragraph list content. Fallback blocks render question mark followed by the dynamic type name.",
+    "limits": "Models ordinary bytes.Buffer writes, finite acyclic inline text, and projected dynamic fallback type name. Reuses pinned commentPrinter.text and List.BlankBetween models. Allocation limits, stack exhaustion, and panic payload excluded.",
+    "configurations": "Same-package pinned Go 1.27.0 darwin/arm64 versus independent block rendering oracle and compiled Lean, 12 fixed and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0. Covers nil buffers and receivers, default blocks, multiple code line boundaries, nested inline links, both list markers, malformed list content, and UnreadByte state.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.commentPrinterBlock_inline",
+      "GoLean.Go.Doc.Comment.commentPrinterBlock_code",
+      "GoLean.Go.Doc.Comment.commentPrinterBlock_list",
+      "GoLean.Go.Doc.Comment.commentPrinterBlock_special"
+    ],
+    "check": "difftest/go/doc/comment/comment-printer-block/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/comment-printer-block/testdata/comment_printer_block_test.go",
+      "difftest/go/doc/comment/comment-printer-block/review/comment_printer_block_test.go.txt"
+    ],
+    "control": "difftest/go/doc/comment/comment-printer-block/review/main.go",
+    "review": "coverage/packages/go/doc/comment/commentPrinter.block.md"
+  },
+  "Printer.Comment": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/PrinterComment.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.printerComment",
+    "claim": "Renders blocks in order with blankBefore spacing only after the first block. Emits two stable groups of raw link definition lines, used first and unused second, each with a separator iff nonempty. Returns a nil slice when no bytes are written. A nil Printer receiver is usable; a nil document, link definition, or panicking block produces a panic.",
+    "limits": "Models finite projected Docs with ordinary bytes.Buffer writes, reusing commentPrinter.block and blankBefore. The printer options are unused by Go. Private writes before panic are unobservable. Allocation failure, stack exhaustion, and panic payload are outside scope.",
+    "configurations": "Same-package pinned Go 1.27.0 darwin/arm64 versus independent byte rendering oracle and compiled Lean. Twelve fixed and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0. Covers repeated labels, raw byte text and URLs, nil printer or Doc, mixed usage, nil link pointers, spacing overrides, multiple block kinds and ignored or panicking content.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.printerComment_appendix",
+      "GoLean.Go.Doc.Comment.printerComment_nilDefinition",
+      "GoLean.Go.Doc.Comment.printerComment_block",
+      "GoLean.Go.Doc.Comment.printerComment_empty",
+      "GoLean.Go.Doc.Comment.printerComment_laterBlock"
+    ],
+    "check": "difftest/go/doc/comment/printer-comment/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/printer-comment/testdata/printer_comment_test.go",
+      "difftest/go/doc/comment/printer-comment/review/printer_comment_test.go.txt"
+    ],
+    "control": "difftest/go/doc/comment/printer-comment/review/main.go",
+    "review": "coverage/packages/go/doc/comment/Printer.Comment.md"
+  },
+  "mdPrinter.text": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/MarkdownPrinterText.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.mdPrinterText",
+    "claim": "Resets scratch, renders raw inline Markdown, trims edge whitespace, and writes nothing for an empty line. Inserts one backslash before a leading list or heading marker, or before a period or closing parenthesis immediately after a nonempty ASCII digit run. Copies other nonempty lines unchanged. Preserves partial scratch after a delegated panic and supports output aliasing the scratch buffer.",
+    "limits": "Reuses rawText and bytes.TrimSpace on finite inline trees. Typed-nil inline pointers absent from the rawText projection are excluded. URL callback results and panics are modeled without callbacks mutating buffers. Panic payload, allocation and stack failures are outside scope.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 versus independent line escaping oracle over pinned rawText and compiled Lean. Twelve fixed and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0. Covers ASCII and Unicode whitespace, nested links, escaping and non-escaping punctuation, bare digits, prepopulated scratch and output, aliasing, nil receiver and buffer, and callback panics.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.mdPrinterText_emptyLine",
+      "GoLean.Go.Doc.Comment.mdPrinterText_marker",
+      "GoLean.Go.Doc.Comment.mdPrinterText_ordered",
+      "GoLean.Go.Doc.Comment.mdPrinterText_passthrough",
+      "GoLean.Go.Doc.Comment.mdPrinterText_failedRaw",
+      "GoLean.Go.Doc.Comment.mdPrinterText_alias"
+    ],
+    "check": "difftest/go/doc/comment/md-printer-text/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/md-printer-text/testdata/md_printer_text_test.go",
+      "difftest/go/doc/comment/inline-render/testdata/fixture_test.go",
+      "difftest/go/doc/comment/md-printer-text/review/md_printer_text_test.go.txt"
+    ],
+    "control": "difftest/go/doc/comment/md-printer-text/review/main.go",
+    "review": "coverage/packages/go/doc/comment/mdPrinter.text.md"
+  },
+  "mdPrinter.block": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/MarkdownPrinterBlock.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.mdPrinterBlock",
+    "claim": "Renders paragraphs, headings and optional heading IDs, code lines, ordered and bullet item markers, and loose-list and paragraph spacing. Retains caller buffer contents and the latest scratch state, including partial writes on panic and output aliasing scratch.",
+    "limits": "Source-shaped composition of mdPrinter.text and List.BlankBetween. Heading ID delegate outcome is supplied; native cases check callback arguments and call count. Assumes finite inline and block values with ordinary bytes.Buffer writes, with the inline model’s existing excluded typed-nil pointers and callback buffer mutations. Fallback dynamic type names are projected. Allocation failures, stack exhaustion, and panic payload excluded.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 versus independent block oracle using pinned inline rendering and compiled Lean. Twelve fixed and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0. Covers typed nil blocks, nil item/content/printer/buffer, nonempty and empty heading IDs and callback panic, loose list separators, code lines and UnreadByte state.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.mdPrinterBlock_heading",
+      "GoLean.Go.Doc.Comment.mdPrinterBlock_code",
+      "GoLean.Go.Doc.Comment.mdPrinterBlock_list",
+      "GoLean.Go.Doc.Comment.mdPrinterBlock_paragraph",
+      "GoLean.Go.Doc.Comment.mdPrinterBlock_fallback"
+    ],
+    "check": "difftest/go/doc/comment/md-printer-block/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/md-printer-block/testdata/md_printer_block_test.go",
+      "difftest/go/doc/comment/inline-render/testdata/fixture_test.go",
+      "difftest/go/doc/comment/md-printer-block/review/md_printer_block_test.go.txt"
+    ],
+    "control": "difftest/go/doc/comment/md-printer-block/review/main.go",
+    "review": "coverage/packages/go/doc/comment/mdPrinter.block.md"
+  },
+  "Printer.Markdown": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/PrinterMarkdown.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.printerMarkdown",
+    "claim": "Renders document blocks in order with the configured or default heading prefix and exactly one LF before each block after the first. Threads the inline scratch through all blocks and returns nil when the output is empty. Ignores Doc.Links. A nil printer or document or panicking block yields a panic.",
+    "limits": "Source-shaped composition of headingLevel and mdPrinter.block over finite documents. Heading ID delegate outcome is supplied by the existing block projection. Callback return values and panics are modeled without callbacks mutating buffers. Allocation failure, stack exhaustion, and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 public Printer.Markdown versus per-block rendering with independent joins and compiled Lean. Twelve fixed and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0. Covers nil and empty documents, nil printer, heading level signs and defaults, heading and URL callbacks including panic, empty blocks, lists, and ignored link definitions.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.printerMarkdown_blocks",
+      "GoLean.Go.Doc.Comment.printerMarkdown_empty",
+      "GoLean.Go.Doc.Comment.printerMarkdown_nil"
+    ],
+    "check": "difftest/go/doc/comment/printer-markdown/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/printer-markdown/testdata/printer_markdown_test.go",
+      "difftest/go/doc/comment/inline-render/testdata/fixture_test.go",
+      "difftest/go/doc/comment/printer-markdown/review/printer_markdown_test.go.txt"
+    ],
+    "control": "difftest/go/doc/comment/printer-markdown/review/main.go",
+    "review": "coverage/packages/go/doc/comment/Printer.Markdown.md"
+  },
+  "htmlPrinter.block": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/HTMLPrinterBlock.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.htmlPrinterBlock",
+    "claim": "Appends exact ordinary paragraph, heading, code, and ordered or unordered list HTML to the existing buffer, respecting tight paragraphs, escaped heading IDs, decimal list numbering and final list tight reset. The fallback emits the question-mark type marker.",
+    "limits": "Covers live printer and buffer, plain/italic inline text, projected heading IDs, and nonempty lists of paragraph-only items with ordinary decimal numbers. Uses existing escape, heading-level, list-spacing and inc models. Native checks exercise actual block dispatch. Links, malformed blocks, nested lists, other typed-nil blocks and panic behavior are outside scope.",
+    "configurations": "Direct same-package pinned Go overlay and compiled Lean. Fourteen fixed cases and 51,000 sampled ordinary documentation profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.htmlPrinterBlock_paragraph",
+      "GoLean.Go.Doc.Comment.htmlPrinterBlock_code",
+      "GoLean.Go.Doc.Comment.htmlPrinterBlock_heading",
+      "GoLean.Go.Doc.Comment.htmlPrinterBlock_list",
+      "GoLean.Go.Doc.Comment.htmlPrinterBlock_listNumbering",
+      "GoLean.Go.Doc.Comment.htmlPrinterBlock_fallback"
+    ],
+    "check": "difftest/go/doc/comment/html-block/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/html-block/testdata/html_block_test.go",
+      "difftest/go/doc/comment/html-block/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/comment/html-block/review/main.go",
+    "review": "coverage/packages/go/doc/comment/htmlPrinter.block.md"
+  },
+  "Printer.HTML": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/HTMLRender.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.printerHTML",
+    "claim": "Renders ordinary supported document blocks in order with a fresh, initially loose printer. Returns a nil byte slice for an empty document.",
+    "limits": "Projects through the existing htmlPrinter.block model for paragraph, heading, code, nil block, and nonempty lists of paragraph-only items. Inline content in this block projection is plain or italic. Heading ID resolution uses the supplied resulting bytes. Nil documents, typed nil blocks, malformed lists, nested list blocks, allocation and callback side effects are outside scope.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package overlay and compiled Lean. Eight fixed and 51,000 sampled profiles per declaration using PCG seeds 17, 103 and 2027, stream 0.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.printerHTML_spec",
+      "GoLean.Go.Doc.Comment.printerHTML_empty"
+    ],
+    "check": "difftest/go/doc/comment/html-render/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/html-render/testdata/html_render_test.go",
+      "difftest/go/doc/comment/html-render/review/testdata/html_render_review_test.go"
+    ],
+    "control": "difftest/go/doc/comment/html-render/review/main.go",
+    "review": "coverage/packages/go/doc/comment/Printer.HTML.md"
+  },
+  "htmlPrinter.text": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/HTMLRender.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.htmlPrinterText",
+    "claim": "Appends escaped plain text, italic markup, and recursive link text to an existing buffer. Ordinary links always include an anchor while doc links use an anchor only for a nonempty resolved URL.",
+    "limits": "Models output bytes on a live buffer, well-formed text nodes and nil interfaces. Input doc links carry the bytes supplied by URL resolution. Typed nil links, callback execution, buffer unread state and allocation are outside scope.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package overlay and compiled Lean. Eight fixed and 51,000 sampled profiles per declaration using PCG seeds 17, 103 and 2027, stream 0.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.htmlPrinterText_empty",
+      "GoLean.Go.Doc.Comment.htmlPrinterText_join",
+      "GoLean.Go.Doc.Comment.htmlPrinterText_plainItalic",
+      "GoLean.Go.Doc.Comment.htmlPrinterText_links"
+    ],
+    "check": "difftest/go/doc/comment/html-render/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/html-render/testdata/html_render_test.go",
+      "difftest/go/doc/comment/html-render/review/testdata/html_render_review_test.go"
+    ],
+    "control": "difftest/go/doc/comment/html-render/review/main.go",
+    "review": "coverage/packages/go/doc/comment/htmlPrinter.text.md"
+  },
+  "Parser.Parse": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Comment/ParserParse.lean",
+    "model_symbol": "GoLean.Go.Doc.Comment.parserParse",
+    "claim": "Normalizes comment lines and processes block spans in source order, collecting definitions before interpreting paragraph or list text. Maintains definition order and used flags, preserves heading and code text without inline interpretation, and panics on a nil receiver.",
+    "limits": "Composes existing unindent, span, paragraph, list and linked-text models. Lookup behaviors are projected to pure callback outcomes, including the default absent symbol lookup. Native comparison covers nil/default/custom receivers, raw bytes and output block structure with ordered definitions. Callback side effects, allocation identity, nilness of unobserved slices and panic payloads are outside scope.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 directly invokes Parser.Parse in an overlay. Sixteen fixed and 60,000 generated profiles use PCG seeds 17, 2718 and 65537, stream 0.",
+    "theorems": [
+      "GoLean.Go.Doc.Comment.parserParse_nil",
+      "GoLean.Go.Doc.Comment.parserParse_passes",
+      "GoLean.Go.Doc.Comment.parserParse_definitionOrder",
+      "GoLean.Go.Doc.Comment.parserParse_observations"
+    ],
+    "check": "difftest/go/doc/comment/parser-parse/check.go",
+    "review_sources": [
+      "difftest/go/doc/comment/parser-parse/testdata/parser_parse_test.go",
+      "difftest/go/doc/comment/parser-parse/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/comment/parser-parse/review/main.go",
+    "review": "coverage/packages/go/doc/comment/Parser.Parse.md"
+  }
+}

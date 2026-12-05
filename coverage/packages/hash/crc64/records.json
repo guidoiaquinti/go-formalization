@@ -1,0 +1,307 @@
+{
+  "New": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Crc64/State.lean",
+    "model_symbol": "GoLean.Hash.Crc64.newDigest",
+    "claim": "Initializes an independent digest to zero and preserves the exact table pointer, including nil.",
+    "limits": "Models the CRC, table identity and nil-receiver outcome. Pointer allocation independence is tested for New. Other checksum operations are outside the claim.",
+    "configurations": "Pinned Go package overlay. 263 fixed accumulator values and 51,000 sampled words, four table pointers including nil, and one typed nil digest profile for the methods. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Crc64.newDigest_state"
+    ],
+    "check": "difftest/hash/crc64/state/check.go",
+    "review_sources": ["difftest/hash/crc64/state/control/testdata/state_test.go"],
+    "control": "difftest/hash/crc64/state/control/main.go",
+    "review": "coverage/packages/hash/crc64/New.md"
+  },
+  "digest.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Crc64/State.lean",
+    "model_symbol": "GoLean.Hash.Crc64.size",
+    "claim": "Returns 8 even for a typed nil receiver.",
+    "limits": "Models the CRC, table identity and nil-receiver outcome. Pointer allocation independence is tested for New. Other checksum operations are outside the claim.",
+    "configurations": "Pinned Go package overlay. 263 fixed accumulator values and 51,000 sampled words, four table pointers including nil, and one typed nil digest profile for the methods. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Crc64.size_fixed"
+    ],
+    "check": "difftest/hash/crc64/state/check.go",
+    "review_sources": ["difftest/hash/crc64/state/control/testdata/state_test.go"],
+    "control": "difftest/hash/crc64/state/control/main.go",
+    "review": "coverage/packages/hash/crc64/digest.Size.md"
+  },
+  "digest.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Crc64/State.lean",
+    "model_symbol": "GoLean.Hash.Crc64.blockSize",
+    "claim": "Returns 1 even for a typed nil receiver.",
+    "limits": "Models the CRC, table identity and nil-receiver outcome. Pointer allocation independence is tested for New. Other checksum operations are outside the claim.",
+    "configurations": "Pinned Go package overlay. 263 fixed accumulator values and 51,000 sampled words, four table pointers including nil, and one typed nil digest profile for the methods. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Crc64.blockSize_fixed"
+    ],
+    "check": "difftest/hash/crc64/state/check.go",
+    "review_sources": ["difftest/hash/crc64/state/control/testdata/state_test.go"],
+    "control": "difftest/hash/crc64/state/control/main.go",
+    "review": "coverage/packages/hash/crc64/digest.BlockSize.md"
+  },
+  "digest.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Crc64/State.lean",
+    "model_symbol": "GoLean.Hash.Crc64.reset",
+    "claim": "Zeros the accumulator without changing the table pointer, and panics on a nil receiver.",
+    "limits": "Models the CRC, table identity and nil-receiver outcome. Pointer allocation independence is tested for New. Other checksum operations are outside the claim.",
+    "configurations": "Pinned Go package overlay. 263 fixed accumulator values and 51,000 sampled words, four table pointers including nil, and one typed nil digest profile for the methods. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Crc64.reset_state",
+      "GoLean.Hash.Crc64.reset_nil"
+    ],
+    "check": "difftest/hash/crc64/state/check.go",
+    "review_sources": ["difftest/hash/crc64/state/control/testdata/state_test.go"],
+    "control": "difftest/hash/crc64/state/control/main.go",
+    "review": "coverage/packages/hash/crc64/digest.Reset.md"
+  },
+  "digest.Sum64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Crc64/State.lean",
+    "model_symbol": "GoLean.Hash.Crc64.sum64",
+    "claim": "Returns the existing accumulator, and panics on a nil receiver.",
+    "limits": "Models the CRC, table identity and nil-receiver outcome. Pointer allocation independence is tested for New. Other checksum operations are outside the claim.",
+    "configurations": "Pinned Go package overlay. 263 fixed accumulator values and 51,000 sampled words, four table pointers including nil, and one typed nil digest profile for the methods. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Crc64.sum64_state",
+      "GoLean.Hash.Crc64.sum64_nil"
+    ],
+    "check": "difftest/hash/crc64/state/check.go",
+    "review_sources": ["difftest/hash/crc64/state/control/testdata/state_test.go"],
+    "control": "difftest/hash/crc64/state/control/main.go",
+    "review": "coverage/packages/hash/crc64/digest.Sum64.md"
+  },
+  "makeTable": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Crc64/Table.lean",
+    "model_symbol": "GoLean.Hash.Crc64.makeTable",
+    "claim": "Builds the 256 reflected polynomial remainders for the input polynomial.",
+    "limits": "Models the 256 reflected remainders for the supplied polynomial. Fresh pointer allocation is checked in native Go. Concrete addresses and allocation failure are outside the claim.",
+    "configurations": "Pinned Go package overlay. All 256 indices for 205 polynomials against a normal-order polynomial remainder reference. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Crc64.makeTable_remainder",
+      "GoLean.Hash.Crc64.makeTable_xor"
+    ],
+    "check": "difftest/hash/crc64/table/check.go",
+    "review_sources": ["difftest/hash/crc64/table/control/testdata/table_test.go"],
+    "control": "difftest/hash/crc64/table/control/main.go",
+    "review": "coverage/packages/hash/crc64/make-table-private.md"
+  },
+  "MakeTable": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Crc64/Table.lean",
+    "model_symbol": "GoLean.Hash.Crc64.publicMakeTable",
+    "claim": "Returns the polynomial table and reuses pointers only for the two predefined polynomials.",
+    "limits": "Models table contents and predefined cache selection. Native comparison checks repeated-call identity. Concurrent cache initialization and mutated shared tables are outside the claim.",
+    "configurations": "Pinned Go package overlay. All 256 indices for 205 polynomials against a normal-order polynomial remainder reference. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Crc64.publicMakeTable_remainder",
+      "GoLean.Hash.Crc64.publicMakeTable_contents",
+      "GoLean.Hash.Crc64.publicMakeTable_cache"
+    ],
+    "check": "difftest/hash/crc64/table/check.go",
+    "review_sources": ["difftest/hash/crc64/table/control/testdata/table_test.go"],
+    "control": "difftest/hash/crc64/table/control/main.go",
+    "review": "coverage/packages/hash/crc64/MakeTable.md"
+  },
+  "makeSlicingBy8Table": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Crc64/Slicing.lean",
+    "model_symbol": "GoLean.Hash.Crc64.makeSlicingBy8Table",
+    "claim": "Copies the input table as row zero and advances each column by one zero byte per later row.",
+    "limits": "Models contents for a non-nil table. Native Go checks that the first row is a copy. Nil-table panics are outside the claim.",
+    "configurations": "All 2,048 entries for 28 input tables including 24 seeded tables. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Crc64.makeSlicingBy8Table_remainder",
+      "GoLean.Hash.Crc64.makeSlicingBy8Table_first",
+      "GoLean.Hash.Crc64.makeSlicingBy8Table_advance"
+    ],
+    "check": "difftest/hash/crc64/slicing/check.go",
+    "review_sources": ["difftest/hash/crc64/table/control/testdata/table_test.go"],
+    "control": "difftest/hash/crc64/table/control/main.go",
+    "review": "coverage/packages/hash/crc64/makeSlicingBy8Table.md"
+  },
+  "buildSlicing8Tables": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Crc64/Slicing.lean",
+    "model_symbol": "GoLean.Hash.Crc64.buildSlicing8Tables",
+    "claim": "Installs distinct ISO and ECMA slicing tables with the correct polynomial remainders.",
+    "limits": "Models the values installed by the direct initializer. Pointer identity and initially nil globals are checked in Go. Synchronization in the separate OnceFunc wrapper is outside the claim.",
+    "configurations": "Direct call in a fresh pinned Go package overlay. All 4,096 entries compared with normal-order polynomial division.",
+    "theorems": [
+      "GoLean.Hash.Crc64.buildSlicing8Tables_remainder",
+      "GoLean.Hash.Crc64.buildSlicing8Tables_first"
+    ],
+    "check": "difftest/hash/crc64/slicing/check.go",
+    "review_sources": ["difftest/hash/crc64/table/control/testdata/table_test.go"],
+    "control": "difftest/hash/crc64/table/control/main.go",
+    "review": "coverage/packages/hash/crc64/buildSlicing8Tables.md"
+  },
+  "update": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Crc64/Update.lean",
+    "model_symbol": "GoLean.Hash.Crc64.update",
+    "claim": "Updates the CRC through the selected byte or slicing-by-eight path.",
+    "limits": "Models non-nil tables and receiver. Lean proves the source-shaped dispatch, group count, slicing row and byte selection, byte tail and wrapper results. The native comparison checks equivalence to normal-order polynomial division on generated polynomial tables, including value-equal copies. Polynomial equivalence and cache synchronization are outside the kernel proof.",
+    "configurations": "Pinned Go package overlay. 72 deterministic boundary profiles and 51,000 sampled profiles using PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Crc64.update_spec",
+      "GoLean.Hash.Crc64.update_empty",
+      "GoLean.Hash.Crc64.update_one"
+    ],
+    "check": "difftest/hash/crc64/update/check.go",
+    "review_sources": ["difftest/hash/crc64/update/control/testdata/update_test.go"],
+    "control": "difftest/hash/crc64/update/control/main.go",
+    "review": "coverage/packages/hash/crc64/update-private.md"
+  },
+  "Update": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Crc64/Update.lean",
+    "model_symbol": "GoLean.Hash.Crc64.publicUpdate",
+    "claim": "Updates the caller-provided CRC with the input bytes.",
+    "limits": "Models non-nil tables and receiver. Lean proves the source-shaped dispatch, group count, slicing row and byte selection, byte tail and wrapper results. The native comparison checks equivalence to normal-order polynomial division on generated polynomial tables, including value-equal copies. Polynomial equivalence and cache synchronization are outside the kernel proof.",
+    "configurations": "Pinned Go package overlay. 72 deterministic boundary profiles and 51,000 sampled profiles using PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Crc64.publicUpdate_spec",
+      "GoLean.Hash.Crc64.publicUpdate_empty"
+    ],
+    "check": "difftest/hash/crc64/update/check.go",
+    "review_sources": ["difftest/hash/crc64/update/control/testdata/update_test.go"],
+    "control": "difftest/hash/crc64/update/control/main.go",
+    "review": "coverage/packages/hash/crc64/Update.md"
+  },
+  "Checksum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Crc64/Update.lean",
+    "model_symbol": "GoLean.Hash.Crc64.checksum",
+    "claim": "Computes the checksum starting from zero.",
+    "limits": "Models non-nil tables and receiver. Lean proves the source-shaped dispatch, group count, slicing row and byte selection, byte tail and wrapper results. The native comparison checks equivalence to normal-order polynomial division on generated polynomial tables, including value-equal copies. Polynomial equivalence and cache synchronization are outside the kernel proof.",
+    "configurations": "Pinned Go package overlay. 72 deterministic boundary profiles and 51,000 sampled profiles using PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Crc64.checksum_spec",
+      "GoLean.Hash.Crc64.checksum_empty"
+    ],
+    "check": "difftest/hash/crc64/update/check.go",
+    "review_sources": ["difftest/hash/crc64/update/control/testdata/update_test.go"],
+    "control": "difftest/hash/crc64/update/control/main.go",
+    "review": "coverage/packages/hash/crc64/Checksum.md"
+  },
+  "digest.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Crc64/Update.lean",
+    "model_symbol": "GoLean.Hash.Crc64.write",
+    "claim": "Updates the receiver accumulator and returns the input length with no error.",
+    "limits": "Models non-nil tables and receiver. Lean proves the source-shaped dispatch, group count, slicing row and byte selection, byte tail and wrapper results. The native comparison checks equivalence to normal-order polynomial division on generated polynomial tables, including value-equal copies. Polynomial equivalence and cache synchronization are outside the kernel proof.",
+    "configurations": "Pinned Go package overlay. 72 deterministic boundary profiles and 51,000 sampled profiles using PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Crc64.write_spec",
+      "GoLean.Hash.Crc64.write_result"
+    ],
+    "check": "difftest/hash/crc64/update/check.go",
+    "review_sources": ["difftest/hash/crc64/update/control/testdata/update_test.go"],
+    "control": "difftest/hash/crc64/update/control/main.go",
+    "review": "coverage/packages/hash/crc64/digest.Write.md"
+  },
+  "digest.Clone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Crc64/Digest.lean",
+    "model_symbol": "GoLean.Hash.Crc64.clone",
+    "claim": "Copies the current CRC and table pointer into an independent digest without error, and panics on a nil receiver.",
+    "limits": "Models CRC values, table identity, returned bytes and nil-receiver panics. Native checks verify copy independence and state preservation. Prefix allocation and aliasing are outside the claim.",
+    "configurations": "Pinned Go package overlay. One typed nil receiver, 263 fixed CRCs and 51,000 sampled CRCs, cycling four table pointers including nil. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Crc64.clone_state",
+      "GoLean.Hash.Crc64.clone_nil"
+    ],
+    "check": "difftest/hash/crc64/digest/check.go",
+    "review_sources": ["difftest/hash/crc64/state/control/testdata/state_test.go"],
+    "control": "difftest/hash/crc64/state/control/main.go",
+    "review": "coverage/packages/hash/crc64/digest.Clone.md"
+  },
+  "digest.Sum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Crc64/Digest.lean",
+    "model_symbol": "GoLean.Hash.Crc64.sum",
+    "claim": "Appends the eight big-endian CRC bytes while preserving the prefix and receiver, and panics on a nil receiver.",
+    "limits": "Models CRC values, table identity, returned bytes and nil-receiver panics. Native checks verify copy independence and state preservation. Prefix allocation and aliasing are outside the claim.",
+    "configurations": "Pinned Go package overlay. One typed nil receiver, 263 fixed CRCs and 51,000 sampled CRCs, cycling four table pointers including nil. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Crc64.sum_bytes",
+      "GoLean.Hash.Crc64.sum_shape",
+      "GoLean.Hash.Crc64.sum_nil"
+    ],
+    "check": "difftest/hash/crc64/digest/check.go",
+    "review_sources": ["difftest/hash/crc64/state/control/testdata/state_test.go"],
+    "control": "difftest/hash/crc64/state/control/main.go",
+    "review": "coverage/packages/hash/crc64/digest.Sum.md"
+  },
+  "tableSum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Crc64/Binary.lean",
+    "model_symbol": "GoLean.Hash.Crc64.tableSum",
+    "claim": "Computes the ISO checksum of the big-endian table representation, treating a nil table as empty.",
+    "limits": "Models the checksum of all 256 big-endian table words, or the empty input for nil. Excludes allocation identity and resource exhaustion. The compact generator samples a structured family, supplemented by independently sampled full tables.",
+    "configurations": "Go 1.27.0 darwin/arm64 and compiled Lean. Four fixed table cases, 24 independently sampled full tables from PCG seeds (17,0), (103,0), and (2027,0), and 51,000 distinct generated tables from PCG seeds (17,1), (103,1), and (2027,1). The independent Go oracle uses reflected bit arithmetic.",
+    "theorems": [
+      "GoLean.Hash.Crc64.tableSum_bytes",
+      "GoLean.Hash.Crc64.tableSum_nil"
+    ],
+    "check": "difftest/hash/crc64/binary/check.go",
+    "review_sources": ["difftest/hash/crc64/binary/control/testdata/binary_test.go"],
+    "control": "difftest/hash/crc64/binary/control/main.go",
+    "review": "coverage/packages/hash/crc64/tableSum.md"
+  },
+  "digest.AppendBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Crc64/Binary.lean",
+    "model_symbol": "GoLean.Hash.Crc64.appendBinary",
+    "claim": "Preserves the prefix and appends the marker, table checksum and accumulator without error.",
+    "limits": "Models bytes, error classes and accumulator state on non-nil receivers, including nil table pointers. Native tests check exact error strings and unchanged table pointers. Byte slice allocation, aliasing and nil-receiver behavior are outside the claim.",
+    "configurations": "Pinned Go package overlay. 51,004 binary profiles across nil, ISO, ECMA and zero tables, plus 24 sampled table checksums against normal-order polynomial division. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Crc64.appendBinary_bytes",
+      "GoLean.Hash.Crc64.appendBinary_frame"
+    ],
+    "check": "difftest/hash/crc64/binary/check.go",
+    "review_sources": ["difftest/hash/crc64/binary/control/testdata/binary_test.go"],
+    "control": "difftest/hash/crc64/binary/control/main.go",
+    "review": "coverage/packages/hash/crc64/digest.AppendBinary.md"
+  },
+  "digest.MarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Crc64/Binary.lean",
+    "model_symbol": "GoLean.Hash.Crc64.marshalBinary",
+    "claim": "Returns the marker, table checksum and accumulator without error.",
+    "limits": "Models bytes, error classes and accumulator state on non-nil receivers, including nil table pointers. Native tests check exact error strings and unchanged table pointers. Byte slice allocation, aliasing and nil-receiver behavior are outside the claim.",
+    "configurations": "Pinned Go package overlay. 51,004 binary profiles across nil, ISO, ECMA and zero tables, plus 24 sampled table checksums against normal-order polynomial division. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Crc64.marshalBinary_bytes",
+      "GoLean.Hash.Crc64.marshalBinary_frame"
+    ],
+    "check": "difftest/hash/crc64/binary/check.go",
+    "review_sources": ["difftest/hash/crc64/binary/control/testdata/binary_test.go"],
+    "control": "difftest/hash/crc64/binary/control/main.go",
+    "review": "coverage/packages/hash/crc64/digest.MarshalBinary.md"
+  },
+  "digest.UnmarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Crc64/Binary.lean",
+    "model_symbol": "GoLean.Hash.Crc64.unmarshalBinary",
+    "claim": "Validates marker, length and table checksum in order, preserving the accumulator on error and installing the decoded word on success.",
+    "limits": "Models bytes, error classes and accumulator state on non-nil receivers, including nil table pointers. Native tests check exact error strings and unchanged table pointers. Byte slice allocation, aliasing and nil-receiver behavior are outside the claim.",
+    "configurations": "Pinned Go package overlay. 51,004 binary profiles across nil, ISO, ECMA and zero tables, plus 24 sampled table checksums against normal-order polynomial division. PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Hash.Crc64.unmarshalBinary_spec",
+      "GoLean.Hash.Crc64.unmarshalBinary_preserve"
+    ],
+    "check": "difftest/hash/crc64/binary/check.go",
+    "review_sources": ["difftest/hash/crc64/binary/control/testdata/binary_test.go"],
+    "control": "difftest/hash/crc64/binary/control/main.go",
+    "review": "coverage/packages/hash/crc64/digest.UnmarshalBinary.md"
+  }
+}

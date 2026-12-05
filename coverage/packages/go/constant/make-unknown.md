@@ -6,7 +6,13 @@ Reviewed author commit `c483761` against Go 1.27.0 `src/go/constant/value.go`. R
 
 Author evidence matched 150 fixed and 60,000 seeded rows at seeds 17, 2718 and 65537. Nine independent literal fixtures matched pinned Go and compiled Lean. The control rejected returning a nil Value on 9 fixtures. Replay with `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/go/constant/scalars/review` from the repository root after building `godiff-go-constant-scalars`. The replay used native 64-bit int codes.
 
-Evidence SHA-256: `b919916408303ec1f585fbecfe436af54b0447fd5d66aa20d165405ab22de4e3`
+## Pinned replay
+
+The full `go/constant` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the recorded carrier, value, and error observations.
+
+[Model](../../../../lean/GoLean/Go/Constant/Scalars.lean) · [Comparison](../../../../difftest/go/constant/scalars/check.go)
+
+Evidence SHA-256: `8e4ad68f5b528e4bbb3d02a0972425ed704eef788ef9dbdcfcbe3232bfbe390e`
 
 I compared the integrated ToInt and URL reference-resolution changes with the scoped evidence. The previously reviewed model, Go comparison and reviewer control are unchanged. The test counts and mutation outcomes recorded in this note still apply.
 

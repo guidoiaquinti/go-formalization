@@ -2,7 +2,29 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `568201f590304e59b2ad21d1b41b175aa8c071b3bd219653e21fa0c5ddcb618c`
+An independent reviewer confirmed the registered theorems characterize the normal-return callback trace and checked the pinned source. All seven comparisons (462,634 profiles) and seven controls (37 fixed cases) passed on Go 1.27.0, darwin/arm64.
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Evidence SHA-256: `c0649eb3a6db0bc8f6e39183e69c8c836ce0e2e1104c9bdee5ed239fe6dc951e`
+
+Independent revalidation passed 62,056 profiles and the registered reviewer control on Go 1.27.0 darwin/arm64. The sampled profiles used seeds 17, 2718 and 65537. The reviewer checked the normal-return callback trace against the pinned source.
+
+## Current revalidation
+
+The current scoped replay passed 62,056 scenarios. The independent control rejected early Len on four of four inputs and skipping the upward sift on three of four inputs.
+
+The callback receives the original input before Len and the upward sift starts at the new last index. The controls reject reading length before insertion or skipping the sift. Go 1.27.0 darwin/arm64 matched Lean and the oracle on 2,056 boundaries and 60,000 scenarios using seeds 17, 2718, and 65537. All 4 control fixtures passed. The claim covers normal-return scripted callbacks.
+
+Previous fingerprint `97e65ba12d3e7d3710057c037d709d7ff955608d81bae9b4d672a54d9b5e2463`.
+
+## Independent replay
+
+The pinned Push passes the original value to the callback, then calls Len and starts up at the last index. The model's dispatch and sift theorems agree with the growing Go probe and its independent ancestor enumeration. All 2,056 boundary cases and 60,000 seeded cases passed. Four controls passed, rejecting an early Len call on all four and an omitted sift on three.
+
+The replay used Go 1.27.0 darwin/arm64, with 20,000 scenarios per seed 17, 2718 and 65537. Run `make diff TARGET=container/heap PACKAGE=container/heap SYMBOL=Push`. Scope is the registered normal-return callback behavior.
+
+The independent reviewer checked the integrated Down and Init proof additions against this declaration. The executable model, differential driver, and review control match the previously reviewed evidence.
 
 I compared the integrated ToInt and URL reference-resolution changes with the scoped evidence. The previously reviewed model, Go comparison and reviewer control are unchanged. The test counts and mutation outcomes recorded in this note still apply.
 
@@ -168,3 +190,16 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off CGO_ENABLED=0 go run difftest/container/heap/pus
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent re-review
+
+I checked the scoped model and theorem statements against pinned Go 1.27.0,
+then inspected the current differential and mutation control. The model
+and its proofs characterize the claimed callback trace for this declaration.
+Delegated helpers retain their own proof obligations. The current target
+replay passed all seven heap comparisons and their registered controls.
+This verdict covers the trace and value behavior recorded above.
+
+## Exact independent replay
+
+The current pinned Go and compiled Lean comparison passed 2,056 boundary cases and 20,000 each from seeds 17, 2718 and 65537 on darwin/arm64. The four registered reviewer fixtures passed. Reading length before insertion changed all four traces or final heaps, and skipping the upward sift changed three. Independent Lean mutations also failed the dispatch and sift proofs when the calls were reordered or the sift omitted. The verdict covers the reported callback order and trace with normally returning callbacks. [Comparison](../../../../difftest/container/heap/push/check.go) · [Reviewer control](../../../../difftest/container/heap/push/review/main.go)

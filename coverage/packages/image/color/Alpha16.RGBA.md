@@ -2,7 +2,32 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `265b0a00e511e39a3361efc550065dc97aaf5ebbc1198cfc341d1d6386261496`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The exhaustive scalar comparison and control cover replication across all four channels at the registered width. Returning alpha alone disagreed on every nonzero input.
+
+Evidence SHA-256: `0368e8124b12eed323aeb350f1cbbd3ee67652b19de768a7e81cda10d7d83be2`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `8168498e027aadc33c0158890efc95bd2590cfad24d89b2bf5965ca57ef4df39`.
+
+
+## Current independent review
+
+The source zero-extends the unsigned input and returns it in all channels. The theorem proves the identical natural value in all four outputs. The oracle, Go, and compiled Lean agreed on all 65,536 values. Returning a nonzero component only for alpha failed 65,535 of 65,536 control cases.
+
+The differential and registered control replay passed on Go 1.27.0 darwin/arm64 against the pinned compiled Lean executable. [Model](../../../../lean/GoLean/Image/Color/Alpha16.lean) · [Comparison](../../../../difftest/image/color/alpha16-rgba/check.go) · [Reviewer control](controls/AlphaRGBA/main.go)
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. The kernel rejected zeroing the output alpha.
+
+[Model](../../../../lean/GoLean/Image/Color/Alpha16.lean) · [Comparison](../../../../difftest/image/color/alpha16-rgba/check.go)
+
+Previous evidence SHA-256: `e3e48b32bfc0316244912f98b6a62983b3d064b83ad1f984416d68a141acfd14`
 
 ## Independent revalidation, 2026-11-28
 
@@ -337,3 +362,5 @@ GOWORK=off GOTOOLCHAIN=go1.27.0 go run coverage/packages/image/color/controls/Al
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `b899cf87927f8b3e702b31dd03b20503a7a9c0d648be44ae08e9fdc2a820c93d`.

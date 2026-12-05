@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `91ad43faeaa8b92ea99cdc599771a304fbbd50c398966f96431943a6e29fead9`
+## Current revalidation
+
+The pinned helper visits an entry before reading children and reports a read failure to a second callback. Ordered children and skip outcomes are exercised within the supplied depth scope. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `ff791bfe86d1f10522af018fc824d599a6c6fd1d7ca80780538c3d40f479239d`
+
+Previous evidence digest `91ad43faeaa8b92ea99cdc599771a304fbbd50c398966f96431943a6e29fead9`.
 
 ## Independent review, 2026-11-28
 

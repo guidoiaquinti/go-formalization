@@ -8,7 +8,13 @@ The pinned private-entry overlay and Lean comparison passed 5,944 boundaries and
 
 Run `GOTOOLCHAIN=go1.27.0 go run ./difftest/index/suffixarray/integer-io/review`.
 
-Evidence SHA-256: `46a1ecbe224609ffacfaf8b976af95f0865b33a1e973973cd0398d8d951f92b0`
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/IntegerIO.lean) · [Comparison](../../../../difftest/index/suffixarray/integer-io/check.go)
+
+Evidence SHA-256: `777d7affd5216cb35b0a56bfba8a110fbc9ad952258dfd7f29adef57f17494db`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `af112feab96fc8ab10f44edc98ba3bc6bbaab36d69fe44616c5796e2f9e066bf`.
 

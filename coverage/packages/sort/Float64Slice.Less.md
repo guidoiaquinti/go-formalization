@@ -2,7 +2,18 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `5725cff9d949d66919ec132603f597c6b703b87304a8fcc7e3606834ef29282e`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=sort` passed 34 differential comparisons and 19 reviewer controls on Go 1.27.0, darwin/arm64. The comparison and control check native evaluation order of bounds and the type-specific ordering, including signed integers, byte strings or NaN-first floats as applicable.
+
+Evidence SHA-256: `dfdf8d3322bcc7ca704620fc09f269b86df8296623ffe21edf088decf6bdcd21`
+
+## Pinned replay
+
+The full `sort` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Sort/Float64SliceLess.lean) · [Comparison](../../../difftest/sort/float64sliceless/check.go)
+
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `5cd3105625092c71f16adca969929c9b788c39fd36f163763e20bb02983d119b`.
 
@@ -288,3 +299,11 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off CGO_ENABLED=0 go run coverage/packages/sort/cont
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent pinned replay
+
+I checked the pinned Go 1.27.0 source and the registered Lean theorem for the scoped claim. The comparison passed 109 fixed cases and 60,000 sampled cases with seeds 17, 2718 and 65537 on darwin/arm64. The registered independent control passed and rejected its mutations. [Model](../../../lean/GoLean/Sort/Float64SliceLess.lean) · [Comparison](../../../difftest/sort/float64sliceless/check.go) · [Control](../../../coverage/packages/sort/controls/Float64Slice/main.go)
+
+Previous evidence SHA-256 `400499eeef510a6f03c9910cd27f70deb33e249ccc4cd386f2178522e0466f00`.
+
+Previous evidence digest `e881a2cbeda6212fa508016a9c9d112478cfa4eae6808c8c0b2d41a0333ba0f0`.

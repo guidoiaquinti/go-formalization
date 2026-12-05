@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `c14cfb690aab83088eef47eee4b126d9d8279aab35c5609cf0386d50fba79eba`
+## Current revalidation
+
+The private entry delegates to the Unix helper or the modeled Windows FullPath branch. The Windows profiles verify the empty-input substitution and error preservation. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `c3f71e6d54dc6a711e25315789ac900cebcd9e0c763d5b4be3b6816cf98c847d`
+
+Previous evidence digest `c14cfb690aab83088eef47eee4b126d9d8279aab35c5609cf0386d50fba79eba`.
 
 ## Independent revalidation, 2026-11-28
 

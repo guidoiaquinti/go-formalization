@@ -1,0 +1,22 @@
+package uleb128
+
+import (
+	"bytes"
+	"encoding/binary"
+	"testing"
+)
+
+func TestGoLeanUleb128Canonical(t *testing.T) {
+	for _, value := range []uint{0, 127, 128, 16383, 16384, ^uint(0)} {
+		prefix := []byte{0xe1, 0x00}
+		want := binary.AppendUvarint(bytes.Clone(prefix), uint64(value))
+		got := AppendUleb128(prefix, value)
+		decoded, count := binary.Uvarint(got[len(prefix):])
+		if decoded != uint64(value) || count != len(got)-len(prefix) {
+			t.Fatalf("round-trip %d: decoded %d and consumed %d bytes from %x", value, decoded, count, got)
+		}
+		if !bytes.Equal(got, want) || !bytes.Equal(prefix, []byte{0xe1, 0x00}) {
+			t.Fatalf("canonical %d: got %x, want %x after successful round-trip", value, got, want)
+		}
+	}
+}

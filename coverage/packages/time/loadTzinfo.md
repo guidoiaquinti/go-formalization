@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `2e432ac28eedd90d945c0fc3977c2ddbdbdf92a5d5638fdbcd1bac0b51b52e6d`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/ZoneDispatch.lean) · [Comparison](../../../difftest/time/zone-dispatch/check.go)
+
+Evidence SHA-256: `352f45f4d94031aeccd1f3812a4220e90a9aa602dae318dd7bb76052d98ef972`
 
 The six-byte tzdata suffix routes to the scripted backend and forwards source and name in that order. The exact bare suffix, a prefixed suffix, its uppercase variant and a subsequent .zip suffix distinguish the branches. The native control preserves the backend error identity and returned partial bytes.
 

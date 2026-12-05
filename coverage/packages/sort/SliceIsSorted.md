@@ -2,7 +2,18 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `c48c4992abc407774b6b46b8408d377873b3f8beacade536e7d72ca37d67fb4f`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=sort` passed 34 differential comparisons and 19 reviewer controls on Go 1.27.0, darwin/arm64. The native evidence checks reflection or reversed dispatch, exact callback order, and propagated panic values within the registered scope. The reviewed runtime behavior includes supported nonslice kinds with a reflected length, as in the existing documentation finding.
+
+Evidence SHA-256: `7da3449827f74d0f2f6738ff5d5a536291718ccda4f29e53b15c4eedc408c700`
+
+## Pinned replay
+
+The full `sort` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Sort/ComparisonEntrypoints.lean) · [Comparison](../../../difftest/sort/comparison-entrypoints/check.go)
+
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `e0eca4b488595dd5f9a32e0a0a157a35ea851062f6a320651e6056917eb5ea42`.
 
@@ -91,3 +102,13 @@ I ran `go run ./difftest/sort/comparison-entrypoints/review` on darwin/arm64. Te
 The domain covers the modeled reflected lengths and indexed comparator outcomes. Concurrent collection changes are outside scope.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent pinned replay
+
+I checked the pinned Go 1.27.0 source and the registered Lean theorem for the scoped claim. The comparison passed 2,920 fixed cases and 60,000 sampled cases with seeds 17, 2718 and 65537 on darwin/arm64. The registered independent control passed and rejected its mutations. [Model](../../../lean/GoLean/Sort/ComparisonEntrypoints.lean) · [Comparison](../../../difftest/sort/comparison-entrypoints/check.go) · [Control](../../../difftest/sort/comparison-entrypoints/review/main.go)
+
+Pinned reflectlite Len accepts array, channel, map, slice and string kinds. The theorem characterizes a successful true result and invalid reflection. The native control and comparison also exercise callback traces, unsupported kinds and callback panic identity.
+
+Previous evidence SHA-256 `57986e809154f5d318a520e2bf03a551dedb416cd9eccc65287f973d5216fb1b`.
+
+Previous evidence digest `ea6787fa931f3f1ebcfac7f03e999d928a23928c77afe909781ebd97328cb831`.

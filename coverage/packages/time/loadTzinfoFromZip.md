@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `1185532da86b00fa1af3e8e50dc8be0f14f52a1bd3c3240c3305f415e42d3bc7`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/ZoneZip.lean) · [Comparison](../../../difftest/time/zone-zip/check.go)
+
+Evidence SHA-256: `68642b6156315029837b6b426f7461346eb32b20f2f0f205652843e7f9474fe2`
 
 The pinned loader reads the end record from the exact final 22 bytes, uses its central-directory offset and scans the specified entry count. It matches names byte for byte and selects the first match. Stored entries validate the local header and skip its name and extra fields before reading the declared payload. An unsupported central method returns its compression error before attempting local header validation.
 

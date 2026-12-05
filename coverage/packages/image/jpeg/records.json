@@ -1,0 +1,924 @@
+{
+  "div": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/BlockInput.lean",
+    "model_symbol": "GoLean.Image.Jpeg.div",
+    "claim": "Rounds signed division with int32 intermediate wraparound for positive divisors.",
+    "limits": "Nonempty images with block starts at or after their bounds origin. Comparison uses Gray, RGBA and 4:4:4 or 4:2:0 YCbCr, byte-valued scaling inputs and positive divisors.",
+    "configurations": "28 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), comparing complete blocks, edge replication, padded stride, odd image origins and signed division.",
+    "theorems": [
+      "GoLean.Image.Jpeg.div_minInt_one"
+    ],
+    "check": "difftest/image/jpeg/block-input/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/block-input/testdata/block_input_test.go"
+    ]
+  },
+  "grayToY": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/BlockInput.lean",
+    "model_symbol": "GoLean.Image.Jpeg.grayToY",
+    "claim": "Samples an 8×8 grayscale block, replicating right and bottom edge values.",
+    "limits": "Nonempty images with block starts at or after their bounds origin. Comparison uses Gray, RGBA and 4:4:4 or 4:2:0 YCbCr, byte-valued scaling inputs and positive divisors.",
+    "configurations": "28 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), comparing complete blocks, edge replication, padded stride, odd image origins and signed division.",
+    "theorems": [
+      "GoLean.Image.Jpeg.grayToY_singleton"
+    ],
+    "check": "difftest/image/jpeg/block-input/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/block-input/testdata/block_input_test.go"
+    ]
+  },
+  "toYCbCr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/BlockInput.lean",
+    "model_symbol": "GoLean.Image.Jpeg.toYCbCr",
+    "claim": "Converts an edge-clamped 8×8 group of image samples from the high RGB channel bytes to YCbCr.",
+    "limits": "Nonempty images with block starts at or after their bounds origin. Comparison uses Gray, RGBA and 4:4:4 or 4:2:0 YCbCr, byte-valued scaling inputs and positive divisors.",
+    "configurations": "28 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), comparing complete blocks, edge replication, padded stride, odd image origins and signed division.",
+    "theorems": [
+      "GoLean.Image.Jpeg.rgbaToYCbCr_projection"
+    ],
+    "check": "difftest/image/jpeg/block-input/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/block-input/testdata/block_input_test.go"
+    ]
+  },
+  "rgbaToYCbCr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/BlockInput.lean",
+    "model_symbol": "GoLean.Image.Jpeg.rgbaToYCbCr",
+    "claim": "Reads RGBA storage directly with row stride and converts the clamped samples to YCbCr.",
+    "limits": "Nonempty images with block starts at or after their bounds origin. Comparison uses Gray, RGBA and 4:4:4 or 4:2:0 YCbCr, byte-valued scaling inputs and positive divisors.",
+    "configurations": "28 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), comparing complete blocks, edge replication, padded stride, odd image origins and signed division.",
+    "theorems": [
+      "GoLean.Image.Jpeg.rgbaToYCbCr_projection"
+    ],
+    "check": "difftest/image/jpeg/block-input/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/block-input/testdata/block_input_test.go"
+    ]
+  },
+  "yCbCrToYCbCr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/BlockInput.lean",
+    "model_symbol": "GoLean.Image.Jpeg.yCbCrToYCbCr",
+    "claim": "Samples Y, Cb and Cr planes with edge clamping and chroma subsampling offsets.",
+    "limits": "Nonempty images with block starts at or after their bounds origin. Comparison uses Gray, RGBA and 4:4:4 or 4:2:0 YCbCr, byte-valued scaling inputs and positive divisors.",
+    "configurations": "28 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), comparing complete blocks, edge replication, padded stride, odd image origins and signed division.",
+    "theorems": [
+      "GoLean.Image.Jpeg.yCbCrToYCbCr_singleton"
+    ],
+    "check": "difftest/image/jpeg/block-input/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/block-input/testdata/block_input_test.go"
+    ]
+  },
+  "scale": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/BlockInput.lean",
+    "model_symbol": "GoLean.Image.Jpeg.scale",
+    "claim": "Averages each 2×2 group of four adjacent byte-valued 8×8 quadrants into an 8×8 block.",
+    "limits": "Nonempty images with block starts at or after their bounds origin. Comparison uses Gray, RGBA and 4:4:4 or 4:2:0 YCbCr, byte-valued scaling inputs and positive divisors.",
+    "configurations": "28 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), comparing complete blocks, edge replication, padded stride, odd image origins and signed division.",
+    "theorems": [
+      "GoLean.Image.Jpeg.scale_length"
+    ],
+    "check": "difftest/image/jpeg/block-input/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/block-input/testdata/block_input_test.go"
+    ]
+  },
+  "huffmanLUT.init": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/WriterMarkers.lean",
+    "model_symbol": "GoLean.Image.Jpeg.huffmanLUTInit",
+    "claim": "Compiles canonical Huffman codes and stores each code width and value by symbol.",
+    "limits": "The sink either accepts an operation in full or fails before accepting bytes. Huffman initialization uses the four pinned default table specimens. SOF0 uses one or three components; emit tests widths up to 16 with a valid buffered prefix.",
+    "configurations": "70 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), comparing bytes, state, sink calls and all default Huffman lookup entries.",
+    "theorems": [
+      "GoLean.Image.Jpeg.huffmanLUTInit_empty"
+    ],
+    "check": "difftest/image/jpeg/writer-markers/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/writer-markers/testdata/writer_markers_test.go"
+    ]
+  },
+  "init@writer.go:204": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/WriterMarkers.lean",
+    "model_symbol": "GoLean.Image.Jpeg.initHuffmanLUTs",
+    "claim": "Initializes all four default Huffman lookup tables.",
+    "limits": "The sink either accepts an operation in full or fails before accepting bytes. Huffman initialization uses the four pinned default table specimens. SOF0 uses one or three components; emit tests widths up to 16 with a valid buffered prefix.",
+    "configurations": "70 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), comparing bytes, state, sink calls and all default Huffman lookup entries.",
+    "theorems": [
+      "GoLean.Image.Jpeg.initHuffmanLUTs_count"
+    ],
+    "check": "difftest/image/jpeg/writer-markers/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/writer-markers/testdata/writer_markers_test.go"
+    ]
+  },
+  "encoder.write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/WriterMarkers.lean",
+    "model_symbol": "GoLean.Image.Jpeg.encoderWrite",
+    "claim": "Forwards slice writes and keeps the first sink error.",
+    "limits": "The sink either accepts an operation in full or fails before accepting bytes. Huffman initialization uses the four pinned default table specimens. SOF0 uses one or three components; emit tests widths up to 16 with a valid buffered prefix.",
+    "configurations": "70 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), comparing bytes, state, sink calls and all default Huffman lookup entries.",
+    "theorems": [
+      "GoLean.Image.Jpeg.encoderWrite_sticky"
+    ],
+    "check": "difftest/image/jpeg/writer-markers/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/writer-markers/testdata/writer_markers_test.go"
+    ]
+  },
+  "encoder.writeByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/WriterMarkers.lean",
+    "model_symbol": "GoLean.Image.Jpeg.encoderWriteByte",
+    "claim": "Forwards byte writes and keeps the first sink error.",
+    "limits": "The sink either accepts an operation in full or fails before accepting bytes. Huffman initialization uses the four pinned default table specimens. SOF0 uses one or three components; emit tests widths up to 16 with a valid buffered prefix.",
+    "configurations": "70 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), comparing bytes, state, sink calls and all default Huffman lookup entries.",
+    "theorems": [
+      "GoLean.Image.Jpeg.encoderWriteByte_sticky"
+    ],
+    "check": "difftest/image/jpeg/writer-markers/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/writer-markers/testdata/writer_markers_test.go"
+    ]
+  },
+  "encoder.flush": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/WriterMarkers.lean",
+    "model_symbol": "GoLean.Image.Jpeg.encoderFlush",
+    "claim": "Flushes the sink unless an earlier error prevents it.",
+    "limits": "The sink either accepts an operation in full or fails before accepting bytes. Huffman initialization uses the four pinned default table specimens. SOF0 uses one or three components; emit tests widths up to 16 with a valid buffered prefix.",
+    "configurations": "70 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), comparing bytes, state, sink calls and all default Huffman lookup entries.",
+    "theorems": [
+      "GoLean.Image.Jpeg.encoderFlush_sticky"
+    ],
+    "check": "difftest/image/jpeg/writer-markers/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/writer-markers/testdata/writer_markers_test.go"
+    ]
+  },
+  "encoder.writeMarkerHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/WriterMarkers.lean",
+    "model_symbol": "GoLean.Image.Jpeg.writeMarkerHeader",
+    "claim": "Writes the marker prefix, type, and 16-bit big-endian length.",
+    "limits": "The sink either accepts an operation in full or fails before accepting bytes. Huffman initialization uses the four pinned default table specimens. SOF0 uses one or three components; emit tests widths up to 16 with a valid buffered prefix.",
+    "configurations": "70 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), comparing bytes, state, sink calls and all default Huffman lookup entries.",
+    "theorems": [
+      "GoLean.Image.Jpeg.writeMarkerHeader_sticky"
+    ],
+    "check": "difftest/image/jpeg/writer-markers/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/writer-markers/testdata/writer_markers_test.go"
+    ]
+  },
+  "encoder.writeDQT": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/WriterMarkers.lean",
+    "model_symbol": "GoLean.Image.Jpeg.writeDQT",
+    "claim": "Writes both quantization tables with their identifiers in order.",
+    "limits": "The sink either accepts an operation in full or fails before accepting bytes. Huffman initialization uses the four pinned default table specimens. SOF0 uses one or three components; emit tests widths up to 16 with a valid buffered prefix.",
+    "configurations": "70 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), comparing bytes, state, sink calls and all default Huffman lookup entries.",
+    "theorems": [
+      "GoLean.Image.Jpeg.writeDQT_sticky"
+    ],
+    "check": "difftest/image/jpeg/writer-markers/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/writer-markers/testdata/writer_markers_test.go"
+    ]
+  },
+  "encoder.writeSOF0": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/WriterMarkers.lean",
+    "model_symbol": "GoLean.Image.Jpeg.writeSOF0",
+    "claim": "Writes baseline frame dimensions and grayscale or color sampling fields.",
+    "limits": "The sink either accepts an operation in full or fails before accepting bytes. Huffman initialization uses the four pinned default table specimens. SOF0 uses one or three components; emit tests widths up to 16 with a valid buffered prefix.",
+    "configurations": "70 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), comparing bytes, state, sink calls and all default Huffman lookup entries.",
+    "theorems": [
+      "GoLean.Image.Jpeg.writeSOF0_sticky"
+    ],
+    "check": "difftest/image/jpeg/writer-markers/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/writer-markers/testdata/writer_markers_test.go"
+    ]
+  },
+  "encoder.writeDHT": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/WriterMarkers.lean",
+    "model_symbol": "GoLean.Image.Jpeg.writeDHT",
+    "claim": "Writes the default luminance tables and, for color images, both chrominance tables.",
+    "limits": "The sink either accepts an operation in full or fails before accepting bytes. Huffman initialization uses the four pinned default table specimens. SOF0 uses one or three components; emit tests widths up to 16 with a valid buffered prefix.",
+    "configurations": "70 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), comparing bytes, state, sink calls and all default Huffman lookup entries.",
+    "theorems": [
+      "GoLean.Image.Jpeg.writeDHT_gray_length"
+    ],
+    "check": "difftest/image/jpeg/writer-markers/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/writer-markers/testdata/writer_markers_test.go"
+    ]
+  },
+  "encoder.emit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/WriterMarkers.lean",
+    "model_symbol": "GoLean.Image.Jpeg.emit",
+    "claim": "Packs emitted bits and stuffs a zero byte after every emitted 0xff.",
+    "limits": "The sink either accepts an operation in full or fails before accepting bytes. Huffman initialization uses the four pinned default table specimens. SOF0 uses one or three components; emit tests widths up to 16 with a valid buffered prefix.",
+    "configurations": "70 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), comparing bytes, state, sink calls and all default Huffman lookup entries.",
+    "theorems": [
+      "GoLean.Image.Jpeg.emit_stuffing"
+    ],
+    "check": "difftest/image/jpeg/writer-markers/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/writer-markers/testdata/writer_markers_test.go"
+    ]
+  },
+  "decoder.unreadByteStuffedByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/UnreadStuffed.lean",
+    "model_symbol": "GoLean.Image.Jpeg.unreadByteStuffedByte",
+    "claim": "Rewinds the byte cursor by the unreadable count, clears that count, and drops one byte from the Huffman bit state when it holds at least eight bits.",
+    "limits": "Direct method call on nonnegative state with the unreadable count at most the cursor. Does not cover caller sequencing.",
+    "configurations": "darwin/arm64. 96 fixed boundary cases and 60,000 randomized states from PCG seeds (17,0), (103,0), (2027,0). Cursor 0–4096, unreadable 0–2 subject to cursor, bit count 0–32, uint32 accumulator and mask.",
+    "theorems": [
+      "GoLean.Image.Jpeg.unreadByteStuffedByte_buffer"
+    ],
+    "check": "difftest/image/jpeg/unread-stuffed/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/unread-stuffed/testdata/unread_stuffed_test.go"
+    ]
+  },
+  "decoder.fill": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/ByteInput.lean",
+    "model_symbol": "GoLean.Image.Jpeg.fill",
+    "claim": "Refills the exhausted byte buffer, retains up to two previous bytes, maps EOF to unexpected EOF, and panics if unread bytes remain.",
+    "limits": "Finite bytes.Reader input and cursor within a valid active buffer prefix. Compares active buffer bytes and remaining input length; arbitrary reader errors and bytes outside the active prefix are outside scope.",
+    "configurations": "darwin/arm64. 54 fixed cases per declaration and 60,000 randomized cases per declaration across PCG seeds (17,0), (103,0), and (2027,0), including full 4096-byte buffer boundaries, stuffing, markers and unexpected EOF.",
+    "theorems": [
+      "GoLean.Image.Jpeg.fill_retainsTwoAtEOF"
+    ],
+    "check": "difftest/image/jpeg/byte-input/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/byte-input/testdata/byte_input_test.go"
+    ]
+  },
+  "decoder.readByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/ByteInput.lean",
+    "model_symbol": "GoLean.Image.Jpeg.readByte",
+    "claim": "Reads a raw byte, refilling as needed, and clears the unread count on success.",
+    "limits": "Finite bytes.Reader input and cursor within a valid active buffer prefix. Compares active buffer bytes and remaining input length; arbitrary reader errors and bytes outside the active prefix are outside scope.",
+    "configurations": "darwin/arm64. 54 fixed cases per declaration and 60,000 randomized cases per declaration across PCG seeds (17,0), (103,0), and (2027,0), including full 4096-byte buffer boundaries, stuffing, markers and unexpected EOF.",
+    "theorems": [
+      "GoLean.Image.Jpeg.readByte_buffered"
+    ],
+    "check": "difftest/image/jpeg/byte-input/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/byte-input/testdata/byte_input_test.go"
+    ]
+  },
+  "decoder.readByteStuffedByte": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/ByteInput.lean",
+    "model_symbol": "GoLean.Image.Jpeg.readByteStuffedByte",
+    "claim": "Reads a Huffman byte, consumes zero stuffing after 0xff, and preserves the exact cursor and unread count when encountering a marker or EOF.",
+    "limits": "Finite bytes.Reader input and cursor within a valid active buffer prefix. Compares active buffer bytes and remaining input length; arbitrary reader errors and bytes outside the active prefix are outside scope.",
+    "configurations": "darwin/arm64. 54 fixed cases per declaration and 60,000 randomized cases per declaration across PCG seeds (17,0), (103,0), and (2027,0), including full 4096-byte buffer boundaries, stuffing, markers and unexpected EOF.",
+    "theorems": [
+      "GoLean.Image.Jpeg.readByteStuffedByte_pair"
+    ],
+    "check": "difftest/image/jpeg/byte-input/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/byte-input/testdata/byte_input_test.go"
+    ]
+  },
+  "decoder.ensureNBits": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/HuffmanBits.lean",
+    "model_symbol": "GoLean.Image.Jpeg.ensureNBits",
+    "claim": "Reads stuffed bytes into the accumulator until enough bits are available, updating the count and mask and preserving progress before errors.",
+    "limits": "Entry counts and requests 0–15, valid buffer cursor, finite bytes.Reader. Arbitrary reader errors excluded; receiveExtend uses the equivalent signed arithmetic formula.",
+    "configurations": "darwin/arm64. 60 fixed and 60,000 randomized cases per declaration from PCG seeds (17,0), (103,0), and (2027,0), comparing return, error and reader state.",
+    "theorems": [
+      "GoLean.Image.Jpeg.ensureNBits_consumesBufferedZero"
+    ],
+    "check": "difftest/image/jpeg/huffman-bits/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/huffman-bits/testdata/huffman_bits_test.go"
+    ]
+  },
+  "decoder.decodeBit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/HuffmanBits.lean",
+    "model_symbol": "GoLean.Image.Jpeg.decodeBit",
+    "claim": "Returns the bit selected by the current mask, refilling when empty, then consumes a single bit.",
+    "limits": "Entry counts and requests 0–15, valid buffer cursor, finite bytes.Reader. Arbitrary reader errors excluded; receiveExtend uses the equivalent signed arithmetic formula.",
+    "configurations": "darwin/arm64. 60 fixed and 60,000 randomized cases per declaration from PCG seeds (17,0), (103,0), and (2027,0), comparing return, error and reader state.",
+    "theorems": [
+      "GoLean.Image.Jpeg.decodeBit_bufferedCount"
+    ],
+    "check": "difftest/image/jpeg/huffman-bits/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/huffman-bits/testdata/huffman_bits_test.go"
+    ]
+  },
+  "decoder.decodeBits": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/HuffmanBits.lean",
+    "model_symbol": "GoLean.Image.Jpeg.decodeBits",
+    "claim": "Returns the requested unsigned bits and advances the count and mask after any necessary refill.",
+    "limits": "Entry counts and requests 0–15, valid buffer cursor, finite bytes.Reader. Arbitrary reader errors excluded; receiveExtend uses the equivalent signed arithmetic formula.",
+    "configurations": "darwin/arm64. 60 fixed and 60,000 randomized cases per declaration from PCG seeds (17,0), (103,0), and (2027,0), comparing return, error and reader state.",
+    "theorems": [
+      "GoLean.Image.Jpeg.decodeBits_bufferedCount"
+    ],
+    "check": "difftest/image/jpeg/huffman-bits/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/huffman-bits/testdata/huffman_bits_test.go"
+    ]
+  },
+  "decoder.receiveExtend": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/HuffmanBits.lean",
+    "model_symbol": "GoLean.Image.Jpeg.receiveExtend",
+    "claim": "Extracts JPEG magnitude bits and applies sign extension to the low half of the encoded range.",
+    "limits": "Entry counts and requests 0–15, valid buffer cursor, finite bytes.Reader. Arbitrary reader errors excluded; receiveExtend uses the equivalent signed arithmetic formula.",
+    "configurations": "darwin/arm64. 60 fixed and 60,000 randomized cases per declaration from PCG seeds (17,0), (103,0), and (2027,0), comparing return, error and reader state.",
+    "theorems": [
+      "GoLean.Image.Jpeg.receiveExtend_negativeOne"
+    ],
+    "check": "difftest/image/jpeg/huffman-bits/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/huffman-bits/testdata/huffman_bits_test.go"
+    ]
+  },
+  "decoder.readFull": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/RawTransfer.lean",
+    "model_symbol": "GoLean.Image.Jpeg.readFull",
+    "claim": "Rolls back overshot Huffman lookahead as required and copies raw bytes into the destination, preserving the unwritten suffix on error.",
+    "limits": "Nonnegative lengths, valid buffer cursor and unread count, finite bytes.Reader. Arbitrary reader errors are outside scope.",
+    "configurations": "darwin/arm64. 62 fixed and 60,000 randomized cases per declaration from PCG seeds (17,0), (103,0), and (2027,0), including empty requests, short reads, lookahead and buffer refills.",
+    "theorems": [
+      "GoLean.Image.Jpeg.readFull_partial_preservesTail"
+    ],
+    "check": "difftest/image/jpeg/raw-transfer/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/raw-transfer/testdata/raw_transfer_test.go"
+    ]
+  },
+  "decoder.ignore": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/RawTransfer.lean",
+    "model_symbol": "GoLean.Image.Jpeg.ignore",
+    "claim": "Rolls back overshot Huffman lookahead as required and advances over raw bytes, preserving progress on short input.",
+    "limits": "Nonnegative lengths, valid buffer cursor and unread count, finite bytes.Reader. Arbitrary reader errors are outside scope.",
+    "configurations": "darwin/arm64. 62 fixed and 60,000 randomized cases per declaration from PCG seeds (17,0), (103,0), and (2027,0), including empty requests, short reads, lookahead and buffer refills.",
+    "theorems": [
+      "GoLean.Image.Jpeg.ignore_zero_clearsUnreadable"
+    ],
+    "check": "difftest/image/jpeg/raw-transfer/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/raw-transfer/testdata/raw_transfer_test.go"
+    ]
+  },
+  "decoder.processDRI": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/DecoderMarkers.lean",
+    "model_symbol": "GoLean.Image.Jpeg.processDRI",
+    "claim": "Rejects lengths other than two before reading and sets the restart interval from two big-endian bytes on success.",
+    "limits": "Nonnegative lengths and finite bytes.Reader. Differential comparison starts with empty byte and bit buffers. Arbitrary reader errors remain outside scope.",
+    "configurations": "darwin/arm64. 64 fixed and 60,000 randomized cases per declaration from PCG seeds (17,0), (103,0), and (2027,0), including signatures, truncated headers and truncated suffixes.",
+    "theorems": [
+      "GoLean.Image.Jpeg.processDRI_badLength"
+    ],
+    "check": "difftest/image/jpeg/decoder-markers/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/decoder-markers/testdata/decoder_markers_test.go"
+    ]
+  },
+  "decoder.processApp0Marker": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/DecoderMarkers.lean",
+    "model_symbol": "GoLean.Image.Jpeg.processApp0Marker",
+    "claim": "Skips short APP0 segments and sets the JFIF flag from the five-byte signature before skipping the suffix.",
+    "limits": "Nonnegative lengths and finite bytes.Reader. Differential comparison starts with empty byte and bit buffers. Arbitrary reader errors remain outside scope.",
+    "configurations": "darwin/arm64. 64 fixed and 60,000 randomized cases per declaration from PCG seeds (17,0), (103,0), and (2027,0), including signatures, truncated headers and truncated suffixes.",
+    "theorems": [
+      "GoLean.Image.Jpeg.processApp0Marker_short"
+    ],
+    "check": "difftest/image/jpeg/decoder-markers/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/decoder-markers/testdata/decoder_markers_test.go"
+    ]
+  },
+  "decoder.processApp14Marker": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/DecoderMarkers.lean",
+    "model_symbol": "GoLean.Image.Jpeg.processApp14Marker",
+    "claim": "Skips short APP14 segments and records the Adobe transform from a recognized signature before skipping the suffix.",
+    "limits": "Nonnegative lengths and finite bytes.Reader. Differential comparison starts with empty byte and bit buffers. Arbitrary reader errors remain outside scope.",
+    "configurations": "darwin/arm64. 64 fixed and 60,000 randomized cases per declaration from PCG seeds (17,0), (103,0), and (2027,0), including signatures, truncated headers and truncated suffixes.",
+    "theorems": [
+      "GoLean.Image.Jpeg.processApp14Marker_short"
+    ],
+    "check": "difftest/image/jpeg/decoder-markers/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/decoder-markers/testdata/decoder_markers_test.go"
+    ]
+  },
+  "FormatError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/ErrorText.lean",
+    "model_symbol": "GoLean.Image.Jpeg.formatError",
+    "claim": "Prepends the exact prefix 'invalid JPEG format: ' and preserves every message byte.",
+    "limits": "Covers the value-receiver method, including arbitrary Go string bytes.",
+    "configurations": "Direct calls on darwin/arm64. 262 fixed messages including all 256 one-byte strings, plus 60,000 randomized messages of 0–32 bytes from PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Image.Jpeg.formatError_message"
+    ],
+    "check": "difftest/image/jpeg/error-text/check.go"
+  },
+  "UnsupportedError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/ErrorText.lean",
+    "model_symbol": "GoLean.Image.Jpeg.unsupportedError",
+    "claim": "Prepends the exact prefix 'unsupported JPEG feature: ' and preserves every message byte.",
+    "limits": "Covers the value-receiver method, including arbitrary Go string bytes.",
+    "configurations": "Direct calls on darwin/arm64. 262 fixed messages including all 256 one-byte strings, plus 60,000 randomized messages of 0–32 bytes from PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Image.Jpeg.unsupportedError_message"
+    ],
+    "check": "difftest/image/jpeg/error-text/check.go"
+  },
+  "decoder.isRGB": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/IsRGB.lean",
+    "model_symbol": "GoLean.Image.Jpeg.isRGB",
+    "claim": "JFIF forces a false result. Otherwise a valid Adobe transform of zero or exact RGB component identifiers yields true.",
+    "limits": "Direct method on a decoder with independently supplied metadata and byte component identifiers. Does not cover metadata parsing or conversion.",
+    "configurations": "darwin/arm64. 8,192 fixed cases exhaust flags, transform bytes, and per-component equality classes. 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Image.Jpeg.isRGB_jfif",
+      "GoLean.Image.Jpeg.isRGB_adobeUnknown"
+    ],
+    "check": "difftest/image/jpeg/is-rgb/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/is-rgb/testdata/is_rgb_test.go",
+      "difftest/image/jpeg/is-rgb/review/testdata/is_rgb_review_test.go"
+    ],
+    "control": "difftest/image/jpeg/is-rgb/review/main.go",
+    "review": "coverage/packages/image/jpeg/decoder.isRGB.md"
+  },
+  "decoder.convertToRGB": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/RGBConversion.lean",
+    "model_symbol": "GoLean.Image.Jpeg.convertToRGB",
+    "claim": "Rejects incompatible chroma sampling and copies the three planar channels into opaque RGBA using the horizontal sample scale and row offsets.",
+    "limits": "Positive factors, nonnegative origins and extents, valid plane storage. Compares six standard ratio encodings and synthetic padded planes; malformed storage and zero sampling factors are outside scope.",
+    "configurations": "darwin/arm64. 80 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), with empty images, odd origins, mismatched factors and complete RGBA comparisons.",
+    "theorems": [
+      "GoLean.Image.Jpeg.convertToRGB_mismatchedChroma"
+    ],
+    "check": "difftest/image/jpeg/rgb-conversion/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/rgb-conversion/testdata/rgb_conversion_test.go"
+    ]
+  },
+  "decoder.makeImg": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/MakeImage.lean",
+    "model_symbol": "GoLean.Image.Jpeg.makeImg",
+    "claim": "Allocates cropped Gray or YCbCr layouts, selects standard or flex sampling, and sizes the black plane for four-component images.",
+    "limits": "Fresh decoder, positive factors, nonnegative dimensions within allocation limits. Models zero-initialized plane storage by length rather than slice identity.",
+    "configurations": "darwin/arm64. 72 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), testing empty crops, grayscale, standard and flex sampling and black-plane dimensions.",
+    "theorems": [
+      "GoLean.Image.Jpeg.makeImg_gray_noBlack"
+    ],
+    "check": "difftest/image/jpeg/make-image/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/make-image/testdata/make_image_test.go"
+    ]
+  },
+  "decoder.applyBlack": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/ApplyBlack.lean",
+    "model_symbol": "GoLean.Image.Jpeg.applyBlack",
+    "claim": "Requires Adobe metadata and returns CMYK bytes by inverting four planar channels for transform zero or drawing YCbCr and inverting only black otherwise. Ratios declined by the drawing helper leave the first three channels zero.",
+    "limits": "Valid byte planes and strides, nonnegative bounds and six standard YCbCr layouts. Models a missing Adobe marker by an empty result; the Go check verifies the exact unsupported error.",
+    "configurations": "darwin/arm64. 384 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), comparing complete pixels and exercising all per-plane subsampling masks.",
+    "theorems": [
+      "GoLean.Image.Jpeg.applyBlack_missingAdobe"
+    ],
+    "check": "difftest/image/jpeg/apply-black/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/apply-black/testdata/apply_black_test.go",
+      "coverage/packages/image/jpeg/applyBlack-domain.md"
+    ]
+  },
+  "dctBox": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/DCTMath.lean",
+    "model_symbol": "GoLean.Image.Jpeg.dctBox",
+    "claim": "Computes the scaled rotation with three multiplications and signed 32-bit wraparound.",
+    "limits": "All int32 inputs are modeled.",
+    "configurations": "darwin/arm64. 156 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), covering full-width words and shift boundaries.",
+    "theorems": [
+      "GoLean.Image.Jpeg.dctBox_zero"
+    ],
+    "check": "difftest/image/jpeg/dct-math/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/dct-math/testdata/dct_math_test.go"
+    ]
+  },
+  "c": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/DCTMath.lean",
+    "model_symbol": "GoLean.Image.Jpeg.c",
+    "claim": "Rounds and narrows a fixed-point constant with unsigned 64-bit arithmetic, including oversized shifts and negative-shift panics.",
+    "limits": "Bit counts from -64 to 64 tested; mathematical shift-count differences assume neither computation overflows Go int.",
+    "configurations": "darwin/arm64. 156 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), covering full-width words and shift boundaries.",
+    "theorems": [
+      "GoLean.Image.Jpeg.c_badShift"
+    ],
+    "check": "difftest/image/jpeg/dct-math/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/dct-math/testdata/dct_math_test.go"
+    ]
+  },
+  "fdctCols": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/ForwardDCT.lean",
+    "model_symbol": "GoLean.Image.Jpeg.fdctCols",
+    "claim": "Applies the fixed-point column rotation and butterfly passes, subtracting the DC bias and storing the permuted result.",
+    "limits": "64 byte-valued input samples.",
+    "configurations": "darwin/arm64. 71 fixed and 60,000 randomized blocks per declaration from PCG seeds (17,0), (103,0), (2027,0), comparing all 64 coefficients.",
+    "theorems": [
+      "GoLean.Image.Jpeg.fdctCols_neutral"
+    ],
+    "check": "difftest/image/jpeg/forward-dct/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/forward-dct/testdata/forward_dct_test.go"
+    ]
+  },
+  "fdctRows": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/ForwardDCT.lean",
+    "model_symbol": "GoLean.Image.Jpeg.fdctRows",
+    "claim": "Applies the fixed-point row passes and rounds each permuted coefficient.",
+    "limits": "64 signed int32 input words.",
+    "configurations": "darwin/arm64. 71 fixed and 60,000 randomized blocks per declaration from PCG seeds (17,0), (103,0), (2027,0), comparing all 64 coefficients.",
+    "theorems": [
+      "GoLean.Image.Jpeg.fdctRows_zero"
+    ],
+    "check": "difftest/image/jpeg/forward-dct/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/forward-dct/testdata/forward_dct_test.go"
+    ]
+  },
+  "fdct": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/ForwardDCT.lean",
+    "model_symbol": "GoLean.Image.Jpeg.fdct",
+    "claim": "Transforms a byte-valued block by the column pass followed by the row pass.",
+    "limits": "64 byte-valued input samples.",
+    "configurations": "darwin/arm64. 71 fixed and 60,000 randomized blocks per declaration from PCG seeds (17,0), (103,0), (2027,0), comparing all 64 coefficients.",
+    "theorems": [
+      "GoLean.Image.Jpeg.fdct_neutral"
+    ],
+    "check": "difftest/image/jpeg/forward-dct/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/forward-dct/testdata/forward_dct_test.go"
+    ]
+  },
+  "idctRows": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/InverseDCT.lean",
+    "model_symbol": "GoLean.Image.Jpeg.idctRows",
+    "claim": "Applies inverse rotations and butterflies to each row and stores signed fixed-point intermediates.",
+    "limits": "64 signed int32 input words.",
+    "configurations": "darwin/arm64. 71 fixed and 60,000 randomized blocks per declaration from PCG seeds (17,0), (103,0), (2027,0), comparing all 64 coefficients.",
+    "theorems": [
+      "GoLean.Image.Jpeg.idctRows_zero"
+    ],
+    "check": "difftest/image/jpeg/inverse-dct/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/inverse-dct/testdata/inverse_dct_test.go"
+    ]
+  },
+  "idctCols": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/InverseDCT.lean",
+    "model_symbol": "GoLean.Image.Jpeg.idctCols",
+    "claim": "Applies inverse rotations, butterflies and rounding to each column.",
+    "limits": "64 signed int32 input words.",
+    "configurations": "darwin/arm64. 71 fixed and 60,000 randomized blocks per declaration from PCG seeds (17,0), (103,0), (2027,0), comparing all 64 coefficients.",
+    "theorems": [
+      "GoLean.Image.Jpeg.idctCols_zero"
+    ],
+    "check": "difftest/image/jpeg/inverse-dct/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/inverse-dct/testdata/inverse_dct_test.go"
+    ]
+  },
+  "idct": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/InverseDCT.lean",
+    "model_symbol": "GoLean.Image.Jpeg.idct",
+    "claim": "Transforms a frequency-domain block with the inverse row pass followed by the inverse column pass.",
+    "limits": "64 signed int32 input words, with randomized composed inputs drawn from int16.",
+    "configurations": "darwin/arm64. 71 fixed and 60,000 randomized blocks per declaration from PCG seeds (17,0), (103,0), (2027,0), comparing all 64 coefficients.",
+    "theorems": [
+      "GoLean.Image.Jpeg.idct_zero"
+    ],
+    "check": "difftest/image/jpeg/inverse-dct/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/inverse-dct/testdata/inverse_dct_test.go"
+    ]
+  },
+  "encoder.emitHuff": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/HuffmanOutput.lean",
+    "model_symbol": "GoLean.Image.Jpeg.emitHuff",
+    "claim": "Looks up a packed Huffman word and emits its low 24-bit code using the high-byte width.",
+    "limits": "All table indices and in-bounds symbol indices, with 0–7 pending bits.",
+    "configurations": "darwin/arm64. 526 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), comparing sink bytes, sticky errors and pending bit state.",
+    "theorems": [
+      "GoLean.Image.Jpeg.emitHuff_luminanceDCZero"
+    ],
+    "check": "difftest/image/jpeg/huffman-output/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/huffman-output/testdata/huffman_output_test.go"
+    ]
+  },
+  "encoder.emitHuffRLE": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/HuffmanOutput.lean",
+    "model_symbol": "GoLean.Image.Jpeg.emitHuffRLE",
+    "claim": "Emits the run and magnitude category, then the signed JPEG amplitude bits when the category is nonzero.",
+    "limits": "DC zero run and magnitudes up to 2047; AC runs 0–15 and magnitudes up to 1023; 0–7 pending bits.",
+    "configurations": "darwin/arm64. 176 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), comparing sink bytes, sticky errors and pending bit state.",
+    "theorems": [
+      "GoLean.Image.Jpeg.emitHuffRLE_zero"
+    ],
+    "check": "difftest/image/jpeg/huffman-output/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/huffman-output/testdata/huffman_output_test.go"
+    ]
+  },
+  "encoder.writeBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/WriteBlock.lean",
+    "model_symbol": "GoLean.Image.Jpeg.writeBlock",
+    "claim": "Transforms a sample block, quantizes zigzag coefficients, emits a DC delta and AC zero runs and amplitudes, and returns the new DC.",
+    "limits": "64 byte-valued samples, positive byte quantizers, standard luminance and chrominance tables, previous DC within encoder range and 0–7 pending bits.",
+    "configurations": "darwin/arm64. 112 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), comparing all transformed coefficients, returned DC, sink bytes, sticky errors and pending bits.",
+    "theorems": [
+      "GoLean.Image.Jpeg.writeBlock_neutralDC"
+    ],
+    "check": "difftest/image/jpeg/write-block/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/write-block/testdata/write_block_test.go"
+    ]
+  },
+  "encoder.writeSOS": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/WriteScan.lean",
+    "model_symbol": "GoLean.Image.Jpeg.writeSOS",
+    "claim": "Writes the grayscale or color scan header, traverses image blocks with independent DC predictors, downsamples chroma, and pads the entropy stream with ones.",
+    "limits": "Valid image storage and positive byte quantizers. Checks Gray, RGBA, 4:2:0 YCbCr and generic RGBA projection. Arbitrary image callbacks are outside scope.",
+    "configurations": "darwin/arm64. 200 fixed cases and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), comparing sink bytes and final bit and error state.",
+    "theorems": [
+      "GoLean.Image.Jpeg.writeSOS_emptyGray"
+    ],
+    "check": "difftest/image/jpeg/write-scan/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/write-scan/testdata/write_scan_test.go"
+    ]
+  },
+  "Encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/Encode.lean",
+    "model_symbol": "GoLean.Image.Jpeg.encode",
+    "claim": "Rejects oversized dimensions, clamps or defaults quality, scales both quantization tables and writes a complete JPEG, preserving direct-writer errors.",
+    "limits": "Gray, RGBA, 4:2:0 YCbCr and generic RGBA image projections. Buffered writer comparison covers successful writes; errors are exercised via the direct writer interface.",
+    "configurations": "darwin/arm64. 197 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), comparing complete JPEG bytes, direct writer calls and errors.",
+    "theorems": [
+      "GoLean.Image.Jpeg.encode_largeWidth"
+    ],
+    "check": "difftest/image/jpeg/encode/check.go"
+  },
+  "decoder.processDQT": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/QuantTables.lean",
+    "model_symbol": "GoLean.Image.Jpeg.processDQT",
+    "claim": "Reads 8-bit and 16-bit quantization tables, commits each complete table, and reproduces table header validation and length or EOF outcomes.",
+    "limits": "Finite bytes.Reader and nonnegative lengths. Starts with an empty byte and bit buffer. Arbitrary reader errors remain outside scope.",
+    "configurations": "darwin/arm64. 616 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), comparing table words, scratch bytes, buffer cursor and errors.",
+    "theorems": [
+      "GoLean.Image.Jpeg.processDQT_empty",
+      "GoLean.Image.Jpeg.processDQT_headerOnly"
+    ],
+    "check": "difftest/image/jpeg/quant-tables/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/quant-tables/testdata/quant_tables_test.go"
+    ]
+  },
+  "decoder.processDHT": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/HuffmanTables.lean",
+    "model_symbol": "GoLean.Image.Jpeg.processDHT",
+    "claim": "Validates Huffman table headers, reads symbols, builds the fast lookup and canonical code ranges, and preserves partial updates before errors.",
+    "limits": "Finite bytes.Reader input with empty initial byte and bit buffers. The comparison samples one populated table per segment, including mixed code lengths. Multiple populated tables remain untested.",
+    "configurations": "darwin/arm64. 4,032 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), comparing table internals, scratch bytes, buffer cursor and error class.",
+    "theorems": [
+      "GoLean.Image.Jpeg.processDHT_shortHeader"
+    ],
+    "check": "difftest/image/jpeg/huffman-tables/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/huffman-tables/testdata/huffman_tables_test.go"
+    ]
+  },
+  "decoder.decodeHuffman": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/DecodeHuffman.lean",
+    "model_symbol": "GoLean.Image.Jpeg.decodeHuffman",
+    "claim": "Uses the fast lookup when available, falls back to bitwise canonical decoding, rewinds failed lookahead when appropriate, and preserves decoder state on success or error.",
+    "limits": "Finite bytes.Reader input, consistent bit mask and canonical tables. Tests empty, single short, mixed short/long, and single length-16 tables. Other reader errors remain outside scope.",
+    "configurations": "darwin/arm64. 816 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), comparing symbols, errors and byte/bit state.",
+    "theorems": [
+      "GoLean.Image.Jpeg.decodeHuffman_uninitialized"
+    ],
+    "check": "difftest/image/jpeg/decode-huffman/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/decode-huffman/testdata/decode_huffman_test.go"
+    ]
+  },
+  "decoder.findRST": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/RestartMarker.lean",
+    "model_symbol": "GoLean.Image.Jpeg.findRST",
+    "claim": "Finds the expected restart marker, sliding across padding and stuffed bytes, and preserves the exact marker window and reader position on failure.",
+    "limits": "Expected marker RST0–RST7, finite bytes.Reader and valid active buffer. The fixture starts with no pending Huffman bits. Arbitrary reader errors remain outside scope.",
+    "configurations": "darwin/arm64. 1,560 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), comparing the final byte window, buffer contents, cursor and error.",
+    "theorems": [
+      "GoLean.Image.Jpeg.findRST_matching"
+    ],
+    "check": "difftest/image/jpeg/restart-marker/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/restart-marker/testdata/restart_marker_test.go"
+    ]
+  },
+  "decoder.reconstructBlock": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/ReconstructBlock.lean",
+    "model_symbol": "GoLean.Image.Jpeg.reconstructBlock",
+    "claim": "Dequantizes zigzag coefficients, runs inverse DCT, shifts and clips samples, and writes the expected destination patch with optional flex expansion.",
+    "limits": "Valid component selection, nonnegative coordinates and sized destination planes. Models the selected write patch; the Go check also verifies bytes outside it are untouched.",
+    "configurations": "darwin/arm64. 135 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), comparing all updated coefficients and pixels across Gray, Y, Cb, Cr and black destinations.",
+    "theorems": [
+      "GoLean.Image.Jpeg.reconstructBlock_zeroHead"
+    ],
+    "check": "difftest/image/jpeg/reconstruct-block/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/reconstruct-block/testdata/reconstruct_block_test.go"
+    ]
+  },
+  "decoder.reconstructProgressiveImage": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/ProgressiveImage.lean",
+    "model_symbol": "GoLean.Image.Jpeg.reconstructProgressiveImage",
+    "claim": "Skips absent coefficient planes and reconstructs the saved blocks in component and row-major order using the component-specific block stride and sampling factors.",
+    "limits": "Valid initialized decoder state with one, three or four components and matching chroma strides. Models coefficient mutations and destination patches, with no reconstruction errors in this domain.",
+    "configurations": "darwin/arm64. 192 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), comparing reconstructed coefficients and pixels and checking untouched padding.",
+    "theorems": [
+      "GoLean.Image.Jpeg.reconstructProgressiveImage_noComponents",
+      "GoLean.Image.Jpeg.reconstructProgressiveImage_noCoefficients"
+    ],
+    "check": "difftest/image/jpeg/progressive-image/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/progressive-image/testdata/progressive_image_test.go"
+    ]
+  },
+  "decoder.refineNonZeroes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/Refine.lean",
+    "model_symbol": "GoLean.Image.Jpeg.refineNonZeroes",
+    "claim": "Walks coefficients in zigzag order, consumes refinement bits for nonzero coefficients, skips the requested zero entries, and retains updates on error.",
+    "limits": "In-bounds zigzag indices and finite bytes.Reader.",
+    "configurations": "darwin/arm64. 252 fixed and 60,000 randomized cases per declaration from PCG seeds (17,0), (103,0), (2027,0), comparing coefficients, bit and byte state, errors and end-of-block runs.",
+    "theorems": [
+      "GoLean.Image.Jpeg.refineNonZeroes_empty"
+    ],
+    "check": "difftest/image/jpeg/refine/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/refine/testdata/refine_test.go"
+    ]
+  },
+  "decoder.refine": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/Refine.lean",
+    "model_symbol": "GoLean.Image.Jpeg.refine",
+    "claim": "Refines DC or AC coefficients, handling signed insertion, zero runs and end-of-block runs, and preserves partial updates before errors.",
+    "limits": "In-bounds zigzag indices, finite bytes.Reader and one-code canonical Huffman tables. Other table shapes and arbitrary reader errors remain outside scope.",
+    "configurations": "darwin/arm64. 252 fixed and 60,000 randomized cases per declaration from PCG seeds (17,0), (103,0), (2027,0), comparing coefficients, bit and byte state, errors and end-of-block runs.",
+    "theorems": [
+      "GoLean.Image.Jpeg.refine_invalidDC"
+    ],
+    "check": "difftest/image/jpeg/refine/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/refine/testdata/refine_test.go"
+    ]
+  },
+  "decoder.processSOF": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/FrameHeader.lean",
+    "model_symbol": "GoLean.Image.Jpeg.processSOF",
+    "claim": "Parses JPEG frame dimensions and component descriptors, validates precision and sampling, and preserves state changes made before errors.",
+    "limits": "Finite bytes.Reader input with empty initial buffers. Tests fresh frames and rejection of duplicate frames. Arbitrary reader errors remain outside scope.",
+    "configurations": "darwin/arm64. 141 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), comparing dimensions, components, scratch bytes, buffer position and error.",
+    "theorems": [
+      "GoLean.Image.Jpeg.processSOF_duplicate"
+    ],
+    "check": "difftest/image/jpeg/frame-header/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/frame-header/testdata/frame_header_test.go"
+    ]
+  },
+  "init@reader.go:835": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/Registration.lean",
+    "model_symbol": "GoLean.Image.Jpeg.registeredJPEG",
+    "claim": "Registers jpeg with the exact two-byte SOI magic and delegates the two image dispatch paths to JPEG Decode and DecodeConfig.",
+    "limits": "Fresh process with JPEG as the only registered codec. Models callback registration and selection; decoding behavior is exercised through equivalence with direct calls.",
+    "configurations": "darwin/arm64. Exhausts all 65,536 two-byte prefixes and adds five fixed cases covering short input, invalid JPEG and valid Gray/RGBA images.",
+    "theorems": [
+      "GoLean.Image.Jpeg.registeredJPEG_signature"
+    ],
+    "check": "difftest/image/jpeg/registration/check.go"
+  },
+  "DecodeConfig": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/DecodeConfig.lean",
+    "model_symbol": "GoLean.Image.Jpeg.decodeConfig",
+    "claim": "Parses JPEG configuration, selects Gray, YCbCr, RGB or CMYK from the frame and metadata, and propagates appropriate header errors.",
+    "limits": "Finite bytes.Reader input. This declaration stops at the configuration boundary; pixel decoding and arbitrary source errors remain outside scope.",
+    "configurations": "darwin/arm64. 539 fixed inputs and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing dimensions, color model and exact error class.",
+    "theorems": [
+      "GoLean.Image.Jpeg.decodeConfig_empty"
+    ],
+    "check": "difftest/image/jpeg/decode-config/check.go"
+  },
+  "decoder.processSOS": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/ScanDecode.lean",
+    "model_symbol": "GoLean.Image.Jpeg.processSOS",
+    "claim": "Validates scan headers and decodes blocks with independent DC predictors, progressive coefficient state, and restart handling.",
+    "limits": "Valid initialized frame storage and finite bytes.Reader. Differential tests use unit sampling, one-code Huffman tables and fresh destinations. Multi-scan reuse and nonunit sampling remain untested at this entry point.",
+    "configurations": "darwin/arm64. 128 fixed and 60,000 randomized cases from PCG seeds (17,0), (103,0), (2027,0), comparing reconstructed planes, saved coefficients, bit state, scratch and errors.",
+    "theorems": [
+      "GoLean.Image.Jpeg.processSOS_missingFrame"
+    ],
+    "check": "difftest/image/jpeg/decode-scan/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/decode-scan/testdata/decode_scan_test.go"
+    ]
+  },
+  "decoder.decode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/Decode.lean",
+    "model_symbol": "GoLean.Image.Jpeg.decoderDecode",
+    "claim": "Selects config-only or image decoding, dispatches JPEG segments and assembles the final image or returns the matching error.",
+    "limits": "Finite bytes.Reader input and bounded image geometry in the differential comparison. Samples sequential, small progressive, truncation and Adobe metadata behavior. Complex progressive scans and arbitrary reader errors remain outside the tested domain.",
+    "configurations": "darwin/arm64. 72 fixed and 60,000 randomized inputs per mode from PCG seeds (17,0), (103,0), (2027,0), comparing concrete image bytes, type, geometry and error class.",
+    "theorems": [
+      "GoLean.Image.Jpeg.decoderDecode_empty"
+    ],
+    "check": "difftest/image/jpeg/decode/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/decode/testdata/decode_test.go"
+    ]
+  },
+  "Decode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Jpeg/Decode.lean",
+    "model_symbol": "GoLean.Image.Jpeg.decode",
+    "claim": "Decodes JPEG from a fresh decoder, preserving image output and propagated decoding errors.",
+    "limits": "Finite bytes.Reader input and bounded image geometry in the differential comparison. Samples sequential, small progressive, truncation and Adobe metadata behavior. Complex progressive scans and arbitrary reader errors remain outside the tested domain.",
+    "configurations": "darwin/arm64. 72 fixed and 60,000 randomized inputs per mode from PCG seeds (17,0), (103,0), (2027,0), comparing concrete image bytes, type, geometry and error class.",
+    "theorems": [
+      "GoLean.Image.Jpeg.decode_empty"
+    ],
+    "check": "difftest/image/jpeg/decode/check.go",
+    "review_sources": [
+      "difftest/image/jpeg/decode/testdata/decode_test.go"
+    ]
+  }
+}

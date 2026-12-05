@@ -2,7 +2,23 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `f2d00a6cc7e4b6a3edc82dc9e5482b4fdd414fea4d4c89c80b8430635d9f72a7`
+## Independent proof revalidation
+
+The general theorem proves the exact histogram of the valid prefix, cached reuse, and retained writes on a bounds failure. Incrementing a bin by two failed the shared histogram proof.
+
+The exact Go 1.27.0 darwin/arm64 comparison and paired reviewer control passed. Pinned same-package private Go overlay. An independent histogram and unsigned cumulative oracle checks full backing, partial panic writes, selected capacity and frequency output alias. 2,908 boundaries and 60,000 samples per declaration at 17, 2718 and 65537.
+
+Valid slice geometry and finite feasible arrays. The frequency and bucket slices are disjoint when frequency is nonnil. Nil frequency uses the bucket itself. Includes cached values, short views, invalid integer symbols, signed counter wrap, and the bounds panic class. Arbitrary overlapping nonnil inputs and concurrent writes are outside scope.
+
+## Prior review history
+
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/Buckets.lean) · [Comparison](../../../../difftest/index/suffixarray/buckets/check.go)
+
+Evidence SHA-256: `5dc79e930d8988abb8a0f591f0d48926f808bed05c85e4777217f76ce83f0ffe`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `8be94d7c3ef761a341c6ba03c795d1591ead59949a8c8e42ece174b9d38ea921`.
 

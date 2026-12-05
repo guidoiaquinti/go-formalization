@@ -2,7 +2,33 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `366698400bf18658072612f055e591dcef2ea791efa3eb8579a49a63d7b8b60b`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The controls distinguish the rounding adjustment and saturating narrowing from floor and wrapping variants. An additional Go-only run matched integer arithmetic over all 16,777,216 byte triples. Omitting the Cb half-up rounding bias differed on 8,388,607 triples.
+
+Evidence SHA-256: `e2e35f48e6c31ad2ab6ad09dcff62818abaa23883d1f0d654e392b5222abbf7e`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `6b75a0c7564428e1c29c6698349b10b2b7dbcf944ab3c8c6ec08dc846140109a`.
+
+
+## Current independent review
+
+The theorem rewrites the fixed-point coefficients as channel differences, with the original nearest rounding and chroma saturation. The boundary sweep varies each pair of channels with the remaining channel fixed to zero or 255. Flooring disagreed on five native fixtures, and letting chroma wrap disagreed on two.
+
+Pinned Go 1.27.0 on darwin/arm64 and compiled Lean agreed on 393,216 boundary rows and 20,000 each from seeds 17, 2718, and 65537. The registered comparison and reviewer control both passed. [Model](../../../../lean/GoLean/Image/Color/RGBToYCbCr.lean) · [Comparison](../../../../difftest/image/color/rgb-to-ycbcr/check.go) · [Reviewer control](controls/YCbCrConversions/main.go)
+
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. The kernel rejected dropping the luminance rounding bias.
+
+[Model](../../../../lean/GoLean/Image/Color/RGBToYCbCr.lean) · [Comparison](../../../../difftest/image/color/rgb-to-ycbcr/check.go)
+
+Previous evidence digest `fc6bc1f321dfb964302143abb742a50e14701d519dba61f5b724937b7633878d`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -273,3 +299,5 @@ Go 1.27.0 and Lean agreed on 393,216 boundary rows before deduplication, sweepin
 The shared control passed eight fixtures. Removing the half-step rounding term failed five, including (0, 3, 0), whose luminance is 2. Replacing chroma saturation with uint8 narrowing failed two, including (255, 0, 0), whose Cr is 255. Run `go run coverage/packages/image/color/controls/YCbCrConversions/main.go`. [Reviewer control](controls/YCbCrConversions/main.go)
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `6c74fa6e3db23469b3f0a699ec255078101fef3b2c789025108d592eac0b5b49`.

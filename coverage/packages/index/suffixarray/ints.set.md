@@ -2,7 +2,25 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `824d240c22fa57ec819ebd95204177bfbb4c4c5e082eb31eaa55c61466023233`
+## Independent proof revalidation
+
+The proof checks exact signed-width storage conversion and preservation of other cells, the inactive view, and view geometry. The independent Go control rejects a full-width store in the int32 path.
+
+Pinned Go 1.27.0 darwin/arm64 and compiled Lean agreed. Pinned native direct Go via a same-package overlay. Independent signed arithmetic and view geometry oracle. Includes pointer aliasing where capacity is positive, both storage widths, alternate backing states, signed extrema and spare capacity. 56,448 boundaries and 60,000 samples at seeds 17, 2718 and 65537.
+
+Legal slice backing geometry and feasible lengths, including explicit nil and nonnil empty storage. Observes nil-receiver and bounds panic classes. Concurrency, corruption of slice headers and intentional mutation of the public Bytes result are outside scope.
+
+## Prior review history
+
+Previous verdict was FAITHFUL.
+
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/Accessors.lean) · [Comparison](../../../../difftest/index/suffixarray/accessors/check.go)
+
+Evidence SHA-256: `174afa114a35900c7d2e7b7710eb03f99c9d95988f34c60e5ef680ced873681e`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `0f93178cbdb9b10c06ba1311ea5c08177bcc131784df1127fbdb3b36a8fe2234`.
 

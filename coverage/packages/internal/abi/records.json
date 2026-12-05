@@ -1,0 +1,182 @@
+{
+  "CommonSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/ABI/BoundsLayout.lean",
+    "model_symbol": "GoLean.Internal.ABI.commonSize",
+    "claim": "Returns the common runtime type header size for the supplied compilation target pointer width.",
+    "limits": "Supported Go pointer widths of four and eight bytes.",
+    "configurations": "Native Go 1.27.0 standard-library external test fixture. 2 exhaustive pointer-width profiles. No random seeds.",
+    "theorems": [
+      "GoLean.Internal.ABI.commonSize_widths"
+    ],
+    "check": "difftest/internal/abi/bounds-layout/check.go"
+  },
+  "BoundsEncode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/ABI/BoundsLayout.lean",
+    "model_symbol": "GoLean.Internal.ABI.boundsEncode",
+    "claim": "Packs declared bounds error codes, register/constant options and operands, and rejects out-of-range operands.",
+    "limits": "Declared codes 0\u20138 and valid register and constant values, plus an operand just beyond each limit.",
+    "configurations": "Native Go 1.27.0 standard-library external test fixture. 41,472 valid input tuples and 8 invalid operand boundary cases. No random seeds.",
+    "theorems": [
+      "GoLean.Internal.ABI.boundsEncode_flags"
+    ],
+    "check": "difftest/internal/abi/bounds-layout/check.go"
+  },
+  "BoundsDecode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/ABI/BoundsLayout.lean",
+    "model_symbol": "GoLean.Internal.ABI.boundsDecode",
+    "claim": "Decodes the nonnegative bounds metadata index and rejects trailing bits.",
+    "limits": "Complete nonnegative 12-bit packed field domain with each code; selected trailing-bit cases. Negative integers are outside scope.",
+    "configurations": "Native Go 1.27.0 standard-library external test fixture. 36,864 nonnegative packed-field inputs and 3 outside boundary cases. No random seeds.",
+    "theorems": [
+      "GoLean.Internal.ABI.boundsDecode_flags"
+    ],
+    "check": "difftest/internal/abi/bounds-layout/check.go"
+  },
+  "FuncType.In": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/ABI/FuncType.lean",
+    "model_symbol": "GoLean.Internal.ABI.funcIn",
+    "claim": "Returns the input metadata pointer at the given index and panics for an out-of-range index.",
+    "limits": "Genuine metadata for named and unnamed function types with bounded signatures. No mutation of runtime metadata, no forged descriptors and no native pointer dereference in Lean. Bounds panics modeled as an outcome.",
+    "configurations": "Native Go 1.27.0 external standard-library fixture. 51,048 profiles, including 48 deterministic and 17,000 per PCG seed (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.ABI.funcIn_example"
+    ],
+    "check": "difftest/internal/abi/func-type/check.go"
+  },
+  "FuncType.Out": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/ABI/FuncType.lean",
+    "model_symbol": "GoLean.Internal.ABI.funcOut",
+    "claim": "Returns the result metadata pointer at the given index and panics for an out-of-range index.",
+    "limits": "Genuine metadata for named and unnamed function types with bounded signatures. No mutation of runtime metadata, no forged descriptors and no native pointer dereference in Lean. Bounds panics modeled as an outcome.",
+    "configurations": "Native Go 1.27.0 external standard-library fixture. 51,048 profiles, including 48 deterministic and 17,000 per PCG seed (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.ABI.funcOut_example"
+    ],
+    "check": "difftest/internal/abi/func-type/check.go"
+  },
+  "FuncType.InSlice": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/ABI/FuncType.lean",
+    "model_symbol": "GoLean.Internal.ABI.funcInSlice",
+    "claim": "Returns the input metadata entries in order, or nil for zero inputs. Nonempty slices alias the corresponding slots and cap equals len.",
+    "limits": "Genuine metadata for named and unnamed function types with bounded signatures. No mutation of runtime metadata, no forged descriptors and no native pointer dereference in Lean. Bounds panics modeled as an outcome.",
+    "configurations": "Native Go 1.27.0 external standard-library fixture. 51,048 profiles, including 48 deterministic and 17,000 per PCG seed (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.ABI.funcInSlice_example"
+    ],
+    "check": "difftest/internal/abi/func-type/check.go"
+  },
+  "FuncType.OutSlice": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/ABI/FuncType.lean",
+    "model_symbol": "GoLean.Internal.ABI.funcOutSlice",
+    "claim": "Returns the result metadata entries in order, or nil for zero results. Nonempty slices alias the corresponding slots and cap equals len.",
+    "limits": "Genuine metadata for named and unnamed function types with bounded signatures. No mutation of runtime metadata, no forged descriptors and no native pointer dereference in Lean. Bounds panics modeled as an outcome.",
+    "configurations": "Native Go 1.27.0 external standard-library fixture. 51,048 profiles, including 48 deterministic and 17,000 per PCG seed (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.ABI.funcOutSlice_example"
+    ],
+    "check": "difftest/internal/abi/func-type/check.go"
+  },
+  "FuncType.NumIn": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/ABI/FuncType.lean",
+    "model_symbol": "GoLean.Internal.ABI.funcNumIn",
+    "claim": "Returns the fixed number of input slots in function metadata.",
+    "limits": "Genuine metadata for named and unnamed function types with bounded signatures. No mutation of runtime metadata, no forged descriptors and no native pointer dereference in Lean. Bounds panics modeled as an outcome.",
+    "configurations": "Native Go 1.27.0 external standard-library fixture. 51,048 profiles, including 48 deterministic and 17,000 per PCG seed (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.ABI.funcNumIn_example"
+    ],
+    "check": "difftest/internal/abi/func-type/check.go"
+  },
+  "FuncType.NumOut": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/ABI/FuncType.lean",
+    "model_symbol": "GoLean.Internal.ABI.funcNumOut",
+    "claim": "Returns the number of result slots, masking the variadic flag.",
+    "limits": "Genuine metadata for named and unnamed function types with bounded signatures. No mutation of runtime metadata, no forged descriptors and no native pointer dereference in Lean. Bounds panics modeled as an outcome.",
+    "configurations": "Native Go 1.27.0 external standard-library fixture. 51,048 profiles, including 48 deterministic and 17,000 per PCG seed (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.ABI.funcNumOut_example"
+    ],
+    "check": "difftest/internal/abi/func-type/check.go"
+  },
+  "FuncType.IsVariadic": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/ABI/FuncType.lean",
+    "model_symbol": "GoLean.Internal.ABI.funcIsVariadic",
+    "claim": "Reports whether the input list ends in a variadic slot.",
+    "limits": "Genuine metadata for named and unnamed function types with bounded signatures. No mutation of runtime metadata, no forged descriptors and no native pointer dereference in Lean. Bounds panics modeled as an outcome.",
+    "configurations": "Native Go 1.27.0 external standard-library fixture. 51,048 profiles, including 48 deterministic and 17,000 per PCG seed (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.ABI.funcIsVariadic_example"
+    ],
+    "check": "difftest/internal/abi/func-type/check.go"
+  },
+  "ArrayType.descriptorSizes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/ABI/DescriptorLayout.lean",
+    "model_symbol": "GoLean.Internal.ABI.arrayDescriptorSizes",
+    "claim": "Returns the native fixed array descriptor size and no variable bytes.",
+    "limits": "Descriptor size is independent of array contents.",
+    "configurations": "Native Go 1.27.0 direct standard-library fixture. Three genuine native array types.",
+    "theorems": [
+      "GoLean.Internal.ABI.arrayDescriptorSizes_example"
+    ],
+    "check": "difftest/internal/abi/descriptor-layout/check.go"
+  },
+  "ChanType.descriptorSizes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/ABI/DescriptorLayout.lean",
+    "model_symbol": "GoLean.Internal.ABI.chanDescriptorSizes",
+    "claim": "Returns the native fixed channel descriptor size and no variable bytes.",
+    "limits": "Descriptor size is independent of channel direction and element type.",
+    "configurations": "Native Go 1.27.0 direct standard-library fixture. All three genuine native channel directions.",
+    "theorems": [
+      "GoLean.Internal.ABI.chanDescriptorSizes_example"
+    ],
+    "check": "difftest/internal/abi/descriptor-layout/check.go"
+  },
+  "FuncType.descriptorSizes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/ABI/DescriptorLayout.lean",
+    "model_symbol": "GoLean.Internal.ABI.funcDescriptorSizes",
+    "claim": "Returns the native fixed function header size and the byte count for input and result type pointers, excluding the variadic flag.",
+    "limits": "Genuine native descriptors and local count-only structs; count-only structs are used solely for size arithmetic.",
+    "configurations": "Native Go 1.27.0 direct standard-library fixture. 51,004 profiles, including three genuine native descriptors, a count boundary, and PCG (17,0), (103,0), (2027,0), 17,000 per seed.",
+    "theorems": [
+      "GoLean.Internal.ABI.funcDescriptorSizes_example"
+    ],
+    "check": "difftest/internal/abi/descriptor-layout/check.go"
+  },
+  "ITab.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/ABI/DescriptorLayout.lean",
+    "model_symbol": "GoLean.Internal.ABI.itabSize",
+    "claim": "Returns native interface table size, including extra function pointer slots when the interface is implemented.",
+    "limits": "Genuine native tables and local records used solely for size arithmetic; implemented tables have at least one method.",
+    "configurations": "Native Go 1.27.0 direct standard-library fixture. 51,004 profiles, including genuine one-, two-, and three-method tables, a zero marker, and PCG (17,0), (103,0), (2027,0), 17,000 per seed.",
+    "theorems": [
+      "GoLean.Internal.ABI.itabSize_example"
+    ],
+    "check": "difftest/internal/abi/descriptor-layout/check.go"
+  },
+  "ITabTypeOff": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/ABI/DescriptorLayout.lean",
+    "model_symbol": "GoLean.Internal.ABI.itabTypeOff",
+    "claim": "Returns the compilation target offset of the concrete type pointer in an interface table.",
+    "limits": "Supported target pointer widths of four and eight bytes.",
+    "configurations": "Native Go 1.27.0 direct standard-library fixture. Both target widths passed as arguments and one native unsafe.Offsetof comparison.",
+    "theorems": [
+      "GoLean.Internal.ABI.itabTypeOff_example"
+    ],
+    "check": "difftest/internal/abi/descriptor-layout/check.go"
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "Make": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unique/Handles.lean",
+    "model_symbol": "GoLean.Unique.make",
+    "claim": "Interns equal comparable inputs to the same live identity, preserving the initial representative and assigning unequal inputs distinct identities.",
+    "limits": "Sequential calls with live handles. Tests strings, zero-size structs, float-containing structs and pointer-containing structs. GC cleanup and concurrent map mechanics remain outside scope.",
+    "configurations": "darwin/arm64. 196 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), including signed zero and NaN values.",
+    "theorems": [
+      "GoLean.Unique.make_empty"
+    ],
+    "check": "difftest/unique/handles/check.go"
+  },
+  "Handle.Value": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unique/Handles.lean",
+    "model_symbol": "GoLean.Unique.value",
+    "claim": "Returns the representative shallowly and panics when called on the zero handle.",
+    "limits": "Sequential calls with live handles. Tests strings, zero-size structs, float-containing structs and pointer-containing structs. GC cleanup and concurrent map mechanics remain outside scope.",
+    "configurations": "darwin/arm64. 196 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), including signed zero and NaN values.",
+    "theorems": [
+      "GoLean.Unique.value_zero"
+    ],
+    "check": "difftest/unique/handles/check.go"
+  },
+  "makeCloneSeq": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unique/CloneLayout.lean",
+    "model_symbol": "GoLean.Unique.makeCloneSeq",
+    "claim": "Selects direct string offsets for strings, structs and arrays without following pointers or interfaces.",
+    "limits": "Valid ABI type descriptors and offset arithmetic without overflow. The fixture varies nested struct and array layouts, alignment, zero-length arrays and indirect field kinds.",
+    "configurations": "darwin/arm64. 625 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing exact ordered offsets and preservation of destination prefixes.",
+    "theorems": [
+      "GoLean.Unique.makeCloneSeq_nil"
+    ],
+    "check": "difftest/unique/clone-layout/check.go",
+    "review_sources": [
+      "difftest/unique/clone-layout/testdata/clone_layout_test.go"
+    ]
+  },
+  "buildStructCloneSeq": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unique/CloneLayout.lean",
+    "model_symbol": "GoLean.Unique.buildStructCloneSeq",
+    "claim": "Appends each nested string offset in field order using the supplied base offset.",
+    "limits": "Valid ABI type descriptors and offset arithmetic without overflow. The fixture varies nested struct and array layouts, alignment, zero-length arrays and indirect field kinds.",
+    "configurations": "darwin/arm64. 625 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing exact ordered offsets and preservation of destination prefixes.",
+    "theorems": [
+      "GoLean.Unique.buildStructCloneSeq_empty"
+    ],
+    "check": "difftest/unique/clone-layout/check.go",
+    "review_sources": [
+      "difftest/unique/clone-layout/testdata/clone_layout_test.go"
+    ]
+  },
+  "buildArrayCloneSeq": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unique/CloneLayout.lean",
+    "model_symbol": "GoLean.Unique.buildArrayCloneSeq",
+    "claim": "Appends offsets in element order and rounds the running absolute offset to element alignment.",
+    "limits": "Valid ABI type descriptors and offset arithmetic without overflow. The fixture varies nested struct and array layouts, alignment, zero-length arrays and indirect field kinds.",
+    "configurations": "darwin/arm64. 625 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing exact ordered offsets and preservation of destination prefixes.",
+    "theorems": [
+      "GoLean.Unique.buildArrayCloneSeq_empty"
+    ],
+    "check": "difftest/unique/clone-layout/check.go",
+    "review_sources": [
+      "difftest/unique/clone-layout/testdata/clone_layout_test.go"
+    ]
+  },
+  "clone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unique/Clone.lean",
+    "model_symbol": "GoLean.Unique.clone",
+    "claim": "Copies strings selected by the clone sequence to independent backing storage while preserving string bytes and shallow indirect fields.",
+    "limits": "Valid clone offsets in nested array and struct values, distinct abstract storage identities, and non-overlapping string slots. Empty strings are compared by content. Escape-analysis behavior is outside scope.",
+    "configurations": "darwin/arm64. 256 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), including aliased source strings and every subset of four direct string slots.",
+    "theorems": [
+      "GoLean.Unique.clone_emptySequence",
+      "GoLean.Unique.clone_nonemptyCopies"
+    ],
+    "check": "difftest/unique/clone/check.go",
+    "review_sources": [
+      "difftest/unique/clone/testdata/clone_test.go"
+    ]
+  },
+  "newEntryNode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unique/Nodes.lean",
+    "model_symbol": "GoLean.Unique.newEntryNode",
+    "claim": "Initializes an entry tag, key pointer and weak reference, preserves the supplied hash and leaves overflow empty.",
+    "limits": "Sequential direct calls, nonnil concrete nodes and live strong key references. Projects pointer identities and the child occupancy mask; concurrent mutation and GC do not enter the modeled domain.",
+    "configurations": "darwin/arm64. 48 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing tags, fields, child occupancy and wrong-kind panics.",
+    "theorems": [
+      "GoLean.Unique.newEntryNode_key"
+    ],
+    "check": "difftest/unique/nodes/check.go",
+    "review_sources": [
+      "difftest/unique/nodes/testdata/nodes_test.go"
+    ]
+  },
+  "newIndirectNode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unique/Nodes.lean",
+    "model_symbol": "GoLean.Unique.newIndirectNode",
+    "claim": "Initializes an indirect node with the supplied parent and initially empty children.",
+    "limits": "Sequential direct calls, nonnil concrete nodes and live strong key references. Projects pointer identities and the child occupancy mask; concurrent mutation and GC do not enter the modeled domain.",
+    "configurations": "darwin/arm64. 48 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing tags, fields, child occupancy and wrong-kind panics.",
+    "theorems": [
+      "GoLean.Unique.newIndirectNode_empty"
+    ],
+    "check": "difftest/unique/nodes/check.go",
+    "review_sources": [
+      "difftest/unique/nodes/testdata/nodes_test.go"
+    ]
+  },
+  "indirect.empty": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unique/Nodes.lean",
+    "model_symbol": "GoLean.Unique.indirectEmpty",
+    "claim": "Reports whether all child slots are empty.",
+    "limits": "Sequential direct calls, nonnil concrete nodes and live strong key references. Projects pointer identities and the child occupancy mask; concurrent mutation and GC do not enter the modeled domain.",
+    "configurations": "darwin/arm64. 48 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing tags, fields, child occupancy and wrong-kind panics.",
+    "theorems": [
+      "GoLean.Unique.indirectEmpty_used"
+    ],
+    "check": "difftest/unique/nodes/check.go",
+    "review_sources": [
+      "difftest/unique/nodes/testdata/nodes_test.go"
+    ]
+  },
+  "node.entry": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unique/Nodes.lean",
+    "model_symbol": "GoLean.Unique.nodeEntry",
+    "claim": "Returns the same entry for a correctly tagged node and panics on an indirect node.",
+    "limits": "Sequential direct calls, nonnil concrete nodes and live strong key references. Projects pointer identities and the child occupancy mask; concurrent mutation and GC do not enter the modeled domain.",
+    "configurations": "darwin/arm64. 48 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing tags, fields, child occupancy and wrong-kind panics.",
+    "theorems": [
+      "GoLean.Unique.nodeEntry_only"
+    ],
+    "check": "difftest/unique/nodes/check.go",
+    "review_sources": [
+      "difftest/unique/nodes/testdata/nodes_test.go"
+    ]
+  },
+  "node.indirect": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unique/Nodes.lean",
+    "model_symbol": "GoLean.Unique.nodeIndirect",
+    "claim": "Returns the same indirect node for a correctly tagged node and panics on an entry node.",
+    "limits": "Sequential direct calls, nonnil concrete nodes and live strong key references. Projects pointer identities and the child occupancy mask; concurrent mutation and GC do not enter the modeled domain.",
+    "configurations": "darwin/arm64. 48 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing tags, fields, child occupancy and wrong-kind panics.",
+    "theorems": [
+      "GoLean.Unique.nodeIndirect_only"
+    ],
+    "check": "difftest/unique/nodes/check.go",
+    "review_sources": [
+      "difftest/unique/nodes/testdata/nodes_test.go"
+    ]
+  },
+  "entry.lookup": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unique/CollisionChain.lean",
+    "model_symbol": "GoLean.Unique.entryLookup",
+    "claim": "Returns the first live equal key and its corresponding weak identity.",
+    "limits": "Sequential operations on live or zero weak pointers and supplied 64-bit hashes. Expired nonzero weak identities, hash exhaustion, and concurrent mutation remain outside the tested domain.",
+    "configurations": "darwin/arm64. 378 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing lookup identities, depth 0–15 traversal and prune order.",
+    "theorems": [
+      "GoLean.Unique.entryLookup_empty"
+    ],
+    "check": "difftest/unique/collision-chain/check.go",
+    "review_sources": [
+      "difftest/unique/collision-chain/testdata/collision_chain_test.go"
+    ]
+  },
+  "entry.hasWeakPointer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unique/CollisionChain.lean",
+    "model_symbol": "GoLean.Unique.hasWeakPointer",
+    "claim": "Searches the chain for an exact weak identity, including the zero weak pointer.",
+    "limits": "Sequential operations on live or zero weak pointers and supplied 64-bit hashes. Expired nonzero weak identities, hash exhaustion, and concurrent mutation remain outside the tested domain.",
+    "configurations": "darwin/arm64. 378 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing lookup identities, depth 0–15 traversal and prune order.",
+    "theorems": [
+      "GoLean.Unique.hasWeakPointer_empty"
+    ],
+    "check": "difftest/unique/collision-chain/check.go",
+    "review_sources": [
+      "difftest/unique/collision-chain/testdata/collision_chain_test.go"
+    ]
+  },
+  "entry.prune": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unique/CollisionChain.lean",
+    "model_symbol": "GoLean.Unique.entryPrune",
+    "claim": "Removes nil-key entries from the chain while retaining live entries in order.",
+    "limits": "Sequential operations on live or zero weak pointers and supplied 64-bit hashes. Expired nonzero weak identities, hash exhaustion, and concurrent mutation remain outside the tested domain.",
+    "configurations": "darwin/arm64. 378 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing lookup identities, depth 0–15 traversal and prune order.",
+    "theorems": [
+      "GoLean.Unique.entryPrune_empty"
+    ],
+    "check": "difftest/unique/collision-chain/check.go",
+    "review_sources": [
+      "difftest/unique/collision-chain/testdata/collision_chain_test.go"
+    ]
+  },
+  "newCanonMap": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unique/CollisionChain.lean",
+    "model_symbol": "GoLean.Unique.newCanonMap",
+    "claim": "Initializes an empty root and a usable hash function for the key type. The model projects the initial root.",
+    "limits": "Sequential operations on live or zero weak pointers and supplied 64-bit hashes. Expired nonzero weak identities, hash exhaustion, and concurrent mutation remain outside the tested domain.",
+    "configurations": "darwin/arm64. 378 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing lookup identities, depth 0–15 traversal and prune order.",
+    "theorems": [
+      "GoLean.Unique.newCanonMap_empty"
+    ],
+    "check": "difftest/unique/collision-chain/check.go",
+    "review_sources": [
+      "difftest/unique/collision-chain/testdata/collision_chain_test.go"
+    ]
+  },
+  "canonMap.Load": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unique/CollisionChain.lean",
+    "model_symbol": "GoLean.Unique.canonLoad",
+    "claim": "Uses hash nibbles to traverse the trie and looks up the key in the selected collision chain.",
+    "limits": "Sequential operations on live or zero weak pointers and supplied 64-bit hashes. Expired nonzero weak identities, hash exhaustion, and concurrent mutation remain outside the tested domain.",
+    "configurations": "darwin/arm64. 378 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing lookup identities, depth 0–15 traversal and prune order.",
+    "theorems": [
+      "GoLean.Unique.canonLoad_empty"
+    ],
+    "check": "difftest/unique/collision-chain/check.go",
+    "review_sources": [
+      "difftest/unique/collision-chain/testdata/collision_chain_test.go"
+    ]
+  },
+  "canonMap.expand": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unique/Insertion.lean",
+    "model_symbol": "GoLean.Unique.canonExpand",
+    "claim": "Creates indirect nodes through the shared hash prefix or prepends a full collision to the overflow chain.",
+    "limits": "Sequential operations with supplied 64-bit hashes and stable live or zero weak pointers. Lock retries, GC schedules and exhausted-hash panics remain outside the tested domain.",
+    "configurations": "darwin/arm64. 192 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing shape, parent links, chain order and representative identity.",
+    "theorems": [
+      "GoLean.Unique.canonExpand_collision"
+    ],
+    "check": "difftest/unique/insertion/check.go",
+    "review_sources": [
+      "difftest/unique/insertion/testdata/insertion_test.go"
+    ]
+  },
+  "canonMap.LoadOrStore": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unique/Insertion.lean",
+    "model_symbol": "GoLean.Unique.loadOrStore",
+    "claim": "Reuses a live equal key or inserts a new representative, pruning dead entries and expanding the trie when needed.",
+    "limits": "Sequential operations with supplied 64-bit hashes and stable live or zero weak pointers. Lock retries, GC schedules and exhausted-hash panics remain outside the tested domain.",
+    "configurations": "darwin/arm64. 192 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing shape, parent links, chain order and representative identity.",
+    "theorems": [
+      "GoLean.Unique.loadOrStore_empty"
+    ],
+    "check": "difftest/unique/insertion/check.go",
+    "review_sources": [
+      "difftest/unique/insertion/testdata/insertion_test.go"
+    ]
+  },
+  "canonMap.cleanup": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Unique/Cleanup.lean",
+    "model_symbol": "GoLean.Unique.canonCleanup",
+    "claim": "Finds the weak identity, prunes dead entries, and disconnects empty ancestor branches while preserving live siblings.",
+    "limits": "Sequential traversal with supplied 64-bit hashes and stable weak snapshots. Zero weak references stand in for expired entries. Lock retries, GC scheduling and exhausted-hash panics remain outside the test domain.",
+    "configurations": "darwin/arm64. 744 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing final trie shape and disconnected dead branch count.",
+    "theorems": [
+      "GoLean.Unique.canonCleanup_empty"
+    ],
+    "check": "difftest/unique/cleanup/check.go",
+    "review_sources": [
+      "difftest/unique/cleanup/testdata/cleanup_test.go"
+    ]
+  },
+  "runtime_rand": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Sync/RuntimeRand.lean",
+    "model_symbol": "GoLean.Internal.Sync.runtimeRand",
+    "claim": "Links directly to runtime.rand and returns the full uint64 word produced by that function.",
+    "limits": "Lean models the linked result given a runtime word. Go checks the exact linked function value against runtime.rand and exercises live calls, with bit variation used as a smoke check. These tests do not compare exact draws, RNG state or distribution.",
+    "configurations": "Native Go 1.27.0 unique package overlay. Direct link identity and 60,007 unseeded live calls. Lean checks seven boundary words and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Sync.runtimeRand_preservesWord"
+    ],
+    "check": "difftest/unique/runtime-rand/check.go",
+    "review_sources": [
+      "difftest/unique/runtime-rand/testdata/export_test.go",
+      "difftest/unique/runtime-rand/testdata/probe_test.go"
+    ]
+  }
+}

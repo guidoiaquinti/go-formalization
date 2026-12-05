@@ -1,0 +1,50 @@
+{
+  "Cookie.Family": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Net/Internal/Socktest/Cookie.lean",
+    "model_symbol": "GoLean.Net.Internal.Socktest.cookieFamily",
+    "claim": "For any uint64 cookie, returns the unsigned value in bits 48 through 63 as a Go int.",
+    "limits": "The proof covers every 64-bit pattern and models the significant result bits. The comparison checks native Go int values, then normalizes the Type result to uint32 before comparison with Lean. Socket operations and cookie construction are outside this claim. 130 bit boundaries and 60,000 sampled words (seeds 17, 2718, 65537).",
+    "configurations": "Pinned native Go with an in-package overlay calling Cookie methods directly and a compiled Lean model.",
+    "theorems": [
+      "GoLean.Net.Internal.Socktest.cookieFamily_spec"
+    ],
+    "check": "difftest/net/internal/socktest/cookie/check.go",
+    "control": "difftest/net/internal/socktest/cookie/control/main.go",
+    "review_sources": [
+      "difftest/net/internal/socktest/cookie/testdata/cookie_test.go"
+    ]
+  },
+  "Cookie.Protocol": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Net/Internal/Socktest/Cookie.lean",
+    "model_symbol": "GoLean.Net.Internal.Socktest.cookieProtocol",
+    "claim": "For any uint64 cookie, returns the unsigned value in bits 0 through 7 as a Go int.",
+    "limits": "The proof covers every 64-bit pattern and models the significant result bits. The comparison checks native Go int values, then normalizes the Type result to uint32 before comparison with Lean. Socket operations and cookie construction are outside this claim. 130 bit boundaries and 60,000 sampled words (seeds 17, 2718, 65537).",
+    "configurations": "Pinned native Go with an in-package overlay calling Cookie methods directly and a compiled Lean model.",
+    "theorems": [
+      "GoLean.Net.Internal.Socktest.cookieProtocol_spec"
+    ],
+    "check": "difftest/net/internal/socktest/cookie/check.go",
+    "control": "difftest/net/internal/socktest/cookie/control/main.go",
+    "review_sources": [
+      "difftest/net/internal/socktest/cookie/testdata/cookie_test.go"
+    ]
+  },
+  "Cookie.Type": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Net/Internal/Socktest/Cookie.lean",
+    "model_symbol": "GoLean.Net.Internal.Socktest.cookieType",
+    "claim": "For any uint64 cookie, returns bits 16 through 47 converted to Go int, preserving the 32-bit pattern on both Go int widths.",
+    "limits": "The proof covers every 64-bit pattern and models the significant result bits. The comparison checks native Go int values, then normalizes the Type result to uint32 before comparison with Lean. Socket operations and cookie construction are outside this claim. 130 bit boundaries and 60,000 sampled words (seeds 17, 2718, 65537).",
+    "configurations": "Pinned native Go with an in-package overlay calling Cookie methods directly and a compiled Lean model.",
+    "theorems": [
+      "GoLean.Net.Internal.Socktest.cookieType_spec"
+    ],
+    "check": "difftest/net/internal/socktest/cookie/check.go",
+    "control": "difftest/net/internal/socktest/cookie/control/main.go",
+    "review_sources": [
+      "difftest/net/internal/socktest/cookie/testdata/cookie_test.go"
+    ]
+  }
+}

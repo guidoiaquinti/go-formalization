@@ -1,0 +1,2199 @@
+{
+  "Pt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/PointArithmetic.lean",
+    "check": "difftest/image/point-arithmetic/check.go",
+    "configurations": "Native Go 1.27.0 direct function and methods. 729 boundaries and 16,800 cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 51,129 profiles per symbol.",
+    "model_symbol": "GoLean.Image.pt",
+    "claim": "Copies the two coordinate arguments in order.",
+    "limits": "Go compares native int values against exact big.Int arithmetic followed by width normalization. Lean parameterizes the native word width.",
+    "theorems": [
+      "GoLean.Image.pt_coordinates"
+    ]
+  },
+  "Point.Add": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/PointArithmetic.lean",
+    "check": "difftest/image/point-arithmetic/check.go",
+    "configurations": "Native Go 1.27.0 direct function and methods. 729 boundaries and 16,800 cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 51,129 profiles per symbol.",
+    "model_symbol": "GoLean.Image.pointAdd",
+    "claim": "Adds matching coordinates with native-width signed wrapping.",
+    "limits": "Go compares native int values against exact big.Int arithmetic followed by width normalization. Lean parameterizes the native word width.",
+    "theorems": [
+      "GoLean.Image.pointAdd_comm"
+    ]
+  },
+  "Point.Sub": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/PointArithmetic.lean",
+    "check": "difftest/image/point-arithmetic/check.go",
+    "configurations": "Native Go 1.27.0 direct function and methods. 729 boundaries and 16,800 cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 51,129 profiles per symbol.",
+    "model_symbol": "GoLean.Image.pointSub",
+    "claim": "Subtracts matching coordinates with native-width signed wrapping.",
+    "limits": "Go compares native int values against exact big.Int arithmetic followed by width normalization. Lean parameterizes the native word width.",
+    "theorems": [
+      "GoLean.Image.pointSub_difference"
+    ]
+  },
+  "Point.Mul": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/PointArithmetic.lean",
+    "check": "difftest/image/point-arithmetic/check.go",
+    "configurations": "Native Go 1.27.0 direct function and methods. 729 boundaries and 16,800 cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 51,129 profiles per symbol.",
+    "model_symbol": "GoLean.Image.pointMul",
+    "claim": "Multiplies both coordinates by the same scalar with native-width signed wrapping.",
+    "limits": "Go compares native int values against exact big.Int arithmetic followed by width normalization. Lean parameterizes the native word width.",
+    "theorems": [
+      "GoLean.Image.pointMul_coordinates"
+    ]
+  },
+  "Point.Div": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/PointArithmetic.lean",
+    "check": "difftest/image/point-arithmetic/check.go",
+    "configurations": "Native Go 1.27.0 direct function and methods. 729 boundaries and 16,800 cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 51,129 profiles per symbol.",
+    "model_symbol": "GoLean.Image.pointDiv",
+    "claim": "Divides both coordinates rounding toward zero with native-width wrapping and panics on a zero divisor.",
+    "limits": "Go compares native int values against exact big.Int arithmetic followed by width normalization. Lean parameterizes the native word width.",
+    "theorems": [
+      "GoLean.Image.pointDiv_zero",
+      "GoLean.Image.pointDiv_nonzero"
+    ]
+  },
+  "Rect": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Rectangle.lean",
+    "check": "difftest/image/rectangle-dimensions/check.go",
+    "configurations": "Native Go 1.27.0 direct function and methods. 6,561 boundaries and 16,800 cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 56,961 profiles per symbol.",
+    "model_symbol": "GoLean.Image.rect",
+    "claim": "Orders each pair of input coordinates independently, preserving the axis assignment.",
+    "limits": "Go compares native int values including malformed rectangle endpoints and overflowing dimensions. Independent big.Int arithmetic supplies the dimension oracle; the Lean word width is parameterized.",
+    "theorems": [
+      "GoLean.Image.rect_reorder"
+    ]
+  },
+  "Rectangle.Canon": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Rectangle.lean",
+    "check": "difftest/image/rectangle-dimensions/check.go",
+    "configurations": "Native Go 1.27.0 direct function and methods. 6,561 boundaries and 16,800 cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 56,961 profiles per symbol.",
+    "model_symbol": "GoLean.Image.rectangleCanon",
+    "claim": "Orders both coordinate axes and preserves an already well-formed rectangle.",
+    "limits": "Go compares native int values including malformed rectangle endpoints and overflowing dimensions. Independent big.Int arithmetic supplies the dimension oracle; the Lean word width is parameterized.",
+    "theorems": [
+      "GoLean.Image.rectangleCanon_preserves"
+    ]
+  },
+  "Rectangle.Dx": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Rectangle.lean",
+    "check": "difftest/image/rectangle-dimensions/check.go",
+    "configurations": "Native Go 1.27.0 direct function and methods. 6,561 boundaries and 16,800 cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 56,961 profiles per symbol.",
+    "model_symbol": "GoLean.Image.rectangleDx",
+    "claim": "Computes the signed native-width wrapped difference between the X endpoints.",
+    "limits": "Go compares native int values including malformed rectangle endpoints and overflowing dimensions. Independent big.Int arithmetic supplies the dimension oracle; the Lean word width is parameterized.",
+    "theorems": [
+      "GoLean.Image.rectangleDx_size"
+    ]
+  },
+  "Rectangle.Dy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Rectangle.lean",
+    "check": "difftest/image/rectangle-dimensions/check.go",
+    "configurations": "Native Go 1.27.0 direct function and methods. 6,561 boundaries and 16,800 cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 56,961 profiles per symbol.",
+    "model_symbol": "GoLean.Image.rectangleDy",
+    "claim": "Computes the signed native-width wrapped difference between the Y endpoints.",
+    "limits": "Go compares native int values including malformed rectangle endpoints and overflowing dimensions. Independent big.Int arithmetic supplies the dimension oracle; the Lean word width is parameterized.",
+    "theorems": [
+      "GoLean.Image.rectangleDy_size"
+    ]
+  },
+  "Rectangle.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Rectangle.lean",
+    "check": "difftest/image/rectangle-dimensions/check.go",
+    "configurations": "Native Go 1.27.0 direct function and methods. 6,561 boundaries and 16,800 cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 56,961 profiles per symbol.",
+    "model_symbol": "GoLean.Image.rectangleSize",
+    "claim": "Returns both native-width wrapped dimensions in coordinate order.",
+    "limits": "Go compares native int values including malformed rectangle endpoints and overflowing dimensions. Independent big.Int arithmetic supplies the dimension oracle; the Lean word width is parameterized.",
+    "theorems": [
+      "GoLean.Image.rectangleSize_coordinates"
+    ]
+  },
+  "Rectangle.Empty": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Rectangle.lean",
+    "check": "difftest/image/rectangle-dimensions/check.go",
+    "configurations": "Native Go 1.27.0 direct function and methods. 6,561 boundaries and 16,800 cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 56,961 profiles per symbol.",
+    "model_symbol": "GoLean.Image.rectangleEmpty",
+    "claim": "Reports empty when either upper endpoint is less than or equal to its lower endpoint, independently of wrapped dimensions.",
+    "limits": "Go compares native int values including malformed rectangle endpoints and overflowing dimensions. Independent big.Int arithmetic supplies the dimension oracle; the Lean word width is parameterized.",
+    "theorems": [
+      "GoLean.Image.rectangleEmpty_iff"
+    ]
+  },
+  "Point.Eq": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RectangleRelations.lean",
+    "check": "difftest/image/rectangle-relations/check.go",
+    "configurations": "Native Go 1.27.0 direct methods. 65,536 bounded rectangle pairs using endpoints -1, 0, 1, and 2, and 16,800 full-width cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 115,936 profiles per symbol.",
+    "model_symbol": "GoLean.Image.pointEq",
+    "claim": "Compares both coordinates for exact equality.",
+    "limits": "Go compares native int endpoints. Bounded rectangle pairs use a lattice point set oracle, with explicit handling of which empty endpoint representation the API returns. Full-width pairs use integer comparisons.",
+    "theorems": [
+      "GoLean.Image.pointEq_refl"
+    ]
+  },
+  "Point.In": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RectangleRelations.lean",
+    "check": "difftest/image/rectangle-relations/check.go",
+    "configurations": "Native Go 1.27.0 direct methods. 65,536 bounded rectangle pairs using endpoints -1, 0, 1, and 2, and 16,800 full-width cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 115,936 profiles per symbol.",
+    "model_symbol": "GoLean.Image.pointIn",
+    "claim": "Tests half-open containment on both axes with exclusive upper edges.",
+    "limits": "Go compares native int endpoints. Bounded rectangle pairs use a lattice point set oracle, with explicit handling of which empty endpoint representation the API returns. Full-width pairs use integer comparisons.",
+    "theorems": [
+      "GoLean.Image.pointIn_upperX"
+    ]
+  },
+  "Rectangle.Eq": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RectangleRelations.lean",
+    "check": "difftest/image/rectangle-relations/check.go",
+    "configurations": "Native Go 1.27.0 direct methods. 65,536 bounded rectangle pairs using endpoints -1, 0, 1, and 2, and 16,800 full-width cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 115,936 profiles per symbol.",
+    "model_symbol": "GoLean.Image.rectangleEq",
+    "claim": "Treats identical endpoints or any two empty rectangles as equal.",
+    "limits": "Go compares native int endpoints. Bounded rectangle pairs use a lattice point set oracle, with explicit handling of which empty endpoint representation the API returns. Full-width pairs use integer comparisons.",
+    "theorems": [
+      "GoLean.Image.rectangleEq_empty"
+    ]
+  },
+  "Rectangle.In": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RectangleRelations.lean",
+    "check": "difftest/image/rectangle-relations/check.go",
+    "configurations": "Native Go 1.27.0 direct methods. 65,536 bounded rectangle pairs using endpoints -1, 0, 1, and 2, and 16,800 full-width cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 115,936 profiles per symbol.",
+    "model_symbol": "GoLean.Image.rectangleIn",
+    "claim": "Treats an empty first rectangle as contained; otherwise checks both bounds for containment.",
+    "limits": "Go compares native int endpoints. Bounded rectangle pairs use a lattice point set oracle, with explicit handling of which empty endpoint representation the API returns. Full-width pairs use integer comparisons.",
+    "theorems": [
+      "GoLean.Image.rectangleIn_empty"
+    ]
+  },
+  "Rectangle.Overlaps": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RectangleRelations.lean",
+    "check": "difftest/image/rectangle-relations/check.go",
+    "configurations": "Native Go 1.27.0 direct methods. 65,536 bounded rectangle pairs using endpoints -1, 0, 1, and 2, and 16,800 full-width cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 115,936 profiles per symbol.",
+    "model_symbol": "GoLean.Image.rectangleOverlaps",
+    "claim": "Requires a nonempty overlap on both axes and excludes every empty input rectangle.",
+    "limits": "Go compares native int endpoints. Bounded rectangle pairs use a lattice point set oracle, with explicit handling of which empty endpoint representation the API returns. Full-width pairs use integer comparisons.",
+    "theorems": [
+      "GoLean.Image.rectangleOverlaps_empty"
+    ]
+  },
+  "Rectangle.Intersect": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RectangleRelations.lean",
+    "check": "difftest/image/rectangle-relations/check.go",
+    "configurations": "Native Go 1.27.0 direct methods. 65,536 bounded rectangle pairs using endpoints -1, 0, 1, and 2, and 16,800 full-width cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 115,936 profiles per symbol.",
+    "model_symbol": "GoLean.Image.rectangleIntersect",
+    "claim": "Returns the maximum lower bounds and minimum upper bounds, replacing every empty result with the zero rectangle.",
+    "limits": "Go compares native int endpoints. Bounded rectangle pairs use a lattice point set oracle, with explicit handling of which empty endpoint representation the API returns. Full-width pairs use integer comparisons.",
+    "theorems": [
+      "GoLean.Image.rectangleIntersect_comm"
+    ]
+  },
+  "Rectangle.Union": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RectangleRelations.lean",
+    "check": "difftest/image/rectangle-relations/check.go",
+    "configurations": "Native Go 1.27.0 direct methods. 65,536 bounded rectangle pairs using endpoints -1, 0, 1, and 2, and 16,800 full-width cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 115,936 profiles per symbol.",
+    "model_symbol": "GoLean.Image.rectangleUnion",
+    "claim": "Returns the bounding rectangle of nonempty inputs and returns the other operand when an input is empty, with the left-operand test first.",
+    "limits": "Go compares native int endpoints. Bounded rectangle pairs use a lattice point set oracle, with explicit handling of which empty endpoint representation the API returns. Full-width pairs use integer comparisons.",
+    "theorems": [
+      "GoLean.Image.rectangleUnion_empty"
+    ]
+  },
+  "Rectangle.Add": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RectangleTransforms.lean",
+    "check": "difftest/image/rectangle-transforms/check.go",
+    "configurations": "Native Go 1.27.0 direct methods. 2,189 signed and half-open boundary cases, and 16,800 full-width cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 52,589 profiles per symbol.",
+    "model_symbol": "GoLean.Image.rectangleAdd",
+    "claim": "Translates both endpoints by the supplied point with native-width wrapping.",
+    "limits": "Go compares native signed int geometry, including malformed endpoint order and intentional characterization of overflow. The Lean model parameterizes width and represents color identities symbolically.",
+    "theorems": [
+      "GoLean.Image.rectangleAdd_lower"
+    ]
+  },
+  "Rectangle.Sub": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RectangleTransforms.lean",
+    "check": "difftest/image/rectangle-transforms/check.go",
+    "configurations": "Native Go 1.27.0 direct methods. 2,189 signed and half-open boundary cases, and 16,800 full-width cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 52,589 profiles per symbol.",
+    "model_symbol": "GoLean.Image.rectangleSub",
+    "claim": "Subtracts the point from both endpoints with native-width wrapping.",
+    "limits": "Go compares native signed int geometry, including malformed endpoint order and intentional characterization of overflow. The Lean model parameterizes width and represents color identities symbolically.",
+    "theorems": [
+      "GoLean.Image.rectangleSub_upper"
+    ]
+  },
+  "Rectangle.Inset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RectangleTransforms.lean",
+    "check": "difftest/image/rectangle-transforms/check.go",
+    "configurations": "Native Go 1.27.0 direct methods. 2,189 signed and half-open boundary cases, and 16,800 full-width cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 52,589 profiles per symbol.",
+    "model_symbol": "GoLean.Image.rectangleInset",
+    "claim": "Insets by the distance on both axes with native signed arithmetic, collapsing short dimensions to a midpoint after the wrapped comparisons.",
+    "limits": "Go compares native signed int geometry, including malformed endpoint order and intentional characterization of overflow. The Lean model parameterizes width and represents color identities symbolically.",
+    "theorems": [
+      "GoLean.Image.rectangleInset_collapseX"
+    ]
+  },
+  "Rectangle.At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RectangleTransforms.lean",
+    "check": "difftest/image/rectangle-transforms/check.go",
+    "configurations": "Native Go 1.27.0 direct methods. 2,189 signed and half-open boundary cases, and 16,800 full-width cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 52,589 profiles per symbol.",
+    "model_symbol": "GoLean.Image.rectangleAt",
+    "claim": "Returns opaque Alpha16 inside the half-open bounds and transparent Alpha16 otherwise.",
+    "limits": "Go compares native signed int geometry, including malformed endpoint order and intentional characterization of overflow. The Lean model parameterizes width and represents color identities symbolically.",
+    "theorems": [
+      "GoLean.Image.rectangleAt_inside"
+    ]
+  },
+  "Rectangle.RGBA64At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RectangleTransforms.lean",
+    "check": "difftest/image/rectangle-transforms/check.go",
+    "configurations": "Native Go 1.27.0 direct methods. 2,189 signed and half-open boundary cases, and 16,800 full-width cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 52,589 profiles per symbol.",
+    "model_symbol": "GoLean.Image.rectangleRGBA64At",
+    "claim": "Returns four full-scale channels inside the half-open bounds and four zero channels outside.",
+    "limits": "Go compares native signed int geometry, including malformed endpoint order and intentional characterization of overflow. The Lean model parameterizes width and represents color identities symbolically.",
+    "theorems": [
+      "GoLean.Image.rectangleRGBA64At_outside"
+    ]
+  },
+  "Rectangle.Bounds": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RectangleTransforms.lean",
+    "check": "difftest/image/rectangle-transforms/check.go",
+    "configurations": "Native Go 1.27.0 direct methods. 2,189 signed and half-open boundary cases, and 16,800 full-width cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 52,589 profiles per symbol.",
+    "model_symbol": "GoLean.Image.rectangleBounds",
+    "claim": "Returns the original rectangle, preserving the exact endpoint representation.",
+    "limits": "Go compares native signed int geometry, including malformed endpoint order and intentional characterization of overflow. The Lean model parameterizes width and represents color identities symbolically.",
+    "theorems": [
+      "GoLean.Image.rectangleBounds_self"
+    ]
+  },
+  "Rectangle.ColorModel": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RectangleTransforms.lean",
+    "check": "difftest/image/rectangle-transforms/check.go",
+    "configurations": "Native Go 1.27.0 direct methods. 2,189 signed and half-open boundary cases, and 16,800 full-width cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 52,589 profiles per symbol.",
+    "model_symbol": "GoLean.Image.rectangleColorModel",
+    "claim": "Returns the Alpha16Model singleton regardless of bounds.",
+    "limits": "Go compares native signed int geometry, including malformed endpoint order and intentional characterization of overflow. The Lean model parameterizes width and represents color identities symbolically.",
+    "theorems": [
+      "GoLean.Image.rectangleColorModel_alpha16"
+    ]
+  },
+  "Point.Mod": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/GeometryExtras.lean",
+    "check": "difftest/image/point-mod-string/check.go",
+    "configurations": "Native Go 1.27.0 direct methods. 176 boundaries and 16,800 cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 50,576 profiles per method.",
+    "model_symbol": "GoLean.Image.pointMod",
+    "claim": "Applies signed native-width offset and remainder arithmetic separately to each axis and panics on a zero span.",
+    "limits": "Characterizes the pinned arithmetic, including overflow and malformed rectangles. Exact geometric congruence may fail when intermediate subtraction wraps.",
+    "theorems": [
+      "GoLean.Image.pointMod_zeroSpan"
+    ]
+  },
+  "Point.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/GeometryExtras.lean",
+    "check": "difftest/image/point-mod-string/check.go",
+    "configurations": "Native Go 1.27.0 direct methods. 176 boundaries and 16,800 cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 50,576 profiles per method.",
+    "model_symbol": "GoLean.Image.pointString",
+    "claim": "Formats signed coordinates as a parenthesized comma-separated decimal pair.",
+    "limits": "Go compares exact strings, including signed extrema.",
+    "theorems": [
+      "GoLean.Image.pointString_coordinates"
+    ]
+  },
+  "Rectangle.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/GeometryExtras.lean",
+    "check": "difftest/image/point-mod-string/check.go",
+    "configurations": "Native Go 1.27.0 direct methods. 176 boundaries and 16,800 cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 50,576 profiles per method.",
+    "model_symbol": "GoLean.Image.rectangleString",
+    "claim": "Formats the two original endpoint pairs separated by a hyphen, preserving their order.",
+    "limits": "Go compares exact strings including malformed endpoint order.",
+    "theorems": [
+      "GoLean.Image.rectangleString_endpoints"
+    ]
+  },
+  "add2NonNeg": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/BufferLength.lean",
+    "check": "difftest/image/buffer-length/check.go",
+    "configurations": "Native Go 1.27.0 direct test overlay. 513 boundaries and 16,800 cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 50,913 profiles per helper.",
+    "model_symbol": "GoLean.Image.add2NonNeg",
+    "claim": "Returns -1 on negative operands or a sum that cannot fit in native int, otherwise returns the sum.",
+    "limits": "Checks full-width signed inputs against a big.Int oracle.",
+    "theorems": [
+      "GoLean.Image.add2NonNeg_negative"
+    ]
+  },
+  "mul3NonNeg": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/BufferLength.lean",
+    "check": "difftest/image/buffer-length/check.go",
+    "configurations": "Native Go 1.27.0 direct test overlay. 513 boundaries and 16,800 cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 50,913 profiles per helper.",
+    "model_symbol": "GoLean.Image.mul3NonNeg",
+    "claim": "Returns -1 on negative operands, overflow at either 64-bit multiplication, or a product that cannot fit in native int.",
+    "limits": "Checks both multiplication stages, including an overflowing first product followed by zero.",
+    "theorems": [
+      "GoLean.Image.mul3NonNeg_intermediate"
+    ]
+  },
+  "pixelBufferLength": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/BufferLength.lean",
+    "check": "difftest/image/buffer-length/check.go",
+    "configurations": "Native Go 1.27.0 direct test overlay. 513 boundaries and 16,800 cases per PCG seed pair (17,intBits), (103,intBits), and (2027,intBits). 50,913 profiles per helper.",
+    "model_symbol": "GoLean.Image.pixelBufferLength",
+    "claim": "Returns the checked product of byte stride per pixel and signed wrapped dimensions or panics with the image type in the diagnostic.",
+    "limits": "Checks arithmetic and exact panic message without allocating a pixel buffer.",
+    "theorems": [
+      "GoLean.Image.pixelBufferLength_negative"
+    ]
+  },
+  "NewRGBA": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBAAccess.lean",
+    "check": "difftest/image/rgba-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 34 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.newRGBA",
+    "claim": "Preserves the original rectangle, computes the native-width stride and allocates a zeroed non-nil buffer with equal length and capacity. Rejects negative or arithmetic-overflowing sizes with the pinned diagnostic.",
+    "limits": "Successful non-empty allocations are bounded to 4096 bytes. Allocation failure for representable lengths is outside the model.",
+    "theorems": [
+      "GoLean.Image.newRGBA_checked_length"
+    ]
+  },
+  "RGBA.Bounds": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBAAccess.lean",
+    "check": "difftest/image/rgba-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 127 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.rgbaBounds",
+    "claim": "Returns the receiver rectangle with its original endpoints.",
+    "limits": "Non-nil receivers, including directly constructed values.",
+    "theorems": [
+      "GoLean.Image.rgbaBounds_preserves"
+    ]
+  },
+  "RGBA.ColorModel": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBAAccess.lean",
+    "check": "difftest/image/rgba-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 127 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.rgbaColorModel",
+    "claim": "Returns color.RGBAModel.",
+    "limits": "The model tags identity. The Go comparison checks the original color.Model value.",
+    "theorems": [
+      "GoLean.Image.rgbaColorModel_tag"
+    ]
+  },
+  "RGBA.PixOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBAAccess.lean",
+    "check": "difftest/image/rgba-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 127 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.rgbaPixOffset",
+    "claim": "Computes the native-width sum of row displacement times stride and column displacement times four, independently of membership.",
+    "limits": "Uses native width and exercises full-width coordinates and strides.",
+    "theorems": [
+      "GoLean.Image.rgbaPixOffset_axes"
+    ]
+  },
+  "RGBA.RGBAAt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBAAccess.lean",
+    "check": "difftest/image/rgba-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 127 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.rgbaRGBAAt",
+    "claim": "Returns zero channels outside the rectangle and reads four consecutive bytes inside. An inaccessible byte range panics.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.rgbaRGBAAt_left"
+    ]
+  },
+  "RGBA.RGBA64At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBAAccess.lean",
+    "check": "difftest/image/rgba-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 127 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.rgbaRGBA64At",
+    "claim": "Returns the four byte channels expanded by repeating each byte in a uint16, zero outside the rectangle or a slice bounds panic for an inaccessible in-bounds pixel.",
+    "limits": "Samples malformed layouts and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.rgbaRGBA64At_expands"
+    ]
+  },
+  "RGBA.At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBAAccess.lean",
+    "check": "difftest/image/rgba-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 127 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.rgbaAt",
+    "claim": "Returns a color.Color with dynamic type color.RGBA and the byte channels from the pixel accessor, or propagates its panic.",
+    "limits": "Samples malformed layouts and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.rgbaAt_wraps"
+    ]
+  },
+  "RGBA.Set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBAMutate.lean",
+    "check": "difftest/image/rgba-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.rgbaSet",
+    "claim": "Ignores out-of-bounds writes before color conversion. Stores direct RGBA channels or converted high bytes and preserves branch order for callback and slice bounds panics.",
+    "limits": "Samples direct RGBA and a callback Color returning uint16-range channels or panicking. Records callback counts and bytes through capacity. Callbacks that mutate the image and a replaced RGBAModel are outside scope.",
+    "theorems": [
+      "GoLean.Image.rgbaSet_outside"
+    ]
+  },
+  "RGBA.SetRGBA": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBAMutate.lean",
+    "check": "difftest/image/rgba-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.rgbaSetRGBA",
+    "claim": "Writes the four byte channels at an in-bounds point, leaves other bytes intact, ignores out-of-bounds points and panics for an inaccessible in-bounds storage range.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.rgbaSetRGBA_outside"
+    ]
+  },
+  "RGBA.SetRGBA64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBAMutate.lean",
+    "check": "difftest/image/rgba-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.rgbaSetRGBA64",
+    "claim": "Writes the high byte of each uint16 channel in bounds, ignores out-of-bounds points and panics for an inaccessible in-bounds storage range.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.rgbaSetRGBA64_outside"
+    ]
+  },
+  "RGBA.SubImage": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBAMutate.lean",
+    "check": "difftest/image/rgba-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.rgbaSubImage",
+    "claim": "Returns a zero RGBA for an empty intersection, otherwise preserves stride and aliases the source buffer suffix beginning at the clipped upper left, or panics if the suffix is invalid.",
+    "limits": "Go checks the returned dynamic type and verifies sharing by modifying the first available byte. The model uses a backing-buffer offset to represent sharing.",
+    "theorems": [
+      "GoLean.Image.rgbaSubImage_empty"
+    ]
+  },
+  "RGBA.Opaque": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBAMutate.lean",
+    "check": "difftest/image/rgba-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.rgbaOpaque",
+    "claim": "Returns true for empty bounds or all alpha bytes equal to 255. Stops on the first nonopaque byte or panics on inaccessible alpha bytes encountered before that.",
+    "limits": "Tests small rectangle extents, nonwrapping scan indices and strides, including negative strides and short slices. Nil receivers are outside scope.",
+    "theorems": [
+      "GoLean.Image.rgbaOpaque_empty"
+    ]
+  },
+  "NewRGBA64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBA64Access.lean",
+    "check": "difftest/image/rgba64-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 34 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.newRGBA64",
+    "claim": "Preserves the original rectangle, computes the native-width eight-byte stride and allocates a zeroed non-nil buffer with equal length and capacity. Rejects negative or arithmetic-overflowing sizes with the pinned diagnostic.",
+    "limits": "Successful non-empty allocations are bounded to 4096 bytes. Allocation failure for representable lengths is outside the model.",
+    "theorems": [
+      "GoLean.Image.newRGBA64_checked_length"
+    ]
+  },
+  "RGBA64.Bounds": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBA64Access.lean",
+    "check": "difftest/image/rgba64-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 259 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.rgba64Bounds",
+    "claim": "Returns the receiver rectangle with its original endpoints.",
+    "limits": "Non-nil receivers, including directly constructed values.",
+    "theorems": [
+      "GoLean.Image.rgba64Bounds_preserves"
+    ]
+  },
+  "RGBA64.ColorModel": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBA64Access.lean",
+    "check": "difftest/image/rgba64-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 259 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.rgba64ColorModel",
+    "claim": "Returns color.RGBA64Model.",
+    "limits": "The model tags identity. The Go comparison checks the original color.Model value.",
+    "theorems": [
+      "GoLean.Image.rgba64ColorModel_tag"
+    ]
+  },
+  "RGBA64.PixOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBA64Access.lean",
+    "check": "difftest/image/rgba64-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 259 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.rgba64PixOffset",
+    "claim": "Computes the native-width row displacement times stride plus column displacement times eight, independently of membership.",
+    "limits": "Uses native width and exercises full-width coordinates and strides.",
+    "theorems": [
+      "GoLean.Image.rgba64PixOffset_axes"
+    ]
+  },
+  "RGBA64.RGBA64At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBA64Access.lean",
+    "check": "difftest/image/rgba64-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 259 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.rgba64RGBA64At",
+    "claim": "Returns zero channels outside the rectangle and decodes four big-endian channel pairs inside. An inaccessible byte range panics.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.rgba64RGBA64At_left"
+    ]
+  },
+  "RGBA64.At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBA64Access.lean",
+    "check": "difftest/image/rgba64-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 259 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.rgba64At",
+    "claim": "Returns a color.Color with dynamic type color.RGBA64 and the decoded channels, or propagates the pixel accessor panic.",
+    "limits": "Samples malformed layouts and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.rgba64At_wraps"
+    ]
+  },
+  "RGBA64.Set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBA64Mutate.lean",
+    "check": "difftest/image/rgba64-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 1,386 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.rgba64Set",
+    "claim": "Ignores out-of-bounds writes before color conversion. Stores direct or converted RGBA64 channels in big-endian order and preserves branch order for callback and slice bounds panics.",
+    "limits": "Samples direct RGBA64 and a callback Color returning uint16-range channels or panicking. Records callback counts and bytes through capacity. Callbacks that mutate the image and a replaced RGBA64Model are outside scope.",
+    "theorems": [
+      "GoLean.Image.rgba64Set_outside"
+    ]
+  },
+  "RGBA64.SetRGBA64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBA64Mutate.lean",
+    "check": "difftest/image/rgba64-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 1,386 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.rgba64SetRGBA64",
+    "claim": "Writes eight big-endian channel bytes in bounds, ignores out-of-bounds points and panics for an inaccessible in-bounds storage range.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.rgba64SetRGBA64_outside"
+    ]
+  },
+  "RGBA64.SubImage": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBA64Mutate.lean",
+    "check": "difftest/image/rgba64-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 1,386 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.rgba64SubImage",
+    "claim": "Returns a zero RGBA64 for an empty intersection, otherwise preserves stride and aliases the source buffer suffix beginning at the clipped upper left, or panics if the suffix is invalid.",
+    "limits": "Go checks the returned dynamic type and verifies sharing by modifying the first available byte. The model uses a backing-buffer offset to represent sharing.",
+    "theorems": [
+      "GoLean.Image.rgba64SubImage_empty"
+    ]
+  },
+  "RGBA64.Opaque": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/RGBA64Mutate.lean",
+    "check": "difftest/image/rgba64-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 1,386 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.rgba64Opaque",
+    "claim": "Returns true for empty bounds or all alpha pairs equal to 0xffff. Stops on the first nonopaque byte or panics on inaccessible alpha bytes encountered before that.",
+    "limits": "Tests small rectangle extents, nonwrapping scan indices and strides, including negative strides and short slices. Nil receivers are outside scope.",
+    "theorems": [
+      "GoLean.Image.rgba64Opaque_empty"
+    ]
+  },
+  "NewNRGBA": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBAAccess.lean",
+    "check": "difftest/image/nrgba-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 34 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.newNRGBA",
+    "claim": "Preserves the original rectangle, computes the native-width four-byte stride and allocates a zeroed non-nil buffer with equal length and capacity. Rejects negative or arithmetic-overflowing sizes with the pinned diagnostic.",
+    "limits": "Successful non-empty allocations are bounded to 4096 bytes. Allocation failure for representable lengths is outside the model.",
+    "theorems": [
+      "GoLean.Image.newNRGBA_checked_length"
+    ]
+  },
+  "NRGBA.Bounds": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBAAccess.lean",
+    "check": "difftest/image/nrgba-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgbaBounds",
+    "claim": "Returns the receiver rectangle with its original endpoints.",
+    "limits": "Non-nil receivers, including directly constructed values.",
+    "theorems": [
+      "GoLean.Image.nrgbaBounds_preserves"
+    ]
+  },
+  "NRGBA.ColorModel": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBAAccess.lean",
+    "check": "difftest/image/nrgba-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgbaColorModel",
+    "claim": "Returns color.NRGBAModel.",
+    "limits": "The model tags identity. The Go comparison checks the original color.Model value.",
+    "theorems": [
+      "GoLean.Image.nrgbaColorModel_tag"
+    ]
+  },
+  "NRGBA.PixOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBAAccess.lean",
+    "check": "difftest/image/nrgba-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgbaPixOffset",
+    "claim": "Computes the native-width row displacement times stride plus column displacement times four, independently of membership.",
+    "limits": "Uses native width and exercises full-width coordinates and strides.",
+    "theorems": [
+      "GoLean.Image.nrgbaPixOffset_axes"
+    ]
+  },
+  "NRGBA.NRGBAAt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBAAccess.lean",
+    "check": "difftest/image/nrgba-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgbaNRGBAAt",
+    "claim": "Returns zero channels outside the rectangle and reads four unpremultiplied bytes inside. An inaccessible byte range panics.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.nrgbaNRGBAAt_left"
+    ]
+  },
+  "NRGBA.RGBA64At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBAAccess.lean",
+    "check": "difftest/image/nrgba-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgbaRGBA64At",
+    "claim": "Returns premultiplied 16-bit RGB channels using byte expansion, multiplication by alpha and division by 255, with alpha expanded independently. Preserves the underlying accessor zero and panic branches.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences, and exercises every alpha byte with fixed RGB values. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.nrgbaRGBA64At_premultiplies"
+    ]
+  },
+  "NRGBA.At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBAAccess.lean",
+    "check": "difftest/image/nrgba-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgbaAt",
+    "claim": "Returns a color.Color with dynamic type color.NRGBA and the stored byte channels, or propagates the pixel accessor panic.",
+    "limits": "Samples malformed layouts and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.nrgbaAt_wraps"
+    ]
+  },
+  "NRGBA.Set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBAMutate.lean",
+    "check": "difftest/image/nrgba-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 2,856 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgbaSet",
+    "claim": "Ignores out-of-bounds writes before color conversion. Stores direct NRGBA or converted unpremultiplied bytes and preserves branch order for callback and slice bounds panics.",
+    "limits": "Samples direct NRGBA and a callback Color returning uint16-range channels or panicking. Records callback counts and bytes through capacity. Callbacks that mutate the image and a replaced NRGBAModel are outside scope.",
+    "theorems": [
+      "GoLean.Image.nrgbaSet_outside"
+    ]
+  },
+  "NRGBA.SetNRGBA": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBAMutate.lean",
+    "check": "difftest/image/nrgba-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 2,856 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgbaSetNRGBA",
+    "claim": "Writes the four unpremultiplied byte channels in bounds, ignores out-of-bounds points and panics for an inaccessible in-bounds storage range.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.nrgbaSetNRGBA_outside"
+    ]
+  },
+  "NRGBA.SetRGBA64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBAMutate.lean",
+    "check": "difftest/image/nrgba-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 2,856 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgbaSetRGBA64",
+    "claim": "Unpremultiplies RGB at intermediate alpha, skips division at zero and full alpha, and stores the high bytes of the resulting channels. Ignores out-of-bounds points and panics for an inaccessible in-bounds storage range.",
+    "limits": "Samples valid and malformed RGBA64 channel values, including nonzero RGB at zero alpha and RGB greater than alpha. Tests full backing bytes and length/capacity differences.",
+    "theorems": [
+      "GoLean.Image.nrgbaSetRGBA64_zero"
+    ]
+  },
+  "NRGBA.SubImage": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBAMutate.lean",
+    "check": "difftest/image/nrgba-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 2,856 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgbaSubImage",
+    "claim": "Returns a zero NRGBA for an empty intersection, otherwise preserves stride and aliases the source buffer suffix beginning at the clipped upper left, or panics if the suffix is invalid.",
+    "limits": "Go checks the returned dynamic type and verifies sharing by modifying the first available byte. The model uses a backing-buffer offset to represent sharing.",
+    "theorems": [
+      "GoLean.Image.nrgbaSubImage_empty"
+    ]
+  },
+  "NRGBA.Opaque": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBAMutate.lean",
+    "check": "difftest/image/nrgba-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 2,856 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgbaOpaque",
+    "claim": "Returns true for empty bounds or all alpha bytes equal to 255. Stops on the first nonopaque byte or panics on inaccessible alpha bytes encountered before that.",
+    "limits": "Tests small rectangle extents, nonwrapping scan indices and strides, including negative strides and short slices. Nil receivers are outside scope.",
+    "theorems": [
+      "GoLean.Image.nrgbaOpaque_empty"
+    ]
+  },
+  "NewNRGBA64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBA64Access.lean",
+    "check": "difftest/image/nrgba64-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 34 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.newNRGBA64",
+    "claim": "Preserves the original rectangle, computes the native-width eight-byte stride and allocates a zeroed non-nil buffer with equal length and capacity. Rejects negative or arithmetic-overflowing sizes with the pinned diagnostic.",
+    "limits": "Successful non-empty allocations are bounded to 4096 bytes. Allocation failure for representable lengths is outside the model.",
+    "theorems": [
+      "GoLean.Image.newNRGBA64_checked_length"
+    ]
+  },
+  "NRGBA64.Bounds": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBA64Access.lean",
+    "check": "difftest/image/nrgba64-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 1,027 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgba64Bounds",
+    "claim": "Returns the receiver rectangle with its original endpoints.",
+    "limits": "Non-nil receivers, including directly constructed values.",
+    "theorems": [
+      "GoLean.Image.nrgba64Bounds_preserves"
+    ]
+  },
+  "NRGBA64.ColorModel": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBA64Access.lean",
+    "check": "difftest/image/nrgba64-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 1,027 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgba64ColorModel",
+    "claim": "Returns color.NRGBA64Model.",
+    "limits": "The model tags identity. The Go comparison checks the original color.Model value.",
+    "theorems": [
+      "GoLean.Image.nrgba64ColorModel_tag"
+    ]
+  },
+  "NRGBA64.PixOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBA64Access.lean",
+    "check": "difftest/image/nrgba64-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 1,027 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgba64PixOffset",
+    "claim": "Computes the native-width row displacement times stride plus column displacement times eight, independently of membership.",
+    "limits": "Uses native width and exercises full-width coordinates and strides.",
+    "theorems": [
+      "GoLean.Image.nrgba64PixOffset_axes"
+    ]
+  },
+  "NRGBA64.NRGBA64At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBA64Access.lean",
+    "check": "difftest/image/nrgba64-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 1,027 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgba64NRGBA64At",
+    "claim": "Returns zero channels outside the rectangle and decodes four big-endian channel pairs inside without premultiplication. An inaccessible byte range panics.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.nrgba64NRGBA64At_left"
+    ]
+  },
+  "NRGBA64.RGBA64At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBA64Access.lean",
+    "check": "difftest/image/nrgba64-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 1,027 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgba64RGBA64At",
+    "claim": "Returns RGB channels scaled by alpha and divided by 65535, with alpha unchanged. Preserves the underlying accessor zero and panic branches.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. Targeted alpha values sweep the low range, high range and repeated-byte values. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.nrgba64RGBA64At_premultiplies"
+    ]
+  },
+  "NRGBA64.At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBA64Access.lean",
+    "check": "difftest/image/nrgba64-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 1,027 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgba64At",
+    "claim": "Returns a color.Color with dynamic type color.NRGBA64 and the stored channels, or propagates the pixel accessor panic.",
+    "limits": "Samples malformed layouts and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.nrgba64At_wraps"
+    ]
+  },
+  "NRGBA64.Set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBA64Mutate.lean",
+    "check": "difftest/image/nrgba64-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 5,544 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgba64Set",
+    "claim": "Ignores out-of-bounds writes before color conversion. Stores direct NRGBA64 or converted unpremultiplied channels in big-endian order and preserves callback and bounds panic ordering.",
+    "limits": "Samples direct NRGBA64 and a callback Color returning uint16-range channels or panicking. Records callback counts and bytes through capacity. Callbacks that mutate the image and a replaced NRGBA64Model are outside scope.",
+    "theorems": [
+      "GoLean.Image.nrgba64Set_outside"
+    ]
+  },
+  "NRGBA64.SetNRGBA64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBA64Mutate.lean",
+    "check": "difftest/image/nrgba64-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 5,544 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgba64SetNRGBA64",
+    "claim": "Writes the four unpremultiplied channels in big-endian order, ignores out-of-bounds points and panics for an inaccessible in-bounds storage range.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.nrgba64SetNRGBA64_outside"
+    ]
+  },
+  "NRGBA64.SetRGBA64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBA64Mutate.lean",
+    "check": "difftest/image/nrgba64-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 5,544 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgba64SetRGBA64",
+    "claim": "Unpremultiplies RGB at intermediate alpha, skips division at zero and full alpha, and stores the low 16 bits of the resulting channels in big-endian order. Ignores out-of-bounds points and panics on inaccessible storage.",
+    "limits": "Samples valid and malformed RGBA64 channel values, including nonzero RGB at zero alpha and RGB greater than alpha. Tests full backing bytes and length/capacity differences.",
+    "theorems": [
+      "GoLean.Image.nrgba64SetRGBA64_zero"
+    ]
+  },
+  "NRGBA64.SubImage": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBA64Mutate.lean",
+    "check": "difftest/image/nrgba64-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 5,544 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgba64SubImage",
+    "claim": "Returns a zero NRGBA64 for an empty intersection, otherwise preserves stride and aliases the source buffer suffix beginning at the clipped upper left, or panics if the suffix is invalid.",
+    "limits": "Go checks the returned dynamic type and verifies sharing by modifying the first available byte. The model uses a backing-buffer offset to represent sharing.",
+    "theorems": [
+      "GoLean.Image.nrgba64SubImage_empty"
+    ]
+  },
+  "NRGBA64.Opaque": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NRGBA64Mutate.lean",
+    "check": "difftest/image/nrgba64-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 5,544 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nrgba64Opaque",
+    "claim": "Returns true for empty bounds or all alpha pairs equal to 0xffff. Stops on the first nonopaque byte or panics on inaccessible alpha bytes encountered before that.",
+    "limits": "Tests small rectangle extents, nonwrapping scan indices and strides, including negative strides and short slices. Nil receivers are outside scope.",
+    "theorems": [
+      "GoLean.Image.nrgba64Opaque_empty"
+    ]
+  },
+  "NewAlpha": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/AlphaAccess.lean",
+    "check": "difftest/image/alpha-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 32 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.newAlpha",
+    "claim": "Preserves the original rectangle, uses its native-width width as stride and allocates a zeroed non-nil buffer with equal length and capacity. Rejects negative or arithmetic-overflowing sizes with the pinned diagnostic.",
+    "limits": "Successful non-empty allocations are bounded to 4096 bytes. Allocation failure for representable lengths is outside the model.",
+    "theorems": [
+      "GoLean.Image.newAlpha_checked_length"
+    ]
+  },
+  "Alpha.Bounds": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/AlphaAccess.lean",
+    "check": "difftest/image/alpha-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alphaBounds",
+    "claim": "Returns the receiver rectangle with its original endpoints.",
+    "limits": "Non-nil receivers, including directly constructed values.",
+    "theorems": [
+      "GoLean.Image.alphaBounds_preserves"
+    ]
+  },
+  "Alpha.ColorModel": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/AlphaAccess.lean",
+    "check": "difftest/image/alpha-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alphaColorModel",
+    "claim": "Returns color.AlphaModel.",
+    "limits": "The model tags identity. The Go comparison checks the original color.Model value.",
+    "theorems": [
+      "GoLean.Image.alphaColorModel_tag"
+    ]
+  },
+  "Alpha.PixOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/AlphaAccess.lean",
+    "check": "difftest/image/alpha-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alphaPixOffset",
+    "claim": "Computes the native-width row displacement times stride plus column displacement, independently of membership.",
+    "limits": "Uses native width and exercises full-width coordinates and strides.",
+    "theorems": [
+      "GoLean.Image.alphaPixOffset_axes"
+    ]
+  },
+  "Alpha.AlphaAt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/AlphaAccess.lean",
+    "check": "difftest/image/alpha-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alphaAlphaAt",
+    "claim": "Returns zero alpha outside the rectangle and reads one byte inside. An index outside the slice length panics.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.alphaAlphaAt_left"
+    ]
+  },
+  "Alpha.RGBA64At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/AlphaAccess.lean",
+    "check": "difftest/image/alpha-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alphaRGBA64At",
+    "claim": "Repeats the alpha byte in both octets of all four uint16 channels. Preserves the underlying accessor zero and panic branches.",
+    "limits": "Samples malformed layouts and every alpha byte. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.alphaRGBA64At_expands"
+    ]
+  },
+  "Alpha.At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/AlphaAccess.lean",
+    "check": "difftest/image/alpha-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alphaAt",
+    "claim": "Returns a color.Color with dynamic type color.Alpha and the stored byte, or propagates the pixel accessor panic.",
+    "limits": "Samples malformed layouts and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.alphaAt_wraps"
+    ]
+  },
+  "Alpha.Set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/AlphaMutate.lean",
+    "check": "difftest/image/alpha-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alphaSet",
+    "claim": "Ignores out-of-bounds writes before color conversion. Stores direct Alpha or the callback alpha high byte. Color conversion precedes the index assignment and can panic first.",
+    "limits": "Samples direct Alpha and a callback Color returning uint16-range alpha or panicking. Callbacks that mutate the image and a replaced AlphaModel are outside scope.",
+    "theorems": [
+      "GoLean.Image.alphaSet_outside"
+    ]
+  },
+  "Alpha.SetAlpha": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/AlphaMutate.lean",
+    "check": "difftest/image/alpha-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alphaSetAlpha",
+    "claim": "Writes the alpha byte in bounds, ignores out-of-bounds points and panics for a position beyond slice length.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.alphaSetAlpha_outside"
+    ]
+  },
+  "Alpha.SetRGBA64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/AlphaMutate.lean",
+    "check": "difftest/image/alpha-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alphaSetRGBA64",
+    "claim": "Writes the high alpha byte in bounds regardless of RGB, ignores out-of-bounds points and panics for a position beyond slice length.",
+    "limits": "Samples malformed layouts, varied RGB and alpha, non-nil receivers and length/capacity differences.",
+    "theorems": [
+      "GoLean.Image.alphaSetRGBA64_high"
+    ]
+  },
+  "Alpha.SubImage": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/AlphaMutate.lean",
+    "check": "difftest/image/alpha-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alphaSubImage",
+    "claim": "Returns a zero Alpha for an empty intersection, otherwise preserves stride and aliases the source buffer suffix beginning at the clipped upper left, or panics if the suffix is invalid.",
+    "limits": "Go checks the returned dynamic type and verifies sharing by modifying the first available byte. The model uses a backing-buffer offset to represent sharing.",
+    "theorems": [
+      "GoLean.Image.alphaSubImage_empty"
+    ]
+  },
+  "Alpha.Opaque": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/AlphaMutate.lean",
+    "check": "difftest/image/alpha-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alphaOpaque",
+    "claim": "Returns true for empty bounds or all alpha bytes equal to 255. Stops on the first nonopaque byte or panics on inaccessible alpha bytes encountered before that.",
+    "limits": "Tests small rectangle extents, nonwrapping scan indices and strides, including negative strides and short slices. Nil receivers are outside scope.",
+    "theorems": [
+      "GoLean.Image.alphaOpaque_empty"
+    ]
+  },
+  "NewAlpha16": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Alpha16Access.lean",
+    "check": "difftest/image/alpha16-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 34 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.newAlpha16",
+    "claim": "Preserves the original rectangle, computes the native-width two-byte stride and allocates a zeroed non-nil buffer with equal length and capacity. Rejects negative or arithmetic-overflowing sizes with the pinned diagnostic.",
+    "limits": "Successful non-empty allocations are bounded to 4096 bytes. Allocation failure for representable lengths is outside the model.",
+    "theorems": [
+      "GoLean.Image.newAlpha16_checked_length"
+    ]
+  },
+  "Alpha16.Bounds": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Alpha16Access.lean",
+    "check": "difftest/image/alpha16-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alpha16Bounds",
+    "claim": "Returns the receiver rectangle with its original endpoints.",
+    "limits": "Non-nil receivers, including directly constructed values.",
+    "theorems": [
+      "GoLean.Image.alpha16Bounds_preserves"
+    ]
+  },
+  "Alpha16.ColorModel": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Alpha16Access.lean",
+    "check": "difftest/image/alpha16-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alpha16ColorModel",
+    "claim": "Returns color.Alpha16Model.",
+    "limits": "The model tags identity. The Go comparison checks the original color.Model value.",
+    "theorems": [
+      "GoLean.Image.alpha16ColorModel_tag"
+    ]
+  },
+  "Alpha16.PixOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Alpha16Access.lean",
+    "check": "difftest/image/alpha16-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alpha16PixOffset",
+    "claim": "Computes the native-width row displacement times stride plus column displacement times two, independently of membership.",
+    "limits": "Uses native width and exercises full-width coordinates and strides.",
+    "theorems": [
+      "GoLean.Image.alpha16PixOffset_axes"
+    ]
+  },
+  "Alpha16.Alpha16At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Alpha16Access.lean",
+    "check": "difftest/image/alpha16-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alpha16Alpha16At",
+    "claim": "Returns zero alpha outside the rectangle and decodes two big-endian alpha bytes inside. An index outside slice length panics.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.alpha16Alpha16At_left"
+    ]
+  },
+  "Alpha16.RGBA64At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Alpha16Access.lean",
+    "check": "difftest/image/alpha16-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alpha16RGBA64At",
+    "claim": "Places the 16-bit alpha value in each channel. Preserves the underlying accessor zero and panic branches.",
+    "limits": "Samples malformed layouts and 256 targeted alpha words. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.alpha16RGBA64At_repeats"
+    ]
+  },
+  "Alpha16.At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Alpha16Access.lean",
+    "check": "difftest/image/alpha16-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alpha16At",
+    "claim": "Returns a color.Color with dynamic type color.Alpha16 and the stored word, or propagates the pixel accessor panic.",
+    "limits": "Samples malformed layouts and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.alpha16At_wraps"
+    ]
+  },
+  "Alpha16.Set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Alpha16Mutate.lean",
+    "check": "difftest/image/alpha16-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alpha16Set",
+    "claim": "Ignores out-of-bounds writes before color conversion. Stores direct Alpha16 or callback alpha in big-endian order. Callback panics precede writes, and a second index panic preserves the first write.",
+    "limits": "Samples direct Alpha16 and a callback Color returning uint16-range alpha or panicking. Callbacks that mutate the image and a replaced Alpha16Model are outside scope.",
+    "theorems": [
+      "GoLean.Image.alpha16Set_outside"
+    ]
+  },
+  "Alpha16.SetAlpha16": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Alpha16Mutate.lean",
+    "check": "difftest/image/alpha16-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alpha16SetAlpha16",
+    "claim": "Writes both alpha bytes in big-endian order at in-bounds points. Writes the high byte before a possible panic on the low-byte index, and ignores out-of-bounds points.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class and the backing bytes after a panic.",
+    "theorems": [
+      "GoLean.Image.alpha16SetAlpha16_partial"
+    ]
+  },
+  "Alpha16.SetRGBA64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Alpha16Mutate.lean",
+    "check": "difftest/image/alpha16-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alpha16SetRGBA64",
+    "claim": "Writes the two alpha bytes regardless of RGB at in-bounds points, preserving the first write if the second index panics.",
+    "limits": "Samples malformed layouts, varied RGB and alpha, non-nil receivers and length/capacity differences.",
+    "theorems": [
+      "GoLean.Image.alpha16SetRGBA64_alpha"
+    ]
+  },
+  "Alpha16.SubImage": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Alpha16Mutate.lean",
+    "check": "difftest/image/alpha16-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alpha16SubImage",
+    "claim": "Returns a zero Alpha16 for an empty intersection, otherwise preserves stride and aliases the source buffer suffix beginning at the clipped upper left, or panics if the suffix is invalid.",
+    "limits": "Go checks the returned dynamic type and verifies sharing by modifying the first available byte. The model uses a backing-buffer offset to represent sharing.",
+    "theorems": [
+      "GoLean.Image.alpha16SubImage_empty"
+    ]
+  },
+  "Alpha16.Opaque": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Alpha16Mutate.lean",
+    "check": "difftest/image/alpha16-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.alpha16Opaque",
+    "claim": "Returns true for empty bounds or all alpha pairs equal to 0xffff. Stops on the first nonopaque byte or panics on inaccessible alpha bytes encountered before that.",
+    "limits": "Tests small rectangle extents, nonwrapping scan indices and strides, including negative strides and short slices. Nil receivers are outside scope.",
+    "theorems": [
+      "GoLean.Image.alpha16Opaque_empty"
+    ]
+  },
+  "NewGray": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/GrayAccess.lean",
+    "check": "difftest/image/gray-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 32 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.newGray",
+    "claim": "Preserves the original rectangle, uses its native-width width as stride and allocates a zeroed non-nil buffer with equal length and capacity. Rejects negative or arithmetic-overflowing sizes with the pinned diagnostic.",
+    "limits": "Successful non-empty allocations are bounded to 4096 bytes. Allocation failure for representable lengths is outside the model.",
+    "theorems": [
+      "GoLean.Image.newGray_checked_length"
+    ]
+  },
+  "Gray.Bounds": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/GrayAccess.lean",
+    "check": "difftest/image/gray-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.grayBounds",
+    "claim": "Returns the receiver rectangle with its original endpoints.",
+    "limits": "Non-nil receivers, including directly constructed values.",
+    "theorems": [
+      "GoLean.Image.grayBounds_preserves"
+    ]
+  },
+  "Gray.ColorModel": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/GrayAccess.lean",
+    "check": "difftest/image/gray-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.grayColorModel",
+    "claim": "Returns color.GrayModel.",
+    "limits": "The model tags identity. The Go comparison checks the original color.Model value.",
+    "theorems": [
+      "GoLean.Image.grayColorModel_tag"
+    ]
+  },
+  "Gray.PixOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/GrayAccess.lean",
+    "check": "difftest/image/gray-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.grayPixOffset",
+    "claim": "Computes the native-width row displacement times stride plus column displacement, independently of membership.",
+    "limits": "Uses native width and exercises full-width coordinates and strides.",
+    "theorems": [
+      "GoLean.Image.grayPixOffset_axes"
+    ]
+  },
+  "Gray.GrayAt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/GrayAccess.lean",
+    "check": "difftest/image/gray-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.grayGrayAt",
+    "claim": "Returns zero grayscale outside the rectangle and reads one byte inside. An index outside slice length panics.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.grayGrayAt_left"
+    ]
+  },
+  "Gray.RGBA64At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/GrayAccess.lean",
+    "check": "difftest/image/gray-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.grayRGBA64At",
+    "claim": "Duplicates the gray byte into both octets of each RGB channel and returns full alpha even outside the image bounds. Propagates index panics.",
+    "limits": "Samples malformed layouts and every gray byte. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.grayRGBA64At_expands"
+    ]
+  },
+  "Gray.At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/GrayAccess.lean",
+    "check": "difftest/image/gray-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.grayAt",
+    "claim": "Returns a color.Color with dynamic type color.Gray and the stored byte, or propagates the pixel accessor panic.",
+    "limits": "Samples malformed layouts and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.grayAt_wraps"
+    ]
+  },
+  "Gray.Set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/GrayMutate.lean",
+    "check": "difftest/image/gray-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.graySet",
+    "claim": "Ignores out-of-bounds writes before color conversion. Stores direct Gray or weighted callback luminance. Color conversion precedes the index assignment and can panic first.",
+    "limits": "Samples direct Gray and a callback Color returning uint16-range RGB or panicking. Callbacks that mutate the image and a replaced GrayModel are outside scope.",
+    "theorems": [
+      "GoLean.Image.graySet_outside"
+    ]
+  },
+  "Gray.SetGray": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/GrayMutate.lean",
+    "check": "difftest/image/gray-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.graySetGray",
+    "claim": "Writes the gray byte in bounds, ignores out-of-bounds points and panics for a position beyond slice length.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.graySetGray_outside"
+    ]
+  },
+  "Gray.SetRGBA64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/GrayMutate.lean",
+    "check": "difftest/image/gray-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.graySetRGBA64",
+    "claim": "Writes the rounded weighted luminance of the supplied premultiplied RGB channels regardless of alpha, ignores out-of-bounds points and panics for a position beyond slice length.",
+    "limits": "Samples malformed layouts, varied RGB and alpha, non-nil receivers and length/capacity differences.",
+    "theorems": [
+      "GoLean.Image.graySetRGBA64_formula"
+    ]
+  },
+  "Gray.SubImage": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/GrayMutate.lean",
+    "check": "difftest/image/gray-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.graySubImage",
+    "claim": "Returns a zero Gray for an empty intersection, otherwise preserves stride and aliases the source buffer suffix beginning at the clipped upper left, or panics if the suffix is invalid.",
+    "limits": "Go checks the returned dynamic type and verifies sharing by modifying the first available byte. The model uses a backing-buffer offset to represent sharing.",
+    "theorems": [
+      "GoLean.Image.graySubImage_empty"
+    ]
+  },
+  "Gray.Opaque": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/GrayMutate.lean",
+    "check": "difftest/image/gray-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 715 boundary cases, including a nil receiver, and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.grayOpaque",
+    "claim": "Returns true without accessing the receiver or pixel buffer.",
+    "limits": "Tests nil and non-nil receivers, including directly constructed values with malformed bounds and storage.",
+    "theorems": [
+      "GoLean.Image.grayOpaque_true"
+    ]
+  },
+  "NewGray16": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gray16Access.lean",
+    "check": "difftest/image/gray16-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 34 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.newGray16",
+    "claim": "Preserves the original rectangle, uses its twice its native-width width as stride and allocates a zeroed non-nil buffer with equal length and capacity. Rejects negative or arithmetic-overflowing sizes with the pinned diagnostic.",
+    "limits": "Successful non-empty allocations are bounded to 4096 bytes. Allocation failure for representable lengths is outside the model.",
+    "theorems": [
+      "GoLean.Image.newGray16_checked_length"
+    ]
+  },
+  "Gray16.Bounds": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gray16Access.lean",
+    "check": "difftest/image/gray16-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.gray16Bounds",
+    "claim": "Returns the receiver rectangle with its original endpoints.",
+    "limits": "Non-nil receivers, including directly constructed values.",
+    "theorems": [
+      "GoLean.Image.gray16Bounds_preserves"
+    ]
+  },
+  "Gray16.ColorModel": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gray16Access.lean",
+    "check": "difftest/image/gray16-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.gray16ColorModel",
+    "claim": "Returns color.Gray16Model.",
+    "limits": "The model tags identity. The Go comparison checks the original color.Model value.",
+    "theorems": [
+      "GoLean.Image.gray16ColorModel_tag"
+    ]
+  },
+  "Gray16.PixOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gray16Access.lean",
+    "check": "difftest/image/gray16-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.gray16PixOffset",
+    "claim": "Computes the native-width row displacement times stride plus twice the column displacement, independently of membership.",
+    "limits": "Uses native width and exercises full-width coordinates and strides.",
+    "theorems": [
+      "GoLean.Image.gray16PixOffset_axes"
+    ]
+  },
+  "Gray16.Gray16At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gray16Access.lean",
+    "check": "difftest/image/gray16-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.gray16Gray16At",
+    "claim": "Returns zero grayscale outside the rectangle and decodes two big-endian bytes inside. An index outside slice length panics.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.gray16Gray16At_left"
+    ]
+  },
+  "Gray16.RGBA64At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gray16Access.lean",
+    "check": "difftest/image/gray16-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.gray16RGBA64At",
+    "claim": "Copies the 16-bit gray value into each RGB channel and returns full alpha even outside the image bounds. Propagates index panics.",
+    "limits": "Samples malformed layouts and 256 targeted gray words. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.gray16RGBA64At_repeats"
+    ]
+  },
+  "Gray16.At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gray16Access.lean",
+    "check": "difftest/image/gray16-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.gray16At",
+    "claim": "Returns a color.Color with dynamic type color.Gray16 and the stored word, or propagates the pixel accessor panic.",
+    "limits": "Samples malformed layouts and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.gray16At_wraps"
+    ]
+  },
+  "Gray16.Set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gray16Mutate.lean",
+    "check": "difftest/image/gray16-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.gray16Set",
+    "claim": "Ignores out-of-bounds writes before color conversion. Stores direct Gray16 or weighted callback luminance as a big-endian word. Callback panics precede writes, and a second index panic preserves the first write.",
+    "limits": "Samples direct Gray16 and a callback Color returning uint16-range RGB or panicking. Callbacks that mutate the image and a replaced Gray16Model are outside scope.",
+    "theorems": [
+      "GoLean.Image.gray16Set_outside"
+    ]
+  },
+  "Gray16.SetGray16": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gray16Mutate.lean",
+    "check": "difftest/image/gray16-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.gray16SetGray16",
+    "claim": "Writes the two gray bytes in big-endian order and ignores out-of-bounds points. Writes the high byte before a possible panic on the low-byte index.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class and the backing bytes after a panic.",
+    "theorems": [
+      "GoLean.Image.gray16SetGray16_outside"
+    ]
+  },
+  "Gray16.SetRGBA64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gray16Mutate.lean",
+    "check": "difftest/image/gray16-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.gray16SetRGBA64",
+    "claim": "Writes the rounded weighted luminance of the supplied premultiplied RGB channels regardless of alpha, including any first-byte mutation before a second index panic.",
+    "limits": "Samples malformed layouts, varied RGB and alpha, non-nil receivers and length/capacity differences.",
+    "theorems": [
+      "GoLean.Image.gray16SetRGBA64_formula"
+    ]
+  },
+  "Gray16.SubImage": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gray16Mutate.lean",
+    "check": "difftest/image/gray16-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 714 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.gray16SubImage",
+    "claim": "Returns a zero Gray16 for an empty intersection, otherwise preserves stride and aliases the source buffer suffix beginning at the clipped upper left, or panics if the suffix is invalid.",
+    "limits": "Go checks the returned dynamic type and verifies sharing by modifying the first available byte. The model uses a backing-buffer offset to represent sharing.",
+    "theorems": [
+      "GoLean.Image.gray16SubImage_empty"
+    ]
+  },
+  "Gray16.Opaque": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Gray16Mutate.lean",
+    "check": "difftest/image/gray16-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 715 boundary cases, including a nil receiver, and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.gray16Opaque",
+    "claim": "Returns true without accessing the receiver or pixel buffer.",
+    "limits": "Tests nil and non-nil receivers, including directly constructed values with malformed bounds and storage.",
+    "theorems": [
+      "GoLean.Image.gray16Opaque_true"
+    ]
+  },
+  "NewCMYK": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/CMYKAccess.lean",
+    "check": "difftest/image/cmyk-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 34 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.newCMYK",
+    "claim": "Preserves the original rectangle, computes the native-width four-byte stride and allocates a zeroed non-nil buffer with equal length and capacity. Rejects negative or arithmetic-overflowing sizes with the pinned diagnostic.",
+    "limits": "Successful non-empty allocations are bounded to 4096 bytes. Allocation failure for representable lengths is outside the model.",
+    "theorems": [
+      "GoLean.Image.newCMYK_checked_length"
+    ]
+  },
+  "CMYK.Bounds": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/CMYKAccess.lean",
+    "check": "difftest/image/cmyk-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.cmykBounds",
+    "claim": "Returns the receiver rectangle with its original endpoints.",
+    "limits": "Non-nil receivers, including directly constructed values.",
+    "theorems": [
+      "GoLean.Image.cmykBounds_preserves"
+    ]
+  },
+  "CMYK.ColorModel": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/CMYKAccess.lean",
+    "check": "difftest/image/cmyk-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.cmykColorModel",
+    "claim": "Returns color.CMYKModel.",
+    "limits": "The model tags identity. The Go comparison checks the original color.Model value.",
+    "theorems": [
+      "GoLean.Image.cmykColorModel_tag"
+    ]
+  },
+  "CMYK.PixOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/CMYKAccess.lean",
+    "check": "difftest/image/cmyk-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.cmykPixOffset",
+    "claim": "Computes the native-width row displacement times stride plus column displacement times four, independently of membership.",
+    "limits": "Uses native width and exercises full-width coordinates and strides.",
+    "theorems": [
+      "GoLean.Image.cmykPixOffset_axes"
+    ]
+  },
+  "CMYK.CMYKAt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/CMYKAccess.lean",
+    "check": "difftest/image/cmyk-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.cmykCMYKAt",
+    "claim": "Returns zero channels outside the rectangle and reads four ink bytes inside. An inaccessible byte range panics.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.cmykCMYKAt_left"
+    ]
+  },
+  "CMYK.RGBA64At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/CMYKAccess.lean",
+    "check": "difftest/image/cmyk-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.cmykRGBA64At",
+    "claim": "Converts ink bytes to 16-bit RGB, returns full alpha and propagates an inaccessible pixel panic. Outside bounds the zero ink value converts to opaque white.",
+    "limits": "Samples malformed layouts, non-nil receivers, length/capacity differences and every black ink value with fixed cyan, magenta and yellow. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.cmykRGBA64At_converts"
+    ]
+  },
+  "CMYK.At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/CMYKAccess.lean",
+    "check": "difftest/image/cmyk-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 383 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.cmykAt",
+    "claim": "Returns a color.Color with dynamic type color.CMYK and the stored byte channels, or propagates the pixel accessor panic.",
+    "limits": "Samples malformed layouts and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.cmykAt_wraps"
+    ]
+  },
+  "CMYK.Set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/CMYKMutate.lean",
+    "check": "difftest/image/cmyk-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 2,865 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.cmykSet",
+    "claim": "Ignores out-of-bounds writes before color conversion. Stores direct CMYK or converts the high RGB bytes to four ink channels, preserving callback and bounds panic ordering.",
+    "limits": "Samples direct CMYK and a callback Color returning uint16-range RGB or panicking. Callbacks that mutate the image and a replaced CMYKModel are outside scope.",
+    "theorems": [
+      "GoLean.Image.cmykSet_outside"
+    ]
+  },
+  "CMYK.SetCMYK": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/CMYKMutate.lean",
+    "check": "difftest/image/cmyk-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 2,865 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.cmykSetCMYK",
+    "claim": "Writes the four ink bytes in bounds, ignores out-of-bounds points and panics for an inaccessible in-bounds storage range.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.cmykSetCMYK_outside"
+    ]
+  },
+  "CMYK.SetRGBA64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/CMYKMutate.lean",
+    "check": "difftest/image/cmyk-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 2,865 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.cmykSetRGBA64",
+    "claim": "Converts the high eight bits of each RGB channel to CMYK without consulting alpha and writes all four ink bytes in bounds.",
+    "limits": "Samples the all-black conversion branch, zero and full RGB bytes, and malformed receiver layouts including spare slice capacity.",
+    "theorems": [
+      "GoLean.Image.cmykSetRGBA64_converts"
+    ]
+  },
+  "CMYK.SubImage": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/CMYKMutate.lean",
+    "check": "difftest/image/cmyk-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 2,865 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.cmykSubImage",
+    "claim": "Returns a zero CMYK for an empty intersection, otherwise preserves stride and aliases the source buffer suffix beginning at the clipped upper left, or panics if the suffix is invalid.",
+    "limits": "Go checks the returned dynamic type and verifies sharing by modifying the first available byte. The model uses a backing-buffer offset to represent sharing.",
+    "theorems": [
+      "GoLean.Image.cmykSubImage_empty"
+    ]
+  },
+  "CMYK.Opaque": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/CMYKMutate.lean",
+    "check": "difftest/image/cmyk-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 2,866 boundary cases including a nil receiver and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.cmykOpaque",
+    "claim": "Returns true without accessing the receiver or pixel buffer.",
+    "limits": "Tests nil and non-nil receivers, including directly constructed values with malformed bounds and storage.",
+    "theorems": [
+      "GoLean.Image.cmykOpaque_true"
+    ]
+  },
+  "NewPaletted": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/PalettedAccess.lean",
+    "check": "difftest/image/paletted-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 23 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.newPaletted",
+    "claim": "Preserves the supplied rectangle and palette, uses native width as stride and allocates an equally sized zeroed slice and capacity. Rejects negative or arithmetic-overflowing sizes with the pinned diagnostic.",
+    "limits": "Successful non-empty allocations are bounded to 4096 bytes. Tests nil, empty and shared nonempty palette slices. Resource allocation failures are outside scope.",
+    "theorems": [
+      "GoLean.Image.newPaletted_preserves"
+    ]
+  },
+  "Paletted.Bounds": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/PalettedAccess.lean",
+    "check": "difftest/image/paletted-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 361 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.palettedBounds",
+    "claim": "Returns the receiver rectangle with its original endpoints.",
+    "limits": "Non-nil receivers, including directly constructed values.",
+    "theorems": [
+      "GoLean.Image.palettedBounds_preserves"
+    ]
+  },
+  "Paletted.ColorModel": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/PalettedAccess.lean",
+    "check": "difftest/image/paletted-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 361 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.palettedColorModel",
+    "claim": "Returns the supplied color.Palette as a color.Model, preserving nil versus empty and the backing entries.",
+    "limits": "Uses concrete RGBA64, Gray16 and nil entries. The Go comparison checks slice aliasing when nonempty.",
+    "theorems": [
+      "GoLean.Image.palettedColorModel_preserves"
+    ]
+  },
+  "Paletted.PixOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/PalettedAccess.lean",
+    "check": "difftest/image/paletted-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 361 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.palettedPixOffset",
+    "claim": "Computes the native-width row displacement times stride plus column displacement, independently of membership.",
+    "limits": "Uses native width and exercises full-width coordinates and strides.",
+    "theorems": [
+      "GoLean.Image.palettedPixOffset_axes"
+    ]
+  },
+  "Paletted.ColorIndexAt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/PalettedAccess.lean",
+    "check": "difftest/image/paletted-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 361 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.palettedColorIndexAt",
+    "claim": "Returns zero outside the rectangle and the stored index inside, independently of palette length. An invalid pixel index position panics.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.palettedColorIndexAt_left"
+    ]
+  },
+  "Paletted.RGBA64At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/PalettedAccess.lean",
+    "check": "difftest/image/paletted-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 361 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.palettedRGBA64At",
+    "claim": "Returns zero on an empty palette. Otherwise converts the selected entry, using palette entry zero outside bounds. Panics on invalid indices or when evaluating a nil entry.",
+    "limits": "Tests RGBA64, Gray16 and nil palette entries. Arbitrary custom Color callback side effects are outside scope.",
+    "theorems": [
+      "GoLean.Image.palettedRGBA64At_empty"
+    ]
+  },
+  "Paletted.At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/PalettedAccess.lean",
+    "check": "difftest/image/paletted-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 361 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.palettedAt",
+    "claim": "Returns nil for an empty palette, palette entry zero outside bounds and the indexed entry inside. Invalid indices panic.",
+    "limits": "Uses concrete RGBA64, Gray16 and nil entries and verifies their dynamic types and values.",
+    "theorems": [
+      "GoLean.Image.palettedAt_empty"
+    ]
+  },
+  "Paletted.Set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/PalettedMutate.lean",
+    "check": "difftest/image/paletted-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 701 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.palettedSet",
+    "claim": "Ignores out-of-bounds writes before palette lookup. Stores the closest palette index modulo 256, preserving lookup before index assignment.",
+    "limits": "Tests RGBA64 and nil queries and entries, then compares full backing contents. Arbitrary query and palette callback side effects are outside scope.",
+    "theorems": [
+      "GoLean.Image.palettedSet_outside"
+    ]
+  },
+  "Paletted.SetColorIndex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/PalettedMutate.lean",
+    "check": "difftest/image/paletted-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 701 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.palettedSetColorIndex",
+    "claim": "Stores the supplied index in bounds regardless of palette contents, ignores out-of-bounds points and panics for an invalid pixel storage position.",
+    "limits": "Samples malformed layouts, non-nil receivers and length/capacity differences. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.palettedSetColorIndex_outside"
+    ]
+  },
+  "Paletted.SetRGBA64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/PalettedMutate.lean",
+    "check": "difftest/image/paletted-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 701 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.palettedSetRGBA64",
+    "claim": "Uses the RGBA64 query to find a closest palette index, then stores it modulo 256 within bounds.",
+    "limits": "Samples RGBA64 and nil palette entries, ties, index wrap at 256, malformed receiver layouts and lookup panics.",
+    "theorems": [
+      "GoLean.Image.palettedSetRGBA64_uses_color"
+    ]
+  },
+  "Paletted.SubImage": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/PalettedMutate.lean",
+    "check": "difftest/image/paletted-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 701 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.palettedSubImage",
+    "claim": "Preserves and shares the palette even for an empty intersection. Otherwise preserves stride and aliases the source buffer suffix beginning at the clipped upper left, or panics if the suffix is invalid.",
+    "limits": "Go checks both palette and pixel backing identity when nonempty. The model uses a backing-buffer offset to represent pixel sharing.",
+    "theorems": [
+      "GoLean.Image.palettedSubImage_empty"
+    ]
+  },
+  "Paletted.Opaque": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/PalettedMutate.lean",
+    "check": "difftest/image/paletted-mutate/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 701 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.palettedOpaque",
+    "claim": "Scans row slices through capacity and checks alpha of referenced existing palette entries. Stops at the first nonopaque entry and preserves panics for invalid row slices, nil used entries and an oversized palette.",
+    "limits": "Tests small rectangle extents, nonwrapping scan indices and strides, including negative strides and short slices. Includes a 257-entry opaque palette.",
+    "theorems": [
+      "GoLean.Image.palettedOpaque_no_rows"
+    ]
+  },
+  "NewUniform": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Uniform.lean",
+    "check": "difftest/image/uniform/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 196 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.newUniform",
+    "claim": "Keeps the supplied color, including nil, in a new Uniform without calling RGBA.",
+    "limits": "Tests RGBA64, instrumented pointer colors and nil interfaces.",
+    "theorems": [
+      "GoLean.Image.newUniform_keeps_color"
+    ]
+  },
+  "Uniform.Bounds": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Uniform.lean",
+    "check": "difftest/image/uniform/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 197 boundary cases including a nil receiver and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.uniformBounds",
+    "claim": "Returns the fixed half-open rectangle from -1000000000 to 1000000000 on each axis, including for a nil receiver.",
+    "limits": "Tests nil and non-nil receivers.",
+    "theorems": [
+      "GoLean.Image.uniformBounds_fixed"
+    ]
+  },
+  "Uniform.ColorModel": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Uniform.lean",
+    "check": "difftest/image/uniform/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 197 boundary cases including a nil receiver and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.uniformColorModel",
+    "claim": "Returns the same receiver as a color.Model, including a typed-nil Uniform pointer.",
+    "limits": "Compares Go interface type and receiver identity.",
+    "theorems": [
+      "GoLean.Image.uniformColorModel_self"
+    ]
+  },
+  "Uniform.Convert": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Uniform.lean",
+    "check": "difftest/image/uniform/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 196 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.uniformConvert",
+    "claim": "Returns the stored color without invoking RGBA on either color.",
+    "limits": "Uses an unused argument that would panic if evaluated by RGBA.",
+    "theorems": [
+      "GoLean.Image.uniformConvert_constant"
+    ]
+  },
+  "Uniform.At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Uniform.lean",
+    "check": "difftest/image/uniform/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 196 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.uniformAt",
+    "claim": "Returns the stored color without invoking RGBA, independently of coordinates.",
+    "limits": "Samples the bounds, outside bounds and native coordinate extremes.",
+    "theorems": [
+      "GoLean.Image.uniformAt_constant"
+    ]
+  },
+  "Uniform.RGBA": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Uniform.lean",
+    "check": "difftest/image/uniform/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 196 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.uniformRGBA",
+    "claim": "Delegates to the stored color and returns all four uint32 words unchanged, propagating a panic.",
+    "limits": "Uses RGBA64, nil and instrumented callbacks with full-width return words, including synthetic words outside the color.Color range contract.",
+    "theorems": [
+      "GoLean.Image.uniformRGBA_callback"
+    ]
+  },
+  "Uniform.RGBA64At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Uniform.lean",
+    "check": "difftest/image/uniform/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 196 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.uniformRGBA64At",
+    "claim": "Delegates once and narrows each result to uint16 independently of coordinates, propagating a panic.",
+    "limits": "Uses RGBA64, nil and instrumented callbacks with full-width return words and coordinates, including synthetic words outside the color.Color range contract.",
+    "theorems": [
+      "GoLean.Image.uniformRGBA64At_narrows"
+    ]
+  },
+  "Uniform.Opaque": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Uniform.lean",
+    "check": "difftest/image/uniform/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 196 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.uniformOpaque",
+    "claim": "Delegates once and tests whether the full uint32 alpha equals 65535, propagating a panic.",
+    "limits": "Includes alpha values whose low 16 bits equal 65535 but whose upper bits are nonzero.",
+    "theorems": [
+      "GoLean.Image.uniformOpaque_exact"
+    ]
+  },
+  "NewYCbCr": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/YCbCrAccess.lean",
+    "check": "difftest/image/ycbcr-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 30 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.newYCbCr",
+    "claim": "Preserves bounds and ratio, computes both strides, allocates zeroed planes with length equal to capacity and rejects negative or overflowing size arithmetic with the pinned diagnostic.",
+    "limits": "Successful non-empty allocations are bounded to 4096 bytes. Tests the pinned layout including insufficient chroma for some negative-origin rectangles.",
+    "theorems": [
+      "GoLean.Image.newYCbCr_checked"
+    ]
+  },
+  "yCbCrSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/YCbCrAccess.lean",
+    "check": "difftest/image/ycbcr-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls via a package overlay. 350 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.yCbCrSize",
+    "claim": "Computes wrapped luma and chroma dimensions with the ratio-specific divisors, rounded upper endpoints, and Go truncation toward zero.",
+    "limits": "Exact in-package overlay verifies the unexported declaration at native signed integer width, including malformed rectangles and overflow.",
+    "theorems": [
+      "GoLean.Image.yCbCrSize_444"
+    ]
+  },
+  "YCbCrSubsampleRatio.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/YCbCrAccess.lean",
+    "check": "difftest/image/ycbcr-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 350 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.yCbCrRatioString",
+    "claim": "Returns the named ratio label for each of the six ratios or the unknown label.",
+    "limits": "Exercises every named ratio and multiple unknown signed integers.",
+    "theorems": [
+      "GoLean.Image.yCbCrRatioString_420"
+    ]
+  },
+  "YCbCr.Bounds": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/YCbCrAccess.lean",
+    "check": "difftest/image/ycbcr-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 350 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.yCbCrBounds",
+    "claim": "Returns the receiver rectangle with its original endpoints.",
+    "limits": "Non-nil receivers, including directly constructed values.",
+    "theorems": [
+      "GoLean.Image.yCbCrBounds_preserves"
+    ]
+  },
+  "YCbCr.ColorModel": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/YCbCrAccess.lean",
+    "check": "difftest/image/ycbcr-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 350 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.yCbCrColorModel",
+    "claim": "Returns color.YCbCrModel.",
+    "limits": "The model tags identity. The Go comparison checks the original color.Model value.",
+    "theorems": [
+      "GoLean.Image.yCbCrColorModel_tag"
+    ]
+  },
+  "YCbCr.YOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/YCbCrAccess.lean",
+    "check": "difftest/image/ycbcr-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 350 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.yCbCrYOffset",
+    "claim": "Computes the native-width luma buffer index from the coordinate differences and the luma stride.",
+    "limits": "Exercises full-width coordinates and strides; does not require the point to be in bounds.",
+    "theorems": [
+      "GoLean.Image.yCbCrYOffset_axes"
+    ]
+  },
+  "YCbCr.COffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/YCbCrAccess.lean",
+    "check": "difftest/image/ycbcr-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 350 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.yCbCrCOffset",
+    "claim": "Computes the native-width chroma index after ratio-dependent division of each coordinate and origin toward zero.",
+    "limits": "Exercises all six ratios and default 4:4:4 for unknown values.",
+    "theorems": [
+      "GoLean.Image.yCbCrCOffset_420"
+    ]
+  },
+  "YCbCr.YCbCrAt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/YCbCrAccess.lean",
+    "check": "difftest/image/ycbcr-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 350 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.yCbCrYCbCrAt",
+    "claim": "Returns zero color outside bounds and reads one luma and two chroma samples inside. Panics when a required plane index is invalid.",
+    "limits": "Exercises malformed independent planes and arbitrary strides. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.yCbCrYCbCrAt_left"
+    ]
+  },
+  "YCbCr.RGBA64At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/YCbCrAccess.lean",
+    "check": "difftest/image/ycbcr-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 350 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.yCbCrRGBA64At",
+    "claim": "Converts the selected luma and chroma to saturated 16-bit RGB with full alpha and propagates invalid in-bounds indexing panics.",
+    "limits": "Uses a separate arithmetic saturation oracle and the existing Lean color conversion model.",
+    "theorems": [
+      "GoLean.Image.yCbCrRGBA64At_converts"
+    ]
+  },
+  "YCbCr.At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/YCbCrAccess.lean",
+    "check": "difftest/image/ycbcr-access/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 350 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.yCbCrAt",
+    "claim": "Returns a color.Color with dynamic type color.YCbCr and the selected samples, or propagates an indexing panic.",
+    "limits": "Uses independent randomized planes including short lengths and malformed layouts.",
+    "theorems": [
+      "GoLean.Image.yCbCrAt_wraps"
+    ]
+  },
+  "NewNYCbCrA": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NYCbCrA.lean",
+    "check": "difftest/image/nycbcra/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 30 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.newNYCbCrA",
+    "claim": "Preserves bounds and ratio, computes three strides, allocates four zeroed planes with length equal to capacity and rejects negative or overflowing size arithmetic with the pinned diagnostic.",
+    "limits": "Successful non-empty allocations are bounded to 4096 bytes. Tests the pinned layout including insufficient chroma for some negative-origin rectangles.",
+    "theorems": [
+      "GoLean.Image.newNYCbCrA_checked"
+    ]
+  },
+  "NYCbCrA.ColorModel": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NYCbCrA.lean",
+    "check": "difftest/image/nycbcra/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 350 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nYCbCrAColorModel",
+    "claim": "Returns color.NYCbCrAModel.",
+    "limits": "The model tags identity. The Go comparison checks the original color.Model value for non-nil receivers.",
+    "theorems": [
+      "GoLean.Image.nYCbCrAColorModel_tag"
+    ]
+  },
+  "NYCbCrA.AOffset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NYCbCrA.lean",
+    "check": "difftest/image/nycbcra/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 350 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nYCbCrAAOffset",
+    "claim": "Computes the native-width alpha buffer index from coordinate differences and the independent alpha stride.",
+    "limits": "Exercises full-width coordinates and signed strides without requiring membership.",
+    "theorems": [
+      "GoLean.Image.nYCbCrAAOffset_stride"
+    ]
+  },
+  "NYCbCrA.NYCbCrAAt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NYCbCrA.lean",
+    "check": "difftest/image/nycbcra/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 350 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nYCbCrANYCbCrAAt",
+    "claim": "Returns zero color outside bounds and reads one sample from each independently indexed plane inside. Panics when a required index is invalid.",
+    "limits": "Exercises malformed independent planes and arbitrary strides. The model captures the panic class.",
+    "theorems": [
+      "GoLean.Image.nYCbCrANYCbCrAAt_left"
+    ]
+  },
+  "NYCbCrA.RGBA64At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NYCbCrA.lean",
+    "check": "difftest/image/nycbcra/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 350 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nYCbCrARGBA64At",
+    "claim": "Converts the selected luma and chroma to saturated 16-bit RGB, premultiplies by expanded alpha and propagates invalid in-bounds indexing panics.",
+    "limits": "Uses a separate arithmetic saturation oracle and the existing Lean color conversion model.",
+    "theorems": [
+      "GoLean.Image.nYCbCrARGBA64At_converts"
+    ]
+  },
+  "NYCbCrA.At": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NYCbCrA.lean",
+    "check": "difftest/image/nycbcra/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 350 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nYCbCrAAt",
+    "claim": "Returns a color.Color with dynamic type color.NYCbCrA and the selected samples, or propagates an indexing panic.",
+    "limits": "Uses independent randomized planes including short lengths and malformed layouts.",
+    "theorems": [
+      "GoLean.Image.nYCbCrAAt_wraps"
+    ]
+  },
+  "YCbCr.SubImage": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NYCbCrA.lean",
+    "check": "difftest/image/nycbcra/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 350 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.yCbCrSubImage",
+    "claim": "Returns an empty YCbCr preserving ratio for an empty intersection, otherwise preserves ratio and strides and aliases each plane at its corresponding clipped offset.",
+    "limits": "Compares bounds, length, capacity and backing addresses and tests invalid offsets. The model represents sharing through offsets.",
+    "theorems": [
+      "GoLean.Image.yCbCrSubImage_empty"
+    ]
+  },
+  "NYCbCrA.SubImage": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NYCbCrA.lean",
+    "check": "difftest/image/nycbcra/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 350 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nYCbCrASubImage",
+    "claim": "Returns an empty NYCbCrA preserving ratio for an empty intersection, otherwise preserves strides and aliases each of the four planes at its corresponding clipped offset.",
+    "limits": "Compares bounds, length, capacity and backing addresses and tests invalid offsets. The model represents sharing through offsets.",
+    "theorems": [
+      "GoLean.Image.nYCbCrASubImage_empty"
+    ]
+  },
+  "YCbCr.Opaque": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NYCbCrA.lean",
+    "check": "difftest/image/nycbcra/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 351 boundary cases including a nil receiver and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.yCbCrOpaque",
+    "claim": "Returns true without accessing the receiver or pixel buffers.",
+    "limits": "Includes a nil receiver and malformed directly constructed values.",
+    "theorems": [
+      "GoLean.Image.yCbCrOpaque_true"
+    ]
+  },
+  "NYCbCrA.Opaque": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/NYCbCrA.lean",
+    "check": "difftest/image/nycbcra/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. 350 boundary cases and 16,800 cases per PCG pair (17,intBits), (103,intBits), (2027,intBits).",
+    "model_symbol": "GoLean.Image.nYCbCrAOpaque",
+    "claim": "Returns true for empty bounds or all alpha samples equal to 255. Slices each row through capacity, returning false at the first nonopaque sample and panicking if an invalid slice is encountered first.",
+    "limits": "Tests small rectangle extents, nonwrapping row limits and strides, including negative strides and short slices with spare capacity.",
+    "theorems": [
+      "GoLean.Image.nYCbCrAOpaque_empty"
+    ]
+  },
+  "RegisterFormat": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/FormatDispatch.lean",
+    "check": "difftest/image/format-dispatch/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an in-package test overlay. 1,200 boundary cases and 16,800 cases per PCG pair (17,17), (103,17), (2027,17).",
+    "model_symbol": "GoLean.Image.registerFormat",
+    "claim": "Appends each format and preserves its fields, callback availability and registration order, including when a later format repeats the magic.",
+    "limits": "Exercises sequential registration and bounded in-memory codecs via a test-only package overlay. Concurrent registration and publication are outside scope.",
+    "theorems": [
+      "GoLean.Image.registerFormat_order"
+    ]
+  },
+  "asReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/FormatDispatch.lean",
+    "check": "difftest/image/format-dispatch/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an in-package test overlay. 1,200 boundary cases and 16,800 cases per PCG pair (17,17), (103,17), (2027,17).",
+    "model_symbol": "GoLean.Image.asReader",
+    "claim": "Reuses a reader with Peek support and otherwise wraps it in a bufio.Reader without changing the bytes read.",
+    "limits": "Exercises bytes.Reader and instrumented Peek readers. Tests wrapper type, reader identity, and preservation of the input.",
+    "theorems": [
+      "GoLean.Image.asReader_reuses"
+    ]
+  },
+  "match": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/FormatDispatch.lean",
+    "check": "difftest/image/format-dispatch/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an in-package test overlay. 1,200 boundary cases and 16,800 cases per PCG pair (17,17), (103,17), (2027,17).",
+    "model_symbol": "GoLean.Image.matchMagic",
+    "claim": "Requires equal byte lengths and compares each byte literally except that a question mark in the magic matches any one byte.",
+    "limits": "Samples short synthetic byte strings, wildcard and non-ASCII bytes including zero.",
+    "theorems": [
+      "GoLean.Image.matchMagic_wrong_length"
+    ]
+  },
+  "sniff": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/FormatDispatch.lean",
+    "check": "difftest/image/format-dispatch/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an in-package test overlay. 1,200 boundary cases and 16,800 cases per PCG pair (17,17), (103,17), (2027,17).",
+    "model_symbol": "GoLean.Image.sniff",
+    "claim": "Peeks each magic length in registration order and returns the first successful byte match, skipping Peek errors without consuming input.",
+    "limits": "Tests empty and short inputs, forced Peek errors, duplicate magic and trace order via an instrumented in-memory reader.",
+    "theorems": [
+      "GoLean.Image.sniff_empty"
+    ]
+  },
+  "Decode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/FormatDispatch.lean",
+    "check": "difftest/image/format-dispatch/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an in-package test overlay. 1,200 boundary cases and 16,800 cases per PCG pair (17,17), (103,17), (2027,17).",
+    "model_symbol": "GoLean.Image.decodeImage",
+    "claim": "Calls the first selected decoder with the intact input, returns the registered name and preserves the callback result and error. Returns ErrFormat if the selected decoder is missing.",
+    "limits": "Uses synthetic in-memory decoders with bounded payloads and error identities. Tests that a matching format with a missing callback does not fall through.",
+    "theorems": [
+      "GoLean.Image.decodeImage_no_codec"
+    ]
+  },
+  "DecodeConfig": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/FormatDispatch.lean",
+    "check": "difftest/image/format-dispatch/check.go",
+    "configurations": "Native Go 1.27.0 exact direct calls via an in-package test overlay. 1,200 boundary cases and 16,800 cases per PCG pair (17,17), (103,17), (2027,17).",
+    "model_symbol": "GoLean.Image.decodeConfig",
+    "claim": "Calls the first selected config decoder with the intact input, returns the registered name and preserves its config and error. Returns ErrFormat if the selected config callback is missing.",
+    "limits": "Uses synthetic in-memory callbacks and error identities. Tests config fields, callback count and matching formats with missing config callbacks.",
+    "theorems": [
+      "GoLean.Image.decodeConfig_no_codec"
+    ]
+  }
+}

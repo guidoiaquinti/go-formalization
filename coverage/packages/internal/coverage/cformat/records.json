@@ -1,0 +1,107 @@
+{
+  "Formatter.AddUnit": {
+    "check": "difftest/internal/coverage/cformat/state/check.go",
+    "claim": "Assigns a function ID to each distinct function key and accumulates counts for identical units using set or saturating count semantics.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 operation scripts across seeds 17, 103 and 2027, covering empty state, repeated packages, set mode and counter saturation.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential initialized formatter state with package and function identifiers drawn from order-preserving fixture alphabets. Allocation identity, integer overflow of function IDs, concurrent mutation and relative order of equal sort keys are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/FormatState.lean",
+    "model_symbol": "GoLean.Internal.Coverage.Cformat.addUnit",
+    "review_sources": [
+      "difftest/internal/coverage/cformat/state/testdata/state_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.Cformat.addUnit_inactive"
+    ]
+  },
+  "Formatter.EmitFuncs": {
+    "check": "difftest/internal/coverage/cformat/emit/check.go",
+    "claim": "Writes function summary fields in source order, omits literal rows, includes their statements in the total, and panics for invalid mode.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay over 51,008 formatter report profiles using seeds 17, 103 and 2027; includes zero statements, duplicate and absent package selections, and invalid mode.",
+    "go_version": "1.27.0",
+    "limits": "Compares whitespace-normalized fields. Tabwriter alignment, writer errors, uint64 count overflow and equal source keys are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/FormatEmit.lean",
+    "model_symbol": "GoLean.Internal.Coverage.Cformat.emitFuncs",
+    "review_sources": [
+      "difftest/internal/coverage/cformat/emit/testdata/emit_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.Cformat.emitFuncs_invalid"
+    ]
+  },
+  "Formatter.EmitPercent": {
+    "check": "difftest/internal/coverage/cformat/emit/check.go",
+    "claim": "Writes selected statement percentages per package or in aggregate, observing the empty-report flag and the requested suffix.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay over 51,008 formatter report profiles using seeds 17, 103 and 2027; includes zero statements, duplicate and absent package selections, and invalid mode.",
+    "go_version": "1.27.0",
+    "limits": "Compares exact successful writer bytes and one decimal place with binary64 rounding. Writer errors, uint64 count overflow and sorting the caller slice in place are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/FormatEmit.lean",
+    "model_symbol": "GoLean.Internal.Coverage.Cformat.emitPercent",
+    "review_sources": [
+      "difftest/internal/coverage/cformat/emit/testdata/emit_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.Cformat.emitPercent_empty"
+    ]
+  },
+  "Formatter.EmitTextual": {
+    "check": "difftest/internal/coverage/cformat/emit/check.go",
+    "claim": "Writes the mode header and selected package units in package and source order, or panics for invalid mode.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay over 51,008 formatter report profiles using seeds 17, 103 and 2027; includes zero statements, duplicate and absent package selections, and invalid mode.",
+    "go_version": "1.27.0",
+    "limits": "Compares exact successful writer bytes. Writer errors, sorting the caller slice in place, and equal source keys are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/FormatEmit.lean",
+    "model_symbol": "GoLean.Internal.Coverage.Cformat.emitTextual",
+    "review_sources": [
+      "difftest/internal/coverage/cformat/emit/testdata/emit_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.Cformat.emitTextual_invalid"
+    ]
+  },
+  "Formatter.SetPackage": {
+    "check": "difftest/internal/coverage/cformat/state/check.go",
+    "claim": "Selects or creates a package, preserves saved packages, and leaves state unchanged when reselecting the current path.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 operation scripts across seeds 17, 103 and 2027, covering empty state, repeated packages, set mode and counter saturation.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential initialized formatter state with package and function identifiers drawn from order-preserving fixture alphabets. Allocation identity, integer overflow of function IDs, concurrent mutation and relative order of equal sort keys are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/FormatState.lean",
+    "model_symbol": "GoLean.Internal.Coverage.Cformat.setPackage",
+    "review_sources": [
+      "difftest/internal/coverage/cformat/state/testdata/state_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.Cformat.setPackage_same"
+    ]
+  },
+  "NewFormatter": {
+    "check": "difftest/internal/coverage/cformat/state/check.go",
+    "claim": "Initializes an empty formatter with the chosen counter mode and no active package.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 operation scripts across seeds 17, 103 and 2027, covering empty state, repeated packages, set mode and counter saturation.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential initialized formatter state with package and function identifiers drawn from order-preserving fixture alphabets. Allocation identity, integer overflow of function IDs, concurrent mutation and relative order of equal sort keys are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/FormatState.lean",
+    "model_symbol": "GoLean.Internal.Coverage.Cformat.newFormatter",
+    "review_sources": [
+      "difftest/internal/coverage/cformat/state/testdata/state_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.Cformat.newFormatter_empty"
+    ]
+  },
+  "pstate.sortUnits": {
+    "check": "difftest/internal/coverage/cformat/state/check.go",
+    "claim": "Sorts units by source file, start and end line and column, then statement count.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 51,008 operation scripts across seeds 17, 103 and 2027, covering empty state, repeated packages, set mode and counter saturation.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential initialized formatter state with package and function identifiers drawn from order-preserving fixture alphabets. Allocation identity, integer overflow of function IDs, concurrent mutation and relative order of equal sort keys are outside the claim.",
+    "model": "lean/GoLean/Internal/Coverage/FormatState.lean",
+    "model_symbol": "GoLean.Internal.Coverage.Cformat.sortUnits",
+    "review_sources": [
+      "difftest/internal/coverage/cformat/state/testdata/state_test.go"
+    ],
+    "theorems": [
+      "GoLean.Internal.Coverage.Cformat.sortUnits_length"
+    ]
+  }
+}

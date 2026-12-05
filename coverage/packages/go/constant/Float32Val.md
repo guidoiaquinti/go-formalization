@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `eac9303fe29f4fb5fb0a52e29f2a0aaaee88408d1499b5045c4d764ef7f0b3f1`
+## Pinned replay
+
+The full `go/constant` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the recorded carrier, value, and error observations.
+
+[Model](../../../../lean/GoLean/Go/Constant/FloatObservers.lean) · [Comparison](../../../../difftest/go/constant/float-observers/check.go)
+
+Evidence SHA-256: `40f988df852c951c3598c2935df80e63169ef528b6b2750a849d61297e4ab77c`
 
 The pinned small-int branch returns the binary32 conversion and compares the converted value cast back to int64 with the input. The direct native MaxInt64 witness on darwin/arm64 returns 2^63 with exact=true. The Lean non-saturating profile reports false at that witness and native amd64 was unexecuted locally. The model delegates the initialized rational and big.Float cases to their binary32 conversion models, preserves signed underflow and maps Unknown to a false exactness flag. The nine native control fixtures reject architecture-independent exactness, always-exact rational results and sign loss on underflow. The native and Lean differential matched 561 boundaries and 120,000 samples.
 

@@ -53,6 +53,9 @@ func thousands(n int) string {
 }
 
 func (c counts) metrics() string {
+	if c.total == 0 {
+		return "0 | 0 | 0 | —"
+	}
 	return fmt.Sprintf("%s | %s | %s | %.3f%%", thousands(c.total), thousands(c.started), thousands(c.faithful), 100*float64(c.faithful)/float64(c.total))
 }
 
@@ -61,10 +64,12 @@ func report(version string, targets []target, totals map[string]counts, records 
 	fmt.Fprintf(&s, "# Scoped verification progress\n\nThe inventory uses Go %s on a Linux/amd64 (v1) reference profile with cgo disabled and default experiments. Differential checks run on the native host. Each named function or method declared in a selected production Go file counts once, including unexported functions and declarations with assembly implementations. Tests, closures and interface method signatures are excluded.\n\n", version)
 	s.WriteString("Started counts functions with a recorded model. Reviewed progress counts declarations with a current FAITHFUL verdict for the recorded claim. The percentage measures review progress across the selected declarations. Each claim below states its scope and execution configuration.\n\n")
 	s.WriteString("| Target | Verification focus | Declarations | Started | FAITHFUL | Reviewed progress |\n| --- | --- | ---: | ---: | ---: | ---: |\n")
+	tableTargets := slices.Clone(targets)
+	slices.SortFunc(tableTargets, func(a, b target) int { return cmp.Compare(a.Name, b.Name) })
 	groups := map[string]counts{}
-	for _, t := range targets {
+	for _, t := range tableTargets {
 		c := totals[t.Name]
-		if c.total == 0 {
+		if c.total == 0 && !t.AllowEmpty {
 			return "", fmt.Errorf("no source declarations discovered for %s", t.Name)
 		}
 		group := "Selected standard library"

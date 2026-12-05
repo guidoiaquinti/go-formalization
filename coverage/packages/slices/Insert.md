@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `8cace922b478cc0329fe228f90f8ca480f90acff0eb9538f30acc02b3c00f77a`
+## Pinned replay
+
+The full `slices` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Slices/Insert.lean) · [Comparison](../../../difftest/slices/insert/check.go)
+
+Evidence SHA-256: `e1de9e6d7a8dd07540e15de20c616522d2dba5eeaed2a4b051bd781949c33569`
 
 ## Independent review, 2026-11-28
 

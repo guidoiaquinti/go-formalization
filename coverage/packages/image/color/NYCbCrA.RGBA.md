@@ -2,7 +2,33 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `a4510fc0ee081cd3d720b5ccf4607efaf59105625308863a0a519459129ca963`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The control distinguishes native precision from byte narrowing and checks the order of saturation and alpha multiplication where applicable.
+
+Evidence SHA-256: `92a28c07f67c2aa224e72f9b68e8b23374ae5d49717a3d640960da91482768b9`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `666f1be826304edbebd716295ff7d61a0f709fd835358af788e655b46b52d320`.
+
+
+## Current independent review
+
+The proof saturates the widened color values before premultiplying by opacity and shows that the source uint32 product does not wrap. The boundary sweep crosses every alpha with 343 YCbCr triples. Scaling the unclamped values first disagreed on two of five native fixtures.
+
+Pinned Go 1.27.0 on darwin/arm64 and compiled Lean agreed on 87,808 boundary rows and 20,000 each from seeds 17, 2718, and 65537. The registered comparison and reviewer control both passed. [Model](../../../../lean/GoLean/Image/Color/NYCbCrA.lean) · [Comparison](../../../../difftest/image/color/nycbcra-rgba/check.go) · [Reviewer control](controls/WideRGBA/main.go)
+
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. The kernel rejected removing the blue channel's alpha multiplication.
+
+[Model](../../../../lean/GoLean/Image/Color/NYCbCrA.lean) · [Comparison](../../../../difftest/image/color/nycbcra-rgba/check.go)
+
+Previous evidence digest `80560eba089c36aa68f4f8ff8c8844882d401c24055038478d7f14df0dd01273`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -275,3 +301,5 @@ The comparison passed 87,808 boundary tuples, crossing all 256 alpha values with
 The control passed five explicit fixtures. Scaling before saturation failed two, including (Y, Cb, Cr, A) = (128, 0, 255, 128), where the saturated red must be scaled to 32896. Run `go run coverage/packages/image/color/controls/WideRGBA/main.go`. [Reviewer control](controls/WideRGBA/main.go)
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `8613c69d13829b8613a4f7bf26686d425d3f2e150c64e359e25c125c0f997daa`.

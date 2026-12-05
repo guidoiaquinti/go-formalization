@@ -2,13 +2,27 @@
 
 **Verdict: FAITHFUL**
 
+## Independent proof revalidation
+
+The general theorem connects independent LMS classification to bucket placement, exact count, per-symbol decrements, and the final conditional clear. Clearing the lone marker failed proof compilation. The paired comparison passed 69,852 rows and its six controls rejected 16 incorrect observations.
+
+Pinned Go 1.27.0 darwin/arm64 and compiled Lean agreed. Seeded checks used 17, 2718, and 65537. Ordinary valid nonnegative symbol texts through 44 entries and equal-length zeroed work. Byte buckets have 256 bins; integer buckets cover the fixture alphabet of 1 to 256 bins. Frequency may be nil, initially uncached, or contain correct cached counts. Native checks all work, bucket and frequency cells including two spare backing entries. Malformed states and other construction stages are outside scope.
+
+## Prior review history
+
 The backward scan carries the S-type flag over equal symbols and starts with false to omit the virtual sentinel. On an L-to-S boundary the scan decrements the cumulative end of that symbol's bucket and stores the LMS index at the resulting slot. When multiple markers were written, the last write was the leftmost LMS and is cleared without restoring its bucket slot. A sole marker survives. I checked these behaviors against pinned Go 1.27.0 and the Lean fold.
 
 The kernel audit passed for the registered literal clearing theorem. The independent control compares six literal fixtures with both native Go and compiled Lean for each of the four variants, checking nil, cold and warm frequencies, bucket and work changes, and spare cells. Four wrong expectations per variant were rejected: leaving the leftmost marker, clearing the sole marker, skipping the cleared marker's bucket decrement, and losing S type across an equal run. The differential replay covers 9,852 fixed texts and 60,000 sampled texts with seeds 17, 2718 and 65537. Scope is valid nonnegative symbols, disjoint buffers, zeroed work and the registered text lengths and alphabet sizes. [Independent control](../../../../difftest/index/suffixarray/place-lms/review/main.go)
 
 Run the control with `go run ./difftest/index/suffixarray/place-lms/review`.
 
-Evidence SHA-256: `7a7c7fb0697625b25e8f1066ac0646eed4108a7c1ad5656f0f51a510e9fa213b`
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/PlaceLms.lean) · [Comparison](../../../../difftest/index/suffixarray/place-lms/check.go)
+
+Evidence SHA-256: `889905b1a49870a66ff69872e0ca77d41c7c1cf38775f39aa50a54dd740eb3f9`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `ec129c7a815dc3d90face4d08cd3f32fe565538bb1e4fc67c3c4662b958c8119`.
 

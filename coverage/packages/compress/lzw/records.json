@@ -1,0 +1,348 @@
+{
+  "NewWriter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Lzw/WriterState.lean",
+    "model_symbol": "GoLean.Compress.Lzw.newWriter",
+    "claim": "Returns a fresh *Writer with selected bit order, initialized code state and destination, or the appropriate stored configuration error.",
+    "limits": "The model tracks destination category and a dictionary marker; buffering implementation, external I/O and compression are outside this comparison.",
+    "configurations": "Native Go 1.27.0; exhausts order values -1 through 2, literal widths -1 through 10, and nil, direct and wrapped sinks. No seeds. 144 profiles.",
+    "theorems": [
+      "GoLean.Compress.Lzw.newWriter_lsb2",
+      "GoLean.Compress.Lzw.newWriter_configured"
+    ],
+    "check": "difftest/compress/lzw/writer-state/check.go",
+    "review": "coverage/packages/compress/lzw/NewWriter.md",
+    "control": "difftest/compress/lzw/state-review/main.go",
+    "review_sources": [
+      "difftest/compress/lzw/state-review/testdata/state_test.go"
+    ]
+  },
+  "Writer.init": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Lzw/WriterState.lean",
+    "model_symbol": "GoLean.Compress.Lzw.writerInit",
+    "claim": "Selects the bit writer, reports invalid order before invalid literal width, and configures the destination and code state without clearing unrelated state.",
+    "limits": "The model tracks destination category and a dictionary marker; buffering implementation, external I/O and compression are outside this comparison.",
+    "configurations": "Native Go 1.27.0; exhausts order values -1 through 2, literal widths -1 through 10, and nil, direct and wrapped sinks. No seeds. 288 zero and dirty receiver profiles.",
+    "theorems": [
+      "GoLean.Compress.Lzw.writerInit_unknown",
+      "GoLean.Compress.Lzw.writerInit_valid",
+      "GoLean.Compress.Lzw.writerInit_invalidWidth"
+    ],
+    "check": "difftest/compress/lzw/writer-state/check.go",
+    "review": "coverage/packages/compress/lzw/Writer.init.md",
+    "control": "difftest/compress/lzw/state-review/main.go",
+    "review_sources": [
+      "difftest/compress/lzw/state-review/testdata/state_test.go"
+    ]
+  },
+  "Writer.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Lzw/WriterState.lean",
+    "model_symbol": "GoLean.Compress.Lzw.writerReset",
+    "claim": "Clears prior state and configures the writer as a fresh writer, including for invalid arguments.",
+    "limits": "The model tracks destination category and a dictionary marker; buffering implementation, external I/O and compression are outside this comparison.",
+    "configurations": "Native Go 1.27.0; exhausts order values -1 through 2, literal widths -1 through 10, and nil, direct and wrapped sinks. No seeds. 144 dirty receiver profiles.",
+    "theorems": [
+      "GoLean.Compress.Lzw.writerReset_dictionary",
+      "GoLean.Compress.Lzw.writerReset_fresh"
+    ],
+    "check": "difftest/compress/lzw/writer-state/check.go",
+    "review": "coverage/packages/compress/lzw/Writer.Reset.md",
+    "control": "difftest/compress/lzw/state-review/main.go",
+    "review_sources": [
+      "difftest/compress/lzw/state-review/testdata/state_test.go"
+    ]
+  },
+  "Writer.writeLSB": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Lzw/WriterState.lean",
+    "model_symbol": "GoLean.Compress.Lzw.writerWriteLSB",
+    "claim": "Packs the code LSB-first, emits complete bytes, and halts with the failed byte still pending if the byte writer errors.",
+    "limits": "Valid widths 3\u201312, canonical pending buffers of 0\u20137 bits and codes fitting their width. The sink is a byte-attempt trace with an injected failure. Flush and retry after a write failure are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct in-package fixture. 1,440 boundary profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), 52,440 per order.",
+    "theorems": [
+      "GoLean.Compress.Lzw.writerWriteLSB_spec",
+      "GoLean.Compress.Lzw.writerWriteLSB_byte",
+      "GoLean.Compress.Lzw.writerWriteLSB_secondByteFailure"
+    ],
+    "check": "difftest/compress/lzw/writer-state/check.go",
+    "review": "coverage/packages/compress/lzw/Writer.writeLSB.md",
+    "control": "difftest/compress/lzw/state-review/main.go",
+    "review_sources": [
+      "difftest/compress/lzw/state-review/testdata/state_test.go"
+    ]
+  },
+  "Writer.writeMSB": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Lzw/WriterState.lean",
+    "model_symbol": "GoLean.Compress.Lzw.writerWriteMSB",
+    "claim": "Packs the code MSB-first, emits complete bytes, and halts with the failed byte still pending if the byte writer errors.",
+    "limits": "Valid widths 3\u201312, canonical pending buffers of 0\u20137 bits and codes fitting their width. The sink is a byte-attempt trace with an injected failure. Flush and retry after a write failure are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct in-package fixture. 1,440 boundary profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), 52,440 per order.",
+    "theorems": [
+      "GoLean.Compress.Lzw.writerWriteMSB_spec",
+      "GoLean.Compress.Lzw.writerWriteMSB_errorKeepsPending",
+      "GoLean.Compress.Lzw.writerWriteMSB_secondByteFailure"
+    ],
+    "check": "difftest/compress/lzw/writer-state/check.go",
+    "review": "coverage/packages/compress/lzw/Writer.writeMSB.md",
+    "control": "difftest/compress/lzw/state-review/main.go",
+    "review_sources": [
+      "difftest/compress/lzw/state-review/testdata/state_test.go"
+    ]
+  },
+  "NewReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Lzw/ReaderState.lean",
+    "model_symbol": "GoLean.Compress.Lzw.newReader",
+    "claim": "Returns a fresh *Reader with the selected bit reader, initialized decoder state and source, or a stored configuration error.",
+    "limits": "The model tracks source category, output length and dictionary/output markers. Buffered overread, decompression and external I/O are outside this comparison.",
+    "configurations": "Native Go 1.27.0; exhausts order values -1 through 2, literal widths -1 through 10, and nil, direct and wrapped sources. No seeds. 144 profiles.",
+    "theorems": [
+      "GoLean.Compress.Lzw.newReader_lsb2",
+      "GoLean.Compress.Lzw.newReader_configured"
+    ],
+    "check": "difftest/compress/lzw/reader-state/check.go",
+    "review": "coverage/packages/compress/lzw/NewReader.md",
+    "control": "difftest/compress/lzw/state-review/main.go",
+    "review_sources": [
+      "difftest/compress/lzw/state-review/testdata/state_test.go"
+    ]
+  },
+  "Reader.init": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Lzw/ReaderState.lean",
+    "model_symbol": "GoLean.Compress.Lzw.readerInit",
+    "claim": "Selects the bit reader, reports invalid order before invalid literal width, and configures source and code state without clearing unrelated state.",
+    "limits": "The model tracks source category, output length and dictionary/output markers. Buffered overread, decompression and external I/O are outside this comparison.",
+    "configurations": "Native Go 1.27.0; exhausts order values -1 through 2, literal widths -1 through 10, and nil, direct and wrapped sources. No seeds. 288 zero and dirty receiver profiles.",
+    "theorems": [
+      "GoLean.Compress.Lzw.readerInit_unknown",
+      "GoLean.Compress.Lzw.readerInit_valid",
+      "GoLean.Compress.Lzw.readerInit_invalidWidth"
+    ],
+    "check": "difftest/compress/lzw/reader-state/check.go",
+    "review": "coverage/packages/compress/lzw/Reader.init.md",
+    "control": "difftest/compress/lzw/state-review/main.go",
+    "review_sources": [
+      "difftest/compress/lzw/state-review/testdata/state_test.go"
+    ]
+  },
+  "Reader.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Lzw/ReaderState.lean",
+    "model_symbol": "GoLean.Compress.Lzw.readerReset",
+    "claim": "Clears prior reader state and initializes fresh state, including for invalid arguments.",
+    "limits": "The model tracks source category, output length and dictionary/output markers. Buffered overread, decompression and external I/O are outside this comparison.",
+    "configurations": "Native Go 1.27.0; exhausts order values -1 through 2, literal widths -1 through 10, and nil, direct and wrapped sources. No seeds. 144 dirty receiver profiles.",
+    "theorems": [
+      "GoLean.Compress.Lzw.readerReset_unread",
+      "GoLean.Compress.Lzw.readerReset_fresh"
+    ],
+    "check": "difftest/compress/lzw/reader-state/check.go",
+    "review": "coverage/packages/compress/lzw/Reader.Reset.md",
+    "control": "difftest/compress/lzw/state-review/main.go",
+    "review_sources": [
+      "difftest/compress/lzw/state-review/testdata/state_test.go"
+    ]
+  },
+  "Reader.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Lzw/ReaderState.lean",
+    "model_symbol": "GoLean.Compress.Lzw.readerClose",
+    "claim": "Returns nil, stores the closed error, preserves buffered output and does not close the underlying reader. The pinned Reader can still return buffered output on the first post-Close Read.",
+    "limits": "The Lean declaration models the observed state transition. The Go comparison checks Close repeatedly without closing the source and replays the conflict with the documented future-read error using a public API witness.",
+    "configurations": "Native Go 1.27.0, two deterministic state profiles and one public two-byte stream replay. No seeds.",
+    "theorems": [
+      "GoLean.Compress.Lzw.readerClose_preservesUnread"
+    ],
+    "check": "difftest/compress/lzw/reader-state/check.go",
+    "review_sources": [
+      "difftest/compress/lzw/reader-state/testdata/close_contract_test.go",
+      "difftest/compress/lzw/state-review/testdata/state_test.go"
+    ],
+    "review": "coverage/packages/compress/lzw/Reader.Close.md",
+    "control": "difftest/compress/lzw/state-review/main.go"
+  },
+  "Reader.readLSB": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Lzw/ReaderState.lean",
+    "model_symbol": "GoLean.Compress.Lzw.readerReadLSB",
+    "claim": "Extracts the next LSB-first code, retains residual bits, and returns the underlying byte error while preserving accumulated bits if the source cannot complete the code.",
+    "limits": "Valid widths 3\u201312, canonical pending buffers of 0\u20137 bits and sources of zero to two bytes. Decoding and retries after a source error are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct in-package fixture. 960 boundary profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), 51,960 per order.",
+    "theorems": [
+      "GoLean.Compress.Lzw.readerReadLSB_spec",
+      "GoLean.Compress.Lzw.readerReadLSB_byte",
+      "GoLean.Compress.Lzw.readerReadLSB_partial",
+      "GoLean.Compress.Lzw.readerReadLSB_crossByte"
+    ],
+    "check": "difftest/compress/lzw/reader-state/check.go",
+    "review": "coverage/packages/compress/lzw/Reader.readLSB.md",
+    "control": "difftest/compress/lzw/state-review/main.go",
+    "review_sources": [
+      "difftest/compress/lzw/state-review/testdata/state_test.go"
+    ]
+  },
+  "Reader.readMSB": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Lzw/ReaderState.lean",
+    "model_symbol": "GoLean.Compress.Lzw.readerReadMSB",
+    "claim": "Extracts the next MSB-first code, retains residual bits, and returns the underlying byte error while preserving accumulated bits if the source cannot complete the code.",
+    "limits": "Valid widths 3\u201312, canonical pending buffers of 0\u20137 bits and sources of zero to two bytes. Decoding and retries after a source error are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct in-package fixture. 960 boundary profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), 51,960 per order.",
+    "theorems": [
+      "GoLean.Compress.Lzw.readerReadMSB_spec",
+      "GoLean.Compress.Lzw.readerReadMSB_partial",
+      "GoLean.Compress.Lzw.readerReadMSB_crossByte"
+    ],
+    "check": "difftest/compress/lzw/reader-state/check.go",
+    "review": "coverage/packages/compress/lzw/Reader.readMSB.md",
+    "control": "difftest/compress/lzw/state-review/main.go",
+    "review_sources": [
+      "difftest/compress/lzw/state-review/testdata/state_test.go"
+    ]
+  },
+  "Reader.decode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Lzw/ReaderDecode.lean",
+    "model_symbol": "GoLean.Compress.Lzw.readerDecode",
+    "claim": "Expands literals and dictionary codes, handles clear and terminal codes, grows code width, and makes accumulated bytes available at a flush or error.",
+    "limits": "Code-read events substitute for bit extraction. Theorems cover terminal and clear events and one complete state transition for a data code, including the prefix chain, forward reference, dictionary update, code-width changes, and flush threshold. The seeded comparison generates valid dictionary references and forward references using complete byte strings. Arbitrary malformed initial dictionary states and underlying byte buffering are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct package fixture. 1,135 deterministic boundary profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), 52,135 profiles.",
+    "theorems": [
+      "GoLean.Compress.Lzw.readerDecode_terminal",
+      "GoLean.Compress.Lzw.readerDecode_sourceError",
+      "GoLean.Compress.Lzw.readerDecode_invalidCode",
+      "GoLean.Compress.Lzw.readerDecode_clear",
+      "GoLean.Compress.Lzw.readerDecode_data",
+      "GoLean.Compress.Lzw.readerDecode_eof",
+      "GoLean.Compress.Lzw.readerDecode_forwardCodeAndClear",
+      "GoLean.Compress.Lzw.readerDecode_growsBeforeSourceError",
+      "GoLean.Compress.Lzw.readerDecode_clearBeforeEof"
+    ],
+    "check": "difftest/compress/lzw/reader-decode/check.go",
+    "review": "coverage/packages/compress/lzw/Reader.decode.md",
+    "control": "difftest/compress/lzw/flow-review/main.go",
+    "review_sources": [
+      "difftest/compress/lzw/flow-review/testdata/flow_test.go"
+    ]
+  },
+  "Reader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Lzw/ReaderDecode.lean",
+    "model_symbol": "GoLean.Compress.Lzw.readerRead",
+    "claim": "Serves buffered bytes before a stored error, calls decode if necessary, and copies only the requested prefix while retaining unread bytes.",
+    "limits": "Code-read events substitute for bit extraction; the check covers one decode batch with a terminal event or output flush. Arbitrary malformed initial dictionary states and underlying byte buffering are outside the comparison. The pinned post-Close behavior is tracked separately in FINDINGS.md.",
+    "configurations": "Native Go 1.27.0 direct package fixture. 1,135 deterministic boundary profiles and 17,000 per PCG seed (17,0), (103,0), (2027,0), 52,135 profiles.",
+    "theorems": [
+      "GoLean.Compress.Lzw.readerRead_pending",
+      "GoLean.Compress.Lzw.readerRead_defersDecodedError",
+      "GoLean.Compress.Lzw.readerRead_splitsPending",
+      "GoLean.Compress.Lzw.readerRead_storedError",
+      "GoLean.Compress.Lzw.readerRead_decodeBatch"
+    ],
+    "check": "difftest/compress/lzw/reader-decode/check.go",
+    "review": "coverage/packages/compress/lzw/Reader.Read.md",
+    "control": "difftest/compress/lzw/flow-review/main.go",
+    "review_sources": [
+      "difftest/compress/lzw/flow-review/testdata/flow_test.go"
+    ]
+  },
+  "newReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Lzw/ReaderState.lean",
+    "model_symbol": "GoLean.Compress.Lzw.newReader",
+    "claim": "Allocates a fresh Reader and initializes its code state and adapter or stores the rejection error.",
+    "limits": "The model categorizes the source adapter and covers a fresh receiver. External reads and decoding are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct private constructor fixture. Exhausts 144 profiles over orders -1 through 2, literal widths -1 through 10, and nil, direct and wrapped sources. No seeds.",
+    "theorems": [
+      "GoLean.Compress.Lzw.newReader_lsb2",
+      "GoLean.Compress.Lzw.newReader_configured"
+    ],
+    "check": "difftest/compress/lzw/reader-decode/check.go",
+    "review": "coverage/packages/compress/lzw/newReader-private.md",
+    "control": "difftest/compress/lzw/state-review/main.go",
+    "review_sources": [
+      "difftest/compress/lzw/state-review/testdata/state_test.go"
+    ]
+  },
+  "Writer.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Lzw/WriterFlow.lean",
+    "model_symbol": "GoLean.Compress.Lzw.writerWrite",
+    "claim": "Validates literals, emits the opening clear code and dictionary misses at their current widths, defers the final matched code, and propagates sticky and nonsticky errors.",
+    "limits": "An injected bit-writer callback records code values and widths. The model represents logical dictionary entries and does not model hash probe locations. Separate exact packing checks cover Writer.writeLSB and Writer.writeMSB. The trace theorem characterizes validation, opening-clear and normal emission errors, dictionary lookup and insertion, saturation reset, and deferred code state for every modeled input.",
+    "configurations": "Native Go 1.27.0 direct fixture. 2,016 deterministic boundaries and 17,000 per PCG seed (17,0), (103,0), (2027,0), for 53,016 profiles.",
+    "theorems": [
+      "GoLean.Compress.Lzw.writerWrite_spec",
+      "GoLean.Compress.Lzw.writerWrite_existingError",
+      "GoLean.Compress.Lzw.writerWrite_defersMatchedCode"
+    ],
+    "check": "difftest/compress/lzw/writer-flow/check.go",
+    "review": "coverage/packages/compress/lzw/Writer.Write.md",
+    "control": "difftest/compress/lzw/flow-review/main.go",
+    "review_sources": [
+      "difftest/compress/lzw/flow-review/testdata/flow_test.go"
+    ]
+  },
+  "Writer.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Lzw/WriterFlow.lean",
+    "model_symbol": "GoLean.Compress.Lzw.writerClose",
+    "claim": "Writes the deferred code or clear code, writes EOF, attempts any final partial byte and flushes unless an earlier error prevents it. Repeated Close after closure returns nil.",
+    "limits": "An injected bit-writer callback records code values and widths. The model represents logical dictionary entries and does not model hash probe locations. Separate exact packing checks cover Writer.writeLSB and Writer.writeMSB. Final byte and Flush callbacks are invoked directly and can fail independently.",
+    "configurations": "Native Go 1.27.0 direct fixture. 2,016 deterministic combinations of initial state, bit order, code failures, final bits and byte/flush failures. No seeds.",
+    "theorems": [
+      "GoLean.Compress.Lzw.writerClose_closed",
+      "GoLean.Compress.Lzw.writerClose_priorError",
+      "GoLean.Compress.Lzw.writerClose_ready",
+      "GoLean.Compress.Lzw.writerClose_growsBeforeEof"
+    ],
+    "check": "difftest/compress/lzw/writer-flow/check.go",
+    "review": "coverage/packages/compress/lzw/Writer.Close.md",
+    "control": "difftest/compress/lzw/flow-review/main.go",
+    "review_sources": [
+      "difftest/compress/lzw/flow-review/testdata/flow_test.go"
+    ]
+  },
+  "Writer.incHi": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Lzw/WriterFlow.lean",
+    "model_symbol": "GoLean.Compress.Lzw.writerIncHi",
+    "claim": "Increments the code index, grows width at overflow, and emits a clear code at saturation before resetting the code space and dictionary.",
+    "limits": "An injected bit-writer callback records code values and widths. The model represents logical dictionary entries and does not model hash probe locations. Separate exact packing checks cover Writer.writeLSB and Writer.writeMSB. Transition equations establish the full modeled state before overflow, at width growth, and on successful or rejected saturation clears. The native profiles exercise all four branches.",
+    "configurations": "Native Go 1.27.0 direct fixture. 336 deterministic state combinations. No seeds.",
+    "theorems": [
+      "GoLean.Compress.Lzw.writerIncHi_step",
+      "GoLean.Compress.Lzw.writerIncHi_grow",
+      "GoLean.Compress.Lzw.writerIncHi_saturated",
+      "GoLean.Compress.Lzw.writerIncHi_saturatedFailure"
+    ],
+    "check": "difftest/compress/lzw/writer-flow/check.go",
+    "review": "coverage/packages/compress/lzw/Writer.incHi.md",
+    "control": "difftest/compress/lzw/flow-review/main.go",
+    "review_sources": [
+      "difftest/compress/lzw/flow-review/testdata/flow_test.go"
+    ]
+  },
+  "newWriter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Lzw/WriterState.lean",
+    "model_symbol": "GoLean.Compress.Lzw.newWriter",
+    "claim": "Allocates a fresh Writer and initializes its code state and adapter or stores the rejection error.",
+    "limits": "The model categorizes the sink adapter and covers a fresh receiver. External writes and compression are outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct constructor fixture. Exhausts 144 profiles over orders -1 through 2, literal widths -1 through 10, and nil, direct and wrapped sinks. No seeds.",
+    "theorems": [
+      "GoLean.Compress.Lzw.newWriter_lsb2",
+      "GoLean.Compress.Lzw.newWriter_configured"
+    ],
+    "check": "difftest/compress/lzw/writer-flow/check.go",
+    "review": "coverage/packages/compress/lzw/newWriter-private.md",
+    "control": "difftest/compress/lzw/state-review/main.go",
+    "review_sources": [
+      "difftest/compress/lzw/state-review/testdata/state_test.go"
+    ]
+  }
+}

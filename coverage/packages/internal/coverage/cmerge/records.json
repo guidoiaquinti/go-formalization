@@ -1,0 +1,99 @@
+{
+  "SaturatingAdd": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/CounterMerge.lean",
+    "model_symbol": "GoLean.Internal.Coverage.CounterMerge.saturatingAdd",
+    "claim": "Adds two uint32 counters and saturates at MaxUint32, reporting overflow.",
+    "limits": "Models uint32 counters, disjoint slices and non-nil merge state. The Go comparison checks exact length mismatch errors and pending overflow. Shifted aliases and nil receivers are outside the claim.",
+    "configurations": "Pinned Go package overlay. 256 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.CounterMerge.saturatingAdd_value"
+    ],
+    "check": "difftest/internal/coverage/cmerge/counters/check.go"
+  },
+  "Merger.SaturatingAdd": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/CounterMerge.lean",
+    "model_symbol": "GoLean.Internal.Coverage.CounterMerge.mergerSaturatingAdd",
+    "claim": "Adds counters with saturation and retains pending overflow.",
+    "limits": "Models uint32 counters, disjoint slices and non-nil merge state. The Go comparison checks exact length mismatch errors and pending overflow. Shifted aliases and nil receivers are outside the claim.",
+    "configurations": "Pinned Go package overlay. 256 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.CounterMerge.mergerSaturatingAdd_pending"
+    ],
+    "check": "difftest/internal/coverage/cmerge/counters/check.go"
+  },
+  "Merger.MergeCounters": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/CounterMerge.lean",
+    "model_symbol": "GoLean.Internal.Coverage.CounterMerge.mergeCounters",
+    "claim": "Merges counters in set or additive mode, reports and clears pending overflow on success, and preserves state on length mismatch.",
+    "limits": "Models uint32 counters, disjoint slices and non-nil merge state. The Go comparison checks exact length mismatch errors and pending overflow. Shifted aliases and nil receivers are outside the claim.",
+    "configurations": "Pinned Go package overlay. 256 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.CounterMerge.mergeCounters_length_error",
+      "GoLean.Internal.Coverage.CounterMerge.mergeCounters_empty"
+    ],
+    "check": "difftest/internal/coverage/cmerge/counters/check.go"
+  },
+  "Merger.Mode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/MergeMode.lean",
+    "model_symbol": "GoLean.Internal.Coverage.Cmerge.mode",
+    "claim": "Returns the stored counter mode.",
+    "limits": "Models non-nil merger state, uint8 enum values and projected error categories. Native checks compare exact conflict messages.",
+    "configurations": "Pinned Go package overlay. 6,144 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.Cmerge.mode_value"
+    ],
+    "check": "difftest/internal/coverage/cmerge/mode/check.go"
+  },
+  "Merger.Granularity": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/MergeMode.lean",
+    "model_symbol": "GoLean.Internal.Coverage.Cmerge.granularity",
+    "claim": "Returns the stored counter granularity.",
+    "limits": "Models non-nil merger state, uint8 enum values and projected error categories. Native checks compare exact conflict messages.",
+    "configurations": "Pinned Go package overlay. 6,144 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.Cmerge.granularity_value"
+    ],
+    "check": "difftest/internal/coverage/cmerge/mode/check.go"
+  },
+  "Merger.SetModeMergePolicy": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/MergeMode.lean",
+    "model_symbol": "GoLean.Internal.Coverage.Cmerge.setModeMergePolicy",
+    "claim": "Sets the mode policy and preserves mode, granularity and pending overflow.",
+    "limits": "Models non-nil merger state, uint8 enum values and projected error categories. Native checks compare exact conflict messages.",
+    "configurations": "Pinned Go package overlay. 6,144 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.Cmerge.setModeMergePolicy_fields"
+    ],
+    "check": "difftest/internal/coverage/cmerge/mode/check.go"
+  },
+  "Merger.SetModeAndGranularity": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/MergeMode.lean",
+    "model_symbol": "GoLean.Internal.Coverage.Cmerge.setModeAndGranularity",
+    "claim": "Initializes unset mode and granularity, rejects conflicts under the applicable policy, and upgrades relaxed mode as required.",
+    "limits": "Models non-nil merger state, uint8 enum values and projected error categories. Native checks compare exact conflict messages.",
+    "configurations": "Pinned Go package overlay. 6,144 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.Cmerge.setModeAndGranularity_clash"
+    ],
+    "check": "difftest/internal/coverage/cmerge/mode/check.go"
+  },
+  "Merger.ResetModeAndGranularity": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/MergeMode.lean",
+    "model_symbol": "GoLean.Internal.Coverage.Cmerge.resetModeAndGranularity",
+    "claim": "Clears mode, granularity and pending overflow while preserving policy.",
+    "limits": "Models non-nil merger state, uint8 enum values and projected error categories. Native checks compare exact conflict messages.",
+    "configurations": "Pinned Go package overlay. 6,144 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.Cmerge.resetModeAndGranularity_fields"
+    ],
+    "check": "difftest/internal/coverage/cmerge/mode/check.go"
+  }
+}

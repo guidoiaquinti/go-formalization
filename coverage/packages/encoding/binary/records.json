@@ -7,6 +7,7 @@
     "limits": "8,644 fixed inputs and 60,000 samples (17, 2718, 65537) covering predeclared scalar, slice and nonnil pointer fast paths, empty slices, defined byte types on the reflective path, and rejected strings. General reflective encoding, callback ByteOrder, overlapping operands, typed nil pointers and allocation failures are outside scope.",
     "configurations": "Direct Go public APIs with both built-in byte orders and independent bit-position and buffer-copy oracles.",
     "theorems": [
+      "GoLean.Encoding.Binary.binaryAppend_spec",
       "GoLean.Encoding.Binary.binaryAppend_bad_type"
     ],
     "check": "difftest/encoding/binary/public-buffer/check.go",
@@ -57,6 +58,7 @@
     "limits": "8,644 fixed inputs and 60,000 samples (17, 2718, 65537) covering predeclared scalar, slice and nonnil pointer fast paths, empty slices, defined byte types on the reflective path, and rejected strings. General reflective encoding, callback ByteOrder, overlapping operands, typed nil pointers and allocation failures are outside scope.",
     "configurations": "Direct Go public APIs with both built-in byte orders and independent bit-position and buffer-copy oracles.",
     "theorems": [
+      "GoLean.Encoding.Binary.binaryDecode_spec",
       "GoLean.Encoding.Binary.binaryDecode_short"
     ],
     "check": "difftest/encoding/binary/public-buffer/check.go",
@@ -75,6 +77,7 @@
     "limits": "8,644 fixed inputs and 60,000 samples (17, 2718, 65537) covering predeclared scalar, slice and nonnil pointer fast paths, empty slices, defined byte types on the reflective path, and rejected strings. General reflective encoding, callback ByteOrder, overlapping operands, typed nil pointers and allocation failures are outside scope.",
     "configurations": "Direct Go public APIs with both built-in byte orders and independent bit-position and buffer-copy oracles.",
     "theorems": [
+      "GoLean.Encoding.Binary.binaryEncode_spec",
       "GoLean.Encoding.Binary.binaryEncode_short"
     ],
     "check": "difftest/encoding/binary/public-buffer/check.go",
@@ -120,9 +123,10 @@
     "model": "lean/GoLean/Encoding/Binary/PublicStream.lean",
     "model_symbol": "GoLean.Encoding.Binary.binaryRead",
     "claim": "Reads a complete encoded prefix before updating the destination, preserving reader error identity except partial EOF becomes unexpected EOF. Captures request sizes, zero-width reads and scalar preflight ordering.",
-    "limits": "8,644 fixed cases and 60,000 sampled cases (17, 2718, 65537). Built-in byte orders, basic scalar/pointer/slice values and defined bytes, scripted reader and writer, nonnil pointers and disjoint storage.",
+    "limits": "8,644 fixed cases and 60,000 sampled cases (17, 2718, 65537). Built-in byte orders, basic scalar/pointer/slice values and defined bytes, nonnil pointers and disjoint storage. The comparison represents unsupported inputs with the unsupported form. The scripted reader uses a positive fixed chunk size and terminates with EOF, a custom error, or wrapped EOF. The model tracks error classes and the Go comparison checks error identity.",
     "configurations": "Direct pinned native public calls and independent buffer and request oracle. Reader chunking, EOF/partial EOF, wrapped and custom error identity, write alias, ignored short count and typed writer panic.",
     "theorems": [
+      "GoLean.Encoding.Binary.binaryRead_layout",
       "GoLean.Encoding.Binary.binaryRead_bad_form"
     ],
     "check": "difftest/encoding/binary/public-stream/check.go",
@@ -141,6 +145,9 @@
     "limits": "5,124 fixed rows and 60,000 cases across seeds 17, 2718, and 65537. Callback count, partial value, wrapped EOF identity, and overflow are checked. Panicking or concurrent readers are outside scope.",
     "configurations": "Go 1.27.0 direct native reader with a scripted byte stream and EOF, unexpected EOF, arbitrary sentinel error or wrapped EOF. Reference scans for the terminal byte and folds groups from highest to lowest.",
     "theorems": [
+      "GoLean.Encoding.Binary.readUvarint_source",
+      "GoLean.Encoding.Binary.readUvarint_terminal",
+      "GoLean.Encoding.Binary.readUvarint_limit",
       "GoLean.Encoding.Binary.readUvarint_empty",
       "GoLean.Encoding.Binary.readUvarint_eof_after_continuation",
       "GoLean.Encoding.Binary.readUvarint_tenth_continuation"
@@ -157,6 +164,7 @@
     "limits": "5,124 fixed rows and 60,000 cases across seeds 17, 2718, and 65537. Callback count, partial value, wrapped EOF identity, and overflow are checked. Panicking or concurrent readers are outside scope.",
     "configurations": "Go 1.27.0 direct native reader with a scripted byte stream and EOF, unexpected EOF, arbitrary sentinel error or wrapped EOF. Reference scans for the terminal byte and folds groups from highest to lowest.",
     "theorems": [
+      "GoLean.Encoding.Binary.readVarint_spec",
       "GoLean.Encoding.Binary.readVarint_status",
       "GoLean.Encoding.Binary.readVarint_partial"
     ],
@@ -172,6 +180,7 @@
     "limits": "1,814 fixed layouts and 60,000 seeded layouts (17, 2718, 65537). Covers nested arrays, structs, pointers and slices with size arithmetic fitting native int. Cache timing and concurrency are outside scope.",
     "configurations": "Pinned private same-package input and public binary.Size, with cold and warm struct cache results and an independent reflect layout oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.binarySize_layout",
       "GoLean.Encoding.Binary.binarySize_nil",
       "GoLean.Encoding.Binary.binarySize_indirect"
     ],
@@ -190,6 +199,9 @@
     "limits": "3,330 boundary cases and 60,000 seeded cases (17, 2718, 65537), including every byte at length and overflow boundaries.",
     "configurations": "Direct pinned native Go on nil, empty, truncated, noncanonical, overflow and trailing byte cases with a separate terminal-scan and reverse-fold oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.uvarint_terminal",
+      "GoLean.Encoding.Binary.uvarint_incomplete",
+      "GoLean.Encoding.Binary.uvarint_extra",
       "GoLean.Encoding.Binary.uvarint_empty",
       "GoLean.Encoding.Binary.uvarint_one",
       "GoLean.Encoding.Binary.uvarint_ten_continued"
@@ -218,9 +230,10 @@
     "model": "lean/GoLean/Encoding/Binary/PublicStream.lean",
     "model_symbol": "GoLean.Encoding.Binary.binaryWrite",
     "claim": "Writes the encoded payload once for supported values, passes an existing nonempty byte slice by alias, and propagates writer errors independently of returned count.",
-    "limits": "8,644 fixed cases and 60,000 sampled cases (17, 2718, 65537). Built-in byte orders, basic scalar/pointer/slice values and defined bytes, scripted reader and writer, nonnil pointers and disjoint storage.",
+    "limits": "8,644 fixed cases and 60,000 sampled cases (17, 2718, 65537). Built-in byte orders, basic scalar/pointer/slice values and defined bytes, nonnil pointers and disjoint storage. The comparison represents unsupported inputs with the unsupported form. The scripted writer returns count zero with nil or a custom error, or raises a typed panic. The model tracks outcome classes and the Go comparison checks error and panic identity.",
     "configurations": "Direct pinned native public calls and independent buffer and request oracle. Reader chunking, EOF/partial EOF, wrapped and custom error identity, write alias, ignored short count and typed writer panic.",
     "theorems": [
+      "GoLean.Encoding.Binary.binaryWrite_layout",
       "GoLean.Encoding.Binary.binaryWrite_bad_form"
     ],
     "check": "difftest/encoding/binary/public-stream/check.go",
@@ -239,6 +252,7 @@
     "limits": "65,649 boundaries including all 16-bit values and 60,000 seeded rows (17, 2718 and 65537). Checks exact returned bytes, reuse and original backing. Newly allocated capacities and allocator failures are outside scope.",
     "configurations": "Pinned native BigEndian.AppendUint16 on nil, empty, unaligned and capacity-bounded slices. Separate bit-position and copying oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.bigAppendUint16_layout",
       "GoLean.Encoding.Binary.bigAppendUint16_reused",
       "GoLean.Encoding.Binary.bigAppendUint16_detached"
     ],
@@ -254,6 +268,7 @@
     "limits": "65,649 boundaries including all 16-bit values and 60,000 seeded rows (17, 2718 and 65537). Checks exact returned bytes, reuse and original backing. Newly allocated capacities and allocator failures are outside scope.",
     "configurations": "Pinned native BigEndian.AppendUint32 on nil, empty, unaligned and capacity-bounded slices. Separate bit-position and copying oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.bigAppendUint32_layout",
       "GoLean.Encoding.Binary.bigAppendUint32_reused",
       "GoLean.Encoding.Binary.bigAppendUint32_detached"
     ],
@@ -269,6 +284,7 @@
     "limits": "65,649 boundaries including all 16-bit values and 60,000 seeded rows (17, 2718 and 65537). Checks exact returned bytes, reuse and original backing. Newly allocated capacities and allocator failures are outside scope.",
     "configurations": "Pinned native BigEndian.AppendUint64 on nil, empty, unaligned and capacity-bounded slices. Separate bit-position and copying oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.bigAppendUint64_layout",
       "GoLean.Encoding.Binary.bigAppendUint64_reused",
       "GoLean.Encoding.Binary.bigAppendUint64_detached"
     ],
@@ -299,6 +315,7 @@
     "configurations": "Pinned native BigEndian.PutUint16 on unaligned and short destination views, with separate bit-position oracle.",
     "theorems": [
       "GoLean.Encoding.Binary.bigPutUint16_short",
+      "GoLean.Encoding.Binary.bigPutUint16_success",
       "GoLean.Encoding.Binary.bigPutUint16_suffix"
     ],
     "check": "difftest/encoding/binary/endian-put/check.go",
@@ -314,6 +331,7 @@
     "configurations": "Pinned native BigEndian.PutUint32 on unaligned and short destination views, with separate bit-position oracle.",
     "theorems": [
       "GoLean.Encoding.Binary.bigPutUint32_short",
+      "GoLean.Encoding.Binary.bigPutUint32_success",
       "GoLean.Encoding.Binary.bigPutUint32_suffix"
     ],
     "check": "difftest/encoding/binary/endian-put/check.go",
@@ -329,6 +347,7 @@
     "configurations": "Pinned native BigEndian.PutUint64 on unaligned and short destination views, with separate bit-position oracle.",
     "theorems": [
       "GoLean.Encoding.Binary.bigPutUint64_short",
+      "GoLean.Encoding.Binary.bigPutUint64_success",
       "GoLean.Encoding.Binary.bigPutUint64_suffix"
     ],
     "check": "difftest/encoding/binary/endian-put/check.go",
@@ -358,7 +377,8 @@
     "configurations": "Pinned native encoding/binary.BigEndian.Uint16 compared to model and an independent bit-position oracle.",
     "theorems": [
       "GoLean.Encoding.Binary.bigUint16_short",
-      "GoLean.Encoding.Binary.bigUint16_prefix"
+      "GoLean.Encoding.Binary.bigUint16_prefix",
+      "GoLean.Encoding.Binary.bigUint16_value"
     ],
     "check": "difftest/encoding/binary/endian-read/check.go",
     "control": "difftest/encoding/binary/endian-read/review/main.go",
@@ -373,7 +393,8 @@
     "configurations": "Pinned native encoding/binary.BigEndian.Uint32 compared to model and an independent bit-position oracle.",
     "theorems": [
       "GoLean.Encoding.Binary.bigUint32_short",
-      "GoLean.Encoding.Binary.bigUint32_prefix"
+      "GoLean.Encoding.Binary.bigUint32_prefix",
+      "GoLean.Encoding.Binary.bigUint32_value"
     ],
     "check": "difftest/encoding/binary/endian-read/check.go",
     "control": "difftest/encoding/binary/endian-read/review/main.go",
@@ -388,7 +409,8 @@
     "configurations": "Pinned native encoding/binary.BigEndian.Uint64 compared to model and an independent bit-position oracle.",
     "theorems": [
       "GoLean.Encoding.Binary.bigUint64_short",
-      "GoLean.Encoding.Binary.bigUint64_prefix"
+      "GoLean.Encoding.Binary.bigUint64_prefix",
+      "GoLean.Encoding.Binary.bigUint64_value"
     ],
     "check": "difftest/encoding/binary/endian-read/check.go",
     "control": "difftest/encoding/binary/endian-read/review/main.go",
@@ -402,6 +424,7 @@
     "limits": "1,814 fixed layouts and 60,000 seeded layouts (17, 2718, 65537). Covers nested arrays, structs, pointers and slices with size arithmetic fitting native int. Cache timing and concurrency are outside scope.",
     "configurations": "Pinned private same-package input and public binary.Size, with cold and warm struct cache results and an independent reflect layout oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.dataSize_layout",
       "GoLean.Encoding.Binary.dataSize_slice"
     ],
     "check": "difftest/encoding/binary/reflect-size/check.go",
@@ -419,6 +442,7 @@
     "limits": "8,640 fixed combinations and 60,000 reproducible cases (17, 2718, 65537). Built-in endian orders, disjoint buffers, nonnil scalar pointers and normally allocated inputs; typed nil pointers and arbitrary ByteOrder callbacks are outside scope.",
     "configurations": "Pinned exact private Go with bool, integer and floating scalars, pointers, slices and rejected dynamic types; compares raw words, partial writes, untouched spare and bounds class.",
     "theorems": [
+      "GoLean.Encoding.Binary.decodeFast_layout",
       "GoLean.Encoding.Binary.decodeFast_value_is_unsupported"
     ],
     "check": "difftest/encoding/binary/fast-codec/check.go",
@@ -433,6 +457,7 @@
     "limits": "7,171 cases exhausting all byte values across fixed slice geometries, plus 60,000 cases at seeds 17, 2718, and 65537. Includes nil receivers and buffers, spare capacity, and native signed offset extrema.",
     "configurations": "Pinned private same-package Go call with nil ByteOrder (unused). Models sequential access and compares exact result, visible transformation, and retained backing.",
     "theorems": [
+      "GoLean.Encoding.Binary.decoderBool_spec",
       "GoLean.Encoding.Binary.decoderBool_nonzero"
     ],
     "check": "difftest/encoding/binary/coder-byte/check.go",
@@ -447,6 +472,7 @@
     "limits": "1,995 geometry and extreme-offset rows and 60,000 sampled rows per declaration at seeds 17, 2718 and 65537. Sequential calls with constructed nonnil receivers.",
     "configurations": "Pinned native private Go with built-in little/big endian, nil ByteOrder, or a scripted delegate that traces alias, length and capacity, writes two bytes, and may panic. Independent bit-position and trace oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.decoderInt16_spec",
       "GoLean.Encoding.Binary.decoderInt16_signed"
     ],
     "check": "difftest/encoding/binary/coder-word/check.go",
@@ -465,6 +491,7 @@
     "limits": "1,995 geometry and extreme-offset rows and 60,000 sampled rows per declaration at seeds 17, 2718 and 65537. Sequential calls with constructed nonnil receivers.",
     "configurations": "Pinned native private Go with built-in little/big endian, nil ByteOrder, or a scripted delegate that traces alias, length and capacity, writes two bytes, and may panic. Independent bit-position and trace oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.decoderInt32_spec",
       "GoLean.Encoding.Binary.decoderInt32_signed"
     ],
     "check": "difftest/encoding/binary/coder-word/check.go",
@@ -483,6 +510,7 @@
     "limits": "1,995 geometry and extreme-offset rows and 60,000 sampled rows per declaration at seeds 17, 2718 and 65537. Sequential calls with constructed nonnil receivers.",
     "configurations": "Pinned native private Go with built-in little/big endian, nil ByteOrder, or a scripted delegate that traces alias, length and capacity, writes two bytes, and may panic. Independent bit-position and trace oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.decoderInt64_spec",
       "GoLean.Encoding.Binary.decoderInt64_signed"
     ],
     "check": "difftest/encoding/binary/coder-word/check.go",
@@ -501,6 +529,7 @@
     "limits": "7,171 cases exhausting all byte values across fixed slice geometries, plus 60,000 cases at seeds 17, 2718, and 65537. Includes nil receivers and buffers, spare capacity, and native signed offset extrema.",
     "configurations": "Pinned private same-package Go call with nil ByteOrder (unused). Models sequential access and compares exact result, visible transformation, and retained backing.",
     "theorems": [
+      "GoLean.Encoding.Binary.decoderInt8_spec",
       "GoLean.Encoding.Binary.decoderInt8_signed"
     ],
     "check": "difftest/encoding/binary/coder-byte/check.go",
@@ -515,6 +544,7 @@
     "limits": "3,840 fixed and 60,000 seeded cases (17, 2718, 65537). Includes long offset extremes and wrap, unsupported layouts, spare capacity and empty clear.",
     "configurations": "Direct private Go calls with nonnil receivers and indexed reflected values. Compares native signed offset, full backing and panic class against an independent interval oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.decoderSkip_spec",
       "GoLean.Encoding.Binary.decoderSkip_unsupported"
     ],
     "check": "difftest/encoding/binary/coder-skip/check.go",
@@ -532,6 +562,7 @@
     "limits": "1,995 geometry and extreme-offset rows and 60,000 sampled rows per declaration at seeds 17, 2718 and 65537. Sequential calls with constructed nonnil receivers.",
     "configurations": "Pinned native private Go with built-in little/big endian, nil ByteOrder, or a scripted delegate that traces alias, length and capacity, writes two bytes, and may panic. Independent bit-position and trace oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.decoderUint16_spec",
       "GoLean.Encoding.Binary.decoderUint16_bounds"
     ],
     "check": "difftest/encoding/binary/coder-word/check.go",
@@ -550,6 +581,7 @@
     "limits": "1,995 geometry and extreme-offset rows and 60,000 sampled rows per declaration at seeds 17, 2718 and 65537. Sequential calls with constructed nonnil receivers.",
     "configurations": "Pinned native private Go with built-in little/big endian, nil ByteOrder, or a scripted delegate that traces alias, length and capacity, writes two bytes, and may panic. Independent bit-position and trace oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.decoderUint32_spec",
       "GoLean.Encoding.Binary.decoderUint32_bounds"
     ],
     "check": "difftest/encoding/binary/coder-word/check.go",
@@ -568,6 +600,7 @@
     "limits": "1,995 geometry and extreme-offset rows and 60,000 sampled rows per declaration at seeds 17, 2718 and 65537. Sequential calls with constructed nonnil receivers.",
     "configurations": "Pinned native private Go with built-in little/big endian, nil ByteOrder, or a scripted delegate that traces alias, length and capacity, writes two bytes, and may panic. Independent bit-position and trace oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.decoderUint64_spec",
       "GoLean.Encoding.Binary.decoderUint64_bounds"
     ],
     "check": "difftest/encoding/binary/coder-word/check.go",
@@ -586,6 +619,7 @@
     "limits": "7,171 cases exhausting all byte values across fixed slice geometries, plus 60,000 cases at seeds 17, 2718, and 65537. Includes nil receivers and buffers, spare capacity, and native signed offset extrema.",
     "configurations": "Pinned private same-package Go call with nil ByteOrder (unused). Models sequential access and compares exact result, visible transformation, and retained backing.",
     "theorems": [
+      "GoLean.Encoding.Binary.decoderUint8_spec",
       "GoLean.Encoding.Binary.decoderUint8_in_bounds"
     ],
     "check": "difftest/encoding/binary/coder-byte/check.go",
@@ -600,6 +634,7 @@
     "limits": "3,136 boundary rows and 60,000 samples (17, 2718, 65537). Settable scalar, array, slice and struct-with-array values, finite floating components, nonnegative offsets and built-in byte orders. Non-settable nonblank values, arbitrary callbacks and concurrency are outside scope.",
     "configurations": "Direct pinned same-package calls on reflected values, with visible-length versus capacity bounds, exact offset and full retained state checked against an independent field oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.decoderValue_spec",
       "GoLean.Encoding.Binary.decoderValue_blank"
     ],
     "check": "difftest/encoding/binary/coder-value/check.go",
@@ -614,6 +649,7 @@
     "limits": "8,640 fixed combinations and 60,000 reproducible cases (17, 2718, 65537). Built-in endian orders, disjoint buffers, nonnil scalar pointers and normally allocated inputs; typed nil pointers and arbitrary ByteOrder callbacks are outside scope.",
     "configurations": "Pinned exact private Go with bool, integer and floating scalars, pointers, slices and rejected dynamic types; compares raw words, partial writes, untouched spare and bounds class.",
     "theorems": [
+      "GoLean.Encoding.Binary.encodeFast_layout",
       "GoLean.Encoding.Binary.encodeFast_unsupported"
     ],
     "check": "difftest/encoding/binary/fast-codec/check.go",
@@ -628,6 +664,7 @@
     "limits": "7,171 cases exhausting all byte values across fixed slice geometries, plus 60,000 cases at seeds 17, 2718, and 65537. Includes nil receivers and buffers, spare capacity, and native signed offset extrema.",
     "configurations": "Pinned private same-package Go call with nil ByteOrder (unused). Models sequential access and compares exact result, visible transformation, and retained backing.",
     "theorems": [
+      "GoLean.Encoding.Binary.encoderBool_spec",
       "GoLean.Encoding.Binary.encoderBool_canonical"
     ],
     "check": "difftest/encoding/binary/coder-byte/check.go",
@@ -642,6 +679,7 @@
     "limits": "1,995 geometry and extreme-offset rows and 60,000 sampled rows per declaration at seeds 17, 2718 and 65537. Sequential calls with constructed nonnil receivers.",
     "configurations": "Pinned native private Go with built-in little/big endian, nil ByteOrder, or a scripted delegate that traces alias, length and capacity, writes two bytes, and may panic. Independent bit-position and trace oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.encoderInt16_spec",
       "GoLean.Encoding.Binary.encoderInt16_bits"
     ],
     "check": "difftest/encoding/binary/coder-word/check.go",
@@ -660,6 +698,7 @@
     "limits": "1,995 geometry and extreme-offset rows and 60,000 sampled rows per declaration at seeds 17, 2718 and 65537. Sequential calls with constructed nonnil receivers.",
     "configurations": "Pinned native private Go with built-in little/big endian, nil ByteOrder, or a scripted delegate that traces alias, length and capacity, writes two bytes, and may panic. Independent bit-position and trace oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.encoderInt32_spec",
       "GoLean.Encoding.Binary.encoderInt32_bits"
     ],
     "check": "difftest/encoding/binary/coder-word/check.go",
@@ -678,6 +717,7 @@
     "limits": "1,995 geometry and extreme-offset rows and 60,000 sampled rows per declaration at seeds 17, 2718 and 65537. Sequential calls with constructed nonnil receivers.",
     "configurations": "Pinned native private Go with built-in little/big endian, nil ByteOrder, or a scripted delegate that traces alias, length and capacity, writes two bytes, and may panic. Independent bit-position and trace oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.encoderInt64_spec",
       "GoLean.Encoding.Binary.encoderInt64_bits"
     ],
     "check": "difftest/encoding/binary/coder-word/check.go",
@@ -696,6 +736,7 @@
     "limits": "7,171 cases exhausting all byte values across fixed slice geometries, plus 60,000 cases at seeds 17, 2718, and 65537. Includes nil receivers and buffers, spare capacity, and native signed offset extrema.",
     "configurations": "Pinned private same-package Go call with nil ByteOrder (unused). Models sequential access and compares exact result, visible transformation, and retained backing.",
     "theorems": [
+      "GoLean.Encoding.Binary.encoderInt8_spec",
       "GoLean.Encoding.Binary.encoderInt8_bits"
     ],
     "check": "difftest/encoding/binary/coder-byte/check.go",
@@ -710,6 +751,7 @@
     "limits": "3,840 fixed and 60,000 seeded cases (17, 2718, 65537). Includes long offset extremes and wrap, unsupported layouts, spare capacity and empty clear.",
     "configurations": "Direct private Go calls with nonnil receivers and indexed reflected values. Compares native signed offset, full backing and panic class against an independent interval oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.encoderSkip_spec",
       "GoLean.Encoding.Binary.encoderSkip_bounds"
     ],
     "check": "difftest/encoding/binary/coder-skip/check.go",
@@ -727,6 +769,7 @@
     "limits": "1,995 geometry and extreme-offset rows and 60,000 sampled rows per declaration at seeds 17, 2718 and 65537. Sequential calls with constructed nonnil receivers.",
     "configurations": "Pinned native private Go with built-in little/big endian, nil ByteOrder, or a scripted delegate that traces alias, length and capacity, writes two bytes, and may panic. Independent bit-position and trace oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.encoderUint16_spec",
       "GoLean.Encoding.Binary.encoderUint16_bounds"
     ],
     "check": "difftest/encoding/binary/coder-word/check.go",
@@ -745,6 +788,7 @@
     "limits": "1,995 geometry and extreme-offset rows and 60,000 sampled rows per declaration at seeds 17, 2718 and 65537. Sequential calls with constructed nonnil receivers.",
     "configurations": "Pinned native private Go with built-in little/big endian, nil ByteOrder, or a scripted delegate that traces alias, length and capacity, writes two bytes, and may panic. Independent bit-position and trace oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.encoderUint32_spec",
       "GoLean.Encoding.Binary.encoderUint32_bounds"
     ],
     "check": "difftest/encoding/binary/coder-word/check.go",
@@ -763,6 +807,7 @@
     "limits": "1,995 geometry and extreme-offset rows and 60,000 sampled rows per declaration at seeds 17, 2718 and 65537. Sequential calls with constructed nonnil receivers.",
     "configurations": "Pinned native private Go with built-in little/big endian, nil ByteOrder, or a scripted delegate that traces alias, length and capacity, writes two bytes, and may panic. Independent bit-position and trace oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.encoderUint64_spec",
       "GoLean.Encoding.Binary.encoderUint64_bounds"
     ],
     "check": "difftest/encoding/binary/coder-word/check.go",
@@ -781,6 +826,7 @@
     "limits": "7,171 cases exhausting all byte values across fixed slice geometries, plus 60,000 cases at seeds 17, 2718, and 65537. Includes nil receivers and buffers, spare capacity, and native signed offset extrema.",
     "configurations": "Pinned private same-package Go call with nil ByteOrder (unused). Models sequential access and compares exact result, visible transformation, and retained backing.",
     "theorems": [
+      "GoLean.Encoding.Binary.encoderUint8_spec",
       "GoLean.Encoding.Binary.encoderUint8_in_bounds"
     ],
     "check": "difftest/encoding/binary/coder-byte/check.go",
@@ -795,6 +841,7 @@
     "limits": "3,136 boundary rows and 60,000 samples (17, 2718, 65537). Settable scalar, array, slice and struct-with-array values, finite floating components, nonnegative offsets and built-in byte orders. Non-settable nonblank values, arbitrary callbacks and concurrency are outside scope.",
     "configurations": "Direct pinned same-package calls on reflected values, with visible-length versus capacity bounds, exact offset and full retained state checked against an independent field oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.encoderValue_spec",
       "GoLean.Encoding.Binary.encoderValue_blank"
     ],
     "check": "difftest/encoding/binary/coder-value/check.go",
@@ -828,6 +875,7 @@
     "limits": "1,440 fixed cases and 60,000 seeded cases (17, 2718, 65537), including typed nils, defined types, unsupported type forms, and byte slices with spare capacity. Sizes must fit the native int.",
     "configurations": "Pinned native private Go, generated typed values and a reflection-based type classifier. Checks byte-slice length, nilness, full capacity contents and backing identity.",
     "theorems": [
+      "GoLean.Encoding.Binary.intDataSize_spec",
       "GoLean.Encoding.Binary.intDataSize_byte_alias",
       "GoLean.Encoding.Binary.intDataSize_pointer",
       "GoLean.Encoding.Binary.intDataSize_unsupported"
@@ -847,6 +895,7 @@
     "limits": "65,649 boundaries including all 16-bit values and 60,000 seeded rows (17, 2718 and 65537). Checks exact returned bytes, reuse and original backing. Newly allocated capacities and allocator failures are outside scope.",
     "configurations": "Pinned native LittleEndian.AppendUint16 on nil, empty, unaligned and capacity-bounded slices. Separate bit-position and copying oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.littleAppendUint16_layout",
       "GoLean.Encoding.Binary.littleAppendUint16_reused",
       "GoLean.Encoding.Binary.littleAppendUint16_detached"
     ],
@@ -862,6 +911,7 @@
     "limits": "65,649 boundaries including all 16-bit values and 60,000 seeded rows (17, 2718 and 65537). Checks exact returned bytes, reuse and original backing. Newly allocated capacities and allocator failures are outside scope.",
     "configurations": "Pinned native LittleEndian.AppendUint32 on nil, empty, unaligned and capacity-bounded slices. Separate bit-position and copying oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.littleAppendUint32_layout",
       "GoLean.Encoding.Binary.littleAppendUint32_reused",
       "GoLean.Encoding.Binary.littleAppendUint32_detached"
     ],
@@ -877,6 +927,7 @@
     "limits": "65,649 boundaries including all 16-bit values and 60,000 seeded rows (17, 2718 and 65537). Checks exact returned bytes, reuse and original backing. Newly allocated capacities and allocator failures are outside scope.",
     "configurations": "Pinned native LittleEndian.AppendUint64 on nil, empty, unaligned and capacity-bounded slices. Separate bit-position and copying oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.littleAppendUint64_layout",
       "GoLean.Encoding.Binary.littleAppendUint64_reused",
       "GoLean.Encoding.Binary.littleAppendUint64_detached"
     ],
@@ -907,6 +958,7 @@
     "configurations": "Pinned native LittleEndian.PutUint16 on unaligned and short destination views, with separate bit-position oracle.",
     "theorems": [
       "GoLean.Encoding.Binary.littlePutUint16_short",
+      "GoLean.Encoding.Binary.littlePutUint16_success",
       "GoLean.Encoding.Binary.littlePutUint16_suffix"
     ],
     "check": "difftest/encoding/binary/endian-put/check.go",
@@ -922,6 +974,7 @@
     "configurations": "Pinned native LittleEndian.PutUint32 on unaligned and short destination views, with separate bit-position oracle.",
     "theorems": [
       "GoLean.Encoding.Binary.littlePutUint32_short",
+      "GoLean.Encoding.Binary.littlePutUint32_success",
       "GoLean.Encoding.Binary.littlePutUint32_suffix"
     ],
     "check": "difftest/encoding/binary/endian-put/check.go",
@@ -937,6 +990,7 @@
     "configurations": "Pinned native LittleEndian.PutUint64 on unaligned and short destination views, with separate bit-position oracle.",
     "theorems": [
       "GoLean.Encoding.Binary.littlePutUint64_short",
+      "GoLean.Encoding.Binary.littlePutUint64_success",
       "GoLean.Encoding.Binary.littlePutUint64_suffix"
     ],
     "check": "difftest/encoding/binary/endian-put/check.go",
@@ -966,7 +1020,8 @@
     "configurations": "Pinned native encoding/binary.LittleEndian.Uint16 compared to model and an independent bit-position oracle.",
     "theorems": [
       "GoLean.Encoding.Binary.littleUint16_short",
-      "GoLean.Encoding.Binary.littleUint16_prefix"
+      "GoLean.Encoding.Binary.littleUint16_prefix",
+      "GoLean.Encoding.Binary.littleUint16_value"
     ],
     "check": "difftest/encoding/binary/endian-read/check.go",
     "control": "difftest/encoding/binary/endian-read/review/main.go",
@@ -981,7 +1036,8 @@
     "configurations": "Pinned native encoding/binary.LittleEndian.Uint32 compared to model and an independent bit-position oracle.",
     "theorems": [
       "GoLean.Encoding.Binary.littleUint32_short",
-      "GoLean.Encoding.Binary.littleUint32_prefix"
+      "GoLean.Encoding.Binary.littleUint32_prefix",
+      "GoLean.Encoding.Binary.littleUint32_value"
     ],
     "check": "difftest/encoding/binary/endian-read/check.go",
     "control": "difftest/encoding/binary/endian-read/review/main.go",
@@ -996,7 +1052,8 @@
     "configurations": "Pinned native encoding/binary.LittleEndian.Uint64 compared to model and an independent bit-position oracle.",
     "theorems": [
       "GoLean.Encoding.Binary.littleUint64_short",
-      "GoLean.Encoding.Binary.littleUint64_prefix"
+      "GoLean.Encoding.Binary.littleUint64_prefix",
+      "GoLean.Encoding.Binary.littleUint64_value"
     ],
     "check": "difftest/encoding/binary/endian-read/check.go",
     "control": "difftest/encoding/binary/endian-read/review/main.go",
@@ -1038,6 +1095,7 @@
     "limits": "1,814 fixed layouts and 60,000 seeded layouts (17, 2718, 65537). Covers nested arrays, structs, pointers and slices with size arithmetic fitting native int. Cache timing and concurrency are outside scope.",
     "configurations": "Pinned private same-package input and public binary.Size, with cold and warm struct cache results and an independent reflect layout oracle.",
     "theorems": [
+      "GoLean.Encoding.Binary.sizeof_layout",
       "GoLean.Encoding.Binary.sizeof_unpadded",
       "GoLean.Encoding.Binary.sizeof_unsupported_element",
       "GoLean.Encoding.Binary.sizeof_nil"

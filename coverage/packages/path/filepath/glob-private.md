@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `a6c2f38060519ca8af6b3fab7c386e2f775f323992ef9ab71242fad755c1c9f0`
+## Current revalidation
+
+The source uses sorted available names, carries forward the existing result and returns a partial result on a pattern error. The local comparison uses supplied directory outcomes and exact native fixtures. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `7df84a8a0e4edb08d34b5c87d1ba77e3da273988f44f2215d060e595087342e2`
+
+Previous evidence digest `a6c2f38060519ca8af6b3fab7c386e2f775f323992ef9ab71242fad755c1c9f0`.
 
 ## Independent review, 2026-11-28
 

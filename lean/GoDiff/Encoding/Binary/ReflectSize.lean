@@ -10,11 +10,11 @@ private def parseLayout (fuel : Nat) (tokens : List Int) : Option (Layout × Lis
     match tag with
     | 0 => some (.invalid, rest)
     | 1 => some (.unsupported, rest)
-    | 2 => some (.scalar 1, rest)
-    | 3 => some (.scalar 2, rest)
-    | 4 => some (.scalar 4, rest)
-    | 5 => some (.scalar 8, rest)
-    | 6 => some (.scalar 16, rest)
+    | 2 => some (.typedScalar .bool, rest)
+    | 3 => some (.typedScalar .int16, rest)
+    | 4 => some (.typedScalar .uint32, rest)
+    | 5 => some (.typedScalar .int64, rest)
+    | 6 => some (.typedScalar .complex128, rest)
     | 7 => some (.structEmpty, rest)
     | 8 => do
       let (field, rest) ← parseLayout k rest
@@ -29,10 +29,15 @@ private def parseLayout (fuel : Nat) (tokens : List Int) : Option (Layout × Lis
           else if tag == 10 then Layout.slice n.toNat child
           else Layout.pointer (n != 0) child
         some (layout, tail)
-    | 12 | 13 => some (.scalar 1, rest)
-    | 14 => some (.scalar 2, rest)
-    | 15 | 16 | 18 => some (.scalar 4, rest)
-    | 17 | 19 | 20 => some (.scalar 8, rest)
+    | 12 => some (.typedScalar .int8, rest)
+    | 13 => some (.typedScalar .uint8, rest)
+    | 14 => some (.typedScalar .uint16, rest)
+    | 15 => some (.typedScalar .int32, rest)
+    | 16 => some (.typedScalar .uint32, rest)
+    | 17 => some (.typedScalar .uint64, rest)
+    | 18 => some (.typedScalar .float32, rest)
+    | 19 => some (.typedScalar .float64, rest)
+    | 20 => some (.typedScalar .complex64, rest)
     | 21 | 22 => some (.unsupported, rest)
     | _ => none
 

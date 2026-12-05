@@ -2,11 +2,18 @@
 
 **Verdict: FAITHFUL**
 
+## Current revalidation
+
+The registered comparison and control passed on Go 1.27.0 darwin/arm64. The replay exhausted all 256 byte values and passed ten controls. The review confirmed the named range, the special value 128 and unsigned decimal fallback.
+
+Evidence SHA-256: `1eeefea99040ad4e91ccd2965c50b5b13f8d290b7a01a8892c22d151dae021ca`
+
+
 Reviewed author commit `f56c74f` against Go 1.27.0 `src/regexp/syntax/op_string.go`. The contiguous public range runs from one through nineteen. The separate pseudo value is 128, and unsigned decimal covers the remaining bytes. The fixtures reject omitting the pseudo spelling on one row and signed decimal on two.
 
 Pinned Go, Lean and the author oracle agree on every byte. Ten literal reviewer cases passed on pinned Go and Lean. Replay with `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/regexp/syntax/opcode-strings/review` after building `godiff-regexp-syntax-opcode-strings`.
 
-Evidence SHA-256: `15a4b572bdeb00374602c8f6c806d408e29d003a9aaec53ac58ae72a9c57fd0d`
+Previous evidence digest `15a4b572bdeb00374602c8f6c806d408e29d003a9aaec53ac58ae72a9c57fd0d`.
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `5c71200f8d1460942f125f44446ccc5f87d4d9bf831d7c19a10491ab4d9768f7`.
 

@@ -2,7 +2,32 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `614bd85682ddb1b957e7705357cbc3bca80c61e6d75d4f11e0bc20a172e05b14`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The exhaustive scalar comparison and control cover replication across all four channels at the registered width. Returning alpha alone disagreed on every nonzero input.
+
+Evidence SHA-256: `2319c15cf86713344e75ba22f9fef6208f616ac29a049543e02263c32010d963`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `d3843ab0804b2ef59160f01d3a048cb5b9cd09c3b0c0114cfbb64c1dba5a1b7e`.
+
+
+## Current independent review
+
+The source widens and repeats the alpha byte, then returns that value in all channels. The exhaustive theorem establishes multiplication by 257 for all four outputs. The oracle, Go, and compiled Lean agreed on all 256 alpha values. Returning a nonzero component only for alpha failed 255 of 256 control cases.
+
+The differential and registered control replay passed on Go 1.27.0 darwin/arm64 against the pinned compiled Lean executable. [Model](../../../../lean/GoLean/Image/Color/Alpha.lean) · [Comparison](../../../../difftest/image/color/alpha-rgba/check.go) · [Reviewer control](controls/AlphaRGBA/main.go)
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. The kernel rejected dropping byte replication.
+
+[Model](../../../../lean/GoLean/Image/Color/Alpha.lean) · [Comparison](../../../../difftest/image/color/alpha-rgba/check.go)
+
+Previous evidence SHA-256: `c96c75dd2de1831c5ff70b279bfbc5a08049e2dd720269767a655938dc46c9b3`
 
 ## Independent revalidation, 2026-11-28
 
@@ -337,3 +362,5 @@ GOWORK=off GOTOOLCHAIN=go1.27.0 go run coverage/packages/image/color/controls/Al
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `aafe46ecec74ba4e1a2e2fd4d1fa41bb0eb9d08ef3df6e21b6732180726271fe`.

@@ -2,7 +2,31 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `4d1b6b8a4b3da13da4bc2e06b3cf67f471ac09e3e86c588f470b449834ed66e7`
+Evidence SHA-256: `ebf1c2e2c034c8e1ce6715705a277bf663eeeb7369c342d648408feaa8cbe127`
+
+## Independent proof revalidation
+
+The universal theorem proves that the stored and returned results both match the finite-word arithmetic recurrence. The independent reviewer replaced the logical shift with an arithmetic shift. The old zero and one examples still passed and the new proof failed. The native comparison passed 60,130 profiles with seeds `17`, `2718`, and `65537`.
+
+## Prior review history
+
+Previous verdict was HOLLOW.
+
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=sort` passed 34 differential comparisons and 19 reviewer controls on Go 1.27.0, darwin/arm64. The registered theorems prove outcomes only for zero and one. They do not prove the claimed three-step transition for arbitrary 64-bit state, including equality of the returned and stored values. The native comparison exercises the general transition and passed; the missing universal theorem is the review gap.
+
+Previous evidence digest `9edfd3de3a98ebb0cbed7670b53a9f7d6f690ab676da25d54faa10ca36f2e0c6`.
+
+Previous verdict **FAITHFUL**.
+
+## Pinned replay
+
+The full `sort` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Sort/BreakPatterns.lean) · [Comparison](../../../difftest/sort/break-patterns/check.go)
+
+Previous evidence digest `d77f5d62ed4dbb3599a82d853098e07f96bcf7ab248970e961f93b916ed8cb16`.
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `0dea054c44df09e18f6fd96ed16cc401db166cc30631a40e730237c69dbd0de0`.
 

@@ -1,0 +1,50 @@
+{
+  "PrivateKey.Bytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Ecdh/PrivateKeyBytes.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Ecdh.privateKeyBytes",
+    "claim": "Returns the stored scalar slice with its contents, capacity, nilness and backing storage preserved, and panics on a nil receiver.",
+    "limits": "Lean uses abstract backing storage identifiers. Go tests address identity and mutation visibility where capacity is positive. Timing and allocation are outside the claim. Shares the slice-projection model with the identical ECDH accessor.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay in crypto/internal/fips140/ecdsa. 18 boundaries and 17,000 cases per seed (17, 2718, 65537), with varied scalar lengths, offsets and spare capacities.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Ecdh.privateKeyBytes_preservesSlice",
+      "GoLean.Crypto.Internal.Fips140.Ecdh.privateKeyBytes_nilReceiver"
+    ],
+    "check": "difftest/crypto/internal/fips140/ecdh/private-key-bytes/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/ecdh/private-key-bytes/testdata/ecdsa_bytes_test.go"
+    ]
+  },
+  "PrivateKey.PublicKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Ecdh/PrivateKeyPublicKey.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Ecdh.privateKeyPublicKey",
+    "claim": "Returns the address of the embedded public key for a nonnil receiver and panics for a nil receiver.",
+    "limits": "The model represents addresses by receiver identity and field. The Go fixture separately checks repeated access, write-through, visibility of field reassignment and distinct addresses for value copies. Allocation and timing are outside the claim. Shares the embedded-field projection model with the identical ECDH accessor.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay in crypto/internal/fips140/ecdsa. Four deterministic profiles: nil, zero-valued, populated and value-copied receivers.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Ecdh.privateKeyPublicKey_embedded",
+      "GoLean.Crypto.Internal.Fips140.Ecdh.privateKeyPublicKey_nilReceiver"
+    ],
+    "check": "difftest/crypto/internal/fips140/ecdh/private-key-public-key/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/ecdh/private-key-public-key/testdata/ecdsa_public_key_test.go"
+    ]
+  },
+  "PublicKey.Bytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Internal/Fips140/Ecdh/PrivateKeyBytes.lean",
+    "model_symbol": "GoLean.Crypto.Internal.Fips140.Ecdh.publicKeyBytes",
+    "claim": "Returns the stored public encoding slice with its contents, capacity, nilness and backing storage preserved, and panics on a nil receiver.",
+    "limits": "Lean uses abstract backing storage identifiers. Go tests address identity and mutation visibility where capacity is positive. Timing and allocation are outside the claim. Shares the slice-projection model with the identical ECDH accessor.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay in crypto/internal/fips140/ecdsa. 18 boundaries and 17,000 cases per seed (17, 2718, 65537), with varied encoding lengths, offsets and spare capacities.",
+    "theorems": [
+      "GoLean.Crypto.Internal.Fips140.Ecdh.publicKeyBytes_preservesSlice",
+      "GoLean.Crypto.Internal.Fips140.Ecdh.publicKeyBytes_nilReceiver"
+    ],
+    "check": "difftest/crypto/internal/fips140/ecdh/private-key-bytes/check.go",
+    "review_sources": [
+      "difftest/crypto/internal/fips140/ecdh/private-key-bytes/testdata/ecdsa_bytes_test.go"
+    ]
+  }
+}

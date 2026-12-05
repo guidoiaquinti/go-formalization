@@ -2,7 +2,35 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `f42b668d8aa0bb2ad63c23b796455f95a5f7131aa68970aa2231c583d48c2a2b`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=internal/dag` passed 15 differential comparisons and the shared reviewer control on Go 1.27.0, darwin/arm64. The source updates line and remaining text while skipping trivia, then returns token or panic. The native control detects dropping the newline update before malformed bang processing.
+
+Evidence SHA-256: `f8f423e788c0235ff0b729a4b975961d4f302a2193f91dc002a38097eafeaf54`
+
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 15 comparisons and the shared control passed. This includes 23,402 exact-cover cases under the recorded topological insertion assumption. The unrestricted reduction gap remains tracked.
+
+Previous evidence digest `8aa34bde1b9dc132b3c80faf7f7c62c3bae5aaa1a2d02f3667e0f233f6ddd3c3`.
+
+
+## Current independent review
+
+The terminal branch equations fix the output and receiver state after the modeled trivia scan. The line field uses native-width bit-vector addition. The control checks that trivia writes survive a malformed bang before the lexer writes a new last word.
+
+Go 1.27.0 darwin/arm64 and compiled Lean agreed on 1,089 boundary cases and 20,000 each from seeds 17, 2718, and 65537. The registered reviewer control passed. Both ran via `make diff TARGET=internal/dag PACKAGE=internal/dag SYMBOL=rulesParser.nextToken`. [Reviewer control](../../../../difftest/internal/dag/review/main.go)
+
+Previous evidence digest `684612ef25aa5ec0f4af875e3b5af5d4b267b93e252b5532e4f9510758325be8`.
+
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control checked that a malformed bang retains the earlier line increment and trivia consumption.
+
+[Model](../../../../lean/GoLean/Internal/Dag/NextToken.lean) · [Comparison](../../../../difftest/internal/dag/rulesparser-nexttoken/check.go)
+
+Previous evidence digest `061b9f3b5d1132a430c0e3696b4415365cb24ed951eef6316c5cc5487edb9a25`.
 
 ## Independent revalidation, 2026-11-28
 

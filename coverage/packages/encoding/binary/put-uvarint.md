@@ -2,7 +2,33 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `2a977c358ce783c057188c70760d51a9e45a1ee1012ba3eac830d18b556d4dc4`
+## Current revalidation
+
+The source writes the successive unsigned digits into the slice. The backing theorem and controls distinguish a partially committed prefix on a short view from an early all-or-nothing check. All 18 target comparisons and 18 reviewer controls passed on pinned Go 1.27.0, darwin/arm64.
+
+Evidence SHA-256: `84b9fe904e398638fe859d1549e4e1fdfaef9d722f1373c95a353916c7d22b5f`
+
+## Earlier revalidation
+
+The independent review found the registered claim, proof and comparator inputs identical to the previous review. The comparison and control passed again on Go 1.27.0 darwin/arm64.
+
+Previous evidence digest `00d9a6ef2e51565f83ee861d1fe3d00b4cfaad1d06685991ed4ccd17b3d27cdb`.
+
+
+## Earlier revalidation
+
+The independent review checked the exact general payload and prefix or backing equations against Go. The pinned comparison passed 1,070 boundary and 60,000 seeded cases, and the reviewer control passed. Go 1.27.0 darwin/arm64. Sampled seeds were 17, 2718, and 65537.
+
+Previous evidence digest `936e8f274c58f2e508210bacc4957b156c1f9f9681d8c984c7499e84c74fabe2`.
+
+
+## Pinned replay
+
+The full `encoding/binary` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Encoding/Binary/VarintPut.lean) · [Comparison](../../../../difftest/encoding/binary/varint-put/check.go)
+
+Previous evidence digest `3a110564e44ee1ff63b794d28b42d9a85ab5c779efb287ff73fd202fb534dfd1`.
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `93ecf6a4d245a34b5d21c4602706f7bb676b40bd120540ea7a39b46a32244873`.
 

@@ -79,4 +79,33 @@ theorem bitSizeError_fields (fn input : List UInt8) (size : Int) :
 theorem toError_otherIdentity (width identity : Nat) (fn input : List UInt8) (base size : Int) :
     toError width fn input base size (.unchanged identity) = .inl identity := rfl
 
+theorem numErrorError_panic (fn input : List UInt8) :
+    numErrorError none = none ∧
+    numErrorError (some ⟨fn, input, .nilInterface⟩) = none ∧
+    numErrorError (some ⟨fn, input, .callbackPanic⟩) = none :=
+  ⟨rfl, rfl, rfl⟩
+
+theorem syntaxError_value (fn input : List UInt8) :
+    syntaxError fn input = ⟨fn, input, .syntax⟩ := rfl
+
+theorem rangeError_value (fn input : List UInt8) :
+    rangeError fn input = ⟨fn, input, .range⟩ := rfl
+
+theorem baseError_message (width : Nat) (fn input : List UInt8) (base : Int) :
+    baseError width fn input base =
+      ⟨fn, input, .message (ascii "invalid base " ++
+        ((integerItoa width base).getD []).map UInt8.ofNat)⟩ := rfl
+
+theorem bitSizeError_message (width : Nat) (fn input : List UInt8) (size : Int) :
+    bitSizeError width fn input size =
+      ⟨fn, input, .message (ascii "invalid bit size " ++
+        ((integerItoa width size).getD []).map UInt8.ofNat)⟩ := rfl
+
+theorem toError_sentinels (width : Nat) (fn input : List UInt8) (base size : Int) :
+    toError width fn input base size .syntax = .inr (syntaxError fn input) ∧
+    toError width fn input base size .range = .inr (rangeError fn input) ∧
+    toError width fn input base size .base = .inr (baseError width fn input base) ∧
+    toError width fn input base size .bitSize = .inr (bitSizeError width fn input size) :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
 end GoLean.Strconv.NumberErrors

@@ -1,0 +1,517 @@
+{
+  "Tan": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/Tan.lean",
+    "check": "difftest/math/cmplx/tan-tanh/check.go",
+    "configurations": "61,296 profiles per declaration. Native Go 1.27.0 amd64/arm64 scalar profiles. IEEE, doubled-argument overflow, and pole boundary pairs, plus 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Math.Cmplx.tan",
+    "claim": "Computes both the rounded circular and hyperbolic quotients and refines the denominator with the Taylor series near cancellation.",
+    "limits": "Models IEEE division and the pinned scalar functions, and bounds the cancellation series at 64 iterations. The comparison checks exact Go words or NaN class and independently checks the cancellation-free formula for moderate arguments near poles. Exception flags are outside scope.",
+    "theorems": [
+      "GoLean.Math.Cmplx.tan_nanImag",
+      "GoLean.Math.Cmplx.tan_scalarQuotients",
+      "GoLean.Math.Cmplx.tan_infiniteImag_unit",
+      "GoLean.Math.Cmplx.tan_infiniteImag_nonfiniteReal",
+      "GoLean.Math.Cmplx.tan_infiniteImag_finiteReal",
+      "GoLean.Math.Cmplx.tan_unavailableDenominator"
+    ],
+    "control": "difftest/math/cmplx/tangent-review/main.go",
+    "review": "coverage/packages/math/cmplx/Tan.md"
+  },
+  "Tanh": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/Tan.lean",
+    "check": "difftest/math/cmplx/tan-tanh/check.go",
+    "configurations": "61,296 profiles per declaration. Native Go 1.27.0 amd64/arm64 scalar profiles. IEEE, doubled-argument overflow, and pole boundary pairs, plus 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Math.Cmplx.tanh",
+    "claim": "Computes the hyperbolic and circular quotients in order, preserving the pinned infinity, NaN and zero-denominator branches.",
+    "limits": "Models IEEE division and pinned scalar operations, including overflow and cancellation in the original denominator. NaNs are observed by classification and exception flags are not observed.",
+    "theorems": [
+      "GoLean.Math.Cmplx.tanh_nanReal",
+      "GoLean.Math.Cmplx.tanh_scalarQuotients",
+      "GoLean.Math.Cmplx.tanh_infiniteReal_unit",
+      "GoLean.Math.Cmplx.tanh_infiniteReal_nonfiniteImag",
+      "GoLean.Math.Cmplx.tanh_infiniteReal_finiteImag",
+      "GoLean.Math.Cmplx.tanh_unavailableDenominator"
+    ],
+    "control": "difftest/math/cmplx/tangent-review/main.go",
+    "review": "coverage/packages/math/cmplx/Tanh.md"
+  },
+  "sinhcosh": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/SinCos.lean",
+    "model_symbol": "GoLean.Math.Cmplx.sinhcoshWords",
+    "claim": "At magnitudes through 0.5, calls the scalar hyperbolic helpers. Otherwise returns the rounded difference and sum of Exp(x) halved and its half reciprocal.",
+    "limits": "Compares pinned rounded scalar operations, including the overflow behavior of the complex helper. NaNs are observed by classification and exception flags are not observed.",
+    "configurations": "Native Go 1.27.0 same-package overlay. IEEE, threshold, exponent and reciprocal boundaries and 20,000 words each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Math.Cmplx.sinhcoshWords_small",
+      "GoLean.Math.Cmplx.sinhcoshWords_large_nan",
+      "GoLean.Math.Cmplx.sinhcoshWords_large_infinity",
+      "GoLean.Math.Cmplx.sinhcoshWords_large_zero",
+      "GoLean.Math.Cmplx.sinhcoshWords_large_products"
+    ],
+    "check": "difftest/math/cmplx/sinhcosh/check.go",
+    "review": "coverage/packages/math/cmplx/sinhcosh.md",
+    "control": "difftest/math/cmplx/sinhcosh/review/main.go"
+  },
+  "Sqrt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/Sqrt.lean",
+    "model_symbol": "GoLean.Math.Cmplx.sqrt",
+    "claim": "Applies axis shortcuts and signed-component rules before using the scaled Hypot and Sqrt formulas for the general branch.",
+    "limits": "Reuses the source-shaped scalar models and follows the pinned rounding, including underflow in the pure-imaginary shortcut. NaNs are observed by classification and exception flags are not observed.",
+    "configurations": "Native Go 1.27.0 amd64/arm64 scalar profiles. IEEE, axis and scaling boundary pairs and 20,000 pairs each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Math.Cmplx.sqrt_zero",
+      "GoLean.Math.Cmplx.sqrt_infiniteImag",
+      "GoLean.Math.Cmplx.sqrt_realAxis",
+      "GoLean.Math.Cmplx.sqrt_imaginaryAxis",
+      "GoLean.Math.Cmplx.sqrt_general_components"
+    ],
+    "check": "difftest/math/cmplx/sqrt/check.go",
+    "review": "coverage/packages/math/cmplx/Sqrt.md",
+    "control": "difftest/math/cmplx/sqrt/review/main.go"
+  },
+  "Sinh": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/SinhCosh.lean",
+    "check": "difftest/math/cmplx/sinh-cosh/check.go",
+    "configurations": "Native Go 1.27.0 amd64/arm64 scalar profiles. IEEE, trigonometric and exponent boundary pairs, both sides of the hyperbolic helper threshold, and 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Math.Cmplx.sinh",
+    "claim": "Computes cosine times sinh and sine times cosh, with the pinned nonfinite shortcuts and signed components.",
+    "limits": "Models the scalar Sincos and sinhcosh paths and rounded IEEE products. NaNs are observed by classification; exception flags are not observed.",
+    "theorems": [
+      "GoLean.Math.Cmplx.sinh_zeroReal_nonfiniteImag",
+      "GoLean.Math.Cmplx.sinh_nanReal_zeroImag",
+      "GoLean.Math.Cmplx.sinh_cosh_infiniteReal_zeroImag",
+      "GoLean.Math.Cmplx.sinh_cosh_infiniteReal_nonfiniteImag",
+      "GoLean.Math.Cmplx.sinh_cosh_products"
+    ],
+    "review": "coverage/packages/math/cmplx/Sinh.md",
+    "control": "difftest/math/cmplx/sinh-cosh/review-sinh/main.go"
+  },
+  "Cosh": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/SinhCosh.lean",
+    "check": "difftest/math/cmplx/sinh-cosh/check.go",
+    "configurations": "Native Go 1.27.0 amd64/arm64 scalar profiles. IEEE, trigonometric and exponent boundary pairs, both sides of the hyperbolic helper threshold, and 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Math.Cmplx.cosh",
+    "claim": "Computes cosine times cosh and sine times sinh, with the pinned nonfinite shortcuts and signed zeros.",
+    "limits": "Models the scalar Sincos and sinhcosh paths and rounded IEEE products. NaNs are observed by classification; exception flags are not observed.",
+    "theorems": [
+      "GoLean.Math.Cmplx.cosh_nanReal_zeroImag",
+      "GoLean.Math.Cmplx.cosh_zeroReal_nonfiniteImag",
+      "GoLean.Math.Cmplx.sinh_cosh_infiniteReal_zeroImag",
+      "GoLean.Math.Cmplx.sinh_cosh_infiniteReal_nonfiniteImag",
+      "GoLean.Math.Cmplx.sinh_cosh_products"
+    ],
+    "review": "coverage/packages/math/cmplx/Cosh.md",
+    "control": "difftest/math/cmplx/sinh-cosh/review-cosh/main.go"
+  },
+  "Sin": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/SinCos.lean",
+    "check": "difftest/math/cmplx/rect-exp/check.go",
+    "configurations": "Native Go 1.27.0 amd64/arm64 scalar profiles. 1,156 binary64, trigonometric and exponent boundary pairs and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Math.Cmplx.sin",
+    "claim": "Computes sine times cosh and cosine times sinh, retaining the pinned signed components for nonfinite shortcuts.",
+    "limits": "Models the scalar Sincos and sinhcosh paths and rounded IEEE products. NaNs are observed by classification; exception flags are not observed.",
+    "theorems": [
+      "GoLean.Math.Cmplx.sin_nonfiniteReal_zeroImag",
+      "GoLean.Math.Cmplx.sin_zeroReal_nanImag",
+      "GoLean.Math.Cmplx.sin_cos_zeroReal_infiniteImag",
+      "GoLean.Math.Cmplx.sin_cos_nonfiniteReal_infiniteImag",
+      "GoLean.Math.Cmplx.sin_cos_products"
+    ],
+    "review": "coverage/packages/math/cmplx/Sin.md",
+    "control": "difftest/math/cmplx/rect-exp/review-sin-cos/main.go"
+  },
+  "Cos": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/SinCos.lean",
+    "check": "difftest/math/cmplx/rect-exp/check.go",
+    "configurations": "Native Go 1.27.0 amd64/arm64 scalar profiles. 1,156 binary64, trigonometric and exponent boundary pairs and 20,000 each from PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Math.Cmplx.cos",
+    "claim": "Computes cosine times cosh and negative sine times sinh, with the pinned nonfinite shortcuts and signed zeros.",
+    "limits": "Models the scalar Sincos and sinhcosh paths and rounded IEEE products. NaNs are observed by classification; exception flags are not observed.",
+    "theorems": [
+      "GoLean.Math.Cmplx.cos_zeroReal_nanImag",
+      "GoLean.Math.Cmplx.cos_nonfiniteReal_zeroImag",
+      "GoLean.Math.Cmplx.sin_cos_zeroReal_infiniteImag",
+      "GoLean.Math.Cmplx.sin_cos_nonfiniteReal_infiniteImag",
+      "GoLean.Math.Cmplx.sin_cos_products"
+    ],
+    "review": "coverage/packages/math/cmplx/Cos.md",
+    "control": "difftest/math/cmplx/rect-exp/review-sin-cos/main.go"
+  },
+  "Log": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/Logarithms.lean",
+    "check": "difftest/math/cmplx/logarithms/check.go",
+    "configurations": "Native Go 1.27.0 amd64/arm64 scalar profiles. Signed float boundaries and 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Math.Cmplx.log",
+    "claim": "Returns scalar Log of the rounded magnitude and the unscaled phase. A zero magnitude yields negative infinity in the real component.",
+    "limits": "Reuses the source-shaped Hypot, Atan2 and Log models with their pinned rounding behavior. NaNs are compared by classification and floating exception flags are not observed.",
+    "theorems": [
+      "GoLean.Math.Cmplx.log_components",
+      "GoLean.Math.Cmplx.log_phase",
+      "GoLean.Math.Cmplx.log_zeros"
+    ],
+    "review": "coverage/packages/math/cmplx/Log.md",
+    "control": "difftest/math/cmplx/logarithms/review/main.go"
+  },
+  "Log10": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/Logarithms.lean",
+    "check": "difftest/math/cmplx/logarithms/check.go",
+    "configurations": "Native Go 1.27.0 amd64/arm64 scalar profiles. Signed float boundaries and 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Math.Cmplx.log10",
+    "claim": "Scales both components of the pinned natural logarithm separately by the binary64 Log10E constant.",
+    "limits": "Reuses the natural-log model and IEEE multiplication, including pinned scalar rounding behavior. NaNs are compared by classification and floating exception flags are not observed.",
+    "theorems": [
+      "GoLean.Math.Cmplx.log10_components",
+      "GoLean.Math.Cmplx.log10_zeros"
+    ],
+    "review": "coverage/packages/math/cmplx/Log10.md",
+    "control": "difftest/math/cmplx/logarithms/review/main.go"
+  },
+  "Rect": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/RectExp.lean",
+    "check": "difftest/math/cmplx/rect-exp/check.go",
+    "configurations": "Native Go 1.27.0 amd64/arm64 scalar build profiles. Binary64, trigonometric and exponent boundaries and 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Math.Cmplx.rect",
+    "claim": "Multiplies radius by cosine for the real component and by sine for the imaginary component, preserving signed zeros and IEEE special-value classes.",
+    "limits": "Reuses the source-shaped Sincos model and rounds the two products separately. NaNs are compared by classification and floating exception flags are not observed.",
+    "theorems": [
+      "GoLean.Math.Cmplx.rect_products",
+      "GoLean.Math.Cmplx.rect_nonfiniteAngle",
+      "GoLean.Math.Cmplx.rect_infiniteRadius_zeroAngle"
+    ],
+    "review": "coverage/packages/math/cmplx/Rect.md",
+    "control": "difftest/math/cmplx/rect-exp/review-rect/main.go"
+  },
+  "Exp": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/RectExp.lean",
+    "check": "difftest/math/cmplx/rect-exp/check.go",
+    "configurations": "Native Go 1.27.0 amd64/arm64 scalar build profiles. Binary64, trigonometric and exponent boundaries and 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Math.Cmplx.exp",
+    "claim": "Computes the scalar exponential and trigonometric products, preserving the pinned early branches for infinite or NaN real components.",
+    "limits": "Reuses source-shaped Exp and Sincos models, including documented scalar rounding behavior. NaNs are compared by classification and floating exception flags are not observed.",
+    "theorems": [
+      "GoLean.Math.Cmplx.exp_positiveInfinity_zero",
+      "GoLean.Math.Cmplx.exp_nanReal_zero",
+      "GoLean.Math.Cmplx.exp_infiniteReal_nonfiniteImag",
+      "GoLean.Math.Cmplx.exp_ordinary"
+    ],
+    "review": "coverage/packages/math/cmplx/Exp.md",
+    "control": "difftest/math/cmplx/rect-exp/review-exp/main.go"
+  },
+  "Inf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/SignAndNaN.lean",
+    "model_symbol": "GoLean.Math.Cmplx.inf",
+    "claim": "Returns the binary64 positive infinity encoding in both components, classed as complex infinity without NaN.",
+    "limits": "Checks the exact zero-argument constructor result for the pinned toolchain and native build.",
+    "configurations": "Native Go 1.27.0 direct call. One zero-argument constructor profile in the shared comparison. No seeds apply to the constructor.",
+    "theorems": [
+      "GoLean.Math.Cmplx.inf_words",
+      "GoLean.Math.Cmplx.inf_classification"
+    ],
+    "check": "difftest/math/cmplx/sign-and-nan/check.go",
+    "review": "coverage/packages/math/cmplx/Inf.md",
+    "control": "difftest/math/cmplx/sign-and-nan/review-constructors/main.go"
+  },
+  "Polar": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/AbsPhase.lean",
+    "model_symbol": "GoLean.Math.Cmplx.polar",
+    "claim": "Returns the magnitude followed by the phase, using real and imaginary inputs in their scalar Hypot and Atan2 roles.",
+    "limits": "Reuses the source-shaped scalar models including their known rounding limitations. NaNs are compared by classification.",
+    "configurations": "Native Go 1.27.0 amd64/arm64 profiles, 1,024 signed float boundaries and 20,000 pairs each from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Math.Cmplx.polar_components",
+      "GoLean.Math.Cmplx.polar_zeros"
+    ],
+    "check": "difftest/math/cmplx/abs-phase/check.go",
+    "review": "coverage/packages/math/cmplx/Polar.md",
+    "control": "difftest/math/cmplx/abs-phase/review/main.go"
+  },
+  "Abs": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/AbsPhase.lean",
+    "check": "difftest/math/cmplx/abs-phase/check.go",
+    "configurations": "Native Go 1.27.0 amd64/arm64 profiles, signed float boundaries and 20,000 pairs each from PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Math.Cmplx.abs",
+    "claim": "Returns the scalar Hypot result for the real and imaginary components, symmetrically and with positive zero when both components are zero.",
+    "limits": "Reuses the source-shaped scalar Hypot model. Follows the pinned intermediate rounding, including known overflow-boundary differences from once-rounded magnitude. NaNs are compared by classification.",
+    "theorems": [
+      "GoLean.Math.Cmplx.abs_components",
+      "GoLean.Math.Cmplx.abs_swap",
+      "GoLean.Math.Cmplx.abs_zeros"
+    ],
+    "review": "coverage/packages/math/cmplx/Abs.md",
+    "control": "difftest/math/cmplx/abs-phase/review/main.go"
+  },
+  "Phase": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/AbsPhase.lean",
+    "check": "difftest/math/cmplx/abs-phase/check.go",
+    "configurations": "Native Go 1.27.0 amd64/arm64 profiles, signed float boundaries and 20,000 pairs each from PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Math.Cmplx.phase",
+    "claim": "Returns Atan2 with the imaginary component as y and real as x, including its signed real-axis angles and NaN classification.",
+    "limits": "Reuses the source-shaped scalar Atan2 model. Follows the pinned implementation, including known lower-left quadrant behavior when the quotient rounds to zero. NaNs are compared by classification.",
+    "theorems": [
+      "GoLean.Math.Cmplx.phase_components",
+      "GoLean.Math.Cmplx.phase_realAxis",
+      "GoLean.Math.Cmplx.phase_nan"
+    ],
+    "review": "coverage/packages/math/cmplx/Phase.md",
+    "control": "difftest/math/cmplx/abs-phase/review/main.go"
+  },
+  "IsInf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/SignAndNaN.lean",
+    "check": "difftest/math/cmplx/sign-and-nan/check.go",
+    "model_symbol": "GoLean.Math.Cmplx.isInf",
+    "claim": "Returns true exactly when either component has the binary64 encoding of positive or negative infinity.",
+    "limits": "Models binary64 classification using the scalar math.IsInf model. Floating exception flags are not observed.",
+    "configurations": "Native Go 1.27.0 direct calls. Four hundred boundary word pairs and 20,000 pairs each from PCG seeds (17,0), (103,0), (2027,0), with explicit infinity and NaN mixtures.",
+    "theorems": [
+      "GoLean.Math.Cmplx.isInf_components"
+    ],
+    "review": "coverage/packages/math/cmplx/IsInf.md",
+    "control": "difftest/math/cmplx/sign-and-nan/review/main.go"
+  },
+  "NaN": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/SignAndNaN.lean",
+    "check": "difftest/math/cmplx/sign-and-nan/check.go",
+    "model_symbol": "GoLean.Math.Cmplx.nan",
+    "claim": "Returns the scalar math.NaN encoding in both components, classed as complex NaN without infinity.",
+    "limits": "Checks the exact zero-argument constructor result for the pinned toolchain and native build.",
+    "configurations": "Native Go 1.27.0 direct call. One zero-argument constructor profile in the shared comparison. No seeds apply to the constructor.",
+    "theorems": [
+      "GoLean.Math.Cmplx.nan_words",
+      "GoLean.Math.Cmplx.nan_classification"
+    ],
+    "review": "coverage/packages/math/cmplx/NaN.md",
+    "control": "difftest/math/cmplx/sign-and-nan/review-constructors/main.go"
+  },
+  "Conj": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/SignAndNaN.lean",
+    "check": "difftest/math/cmplx/sign-and-nan/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. Four hundred boundary word pairs and 20,000 pairs each from PCG seeds (17,0), (103,0), (2027,0), with explicit infinity and NaN mixtures.",
+    "model_symbol": "GoLean.Math.Cmplx.conj",
+    "claim": "Preserves the real component's binary64 word and toggles only the imaginary sign bit. Two applications restore both words.",
+    "limits": "Models IEEE binary64 encodings, including signed zeros and NaN payloads, and compares native Go bit patterns.",
+    "theorems": [
+      "GoLean.Math.Cmplx.conj_real",
+      "GoLean.Math.Cmplx.conj_involutive",
+      "GoLean.Math.Cmplx.conj_imaginary_bit"
+    ],
+    "review": "coverage/packages/math/cmplx/Conj.md",
+    "control": "difftest/math/cmplx/sign-and-nan/review/main.go"
+  },
+  "IsNaN": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/SignAndNaN.lean",
+    "check": "difftest/math/cmplx/sign-and-nan/check.go",
+    "configurations": "Native Go 1.27.0 direct calls. Four hundred boundary word pairs and 20,000 pairs each from PCG seeds (17,0), (103,0), (2027,0), with explicit infinity and NaN mixtures.",
+    "model_symbol": "GoLean.Math.Cmplx.isNaN",
+    "claim": "Returns true for a NaN component only when neither component is infinite.",
+    "limits": "Models binary64 classification using the existing scalar NaN and infinity models. No floating exception flags are observed.",
+    "theorems": [
+      "GoLean.Math.Cmplx.isNaN_inf",
+      "GoLean.Math.Cmplx.isNaN_noInf"
+    ],
+    "review": "coverage/packages/math/cmplx/IsNaN.md",
+    "control": "difftest/math/cmplx/sign-and-nan/review/main.go"
+  },
+  "reducePi": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/Tan.lean",
+    "check": "difftest/math/cmplx/tangent-helpers/check.go",
+    "model_symbol": "GoLean.Math.Cmplx.reducePi",
+    "claim": "Preserves signed zero and reduces nonnegative finite input modulo pi with the pinned small and large argument algorithms.",
+    "limits": "Models the rounded Cody-Waite and Payne-Hanek operations. Range and modulo-pi identities are checked with tolerances, alongside exact Go words.",
+    "configurations": "Native Go 1.27.0 in-package helper comparison. 60,027 profiles including signed-zero, threshold, half-pi and exponent boundaries, and 20,000 words per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Math.Cmplx.reducePi_codyWaite",
+      "GoLean.Math.Cmplx.reducePi_payneHanek",
+      "GoLean.Math.Cmplx.reducePi_zero",
+      "GoLean.Math.Cmplx.reducePi_negativeZero",
+      "GoLean.Math.Cmplx.reducePi_belowHalfPi",
+      "GoLean.Math.Cmplx.reducePi_largeCutoff"
+    ],
+    "control": "difftest/math/cmplx/tangent-helpers/review/main.go",
+    "review_sources": [
+      "difftest/math/cmplx/tangent-helpers/testdata/probe_test.go",
+      "difftest/math/cmplx/tangent-helpers/review/testdata/helpers_test.go"
+    ],
+    "review": "coverage/packages/math/cmplx/reducePi.md"
+  },
+  "tanSeries": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/Tan.lean",
+    "check": "difftest/math/cmplx/tangent-helpers/check.go",
+    "model_symbol": "GoLean.Math.Cmplx.tanSeries",
+    "claim": "Accumulates the rounded Taylor terms in pairs and stops when the last term is no longer significant relative to the sum.",
+    "limits": "Models finite doubled arguments and bounded imaginary magnitudes with up to 64 rounded iterations. Compares exact Go words and checks an independent stable trigonometric denominator given the reduced angle. Nonfinite, over-limit, and fuel-exhausting profiles are outside scope.",
+    "configurations": "Native Go 1.27.0 in-package comparison. 60,240 profiles including signed real boundaries, near half-pi, zero and small imaginary values, and 20,000 cases per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Math.Cmplx.tanSeries_pairs",
+      "GoLean.Math.Cmplx.tanSeries_zero",
+      "GoLean.Math.Cmplx.tanSeries_signIndependent",
+      "GoLean.Math.Cmplx.tanSeries_imaginaryEighth"
+    ],
+    "control": "difftest/math/cmplx/tangent-helpers/review/main.go",
+    "review_sources": [
+      "difftest/math/cmplx/tangent-helpers/testdata/probe_test.go",
+      "difftest/math/cmplx/tangent-helpers/review/testdata/helpers_test.go"
+    ],
+    "review": "coverage/packages/math/cmplx/tanSeries.md"
+  },
+  "Cot": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/Tan.lean",
+    "check": "difftest/math/cmplx/cot/check.go",
+    "configurations": "60,961 profiles per declaration. Binary64 boundary pairs and 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0), covering raw words, moderate arguments and subnormal imaginary arguments.",
+    "model_symbol": "GoLean.Math.Cmplx.cot",
+    "claim": "Computes circular and negated hyperbolic quotients and refines the rounded denominator with the Taylor series near cancellation. Zero denominator returns complex positive infinity.",
+    "limits": "Pinned scalar profiles; the cancellation series has 64 iterations of fuel. Compares exact words or NaN classification. Native amd64 execution and exception flags are outside the local check.",
+    "theorems": [
+      "GoLean.Math.Cmplx.cot_zero",
+      "GoLean.Math.Cmplx.cot_quotients",
+      "GoLean.Math.Cmplx.cot_unavailableDenominator"
+    ],
+    "control": "difftest/math/cmplx/tangent-review/main.go",
+    "review": "coverage/packages/math/cmplx/Cot.md"
+  },
+  "Pow": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/Pow.lean",
+    "check": "difftest/math/cmplx/pow/check.go",
+    "configurations": "IEEE exponent boundaries with signed zero and representative nonzero bases, plus 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0), covering moderate components, axes and zero bases with raw exponent words.",
+    "model_symbol": "GoLean.Math.Cmplx.pow",
+    "claim": "Preserves ordered zero-base results and panic behavior, followed for nonzero bases by the pinned scalar polar exponentiation and separately rounded complex products.",
+    "limits": "Compares exact non-NaN words, NaN classification and panic string. General nonzero-base word pairs, native amd64 execution and exception flags are outside the local check.",
+    "theorems": [
+      "GoLean.Math.Cmplx.pow_zeroBase_zeroReal",
+      "GoLean.Math.Cmplx.pow_zeroBase_nan",
+      "GoLean.Math.Cmplx.pow_zeroBase_panic",
+      "GoLean.Math.Cmplx.pow_zeroBase_signedReal",
+      "GoLean.Math.Cmplx.pow_nonzeroBase_zeroMagnitude",
+      "GoLean.Math.Cmplx.pow_nonzeroBase_realExponent",
+      "GoLean.Math.Cmplx.pow_nonzeroBase_complexExponent"
+    ],
+    "review": "coverage/packages/math/cmplx/Pow.md",
+    "control": "difftest/math/cmplx/pow/review/main.go"
+  },
+  "Asin": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/AsinAcos.lean",
+    "check": "difftest/math/cmplx/asin-acos/check.go",
+    "configurations": "Public Go 1.27.0 calls, native darwin/arm64. Binary64 boundary pairs and 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0), covering raw words, moderate arguments and subnormal imaginary arguments.",
+    "model_symbol": "GoLean.Math.Cmplx.asin",
+    "claim": "Preserves the scalar axis shortcuts and IEEE branches, then evaluates the rounded complex square, square root and logarithm for the general branch.",
+    "limits": "Compares exact non-NaN words and NaN classification in sampled pairs. Native amd64 execution and floating-point exception flags are outside the local check.",
+    "theorems": [
+      "GoLean.Math.Cmplx.asin_realAxis",
+      "GoLean.Math.Cmplx.asin_realAxis_components",
+      "GoLean.Math.Cmplx.asin_imaginaryAxis",
+      "GoLean.Math.Cmplx.asin_nanImaginary",
+      "GoLean.Math.Cmplx.asin_infiniteImaginary",
+      "GoLean.Math.Cmplx.asin_infiniteReal",
+      "GoLean.Math.Cmplx.asin_general_components"
+    ],
+    "review": "coverage/packages/math/cmplx/Asin.md",
+    "control": "difftest/math/cmplx/asin-acos/review-asin/main.go"
+  },
+  "Acos": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/AsinAcos.lean",
+    "check": "difftest/math/cmplx/asin-acos/check.go",
+    "configurations": "Public Go 1.27.0 calls, native darwin/arm64. Binary64 boundary pairs and 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0), covering raw words, moderate arguments and subnormal imaginary arguments.",
+    "model_symbol": "GoLean.Math.Cmplx.acos",
+    "claim": "Applies the rounded subtraction from pi/2 to Asin\u2019s real part and flips the imaginary sign.",
+    "limits": "Compares exact non-NaN words and NaN classification in sampled pairs. Native amd64 execution and floating-point exception flags are outside the local check.",
+    "theorems": [
+      "GoLean.Math.Cmplx.acos_imag",
+      "GoLean.Math.Cmplx.acos_components"
+    ],
+    "review": "coverage/packages/math/cmplx/Acos.md",
+    "control": "difftest/math/cmplx/asin-acos/review/main.go"
+  },
+  "Asinh": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/AsinAcos.lean",
+    "check": "difftest/math/cmplx/asinh-acosh/check.go",
+    "configurations": "Public Go 1.27.0 calls, native darwin/arm64. Binary64 boundary pairs and 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0), covering raw words, moderate arguments and subnormal imaginary arguments.",
+    "model_symbol": "GoLean.Math.Cmplx.asinh",
+    "claim": "Preserves axis and IEEE shortcuts and uses the rounded complex square, square root and logarithm in the general branch.",
+    "limits": "Compares exact non-NaN words and NaN classification in sampled pairs. Native amd64 execution and floating-point exception flags are outside the local check.",
+    "theorems": [
+      "GoLean.Math.Cmplx.asinh_realAxis",
+      "GoLean.Math.Cmplx.asinh_realAxis_components",
+      "GoLean.Math.Cmplx.asinh_imaginaryAxis",
+      "GoLean.Math.Cmplx.asinh_infiniteReal",
+      "GoLean.Math.Cmplx.asinh_nanReal",
+      "GoLean.Math.Cmplx.asinh_infiniteImaginary",
+      "GoLean.Math.Cmplx.asinh_general_components"
+    ],
+    "review": "coverage/packages/math/cmplx/Asinh.md",
+    "control": "difftest/math/cmplx/asinh-acosh/review-asinh/main.go"
+  },
+  "Acosh": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/AsinAcos.lean",
+    "check": "difftest/math/cmplx/asinh-acosh/check.go",
+    "configurations": "Public Go 1.27.0 calls, native darwin/arm64. Binary64 boundary pairs and 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0), covering raw words, moderate arguments and subnormal imaginary arguments.",
+    "model_symbol": "GoLean.Math.Cmplx.acosh",
+    "claim": "Returns positive real zero and signed imaginary half-pi at a signed complex zero, and otherwise rotates Acos by the sign test of its imaginary component.",
+    "limits": "Compares exact non-NaN words and NaN classification in sampled pairs. Native amd64 execution and floating-point exception flags are outside the local check.",
+    "theorems": [
+      "GoLean.Math.Cmplx.acosh_zero",
+      "GoLean.Math.Cmplx.acosh_nonzero_rotation"
+    ],
+    "review": "coverage/packages/math/cmplx/Acosh.md",
+    "control": "difftest/math/cmplx/asinh-acosh/review/main.go"
+  },
+  "Atan": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/AtanAtanh.lean",
+    "check": "difftest/math/cmplx/atan-atanh/check.go",
+    "configurations": "Public Go 1.27.0 calls, native darwin/arm64. Binary64 boundary pairs and 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0), covering raw words, moderate arguments and subnormal imaginary arguments.",
+    "model_symbol": "GoLean.Math.Cmplx.atan",
+    "claim": "Preserves the scalar axis shortcut and IEEE branches, then evaluates the rounded denominator, phase reduction and logarithmic ratio.",
+    "limits": "Compares exact non-NaN words and NaN classification in sampled pairs. Native amd64 execution and floating-point exception flags are outside the local check.",
+    "theorems": [
+      "GoLean.Math.Cmplx.atan_realAxis",
+      "GoLean.Math.Cmplx.atan_imaginaryAxis",
+      "GoLean.Math.Cmplx.atan_infinite",
+      "GoLean.Math.Cmplx.atan_nan",
+      "GoLean.Math.Cmplx.atan_general_components"
+    ],
+    "review": "coverage/packages/math/cmplx/Atan.md",
+    "control": "difftest/math/cmplx/atan-atanh/review-atan/main.go"
+  },
+  "Atanh": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Cmplx/AtanAtanh.lean",
+    "check": "difftest/math/cmplx/atan-atanh/check.go",
+    "configurations": "Public Go 1.27.0 calls, native darwin/arm64. Binary64 boundary pairs and 20,000 pairs each with PCG seeds (17,0), (103,0), (2027,0), covering raw words, moderate arguments and subnormal imaginary arguments.",
+    "model_symbol": "GoLean.Math.Cmplx.atanh",
+    "claim": "Rotates the input into Atan and rotates the result back, preserving signed components and NaN classification.",
+    "limits": "Compares exact non-NaN words and NaN classification in sampled pairs. Native amd64 execution and floating-point exception flags are outside the local check.",
+    "theorems": [
+      "GoLean.Math.Cmplx.atanh_rotation",
+      "GoLean.Math.Cmplx.atanh_components"
+    ],
+    "review": "coverage/packages/math/cmplx/Atanh.md",
+    "control": "difftest/math/cmplx/atan-atanh/review-atanh/main.go"
+  }
+}

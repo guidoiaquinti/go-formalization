@@ -2,7 +2,22 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `d63ccc69b1d1ee5425950fe78c3d9e8742039952cf182bdc1865786beb32509d`
+## Current revalidation
+
+The registered comparison and control passed on Go 1.27.0 darwin/arm64. The replay exhausted both bool values and checked exact lowercase output.
+
+Evidence SHA-256: `a5c4c3345c53b12b1625e9cd460ed4598f6865d3d18539c8e476d3d56fe68f7a`
+
+Independent revalidation on Go 1.27.0 darwin/arm64. The exhaustive comparison passed both Boolean inputs. Both format controls passed and distinguished two incorrect outcomes.
+
+
+## Pinned replay
+
+The registered comparison and independent control passed on the current tree with Go 1.27.0 darwin/arm64. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Strconv/FormatBool.lean) · [Comparison](../../../difftest/strconv/formatbool/check.go)
+
+Previous evidence digest `17bfb9d0e0160e2f42cd86067127ecc09cb1f6c155751530624c8b4cd53d1c9b`.
 
 ## Independent review, 2026-11-28
 

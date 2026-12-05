@@ -2,7 +2,32 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `79df89250bc8f42fa5842a2621771a7122a6e820c8319138714d28b5517665ff`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The bounded theorem assumes valid 16-bit channel values and preserves truncation after the squared difference. The differential swept both subtraction orders across every channel difference.
+
+Evidence SHA-256: `2fcbba05f95292873e3d4b99f4875a5220e10503e8f10adf085934997f5724d5`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `e63f6d62ef8dc997f4ffbe732f6b1cd30b860c308aa73c018c429bcbb09f6322`.
+
+
+## Current independent review
+
+The model uses modular subtraction and multiplication followed by the two-bit shift, as the pinned source does. The theorem normalizes either subtraction order to integer division of the squared absolute difference throughout the 16-bit channel range. Go and Lean agreed on 100 boundary pairs, 131,072 ordered difference profiles, and 60,000 sampled pairs. The native control passed all 11 fixtures. Dividing the difference early failed six, and rounding the final result up failed eight.
+
+The comparison and control passed on Go 1.27.0 darwin/arm64. Sampled checks used seeds 17, 2718, and 65537. The replay ran `go run ./difftest/image/color/sq-diff/check.go` and `go run ./difftest/image/color/sq-diff/control/main.go`. [Model](../../../../lean/GoLean/Image/Color/SqDiff.lean) · [Comparison](../../../../difftest/image/color/sq-diff/check.go) · [Reviewer control](../../../../difftest/image/color/sq-diff/control/main.go)
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. The kernel rejected dividing the squared difference by two.
+
+[Model](../../../../lean/GoLean/Image/Color/SqDiff.lean) · [Comparison](../../../../difftest/image/color/sq-diff/check.go)
+
+Previous evidence digest `7bd812ab3e3093b41db7ce13ddc7379190f8167771856d8d46521e721f58e145`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -292,3 +317,5 @@ GOWORK=off GOTOOLCHAIN=go1.27.0 go run ./difftest/image/color/sq-diff/control
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `da101f85e48cf8540988b592229ed0bd39c4b0f00157604b61c27fb8c377b1bc`.

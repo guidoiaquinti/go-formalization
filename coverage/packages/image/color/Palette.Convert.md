@@ -2,7 +2,32 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `d66dd606e48fda20b7b1be0dfc391c4ae0ddc2d5ec79bcf3e24e9e384923699a`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The control confirms that an empty palette skips the query and that a nonempty call reads the selected slot after callbacks. Taking the slot snapshot early disagreed on three of eight fixtures.
+
+Evidence SHA-256: `92b533e869444bac0c817a36d9d5d7e9dbf20bc53120d31eed36210c353d703e`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `59aebf9a30c09bd9fc0ed2e9bc79f57622699b8947f2438c711f597e0409dfe6`.
+
+
+## Current independent review
+
+The pinned empty-palette branch returns nil before accessing the query. The nonempty branch calls Index and reads the selected slot after callbacks. Theorems cover the nil result, delegated panic payload, and the final slot value under a valid selected index. Go and Lean agreed on 14 boundaries and 60,000 seeded cases. All eight native controls passed. Snapshotting the slots before selection failed three fixtures, including an entry replacing its own selected slot.
+
+The comparison and control passed on Go 1.27.0 darwin/arm64. Sampled checks used seeds 17, 2718, and 65537. The replay ran `go run ./difftest/image/color/palette-convert/check.go` and `go run ./coverage/packages/image/color/controls/PaletteConvert/main.go`. [Model](../../../../lean/GoLean/Image/Color/PaletteConvert.lean) · [Comparison](../../../../difftest/image/color/palette-convert/check.go) · [Reviewer control](controls/PaletteConvert/main.go)
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. Confirmed that selection reads the palette slot after callbacks and that an empty palette skips the query.
+
+[Model](../../../../lean/GoLean/Image/Color/PaletteConvert.lean) · [Comparison](../../../../difftest/image/color/palette-convert/check.go)
+
+Previous evidence digest `ffa542fd17fe40eab3237b96ca7ea1327ce09505094cbfec9ab119a2eafb18be`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -282,3 +307,5 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off CGO_ENABLED=0 go run coverage/packages/image/col
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `d43a2a5480d0d59e2f20a5138d20f1bbb4923002308ec7c73eca2b3e6df86d29`.

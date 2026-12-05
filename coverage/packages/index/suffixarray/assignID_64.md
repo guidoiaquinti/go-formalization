@@ -11,7 +11,13 @@ Scope is valid prepared LMS state for ordinary texts up to 44 bytes and correspo
 ```sh
 GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/index/suffixarray/assign-id/review
 ```
-Evidence SHA-256: `f0576e6ba89cf06dd8daf7e600986d48385f8f5f7ccd0eecc7f5cac34649dac4`
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/AssignID.lean) · [Comparison](../../../../difftest/index/suffixarray/assign-id/check.go)
+
+Evidence SHA-256: `1e6fe2d223f55a26a6bc09e5eed22e3edb2140d907eb508f53575eabc7afdfbe`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `f2bb6e62aef34f22b2baecd506e36b5c68fdc22249faca580f9381f7384f4e26`.
 

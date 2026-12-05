@@ -2,7 +2,39 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `dc257d3f4432a61b1ab6706ba09f4c62292dfb72fac5ac0c4f9caa9be3181aca`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The native controls distinguish the applicable word extraction or weighted rounding, and the same-type fast paths preserve their typed values.
+
+Evidence SHA-256: `1ed39dd6727cddc3634f59120fe8375b602352e7732f0ff1898959e22bec4a72`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `b905e7d0891353ee0a9633cbf8ba2abf48c0d022d3c45a1b875d2c6751438ed3`.
+
+
+## Current independent review
+
+The exact Alpha16 type bypasses the callback. The return theorem narrows the callback alpha word modulo 65536. With alpha 0x12345678, Go returns 0x5678. Taking the upper half failed all four arithmetic controls. The registered theorems also cover the callback count and both panic paths. The differential uses a same-package overlay for the private entry point and checks panic identity for the callback. Runtime panic diagnostics are outside scope.
+
+The comparison passed 131,089 boundary cases and 20,000 each from seeds 17, 2718, and 65537 on Go 1.27.0 darwin/arm64. The registered reviewer control passed.
+
+```sh
+GOTOOLCHAIN=go1.27.0 GOWORK=off go run difftest/image/color/alpha16-model/check.go
+GOTOOLCHAIN=go1.27.0 GOWORK=off go run coverage/packages/image/color/controls/ChannelModels/main.go
+```
+
+[Model](../../../../lean/GoLean/Image/Color/Alpha16Model.lean) · [Comparison](../../../../difftest/image/color/alpha16-model/check.go) · [Reviewer control](controls/ChannelModels/main.go)
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. Checked low-word extraction and same-type preservation.
+
+[Model](../../../../lean/GoLean/Image/Color/Alpha16Model.lean) · [Comparison](../../../../difftest/image/color/alpha16-model/check.go)
+
+Previous evidence digest `152e5f02ecb72d682a7bb8f81a447e7f9951b97b59a646de21bdbc136650a92f`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -271,3 +303,5 @@ The 131,089 boundary rows cover all 65,536 Alpha16 values and the 65,536 unsigne
 The shared control calls the corresponding public Model variable, which wraps the private function. Each model passed seven fixtures, including distinct pointer panic identity and the nil-interface runtime error. Taking the upper 16 bits failed all four callback-return fixtures. For the word 0x12345678, the result is 0x5678. Run `go run coverage/packages/image/color/controls/ChannelModels/main.go`. [Reviewer control](controls/ChannelModels/main.go)
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `efbd391361edf9f2e341d10fe50369692b86b9bb5a38330c7d2525c7f7f4618e`.

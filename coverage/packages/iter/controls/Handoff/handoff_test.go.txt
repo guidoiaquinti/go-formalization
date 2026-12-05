@@ -1,0 +1,95 @@
+package iter_test
+
+import (
+	"iter"
+	"os"
+	"slices"
+	"testing"
+)
+
+func checkPull[T comparable](t *testing.T, makePull func(func(func(T) bool)) (func() (T, bool), func()), values [2]T) {
+	t.Helper()
+	var zero T
+	started, finished, resumes := false, false, 0
+	next, stop := makePull(func(yield func(T) bool) {
+		started = true
+		defer func() { finished = true }()
+		for _, value := range values {
+			if !yield(value) {
+				return
+			}
+			resumes++
+		}
+	})
+	defer stop()
+	if started {
+		t.Fatal("producer started during construction")
+	}
+	if got, ok := next(); got != values[0] || !ok || !started || resumes != 0 || finished {
+		t.Fatalf("first next: got %v,%t; started=%t resumes=%d finished=%t", got, ok, started, resumes, finished)
+	}
+	second := next
+	if os.Getenv("GOLEAN_ITER_HANDOFF_MUTANT") == "1" {
+		second = func() (T, bool) { return zero, false }
+	}
+	if got, ok := second(); got != values[1] || !ok || resumes != 1 || finished {
+		t.Fatalf("second next did not resume: got %v,%t; resumes=%d", got, ok, resumes)
+	}
+	stop()
+	if !finished || resumes != 1 {
+		t.Fatalf("stop: resumes=%d finished=%t", resumes, finished)
+	}
+	if got, ok := next(); got != zero || ok {
+		t.Fatalf("next after stop: got %v,%t, want %v,false", got, ok, zero)
+	}
+
+	empty, closeEmpty := makePull(func(func(T) bool) {})
+	defer closeEmpty()
+	if got, ok := empty(); got != zero || ok {
+		t.Fatalf("next after empty producer completes: got %v,%t, want %v,false", got, ok, zero)
+	}
+}
+
+func TestGoLeanPullControl(t *testing.T) {
+	checkPull(t, func(seq func(func(int) bool)) (func() (int, bool), func()) {
+		return iter.Pull(iter.Seq[int](seq))
+	}, [2]int{0, 7})
+}
+
+func TestGoLeanPull2Control(t *testing.T) {
+	type pair struct{ key, value int }
+	checkPull(t, func(seq func(func(pair) bool)) (func() (pair, bool), func()) {
+		next, stop := iter.Pull2(func(yield func(int, int) bool) {
+			seq(func(p pair) bool { return yield(p.key, p.value) })
+		})
+		return func() (pair, bool) {
+			key, value, ok := next()
+			return pair{key, value}, ok
+		}, stop
+	}, [2]pair{{0, 0}, {7, -3}})
+}
+
+func TestGoLeanSwitchControl(t *testing.T) {
+	var trace []string
+	c := iter.GoLeanNewcoro(func(handle *iter.GoLeanCoro) {
+		trace = append(trace, "worker entered")
+		iter.GoLeanCoroswitch(handle)
+		trace = append(trace, "worker returned")
+	})
+	first := iter.GoLeanCoroswitch
+	if os.Getenv("GOLEAN_ITER_HANDOFF_MUTANT") == "1" {
+		first = func(*iter.GoLeanCoro) {}
+	}
+	first(c)
+	if !slices.Equal(trace, []string{"worker entered"}) {
+		got := slices.Clone(trace)
+		iter.GoLeanCoroswitch(c)
+		iter.GoLeanCoroswitch(c)
+		t.Fatalf("first handoff: got %v, want [worker entered]", got)
+	}
+	trace = append(trace, "caller resumed")
+	iter.GoLeanCoroswitch(c)
+	if !slices.Equal(trace, []string{"worker entered", "caller resumed", "worker returned"}) {
+		t.Fatalf("worker return: trace=%v", trace)
+	}
+}

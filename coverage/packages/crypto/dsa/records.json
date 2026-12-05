@@ -1,0 +1,18 @@
+{
+  "fermatInverse": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Dsa/FermatInverse.lean",
+    "model_symbol": "GoLean.Crypto.Dsa.fermatInverse",
+    "claim": "For modulus p at least two, returns the canonical residue of the signed base raised to p minus two, without mutating either argument.",
+    "limits": "Lean reuses modular exponentiation. Go checks fresh result identity and unchanged inputs. A general proof that the result is an inverse for nonzero residues modulo a prime, moduli below two, nil arguments and timing are outside the claim.",
+    "configurations": "Direct Go 1.27.0 via overlay. 16,512 exhaustive pairs for moduli 2 through 129 and bases -64 through 64, plus 17,000 signed 256-bit base samples per seed (17, 2718, 65537) across three prime moduli.",
+    "theorems": [
+      "GoLean.Crypto.Dsa.fermatInverse_two",
+      "GoLean.Crypto.Dsa.fermatInverse_composite"
+    ],
+    "check": "difftest/crypto/dsa/fermat-inverse/check.go",
+    "review_sources": [
+      "difftest/crypto/dsa/fermat-inverse/testdata/inverse_test.go"
+    ]
+  }
+}

@@ -1,0 +1,527 @@
+{
+  "abs": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/ScanlineFilter.lean",
+    "model_symbol": "GoLean.Image.Png.abs",
+    "claim": "Computes native signed absolute value with wraparound at the minimum integer.",
+    "limits": "The comparison uses disjoint equal-length rows and either an empty row or positive bytes-per-pixel within the row. The filter scratch rows have a common fixed initial fill.",
+    "configurations": "263 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), checking every abs8 input, signed domain boundaries, predictor, filter choice and all scratch rows.",
+    "theorems": [
+      "GoLean.Image.Png.abs_zero"
+    ],
+    "check": "difftest/image/png/scanline-filter/check.go",
+    "review_sources": [
+      "difftest/image/png/scanline-filter/testdata/scanline_filter_test.go"
+    ]
+  },
+  "abs8": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/ScanlineFilter.lean",
+    "model_symbol": "GoLean.Image.Png.abs8",
+    "claim": "Scores a modulo-256 residual by its magnitude as a signed byte.",
+    "limits": "The comparison uses disjoint equal-length rows and either an empty row or positive bytes-per-pixel within the row. The filter scratch rows have a common fixed initial fill.",
+    "configurations": "263 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), checking every abs8 input, signed domain boundaries, predictor, filter choice and all scratch rows.",
+    "theorems": [
+      "GoLean.Image.Png.abs8_midpoint"
+    ],
+    "check": "difftest/image/png/scanline-filter/check.go",
+    "review_sources": [
+      "difftest/image/png/scanline-filter/testdata/scanline_filter_test.go"
+    ]
+  },
+  "paeth": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/ScanlineFilter.lean",
+    "model_symbol": "GoLean.Image.Png.paeth",
+    "claim": "Selects the closest predictor in left, above, upper-left tie-breaking order.",
+    "limits": "The comparison uses disjoint equal-length rows and either an empty row or positive bytes-per-pixel within the row. The filter scratch rows have a common fixed initial fill.",
+    "configurations": "263 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), checking every abs8 input, signed domain boundaries, predictor, filter choice and all scratch rows.",
+    "theorems": [
+      "GoLean.Image.Png.paeth_tie"
+    ],
+    "check": "difftest/image/png/scanline-filter/check.go",
+    "review_sources": [
+      "difftest/image/png/scanline-filter/testdata/scanline_filter_test.go"
+    ]
+  },
+  "filterPaeth": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/ScanlineFilter.lean",
+    "model_symbol": "GoLean.Image.Png.filterPaeth",
+    "claim": "Reconstructs a filtered scanline in place with left, above and upper-left predictors.",
+    "limits": "The comparison uses disjoint equal-length rows and either an empty row or positive bytes-per-pixel within the row. The filter scratch rows have a common fixed initial fill.",
+    "configurations": "263 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), checking every abs8 input, signed domain boundaries, predictor, filter choice and all scratch rows.",
+    "theorems": [
+      "GoLean.Image.Png.filterPaeth_zeroBPP"
+    ],
+    "check": "difftest/image/png/scanline-filter/check.go",
+    "review_sources": [
+      "difftest/image/png/scanline-filter/testdata/scanline_filter_test.go"
+    ]
+  },
+  "filter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/ScanlineFilter.lean",
+    "model_symbol": "GoLean.Image.Png.filter",
+    "claim": "Selects the lowest-cost scanline filter in source tie order and preserves unvisited scratch suffixes after pruning.",
+    "limits": "The comparison uses disjoint equal-length rows and either an empty row or positive bytes-per-pixel within the row. The filter scratch rows have a common fixed initial fill.",
+    "configurations": "263 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), checking every abs8 input, signed domain boundaries, predictor, filter choice and all scratch rows.",
+    "theorems": [
+      "GoLean.Image.Png.filter_empty"
+    ],
+    "check": "difftest/image/png/scanline-filter/check.go",
+    "review_sources": [
+      "difftest/image/png/scanline-filter/testdata/scanline_filter_test.go"
+    ]
+  },
+  "FormatError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Chunk.lean",
+    "model_symbol": "GoLean.Image.Png.formatError",
+    "claim": "Prefixes arbitrary detail bytes with the PNG format-error text.",
+    "limits": "Finite I/O sources; the sink either accepts a complete operation or fails without accepting bytes. Four-byte tags, payloads fitting uint32, and arbitrary short byte strings are compared.",
+    "configurations": "50 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), checking bytes, error classes and progress.",
+    "theorems": [
+      "GoLean.Image.Png.formatError_empty"
+    ],
+    "check": "difftest/image/png/chunk/check.go",
+    "review_sources": [
+      "difftest/image/png/chunk/testdata/chunk_test.go"
+    ]
+  },
+  "UnsupportedError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Chunk.lean",
+    "model_symbol": "GoLean.Image.Png.unsupportedError",
+    "claim": "Prefixes arbitrary detail bytes with the PNG unsupported-feature text.",
+    "limits": "Finite I/O sources; the sink either accepts a complete operation or fails without accepting bytes. Four-byte tags, payloads fitting uint32, and arbitrary short byte strings are compared.",
+    "configurations": "50 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), checking bytes, error classes and progress.",
+    "theorems": [
+      "GoLean.Image.Png.unsupportedError_empty"
+    ],
+    "check": "difftest/image/png/chunk/check.go",
+    "review_sources": [
+      "difftest/image/png/chunk/testdata/chunk_test.go"
+    ]
+  },
+  "decoder.checkHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Chunk.lean",
+    "model_symbol": "GoLean.Image.Png.checkHeader",
+    "claim": "Reads and validates the eight-byte signature, distinguishing EOF, truncation and a mismatched signature.",
+    "limits": "Finite I/O sources; the sink either accepts a complete operation or fails without accepting bytes. Four-byte tags, payloads fitting uint32, and arbitrary short byte strings are compared.",
+    "configurations": "50 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), checking bytes, error classes and progress.",
+    "theorems": [
+      "GoLean.Image.Png.checkHeader_empty"
+    ],
+    "check": "difftest/image/png/chunk/check.go",
+    "review_sources": [
+      "difftest/image/png/chunk/testdata/chunk_test.go"
+    ]
+  },
+  "decoder.verifyChecksum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Chunk.lean",
+    "model_symbol": "GoLean.Image.Png.verifyChecksum",
+    "claim": "Reads the big-endian CRC and checks it against the accumulated CRC.",
+    "limits": "Finite I/O sources; the sink either accepts a complete operation or fails without accepting bytes. Four-byte tags, payloads fitting uint32, and arbitrary short byte strings are compared.",
+    "configurations": "50 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), checking bytes, error classes and progress.",
+    "theorems": [
+      "GoLean.Image.Png.verifyChecksum_empty"
+    ],
+    "check": "difftest/image/png/chunk/check.go",
+    "review_sources": [
+      "difftest/image/png/chunk/testdata/chunk_test.go"
+    ]
+  },
+  "decoder.parseIEND": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Chunk.lean",
+    "model_symbol": "GoLean.Image.Png.parseIEND",
+    "claim": "Rejects a nonzero IEND length before reading any checksum bytes.",
+    "limits": "Finite I/O sources; the sink either accepts a complete operation or fails without accepting bytes. Four-byte tags, payloads fitting uint32, and arbitrary short byte strings are compared.",
+    "configurations": "50 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), checking bytes, error classes and progress.",
+    "theorems": [
+      "GoLean.Image.Png.parseIEND_length"
+    ],
+    "check": "difftest/image/png/chunk/check.go",
+    "review_sources": [
+      "difftest/image/png/chunk/testdata/chunk_test.go"
+    ]
+  },
+  "encoder.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Chunk.lean",
+    "model_symbol": "GoLean.Image.Png.encoderWrite",
+    "claim": "Writes an IDAT chunk and returns the payload length on success or zero and the stored error.",
+    "limits": "Finite I/O sources; the sink either accepts a complete operation or fails without accepting bytes. Four-byte tags, payloads fitting uint32, and arbitrary short byte strings are compared.",
+    "configurations": "50 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), checking bytes, error classes and progress.",
+    "theorems": [
+      "GoLean.Image.Png.encoderWrite_sticky"
+    ],
+    "check": "difftest/image/png/chunk/check.go",
+    "review_sources": [
+      "difftest/image/png/chunk/testdata/chunk_test.go"
+    ]
+  },
+  "encoder.writeChunk": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Chunk.lean",
+    "model_symbol": "GoLean.Image.Png.writeChunk",
+    "claim": "Writes the big-endian length, type, payload and IEEE CRC, stopping at the first sink error.",
+    "limits": "Finite I/O sources; the sink either accepts a complete operation or fails without accepting bytes. Four-byte tags, payloads fitting uint32, and arbitrary short byte strings are compared.",
+    "configurations": "50 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), checking bytes, error classes and progress.",
+    "theorems": [
+      "GoLean.Image.Png.writeChunk_sticky"
+    ],
+    "check": "difftest/image/png/chunk/check.go",
+    "review_sources": [
+      "difftest/image/png/chunk/testdata/chunk_test.go"
+    ]
+  },
+  "encoder.writeIEND": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Chunk.lean",
+    "model_symbol": "GoLean.Image.Png.writeIEND",
+    "claim": "Writes the empty IEND chunk unless a prior error prevents output.",
+    "limits": "Finite I/O sources; the sink either accepts a complete operation or fails without accepting bytes. Four-byte tags, payloads fitting uint32, and arbitrary short byte strings are compared.",
+    "configurations": "50 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), checking bytes, error classes and progress.",
+    "theorems": [
+      "GoLean.Image.Png.writeIEND_sticky"
+    ],
+    "check": "difftest/image/png/chunk/check.go",
+    "review_sources": [
+      "difftest/image/png/chunk/testdata/chunk_test.go"
+    ]
+  },
+  "cbPaletted": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/IHDR.lean",
+    "model_symbol": "GoLean.Image.Png.cbPaletted",
+    "claim": "Recognizes the four internal paletted color-depth codes.",
+    "limits": "Comparison uses the native 64-bit target and finite EOF sources. Encoder comparison uses a successful sink and small image bounds.",
+    "configurations": "54 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering supported and unsupported layouts, signed dimensions, overflow, method checks and CRC errors.",
+    "theorems": [
+      "GoLean.Image.Png.cbPaletted_boundary"
+    ],
+    "check": "difftest/image/png/ihdr/check.go",
+    "review_sources": [
+      "difftest/image/png/ihdr/testdata/ihdr_test.go"
+    ]
+  },
+  "cbTrueColor": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/IHDR.lean",
+    "model_symbol": "GoLean.Image.Png.cbTrueColor",
+    "claim": "Recognizes the two non-alpha true-color layout codes.",
+    "limits": "Comparison uses the native 64-bit target and finite EOF sources. Encoder comparison uses a successful sink and small image bounds.",
+    "configurations": "54 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering supported and unsupported layouts, signed dimensions, overflow, method checks and CRC errors.",
+    "theorems": [
+      "GoLean.Image.Png.cbTrueColor_alpha"
+    ],
+    "check": "difftest/image/png/ihdr/check.go",
+    "review_sources": [
+      "difftest/image/png/ihdr/testdata/ihdr_test.go"
+    ]
+  },
+  "decoder.parseIHDR": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/IHDR.lean",
+    "model_symbol": "GoLean.Image.Png.parseIHDR",
+    "claim": "Validates IHDR length, dimensions, methods and color depth before verifying the checksum, preserving intermediate state on error.",
+    "limits": "Comparison uses the native 64-bit target and finite EOF sources. Encoder comparison uses a successful sink and small image bounds.",
+    "configurations": "54 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering supported and unsupported layouts, signed dimensions, overflow, method checks and CRC errors.",
+    "theorems": [
+      "GoLean.Image.Png.parseIHDR_badLength"
+    ],
+    "check": "difftest/image/png/ihdr/check.go",
+    "review_sources": [
+      "difftest/image/png/ihdr/testdata/ihdr_test.go"
+    ]
+  },
+  "encoder.writeIHDR": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/IHDR.lean",
+    "model_symbol": "GoLean.Image.Png.writeIHDR",
+    "claim": "Writes the big-endian screen dimensions and color layout in a framed IHDR chunk with default method fields.",
+    "limits": "Comparison uses the native 64-bit target and finite EOF sources. Encoder comparison uses a successful sink and small image bounds.",
+    "configurations": "54 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering supported and unsupported layouts, signed dimensions, overflow, method checks and CRC errors.",
+    "theorems": [
+      "GoLean.Image.Png.writeIHDR_length"
+    ],
+    "check": "difftest/image/png/ihdr/check.go",
+    "review_sources": [
+      "difftest/image/png/ihdr/testdata/ihdr_test.go"
+    ]
+  },
+  "levelToZlib": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/IHDR.lean",
+    "model_symbol": "GoLean.Image.Png.levelToZlib",
+    "claim": "Maps PNG compression settings to zlib levels, using the default level for unrecognized values.",
+    "limits": "Comparison uses the native 64-bit target and finite EOF sources. Encoder comparison uses a successful sink and small image bounds.",
+    "configurations": "54 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering supported and unsupported layouts, signed dimensions, overflow, method checks and CRC errors.",
+    "theorems": [
+      "GoLean.Image.Png.levelToZlib_default"
+    ],
+    "check": "difftest/image/png/ihdr/check.go",
+    "review_sources": [
+      "difftest/image/png/ihdr/testdata/ihdr_test.go"
+    ]
+  },
+  "decoder.parsePLTE": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Palette.lean",
+    "model_symbol": "GoLean.Image.Png.parsePLTE",
+    "claim": "Validates PLTE shape and color layout, assigns opaque RGB entries for paletted images, and checks its CRC.",
+    "limits": "Finite input and a successful sink. Writer inputs are already NRGBA. Opacity models the supplied method outcome or row-major alpha values. Repeated tRNS on previously modified palettes is outside this comparison.",
+    "configurations": "128 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), with color layout branches, palette boundaries, partial input and corrupted checksums.",
+    "theorems": [
+      "GoLean.Image.Png.parsePLTE_empty"
+    ],
+    "check": "difftest/image/png/palette/check.go",
+    "review_sources": [
+      "difftest/image/png/palette/testdata/palette_test.go"
+    ]
+  },
+  "decoder.parsetRNS": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Palette.lean",
+    "model_symbol": "GoLean.Image.Png.parseTRNS",
+    "claim": "Applies grayscale, true-color or palette transparency, including palette expansion and lower-bit-depth grayscale scaling, then checks the CRC.",
+    "limits": "Finite input and a successful sink. Writer inputs are already NRGBA. Opacity models the supplied method outcome or row-major alpha values. Repeated tRNS on previously modified palettes is outside this comparison.",
+    "configurations": "128 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), with color layout branches, palette boundaries, partial input and corrupted checksums.",
+    "theorems": [
+      "GoLean.Image.Png.parseTRNS_alphaColor"
+    ],
+    "check": "difftest/image/png/palette/check.go",
+    "review_sources": [
+      "difftest/image/png/palette/testdata/palette_test.go"
+    ]
+  },
+  "encoder.writePLTEAndTRNS": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Palette.lean",
+    "model_symbol": "GoLean.Image.Png.writePLTEAndTRNS",
+    "claim": "Writes a palette and the alpha prefix through the last non-opaque entry, rejecting invalid palette lengths.",
+    "limits": "Finite input and a successful sink. Writer inputs are already NRGBA. Opacity models the supplied method outcome or row-major alpha values. Repeated tRNS on previously modified palettes is outside this comparison.",
+    "configurations": "128 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), with color layout branches, palette boundaries, partial input and corrupted checksums.",
+    "theorems": [
+      "GoLean.Image.Png.writePLTEAndTRNS_empty"
+    ],
+    "check": "difftest/image/png/palette/check.go",
+    "review_sources": [
+      "difftest/image/png/palette/testdata/palette_test.go"
+    ]
+  },
+  "opaque": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Palette.lean",
+    "model_symbol": "GoLean.Image.Png.imageOpaque",
+    "claim": "Uses a provided opacity method when available and otherwise checks every pixel alpha.",
+    "limits": "Finite input and a successful sink. Writer inputs are already NRGBA. Opacity models the supplied method outcome or row-major alpha values. Repeated tRNS on previously modified palettes is outside this comparison.",
+    "configurations": "128 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), with color layout branches, palette boundaries, partial input and corrupted checksums.",
+    "theorems": [
+      "GoLean.Image.Png.opaque_fast"
+    ],
+    "check": "difftest/image/png/palette/check.go",
+    "review_sources": [
+      "difftest/image/png/palette/testdata/palette_test.go"
+    ]
+  },
+  "decoder.parseChunk": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Config.lean",
+    "model_symbol": "GoLean.Image.Png.parseChunk",
+    "claim": "Dispatches PNG chunk headers, enforces stage ordering, and skips and checks CRCs for ignored chunks.",
+    "limits": "The comparison covers config-only dispatch and registered configuration decoding. Pixel decoding, non-EOF source errors and very large chunk payloads are outside the comparison.",
+    "configurations": "37 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering initial stages, metadata ordering, truncation, bad CRCs and signature selection.",
+    "theorems": [
+      "GoLean.Image.Png.parseChunk_empty"
+    ],
+    "check": "difftest/image/png/config/check.go",
+    "review_sources": [
+      "difftest/image/png/config/testdata/config_test.go"
+    ]
+  },
+  "DecodeConfig": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Config.lean",
+    "model_symbol": "GoLean.Image.Png.decodeConfig",
+    "claim": "Selects dimensions and color model while consuming only the necessary metadata chunks.",
+    "limits": "The comparison covers config-only dispatch and registered configuration decoding. Pixel decoding, non-EOF source errors and very large chunk payloads are outside the comparison.",
+    "configurations": "37 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering initial stages, metadata ordering, truncation, bad CRCs and signature selection.",
+    "theorems": [
+      "GoLean.Image.Png.decodeConfig_empty"
+    ],
+    "check": "difftest/image/png/config/check.go",
+    "review_sources": [
+      "difftest/image/png/config/testdata/config_test.go"
+    ]
+  },
+  "init@reader.go:1052": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Config.lean",
+    "model_symbol": "GoLean.Image.Png.registeredPNG",
+    "claim": "Registers the PNG signature for format detection.",
+    "limits": "The comparison covers config-only dispatch and registered configuration decoding. Pixel decoding, non-EOF source errors and very large chunk payloads are outside the comparison.",
+    "configurations": "37 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering initial stages, metadata ordering, truncation, bad CRCs and signature selection.",
+    "theorems": [
+      "GoLean.Image.Png.registeredPNG_signature"
+    ],
+    "check": "difftest/image/png/config/check.go",
+    "review_sources": [
+      "difftest/image/png/config/testdata/config_test.go"
+    ]
+  },
+  "decoder.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/IDATReader.lean",
+    "model_symbol": "GoLean.Image.Png.decoderRead",
+    "claim": "Reads payload bytes from consecutive IDAT chunks, enforcing chunk boundaries and verifying the previous CRC before crossing to a new chunk.",
+    "limits": "Input uses bytes.Reader semantics on the native platform. The model includes the width-dependent length check; external source errors and non-native widths are outside this comparison.",
+    "configurations": "47 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), including empty IDATs, corrupt CRCs, truncation and multiple read requests.",
+    "theorems": [
+      "GoLean.Image.Png.decoderRead_emptyDestination"
+    ],
+    "check": "difftest/image/png/idat-reader/check.go",
+    "review_sources": [
+      "difftest/image/png/idat-reader/testdata/idat_reader_test.go"
+    ]
+  },
+  "decoder.readImagePass": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/ImagePass.lean",
+    "model_symbol": "GoLean.Image.Png.readImagePass",
+    "claim": "Derives scanline and pass geometry, reconstructs the five PNG filters, and converts samples into the selected pixel layout.",
+    "limits": "The supplied bytes are already decompressed. Comparison uses small contiguous zero-origin images, covers PNG decoder output types, and excludes standalone Alpha types, source errors other than EOF, and oversized geometry.",
+    "configurations": "105 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering all PNG layout codes, seven passes, all filters, opacity and malformed rows.",
+    "theorems": [
+      "GoLean.Image.Png.readImagePass_allocateDoesNotConsume"
+    ],
+    "check": "difftest/image/png/image-pass/check.go",
+    "review_sources": [
+      "difftest/image/png/image-pass/testdata/image_pass_test.go"
+    ]
+  },
+  "decoder.mergePassInto": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/ImagePass.lean",
+    "model_symbol": "GoLean.Image.Png.mergePassInto",
+    "claim": "Scatters Adam7 pass pixels to their destination coordinates and retains the expanded palette length.",
+    "limits": "The supplied bytes are already decompressed. Comparison uses small contiguous zero-origin images, covers PNG decoder output types, and excludes standalone Alpha types, source errors other than EOF, and oversized geometry.",
+    "configurations": "105 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering all PNG layout codes, seven passes, all filters, opacity and malformed rows.",
+    "theorems": [
+      "GoLean.Image.Png.mergePassInto_empty"
+    ],
+    "check": "difftest/image/png/image-pass/check.go",
+    "review_sources": [
+      "difftest/image/png/image-pass/testdata/image_pass_test.go"
+    ]
+  },
+  "decoder.decode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Decode.lean",
+    "model_symbol": "GoLean.Image.Png.decoderDecode",
+    "claim": "Inflates stored zlib data and reconstructs and merges scanlines, checking for incorrect pixel counts and Adler-32 errors.",
+    "limits": "Comparison uses single stored DEFLATE blocks, small images, finite byte sources, and selected decoder layouts. The two private decoder declarations are exercised by the public entry point. Huffman-coded DEFLATE and arbitrary malformed compressed streams are outside this comparison.",
+    "configurations": "Three fixed and 60,000 randomized streams using PCG seed pairs (17,0), (103,0), and (2027,0), covering Adam7 and non-interlaced images, split IDATs and pixel count, filter and checksum failures.",
+    "theorems": [
+      "GoLean.Image.Png.decoderDecode_empty"
+    ],
+    "check": "difftest/image/png/decode/check.go",
+    "review_sources": [
+      "difftest/image/png/decode/testdata/decode_test.go"
+    ]
+  },
+  "decoder.parseIDAT": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Decode.lean",
+    "model_symbol": "GoLean.Image.Png.parseIDAT",
+    "claim": "Initializes the IDAT byte count, decodes image data, then verifies the current chunk checksum.",
+    "limits": "Comparison uses single stored DEFLATE blocks, small images, finite byte sources, and selected decoder layouts. The two private decoder declarations are exercised by the public entry point. Huffman-coded DEFLATE and arbitrary malformed compressed streams are outside this comparison.",
+    "configurations": "Three fixed and 60,000 randomized streams using PCG seed pairs (17,0), (103,0), and (2027,0), covering Adam7 and non-interlaced images, split IDATs and pixel count, filter and checksum failures.",
+    "theorems": [
+      "GoLean.Image.Png.parseIDAT_empty"
+    ],
+    "check": "difftest/image/png/decode/check.go",
+    "review_sources": [
+      "difftest/image/png/decode/testdata/decode_test.go"
+    ]
+  },
+  "Decode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Decode.lean",
+    "model_symbol": "GoLean.Image.Png.decode",
+    "claim": "Checks the PNG signature, processes metadata and image chunks through IEND, and returns the decoded image or an error.",
+    "limits": "Comparison uses single stored DEFLATE blocks, small images, finite byte sources, and selected decoder layouts. The two private decoder declarations are exercised by the public entry point. Huffman-coded DEFLATE and arbitrary malformed compressed streams are outside this comparison.",
+    "configurations": "Three fixed and 60,000 randomized streams using PCG seed pairs (17,0), (103,0), and (2027,0), covering Adam7 and non-interlaced images, split IDATs and pixel count, filter and checksum failures.",
+    "theorems": [
+      "GoLean.Image.Png.decode_empty"
+    ],
+    "check": "difftest/image/png/decode/check.go",
+    "review_sources": [
+      "difftest/image/png/decode/testdata/decode_test.go"
+    ]
+  },
+  "encoder.writeImage": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Encode.lean",
+    "model_symbol": "GoLean.Image.Png.writeImage",
+    "claim": "Converts supported image layouts into PNG scanlines and applies the selected filter before compression.",
+    "limits": "Comparison covers small Gray, Gray16, NRGBA, NRGBA64 and Paletted images and successful sinks. Go validates emitted CRCs and decompresses IDAT before comparing scanlines; zlib bytes, IDAT split positions, pooled buffer reuse and sink failures are outside the claim.",
+    "configurations": "37 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering metadata bytes, filtered rows, palette depths, opacity and compression settings.",
+    "theorems": [
+      "GoLean.Image.Png.writeImage_empty"
+    ],
+    "check": "difftest/image/png/encode/check.go",
+    "review_sources": [
+      "difftest/image/png/encode/testdata/encode_test.go"
+    ]
+  },
+  "encoder.writeIDATs": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Encode.lean",
+    "model_symbol": "GoLean.Image.Png.writeIDATs",
+    "claim": "Uses the configured compression setting to produce filtered scanlines carried in CRC-framed IDAT payloads.",
+    "limits": "Comparison covers small Gray, Gray16, NRGBA, NRGBA64 and Paletted images and successful sinks. Go validates emitted CRCs and decompresses IDAT before comparing scanlines; zlib bytes, IDAT split positions, pooled buffer reuse and sink failures are outside the claim.",
+    "configurations": "37 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering metadata bytes, filtered rows, palette depths, opacity and compression settings.",
+    "theorems": [
+      "GoLean.Image.Png.writeIDATs_empty"
+    ],
+    "check": "difftest/image/png/encode/check.go",
+    "review_sources": [
+      "difftest/image/png/encode/testdata/encode_test.go"
+    ]
+  },
+  "Encoder.Encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Encode.lean",
+    "model_symbol": "GoLean.Image.Png.encoderEncode",
+    "claim": "Validates dimensions, selects the PNG color layout, and emits framed metadata, image data and the IEND trailer.",
+    "limits": "Comparison covers small Gray, Gray16, NRGBA, NRGBA64 and Paletted images and successful sinks. Go validates emitted CRCs and decompresses IDAT before comparing scanlines; zlib bytes, IDAT split positions, pooled buffer reuse and sink failures are outside the claim.",
+    "configurations": "37 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering metadata bytes, filtered rows, palette depths, opacity and compression settings.",
+    "theorems": [
+      "GoLean.Image.Png.encoderEncode_empty"
+    ],
+    "check": "difftest/image/png/encode/check.go",
+    "review_sources": [
+      "difftest/image/png/encode/testdata/encode_test.go"
+    ]
+  },
+  "Encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Image/Png/Encode.lean",
+    "model_symbol": "GoLean.Image.Png.encode",
+    "claim": "Encodes an image using the default PNG encoder configuration.",
+    "limits": "Comparison covers small Gray, Gray16, NRGBA, NRGBA64 and Paletted images and successful sinks. Go validates emitted CRCs and decompresses IDAT before comparing scanlines; zlib bytes, IDAT split positions, pooled buffer reuse and sink failures are outside the claim.",
+    "configurations": "37 fixed and 60,000 randomized cases using PCG seed pairs (17,0), (103,0), and (2027,0), covering metadata bytes, filtered rows, palette depths, opacity and compression settings.",
+    "theorems": [
+      "GoLean.Image.Png.encode_empty"
+    ],
+    "check": "difftest/image/png/encode/check.go",
+    "review_sources": [
+      "difftest/image/png/encode/testdata/encode_test.go"
+    ]
+  }
+}

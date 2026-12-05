@@ -1,4 +1,5 @@
-import Init.Data.BitVec.Basic
+import Init.Data.BitVec.Lemmas
+import Init.Data.List.Nat.TakeDrop
 
 namespace GoLean.Index.Suffixarray
 
@@ -80,6 +81,155 @@ def indexAt (s : Option IndexState) (i : Int) : Except AccessFailure (View (BitV
   let .some s := s | throw .nilReceiver
   let start ← intsGet (some s.sa) i
   subview s.data start (Int.ofNat s.data.length)
+
+/-- The modeled backing contains the accessible capacity, including spare cells. -/
+def View.capacity (v : View α) : Nat := (v.backing.getD []).length
+
+/-- Dropping the low index retains the remaining storage, including spare
+cells. Concrete pointer identity is checked by the Go overlay. -/
+theorem View.drop_capacity (v : View α) (offset length : Nat) :
+    let tail : View α := ⟨v.backing.map (·.drop offset), length⟩
+    tail.capacity = v.capacity - offset ∧ tail.backing.isSome = v.backing.isSome := by
+  cases v with
+  | mk backing visible => cases backing <;> simp [View.capacity]
+
+private theorem selectIndex_read (v : View α) (i : Int)
+    (legal : v.length ≤ v.capacity) (nonnegative : 0 ≤ i) (within : i.toNat < v.length) :
+    selectIndex v i = .ok ((v.backing.getD [])[i.toNat]'(Nat.lt_of_lt_of_le within legal)) := by
+  simp [selectIndex, Int.not_lt.mpr nonnegative, Nat.not_le.mpr within,
+    List.getElem?_eq_getElem (Nat.lt_of_lt_of_le within legal)] <;> rfl
+
+private theorem selectIndex_bounds (v : View α) (i : Int)
+    (bad : i < 0 ∨ v.length ≤ i.toNat) :
+    selectIndex v i = .error .bounds := by
+  rcases bad with bad | bad <;> simp [selectIndex, bad]
+
+theorem intsGet_nil (i : Int) : intsGet none i = .error .nilReceiver := rfl
+
+theorem intsGet_read32 (s : Ints) (i : Int)
+    (selected : s.words32.backing.isSome = true)
+    (legal : s.words32.length ≤ s.words32.capacity)
+    (nonnegative : 0 ≤ i) (within : i.toNat < s.words32.length) :
+    intsGet (some s) i =
+      .ok ((s.words32.backing.getD [])[i.toNat]'(Nat.lt_of_lt_of_le within legal)).toInt := by
+  simp [intsGet, selected, Except.map, selectIndex_read _ _ legal nonnegative within]
+
+theorem intsGet_read64 (s : Ints) (i : Int)
+    (selected : s.words32.backing.isSome = false)
+    (legal : s.words64.length ≤ s.words64.capacity)
+    (nonnegative : 0 ≤ i) (within : i.toNat < s.words64.length) :
+    intsGet (some s) i =
+      .ok ((s.words64.backing.getD [])[i.toNat]'(Nat.lt_of_lt_of_le within legal)).toInt := by
+  simp [intsGet, selected, Except.map, selectIndex_read _ _ legal nonnegative within]
+
+private def selectedLength (s : Ints) : Nat :=
+  if s.words32.backing.isSome then s.words32.length else s.words64.length
+
+theorem intsGet_bounds (s : Ints) (i : Int)
+    (bad : i < 0 ∨ selectedLength s ≤ i.toNat) :
+    intsGet (some s) i = .error .bounds := by
+  cases h : s.words32.backing.isSome <;>
+    simp_all [intsGet, selectedLength, Except.map, selectIndex_bounds]
+
+private theorem replaceIndex_cells (v : View α) (i : Int) (value : α)
+    (legal : v.length ≤ v.capacity) (nonnegative : 0 ≤ i) (within : i.toNat < v.length) :
+    ∃ r : View α, replaceIndex v i value = .ok r ∧
+      r.length = v.length ∧ r.capacity = v.capacity ∧
+      r.backing.isSome = v.backing.isSome ∧
+      ∀ k : Nat, (r.backing.getD [])[k]? =
+        if i.toNat = k then some value else (v.backing.getD [])[k]? := by
+  have room := Nat.lt_of_lt_of_le within legal
+  refine ⟨{v with backing := v.backing.map (·.set i.toNat value)}, ?_, rfl, ?_, ?_, ?_⟩
+  · simp [replaceIndex, Except.map, selectIndex_read _ _ legal nonnegative within]
+  · cases v with
+    | mk backing length => cases backing <;> simp [View.capacity]
+  · simp
+  · intro k
+    cases v with
+    | mk backing length =>
+      cases backing with
+      | none => simp [View.capacity] at room
+      | some cells =>
+        have fits : i.toNat < cells.length := room
+        simp [List.getElem?_set, fits]
+
+theorem intsSet_nil (i value : Int) : intsSet none i value = .error .nilReceiver := rfl
+
+theorem intsSet_write32 (s : Ints) (i value : Int)
+    (selected : s.words32.backing.isSome = true)
+    (legal : s.words32.length ≤ s.words32.capacity)
+    (nonnegative : 0 ≤ i) (within : i.toNat < s.words32.length) :
+    ∃ r : View (BitVec 32), intsSet (some s) i value = .ok {s with words32 := r} ∧
+      r.length = s.words32.length ∧ r.capacity = s.words32.capacity ∧
+      r.backing.isSome = s.words32.backing.isSome ∧
+      ∀ k : Nat, (r.backing.getD [])[k]? =
+        if i.toNat = k then some (BitVec.ofInt 32 value) else (s.words32.backing.getD [])[k]? := by
+  obtain ⟨r, write, facts⟩ := replaceIndex_cells _ _ (BitVec.ofInt 32 value) legal nonnegative within
+  exact ⟨r, by simp [intsSet, selected, write, Except.map], facts⟩
+
+theorem intsSet_write64 (s : Ints) (i value : Int)
+    (selected : s.words32.backing.isSome = false)
+    (legal : s.words64.length ≤ s.words64.capacity)
+    (nonnegative : 0 ≤ i) (within : i.toNat < s.words64.length) :
+    ∃ r : View (BitVec 64), intsSet (some s) i value = .ok {s with words64 := r} ∧
+      r.length = s.words64.length ∧ r.capacity = s.words64.capacity ∧
+      r.backing.isSome = s.words64.backing.isSome ∧
+      ∀ k : Nat, (r.backing.getD [])[k]? =
+        if i.toNat = k then some (BitVec.ofInt 64 value) else (s.words64.backing.getD [])[k]? := by
+  obtain ⟨r, write, facts⟩ := replaceIndex_cells _ _ (BitVec.ofInt 64 value) legal nonnegative within
+  exact ⟨r, by simp [intsSet, selected, write, Except.map], facts⟩
+
+theorem intsSet_bounds (s : Ints) (i value : Int)
+    (bad : i < 0 ∨ selectedLength s ≤ i.toNat) :
+    intsSet (some s) i value = .error .bounds := by
+  cases h : s.words32.backing.isSome <;>
+    simp_all [intsSet, selectedLength, replaceIndex, Except.map, selectIndex_bounds]
+
+private theorem subview_spec (v : View α) (i j : Int) :
+    subview v i j =
+      if i < 0 ∨ j < i ∨ v.capacity < j.toNat then .error .bounds
+      else .ok ⟨v.backing.map (·.drop i.toNat), j.toNat - i.toNat⟩ := by
+  by_cases bad : i < 0 ∨ j < i ∨ v.capacity < j.toNat
+  · simp [View.capacity] at bad
+    simp [subview, View.capacity, or_assoc, bad]
+  · have length : (j - i).toNat = j.toNat - i.toNat := by omega
+    simp [View.capacity] at bad
+    simp [subview, View.capacity, or_assoc, length]
+
+theorem intsSlice_nil (i j : Int) : intsSlice none i j = .error .nilReceiver := rfl
+
+theorem intsSlice_view32 (s : Ints) (i j : Int)
+    (selected : s.words32.backing.isSome = true) :
+    intsSlice (some s) i j =
+      if i < 0 ∨ j < i ∨ s.words32.capacity < j.toNat then .error .bounds
+      else .ok ⟨⟨s.words32.backing.map (·.drop i.toNat), j.toNat - i.toNat⟩, nilView⟩ := by
+  simp only [intsSlice, selected, ↓reduceIte, subview_spec]
+  split <;> rfl
+
+theorem intsSlice_view64 (s : Ints) (i j : Int)
+    (selected : s.words32.backing.isSome = false) :
+    intsSlice (some s) i j =
+      if i < 0 ∨ j < i ∨ s.words64.capacity < j.toNat then .error .bounds
+      else .ok ⟨nilView, ⟨s.words64.backing.map (·.drop i.toNat), j.toNat - i.toNat⟩⟩ := by
+  simp only [intsSlice, selected, Bool.false_eq_true, ↓reduceIte, subview_spec]
+  split <;> rfl
+
+theorem indexAt_nil (i : Int) : indexAt none i = .error .nilReceiver := rfl
+
+theorem indexAt_suffix (s : IndexState) (i : Int) (legal : s.data.length ≤ s.data.capacity) :
+    indexAt (some s) i =
+      match intsGet (some s.sa) i with
+      | .error reason => .error reason
+      | .ok start =>
+        if start < 0 ∨ s.data.length < start.toNat then .error .bounds
+        else .ok ⟨s.data.backing.map (·.drop start.toNat), s.data.length - start.toNat⟩ := by
+  unfold indexAt
+  cases h : intsGet (some s.sa) i with
+  | error reason => simp only [h]; rfl
+  | ok start =>
+    simp only [h]
+    change subview s.data start (Int.ofNat s.data.length) = _
+    simp [subview_spec, Nat.not_lt.mpr legal]
 
 theorem intsLen_sum (a : Ints) :
     intsLen (some a) = .ok (a.words32.length + a.words64.length) := rfl

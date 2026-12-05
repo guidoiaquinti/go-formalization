@@ -1,0 +1,137 @@
+{
+  "ClientTrace.compose": {
+    "check": "difftest/net/http/httptrace/compose/check.go",
+    "claim": "Combines new and old callbacks in that order, preserves single callbacks, stops on a propagated panic, and returns the last callback result when applicable.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 333 boundary profiles and 51,000 samples using seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential callback traces and abstract callback outcomes. Go also checks argument forwarding. The ClientTrace check exercises every field individually and nil old traces; concurrent mutation and closure identity are outside the claim.",
+    "model": "lean/GoLean/Net/Http/TraceCompose.lean",
+    "model_symbol": "GoLean.Net.Http.Trace.composeTrace",
+    "review_sources": [
+      "difftest/net/http/httptrace/compose/testdata/compose_test.go"
+    ],
+    "theorems": [
+      "GoLean.Net.Http.Trace.composeTrace_nil"
+    ]
+  },
+  "ClientTrace.hasNetHooks": {
+    "check": "difftest/net/http/httptrace/context/check.go",
+    "claim": "Reports whether a trace has a DNS or connect hook, returning false for nil.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; all 1,155 parent and new hook profiles in the modeled domain; no random seeds.",
+    "go_version": "1.27.0",
+    "limits": "Models hook presence for all four network hooks and one representative other hook. Go checks trace identity and unrelated context values. Hook execution, callback order and context concurrency are outside the claim.",
+    "model": "lean/GoLean/Net/Http/TraceContext.lean",
+    "model_symbol": "GoLean.Net.Http.Trace.hasNetHooks",
+    "review_sources": [
+      "difftest/net/http/httptrace/context/testdata/context_test.go"
+    ],
+    "theorems": [
+      "GoLean.Net.Http.Trace.hasNetHooks_nil"
+    ]
+  },
+  "ContextClientTrace": {
+    "check": "difftest/net/http/httptrace/context/check.go",
+    "claim": "Returns the trace stored under the client context key, or nil when absent, nil or the wrong type.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; all 1,155 parent and new hook profiles in the modeled domain; no random seeds.",
+    "go_version": "1.27.0",
+    "limits": "Models hook presence for all four network hooks and one representative other hook. Go checks trace identity and unrelated context values. Hook execution, callback order and context concurrency are outside the claim.",
+    "model": "lean/GoLean/Net/Http/TraceContext.lean",
+    "model_symbol": "GoLean.Net.Http.Trace.contextClientTrace",
+    "review_sources": [
+      "difftest/net/http/httptrace/context/testdata/context_test.go"
+    ],
+    "theorems": [
+      "GoLean.Net.Http.Trace.contextClientTrace_other"
+    ]
+  },
+  "WithClientTrace": {
+    "check": "difftest/net/http/httptrace/context/check.go",
+    "claim": "Registers a trace on a child context, retaining old hooks and exposing a network trace when DNS or connect hooks are present; panics for nil.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; all 1,155 parent and new hook profiles in the modeled domain; no random seeds.",
+    "go_version": "1.27.0",
+    "limits": "Models hook presence for all four network hooks and one representative other hook. Go checks trace identity and unrelated context values. Hook execution, callback order and context concurrency are outside the claim.",
+    "model": "lean/GoLean/Net/Http/TraceContext.lean",
+    "model_symbol": "GoLean.Net.Http.Trace.withClientTrace",
+    "review_sources": [
+      "difftest/net/http/httptrace/context/testdata/context_test.go"
+    ],
+    "theorems": [
+      "GoLean.Net.Http.Trace.withClientTrace_nil"
+    ]
+  },
+  "compose0to0": {
+    "check": "difftest/net/http/httptrace/compose/check.go",
+    "claim": "Combines new and old callbacks in that order, preserves single callbacks, stops on a propagated panic, and returns the last callback result when applicable.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 333 boundary profiles and 51,000 samples using seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential callback traces and abstract callback outcomes. Go also checks argument forwarding. The ClientTrace check exercises every field individually and nil old traces; concurrent mutation and closure identity are outside the claim.",
+    "model": "lean/GoLean/Net/Http/TraceCompose.lean",
+    "model_symbol": "GoLean.Net.Http.Trace.compose0to0",
+    "review_sources": [
+      "difftest/net/http/httptrace/compose/testdata/compose_test.go"
+    ],
+    "theorems": [
+      "GoLean.Net.Http.Trace.compose0to0_order"
+    ]
+  },
+  "compose1to0": {
+    "check": "difftest/net/http/httptrace/compose/check.go",
+    "claim": "Combines new and old callbacks in that order, preserves single callbacks, stops on a propagated panic, and returns the last callback result when applicable.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 333 boundary profiles and 51,000 samples using seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential callback traces and abstract callback outcomes. Go also checks argument forwarding. The ClientTrace check exercises every field individually and nil old traces; concurrent mutation and closure identity are outside the claim.",
+    "model": "lean/GoLean/Net/Http/TraceCompose.lean",
+    "model_symbol": "GoLean.Net.Http.Trace.compose1to0",
+    "review_sources": [
+      "difftest/net/http/httptrace/compose/testdata/compose_test.go"
+    ],
+    "theorems": [
+      "GoLean.Net.Http.Trace.compose1to0_order"
+    ]
+  },
+  "compose2to0": {
+    "check": "difftest/net/http/httptrace/compose/check.go",
+    "claim": "Combines new and old callbacks in that order, preserves single callbacks, stops on a propagated panic, and returns the last callback result when applicable.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 333 boundary profiles and 51,000 samples using seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential callback traces and abstract callback outcomes. Go also checks argument forwarding. The ClientTrace check exercises every field individually and nil old traces; concurrent mutation and closure identity are outside the claim.",
+    "model": "lean/GoLean/Net/Http/TraceCompose.lean",
+    "model_symbol": "GoLean.Net.Http.Trace.compose2to0",
+    "review_sources": [
+      "difftest/net/http/httptrace/compose/testdata/compose_test.go"
+    ],
+    "theorems": [
+      "GoLean.Net.Http.Trace.compose2to0_order"
+    ]
+  },
+  "compose2to1": {
+    "check": "difftest/net/http/httptrace/compose/check.go",
+    "claim": "Combines new and old callbacks in that order, preserves single callbacks, stops on a propagated panic, and returns the last callback result when applicable.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 333 boundary profiles and 51,000 samples using seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential callback traces and abstract callback outcomes. Go also checks argument forwarding. The ClientTrace check exercises every field individually and nil old traces; concurrent mutation and closure identity are outside the claim.",
+    "model": "lean/GoLean/Net/Http/TraceCompose.lean",
+    "model_symbol": "GoLean.Net.Http.Trace.compose2to1",
+    "review_sources": [
+      "difftest/net/http/httptrace/compose/testdata/compose_test.go"
+    ],
+    "theorems": [
+      "GoLean.Net.Http.Trace.compose2to1_order"
+    ]
+  },
+  "compose3to0": {
+    "check": "difftest/net/http/httptrace/compose/check.go",
+    "claim": "Combines new and old callbacks in that order, preserves single callbacks, stops on a propagated panic, and returns the last callback result when applicable.",
+    "configurations": "Pinned Go on darwin/arm64 via overlay; 333 boundary profiles and 51,000 samples using seeds 17, 103 and 2027.",
+    "go_version": "1.27.0",
+    "limits": "Models sequential callback traces and abstract callback outcomes. Go also checks argument forwarding. The ClientTrace check exercises every field individually and nil old traces; concurrent mutation and closure identity are outside the claim.",
+    "model": "lean/GoLean/Net/Http/TraceCompose.lean",
+    "model_symbol": "GoLean.Net.Http.Trace.compose3to0",
+    "review_sources": [
+      "difftest/net/http/httptrace/compose/testdata/compose_test.go"
+    ],
+    "theorems": [
+      "GoLean.Net.Http.Trace.compose3to0_order"
+    ]
+  }
+}

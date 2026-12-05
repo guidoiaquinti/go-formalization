@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `ab865f60cdc29cbe39e63d97631c82ab41f8d55bbbf42796cc235d4136c35b0e`
+## Pinned replay
+
+The full `math/rand/v2` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../../lean/GoLean/Math/RandV2/Ziggurat.lean) · [Comparison](../../../../../difftest/math/rand/v2/ziggurat/check.go)
+
+Evidence SHA-256: `1da9cd9c1e0263b817eb710f9bea2e84cae809f6393b8c7c1f8d0f2dab4c186c`
 
 Go chooses a strip and unsigned magnitude from one source word. The control covers a direct scale calculation, nonfast acceptance, rejection and retry, and the strip-zero logarithmic tail. Returning a scaled strip-zero word without the logarithmic draw is rejected.
 

@@ -2,12 +2,34 @@
 
 **Verdict: FAITHFUL**
 
+Evidence SHA-256: `de1c8fc2a5165e2e5e2c736103ec6db6790df2b2036a177710485c085d28642f`
+
+## Independent proof revalidation
+
+The registered theorem proves the final offsets are a permutation in lexicographic suffix order and checks the scratch marker for both trivial and nontrivial inputs. The independent reviewer confirmed that reversing the output in the shared model now fails the kernel proof. For text `[97, 98]`, the reversed result `[1, 0]` violates the order predicate. The 69,855 native comparison profiles used seeds `17`, `2718`, and `65537`; the 24 reviewer cases rejected 30 incorrect observations. The model abstracts the induced sorting steps and scratch internals, and native integer alphabet inputs use order-preserving offsets.
+
+## Prior review history
+
+Previous verdict was HOLLOW.
+
+## Current review
+
+The theorem proves the singleton result for a single scratch marker. It makes no statement about nonsingleton order. The registry claims lexicographically sorted final suffix offsets for the full input domain. Replacing the returned order with its reverse in `finish` preserved all four registered SA-IS theorems under Lean 4.35.0. On text `[97, 98]`, the original model produced offsets `[0, 1]` and the modified model produced `[1, 0]` for all four declarations. The missing kernel property is that the returned offsets form a permutation in lexicographic suffix order.
+
+The registered comparison covers final order, including 9,855 fixed and 60,000 seeded cases with seeds `17`, `2718`, and `65537`. The current verdict concerns proof coverage. The earlier review below records the scoped comparison and its controls.
+
 Reviewed author commit `603afa3` against pinned Go 1.27.0. The scoped theorem checks the singleton suffix index. The source returns before touching scratch for empty or singleton input, and explicitly writes -1 after induced sorting. The native overlay checks preservation of the input, spare backing and unused scratch in the trivial cases. The Lean model captures final order and the scratch marker using lexical order of suffixes. Induced sorting stages and other scratch values stay outside the model.
 
 Pinned Go and compiled Lean agreed with the direct comparator on 9,855 fixed and 60,000 generated cases on darwin/arm64 at seeds 17, 2718 and 65537. Twenty-four independent literal fixtures reject thirty incorrect observations across three scratch geometries. The fixtures distinguish repeated suffixes, prefix ties, high byte ordering, integer symbols above the byte range, and nontrivial marker invalidation. Tested texts have at most 64 entries with sufficient scratch and zeroed output. Integer tests use order-preserving byte offsets. The scoped kernel audit passed.
 
 Run the [reviewer control](../../../../difftest/index/suffixarray/sais/review/main.go) with `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/index/suffixarray/sais/review`.
-Evidence SHA-256: `a3e7e60f56a2c40aa9551dd7e463a931fefcf61b6db17a51d382594cfdfeaa57`
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/Sais.lean) · [Comparison](../../../../difftest/index/suffixarray/sais/check.go)
+
+Previous evidence digest `d038809f3be6f3a1945fcb66a63bd12b8bfc025b43843679c6e8905bd0fd9e61`.
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `7eb554d9cbfb84e3230a53f63730864808e2dbbe2df14818318143a2bbf90deb`.
 

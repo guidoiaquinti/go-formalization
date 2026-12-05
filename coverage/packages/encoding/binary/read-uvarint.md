@@ -2,7 +2,31 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `b5889af9f320f9fb88350dd52afe7ddb1bce9567755140ee37d6cf803a62914f`
+## Current revalidation
+
+The reader model fixes the partial value, read count, overflow branch and direct EOF conversion. The control checks the ten-byte limit and wrapped-error identity. All 18 target comparisons and 18 reviewer controls passed on pinned Go 1.27.0, darwin/arm64.
+
+Evidence SHA-256: `dfb485ebede846c4cfcd5c79f823d2b56188334e76735e13c1708b1c23fcf327`
+
+Independent source review checked the distinction between immediate and partial EOF, the ten-read cap, identity controls for Go errors, and prefix payload on failures. A mutation dropping payload from a continued byte with value 130 failed the generalized proof.
+
+Pinned Go 1.27.0 on darwin/arm64 agreed with the compiled model and oracle on 65,124 cases. Sampled cases used seeds 17, 2718, and 65537. The registered reviewer control passed.
+
+## Previous HOLLOW review
+
+The registered equations fix an empty read, a concrete EOF after one continuation, and one concrete tenth continuation. They leave the general numeric result, call count, and terminating error relationship open. Returning zero on successful reads alone still satisfies all three registered theorems. The successful tenth-byte reviewer control requires the maximum uint64 and exactly ten reads.
+
+Pinned Go 1.27.0 darwin/arm64 and compiled Lean agreed on 5,124 boundary profiles and 60,000 seeded profiles across seeds 17, 2718, and 65537. All ten reviewer fixtures passed, including wrapped EOF identity and the tenth-byte read budget. [Model](../../../../lean/GoLean/Encoding/Binary/VarintRead.lean) · [Comparison](../../../../difftest/encoding/binary/varint-read/check.go) · [Reviewer control](../../../../difftest/encoding/binary/varint-read/review/main.go)
+
+## Previous review
+
+## Pinned replay
+
+The full `encoding/binary` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Encoding/Binary/VarintRead.lean) · [Comparison](../../../../difftest/encoding/binary/varint-read/check.go)
+
+Previous evidence digest `eeaab50ac8529cb00997459a7602a3d03454c69bc36c9c186906e694ccc68ba4`
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `aa3ba10b376bbe685c7f85923227198d9165e7b1d8312e3ab7a1dd9b26950d4d`.
 
@@ -89,3 +113,5 @@ Go 1.27.0 returns the accumulated value at the first reader error. Only direct E
 Ten independent native and Lean fixtures passed. Matching wrapped EOF, adding an invalid tenth terminator, and discarding the tenth continuation contribution each failed one fixture. Attempting an eleventh call after the tenth continuation failed both corresponding fixtures. Lean represents error categories and read counts. The native control provides error identity and callback-budget checks. Arbitrary user reader internals and panics are outside the scripted reader domain. [Reviewer control](../../../difftest/encoding/binary/varint-read/review/main.go)
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `57c4a293622f1713ccda7687d8fa5d8ebc6e0e02ee744eb5bdc57b6004c85969`.

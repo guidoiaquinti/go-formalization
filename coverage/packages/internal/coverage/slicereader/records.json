@@ -1,0 +1,122 @@
+{
+  "NewReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/SliceReader.lean",
+    "model_symbol": "GoLean.Internal.Coverage.SliceReader.newReader",
+    "claim": "Initializes offset zero and retains the backing bytes and readonly flag.",
+    "limits": "Models valid initial cursor and disjoint destination. Go checks backing storage identity, exact seek errors and panic occurrence. Fixed-width indexing uses native 64-bit int in the comparison. Concurrency and nil receivers are outside the claim.",
+    "configurations": "Pinned Go package overlay. 180 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.SliceReader.newReader_fields"
+    ],
+    "check": "difftest/internal/coverage/slicereader/state/check.go"
+  },
+  "Reader.Offset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/SliceReader.lean",
+    "model_symbol": "GoLean.Internal.Coverage.SliceReader.offset",
+    "claim": "Returns the current offset.",
+    "limits": "Models valid initial cursor and disjoint destination. Go checks backing storage identity, exact seek errors and panic occurrence. Fixed-width indexing uses native 64-bit int in the comparison. Concurrency and nil receivers are outside the claim.",
+    "configurations": "Pinned Go package overlay. 180 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.SliceReader.offset_value"
+    ],
+    "check": "difftest/internal/coverage/slicereader/state/check.go"
+  },
+  "Reader.Seek": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/SliceReader.lean",
+    "model_symbol": "GoLean.Internal.Coverage.SliceReader.seek",
+    "claim": "Handles signed seek arithmetic and preserves the offset on rejected seeks.",
+    "limits": "Models valid initial cursor and disjoint destination. Go checks backing storage identity, exact seek errors and panic occurrence. Fixed-width indexing uses native 64-bit int in the comparison. Concurrency and nil receivers are outside the claim.",
+    "configurations": "Pinned Go package overlay. 180 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.SliceReader.seek_unsupported"
+    ],
+    "check": "difftest/internal/coverage/slicereader/state/check.go"
+  },
+  "Reader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/SliceReader.lean",
+    "model_symbol": "GoLean.Internal.Coverage.SliceReader.read",
+    "claim": "Copies what remains into the destination, advances and returns nil error.",
+    "limits": "Models valid initial cursor and disjoint destination. Go checks backing storage identity, exact seek errors and panic occurrence. Fixed-width indexing uses native 64-bit int in the comparison. Concurrency and nil receivers are outside the claim.",
+    "configurations": "Pinned Go package overlay. 180 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.SliceReader.read_empty"
+    ],
+    "check": "difftest/internal/coverage/slicereader/state/check.go"
+  },
+  "Reader.ReadUint8": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/SliceReader.lean",
+    "model_symbol": "GoLean.Internal.Coverage.SliceReader.readUint8",
+    "claim": "Reads a byte and advances one position, or panics at the end.",
+    "limits": "Models valid initial cursor and disjoint destination. Go checks backing storage identity, exact seek errors and panic occurrence. Fixed-width indexing uses native 64-bit int in the comparison. Concurrency and nil receivers are outside the claim.",
+    "configurations": "Pinned Go package overlay. 180 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.SliceReader.readUint8_empty"
+    ],
+    "check": "difftest/internal/coverage/slicereader/state/check.go"
+  },
+  "Reader.ReadUint32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/SliceReader.lean",
+    "model_symbol": "GoLean.Internal.Coverage.SliceReader.readUint32",
+    "claim": "Reads a little-endian word and advances four bytes, or panics on short input.",
+    "limits": "Models valid initial cursor and disjoint destination. Go checks backing storage identity, exact seek errors and panic occurrence. Fixed-width indexing uses native 64-bit int in the comparison. Concurrency and nil receivers are outside the claim.",
+    "configurations": "Pinned Go package overlay. 180 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.SliceReader.readUint32_empty"
+    ],
+    "check": "difftest/internal/coverage/slicereader/state/check.go"
+  },
+  "Reader.ReadUint64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/SliceReader.lean",
+    "model_symbol": "GoLean.Internal.Coverage.SliceReader.readUint64",
+    "claim": "Reads a little-endian word and advances eight bytes, or panics on short input.",
+    "limits": "Models valid initial cursor and disjoint destination. Go checks backing storage identity, exact seek errors and panic occurrence. Fixed-width indexing uses native 64-bit int in the comparison. Concurrency and nil receivers are outside the claim.",
+    "configurations": "Pinned Go package overlay. 180 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.SliceReader.readUint64_empty"
+    ],
+    "check": "difftest/internal/coverage/slicereader/state/check.go"
+  },
+  "Reader.ReadULEB128": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/SliceReader.lean",
+    "model_symbol": "GoLean.Internal.Coverage.SliceReader.readULEB128",
+    "claim": "Reads continuation bytes into a uint64 and advances past each consumed byte even if input later runs out.",
+    "limits": "Models valid initial cursor and disjoint destination. Go checks backing storage identity, exact seek errors and panic occurrence. Fixed-width indexing uses native 64-bit int in the comparison. Concurrency and nil receivers are outside the claim.",
+    "configurations": "Pinned Go package overlay. 180 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.SliceReader.readULEB128_empty"
+    ],
+    "check": "difftest/internal/coverage/slicereader/state/check.go"
+  },
+  "Reader.ReadString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/SliceReader.lean",
+    "model_symbol": "GoLean.Internal.Coverage.SliceReader.readString",
+    "claim": "Reads string bytes, reusing readonly backing storage, and panics when the requested length is negative or exceeds the remaining bytes.",
+    "limits": "Models valid initial cursor and disjoint destination. Go checks backing storage identity, exact seek errors and panic occurrence. Fixed-width indexing uses native 64-bit int in the comparison. Concurrency and nil receivers are outside the claim.",
+    "configurations": "Pinned Go package overlay. 180 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.SliceReader.readString_negative"
+    ],
+    "check": "difftest/internal/coverage/slicereader/state/check.go"
+  },
+  "toString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/SliceReader.lean",
+    "model_symbol": "GoLean.Internal.Coverage.SliceReader.toStringBytes",
+    "claim": "Returns the input bytes as a string sharing nonempty backing storage.",
+    "limits": "Models valid initial cursor and disjoint destination. Go checks backing storage identity, exact seek errors and panic occurrence. Fixed-width indexing uses native 64-bit int in the comparison. Concurrency and nil receivers are outside the claim.",
+    "configurations": "Pinned Go package overlay. 180 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.SliceReader.toStringBytes_value"
+    ],
+    "check": "difftest/internal/coverage/slicereader/state/check.go"
+  }
+}

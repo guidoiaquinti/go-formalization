@@ -8,7 +8,13 @@ Pinned native Go and Lean matched 1,824 fixed and 60,000 sampled rows at seeds 1
 
 Run the [reviewer control](../../../../difftest/go/constant/display/review/main.go) with `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/go/constant/display/review`.
 
-Evidence SHA-256: `64b0dda55eb081c95a8c491f0bc688aeafa74024959099ce04a9ccb0f4ce104e`
+## Pinned replay
+
+The full `go/constant` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the recorded carrier, value, and error observations.
+
+[Model](../../../../lean/GoLean/Go/Constant/Display.lean) · [Comparison](../../../../difftest/go/constant/display/check.go)
+
+Evidence SHA-256: `2b86c92be5a6344a15dd652834b6e8ed2318de6bbf46bbc1823f95b5456aa1f0`
 
 I compared the integrated ToInt and URL reference-resolution changes with the scoped evidence. The previously reviewed model, Go comparison and reviewer control are unchanged. The test counts and mutation outcomes recorded in this note still apply.
 

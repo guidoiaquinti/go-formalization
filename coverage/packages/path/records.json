@@ -1,0 +1,253 @@
+{
+  "Base": {
+    "check": "difftest/path/parts/check.go",
+    "claim": "Returns the last element after stripping trailing slashes, with dot for empty input and a single slash for all-slash input.",
+    "configurations": "Direct path package calls on Go 1.27.0 darwin/arm64. 116,802 profiles per declaration: every byte string of length zero through two, nine explicit boundaries and 17,000 longer arbitrary byte strings with slash and dot weighting per PCG seed (17,0), (103,0), and (2027,0).",
+    "control": "coverage/packages/path/controls/Parts/main.go",
+    "go_version": "1.27.0",
+    "limits": "Reuses the slash-only base model with an empty volume. Models trailing-slash removal and final-element extraction on raw bytes, without filesystem or bytealg implementation details.",
+    "model": "lean/GoLean/Path/Parts.lean",
+    "model_symbol": "GoLean.Path.base",
+    "review": "coverage/packages/path/Base.md",
+    "theorems": [
+      "GoLean.Path.base_empty",
+      "GoLean.Path.base_trailingSlash",
+      "GoLean.Path.base_slashes",
+      "GoLean.Path.base_last_element"
+    ]
+  },
+  "Clean": {
+    "check": "difftest/path/normalize/check.go",
+    "control": "coverage/packages/path/controls/Normalize/main.go",
+    "claim": "Normalizes slash-separated bytes, removes redundant separators and dot components, and resolves parents without crossing a rooted boundary.",
+    "configurations": "Pinned Go on darwin/arm64; branch fixtures, all singleton byte values and 60,000 samples across seeds 17, 2718 and 65537 using raw byte segments and slash/dot/parent components.",
+    "go_version": "1.27.0",
+    "limits": "Models byte results for slash-separated paths. Excludes allocation identity, native integer overflow and internal lazy buffer state.",
+    "model": "lean/GoLean/Path/Normalize.lean",
+    "model_symbol": "GoLean.Path.clean",
+    "theorems": [
+      "GoLean.Path.clean_spec",
+      "GoLean.Path.clean_empty",
+      "GoLean.Path.clean_rootParent"
+    ],
+    "review": "coverage/packages/path/Clean.md"
+  },
+  "Dir": {
+    "check": "difftest/path/normalize/check.go",
+    "control": "coverage/packages/path/controls/Normalize/main.go",
+    "claim": "Returns the normalized prefix through the last slash, or dot when there is no directory component.",
+    "configurations": "Pinned Go on darwin/arm64; branch fixtures, all singleton byte values and 60,000 samples across seeds 17, 2718 and 65537 using raw byte segments and slash/dot/parent components.",
+    "go_version": "1.27.0",
+    "limits": "Models byte results for slash-separated paths. Excludes allocation identity, native integer overflow and internal lazy buffer state.",
+    "model": "lean/GoLean/Path/Normalize.lean",
+    "model_symbol": "GoLean.Path.dir",
+    "theorems": [
+      "GoLean.Path.dir_last_slash",
+      "GoLean.Path.dir_empty",
+      "GoLean.Path.dir_root_file"
+    ],
+    "review": "coverage/packages/path/Dir.md"
+  },
+  "Ext": {
+    "check": "difftest/path/parts/check.go",
+    "claim": "Returns the suffix starting at the last dot in the final slash-delimited element, or empty when that element has no dot.",
+    "configurations": "Direct path package calls on Go 1.27.0 darwin/arm64. 116,802 profiles per declaration: every byte string of length zero through two, nine explicit boundaries and 17,000 longer arbitrary byte strings with slash and dot weighting per PCG seed (17,0), (103,0), and (2027,0).",
+    "control": "coverage/packages/path/controls/Parts/main.go",
+    "go_version": "1.27.0",
+    "limits": "The slash-only backward search operates on raw bytes. Lean proves the result for every input by locating the nearest dot or slash from the end. Filesystem semantics are outside scope.",
+    "model": "lean/GoLean/Path/Parts.lean",
+    "model_symbol": "GoLean.Path.ext",
+    "review": "coverage/packages/path/Ext.md",
+    "theorems": [
+      "GoLean.Path.ext_trailingSlash",
+      "GoLean.Path.ext_trailingDot",
+      "GoLean.Path.ext_last_dot"
+    ]
+  },
+  "IsAbs": {
+    "check": "difftest/path/is-abs/check.go",
+    "claim": "Returns true exactly when the byte string starts with slash (0x2f), regardless of the following bytes.",
+    "configurations": "Direct Go 1.27.0 on darwin/arm64. 116,793 profiles: empty and all one- and two-byte strings, plus 17,000 longer byte strings per PCG seed (17,0), (103,0), and (2027,0), forcing a leading slash in half of each sample.",
+    "control": "coverage/packages/path/controls/IsAbs/main.go",
+    "go_version": "1.27.0",
+    "limits": "Models path strings as lists of raw bytes. The kernel proof covers arbitrary tails. The native oracle compares the public path function with a slash-prefix check. Filesystem semantics are outside the claim.",
+    "model": "lean/GoLean/Path/IsAbs.lean",
+    "model_symbol": "GoLean.Path.isAbs",
+    "review": "coverage/packages/path/IsAbs.md",
+    "theorems": [
+      "GoLean.Path.isAbs_iff"
+    ]
+  },
+  "Join": {
+    "check": "difftest/path/normalize/check.go",
+    "control": "coverage/packages/path/controls/Normalize/main.go",
+    "claim": "Ignores empty elements, joins the remaining bytes with slashes, and normalizes the result; returns empty when all elements are empty.",
+    "configurations": "Pinned Go on darwin/arm64; branch fixtures, all singleton byte values and 60,000 samples across seeds 17, 2718 and 65537 using raw byte segments and slash/dot/parent components.",
+    "go_version": "1.27.0",
+    "limits": "Models byte results for slash-separated paths. Excludes allocation identity, native integer overflow and internal lazy buffer state.",
+    "model": "lean/GoLean/Path/Normalize.lean",
+    "model_symbol": "GoLean.Path.join",
+    "theorems": [
+      "GoLean.Path.join_spec",
+      "GoLean.Path.join_empty"
+    ],
+    "review": "coverage/packages/path/Join.md"
+  },
+  "Match": {
+    "check": "difftest/path/match/check.go",
+    "claim": "Reports whole-name shell matches and malformed patterns, including malformed chunks after an earlier mismatch.",
+    "configurations": "Pinned Go on darwin/arm64; 535 fixed and byte-boundary pairs plus 60,000 cases across seeds 17, 2718 and 65537, with non-Windows filepath.Match and chunk validation as the reference.",
+    "go_version": "1.27.0",
+    "limits": "Models byte strings, UTF-8 rune consumption, slash separators, and syntax status. The public theorem composes syntax validation with the shared matching engine. The shared engine has a separate candidate-selection theorem. Excludes error allocation identity and resource exhaustion.",
+    "model": "lean/GoLean/Path/Match.lean",
+    "model_symbol": "GoLean.Path.matchPath",
+    "theorems": [
+      "GoLean.Path.matchPath_spec",
+      "GoLean.Path.matchPath_empty",
+      "GoLean.Path.matchPath_checksTail"
+    ],
+    "review_sources": ["difftest/path/match/control/testdata/match_chunk_test.go"],
+    "control": "difftest/path/match/control/main.go",
+    "review": "coverage/packages/path/Match.md"
+  },
+  "Split": {
+    "check": "difftest/path/parts/check.go",
+    "claim": "Splits immediately after the final slash, or returns an empty directory when there is none. Concatenation reconstructs the exact input bytes.",
+    "configurations": "Direct path package calls on Go 1.27.0 darwin/arm64. 116,802 profiles per declaration: every byte string of length zero through two, nine explicit boundaries and 17,000 longer arbitrary byte strings with slash and dot weighting per PCG seed (17,0), (103,0), and (2027,0).",
+    "control": "coverage/packages/path/controls/Parts/main.go",
+    "go_version": "1.27.0",
+    "limits": "Reuses the slash-only split model with an empty volume. Models the last-byte search by counting the reversed nonseparator suffix, without modeling bytealg internals.",
+    "model": "lean/GoLean/Path/Parts.lean",
+    "model_symbol": "GoLean.Path.split",
+    "review": "coverage/packages/path/Split.md",
+    "theorems": [
+      "GoLean.Path.split_join",
+      "GoLean.Path.split_lastSlash",
+      "GoLean.Path.split_at_last_slash",
+      "GoLean.Path.split_without_slash"
+    ]
+  },
+  "getEsc": {
+    "check": "difftest/path/chunks/check.go",
+    "claim": "Decodes the first class character, including escape and UTF-8 handling, and returns the remainder and syntax status.",
+    "configurations": "Pinned Go path package via an overlay on darwin/arm64; 51,524 profiles across seeds 17, 103 and 2027 with fixed golden cases and all byte values.",
+    "go_version": "1.27.0",
+    "limits": "Uses the non-Windows profile of the shared Lean model. Compares returned bytes and syntax error status; error allocation identity and resource exhaustion are excluded.",
+    "model": "lean/GoLean/Path/Filepath/GetEsc.lean",
+    "model_symbol": "GoLean.Path.Filepath.getEsc",
+    "review_sources": [
+      "difftest/path/chunks/control/testdata/chunks_test.go",
+      "difftest/path/chunks/testdata/chunks_test.go",
+      "difftest/path/chunks/testdata/export_chunks_test.go"
+    ],
+    "theorems": [
+      "GoLean.Path.Filepath.getEsc_spec",
+      "GoLean.Path.Filepath.getEsc_empty",
+      "GoLean.Path.Filepath.getEsc_errorRemainder"
+    ],
+    "control": "difftest/path/chunks/control/main.go",
+    "review": "coverage/packages/path/getEsc.md"
+  },
+  "lazybuf.append": {
+    "check": "difftest/path/lazybuf/check.go",
+    "claim": "Keeps the original backing on a matching byte, materializes a zero-filled copy on divergence, and models a full-buffer panic and its state.",
+    "configurations": "Pinned Go on darwin/arm64 via an in-package overlay; 51,012 profiles across seeds 17, 103 and 2027 with both backing states and bounds cases.",
+    "go_version": "1.27.0",
+    "limits": "Models byte values, buffer materialization, written length and panic presence. Requires a nonnegative written length within source length and equal source and storage lengths when storage exists. Excludes panic text, allocation identity and resource exhaustion.",
+    "model": "lean/GoLean/Path/Lazybuf.lean",
+    "model_symbol": "GoLean.Path.Lazybuf.append",
+    "review_sources": [
+      "difftest/path/lazybuf/testdata/lazybuf_test.go",
+      "difftest/path/lazybuf/testdata/export_lazybuf_test.go"
+    ],
+    "theorems": [
+      "GoLean.Path.Lazybuf.append_spec",
+      "GoLean.Path.Lazybuf.append_matching"
+    ],
+    "control": "difftest/path/lazybuf/control/main.go",
+    "review": "coverage/packages/path/lazybuf.append.md"
+  },
+  "lazybuf.index": {
+    "check": "difftest/path/lazybuf/check.go",
+    "claim": "Reads the selected backing byte independently of the written prefix and reports an invalid-index panic.",
+    "configurations": "Pinned Go on darwin/arm64 via an in-package overlay; 51,012 profiles across seeds 17, 103 and 2027 with both backing states and bounds cases.",
+    "go_version": "1.27.0",
+    "limits": "Models byte values, buffer materialization, written length and panic presence. Requires a nonnegative written length within source length and equal source and storage lengths when storage exists. Excludes panic text, allocation identity and resource exhaustion.",
+    "model": "lean/GoLean/Path/Lazybuf.lean",
+    "model_symbol": "GoLean.Path.Lazybuf.index",
+    "review_sources": [
+      "difftest/path/lazybuf/testdata/lazybuf_test.go",
+      "difftest/path/lazybuf/testdata/export_lazybuf_test.go"
+    ],
+    "theorems": [
+      "GoLean.Path.Lazybuf.index_spec",
+      "GoLean.Path.Lazybuf.index_negative"
+    ],
+    "control": "difftest/path/lazybuf/control/main.go",
+    "review": "coverage/packages/path/lazybuf.index.md"
+  },
+  "lazybuf.string": {
+    "check": "difftest/path/lazybuf/check.go",
+    "claim": "Returns the written prefix of the selected backing.",
+    "configurations": "Pinned Go on darwin/arm64 via an in-package overlay; 51,012 profiles across seeds 17, 103 and 2027 with both backing states and bounds cases.",
+    "go_version": "1.27.0",
+    "limits": "Models byte values, buffer materialization, written length and panic presence. Requires a nonnegative written length within source length and equal source and storage lengths when storage exists. Excludes panic text, allocation identity and resource exhaustion.",
+    "model": "lean/GoLean/Path/Lazybuf.lean",
+    "model_symbol": "GoLean.Path.Lazybuf.string",
+    "review_sources": [
+      "difftest/path/lazybuf/testdata/lazybuf_test.go",
+      "difftest/path/lazybuf/testdata/export_lazybuf_test.go"
+    ],
+    "theorems": [
+      "GoLean.Path.Lazybuf.string_spec",
+      "GoLean.Path.Lazybuf.string_empty"
+    ],
+    "control": "difftest/path/lazybuf/control/main.go",
+    "review": "coverage/packages/path/lazybuf.string.md"
+  },
+  "matchChunk": {
+    "check": "difftest/path/chunks/check.go",
+    "claim": "Matches a pattern chunk against a name prefix, returning the suffix, match result, and syntax status even after an earlier mismatch.",
+    "configurations": "Pinned Go path package via an overlay on darwin/arm64; 51,524 profiles across seeds 17, 103 and 2027 with fixed golden cases and all byte values.",
+    "go_version": "1.27.0",
+    "limits": "Uses the non-Windows profile of the shared Lean model. Compares returned bytes and syntax error status; error allocation identity and resource exhaustion are excluded.",
+    "model": "lean/GoLean/Path/Filepath/MatchChunk.lean",
+    "model_symbol": "GoLean.Path.Filepath.matchChunk",
+    "review_sources": [
+      "difftest/path/match/control/testdata/match_chunk_test.go",
+      "difftest/path/chunks/testdata/chunks_test.go",
+      "difftest/path/chunks/testdata/export_chunks_test.go"
+    ],
+    "theorems": [
+      "GoLean.Path.Filepath.matchChunk_spec",
+      "GoLean.Path.Filepath.matchChunk_syntax_independent",
+      "GoLean.Path.Filepath.matchChunk_empty",
+      "GoLean.Path.Filepath.matchChunk_invalidAfterMismatch",
+      "GoLean.Path.Filepath.matchChunk_classRange"
+    ],
+    "control": "difftest/path/match/control/main.go",
+    "review": "coverage/packages/path/matchChunk.md"
+  },
+  "scanChunk": {
+    "check": "difftest/path/chunks/check.go",
+    "claim": "Strips leading stars and identifies the next chunk and remaining pattern, respecting escapes and bracket classes.",
+    "configurations": "Pinned Go path package via an overlay on darwin/arm64; 51,524 profiles across seeds 17, 103 and 2027 with fixed golden cases and all byte values.",
+    "go_version": "1.27.0",
+    "limits": "Uses the non-Windows profile of the shared Lean model. Compares returned bytes and syntax error status; error allocation identity and resource exhaustion are excluded.",
+    "model": "lean/GoLean/Path/Filepath/ScanChunk.lean",
+    "model_symbol": "GoLean.Path.Filepath.scanChunk",
+    "review_sources": [
+      "difftest/path/chunks/control/testdata/chunks_test.go",
+      "difftest/path/chunks/testdata/chunks_test.go",
+      "difftest/path/chunks/testdata/export_chunks_test.go"
+    ],
+    "theorems": [
+      "GoLean.Path.Filepath.scanChunk_spec",
+      "GoLean.Path.Filepath.scanChunk_empty",
+      "GoLean.Path.Filepath.scanChunk_escape",
+      "GoLean.Path.Filepath.scanChunk_class"
+    ],
+    "control": "difftest/path/chunks/control/main.go",
+    "review": "coverage/packages/path/scanChunk.md"
+  }
+}

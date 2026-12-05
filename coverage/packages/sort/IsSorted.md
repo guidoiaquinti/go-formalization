@@ -2,7 +2,18 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `4cdfe4307f9dff00a159f487f6f727ef50727120f1925de3d7d481ecc0172e68`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=sort` passed 34 differential comparisons and 19 reviewer controls on Go 1.27.0, darwin/arm64. The source compares from right to left and exits at the first inversion or panic. The native trace checks the Len count, direction and panic identity.
+
+Evidence SHA-256: `2764ae14bb48cd26f1304beed1c25f0f624181a88a3015ee4dd4862c91b662cb`
+
+## Pinned replay
+
+The full `sort` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Sort/IsSorted.lean) · [Comparison](../../../difftest/sort/issorted/check.go)
+
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `0501ad0fda1779113b38579b13347a183b9a32af6af217cf6f648bb592f972cc`.
 
@@ -282,3 +293,13 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off CGO_ENABLED=0 go run coverage/packages/sort/cont
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent pinned replay
+
+I checked the pinned Go 1.27.0 source and the registered Lean theorem for the scoped claim. The comparison passed 6 fixed cases and 60,000 sampled cases with seeds 17, 2718 and 65537 on darwin/arm64. The registered independent control passed and rejected its mutations. [Model](../../../lean/GoLean/Sort/IsSorted.lean) · [Comparison](../../../difftest/sort/issorted/check.go) · [Control](../../../coverage/packages/sort/controls/Interface/main.go)
+
+The theorem characterizes a successful true result. The model and callback traces also check scan direction and early termination. Negative Len results and Len panics remain outside scope.
+
+Previous evidence SHA-256 `c091bfc0398c746f8948fbb8eee25e6e9846275423434b9817521e338c894f1b`.
+
+Previous evidence digest `e8694f332a35c7cddef61ae344d5ddf51c474725fa87a89e134644581eb7562c`.

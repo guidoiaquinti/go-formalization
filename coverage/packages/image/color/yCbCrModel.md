@@ -2,7 +2,35 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `2cf9f17599aed6af6a0bf27244d9e8f0ab09def65910cb915c400558264d2069`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The control distinguishes narrowing the intended RGB bytes, discarding alpha and performing the one RGBA call.
+
+Evidence SHA-256: `915dbf7be235d115f7c136313761d7fb25d30a6f1c452af063051410e9f3ca05`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `4600c7d63cb7b131e7d2a9236fd58892e720d7defd3ae86a0d37f31966d944ac`.
+
+
+## Current independent review
+
+The theorem preserves an existing YCbCr value with no RGBA call and otherwise converts each RGB word’s second byte exactly once. Alpha does not enter the conversion. The native control distinguishes second-byte extraction from taking low bytes or clamping the full words. Each altered conversion disagreed on all three custom-color fixtures. The Go comparison separately checks panic identity and nil Color.
+
+Go 1.27.0 darwin/arm64 and compiled Lean agreed on 1,282 boundary cases and 20,000 each from seeds 17, 2718, and 65537. The registered control passed in the same scoped run via `make diff TARGET=image/color PACKAGE=image/color SYMBOL=yCbCrModel`. [Model](../../../../lean/GoLean/Image/Color/YCbCrModel.lean) · [Comparison](../../../../difftest/image/color/ycbcr-model/check.go) · [Reviewer control](controls/YCbCrModel/main.go)
+
+Previous evidence digest `057fbcfa366b1dd1548b598af91104a43e318da7d529dbdee4a1f4de64760193`.
+
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. Checked second-byte extraction and rejection of low-byte and clamping mutations.
+
+[Model](../../../../lean/GoLean/Image/Color/YCbCrModel.lean) · [Comparison](../../../../difftest/image/color/ycbcr-model/check.go)
+
+Previous evidence digest `a20ef0ae94c5658560cf1dc55e456780f08169fd06ed952fd54a7ecaa437de5c`.
 
 ## Independent revalidation, 2026-11-28
 

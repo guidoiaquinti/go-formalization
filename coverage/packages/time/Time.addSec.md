@@ -8,7 +8,13 @@ Pinned Go and Lean matched 4,860 fixed and 60,000 sampled rows at seeds 17, 2718
 
 The scope covers raw wall, ext and argument words on nonnil receivers. Lean uses a location identity token.
 
-Evidence SHA-256: `6fda55fefef4ba5dc3b6ec0153b292ee1d90dceab6c88bd1869ec25b3edacd2d`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/ClockMutation.lean) · [Comparison](../../../difftest/time/clock-mutation/check.go)
+
+Evidence SHA-256: `3955d04d054ed67e408ccb4b50a9c1d7f546e60d30ee592bf2c3408a74c62c17`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `250ee3b3475c26577cdb03cdb81e3f90c197bd5b9bcc805659f2b0994c91fb5f`.
 

@@ -1,0 +1,78 @@
+package comment
+
+import "testing"
+
+func TestGoLeanParseListReview(t *testing.T) {
+	t.Run("mixed_markers", func(t *testing.T) {
+		var d *parseDoc
+		got := d.list([]string{" 007. first ", " - literal bullet ", "  9) next "}, true)
+		if len(got.Items) != 2 {
+			t.Fatalf("item count %d, want 2", len(got.Items))
+		}
+		if !got.ForceBlankBefore || got.ForceBlankBetween ||
+			got.Items[0].Number != "007" || got.Items[1].Number != "9" {
+			t.Fatalf("incorrect list flags or marker spelling: %+v", got)
+		}
+		assertReviewParagraph(t, got.Items[0], 0, "first\n- literal bullet")
+		assertReviewParagraph(t, got.Items[1], 0, "next")
+	})
+
+	t.Run("blank_boundary", func(t *testing.T) {
+		var d *parseDoc
+		got := d.list([]string{"- first", "\t ", " second", "\t ", "+ last"}, false)
+		if !got.ForceBlankBetween {
+			t.Fatal("blank boundary did not set ForceBlankBetween")
+		}
+		if got.ForceBlankBefore || len(got.Items) != 2 ||
+			len(got.Items[0].Content) != 2 || len(got.Items[1].Content) != 1 {
+			t.Fatalf("incorrect paragraph layout: %+v", got)
+		}
+		assertReviewParagraph(t, got.Items[0], 0, "first")
+		assertReviewParagraph(t, got.Items[0], 1, "second")
+		assertReviewParagraph(t, got.Items[1], 0, "last")
+	})
+
+	t.Run("duplicate_definitions", func(t *testing.T) {
+		prior := &LinkDef{Text: "prior", URL: "https://example.test/old"}
+		d := &parseDoc{Doc: &Doc{Links: []*LinkDef{prior}}, links: map[string]*LinkDef{"prior": prior}}
+		got := d.list([]string{"- [prior]: https://example.test/new", "",
+			"  [fresh]: https://example.test/1", "+ [fresh]: https://example.test/2"}, false)
+		if len(got.Items) != 2 || got.Items[0].Content != nil || got.Items[1].Content != nil ||
+			len(d.Links) != 4 || d.Links[0] != prior || d.links["prior"] != prior ||
+			d.links["fresh"] != d.Links[2] || d.Links[3].URL != "https://example.test/2" {
+			t.Fatalf("incorrect paragraph side effects: items=%v links=%v map=%v", got.Items, d.Links, d.links)
+		}
+	})
+
+	t.Run("partial_state_on_panic", func(t *testing.T) {
+		d := &parseDoc{Doc: &Doc{}}
+		panicked := func() (panicked bool) {
+			defer func() { panicked = recover() != nil }()
+			d.list([]string{"- [one]: https://example.test/one", "+ [two]: https://example.test/two"}, false)
+			return false
+		}()
+		if !panicked || len(d.Links) != 1 || d.Links[0].Text != "one" {
+			t.Fatalf("panic=%t, retained definitions=%v", panicked, d.Links)
+		}
+	})
+
+	t.Run("discard_leading_text", func(t *testing.T) {
+		var d *parseDoc
+		got := d.list([]string{"discarded", "1. also discarded", "* kept"}, false)
+		if len(got.Items) != 1 || len(got.Items[0].Content) != 1 {
+			t.Fatalf("incorrect marker recovery: %+v", got)
+		}
+		assertReviewParagraph(t, got.Items[0], 0, "kept")
+	})
+}
+
+func assertReviewParagraph(t *testing.T, item *ListItem, index int, want string) {
+	t.Helper()
+	if index >= len(item.Content) {
+		t.Fatalf("missing paragraph %d", index)
+	}
+	p, ok := item.Content[index].(*Paragraph)
+	if !ok || len(p.Text) != 1 || p.Text[0] != Plain(want) {
+		t.Fatalf("paragraph %d got %#v, want %q", index, item.Content[index], want)
+	}
+}

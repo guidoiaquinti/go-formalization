@@ -397,7 +397,8 @@
     "theorems": [
       "GoLean.Internal.Bytealg.amd64Cutover_initial",
       "GoLean.Internal.Bytealg.amd64Cutover_truncation",
-      "GoLean.Internal.Bytealg.amd64Cutover_overflow"
+      "GoLean.Internal.Bytealg.amd64Cutover_overflow",
+      "GoLean.Internal.Bytealg.amd64Cutover_spec"
     ],
     "check": "difftest/internal/bytealg/index-amd64-profile/check.go",
     "review_sources": [

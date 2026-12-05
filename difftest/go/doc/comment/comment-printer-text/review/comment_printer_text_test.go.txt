@@ -1,0 +1,62 @@
+package comment
+
+import (
+	"bytes"
+	"testing"
+)
+
+func TestGoLeanCommentPrinterTextReview(t *testing.T) {
+	var p *commentPrinter
+	t.Run("nested labels", func(t *testing.T) {
+		out := bytes.NewBufferString("prefix:")
+		p.text(out, "--", []Text{
+			Plain("first\n"),
+			&Link{Auto: true, Text: []Text{Italic("auto"), &DocLink{Text: []Text{Plain("doc\n")}}}},
+			&Link{Text: []Text{Plain("explicit")}},
+		})
+		if got := out.String(); got != "prefix:first\n--auto[doc\n--][explicit]" {
+			t.Fatalf("got %q", got)
+		}
+	})
+	t.Run("nil doc link writes opening", func(t *testing.T) {
+		out := bytes.NewBufferString("prefix:")
+		defer func() {
+			if recover() == nil || out.String() != "prefix:ok[" {
+				t.Fatalf("expected panic with output %q, got %q", "prefix:ok[", out.String())
+			}
+		}()
+		p.text(out, "", []Text{Plain("ok"), (*DocLink)(nil), Plain("unreached")})
+	})
+	t.Run("nil explicit link writes nothing", func(t *testing.T) {
+		out := bytes.NewBufferString("head")
+		out.ReadByte()
+		defer func() {
+			if recover() == nil || out.String() != "ead" {
+				t.Fatalf("expected panic without writes, got %q", out.String())
+			}
+			if err := out.UnreadByte(); err != nil {
+				t.Fatalf("nil link invalidated UnreadByte: %v", err)
+			}
+		}()
+		p.text(out, "", []Text{(*Link)(nil), Plain("unreached")})
+	})
+	t.Run("empty chunks preserve unread", func(t *testing.T) {
+		out := bytes.NewBufferString("prefix:")
+		out.ReadByte()
+		p.text(out, "--", []Text{nil, Plain(""), Italic(""), &Link{Auto: true}})
+		if err := out.UnreadByte(); err != nil || out.String() != "prefix:" {
+			t.Fatalf("UnreadByte=%v, got %q", err, out.String())
+		}
+	})
+	t.Run("nil buffer with no writes", func(t *testing.T) {
+		p.text(nil, "--", []Text{nil, &Link{Auto: true, Text: []Text{Plain("")}}})
+	})
+	t.Run("linefeed invalidates unread", func(t *testing.T) {
+		out := bytes.NewBufferString("x")
+		out.ReadByte()
+		p.text(out, "--", []Text{Italic("\n"), Plain("\xff")})
+		if err := out.UnreadByte(); err == nil || out.String() != "\n--\xff" {
+			t.Fatalf("UnreadByte=%v, got %q", err, out.String())
+		}
+	})
+}

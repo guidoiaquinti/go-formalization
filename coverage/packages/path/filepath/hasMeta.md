@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `0674f4afa9cab7c784a20ccc880f1c7382c401d03c9b9d6aa0a137d948e1adb0`
+## Current revalidation
+
+The model checks presence of each platform's literal metacharacter bytes without parsing. The fixtures cover backslashes, bracket markers and malformed UTF-8. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `c8484f3cb640c70417db7cf787574a62ec85ba9a22154ab9ea6615fe3fe4a140`
+
+Previous evidence digest `0674f4afa9cab7c784a20ccc880f1c7382c401d03c9b9d6aa0a137d948e1adb0`.
 
 ## Independent revalidation, 2026-11-28
 

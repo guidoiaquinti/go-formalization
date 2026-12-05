@@ -1,0 +1,409 @@
+{
+  "Position.IsValid": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/PositionIsValid.lean",
+    "model_symbol": "GoLean.Text.Scanner.positionIsValid",
+    "claim": "Position.IsValid returns true exactly for a positive line number, regardless of filename, offset, or column. A nil receiver panics.",
+    "limits": "The model projects the line field and abstracts nil-receiver panic details. The proof covers all mathematical integers; the Go check samples the platform int domain.",
+    "configurations": "Direct call to text/scanner.Position.IsValid on darwin/arm64. 11 fixed cases cover nil, both int extremes, and the -1/0/1 boundary. 60,000 randomized cases vary all receiver fields using PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Scanner.positionIsValid_true_iff_positive",
+      "GoLean.Text.Scanner.positionIsValid_nil"
+    ],
+    "check": "difftest/text/scanner/position-is-valid/check.go"
+  },
+  "Position.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/PositionString.lean",
+    "model_symbol": "GoLean.Text.Scanner.positionString",
+    "claim": "Uses the filename verbatim or substitutes <input> for an empty name. Appends signed decimal line and column separated by colons exactly when the line is positive. Offset does not affect the result.",
+    "limits": "The model uses byte lists and unbounded integers. The Go comparison samples machine int values and filenames including arbitrary non-UTF-8 bytes.",
+    "configurations": "Direct call to text/scanner.Position.String on darwin/arm64. 125 fixed cases include empty, delimiter-containing, Unicode and invalid UTF-8 filenames, and signed int extrema for line and column. 60,000 randomized cases using PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Scanner.positionString_invalid",
+      "GoLean.Text.Scanner.positionString_valid"
+    ],
+    "check": "difftest/text/scanner/position-string/check.go"
+  },
+  "Scanner.Peek": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/RuneLookahead.lean",
+    "model_symbol": "GoLean.Text.Scanner.peek",
+    "claim": "Initializes lookahead, skips one leading BOM, and returns the cached rune on repeated calls.",
+    "limits": "Initialized scanner and finite bytes.Reader; compare runes, token line, and cumulative NUL and malformed UTF-8 callbacks. The model delegates byte decoding to predecoded input events. Private token buffer storage, source coordinates, custom reader errors, and callbacks that mutate scanner state are outside the comparison.",
+    "configurations": "Direct method calls on darwin/arm64. 16 fixed and 60,000 randomized Peek/Next operation traces from PCG seeds (17,0), (103,0), and (2027,0), including empty input, BOM, invalid UTF-8, NUL, EOF, and a multibyte rune crossing the source buffer boundary.",
+    "theorems": [
+      "GoLean.Text.Scanner.peek_cached"
+    ],
+    "check": "difftest/text/scanner/rune-lookahead/check.go"
+  },
+  "Scanner.Next": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/RuneLookahead.lean",
+    "model_symbol": "GoLean.Text.Scanner.next",
+    "claim": "Returns the current lookahead and fetches its successor except at EOF. Clears the token line.",
+    "limits": "Initialized scanner and finite bytes.Reader; compare runes, token line, and cumulative NUL and malformed UTF-8 callbacks. The model delegates byte decoding to predecoded input events. Private token buffer storage, source coordinates, custom reader errors, and callbacks that mutate scanner state are outside the comparison.",
+    "configurations": "Direct method calls on darwin/arm64. 16 fixed and 60,000 randomized Peek/Next operation traces from PCG seeds (17,0), (103,0), and (2027,0), including empty input, BOM, invalid UTF-8, NUL, EOF, and a multibyte rune crossing the source buffer boundary.",
+    "theorems": [
+      "GoLean.Text.Scanner.next_invalidatesLine"
+    ],
+    "check": "difftest/text/scanner/rune-lookahead/check.go"
+  },
+  "Scanner.Pos": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/Pos.lean",
+    "model_symbol": "GoLean.Text.Scanner.pos",
+    "claim": "Copies filename bytes and computes the buffered byte offset and the current line and column, including initial and newline lookahead positions.",
+    "limits": "Direct call on nonnil scanner receivers with 64-bit Go int. The fixture injects the source cursor fields and does not model scanner transitions or reader behavior.",
+    "configurations": "darwin/arm64. 48 fixed states include line and column branches, byte offsets, arbitrary filename bytes and signed integer boundaries. 60,000 randomized states from PCG seeds (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Text.Scanner.pos_newline",
+      "GoLean.Text.Scanner.pos_initial"
+    ],
+    "check": "difftest/text/scanner/pos/check.go",
+    "review_sources": [
+      "difftest/text/scanner/pos/testdata/pos_test.go"
+    ]
+  },
+  "Scanner.TokenText": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/TokenText.lean",
+    "model_symbol": "GoLean.Text.Scanner.tokenText",
+    "claim": "Returns the buffered token bytes in source order, normalizes an end before the token start, and advances the token start after copying into an existing saved prefix so repeated calls are idempotent.",
+    "limits": "Direct nonnil receiver with token indexes bounded by the fixed scanner source buffer. Compares returned bytes, token indexes and saved buffer contents; scanner transitions and buffer capacity are outside scope.",
+    "configurations": "darwin/arm64. 50 fixed states covering empty tokens, EOF normalization, buffer boundaries, and binary saved prefixes, plus 60,000 randomized states from PCG seeds (17,0), (103,0), and (2027,0). Calls TokenText twice per state.",
+    "theorems": [
+      "GoLean.Text.Scanner.tokenText_noToken",
+      "GoLean.Text.Scanner.tokenText_buffered"
+    ],
+    "check": "difftest/text/scanner/token-text/check.go",
+    "review_sources": [
+      "difftest/text/scanner/token-text/testdata/token_text_test.go"
+    ]
+  },
+  "Scanner.Init": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/Init.lean",
+    "model_symbol": "GoLean.Text.Scanner.scannerInit",
+    "claim": "Replaces the source, resets scanner cursors and defaults, invalidates the token line, resets the error callback, and preserves filename, identifier predicate and remaining buffer state.",
+    "limits": "Direct nonnil scanner receivers with injected state. Models reader and callback identities by tokens and buffer contents by projections. Does not model buffer capacity, callback code, or subsequent scanner operations.",
+    "configurations": "darwin/arm64. 12 fixed and 60,000 randomized states from PCG seeds (17,0), (103,0), (2027,0), covering nil, same and replacement readers and both callback presence flags.",
+    "theorems": [
+      "GoLean.Text.Scanner.scannerInit_retainsCallbacksAndFilename"
+    ],
+    "check": "difftest/text/scanner/init/check.go",
+    "review_sources": [
+      "difftest/text/scanner/init/testdata/init_test.go"
+    ]
+  },
+  "lower": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/NumericHelpers.lean",
+    "model_symbol": "GoLean.Text.Scanner.lower",
+    "claim": "Sets the ASCII lowercase bit on a signed 32-bit rune.",
+    "limits": "Direct helper calls. Strings are byte sequences; no lexer state is involved.",
+    "configurations": "darwin/arm64. 268 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), including all ASCII and byte values, full-width rune samples and non-UTF-8 bytes.",
+    "theorems": [
+      "GoLean.Text.Scanner.lower_asciiA"
+    ],
+    "check": "difftest/text/scanner/numeric-helpers/check.go",
+    "review_sources": [
+      "difftest/text/scanner/numeric-helpers/testdata/numeric_helpers_test.go"
+    ]
+  },
+  "isDecimal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/NumericHelpers.lean",
+    "model_symbol": "GoLean.Text.Scanner.isDecimal",
+    "claim": "Recognizes ASCII decimal digits.",
+    "limits": "Direct helper calls. Strings are byte sequences; no lexer state is involved.",
+    "configurations": "darwin/arm64. 268 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), including all ASCII and byte values, full-width rune samples and non-UTF-8 bytes.",
+    "theorems": [
+      "GoLean.Text.Scanner.isDecimal_afterNine"
+    ],
+    "check": "difftest/text/scanner/numeric-helpers/check.go",
+    "review_sources": [
+      "difftest/text/scanner/numeric-helpers/testdata/numeric_helpers_test.go"
+    ]
+  },
+  "isHex": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/NumericHelpers.lean",
+    "model_symbol": "GoLean.Text.Scanner.isHex",
+    "claim": "Recognizes ASCII decimal digits and the folded A–F range.",
+    "limits": "Direct helper calls. Strings are byte sequences; no lexer state is involved.",
+    "configurations": "darwin/arm64. 268 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), including all ASCII and byte values, full-width rune samples and non-UTF-8 bytes.",
+    "theorems": [
+      "GoLean.Text.Scanner.isHex_upperF"
+    ],
+    "check": "difftest/text/scanner/numeric-helpers/check.go",
+    "review_sources": [
+      "difftest/text/scanner/numeric-helpers/testdata/numeric_helpers_test.go"
+    ]
+  },
+  "digitVal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/NumericHelpers.lean",
+    "model_symbol": "GoLean.Text.Scanner.digitVal",
+    "claim": "Returns the hexadecimal value of an ASCII digit or 16 for a nondigit.",
+    "limits": "Direct helper calls. Strings are byte sequences; no lexer state is involved.",
+    "configurations": "darwin/arm64. 268 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), including all ASCII and byte values, full-width rune samples and non-UTF-8 bytes.",
+    "theorems": [
+      "GoLean.Text.Scanner.digitVal_G"
+    ],
+    "check": "difftest/text/scanner/numeric-helpers/check.go",
+    "review_sources": [
+      "difftest/text/scanner/numeric-helpers/testdata/numeric_helpers_test.go"
+    ]
+  },
+  "litname": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/NumericHelpers.lean",
+    "model_symbol": "GoLean.Text.Scanner.litname",
+    "claim": "Selects the corresponding literal description for a recognized lowercase prefix and uses the decimal description otherwise.",
+    "limits": "Direct helper calls. Strings are byte sequences; no lexer state is involved.",
+    "configurations": "darwin/arm64. 268 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), including all ASCII and byte values, full-width rune samples and non-UTF-8 bytes.",
+    "theorems": [
+      "GoLean.Text.Scanner.litname_legacyOctal"
+    ],
+    "check": "difftest/text/scanner/numeric-helpers/check.go",
+    "review_sources": [
+      "difftest/text/scanner/numeric-helpers/testdata/numeric_helpers_test.go"
+    ]
+  },
+  "invalidSep": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/NumericHelpers.lean",
+    "model_symbol": "GoLean.Text.Scanner.invalidSep",
+    "claim": "Returns the first invalid underscore byte offset, counting a recognized base prefix as an initial digit, or -1.",
+    "limits": "Direct helper calls. Strings are byte sequences; no lexer state is involved.",
+    "configurations": "darwin/arm64. 268 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), including all ASCII and byte values, full-width rune samples and non-UTF-8 bytes.",
+    "theorems": [
+      "GoLean.Text.Scanner.invalidSep_prefix"
+    ],
+    "check": "difftest/text/scanner/numeric-helpers/check.go",
+    "review_sources": [
+      "difftest/text/scanner/numeric-helpers/testdata/numeric_helpers_test.go"
+    ]
+  },
+  "Scanner.digits": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/Digits.lean",
+    "model_symbol": "GoLean.Text.Scanner.digits",
+    "claim": "Consumes digits and underscores, reports digit and separator flags, and records the first out-of-base decimal digit when requested.",
+    "limits": "Direct helper calls with bases 2, 8, 10 and 16 and finite bytes.Reader input. The model delegates raw byte decoding to rune events.",
+    "configurations": "darwin/arm64. 144 fixed and 60,000 randomized inputs per declaration from PCG seeds (17,0), (103,0), (2027,0), comparing lookahead, remaining runes, invalid digit and error callbacks.",
+    "theorems": [
+      "GoLean.Text.Scanner.digits_initialSeparator"
+    ],
+    "check": "difftest/text/scanner/digits/check.go",
+    "review_sources": [
+      "difftest/text/scanner/digits/testdata/digits_test.go"
+    ]
+  },
+  "Scanner.scanDigits": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/Digits.lean",
+    "model_symbol": "GoLean.Text.Scanner.scanDigits",
+    "claim": "Consumes up to the requested digits for an escape sequence and reports an invalid escape when too few digits are available.",
+    "limits": "Direct helper calls with bases 2, 8, 10 and 16 and finite bytes.Reader input. The model delegates raw byte decoding to rune events.",
+    "configurations": "darwin/arm64. 144 fixed and 60,000 randomized inputs per declaration from PCG seeds (17,0), (103,0), (2027,0), comparing lookahead, remaining runes, invalid digit and error callbacks.",
+    "theorems": [
+      "GoLean.Text.Scanner.scanDigits_zero"
+    ],
+    "check": "difftest/text/scanner/digits/check.go",
+    "review_sources": [
+      "difftest/text/scanner/digits/testdata/digits_test.go"
+    ]
+  },
+  "Scanner.scanNumber": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/ScanNumber.lean",
+    "model_symbol": "GoLean.Text.Scanner.scanNumber",
+    "claim": "Scans integer and floating literals with base prefixes, separators and exponents, preserving terminator and numeric diagnostics in order.",
+    "limits": "Direct numeric scanner calls with an ASCII first digit and finite bytes.Reader input. The model delegates raw byte decoding and does not model token buffer capacity.",
+    "configurations": "darwin/arm64. 84 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing token, terminator, remaining runes and diagnostics.",
+    "theorems": [
+      "GoLean.Text.Scanner.scanNumber_singleDecimal"
+    ],
+    "check": "difftest/text/scanner/scan-number/check.go",
+    "review_sources": [
+      "difftest/text/scanner/scan-number/testdata/scan_number_test.go"
+    ]
+  },
+  "Scanner.scanEscape": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/QuotedTokens.lean",
+    "model_symbol": "GoLean.Text.Scanner.scanEscape",
+    "claim": "Consumes simple, octal and hexadecimal escape forms, returning lookahead and reporting invalid escapes.",
+    "limits": "Direct helper calls after the opening delimiter on finite bytes.Reader input. The model delegates raw byte decoding to rune events.",
+    "configurations": "darwin/arm64. 30 fixed and 60,000 randomized inputs per declaration from PCG seeds (17,0), (103,0), (2027,0), comparing return values, remaining runes and ordered callback diagnostics.",
+    "theorems": [
+      "GoLean.Text.Scanner.scanEscape_empty"
+    ],
+    "check": "difftest/text/scanner/quoted-tokens/check.go",
+    "review_sources": [
+      "difftest/text/scanner/quoted-tokens/testdata/quoted_tokens_test.go"
+    ]
+  },
+  "Scanner.scanString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/QuotedTokens.lean",
+    "model_symbol": "GoLean.Text.Scanner.scanString",
+    "claim": "Consumes a quoted string, counts decoded units and reports newline or EOF before closing quote.",
+    "limits": "Direct helper calls after the opening delimiter on finite bytes.Reader input. The model delegates raw byte decoding to rune events.",
+    "configurations": "darwin/arm64. 30 fixed and 60,000 randomized inputs per declaration from PCG seeds (17,0), (103,0), (2027,0), comparing return values, remaining runes and ordered callback diagnostics.",
+    "theorems": [
+      "GoLean.Text.Scanner.scanString_empty"
+    ],
+    "check": "difftest/text/scanner/quoted-tokens/check.go",
+    "review_sources": [
+      "difftest/text/scanner/quoted-tokens/testdata/quoted_tokens_test.go"
+    ]
+  },
+  "Scanner.scanRawString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/QuotedTokens.lean",
+    "model_symbol": "GoLean.Text.Scanner.scanRawString",
+    "claim": "Consumes through a closing backtick and reports EOF before termination.",
+    "limits": "Direct helper calls after the opening delimiter on finite bytes.Reader input. The model delegates raw byte decoding to rune events.",
+    "configurations": "darwin/arm64. 30 fixed and 60,000 randomized inputs per declaration from PCG seeds (17,0), (103,0), (2027,0), comparing return values, remaining runes and ordered callback diagnostics.",
+    "theorems": [
+      "GoLean.Text.Scanner.scanRawString_empty"
+    ],
+    "check": "difftest/text/scanner/quoted-tokens/check.go",
+    "review_sources": [
+      "difftest/text/scanner/quoted-tokens/testdata/quoted_tokens_test.go"
+    ]
+  },
+  "Scanner.scanChar": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/QuotedTokens.lean",
+    "model_symbol": "GoLean.Text.Scanner.scanChar",
+    "claim": "Checks that a quoted character literal contains exactly one decoded unit, preserving diagnostic order.",
+    "limits": "Direct helper calls after the opening delimiter on finite bytes.Reader input. The model delegates raw byte decoding to rune events.",
+    "configurations": "darwin/arm64. 30 fixed and 60,000 randomized inputs per declaration from PCG seeds (17,0), (103,0), (2027,0), comparing return values, remaining runes and ordered callback diagnostics.",
+    "theorems": [
+      "GoLean.Text.Scanner.scanChar_empty"
+    ],
+    "check": "difftest/text/scanner/quoted-tokens/check.go",
+    "review_sources": [
+      "difftest/text/scanner/quoted-tokens/testdata/quoted_tokens_test.go"
+    ]
+  },
+  "Scanner.scanComment": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/QuotedTokens.lean",
+    "model_symbol": "GoLean.Text.Scanner.scanComment",
+    "claim": "Consumes line and block comments, returning newline, EOF or the rune after a block terminator.",
+    "limits": "Direct helper calls after the opening delimiter on finite bytes.Reader input. The model delegates raw byte decoding to rune events.",
+    "configurations": "darwin/arm64. 30 fixed and 60,000 randomized inputs per declaration from PCG seeds (17,0), (103,0), (2027,0), comparing return values, remaining runes and ordered callback diagnostics.",
+    "theorems": [
+      "GoLean.Text.Scanner.scanComment_emptyBlock"
+    ],
+    "check": "difftest/text/scanner/quoted-tokens/check.go",
+    "review_sources": [
+      "difftest/text/scanner/quoted-tokens/testdata/quoted_tokens_test.go"
+    ]
+  },
+  "Scanner.isIdentRune": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/Identifier.lean",
+    "model_symbol": "GoLean.Text.Scanner.isIdentRune",
+    "claim": "Uses Unicode letter and digit rules or a custom predicate, skipping the predicate at EOF.",
+    "limits": "Direct calls with the default rule and two custom predicates on finite bytes.Reader input. Predicate panics and raw byte decoding remain outside the model scope.",
+    "configurations": "darwin/arm64. 123 fixed and 60,000 randomized inputs per declaration from PCG seeds (17,0), (103,0), (2027,0), comparing accepted runes, predicate calls, remaining runes and diagnostics.",
+    "theorems": [
+      "GoLean.Text.Scanner.isIdentRune_eof"
+    ],
+    "check": "difftest/text/scanner/identifier/check.go",
+    "review_sources": [
+      "difftest/text/scanner/identifier/testdata/identifier_test.go"
+    ]
+  },
+  "Scanner.scanIdentifier": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/Identifier.lean",
+    "model_symbol": "GoLean.Text.Scanner.scanIdentifier",
+    "claim": "Consumes subsequent identifier runes starting at index one and returns the first rejected lookahead.",
+    "limits": "Direct calls with the default rule and two custom predicates on finite bytes.Reader input. Predicate panics and raw byte decoding remain outside the model scope.",
+    "configurations": "darwin/arm64. 123 fixed and 60,000 randomized inputs per declaration from PCG seeds (17,0), (103,0), (2027,0), comparing accepted runes, predicate calls, remaining runes and diagnostics.",
+    "theorems": [
+      "GoLean.Text.Scanner.scanIdentifier_empty"
+    ],
+    "check": "difftest/text/scanner/identifier/check.go",
+    "review_sources": [
+      "difftest/text/scanner/identifier/testdata/identifier_test.go"
+    ]
+  },
+  "Scanner.error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/Diagnostics.lean",
+    "model_symbol": "GoLean.Text.Scanner.scannerError",
+    "claim": "Sets the token end and increments the error count before invoking the callback or writing a positioned diagnostic to standard error.",
+    "limits": "Direct scanner state injection on a 64-bit Go int. The model projects callback entry and delegates formatting; the comparison exercises a signed decimal and raw string format.",
+    "configurations": "darwin/arm64. 24 fixed and 60,000 randomized inputs per declaration from PCG seeds (17,0), (103,0), (2027,0), comparing callback state and exact stderr bytes.",
+    "theorems": [
+      "GoLean.Text.Scanner.scannerError_callback"
+    ],
+    "check": "difftest/text/scanner/diagnostics/check.go",
+    "review_sources": [
+      "difftest/text/scanner/diagnostics/testdata/diagnostics_test.go"
+    ]
+  },
+  "Scanner.errorf": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/Diagnostics.lean",
+    "model_symbol": "GoLean.Text.Scanner.scannerErrorf",
+    "claim": "Formats the message and passes it through the same diagnostic state transition and output path.",
+    "limits": "Direct scanner state injection on a 64-bit Go int. The model projects callback entry and delegates formatting; the comparison exercises a signed decimal and raw string format.",
+    "configurations": "darwin/arm64. 24 fixed and 60,000 randomized inputs per declaration from PCG seeds (17,0), (103,0), (2027,0), comparing callback state and exact stderr bytes.",
+    "theorems": [
+      "GoLean.Text.Scanner.scannerErrorf_forward"
+    ],
+    "check": "difftest/text/scanner/diagnostics/check.go",
+    "review_sources": [
+      "difftest/text/scanner/diagnostics/testdata/diagnostics_test.go"
+    ]
+  },
+  "Scanner.next": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/ReadRune.lean",
+    "model_symbol": "GoLean.Text.Scanner.scannerNext",
+    "claim": "Reads runes with UTF-8 buffer refill, saves partial token bytes, tracks line and column, and reports NUL, malformed UTF-8 and source errors.",
+    "limits": "Finite scripted readers with positive chunks and an optional one-shot error at exhaustion. Tests fresh scanner input state and token retention. Reader returns combining data and error remain outside the test domain.",
+    "configurations": "darwin/arm64. 82 fixed and 60,000 randomized input traces from PCG seeds (17,0), (103,0), (2027,0), comparing cursor, rune width, positions, token state and diagnostics.",
+    "theorems": [
+      "GoLean.Text.Scanner.scannerNext_empty"
+    ],
+    "check": "difftest/text/scanner/read-rune/check.go",
+    "review_sources": [
+      "difftest/text/scanner/read-rune/testdata/read_rune_test.go"
+    ]
+  },
+  "TokenString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/TokenString.lean",
+    "model_symbol": "GoLean.Text.Scanner.tokenString",
+    "claim": "Returns the exact name for scanner tokens and otherwise quotes the rune as a Go string, replacing invalid scalar values with U+FFFD.",
+    "limits": "Direct TokenString calls on signed 32-bit Go runes. Reuses the UTF-8 conversion and Go quoted string models.",
+    "configurations": "darwin/arm64. 287 fixed and 60,000 randomized inputs from PCG seeds (17,0), (103,0), (2027,0), comparing exact output bytes and a token-name/strconv.Quote specification.",
+    "theorems": [
+      "GoLean.Text.Scanner.tokenString_eof",
+      "GoLean.Text.Scanner.tokenString_invalidNegative"
+    ],
+    "check": "difftest/text/scanner/token-string/check.go"
+  },
+  "Scanner.Scan": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Scanner/Scan.lean",
+    "model_symbol": "GoLean.Text.Scanner.scan",
+    "claim": "Scans tokens with configured token modes, whitespace and identifier predicate, preserving token spans, lookahead and ordered diagnostics.",
+    "limits": "Finite bytes.Reader input and nonmutating callbacks. The differential check compares token text and positions on short streams; buffer refill behavior is covered separately by Scanner.next.",
+    "configurations": "darwin/arm64. 130 fixed and 60,000 randomized streams from PCG seeds (17,0), (103,0), (2027,0), comparing complete token traces, offsets, line and column and error callbacks.",
+    "theorems": [
+      "GoLean.Text.Scanner.scan_eof"
+    ],
+    "check": "difftest/text/scanner/scan/check.go"
+  }
+}

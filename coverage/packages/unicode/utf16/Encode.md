@@ -2,7 +2,21 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `0bc9169e6135b8e0c273a2d59fe396bff29bdfa4ad3bbbfaea82fd2f89390e89`
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison passed 344 boundary cases and 60,000 samples using seeds 17, 2718, and 65537. The registered independent control passed and rejected the altered outcome described below. Checked the pinned branch behavior against the registered Lean theorem.
+
+[Model](../../../../lean/GoLean/Unicode/Utf16/Encode.lean) · [Comparison](../../../../difftest/unicode/utf16/encode/check.go)
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Evidence SHA-256: `1ea51a9fb050597b3d709ef67a9b3b27047cfb25800b0193c2eaf5982325f954`
+
+## Current revalidation
+
+The proof specifies the concatenated words and counts every rune at or above U+10000 toward capacity, including positive out-of-range values. Go 1.27.0 darwin/arm64 matched Lean and the oracle on 344 boundary cases and 60,000 scenarios using seeds 17, 2718, and 65537. The reviewer control passed.
+
+Previous fingerprint `8bfbcb6551944353c7b859503f8b1724cb02ebe3ea90d2ad7dde7436aedd1deb`.
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `1502f741a54c74ce423febef6c86d8f0364e48e947641699e88bda179474f00a`.
 
@@ -307,3 +321,14 @@ Reviewed the pinned Go source, Lean model and theorem, differential oracle, and 
 Previous evidence fingerprint `9c5e9cc37409eaeaa5c5158a2dde4f3ec43f4a29fa2764700f0c5836fde6b443`.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent review refresh
+
+I checked the current Go 1.27.0 source, Lean theorem, differential
+driver and existing control. The theorem gives both the concatenated sequence and the separate capacity count. The pinned control rejects clipping the one-word replacement for U+110000 to capacity one. Allocation failure, size overflow and unwritten storage remain outside scope.
+The shared reviewer control passed on Go 1.27.0 darwin/arm64. The
+integrated target verification passed before this review refresh.
+
+## Exact independent replay
+
+The pinned Go and compiled Lean comparison passed 344 boundary cases and 20,000 each from seeds 17, 2718 and 65537 on darwin/arm64. The registered reviewer control passed. A temporary Lean mutation that modeled omitting out-of-range positive runes from the capacity calculation failed the proof. [Comparison](../../../../difftest/unicode/utf16/encode/check.go) · [Reviewer control](../../../../coverage/packages/unicode/utf16/controls/main.go)

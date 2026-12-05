@@ -1,0 +1,57 @@
+package comment
+
+import (
+	"bytes"
+	"testing"
+)
+
+func TestGoLeanMDPrinterTextReview(t *testing.T) {
+	cases := []struct{ name, input, want string }{
+		{"ordered parenthesis", " 12) item ", "12\\) item"},
+		{"ordered period", "009. item", "009\\. item"},
+		{"trim before marker", "\u2003+ item\u00a0", "\\+ item"},
+		{"heading marker", "# title", "\\# title"},
+		{"ordinary digits", "123", "123"},
+		{"ordinary punctuation", "12: note", "12: note"},
+		{"non ASCII digits", "١٢) item", "١٢) item"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			p := &mdPrinter{Printer: &Printer{}}
+			out := bytes.NewBufferString("prefix:")
+			p.text(out, []Text{Plain(c.input)})
+			if got := out.String(); got != "prefix:"+c.want {
+				t.Fatalf("got %q, want %q", got, "prefix:"+c.want)
+			}
+		})
+	}
+	t.Run("scratch reset and alias", func(t *testing.T) {
+		p := &mdPrinter{Printer: &Printer{}}
+		p.raw.WriteString("discarded")
+		p.text(&p.raw, []Text{Plain(" 12) item ")})
+		if got := p.raw.String(); got != " 12) item 12\\) item" {
+			t.Fatalf("got %q, want reset scratch followed by the rendered line", got)
+		}
+	})
+	t.Run("callback failure keeps partial scratch", func(t *testing.T) {
+		p := &mdPrinter{Printer: &Printer{DocLinkURL: func(*DocLink) string { panic("render sentinel") }}}
+		out := bytes.NewBufferString("existing")
+		p.raw.WriteString("discarded")
+		defer func() {
+			if recover() == nil || p.raw.String() != "before " || out.String() != "existing" {
+				t.Fatalf("expected panic with partial scratch, got scratch=%q out=%q", p.raw.String(), out.String())
+			}
+		}()
+		p.text(out, []Text{Plain("before "), &DocLink{Name: "Guide"}, Plain("unreached")})
+	})
+	t.Run("empty line preserves output state", func(t *testing.T) {
+		p := &mdPrinter{Printer: &Printer{}}
+		out := bytes.NewBufferString("x")
+		out.ReadByte()
+		p.text(out, []Text{Plain("\u2003\t")})
+		if err := out.UnreadByte(); err != nil || out.String() != "x" {
+			t.Fatalf("UnreadByte=%v, got %q", err, out.String())
+		}
+		p.text(nil, []Text{Plain("  ")})
+	})
+}

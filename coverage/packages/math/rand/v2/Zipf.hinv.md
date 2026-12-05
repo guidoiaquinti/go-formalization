@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `81aeff37248300f2193d71266c5c9db93df39e67f31e2b1f7db939080fbd0a1e`
+## Pinned replay
+
+The full `math/rand/v2` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../../lean/GoLean/Math/RandV2/Zipf.lean) · [Comparison](../../../../../difftest/math/rand/v2/zipf/check.go)
+
+Evidence SHA-256: `8997e5016b33d6f41cf7fb14cae2ce1969d3597393de3465db788e72565f971b`
 
 Go multiplies the argument by the stored exponent difference before log and uses the reciprocal in the exponent. It then subtracts the stored offset. The control uses v=1, q=2 and argument -1, where the result is zero. Omitting the offset gives +1.
 

@@ -1,8 +1,24 @@
 # Independent review of `internal/bytealg.hashStr`
 
-**Verdict: FAITHFUL**
+**Verdict: HOLLOW**
 
-Evidence SHA-256: `2f9d870376a82a4e5e7172c7309a153bd88ab6c48ea7820cf4f7332d2dce2e88`
+The registered theorems establish the empty input pair and one collision. A general theorem must establish both the polynomial coefficient sum modulo 2^32 and the wrapped prime-to-length power for every input. An implementation that changes the exponent calculation away from the empty input and the collision pair can leave both registered statements intact.
+
+The registered comparison and reviewer control passed on Go 1.27.0 and Lean 4.35.0 on darwin/arm64. The verdict records a theorem-coverage gap in the current evidence.
+
+Evidence SHA-256: `976b1b19798547c203c10252dba790b3358a4f755bcd2416f3421e63f00132f9`
+
+## Previous review history
+
+Previous verdict was FAITHFUL.
+
+## Pinned replay
+
+The full `internal/bytealg` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Internal/Bytealg/RabinKarp.lean) · [Comparison](../../../../difftest/internal/bytealg/rabin-karp/check.go)
+
+Previous evidence digest `a4edcd8ef729c94018686026d5ede7a4fc109a1909add9b882d0602507bc3d74`.
 
 ## Independent review, 2026-11-28
 

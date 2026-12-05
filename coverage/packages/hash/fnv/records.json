@@ -1,0 +1,1068 @@
+{
+  "New32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/State32.lean",
+    "check": "difftest/hash/fnv/state32/check.go",
+    "configurations": "Native direct Go 1.27.0 on Darwin/arm64 through hash.Hash32. 61,052 profiles including nil and empty inputs, every possible single byte at four fixed 32-bit states, a 256-byte ramp with five split positions, and arbitrary states and chunk boundaries across PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Hash.Fnv.new32",
+    "claim": "Constructs a fresh FNV-1 accumulator at the 32-bit offset basis, 2166136261.",
+    "limits": "Lean models the accumulator value. Go additionally checks distinct instances and that changing one leaves the other at the offset basis. The concrete pointer and method set are outside the model.",
+    "theorems": [
+      "GoLean.Hash.Fnv.new32_offset"
+    ],
+    "control": "difftest/hash/fnv/wide-constructors/review/main.go",
+    "review": "coverage/packages/hash/fnv/New32.md"
+  },
+  "sum32.Sum32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/State32.lean",
+    "check": "difftest/hash/fnv/state32/check.go",
+    "configurations": "Native direct Go 1.27.0 on Darwin/arm64 through hash.Hash32. 61,052 profiles including nil and empty inputs, every possible single byte at four fixed 32-bit states, a 256-byte ramp with five split positions, and arbitrary states and chunk boundaries across PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Hash.Fnv.sum32",
+    "claim": "Returns the current FNV-1 accumulator as an unsigned 32-bit word without changing it.",
+    "limits": "Lean models a nonnil receiver by value. Go reads the hash twice before and after each write. Binary unmarshalling sets the initial states for these calls. Nil receivers and concurrent operations are outside the claim.",
+    "theorems": [
+      "GoLean.Hash.Fnv.sum32_state"
+    ],
+    "control": "difftest/hash/fnv/state-review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/state-review/testdata/state_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum32.Sum32.md"
+  },
+  "sum32.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/State32.lean",
+    "check": "difftest/hash/fnv/state32/check.go",
+    "configurations": "Native direct Go 1.27.0 on Darwin/arm64 through hash.Hash32. 61,052 profiles including nil and empty inputs, every possible single byte at four fixed 32-bit states, a 256-byte ramp with five split positions, and arbitrary states and chunk boundaries across PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Hash.Fnv.write32",
+    "claim": "Updates the FNV-1 accumulator by multiplication then XOR on each byte, returns the full byte count and nil, and preserves the result when a write is split.",
+    "limits": "Lean models a nonnil receiver and byte slice by value with multiplication modulo 2³². Go installs arbitrary starting states by binary unmarshalling, compares split and single writes, and checks that input is unmodified. Nil receivers and concurrent operations are outside the claim.",
+    "theorems": [
+      "GoLean.Hash.Fnv.write32_empty",
+      "GoLean.Hash.Fnv.write32_step",
+      "GoLean.Hash.Fnv.write32_append"
+    ],
+    "control": "difftest/hash/fnv/state-review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/state-review/testdata/state_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum32.Write.md"
+  },
+  "New32a": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/State32.lean",
+    "check": "difftest/hash/fnv/state32/check.go",
+    "configurations": "Native direct Go 1.27.0 on Darwin/arm64 through hash.Hash32. 61,052 profiles including nil and empty inputs, every possible single byte at four fixed 32-bit states, a 256-byte ramp with five split positions, and arbitrary states and chunk boundaries across PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Hash.Fnv.new32a",
+    "claim": "Constructs a fresh FNV-1a accumulator at the 32-bit offset basis, 2166136261.",
+    "limits": "Lean models the accumulator value. Go additionally checks distinct instances and that changing one leaves the other at the offset basis. The concrete pointer and method set are outside the model.",
+    "theorems": [
+      "GoLean.Hash.Fnv.new32a_offset"
+    ],
+    "control": "difftest/hash/fnv/wide-constructors/review/main.go",
+    "review": "coverage/packages/hash/fnv/New32a.md"
+  },
+  "sum32a.Sum32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/State32.lean",
+    "check": "difftest/hash/fnv/state32/check.go",
+    "configurations": "Native direct Go 1.27.0 on Darwin/arm64 through hash.Hash32. 61,052 profiles including nil and empty inputs, every possible single byte at four fixed 32-bit states, a 256-byte ramp with five split positions, and arbitrary states and chunk boundaries across PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Hash.Fnv.sum32a",
+    "claim": "Returns the current FNV-1a accumulator as an unsigned 32-bit word without changing it.",
+    "limits": "Lean models a nonnil receiver by value. Go reads the hash twice before and after each write. Binary unmarshalling sets the initial states for these calls. Nil receivers and concurrent operations are outside the claim.",
+    "theorems": [
+      "GoLean.Hash.Fnv.sum32a_state"
+    ],
+    "control": "difftest/hash/fnv/state-review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/state-review/testdata/state_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum32a.Sum32.md"
+  },
+  "sum32a.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/State32.lean",
+    "check": "difftest/hash/fnv/state32/check.go",
+    "configurations": "Native direct Go 1.27.0 on Darwin/arm64 through hash.Hash32. 61,052 profiles including nil and empty inputs, every possible single byte at four fixed 32-bit states, a 256-byte ramp with five split positions, and arbitrary states and chunk boundaries across PCG seeds (17,0), (103,0), (2027,0).",
+    "model_symbol": "GoLean.Hash.Fnv.write32a",
+    "claim": "Updates the FNV-1a accumulator by XOR then multiplication on each byte, returns the full byte count and nil, and preserves the result when a write is split.",
+    "limits": "Lean models a nonnil receiver and byte slice by value with multiplication modulo 2³². Go installs arbitrary starting states by binary unmarshalling, compares split and single writes, and checks that input is unmodified. Nil receivers and concurrent operations are outside the claim.",
+    "theorems": [
+      "GoLean.Hash.Fnv.write32a_empty",
+      "GoLean.Hash.Fnv.write32a_step",
+      "GoLean.Hash.Fnv.write32a_append"
+    ],
+    "control": "difftest/hash/fnv/state-review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/state-review/testdata/state_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum32a.Write.md"
+  },
+  "sum32.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Sizes.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Sizes.size32",
+    "claim": "Returns 4 for every receiver state, including a typed nil receiver.",
+    "limits": "Return value only. The proof covers all modeled states. Native checks distinguish nil, newly allocated, and written receivers.",
+    "configurations": "Direct pinned Go through hash.Hash and compiled Lean. Deterministic nil, initial, and written receiver profiles per variant.",
+    "theorems": [
+      "GoLean.Hash.Fnv.Sizes.size32_spec"
+    ],
+    "check": "difftest/hash/fnv/sizes/check.go",
+    "control": "difftest/hash/fnv/sizes/review/main.go",
+    "review": "coverage/packages/hash/fnv/sum32.Size.md",
+    "review_sources": [
+      "difftest/hash/fnv/sizes/review/testdata/sizes_test.go"
+    ]
+  },
+  "sum32.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Sizes.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Sizes.blockSize32",
+    "claim": "Returns 1 for every receiver state, including a typed nil receiver.",
+    "limits": "Return value only. The proof covers all modeled states. Native checks distinguish nil, newly allocated, and written receivers.",
+    "configurations": "Direct pinned Go through hash.Hash and compiled Lean. Deterministic nil, initial, and written receiver profiles per variant.",
+    "theorems": [
+      "GoLean.Hash.Fnv.Sizes.blockSize32_spec"
+    ],
+    "check": "difftest/hash/fnv/sizes/check.go",
+    "control": "difftest/hash/fnv/sizes/review/main.go",
+    "review": "coverage/packages/hash/fnv/sum32.BlockSize.md",
+    "review_sources": [
+      "difftest/hash/fnv/sizes/review/testdata/sizes_test.go"
+    ]
+  },
+  "sum32a.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Sizes.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Sizes.size32a",
+    "claim": "Returns 4 for every receiver state, including a typed nil receiver.",
+    "limits": "Return value only. The proof covers all modeled states. Native checks distinguish nil, newly allocated, and written receivers.",
+    "configurations": "Direct pinned Go through hash.Hash and compiled Lean. Deterministic nil, initial, and written receiver profiles per variant.",
+    "theorems": [
+      "GoLean.Hash.Fnv.Sizes.size32a_spec"
+    ],
+    "check": "difftest/hash/fnv/sizes/check.go",
+    "control": "difftest/hash/fnv/sizes/review/main.go",
+    "review": "coverage/packages/hash/fnv/sum32a.Size.md",
+    "review_sources": [
+      "difftest/hash/fnv/sizes/review/testdata/sizes_test.go"
+    ]
+  },
+  "sum32a.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Sizes.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Sizes.blockSize32a",
+    "claim": "Returns 1 for every receiver state, including a typed nil receiver.",
+    "limits": "Return value only. The proof covers all modeled states. Native checks distinguish nil, newly allocated, and written receivers.",
+    "configurations": "Direct pinned Go through hash.Hash and compiled Lean. Deterministic nil, initial, and written receiver profiles per variant.",
+    "theorems": [
+      "GoLean.Hash.Fnv.Sizes.blockSize32a_spec"
+    ],
+    "check": "difftest/hash/fnv/sizes/check.go",
+    "control": "difftest/hash/fnv/sizes/review/main.go",
+    "review": "coverage/packages/hash/fnv/sum32a.BlockSize.md",
+    "review_sources": [
+      "difftest/hash/fnv/sizes/review/testdata/sizes_test.go"
+    ]
+  },
+  "sum64.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Sizes.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Sizes.size64",
+    "claim": "Returns 8 for every receiver state, including a typed nil receiver.",
+    "limits": "Return value only. The proof covers all modeled states. Native checks distinguish nil, newly allocated, and written receivers.",
+    "configurations": "Direct pinned Go through hash.Hash and compiled Lean. Deterministic nil, initial, and written receiver profiles per variant.",
+    "theorems": [
+      "GoLean.Hash.Fnv.Sizes.size64_spec"
+    ],
+    "check": "difftest/hash/fnv/sizes/check.go",
+    "control": "difftest/hash/fnv/sizes/review/main.go",
+    "review": "coverage/packages/hash/fnv/sum64.Size.md",
+    "review_sources": [
+      "difftest/hash/fnv/sizes/review/testdata/sizes_test.go"
+    ]
+  },
+  "sum64.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Sizes.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Sizes.blockSize64",
+    "claim": "Returns 1 for every receiver state, including a typed nil receiver.",
+    "limits": "Return value only. The proof covers all modeled states. Native checks distinguish nil, newly allocated, and written receivers.",
+    "configurations": "Direct pinned Go through hash.Hash and compiled Lean. Deterministic nil, initial, and written receiver profiles per variant.",
+    "theorems": [
+      "GoLean.Hash.Fnv.Sizes.blockSize64_spec"
+    ],
+    "check": "difftest/hash/fnv/sizes/check.go",
+    "control": "difftest/hash/fnv/sizes/review/main.go",
+    "review": "coverage/packages/hash/fnv/sum64.BlockSize.md",
+    "review_sources": [
+      "difftest/hash/fnv/sizes/review/testdata/sizes_test.go"
+    ]
+  },
+  "sum64a.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Sizes.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Sizes.size64a",
+    "claim": "Returns 8 for every receiver state, including a typed nil receiver.",
+    "limits": "Return value only. The proof covers all modeled states. Native checks distinguish nil, newly allocated, and written receivers.",
+    "configurations": "Direct pinned Go through hash.Hash and compiled Lean. Deterministic nil, initial, and written receiver profiles per variant.",
+    "theorems": [
+      "GoLean.Hash.Fnv.Sizes.size64a_spec"
+    ],
+    "check": "difftest/hash/fnv/sizes/check.go",
+    "control": "difftest/hash/fnv/sizes/review/main.go",
+    "review": "coverage/packages/hash/fnv/sum64a.Size.md",
+    "review_sources": [
+      "difftest/hash/fnv/sizes/review/testdata/sizes_test.go"
+    ]
+  },
+  "sum64a.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Sizes.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Sizes.blockSize64a",
+    "claim": "Returns 1 for every receiver state, including a typed nil receiver.",
+    "limits": "Return value only. The proof covers all modeled states. Native checks distinguish nil, newly allocated, and written receivers.",
+    "configurations": "Direct pinned Go through hash.Hash and compiled Lean. Deterministic nil, initial, and written receiver profiles per variant.",
+    "theorems": [
+      "GoLean.Hash.Fnv.Sizes.blockSize64a_spec"
+    ],
+    "check": "difftest/hash/fnv/sizes/check.go",
+    "control": "difftest/hash/fnv/sizes/review/main.go",
+    "review": "coverage/packages/hash/fnv/sum64a.BlockSize.md",
+    "review_sources": [
+      "difftest/hash/fnv/sizes/review/testdata/sizes_test.go"
+    ]
+  },
+  "sum128.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Sizes.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Sizes.size128",
+    "claim": "Returns 16 for every receiver state, including a typed nil receiver.",
+    "limits": "Return value only. The proof covers all modeled states. Native checks distinguish nil, newly allocated, and written receivers.",
+    "configurations": "Direct pinned Go through hash.Hash and compiled Lean. Deterministic nil, initial, and written receiver profiles per variant.",
+    "theorems": [
+      "GoLean.Hash.Fnv.Sizes.size128_spec"
+    ],
+    "check": "difftest/hash/fnv/sizes/check.go",
+    "control": "difftest/hash/fnv/sizes/review/main.go",
+    "review": "coverage/packages/hash/fnv/sum128.Size.md",
+    "review_sources": [
+      "difftest/hash/fnv/sizes/review/testdata/sizes_test.go"
+    ]
+  },
+  "sum128.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Sizes.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Sizes.blockSize128",
+    "claim": "Returns 1 for every receiver state, including a typed nil receiver.",
+    "limits": "Return value only. The proof covers all modeled states. Native checks distinguish nil, newly allocated, and written receivers.",
+    "configurations": "Direct pinned Go through hash.Hash and compiled Lean. Deterministic nil, initial, and written receiver profiles per variant.",
+    "theorems": [
+      "GoLean.Hash.Fnv.Sizes.blockSize128_spec"
+    ],
+    "check": "difftest/hash/fnv/sizes/check.go",
+    "control": "difftest/hash/fnv/sizes/review/main.go",
+    "review": "coverage/packages/hash/fnv/sum128.BlockSize.md",
+    "review_sources": [
+      "difftest/hash/fnv/sizes/review/testdata/sizes_test.go"
+    ]
+  },
+  "sum128a.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Sizes.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Sizes.size128a",
+    "claim": "Returns 16 for every receiver state, including a typed nil receiver.",
+    "limits": "Return value only. The proof covers all modeled states. Native checks distinguish nil, newly allocated, and written receivers.",
+    "configurations": "Direct pinned Go through hash.Hash and compiled Lean. Deterministic nil, initial, and written receiver profiles per variant.",
+    "theorems": [
+      "GoLean.Hash.Fnv.Sizes.size128a_spec"
+    ],
+    "check": "difftest/hash/fnv/sizes/check.go",
+    "control": "difftest/hash/fnv/sizes/review/main.go",
+    "review": "coverage/packages/hash/fnv/sum128a.Size.md",
+    "review_sources": [
+      "difftest/hash/fnv/sizes/review/testdata/sizes_test.go"
+    ]
+  },
+  "sum128a.BlockSize": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Sizes.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Sizes.blockSize128a",
+    "claim": "Returns 1 for every receiver state, including a typed nil receiver.",
+    "limits": "Return value only. The proof covers all modeled states. Native checks distinguish nil, newly allocated, and written receivers.",
+    "configurations": "Direct pinned Go through hash.Hash and compiled Lean. Deterministic nil, initial, and written receiver profiles per variant.",
+    "theorems": [
+      "GoLean.Hash.Fnv.Sizes.blockSize128a_spec"
+    ],
+    "check": "difftest/hash/fnv/sizes/check.go",
+    "control": "difftest/hash/fnv/sizes/review/main.go",
+    "review": "coverage/packages/hash/fnv/sum128a.BlockSize.md",
+    "review_sources": [
+      "difftest/hash/fnv/sizes/review/testdata/sizes_test.go"
+    ]
+  },
+  "New64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/WideConstructors.lean",
+    "model_symbol": "GoLean.Hash.Fnv.WideConstructors.new64",
+    "claim": "Initializes the accumulator to the FNV offset basis for the selected width.",
+    "limits": "Models the initial accumulator only. Allocation and subsequent hash operations are outside the claim.",
+    "configurations": "Pinned Go constructor followed by Sum(nil) decoded as unsigned big-endian, compared with Lean and the decimal offset. One deterministic case per constructor.",
+    "theorems": [
+      "GoLean.Hash.Fnv.WideConstructors.new64_offset"
+    ],
+    "check": "difftest/hash/fnv/wide-constructors/check.go",
+    "control": "difftest/hash/fnv/wide-constructors/review/main.go",
+    "review": "coverage/packages/hash/fnv/New64.md"
+  },
+  "New64a": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/WideConstructors.lean",
+    "model_symbol": "GoLean.Hash.Fnv.WideConstructors.new64a",
+    "claim": "Initializes the accumulator to the FNV offset basis for the selected width.",
+    "limits": "Models the initial accumulator only. Allocation and subsequent hash operations are outside the claim.",
+    "configurations": "Pinned Go constructor followed by Sum(nil) decoded as unsigned big-endian, compared with Lean and the decimal offset. One deterministic case per constructor.",
+    "theorems": [
+      "GoLean.Hash.Fnv.WideConstructors.new64a_offset"
+    ],
+    "check": "difftest/hash/fnv/wide-constructors/check.go",
+    "control": "difftest/hash/fnv/wide-constructors/review/main.go",
+    "review": "coverage/packages/hash/fnv/New64a.md"
+  },
+  "New128": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/WideConstructors.lean",
+    "model_symbol": "GoLean.Hash.Fnv.WideConstructors.new128",
+    "claim": "Initializes the accumulator to the FNV offset basis for the selected width.",
+    "limits": "Models the initial accumulator only. Allocation and subsequent hash operations are outside the claim.",
+    "configurations": "Pinned Go constructor followed by Sum(nil) decoded as unsigned big-endian, compared with Lean and the decimal offset. One deterministic case per constructor.",
+    "theorems": [
+      "GoLean.Hash.Fnv.WideConstructors.new128_offset"
+    ],
+    "check": "difftest/hash/fnv/wide-constructors/check.go",
+    "control": "difftest/hash/fnv/wide-constructors/review/main.go",
+    "review": "coverage/packages/hash/fnv/New128.md"
+  },
+  "New128a": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/WideConstructors.lean",
+    "model_symbol": "GoLean.Hash.Fnv.WideConstructors.new128a",
+    "claim": "Initializes the accumulator to the FNV offset basis for the selected width.",
+    "limits": "Models the initial accumulator only. Allocation and subsequent hash operations are outside the claim.",
+    "configurations": "Pinned Go constructor followed by Sum(nil) decoded as unsigned big-endian, compared with Lean and the decimal offset. One deterministic case per constructor.",
+    "theorems": [
+      "GoLean.Hash.Fnv.WideConstructors.new128a_offset"
+    ],
+    "check": "difftest/hash/fnv/wide-constructors/check.go",
+    "control": "difftest/hash/fnv/wide-constructors/review/main.go",
+    "review": "coverage/packages/hash/fnv/New128a.md"
+  },
+  "sum32.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Reset.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Reset.reset32",
+    "claim": "Reset on a non-nil receiver overwrites the accumulator with the offset basis regardless of its previous value.",
+    "limits": "Models accumulator contents. Nil receiver panics and aliasing are outside the claim. The proof covers all modeled words and the differential check samples previous states.",
+    "configurations": "Pinned Go via hash.Hash.Reset after binary state initialization. Six boundary words and 50,001 seeded words per variant. PCG seeds (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Reset.reset32_offset"
+    ],
+    "check": "difftest/hash/fnv/reset/check.go",
+    "control": "difftest/hash/fnv/reset/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/reset/review/testdata/reset_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum32.Reset.md"
+  },
+  "sum32a.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Reset.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Reset.reset32a",
+    "claim": "Reset on a non-nil receiver overwrites the accumulator with the offset basis regardless of its previous value.",
+    "limits": "Models accumulator contents. Nil receiver panics and aliasing are outside the claim. The proof covers all modeled words and the differential check samples previous states.",
+    "configurations": "Pinned Go via hash.Hash.Reset after binary state initialization. Six boundary words and 50,001 seeded words per variant. PCG seeds (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Reset.reset32a_offset"
+    ],
+    "check": "difftest/hash/fnv/reset/check.go",
+    "control": "difftest/hash/fnv/reset/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/reset/review/testdata/reset_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum32a.Reset.md"
+  },
+  "sum64.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Reset.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Reset.reset64",
+    "claim": "Reset on a non-nil receiver overwrites the accumulator with the offset basis regardless of its previous value.",
+    "limits": "Models accumulator contents. Nil receiver panics and aliasing are outside the claim. The proof covers all modeled words and the differential check samples previous states.",
+    "configurations": "Pinned Go via hash.Hash.Reset after binary state initialization. Six boundary words and 50,001 seeded words per variant. PCG seeds (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Reset.reset64_offset"
+    ],
+    "check": "difftest/hash/fnv/reset/check.go",
+    "control": "difftest/hash/fnv/reset/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/reset/review/testdata/reset_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum64.Reset.md"
+  },
+  "sum64a.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Reset.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Reset.reset64a",
+    "claim": "Reset on a non-nil receiver overwrites the accumulator with the offset basis regardless of its previous value.",
+    "limits": "Models accumulator contents. Nil receiver panics and aliasing are outside the claim. The proof covers all modeled words and the differential check samples previous states.",
+    "configurations": "Pinned Go via hash.Hash.Reset after binary state initialization. Six boundary words and 50,001 seeded words per variant. PCG seeds (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Reset.reset64a_offset"
+    ],
+    "check": "difftest/hash/fnv/reset/check.go",
+    "control": "difftest/hash/fnv/reset/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/reset/review/testdata/reset_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum64a.Reset.md"
+  },
+  "sum128.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Reset.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Reset.reset128",
+    "claim": "Reset on a non-nil receiver overwrites the accumulator with the offset basis regardless of its previous value.",
+    "limits": "Models accumulator contents. Nil receiver panics and aliasing are outside the claim. The proof covers all modeled words and the differential check samples previous states.",
+    "configurations": "Pinned Go via hash.Hash.Reset after binary state initialization. Six boundary words and 50,001 seeded words per variant. PCG seeds (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Reset.reset128_offset"
+    ],
+    "check": "difftest/hash/fnv/reset/check.go",
+    "control": "difftest/hash/fnv/reset/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/reset/review/testdata/reset_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum128.Reset.md"
+  },
+  "sum128a.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Reset.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Reset.reset128a",
+    "claim": "Reset on a non-nil receiver overwrites the accumulator with the offset basis regardless of its previous value.",
+    "limits": "Models accumulator contents. Nil receiver panics and aliasing are outside the claim. The proof covers all modeled words and the differential check samples previous states.",
+    "configurations": "Pinned Go via hash.Hash.Reset after binary state initialization. Six boundary words and 50,001 seeded words per variant. PCG seeds (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Reset.reset128a_offset"
+    ],
+    "check": "difftest/hash/fnv/reset/check.go",
+    "control": "difftest/hash/fnv/reset/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/reset/review/testdata/reset_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum128a.Reset.md"
+  },
+  "sum64.Sum64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Sum64.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Sum64.sum64",
+    "claim": "Returns the accumulator unchanged for each non-nil receiver.",
+    "limits": "Models the return value for a non-nil receiver. The Go comparison also checks state preservation. Nil receiver panics are outside the claim.",
+    "configurations": "Pinned Go Hash64.Sum64 twice following binary state initialization, with a final digest check. Eight boundary states and 50,001 seeded states per variant. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Sum64.sum64_state"
+    ],
+    "check": "difftest/hash/fnv/sum64/check.go",
+    "control": "difftest/hash/fnv/state-review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/state-review/testdata/state_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum64.Sum64.md"
+  },
+  "sum64a.Sum64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Sum64.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Sum64.sum64a",
+    "claim": "Returns the accumulator unchanged for each non-nil receiver.",
+    "limits": "Models the return value for a non-nil receiver. The Go comparison also checks state preservation. Nil receiver panics are outside the claim.",
+    "configurations": "Pinned Go Hash64.Sum64 twice following binary state initialization, with a final digest check. Eight boundary states and 50,001 seeded states per variant. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Sum64.sum64a_state"
+    ],
+    "check": "difftest/hash/fnv/sum64/check.go",
+    "control": "difftest/hash/fnv/state-review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/state-review/testdata/state_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum64a.Sum64.md"
+  },
+  "sum32.Sum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Sum.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Sum.sum32",
+    "claim": "Preserves the prefix and appends the fixed-width accumulator bytes in big-endian order to the result.",
+    "limits": "Lean proves prefix preservation, length and the exact big-endian suffix for non-nil receivers, with the high 64-bit limb first for the 128-bit variants. The Go comparison checks the same byte sequence. Capacity, aliasing and nil-receiver panics are outside the claim.",
+    "configurations": "Pinned Go Hash.Sum after binary accumulator initialization. Five boundary states and 50,001 seeded cases per variant with variable prefixes. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Sum.sum32_shape",
+      "GoLean.Hash.Fnv.Sum.sum32_payload"
+    ],
+    "check": "difftest/hash/fnv/sum/check.go",
+    "control": "difftest/hash/fnv/sum/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/sum/review/testdata/sum_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum32.Sum.md"
+  },
+  "sum32a.Sum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Sum.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Sum.sum32a",
+    "claim": "Preserves the prefix and appends the fixed-width accumulator bytes in big-endian order to the result.",
+    "limits": "Lean proves prefix preservation, length and the exact big-endian suffix for non-nil receivers, with the high 64-bit limb first for the 128-bit variants. The Go comparison checks the same byte sequence. Capacity, aliasing and nil-receiver panics are outside the claim.",
+    "configurations": "Pinned Go Hash.Sum after binary accumulator initialization. Five boundary states and 50,001 seeded cases per variant with variable prefixes. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Sum.sum32a_shape",
+      "GoLean.Hash.Fnv.Sum.sum32a_payload"
+    ],
+    "check": "difftest/hash/fnv/sum/check.go",
+    "control": "difftest/hash/fnv/sum/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/sum/review/testdata/sum_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum32a.Sum.md"
+  },
+  "sum64.Sum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Sum.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Sum.sum64",
+    "claim": "Preserves the prefix and appends the fixed-width accumulator bytes in big-endian order to the result.",
+    "limits": "Lean proves prefix preservation, length and the exact big-endian suffix for non-nil receivers, with the high 64-bit limb first for the 128-bit variants. The Go comparison checks the same byte sequence. Capacity, aliasing and nil-receiver panics are outside the claim.",
+    "configurations": "Pinned Go Hash.Sum after binary accumulator initialization. Five boundary states and 50,001 seeded cases per variant with variable prefixes. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Sum.sum64_shape",
+      "GoLean.Hash.Fnv.Sum.sum64_payload"
+    ],
+    "check": "difftest/hash/fnv/sum/check.go",
+    "control": "difftest/hash/fnv/sum/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/sum/review/testdata/sum_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum64.Sum.md"
+  },
+  "sum64a.Sum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Sum.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Sum.sum64a",
+    "claim": "Preserves the prefix and appends the fixed-width accumulator bytes in big-endian order to the result.",
+    "limits": "Lean proves prefix preservation, length and the exact big-endian suffix for non-nil receivers, with the high 64-bit limb first for the 128-bit variants. The Go comparison checks the same byte sequence. Capacity, aliasing and nil-receiver panics are outside the claim.",
+    "configurations": "Pinned Go Hash.Sum after binary accumulator initialization. Five boundary states and 50,001 seeded cases per variant with variable prefixes. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Sum.sum64a_shape",
+      "GoLean.Hash.Fnv.Sum.sum64a_payload"
+    ],
+    "check": "difftest/hash/fnv/sum/check.go",
+    "control": "difftest/hash/fnv/sum/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/sum/review/testdata/sum_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum64a.Sum.md"
+  },
+  "sum128.Sum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Sum.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Sum.sum128",
+    "claim": "Preserves the prefix and appends the fixed-width accumulator bytes in big-endian order to the result.",
+    "limits": "Lean proves prefix preservation, length and the exact big-endian suffix for non-nil receivers, with the high 64-bit limb first for the 128-bit variants. The Go comparison checks the same byte sequence. Capacity, aliasing and nil-receiver panics are outside the claim.",
+    "configurations": "Pinned Go Hash.Sum after binary accumulator initialization. Five boundary states and 50,001 seeded cases per variant with variable prefixes. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Sum.sum128_shape",
+      "GoLean.Hash.Fnv.Sum.sum128_payload"
+    ],
+    "check": "difftest/hash/fnv/sum/check.go",
+    "control": "difftest/hash/fnv/sum/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/sum/review/testdata/sum_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum128.Sum.md"
+  },
+  "sum128a.Sum": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Sum.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Sum.sum128a",
+    "claim": "Preserves the prefix and appends the fixed-width accumulator bytes in big-endian order to the result.",
+    "limits": "Lean proves prefix preservation, length and the exact big-endian suffix for non-nil receivers, with the high 64-bit limb first for the 128-bit variants. The Go comparison checks the same byte sequence. Capacity, aliasing and nil-receiver panics are outside the claim.",
+    "configurations": "Pinned Go Hash.Sum after binary accumulator initialization. Five boundary states and 50,001 seeded cases per variant with variable prefixes. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Sum.sum128a_shape",
+      "GoLean.Hash.Fnv.Sum.sum128a_payload"
+    ],
+    "check": "difftest/hash/fnv/sum/check.go",
+    "control": "difftest/hash/fnv/sum/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/sum/review/testdata/sum_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum128a.Sum.md"
+  },
+  "sum32.Clone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Clone.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Clone.clone32",
+    "claim": "Copies the non-nil receiver accumulator and returns no error while preserving the original state.",
+    "limits": "The model projects the two accumulator values and error flag. The Go comparison tests copy independence by mutating both objects. Nil receiver panics are outside the claim.",
+    "configurations": "Pinned Go via hash.Cloner.Clone. Six fixed states and 50,001 seeded states per variant. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Clone.clone32_state"
+    ],
+    "check": "difftest/hash/fnv/clone/check.go",
+    "control": "coverage/packages/hash/fnv/controls/Clone/main.go",
+    "review": "coverage/packages/hash/fnv/sum32.Clone.md"
+  },
+  "sum32a.Clone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Clone.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Clone.clone32a",
+    "claim": "Copies the non-nil receiver accumulator and returns no error while preserving the original state.",
+    "limits": "The model projects the two accumulator values and error flag. The Go comparison tests copy independence by mutating both objects. Nil receiver panics are outside the claim.",
+    "configurations": "Pinned Go via hash.Cloner.Clone. Six fixed states and 50,001 seeded states per variant. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Clone.clone32a_state"
+    ],
+    "check": "difftest/hash/fnv/clone/check.go",
+    "control": "coverage/packages/hash/fnv/controls/Clone/main.go",
+    "review": "coverage/packages/hash/fnv/sum32a.Clone.md"
+  },
+  "sum64.Clone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Clone.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Clone.clone64",
+    "claim": "Copies the non-nil receiver accumulator and returns no error while preserving the original state.",
+    "limits": "The model projects the two accumulator values and error flag. The Go comparison tests copy independence by mutating both objects. Nil receiver panics are outside the claim.",
+    "configurations": "Pinned Go via hash.Cloner.Clone. Six fixed states and 50,001 seeded states per variant. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Clone.clone64_state"
+    ],
+    "check": "difftest/hash/fnv/clone/check.go",
+    "control": "coverage/packages/hash/fnv/controls/Clone/main.go",
+    "review": "coverage/packages/hash/fnv/sum64.Clone.md"
+  },
+  "sum64a.Clone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Clone.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Clone.clone64a",
+    "claim": "Copies the non-nil receiver accumulator and returns no error while preserving the original state.",
+    "limits": "The model projects the two accumulator values and error flag. The Go comparison tests copy independence by mutating both objects. Nil receiver panics are outside the claim.",
+    "configurations": "Pinned Go via hash.Cloner.Clone. Six fixed states and 50,001 seeded states per variant. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Clone.clone64a_state"
+    ],
+    "check": "difftest/hash/fnv/clone/check.go",
+    "control": "coverage/packages/hash/fnv/controls/Clone/main.go",
+    "review": "coverage/packages/hash/fnv/sum64a.Clone.md"
+  },
+  "sum128.Clone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Clone.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Clone.clone128",
+    "claim": "Copies the non-nil receiver accumulator and returns no error while preserving the original state.",
+    "limits": "The model projects the two accumulator values and error flag. The Go comparison tests copy independence by mutating both objects. Nil receiver panics are outside the claim.",
+    "configurations": "Pinned Go via hash.Cloner.Clone. Six fixed states and 50,001 seeded states per variant. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Clone.clone128_state"
+    ],
+    "check": "difftest/hash/fnv/clone/check.go",
+    "control": "coverage/packages/hash/fnv/controls/Clone/main.go",
+    "review": "coverage/packages/hash/fnv/sum128.Clone.md"
+  },
+  "sum128a.Clone": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Clone.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Clone.clone128a",
+    "claim": "Copies the non-nil receiver accumulator and returns no error while preserving the original state.",
+    "limits": "The model projects the two accumulator values and error flag. The Go comparison tests copy independence by mutating both objects. Nil receiver panics are outside the claim.",
+    "configurations": "Pinned Go via hash.Cloner.Clone. Six fixed states and 50,001 seeded states per variant. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Clone.clone128a_state"
+    ],
+    "check": "difftest/hash/fnv/clone/check.go",
+    "control": "coverage/packages/hash/fnv/controls/Clone/main.go",
+    "review": "coverage/packages/hash/fnv/sum128a.Clone.md"
+  },
+  "sum32.AppendBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Marshal.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Marshal.append32",
+    "claim": "Preserves the input prefix and appends the variant marker and big-endian accumulator without error.",
+    "limits": "Models the byte sequence and error flag on non-nil receivers. Lean proves the frame, length, success, and exact big-endian payload. Slice capacity, aliasing and nil-receiver panics are outside the claim.",
+    "configurations": "Pinned Go binary interfaces after loading an arbitrary accumulator. Five fixed cases and 50,001 seeded cases per variant. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Marshal.append32_frame",
+      "GoLean.Hash.Fnv.Marshal.append32_payload"
+    ],
+    "check": "difftest/hash/fnv/marshal/check.go",
+    "control": "difftest/hash/fnv/marshal/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/marshal/review/testdata/marshal_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum32.AppendBinary.md"
+  },
+  "sum32.MarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Marshal.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Marshal.marshal32",
+    "claim": "Returns the variant marker and big-endian accumulator without error.",
+    "limits": "Models the byte sequence and error flag on non-nil receivers. Lean proves the frame, length, success, and exact big-endian payload. Slice capacity, aliasing and nil-receiver panics are outside the claim.",
+    "configurations": "Pinned Go binary interfaces after loading an arbitrary accumulator. Five fixed cases and 50,001 seeded cases per variant. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Marshal.marshal32_frame",
+      "GoLean.Hash.Fnv.Marshal.marshal32_payload"
+    ],
+    "check": "difftest/hash/fnv/marshal/check.go",
+    "control": "difftest/hash/fnv/marshal/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/marshal/review/testdata/marshal_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum32.MarshalBinary.md"
+  },
+  "sum32a.AppendBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Marshal.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Marshal.append32a",
+    "claim": "Preserves the input prefix and appends the variant marker and big-endian accumulator without error.",
+    "limits": "Models the byte sequence and error flag on non-nil receivers. Lean proves the frame, length, success, and exact big-endian payload. Slice capacity, aliasing and nil-receiver panics are outside the claim.",
+    "configurations": "Pinned Go binary interfaces after loading an arbitrary accumulator. Five fixed cases and 50,001 seeded cases per variant. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Marshal.append32a_frame",
+      "GoLean.Hash.Fnv.Marshal.append32a_payload"
+    ],
+    "check": "difftest/hash/fnv/marshal/check.go",
+    "control": "difftest/hash/fnv/marshal/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/marshal/review/testdata/marshal_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum32a.AppendBinary.md"
+  },
+  "sum32a.MarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Marshal.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Marshal.marshal32a",
+    "claim": "Returns the variant marker and big-endian accumulator without error.",
+    "limits": "Models the byte sequence and error flag on non-nil receivers. Lean proves the frame, length, success, and exact big-endian payload. Slice capacity, aliasing and nil-receiver panics are outside the claim.",
+    "configurations": "Pinned Go binary interfaces after loading an arbitrary accumulator. Five fixed cases and 50,001 seeded cases per variant. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Marshal.marshal32a_frame",
+      "GoLean.Hash.Fnv.Marshal.marshal32a_payload"
+    ],
+    "check": "difftest/hash/fnv/marshal/check.go",
+    "control": "difftest/hash/fnv/marshal/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/marshal/review/testdata/marshal_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum32a.MarshalBinary.md"
+  },
+  "sum64.AppendBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Marshal.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Marshal.append64",
+    "claim": "Preserves the input prefix and appends the variant marker and big-endian accumulator without error.",
+    "limits": "Models the byte sequence and error flag on non-nil receivers. Lean proves the frame, length, success, and exact big-endian payload. Slice capacity, aliasing and nil-receiver panics are outside the claim.",
+    "configurations": "Pinned Go binary interfaces after loading an arbitrary accumulator. Five fixed cases and 50,001 seeded cases per variant. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Marshal.append64_frame",
+      "GoLean.Hash.Fnv.Marshal.append64_payload"
+    ],
+    "check": "difftest/hash/fnv/marshal/check.go",
+    "control": "difftest/hash/fnv/marshal/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/marshal/review/testdata/marshal_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum64.AppendBinary.md"
+  },
+  "sum64.MarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Marshal.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Marshal.marshal64",
+    "claim": "Returns the variant marker and big-endian accumulator without error.",
+    "limits": "Models the byte sequence and error flag on non-nil receivers. Lean proves the frame, length, success, and exact big-endian payload. Slice capacity, aliasing and nil-receiver panics are outside the claim.",
+    "configurations": "Pinned Go binary interfaces after loading an arbitrary accumulator. Five fixed cases and 50,001 seeded cases per variant. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Marshal.marshal64_frame",
+      "GoLean.Hash.Fnv.Marshal.marshal64_payload"
+    ],
+    "check": "difftest/hash/fnv/marshal/check.go",
+    "control": "difftest/hash/fnv/marshal/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/marshal/review/testdata/marshal_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum64.MarshalBinary.md"
+  },
+  "sum64a.AppendBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Marshal.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Marshal.append64a",
+    "claim": "Preserves the input prefix and appends the variant marker and big-endian accumulator without error.",
+    "limits": "Models the byte sequence and error flag on non-nil receivers. Lean proves the frame, length, success, and exact big-endian payload. Slice capacity, aliasing and nil-receiver panics are outside the claim.",
+    "configurations": "Pinned Go binary interfaces after loading an arbitrary accumulator. Five fixed cases and 50,001 seeded cases per variant. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Marshal.append64a_frame",
+      "GoLean.Hash.Fnv.Marshal.append64a_payload"
+    ],
+    "check": "difftest/hash/fnv/marshal/check.go",
+    "control": "difftest/hash/fnv/marshal/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/marshal/review/testdata/marshal_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum64a.AppendBinary.md"
+  },
+  "sum64a.MarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Marshal.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Marshal.marshal64a",
+    "claim": "Returns the variant marker and big-endian accumulator without error.",
+    "limits": "Models the byte sequence and error flag on non-nil receivers. Lean proves the frame, length, success, and exact big-endian payload. Slice capacity, aliasing and nil-receiver panics are outside the claim.",
+    "configurations": "Pinned Go binary interfaces after loading an arbitrary accumulator. Five fixed cases and 50,001 seeded cases per variant. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Marshal.marshal64a_frame",
+      "GoLean.Hash.Fnv.Marshal.marshal64a_payload"
+    ],
+    "check": "difftest/hash/fnv/marshal/check.go",
+    "control": "difftest/hash/fnv/marshal/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/marshal/review/testdata/marshal_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum64a.MarshalBinary.md"
+  },
+  "sum128.AppendBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Marshal.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Marshal.append128",
+    "claim": "Preserves the input prefix and appends the variant marker and big-endian accumulator without error.",
+    "limits": "Models the byte sequence and error flag on non-nil receivers. Lean proves the frame, length, success, and exact big-endian payload. Slice capacity, aliasing and nil-receiver panics are outside the claim.",
+    "configurations": "Pinned Go binary interfaces after loading an arbitrary accumulator. Five fixed cases and 50,001 seeded cases per variant. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Marshal.append128_frame",
+      "GoLean.Hash.Fnv.Marshal.append128_payload"
+    ],
+    "check": "difftest/hash/fnv/marshal/check.go",
+    "control": "difftest/hash/fnv/marshal/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/marshal/review/testdata/marshal_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum128.AppendBinary.md"
+  },
+  "sum128.MarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Marshal.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Marshal.marshal128",
+    "claim": "Returns the variant marker and big-endian accumulator without error.",
+    "limits": "Models the byte sequence and error flag on non-nil receivers. Lean proves the frame, length, success, and exact big-endian payload. Slice capacity, aliasing and nil-receiver panics are outside the claim.",
+    "configurations": "Pinned Go binary interfaces after loading an arbitrary accumulator. Five fixed cases and 50,001 seeded cases per variant. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Marshal.marshal128_frame",
+      "GoLean.Hash.Fnv.Marshal.marshal128_payload"
+    ],
+    "check": "difftest/hash/fnv/marshal/check.go",
+    "control": "difftest/hash/fnv/marshal/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/marshal/review/testdata/marshal_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum128.MarshalBinary.md"
+  },
+  "sum128a.AppendBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Marshal.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Marshal.append128a",
+    "claim": "Preserves the input prefix and appends the variant marker and big-endian accumulator without error.",
+    "limits": "Models the byte sequence and error flag on non-nil receivers. Lean proves the frame, length, success, and exact big-endian payload. Slice capacity, aliasing and nil-receiver panics are outside the claim.",
+    "configurations": "Pinned Go binary interfaces after loading an arbitrary accumulator. Five fixed cases and 50,001 seeded cases per variant. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Marshal.append128a_frame",
+      "GoLean.Hash.Fnv.Marshal.append128a_payload"
+    ],
+    "check": "difftest/hash/fnv/marshal/check.go",
+    "control": "difftest/hash/fnv/marshal/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/marshal/review/testdata/marshal_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum128a.AppendBinary.md"
+  },
+  "sum128a.MarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Marshal.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Marshal.marshal128a",
+    "claim": "Returns the variant marker and big-endian accumulator without error.",
+    "limits": "Models the byte sequence and error flag on non-nil receivers. Lean proves the frame, length, success, and exact big-endian payload. Slice capacity, aliasing and nil-receiver panics are outside the claim.",
+    "configurations": "Pinned Go binary interfaces after loading an arbitrary accumulator. Five fixed cases and 50,001 seeded cases per variant. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Marshal.marshal128a_frame",
+      "GoLean.Hash.Fnv.Marshal.marshal128a_payload"
+    ],
+    "check": "difftest/hash/fnv/marshal/check.go",
+    "control": "difftest/hash/fnv/marshal/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/marshal/review/testdata/marshal_test.go"
+    ],
+    "review": "coverage/packages/hash/fnv/sum128a.MarshalBinary.md"
+  },
+  "sum32.UnmarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Unmarshal.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Unmarshal.unmarshal32",
+    "claim": "Checks the variant marker before length, preserves state on either error, and installs the decoded big-endian accumulator on success.",
+    "limits": "Models non-nil receivers and projects error strings into distinct codes. Lean proves exact error codes and precedence, preservation on rejection, and decoding as the big-endian fold over the payload, including the two-limb layout for 128-bit variants. The Go comparison checks the full error messages.",
+    "configurations": "Pinned Go BinaryUnmarshaler. Fixed boundary lengths and 50,001 seeded cases per variant with correct and incorrect markers and random payloads. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Unmarshal.unmarshal32_errors_preserve",
+      "GoLean.Hash.Fnv.Unmarshal.unmarshal32_spec"
+    ],
+    "check": "difftest/hash/fnv/unmarshal/check.go",
+    "control": "coverage/packages/hash/fnv/controls/Unmarshal/main.go",
+    "review": "coverage/packages/hash/fnv/sum32.UnmarshalBinary.md"
+  },
+  "sum32a.UnmarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Unmarshal.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Unmarshal.unmarshal32a",
+    "claim": "Checks the variant marker before length, preserves state on either error, and installs the decoded big-endian accumulator on success.",
+    "limits": "Models non-nil receivers and projects error strings into distinct codes. Lean proves exact error codes and precedence, preservation on rejection, and decoding as the big-endian fold over the payload, including the two-limb layout for 128-bit variants. The Go comparison checks the full error messages.",
+    "configurations": "Pinned Go BinaryUnmarshaler. Fixed boundary lengths and 50,001 seeded cases per variant with correct and incorrect markers and random payloads. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Unmarshal.unmarshal32a_errors_preserve",
+      "GoLean.Hash.Fnv.Unmarshal.unmarshal32a_spec"
+    ],
+    "check": "difftest/hash/fnv/unmarshal/check.go",
+    "control": "coverage/packages/hash/fnv/controls/Unmarshal/main.go",
+    "review": "coverage/packages/hash/fnv/sum32a.UnmarshalBinary.md"
+  },
+  "sum64.UnmarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Unmarshal.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Unmarshal.unmarshal64",
+    "claim": "Checks the variant marker before length, preserves state on either error, and installs the decoded big-endian accumulator on success.",
+    "limits": "Models non-nil receivers and projects error strings into distinct codes. Lean proves exact error codes and precedence, preservation on rejection, and decoding as the big-endian fold over the payload, including the two-limb layout for 128-bit variants. The Go comparison checks the full error messages.",
+    "configurations": "Pinned Go BinaryUnmarshaler. Fixed boundary lengths and 50,001 seeded cases per variant with correct and incorrect markers and random payloads. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Unmarshal.unmarshal64_errors_preserve",
+      "GoLean.Hash.Fnv.Unmarshal.unmarshal64_spec"
+    ],
+    "check": "difftest/hash/fnv/unmarshal/check.go",
+    "control": "coverage/packages/hash/fnv/controls/Unmarshal/main.go",
+    "review": "coverage/packages/hash/fnv/sum64.UnmarshalBinary.md"
+  },
+  "sum64a.UnmarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Unmarshal.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Unmarshal.unmarshal64a",
+    "claim": "Checks the variant marker before length, preserves state on either error, and installs the decoded big-endian accumulator on success.",
+    "limits": "Models non-nil receivers and projects error strings into distinct codes. Lean proves exact error codes and precedence, preservation on rejection, and decoding as the big-endian fold over the payload, including the two-limb layout for 128-bit variants. The Go comparison checks the full error messages.",
+    "configurations": "Pinned Go BinaryUnmarshaler. Fixed boundary lengths and 50,001 seeded cases per variant with correct and incorrect markers and random payloads. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Unmarshal.unmarshal64a_errors_preserve",
+      "GoLean.Hash.Fnv.Unmarshal.unmarshal64a_spec"
+    ],
+    "check": "difftest/hash/fnv/unmarshal/check.go",
+    "control": "coverage/packages/hash/fnv/controls/Unmarshal/main.go",
+    "review": "coverage/packages/hash/fnv/sum64a.UnmarshalBinary.md"
+  },
+  "sum128.UnmarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Unmarshal.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Unmarshal.unmarshal128",
+    "claim": "Checks the variant marker before length, preserves state on either error, and installs the decoded big-endian accumulator on success.",
+    "limits": "Models non-nil receivers and projects error strings into distinct codes. Lean proves exact error codes and precedence, preservation on rejection, and decoding as the big-endian fold over the payload, including the two-limb layout for 128-bit variants. The Go comparison checks the full error messages.",
+    "configurations": "Pinned Go BinaryUnmarshaler. Fixed boundary lengths and 50,001 seeded cases per variant with correct and incorrect markers and random payloads. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Unmarshal.unmarshal128_errors_preserve",
+      "GoLean.Hash.Fnv.Unmarshal.unmarshal128_spec"
+    ],
+    "check": "difftest/hash/fnv/unmarshal/check.go",
+    "control": "coverage/packages/hash/fnv/controls/Unmarshal/main.go",
+    "review": "coverage/packages/hash/fnv/sum128.UnmarshalBinary.md"
+  },
+  "sum128a.UnmarshalBinary": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/Unmarshal.lean",
+    "model_symbol": "GoLean.Hash.Fnv.Unmarshal.unmarshal128a",
+    "claim": "Checks the variant marker before length, preserves state on either error, and installs the decoded big-endian accumulator on success.",
+    "limits": "Models non-nil receivers and projects error strings into distinct codes. Lean proves exact error codes and precedence, preservation on rejection, and decoding as the big-endian fold over the payload, including the two-limb layout for 128-bit variants. The Go comparison checks the full error messages.",
+    "configurations": "Pinned Go BinaryUnmarshaler. Fixed boundary lengths and 50,001 seeded cases per variant with correct and incorrect markers and random payloads. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.Unmarshal.unmarshal128a_errors_preserve",
+      "GoLean.Hash.Fnv.Unmarshal.unmarshal128a_spec"
+    ],
+    "check": "difftest/hash/fnv/unmarshal/check.go",
+    "control": "coverage/packages/hash/fnv/controls/Unmarshal/main.go",
+    "review": "coverage/packages/hash/fnv/sum128a.UnmarshalBinary.md"
+  },
+  "sum64.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/WideWrite.lean",
+    "model_symbol": "GoLean.Hash.Fnv.WideWrite.write64",
+    "claim": "Consumes the full input without error, updates the accumulator with the variant recurrence, and composes across consecutive writes.",
+    "limits": "Models accumulator contents, counts and errors on non-nil receivers. Lean proves the one-byte recurrence and split composition.",
+    "configurations": "Pinned Go Hash.Write from arbitrary binary accumulator states. Boundary and 50,001 seeded cases per variant with split and single writes. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.WideWrite.write64_append",
+      "GoLean.Hash.Fnv.WideWrite.write64_step"
+    ],
+    "check": "difftest/hash/fnv/wide-write/check.go",
+    "review": "coverage/packages/hash/fnv/sum64.Write.md",
+    "control": "difftest/hash/fnv/wide-write/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/wide-write/review/testdata/wide_write_test.go"
+    ]
+  },
+  "sum64a.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/WideWrite.lean",
+    "model_symbol": "GoLean.Hash.Fnv.WideWrite.write64a",
+    "claim": "Consumes the full input without error, updates the accumulator with the variant recurrence, and composes across consecutive writes.",
+    "limits": "Models accumulator contents, counts and errors on non-nil receivers. Lean proves the one-byte recurrence and split composition.",
+    "configurations": "Pinned Go Hash.Write from arbitrary binary accumulator states. Boundary and 50,001 seeded cases per variant with split and single writes. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.WideWrite.write64a_append",
+      "GoLean.Hash.Fnv.WideWrite.write64a_step"
+    ],
+    "check": "difftest/hash/fnv/wide-write/check.go",
+    "review": "coverage/packages/hash/fnv/sum64a.Write.md",
+    "control": "difftest/hash/fnv/wide-write/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/wide-write/review/testdata/wide_write_test.go"
+    ]
+  },
+  "sum128.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/WideWrite.lean",
+    "model_symbol": "GoLean.Hash.Fnv.WideWrite.write128",
+    "claim": "Consumes the full input without error, updates the accumulator with the variant recurrence, and composes across consecutive writes.",
+    "limits": "Models accumulator contents, counts and errors on non-nil receivers. Lean proves the one-byte recurrence, full-width multiplication equivalence for the source-shaped limbs, and split composition.",
+    "configurations": "Pinned Go Hash.Write from arbitrary binary accumulator states. Boundary and 50,001 seeded cases per variant with split and single writes. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.WideWrite.write128_append",
+      "GoLean.Hash.Fnv.WideWrite.write128_step"
+    ],
+    "check": "difftest/hash/fnv/wide-write/check.go",
+    "review": "coverage/packages/hash/fnv/sum128.Write.md",
+    "control": "difftest/hash/fnv/wide-write/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/wide-write/review/testdata/wide_write_test.go"
+    ]
+  },
+  "sum128a.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Hash/Fnv/WideWrite.lean",
+    "model_symbol": "GoLean.Hash.Fnv.WideWrite.write128a",
+    "claim": "Consumes the full input without error, updates the accumulator with the variant recurrence, and composes across consecutive writes.",
+    "limits": "Models accumulator contents, counts and errors on non-nil receivers. Lean proves the one-byte recurrence, full-width multiplication equivalence for the source-shaped limbs, and split composition.",
+    "configurations": "Pinned Go Hash.Write from arbitrary binary accumulator states. Boundary and 50,001 seeded cases per variant with split and single writes. PCG pairs (17,18), (103,104), (2027,2028).",
+    "theorems": [
+      "GoLean.Hash.Fnv.WideWrite.write128a_append",
+      "GoLean.Hash.Fnv.WideWrite.write128a_step"
+    ],
+    "check": "difftest/hash/fnv/wide-write/check.go",
+    "review": "coverage/packages/hash/fnv/sum128a.Write.md",
+    "control": "difftest/hash/fnv/wide-write/review/main.go",
+    "review_sources": [
+      "difftest/hash/fnv/wide-write/review/testdata/wide_write_test.go"
+    ]
+  }
+}

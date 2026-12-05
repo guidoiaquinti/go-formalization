@@ -1,0 +1,48 @@
+package doc
+
+import (
+	"go/ast"
+	"go/parser"
+	"go/token"
+	"testing"
+)
+
+func TestGoLeanHasIotaReview(t *testing.T) {
+	file, err := parser.ParseFile(token.NewFileSet(), "example.go", "package p\nconst iota = 7\nconst Use = iota\n", 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	shadowed := file.Decls[1].(*ast.GenDecl).Specs[0].(*ast.ValueSpec)
+	if shadowed.Values[0].(*ast.Ident).Obj == nil {
+		t.Fatal("parser did not bind the shadowed identifier")
+	}
+
+	ident := func(name string) *ast.Ident { return ast.NewIdent(name) }
+	value := func(exprs ...ast.Expr) *ast.ValueSpec {
+		return &ast.ValueSpec{Names: []*ast.Ident{ident("X")}, Values: exprs}
+	}
+	cases := []struct {
+		name string
+		spec ast.Spec
+		want bool
+	}{
+		{"shadowed", shadowed, false},
+		{"nested later", value(ident("first"), &ast.CallExpr{Fun: ident("f"), Args: []ast.Expr{
+			&ast.ParenExpr{X: ident("iota")},
+		}}), true},
+		{"selector field", value(&ast.SelectorExpr{X: ident("pkg"), Sel: ident("iota")}), true},
+		{"selector receiver", value(&ast.SelectorExpr{X: ident("iota"), Sel: ident("field")}), true},
+		{"array bound", &ast.TypeSpec{Name: ident("T"), Type: &ast.ArrayType{Len: ident("iota"), Elt: ident("int")}}, true},
+		{"synthetic declaration name", &ast.ValueSpec{Names: []*ast.Ident{ident("iota")}}, true},
+		{"literal and near matches", value(&ast.BasicLit{Kind: token.STRING, Value: "`iota`"},
+			ident("Iota"), ident("iota\xff"), ident("iota\x00")), false},
+		{"empty values", value(), false},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			if got := hasIota(c.spec); got != c.want {
+				t.Fatalf("got %t, want %t", got, c.want)
+			}
+		})
+	}
+}

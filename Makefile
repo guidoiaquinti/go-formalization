@@ -5,6 +5,7 @@ PINNED_GO = GOWORK=off GOTOOLCHAIN=go$(shell cat .go-version) go
 NATIVE_GO = GOOS= GOARCH= GOENV=off GOEXPERIMENT= GOFLAGS= CGO_ENABLED=0 GO386= GOAMD64= GOARM= GOARM64= GOMIPS= GOMIPS64= GOPPC64= GORISCV64= GOWASM= $(PINNED_GO)
 COVERAGE = $(NATIVE_GO) run ./scripts/coverage
 TARGET_FLAG = $(if $(TARGET),--target "$(TARGET)")
+EXACT_FLAGS = $(if $(PACKAGE),--package "$(PACKAGE)") $(if $(SYMBOL),--symbol "$(SYMBOL)")
 
 verify:
 	@$(COVERAGE) verify $(TARGET_FLAG)
@@ -19,7 +20,7 @@ proof: build
 	cd lean && lake env lean Audit.lean
 
 diff:
-	@$(COVERAGE) diff-build $(TARGET_FLAG)
+	@$(COVERAGE) diff-build $(TARGET_FLAG) $(EXACT_FLAGS)
 
 contracts:
 	@$(NATIVE_GO) run ./difftest/math/contracts/check.go -replay

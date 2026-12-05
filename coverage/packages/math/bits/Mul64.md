@@ -2,7 +2,23 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `e53d5f16fd9111ce0b1a22a0c2421ea03bbb64f24be5e4c162edf988f05a8e71`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=math/bits` passed 49 differential comparisons with normal lowering and with intrinsics disabled, plus all 17 registered reviewer controls, on Go 1.27.0, darwin/arm64. The control detects an omitted final carry on 97 of 256 limb-boundary pairs. Both the 32-bit-limb source transcription and widened reconstruction are checked. The source guard independently verifies the transcribed Go declaration against pinned source.
+
+Evidence SHA-256: `fd16c397532259d2c70b69fd026079c36d6b03f314c3ae3cd7b129eb2b998d4c`
+
+## Pinned replay
+
+The full `math/bits` verification on Go 1.27.0 darwin/arm64 passed this declaration's comparison with normal compilation and with intrinsics disabled, along with its registered reviewer control. The verdict applies to the recorded claim and execution configurations.
+
+[Model](../../../../lean/GoLean/Math/Bits/Arithmetic.lean) · [Comparison](../../../../difftest/math/bits/mul64/check.go)
+
+I checked the pinned source and the registered theorem for the scoped result. All 49 registered comparisons, including configured source fallback runs, and all 17 reviewer controls passed on Go 1.27.0, darwin/arm64.
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Previous evidence digest `e85f56afddff390a54c0a0489dd06937f49785437a793fea8ec546a46fe6dd4c`.
 
 ## Independent revalidation, 2026-11-28
 

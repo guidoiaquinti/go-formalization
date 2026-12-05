@@ -2,7 +2,7 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `856022310002e8ab09a92dcba36f430646b63ba705c84fca9c99de13c5d7f102`
+Evidence SHA-256: `ae4f95ff4d80ad4498ddae8f9fd7f9682ff735859d37228d1d27628ae10d31fe`
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `acbf1ef40947fb1857d0c1affded386c2bab6e146f2071ad9a3970968301de15`.
 
@@ -75,3 +75,22 @@ The review scope matched the preceding evidence, and the full comparison and con
 Any negative rune contributes its beginning or ending text and line context, whereas newline only contributes line context. It adds exactly one of word boundary or no word boundary. The pinned Go and Lean replay passed 101,765 fixtures, including 60,000 samples at seeds 17, 2718 and 65537. [Model](../../../lean/GoLean/Regexp/Syntax/EmptyWidth.lean) · [Comparison](../../../difftest/regexp/syntax/empty-width/check.go)
 
 The independent command `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/regexp/syntax/empty-width/review` matched seven native and Lean fixtures and rejected nine altered outcomes across the group. The cases include negative nonsentinels, newline and word contexts, high Arg bits, synthetic instruction fields, and nil receivers. [Reviewer control](../../../difftest/regexp/syntax/empty-width/review/main.go)
+
+## Independent review refresh
+
+The Go 1.27.0 differential and existing control passed on the
+integrated target. The registered theorems fix two literal contexts.
+They leave the right-newline line flag unconstrained. I changed the
+right-newline branch to contribute zero in an isolated copy.
+Lean 4.35.0 accepted both registered proofs and a new equality
+asserting the mutated context mask 16 for `('0', '\n')`. The control
+expects mask 18 for that pair, because the end-line bit accompanies
+the word-boundary bit. Exact signed-rune theorems for the left and
+right context bits and the complementary boundary flags are still
+needed. [Lean model](../../../lean/GoLean/Regexp/Syntax/EmptyWidth.lean) · [Reviewer control](../../../difftest/regexp/syntax/empty-width/review/main.go)
+
+## Independent re-review on 2026-12-03
+
+The new specification determines the complete result for every pair of signed runes. It uses disjoint arithmetic contributions for left and right newline/text bits and exactly one complementary word-boundary flag, referring to the independently specified alphabet. The kernel rejected the earlier mutation that removed the right-newline bit, which changed the mask for `('0', '\n')` from 18 to 16. The author replay passed the shared 101,765 profiles. I independently replayed all seven control rows, with nine altered outcomes rejected across the shared group. [Lean model](../../../../lean/GoLean/Regexp/Syntax/EmptyWidth.lean) · [Reviewer control](../../../../difftest/regexp/syntax/empty-width/review/main.go)
+
+Reviewer replay used Go 1.27.0 and Lean 4.35.0 on darwin/arm64.

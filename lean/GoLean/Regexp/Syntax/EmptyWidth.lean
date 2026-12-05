@@ -1,4 +1,5 @@
 import Init.Data.BitVec.Basic
+import Init.Omega
 
 namespace GoLean.Regexp.Syntax
 
@@ -49,6 +50,58 @@ theorem emptyOpContext_negative :
 
 theorem emptyOpContext_newlineWord :
     emptyOpContext 10 95 = 17 := rfl
+
+private def asciiRun (first : Int) (size : Nat) : List Int :=
+  (List.range size).map fun (index : Nat) => first + (index : Int)
+
+private theorem mem_asciiRun (r first : Int) (size : Nat) :
+    r ∈ asciiRun first size ↔ first ≤ r ∧ r < first + (size : Int) := by
+  simp only [asciiRun, List.mem_map, List.mem_range]
+  constructor
+  · rintro ⟨index, inside, rfl⟩
+    omega
+  · intro inside
+    exact ⟨(r - first).toNat, by omega, by omega⟩
+
+private def wordAlphabet : List Int :=
+  asciiRun 65 26 ++ asciiRun 97 26 ++ asciiRun 48 10 ++ [95]
+
+theorem isWordChar_spec (r : Int) : isWordChar r = wordAlphabet.contains r := by
+  apply Bool.eq_iff_iff.mpr
+  simp only [isWordChar, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq,
+    beq_iff_eq, wordAlphabet, List.contains_iff_mem, List.mem_append,
+    List.mem_singleton, mem_asciiRun]
+  omega
+
+private theorem word_nonnegative_nonnewline (r : Int) (word : isWordChar r = true) :
+    ¬ r < 0 ∧ r ≠ 10 := by
+  simp only [isWordChar, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq,
+    beq_iff_eq] at word
+  omega
+
+private theorem lineMask (r : Int) (line text : BitVec 8) :
+    (if isWordChar r then 0 else if r = 10 then line else if r < 0 then text else 0) =
+    (if r < 0 then text else if r = 10 then line else 0) := by
+  by_cases word : isWordChar r = true
+  · have ⟨nonnegative, notNewline⟩ := word_nonnegative_nonnewline r word
+    simp [word, nonnegative, notNewline]
+  · by_cases negative : r < 0
+    · have notNewline : r ≠ 10 := by omega
+      simp [word, negative, notNewline]
+    · simp [word, negative]
+
+/-- All flags are disjoint, so arithmetic addition of the line, text
+and boundary masks gives the exact output. -/
+theorem emptyOpContext_spec (before after : Int) :
+    emptyOpContext before after = BitVec.ofNat 8
+      ((if before < 0 then 5 else if before = 10 then 1 else 0) +
+       (if after < 0 then 10 else if after = 10 then 2 else 0) +
+       (if wordAlphabet.contains before != wordAlphabet.contains after then 16 else 32)) := by
+  unfold emptyOpContext
+  rw [lineMask before 1 5, lineMask after 2 10, isWordChar_spec before, isWordChar_spec after]
+  repeat' first
+    | decide
+    | split
 
 theorem instMatchEmptyWidth_exactSentinel :
     instMatchEmptyWidth (some 260) (-2) (-1) = .matched false ∧

@@ -2,7 +2,25 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `2ece4f099d45ac7450eb21b6a56c727c7d1ff20ee7179223b8512bd6607630dc`
+## Independent proof revalidation
+
+The proof checks signed reads, both representation branches, nil receiver, and bounds errors. Choosing the int32 view by positive length instead of nilness failed the new read and bounds theorems.
+
+Pinned Go 1.27.0 darwin/arm64 and compiled Lean agreed. Pinned native direct Go via a same-package overlay. Independent signed arithmetic and view geometry oracle. Includes pointer aliasing where capacity is positive, both storage widths, alternate backing states, signed extrema and spare capacity. 56,448 boundaries and 60,000 samples at seeds 17, 2718 and 65537.
+
+Legal slice backing geometry and feasible lengths, including explicit nil and nonnil empty storage. Observes nil-receiver and bounds panic classes. Concurrency, corruption of slice headers and intentional mutation of the public Bytes result are outside scope.
+
+## Prior review history
+
+Previous verdict was FAITHFUL.
+
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/Accessors.lean) · [Comparison](../../../../difftest/index/suffixarray/accessors/check.go)
+
+Evidence SHA-256: `d0ccc54496b6b482ad276b62d8b21cd03b853d0560eff572ceaaada2555e472b`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `6a5a18aa756eac39035a01cef0d77da51794e4bb11dc5e51363c463af6909a16`.
 

@@ -40,6 +40,9 @@ func (o *tracingOrder) access(b []byte, width int, input uint64, writing bool) u
 		o.t.Fatalf("incorrect encoder argument: got %x want %x", input, c.Word&wordMask(width))
 	}
 	o.trace = strconv.Itoa(cap(b))
+	if writing {
+		o.trace += "," + strconv.FormatUint(input, 10)
+	}
 	b[0] = 165
 	b[:cap(b)][cap(b)-1] = 90
 	if c.Order == 3 {
@@ -128,6 +131,9 @@ func oracleWord(c wordFixture, method int) string {
 	if c.Order == 2 || c.Order == 3 {
 		cells[c.Offset], cells[len(cells)-1] = 165, 90
 		trace = strconv.Itoa(len(cells) - c.Offset)
+		if method >= 2 {
+			trace += "," + strconv.FormatUint(c.Word&wordMask(c.Width), 10)
+		}
 		if c.Order == 3 {
 			return wordWire("callback", "0", c.Offset, trace, cells)
 		}

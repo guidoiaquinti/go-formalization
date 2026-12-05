@@ -1,0 +1,23 @@
+{
+  "AppendUleb128": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/Uleb128.lean",
+    "model_symbol": "GoLean.Internal.Coverage.Uleb128.appendUleb128",
+    "claim": "Appends the unsigned LEB128 representation, preserving the prefix and round-tripping the unsigned input.",
+    "limits": "Models byte contents and the unsigned word value. Lean proves prefix preservation, round-trip, canonical continuation structure, and uniqueness for every natural value. Native checks verify exact bytes against encoding/binary and use native uint width. Allocation identity is outside the claim.",
+    "configurations": "Pinned Go package overlay. 285 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.Uleb128.appendUleb128_roundtrip",
+      "GoLean.Internal.Coverage.Uleb128.appendUleb128_prefix",
+      "GoLean.Internal.Coverage.Uleb128.appendUleb128_canonical",
+      "GoLean.Internal.Coverage.Uleb128.appendUleb128_unique"
+    ],
+    "check": "difftest/internal/coverage/uleb128/append/check.go",
+    "review_sources": [
+      "difftest/internal/coverage/uleb128/append/testdata/append_test.go",
+      "coverage/packages/internal/coverage/uleb128/controls/AppendUleb128/canonical_test.go.txt"
+    ],
+    "control": "coverage/packages/internal/coverage/uleb128/controls/AppendUleb128/main.go",
+    "review": "coverage/packages/internal/coverage/uleb128/AppendUleb128.md"
+  }
+}

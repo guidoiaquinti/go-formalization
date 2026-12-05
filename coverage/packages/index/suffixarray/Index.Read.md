@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `0c109e348cc49adff62c215bc744400039b765f86468a425071fd119522bef35`
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/IndexRead.lean) · [Comparison](../../../../difftest/index/suffixarray/index-read/check.go)
+
+Evidence SHA-256: `264a1aa505b11c5ed88ae167e0333842e3891a5639b9da38b90555481d1ef42b`
 
 The review covers complete canonical index streams whose decoded size and doubled size fit a native int. Go reads the ten-byte signed-varint length, chooses whether to resize or reallocate both buffers, reads the declared text, and advances the remaining suffix slice after each chunk. The Lean model follows the same ordering and delegates each chunk to the verified `readSlice` model. Every nonempty canonical chunk fills at least one slot, so the declared size bounds recursion. The model represents the decision to reuse and the resulting width without modeling allocator storage. Go's receiver has consistent data and suffix capacities and at most one active representation in the tested domain. [Pinned implementation](https://github.com/golang/go/blob/go1.27.0/src/index/suffixarray/suffixarray.go#L160-L210)
 

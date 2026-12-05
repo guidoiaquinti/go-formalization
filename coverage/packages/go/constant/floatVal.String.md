@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `54391954afde09aae7f60e5472cadb28b5770ff92a749f10183ef484703f3850`
+## Pinned replay
+
+The full `go/constant` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the recorded carrier, value, and error observations.
+
+[Model](../../../../lean/GoLean/Go/Constant/FloatString.lean) · [Comparison](../../../../difftest/go/constant/float-string/check.go)
+
+Evidence SHA-256: `b04a9edd48056bda80c45445ff6a63a59713a9b01e7b001a13e73a5c59a8c7e0`
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `ce59bb17d94317d30e6ffc7b1904be66ff4464e9472593b356b80663c5fea482`.
 

@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `aa9c6c7c81f191c0772e1d917f26f68fc3034cd6db432fb5b263052e90e9981f`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/RuntimeTimers.lean) · [Comparison](../../../difftest/time/runtime-timers/check.go)
+
+Evidence SHA-256: `84b009083167c795a4aa62004facf4e32e754763269006b95aa42e04baa4629e`
 
 The first stop distinguishes active from expired and already stopped timers. Fixed observations reject returning true after expiration and on the second stop. The fixture also verifies that no callback escapes after stopping.
 

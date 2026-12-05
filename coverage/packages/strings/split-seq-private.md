@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `b5066e34e40e816913f2941dffd0936a10c580db5910ef5325b308915af9c0c2`
+## Pinned replay
+
+The full `strings` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Strings/SplitSeqPrivate.lean) · [Comparison](../../../difftest/strings/split-seq-private/check.go)
+
+Evidence SHA-256: `28d63214f22b21cce6610cc437561cc163e7866a37871c40a76de800579d1b82`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `1006d6bf3f7b42db31943336140870d1f621686e755af858853297bb354b3d97`.
 

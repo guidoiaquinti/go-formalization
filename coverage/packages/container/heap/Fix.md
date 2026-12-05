@@ -2,7 +2,27 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `a0861799ae2e06a40dc09887e516656f4744927cb402bc9e837e7847b2055452`
+An independent reviewer confirmed the registered theorems characterize the normal-return callback trace and checked the pinned source. All seven comparisons (462,634 profiles) and seven controls (37 fixed cases) passed on Go 1.27.0, darwin/arm64.
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Evidence SHA-256: `ba8228a064dfd09186e4b3f8c2474e19f9bc097dbdf937ba2f1abd1edba72f19`
+
+Independent revalidation passed 68,992 profiles and the registered reviewer control on Go 1.27.0 darwin/arm64. The sampled profiles used seeds 17, 2718 and 65537. The reviewer checked the normal-return callback trace against the pinned source.
+
+## Current revalidation
+
+The upward fallback runs only when the downward sift did not move, with the remaining comparison decisions. The controls reject unconditional upward sifting and resetting the reply script. Go 1.27.0 darwin/arm64 matched Lean and the oracle on 8,992 boundaries and 60,000 scenarios using seeds 17, 2718, and 65537. All 5 control fixtures passed. The claim covers normal-return scripted callbacks.
+
+Previous fingerprint `3599a9c6f0c9da7dbf0eac6fbdbad04e44484e6189a50a98832db329e3cf5d3a`.
+
+## Independent replay
+
+The pinned Fix evaluates Len once before down and calls up only if down returns false. fix_still accounts for the consumed Less replies and the independent one-based oracle probes the same transitions. All 8,992 boundary cases and 60,000 seeded cases passed. Five controls passed, rejecting an unconditional upward sift and a reset of the comparison cursor on one case each.
+
+The replay used Go 1.27.0 darwin/arm64, with 20,000 scenarios per seed 17, 2718 and 65537. Run `make diff TARGET=container/heap PACKAGE=container/heap SYMBOL=Fix`. Scope is the registered normal-return callback behavior.
+
+The independent reviewer checked the integrated Down and Init proof additions against this declaration. The executable model, differential driver, and review control match the previously reviewed evidence.
 
 I compared the integrated ToInt and URL reference-resolution changes with the scoped evidence. The previously reviewed model, Go comparison and reviewer control are unchanged. The test counts and mutation outcomes recorded in this note still apply.
 
@@ -164,3 +184,22 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off CGO_ENABLED=0 go run difftest/container/heap/fix
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent re-review
+
+I checked the scoped model and theorem statements against pinned Go 1.27.0,
+then inspected the current differential and mutation control. The model
+and its proofs characterize the claimed callback trace for this declaration.
+Delegated helpers retain their own proof obligations. The current target
+replay passed all seven heap comparisons and their registered controls.
+This verdict covers the trace and value behavior recorded above.
+
+## Exact independent replay and proof gap
+
+The current pinned Go and compiled Lean replay passed all 8,992 boundary cases and 20,000 each from seeds 17, 2718 and 65537 on darwin/arm64. The five reviewer fixtures passed. Always sifting upward and resetting the replies between phases each failed one fixture. [Comparison](../../../../difftest/container/heap/fix/check.go) · [Reviewer control](../../../../difftest/container/heap/fix/review/main.go)
+
+Changing only the private `comparisonCount` case for `Less` from true to false preserves all registered Fix proofs. It resets the script before the upward phase. On exact input `1 4 2` (index 1, length 4, encoded decisions 2), pinned Go emits `len L:3:1 L:1:0 S:0:1` while the mutated Lean model omits `S:0:1`. The current theorem uses the same helper on both sides. A theorem tying the first upward comparison to the exact number of preceding Less callbacks would cover the missing relation.
+
+## Independent re-review of the reply-cursor proof
+
+The repaired `fix_still` theorem specifies the remaining comparison replies using a separate cursor that consumes one bit for each Less and none for Swap. The original mutation that counts Less as zero now fails the cursor-equivalence proof. The exact compiled replay passed 8,992 boundary cases and 20,000 each from seeds 17, 2718 and 65537 on Go 1.27.0 darwin/arm64. The five registered reviewer fixtures passed, and both native mutations were rejected. [Model](../../../../lean/GoLean/Container/Heap/Fix.lean) · [Reviewer control](../../../../difftest/container/heap/fix/review/main.go)

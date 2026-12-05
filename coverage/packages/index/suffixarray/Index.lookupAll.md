@@ -2,7 +2,21 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `0c6d39ec3aab24bbd5f34cf744a0e5c146a36635ee3cf3412d312f15fe07822f`
+## Independent proof revalidation
+
+The general proofs derive both matching boundaries from sorted suffixes, prove that only positions between them match, and return the exact 32-bit or 64-bit backing window. Starting the upper-bound search one offset late failed the general proof.
+
+Go 1.27.0 darwin/arm64 and compiled Lean agreed on 65,772 rows using seeds 17, 2718, and 65537. All six independent controls passed. Well-formed complete sorted suffix indices in either representation, zero index, and nil receiver fault or short-circuit. Raw bytes with feasible sizes. Concurrency, corrupted suffix indices and allocator failures are outside scope. The proof derives the matching partition from lexicographically sorted suffix views and proves exact backing windows for both legal representations. Pointer identity is checked natively.
+
+## Prior review history
+
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/Lookup.lean) · [Comparison](../../../../difftest/index/suffixarray/lookup/check.go)
+
+Evidence SHA-256: `6127a7c7846356838bd702f71946ea255e3c6d44efc5da383591d33e8918e83d`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `c3fe2e80080ea2fae1df943148abcc396d8ec283d717b37cf0f4d77336f47a6c`.
 

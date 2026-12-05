@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `89ad25aa410c62f3e103fda03e270f720bfe8b42e7bef8428aa7576d01952f38`
+## Current revalidation
+
+The private profile rules preserve empty fields, split quote-aware Windows fields and remove their literal quote bytes. Native Unix also checks empty-result nilness. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `714a1f6c48aca0c5589b2e84c42de1749e209ddbc01f659f03ed4d03d40d8347`
+
+Previous evidence digest `89ad25aa410c62f3e103fda03e270f720bfe8b42e7bef8428aa7576d01952f38`.
 
 ## Independent revalidation, 2026-11-28
 

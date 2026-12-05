@@ -12,7 +12,13 @@ Pinned Go 1.27.0 and Lean passed 1,000 fixed cases and 60,000 samples at seeds 1
 GOTOOLCHAIN=go1.27.0 go run ./difftest/time/location/review
 ```
 
-Evidence SHA-256: `a45f348526239aded0654bb827183558299750538aec6874dd887847a745500d`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/Location.lean) · [Comparison](../../../difftest/time/location/check.go)
+
+Evidence SHA-256: `69a3597d599ea558831e14a515b49ffd84981ec33d919e9bdce60242cd044352`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `94062b1bcda685b8d7f6af2fadf8bfafa4f8a088bd35328792885ee6b29d9eac`.
 

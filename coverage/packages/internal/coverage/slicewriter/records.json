@@ -1,0 +1,50 @@
+{
+  "WriteSeeker.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/SliceWriter.lean",
+    "model_symbol": "GoLean.Internal.Coverage.SliceWriter.write",
+    "claim": "Overwrites or extends the payload at the cursor and advances by the number of input bytes.",
+    "limits": "Models valid initial cursors and non-overlapping input and destination slices. Seek uses signed int64 arithmetic. Native checks verify exact error messages and payload identity.",
+    "configurations": "Pinned Go package overlay. 90 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.SliceWriter.write_count"
+    ],
+    "check": "difftest/internal/coverage/slicewriter/state/check.go"
+  },
+  "WriteSeeker.Seek": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/SliceWriter.lean",
+    "model_symbol": "GoLean.Internal.Coverage.SliceWriter.seek",
+    "claim": "Moves the cursor for supported seek modes and preserves state on unsupported or out-of-range requests.",
+    "limits": "Models valid initial cursors and non-overlapping input and destination slices. Seek uses signed int64 arithmetic. Native checks verify exact error messages and payload identity.",
+    "configurations": "Pinned Go package overlay. 90 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.SliceWriter.seek_unsupported"
+    ],
+    "check": "difftest/internal/coverage/slicewriter/state/check.go"
+  },
+  "WriteSeeker.BytesWritten": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/SliceWriter.lean",
+    "model_symbol": "GoLean.Internal.Coverage.SliceWriter.bytesWritten",
+    "claim": "Returns the underlying payload slice.",
+    "limits": "Models valid initial cursors and non-overlapping input and destination slices. Seek uses signed int64 arithmetic. Native checks verify exact error messages and payload identity.",
+    "configurations": "Pinned Go package overlay. 90 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.SliceWriter.bytesWritten_value"
+    ],
+    "check": "difftest/internal/coverage/slicewriter/state/check.go"
+  },
+  "WriteSeeker.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Coverage/SliceWriter.lean",
+    "model_symbol": "GoLean.Internal.Coverage.SliceWriter.read",
+    "claim": "Copies available bytes into the destination, advances the cursor, and returns nil error, including at the end.",
+    "limits": "Models valid initial cursors and non-overlapping input and destination slices. Seek uses signed int64 arithmetic. Native checks verify exact error messages and payload identity.",
+    "configurations": "Pinned Go package overlay. 90 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Coverage.SliceWriter.read_empty"
+    ],
+    "check": "difftest/internal/coverage/slicewriter/state/check.go"
+  }
+}

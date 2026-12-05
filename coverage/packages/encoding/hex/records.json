@@ -1,0 +1,328 @@
+{
+  "EncodedLen": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Hex/Lengths.lean",
+    "model_symbol": "GoLean.Encoding.Hex.encodedLen",
+    "claim": "Doubles the signed input using native Go int width and signed wraparound.",
+    "limits": "Models fixed-width arithmetic and signed interpretation. The native run exercises 64-bit int. The claim covers the length helper regardless of whether a caller could allocate the corresponding buffer.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64. 51,266 cases including all signed one-byte values, ten machine-width boundaries including both doubling overflow thresholds, and 17,000 full-width samples per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Hex.encodedLen_noOverflow",
+      "GoLean.Encoding.Hex.encodedLen_wraps"
+    ],
+    "check": "difftest/encoding/hex/lengths/check.go",
+    "review": "coverage/packages/encoding/hex/EncodedLen.md",
+    "control": "coverage/packages/encoding/hex/controls/Lengths/main.go"
+  },
+  "DecodedLen": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Hex/Lengths.lean",
+    "model_symbol": "GoLean.Encoding.Hex.decodedLen",
+    "claim": "Returns the signed quotient by two with truncation toward zero, including for negative odd inputs.",
+    "limits": "Models arithmetic on already-representable signed inputs. The native run exercises 64-bit int. Decoder validation, allocation, and buffer contents are outside scope.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64. 51,266 cases including all signed one-byte values, ten machine-width boundaries, and 17,000 full-width samples per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Hex.decodedLen_floorAdjusted"
+    ],
+    "check": "difftest/encoding/hex/lengths/check.go",
+    "review": "coverage/packages/encoding/hex/DecodedLen.md",
+    "control": "coverage/packages/encoding/hex/controls/Lengths/main.go"
+  },
+  "Encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Hex/Encoding.lean",
+    "model_symbol": "GoLean.Encoding.Hex.encode",
+    "claim": "Writes lowercase high then low digits for each input byte, returns twice the source length on success, and preserves bytes past the written prefix. A short destination panics after filling the writable prefix.",
+    "limits": "Assumes source and destination backing regions do not overlap and encoded length fits int. Models the visible destination and panic versus return. The native harness additionally checks guard bytes beyond the slice length. Panic payload is outside scope.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64. 52,026 profiles per declaration: nil and empty boundaries, all 256 one-byte sources at each of four destination lengths, and 17,000 arbitrary short input and destination profiles per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Hex.encode_state"
+    ],
+    "check": "difftest/encoding/hex/encoding/check.go",
+    "review": "coverage/packages/encoding/hex/Encode.md",
+    "control": "coverage/packages/encoding/hex/controls/Encoding/main.go"
+  },
+  "AppendEncode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Hex/Encoding.lean",
+    "model_symbol": "GoLean.Encoding.Hex.appendEncode",
+    "claim": "Preserves the destination prefix and appends the lowercase encoding. Reuses the backing array when capacity suffices and otherwise leaves the old backing array unchanged.",
+    "limits": "Assumes disjoint source and destination backing regions and a final encoded length that fits int. The model records the reuse decision, result bytes and entire prior backing region from the slice start through its capacity. The theorem fixes all prior backing bytes on growth and the exact written span on reuse. Native fixtures also check nilness and capacity on reuse. Exact growth capacity is excluded.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64. 52,026 profiles per declaration: nil and empty boundaries, all 256 one-byte sources at each of four destination lengths, and 17,000 arbitrary short input and destination profiles per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Hex.appendEncode_state"
+    ],
+    "check": "difftest/encoding/hex/encoding/check.go",
+    "review": "coverage/packages/encoding/hex/AppendEncode.md",
+    "control": "coverage/packages/encoding/hex/controls/Encoding/main.go"
+  },
+  "EncodeToString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Hex/Encoding.lean",
+    "model_symbol": "GoLean.Encoding.Hex.encodeToString",
+    "claim": "Returns exactly two lowercase hexadecimal digits per byte in source order, or an empty string for empty input.",
+    "limits": "Models string contents as raw bytes. Allocation behavior and source lengths whose encoded length is not representable are outside scope.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64. 52,026 profiles per declaration: nil and empty boundaries, all 256 one-byte sources at each of four destination lengths, and 17,000 arbitrary short input and destination profiles per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Hex.encodeToString_state"
+    ],
+    "check": "difftest/encoding/hex/encoding/check.go",
+    "review": "coverage/packages/encoding/hex/EncodeToString.md",
+    "control": "coverage/packages/encoding/hex/controls/Encoding/main.go"
+  },
+  "InvalidByteError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Hex/Encoding.lean",
+    "model_symbol": "GoLean.Encoding.Hex.invalidByteError",
+    "claim": "Renders a fixed prefix and four uppercase hexadecimal code point digits, followed by a quoted rune exactly when the byte is printable under Go’s Latin-1 classification.",
+    "limits": "Specializes the formatting delegate to byte-to-rune conversion and the pinned format. General fmt behavior is outside scope. Exact message content is proved and tested for all 256 byte values.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64. Exhaustively exercises all 256 byte receiver values.",
+    "theorems": [
+      "GoLean.Encoding.Hex.invalidByteError_exact",
+      "GoLean.Encoding.Hex.invalidByteError_boundaries",
+      "GoLean.Encoding.Hex.invalidByteError_length"
+    ],
+    "check": "difftest/encoding/hex/encoding/check.go",
+    "review": "coverage/packages/encoding/hex/InvalidByteError.Error.md",
+    "control": "coverage/packages/encoding/hex/controls/Encoding/main.go"
+  },
+  "Decode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Hex/Decoding.lean",
+    "model_symbol": "GoLean.Encoding.Hex.decode",
+    "claim": "Decodes complete pairs in order and preserves the unwritten destination tail. Returns partial count and first invalid byte or odd length, validating byte errors before a destination access. A valid pair with no destination slot panics after prior writes.",
+    "limits": "Models byte arrays without overlap and available length as writable slots. The panic branch retains the written prefix and has no returned count or panic payload. Destination writes and guard bytes are observed in Go.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64, direct in-package fixture. 116,806 profiles per declaration: every input of length zero through two, 13 explicit boundaries, and 17,000 longer profiles each for PCG seeds (17,0), (103,0), and (2027,0), varying valid/invalid bytes and slice layouts.",
+    "theorems": [
+      "GoLean.Encoding.Hex.decode_spec",
+      "GoLean.Encoding.Hex.decode_validPair",
+      "GoLean.Encoding.Hex.decode_invalidHigh",
+      "GoLean.Encoding.Hex.decode_invalidLow",
+      "GoLean.Encoding.Hex.decode_oddInvalid"
+    ],
+    "check": "difftest/encoding/hex/decoding/check.go",
+    "review_sources": [
+      "difftest/encoding/hex/decoding/testdata/decoding_test.go",
+      "difftest/encoding/hex/decoding/review/testdata/decoding_test.go"
+    ],
+    "review": "coverage/packages/encoding/hex/Decode.md",
+    "control": "difftest/encoding/hex/decoding/review/main.go"
+  },
+  "AppendDecode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Hex/Decoding.lean",
+    "model_symbol": "GoLean.Encoding.Hex.appendDecode",
+    "claim": "Preserves the destination prefix and appends the successfully decoded bytes even on error. Tests backing reuse against the full decoded-length requirement, including malformed inputs.",
+    "limits": "Abstracts growth to a reuse decision for disjoint slices with representable lengths. The pinned Go fixture also observes nilness, backing identity, and old backing contents. Growth factor and allocator behavior are outside scope.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64, direct in-package fixture. 116,806 profiles per declaration: every input of length zero through two, 13 explicit boundaries, and 17,000 longer profiles each for PCG seeds (17,0), (103,0), and (2027,0), varying valid/invalid bytes and slice layouts.",
+    "theorems": [
+      "GoLean.Encoding.Hex.appendDecode_spec",
+      "GoLean.Encoding.Hex.appendDecode_growsBeforeError",
+      "GoLean.Encoding.Hex.appendDecode_retainsPartial"
+    ],
+    "check": "difftest/encoding/hex/decoding/check.go",
+    "review_sources": [
+      "difftest/encoding/hex/decoding/testdata/decoding_test.go",
+      "difftest/encoding/hex/decoding/review/testdata/decoding_test.go"
+    ],
+    "review": "coverage/packages/encoding/hex/AppendDecode.md",
+    "control": "difftest/encoding/hex/decoding/review/main.go"
+  },
+  "DecodeString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Hex/Decoding.lean",
+    "model_symbol": "GoLean.Encoding.Hex.decodeString",
+    "claim": "Returns the successfully decoded prefix and first error, with capacity equal to half the input byte length rounded down even on malformed inputs.",
+    "limits": "Models the input string as raw bytes. Non-nil empty slice identity is observed in Go, while allocation details are outside the claim.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64, direct in-package fixture. 116,806 profiles per declaration: every input of length zero through two, 13 explicit boundaries, and 17,000 longer profiles each for PCG seeds (17,0), (103,0), and (2027,0), varying valid/invalid bytes and slice layouts.",
+    "theorems": [
+      "GoLean.Encoding.Hex.decodeString_spec",
+      "GoLean.Encoding.Hex.decodeString_retainsPartial",
+      "GoLean.Encoding.Hex.decodeString_oddPreservesCapacity"
+    ],
+    "check": "difftest/encoding/hex/decoding/check.go",
+    "review_sources": [
+      "difftest/encoding/hex/decoding/testdata/decoding_test.go",
+      "difftest/encoding/hex/decoding/review/testdata/decoding_test.go"
+    ],
+    "review": "coverage/packages/encoding/hex/DecodeString.md",
+    "control": "difftest/encoding/hex/decoding/review/main.go"
+  },
+  "toChar": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Hex/Decoding.lean",
+    "model_symbol": "GoLean.Encoding.Hex.toChar",
+    "claim": "Passes through ASCII bytes 32 through 126 and replaces every other byte with a period.",
+    "limits": "The model operates on natural numbers with the Go input domain restricted to bytes. All byte values are tested.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64, direct in-package fixture. Exhausts all 256 byte values.",
+    "theorems": [
+      "GoLean.Encoding.Hex.toChar_printable",
+      "GoLean.Encoding.Hex.toChar_outside"
+    ],
+    "check": "difftest/encoding/hex/decoding/check.go",
+    "review_sources": [
+      "difftest/encoding/hex/decoding/testdata/decoding_test.go",
+      "difftest/encoding/hex/decoding/review/testdata/decoding_test.go"
+    ],
+    "review": "coverage/packages/encoding/hex/toChar.md",
+    "control": "difftest/encoding/hex/decoding/review/main.go"
+  },
+  "NewEncoder": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Hex/Streams.lean",
+    "model_symbol": "GoLean.Encoding.Hex.newEncoder",
+    "claim": "Creates a fresh encoder retaining the exact writer interface, with nil sticky error and a zeroed 1024-byte staging array, without invoking the writer.",
+    "limits": "Models allocation as adding one new slot without changing any prior encoder or the writer-call trace. Delegate identity is abstract, and allocator internals are excluded. Native fixtures observe distinct pointers, preservation of a prior staging byte, and exact nil, typed-nil and nonnil writer retention.",
+    "configurations": "Three exhaustive delegate classes in the stated fixture domain, two allocations per class, pinned Go 1.27.0 darwin/arm64 through an in-package fixture.",
+    "theorems": [
+      "GoLean.Encoding.Hex.newEncoder_initial",
+      "GoLean.Encoding.Hex.newEncoder_fresh"
+    ],
+    "check": "difftest/encoding/hex/streams/check.go",
+    "review_sources": [
+      "difftest/encoding/hex/streams/testdata/streams_test.go",
+      "difftest/encoding/hex/streams/review/testdata/streams_test.go"
+    ],
+    "review": "coverage/packages/encoding/hex/NewEncoder.md",
+    "control": "difftest/encoding/hex/streams/review/main.go"
+  },
+  "NewDecoder": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Hex/Streams.lean",
+    "model_symbol": "GoLean.Encoding.Hex.allocateDecoder",
+    "claim": "Creates a fresh decoder retaining the exact reader interface, with nil sticky error, nil pending slice and a zeroed 1024-byte backing array, without invoking the reader.",
+    "limits": "Models projected delegate identity and initial state, distinct allocation tokens and delegate read count. The comparison observes pointer distinction and zero calls on nil, typed-nil and nonnil pointer-interface delegates. Concrete addresses are abstracted.",
+    "configurations": "Three exhaustive delegate classes in the stated fixture domain, two allocations per class, pinned Go 1.27.0 darwin/arm64 through an in-package fixture.",
+    "theorems": [
+      "GoLean.Encoding.Hex.allocateDecoder_spec",
+      "GoLean.Encoding.Hex.allocateDecoder_fresh"
+    ],
+    "check": "difftest/encoding/hex/streams/check.go",
+    "review_sources": [
+      "difftest/encoding/hex/streams/testdata/streams_test.go",
+      "difftest/encoding/hex/streams/review/testdata/streams_test.go"
+    ],
+    "review": "coverage/packages/encoding/hex/NewDecoder.md",
+    "control": "difftest/encoding/hex/streams/review/main.go"
+  },
+  "encoder.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Hex/Streams.lean",
+    "model_symbol": "GoLean.Encoding.Hex.encoderWrite",
+    "claim": "Writes lowercase hexadecimal chunks of at most 1024 bytes, counts complete source bytes credited per writer result, and stops on a sticky or newly returned error. A short successful write is not retried.",
+    "limits": "Projects nonnil receiver and writer to an input prefix, initial sticky error, and scripted return modes. Observes exact delegated writes and count/error. Excludes panic, retaining or mutating callbacks, invalid writer counts and unobserved trailing scratch bytes.",
+    "configurations": "Pinned native Go 1.27.0 darwin/arm64 via an in-package fixture. 51,013 profiles per stream method: 13 boundaries and 17,000 each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Hex.encoderWrite_spec",
+      "GoLean.Encoding.Hex.encoderWrite_sticky",
+      "GoLean.Encoding.Hex.encoderWrite_partial"
+    ],
+    "check": "difftest/encoding/hex/streams/check.go",
+    "review_sources": [
+      "difftest/encoding/hex/streams/testdata/streams_test.go",
+      "difftest/encoding/hex/streams/review/testdata/streams_test.go"
+    ],
+    "review": "coverage/packages/encoding/hex/encoder.Write.md",
+    "control": "difftest/encoding/hex/streams/review/main.go"
+  },
+  "decoder.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Hex/Streams.lean",
+    "model_symbol": "GoLean.Encoding.Hex.decoderRead",
+    "claim": "Refills once only without a sticky error and with fewer than two pending bytes. Writes the decoded prefix, defers sticky errors while complete pairs remain, and distinguishes an invalid odd EOF byte from unexpected EOF. A decoding error replaces the sticky error and discards the remainder.",
+    "limits": "Projects a nonnil receiver's initial pending bytes, sticky error and one lawful reader response. Observes read request size, output contents, pending bytes, and exact error class. Excludes nil/panicking delegates, retaining or mutating callbacks, inconsistent counts, storage identity and unobserved backing bytes.",
+    "configurations": "Pinned native Go 1.27.0 darwin/arm64 via an in-package fixture. 51,013 profiles per stream method: 13 boundaries and 17,000 each from PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Hex.decoderRead_noRefill",
+      "GoLean.Encoding.Hex.decoderRead_refill",
+      "GoLean.Encoding.Hex.decoderRead_defersError",
+      "GoLean.Encoding.Hex.decoderRead_oddEOF"
+    ],
+    "check": "difftest/encoding/hex/streams/check.go",
+    "review_sources": [
+      "difftest/encoding/hex/streams/testdata/streams_test.go",
+      "difftest/encoding/hex/streams/review/testdata/streams_test.go"
+    ],
+    "review": "coverage/packages/encoding/hex/decoder.Read.md",
+    "control": "difftest/encoding/hex/streams/review/main.go"
+  },
+  "Dump": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Hex/Dump.lean",
+    "model_symbol": "GoLean.Encoding.Hex.dump",
+    "claim": "Returns the full hexadecimal and ASCII layout with offsets, intercolumn gaps and padding, and returns an empty string for empty input.",
+    "limits": "Models the builder as a successful writer. The column layout theorem covers all byte lists. Allocation, size overflow and resource exhaustion are outside scope.",
+    "configurations": "Direct pinned Go 1.27.0 darwin/arm64 via an in-package fixture. 51,018 profiles per declaration: 18 boundary profiles and 17,000 bounded profiles per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Hex.dump_layout",
+      "GoLean.Encoding.Hex.dump_empty",
+      "GoLean.Encoding.Hex.dump_singleA"
+    ],
+    "check": "difftest/encoding/hex/dump/check.go",
+    "review_sources": [
+      "difftest/encoding/hex/dump/testdata/dump_test.go",
+      "difftest/encoding/hex/dump/review-constructor/testdata/layout_test.go"
+    ],
+    "review": "coverage/packages/encoding/hex/Dump.md",
+    "control": "difftest/encoding/hex/dump/review-constructor/main.go"
+  },
+  "Dumper": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Hex/Dump.lean",
+    "model_symbol": "GoLean.Encoding.Hex.dumper",
+    "claim": "Returns a fresh dumper retaining the exact writer interface, with zero initial offset, occupancy and scratch fields, without calling the writer.",
+    "limits": "Models the exact writer identity, fresh allocation tokens, zero scratch bytes, empty initial state and absence of writer calls. Native checks distinguish nil, typed-nil and nonnil pointer-interface delegates and observe pointer inequality rather than allocation addresses.",
+    "configurations": "Direct pinned Go 1.27.0 darwin/arm64; three writer classes with paired allocations through an in-package fixture.",
+    "theorems": [
+      "GoLean.Encoding.Hex.dumper_initial",
+      "GoLean.Encoding.Hex.dumper_fresh"
+    ],
+    "check": "difftest/encoding/hex/dump/check.go",
+    "review_sources": [
+      "difftest/encoding/hex/dump/testdata/dump_test.go",
+      "difftest/encoding/hex/dump/review-constructor/testdata/layout_test.go"
+    ],
+    "review": "coverage/packages/encoding/hex/Dumper.md",
+    "control": "difftest/encoding/hex/dump/review-constructor/main.go"
+  },
+  "dumper.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Hex/Dump.lean",
+    "model_symbol": "GoLean.Encoding.Hex.dumperWrite",
+    "claim": "Writes offset, lowercase digit fields, and a printable right column in their source call order. Propagates delegate errors, returns the accepted source byte count, keeps state committed before the failing call and rejects a closed receiver. Writer counts do not influence source-byte credit.",
+    "limits": "Models nonnil receivers with live entry occupancy 0 through 15 and right-column bytes supplied by the preceding valid input. A right-column error can leave occupancy 16, which is observed. A subsequent call in that state, arbitrary internal scratch, nil receivers and retaining, mutating or panicking callbacks are outside scope. Offsets through and beyond 32 bits are tested on 64-bit Go.",
+    "configurations": "Direct pinned Go 1.27.0 darwin/arm64 via an in-package fixture. 51,018 profiles per declaration: 18 boundary profiles and 17,000 bounded profiles per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Hex.dumperWrite_spec",
+      "GoLean.Encoding.Hex.dumperWrite_closed",
+      "GoLean.Encoding.Hex.dumperWrite_rightColumnFailure"
+    ],
+    "check": "difftest/encoding/hex/dump/check.go",
+    "review_sources": [
+      "difftest/encoding/hex/dump/testdata/dump_test.go",
+      "difftest/encoding/hex/dump/review-writeclose/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/encoding/hex/dumper.Write.md",
+    "control": "difftest/encoding/hex/dump/review-writeclose/main.go"
+  },
+  "dumper.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Hex/Dump.lean",
+    "model_symbol": "GoLean.Encoding.Hex.dumperClose",
+    "claim": "Marks the dumper closed before delegating, emits position-dependent padding followed by the buffered right column, stops on the first delegate error and leaves a closed or empty dumper silent.",
+    "limits": "Models live entry occupancy 0 through 15 and observed offset, occupancy, closed flag and exact writer calls. Does not project stale scratch, resumed writes after right-column failure, nil receivers or retaining, mutating or panicking callbacks.",
+    "configurations": "Direct pinned Go 1.27.0 darwin/arm64 via an in-package fixture. 51,018 profiles per declaration: 18 boundary profiles and 17,000 bounded profiles per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Hex.dumperClose_closed",
+      "GoLean.Encoding.Hex.dumperClose_spec",
+      "GoLean.Encoding.Hex.dumperClose_firstPadFailure"
+    ],
+    "check": "difftest/encoding/hex/dump/check.go",
+    "review_sources": [
+      "difftest/encoding/hex/dump/testdata/dump_test.go",
+      "difftest/encoding/hex/dump/review-writeclose/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/encoding/hex/dumper.Close.md",
+    "control": "difftest/encoding/hex/dump/review-writeclose/main.go"
+  }
+}

@@ -2,7 +2,39 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `2281c330b314732e832463e63cef104a6c5846894e00d60107061f5f4803de94`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The native controls distinguish the applicable word extraction or weighted rounding, and the same-type fast paths preserve their typed values.
+
+Evidence SHA-256: `2767d5b348c775a0cf1e9106c3d22383affb5270d6c43cdd27aca14953e191df`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `670f4407f107cdb89347844f4395c9073ab95b0a34cf0c6b1c8dd2d428be8566`.
+
+
+## Current independent review
+
+The weighted RGB sum matches the pinned coefficients, rounding bias and unsigned wraparound. The theorem extracts the top byte of the wraparound sum and proves the unwrapped formula for bounded inputs. Omitting the rounding bias fails the green-only fixture with G=436, among the four arithmetic controls. The registered theorems also cover the callback count and both panic paths. The differential uses a same-package overlay for the private entry point and checks panic identity for the callback. Runtime panic diagnostics are outside scope.
+
+The comparison passed 1,258 boundary cases and 20,000 each from seeds 17, 2718, and 65537 on Go 1.27.0 darwin/arm64. The registered reviewer control passed.
+
+```sh
+GOTOOLCHAIN=go1.27.0 GOWORK=off go run difftest/image/color/gray-model/check.go
+GOTOOLCHAIN=go1.27.0 GOWORK=off go run coverage/packages/image/color/controls/ChannelModels/main.go
+```
+
+[Model](../../../../lean/GoLean/Image/Color/GrayModel.lean) · [Comparison](../../../../difftest/image/color/gray-model/check.go) · [Reviewer control](controls/ChannelModels/main.go)
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. Checked high-byte extraction after the rounded uint32 weighted sum.
+
+[Model](../../../../lean/GoLean/Image/Color/GrayModel.lean) · [Comparison](../../../../difftest/image/color/gray-model/check.go)
+
+Previous evidence digest `9c97ae0944704f4a36111c5c6581512ef4b209d633820da2dcc815acedae2947`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -271,3 +303,5 @@ The 1,258 boundary rows cover all 256 Gray values, 1,000 callback RGB boundary t
 The shared control calls the corresponding public Model variable, which wraps the private function. Each model passed seven fixtures, including distinct pointer panic identity and the nil-interface runtime error. Removing the rounding bias failed one of four callback-return fixtures. For RGB words (0, 436, 0), the result is 1. Run `go run coverage/packages/image/color/controls/ChannelModels/main.go`. [Reviewer control](controls/ChannelModels/main.go)
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `da959d4f0c023c0d3a9947c5ebc9980a3fae826eada0cb1c3f29a27ea3fc29b2`.

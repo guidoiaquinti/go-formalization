@@ -2,7 +2,21 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `b80d56c89c7dd7102294c225b0b7d2fd9790f9f6fa1297971051375bfcf00f62`
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison passed 228 boundary cases and 60,000 samples using seeds 17, 2718, and 65537. The registered independent control passed and rejected the altered outcome described below. Checked the pinned branch behavior against the registered Lean theorem.
+
+[Model](../../../../lean/GoLean/Unicode/Utf16/AppendRune.lean) · [Comparison](../../../../difftest/unicode/utf16/appendrune/check.go)
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Evidence SHA-256: `1e6f87bdcb7adf2eafe421cb104e75133f409f32126ba982fde79e4daa77dc63`
+
+## Current revalidation
+
+The output equation preserves the destination prefix and distinguishes legal BMP, supplementary, and invalid input. Go 1.27.0 darwin/arm64 matched Lean and the oracle on 228 boundary cases and 60,000 scenarios using seeds 17, 2718, and 65537. The reviewer control passed.
+
+Previous fingerprint `d540c76082b286ebb041a4c6cf96260c77c06b5f5208a2f3dc6cdd00fa0953d2`.
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `468d5a0074540f01cfc17943b45581cf02f3a7f2afde35acb8f280b0f0bc57d8`.
 
@@ -307,3 +321,14 @@ Reviewed the pinned Go source, Lean model and theorem, differential oracle, and 
 Previous evidence fingerprint `badd1c1b8e86263eb63529cb95639fe20fcf7e8aef813412c01ad7c4b311d5b7`.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent review refresh
+
+I checked the current Go 1.27.0 source, Lean theorem, differential
+driver and existing control. The theorem determines every returned word, including the original prefix. The pinned control rejects dropping that prefix when adding a supplementary rune. The comparison varies both the prefix and spare capacity. Backing storage and alias writes remain outside scope.
+The shared reviewer control passed on Go 1.27.0 darwin/arm64. The
+integrated target verification passed before this review refresh.
+
+## Exact independent replay
+
+The pinned Go and compiled Lean comparison passed 228 boundary cases and 20,000 each from seeds 17, 2718 and 65537 on darwin/arm64. The registered reviewer control passed. A temporary Lean mutation that modeled discarding the destination prefix for a supplementary rune failed the proof. [Comparison](../../../../difftest/unicode/utf16/appendrune/check.go) · [Reviewer control](../../../../coverage/packages/unicode/utf16/controls/main.go)

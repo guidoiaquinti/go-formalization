@@ -9,7 +9,8 @@
     "theorems": [
       "GoLean.Container.Heap.remove_return",
       "GoLean.Container.Heap.remove_last",
-      "GoLean.Container.Heap.remove_repair"
+      "GoLean.Container.Heap.remove_repair",
+      "GoLean.Container.Heap.remove_repair_still"
     ],
     "check": "difftest/container/heap/remove/check.go",
     "control": "difftest/container/heap/remove/review/main.go",
@@ -29,7 +30,9 @@
       "GoLean.Container.Heap.pop_empty_callbacks"
     ],
     "check": "difftest/container/heap/pop/check.go",
-    "review_sources": ["difftest/container/heap/pop/review/testdata/review_test.go"],
+    "review_sources": [
+      "difftest/container/heap/pop/review/testdata/review_test.go"
+    ],
     "control": "difftest/container/heap/pop/review/main.go",
     "review": "coverage/packages/container/heap/Pop.md"
   },
@@ -46,7 +49,9 @@
       "GoLean.Container.Heap.fix_singleton"
     ],
     "check": "difftest/container/heap/fix/check.go",
-    "review_sources": ["difftest/container/heap/fix/review/testdata/review_test.go"],
+    "review_sources": [
+      "difftest/container/heap/fix/review/testdata/review_test.go"
+    ],
     "control": "difftest/container/heap/fix/review/main.go",
     "review": "coverage/packages/container/heap/Fix.md"
   },
@@ -60,10 +65,13 @@
     "theorems": [
       "GoLean.Container.Heap.init_len_first",
       "GoLean.Container.Heap.init_sifts",
-      "GoLean.Container.Heap.init_leaves"
+      "GoLean.Container.Heap.init_leaves",
+      "GoLean.Container.Heap.init_decreasing_parents"
     ],
     "check": "difftest/container/heap/init/check.go",
-    "review_sources": ["difftest/container/heap/init/review/testdata/review_test.go"],
+    "review_sources": [
+      "difftest/container/heap/init/review/testdata/review_test.go"
+    ],
     "control": "difftest/container/heap/init/review/main.go",
     "review": "coverage/packages/container/heap/Init.md"
   },
@@ -77,11 +85,16 @@
     "theorems": [
       "GoLean.Container.Heap.down_leaf",
       "GoLean.Container.Heap.down_left_stop",
-      "GoLean.Container.Heap.down_right_swap"
+      "GoLean.Container.Heap.down_right_swap",
+      "GoLean.Container.Heap.down_only_child_swap",
+      "GoLean.Container.Heap.down_prefer_left_stop",
+      "GoLean.Container.Heap.down_prefer_left_swap",
+      "GoLean.Container.Heap.down_prefer_right_stop"
     ],
     "check": "difftest/container/heap/down/check.go",
     "review_sources": [
-      "difftest/container/heap/down/testdata/down_test.go", "difftest/container/heap/down/review/testdata/review_test.go"
+      "difftest/container/heap/down/testdata/down_test.go",
+      "difftest/container/heap/down/review/testdata/review_test.go"
     ],
     "control": "difftest/container/heap/down/review/main.go",
     "review": "coverage/packages/container/heap/down.md"
@@ -99,7 +112,9 @@
       "GoLean.Container.Heap.push_first"
     ],
     "check": "difftest/container/heap/push/check.go",
-    "review_sources": ["difftest/container/heap/push/review/testdata/review_test.go"],
+    "review_sources": [
+      "difftest/container/heap/push/review/testdata/review_test.go"
+    ],
     "control": "difftest/container/heap/push/review/main.go",
     "review": "coverage/packages/container/heap/Push.md"
   },
@@ -110,9 +125,16 @@
     "claim": "From a nonnegative signed Go index, emits the exact ordered Less(child,parent) and Swap(parent,child) callbacks given scripted Less returns. It stops without another callback at the root, or after the first false comparison.",
     "limits": "Models traces for callbacks that return normally, with Less decisions supplied least-significant bit first. Callback side effects beyond the trace and decisions, invalid negative indices, and panic behavior are outside scope. Tests 2,056 boundaries and 60,000 seeded scenarios (17, 2718 and 65537), including the largest native signed index.",
     "configurations": "Pinned native Go calls private container/heap.up through a same-package test overlay. The independent oracle enumerates ancestors by shifting the one-based index and derives the trace from the decision mask.",
-    "theorems": ["GoLean.Container.Heap.up_root", "GoLean.Container.Heap.up_stop", "GoLean.Container.Heap.up_swap"],
+    "theorems": [
+      "GoLean.Container.Heap.up_root",
+      "GoLean.Container.Heap.up_stop",
+      "GoLean.Container.Heap.up_swap"
+    ],
     "check": "difftest/container/heap/up/check.go",
-    "review_sources": ["difftest/container/heap/up/testdata/up_test.go", "difftest/container/heap/up/review/testdata/review_test.go"],
+    "review_sources": [
+      "difftest/container/heap/up/testdata/up_test.go",
+      "difftest/container/heap/up/review/testdata/review_test.go"
+    ],
     "control": "difftest/container/heap/up/review/main.go",
     "review": "coverage/packages/container/heap/up.md"
   }

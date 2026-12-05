@@ -1,20 +1,47 @@
 import GoLean.Index.Suffixarray.Lookup
-import Init.Data.List.Sort.Basic
+import Init.Data.List.Lex
+import Init.Data.List.Sort.Lemmas
 
 namespace GoLean.Index.Suffixarray
 
-private def suffixOrder : List (BitVec 8) → List Nat
-  | [] => []
-  | [_] => [0]
-  | raw =>
-    (List.range raw.length).mergeSort (fun a b =>
-      (raw.drop a).lex (raw.drop b) (fun x y => decide (x.toNat < y.toNat)))
+/-- Compare suffixes in nondecreasing lexicographic order. -/
+def suffixOrder (text : List Nat) : List Nat :=
+  (List.range text.length).mergeSort (fun a b =>
+    !(text.drop b).lex (text.drop a) (· < ·))
+
+theorem suffixOrder_spec (text : List Nat) :
+    (suffixOrder text).Perm (List.range text.length) ∧
+      (suffixOrder text).Pairwise (fun a b => text.drop a ≤ text.drop b) := by
+  refine ⟨List.mergeSort_perm _ _, ?_⟩
+  have cmp (a b : Nat) :
+      (!(text.drop b).lex (text.drop a) (· < ·)) = true ↔
+        text.drop a ≤ text.drop b := by
+    simp [← List.not_lt]
+  apply List.Pairwise.imp (fun h => (cmp _ _).mp h)
+  apply List.pairwise_mergeSort
+  · intro a b c ab bc
+    exact (cmp a c).mpr (List.le_trans ((cmp a b).mp ab) ((cmp b c).mp bc))
+  · intro a b
+    simpa only [Bool.or_eq_true, cmp] using List.le_total (text.drop a) (text.drop b)
+
+theorem suffixOrder_offsets_roundTrip (text : List Nat) (width : Nat)
+    (fits : text.length ≤ 2 ^ width) :
+    ((suffixOrder text).map (BitVec.ofNat width)).map BitVec.toNat = suffixOrder text := by
+  rw [List.map_map]
+  calc
+    _ = (suffixOrder text).map id := by
+      apply List.map_congr_left
+      intro i hi
+      have bound : i < text.length :=
+        List.mem_range.mp ((suffixOrder_spec text).1.mem_iff.mp hi)
+      simp [Nat.mod_eq_of_lt (Nat.lt_of_lt_of_le bound fits)]
+    _ = _ := List.map_id _
 
 def text32 (raw : List (BitVec 8)) : List (BitVec 32) :=
-  (suffixOrder raw).map (BitVec.ofNat 32)
+  (suffixOrder (raw.map BitVec.toNat)).map (BitVec.ofNat 32)
 
 def text64 (raw : List (BitVec 8)) : List (BitVec 64) :=
-  (suffixOrder raw).map (BitVec.ofNat 64)
+  (suffixOrder (raw.map BitVec.toNat)).map (BitVec.ofNat 64)
 
 def newIndex (data : View (BitVec 8)) (max32 : Int) : IndexState :=
   let raw := (data.backing.getD []).take data.length
@@ -22,6 +49,40 @@ def newIndex (data : View (BitVec 8)) (max32 : Int) : IndexState :=
     if Int.ofNat raw.length ≤ max32 then ⟨⟨some (text32 raw),raw.length⟩,⟨none,0⟩⟩
     else ⟨⟨none,0⟩,⟨some (text64 raw),raw.length⟩⟩
   ⟨data,suffixes⟩
+
+/-- The decoded offsets cover each input position once, in suffix order. -/
+def IsByteSuffixOrder (raw : List (BitVec 8)) (offsets : List Nat) : Prop :=
+  let keys := raw.map BitVec.toNat
+  offsets.Perm (List.range raw.length) ∧
+    offsets.Pairwise (fun a b => keys.drop a ≤ keys.drop b)
+
+theorem text32_spec (raw : List (BitVec 8)) (fits : raw.length ≤ 2 ^ 32) :
+    IsByteSuffixOrder raw ((text32 raw).map BitVec.toNat) := by
+  rw [text32, suffixOrder_offsets_roundTrip _ 32 (by simpa using fits)]
+  simpa [IsByteSuffixOrder] using suffixOrder_spec (raw.map BitVec.toNat)
+
+theorem text64_spec (raw : List (BitVec 8)) (fits : raw.length ≤ 2 ^ 64) :
+    IsByteSuffixOrder raw ((text64 raw).map BitVec.toNat) := by
+  rw [text64, suffixOrder_offsets_roundTrip _ 64 (by simpa using fits)]
+  simpa [IsByteSuffixOrder] using suffixOrder_spec (raw.map BitVec.toNat)
+
+theorem newIndex_select32 (data : View (BitVec 8)) (threshold : Int)
+    (raw : List (BitVec 8)) (visible : raw = (data.backing.getD []).take data.length)
+    (small : Int.ofNat raw.length ≤ threshold) (fits : raw.length ≤ 2 ^ 32) :
+    ∃ offsets : List (BitVec 32),
+      newIndex data threshold = ⟨data, ⟨⟨some offsets, raw.length⟩, ⟨none, 0⟩⟩⟩ ∧
+      IsByteSuffixOrder raw (offsets.map BitVec.toNat) := by
+  refine ⟨text32 raw, ?_, text32_spec raw fits⟩
+  simpa [newIndex, ← visible] using small
+
+theorem newIndex_select64 (data : View (BitVec 8)) (threshold : Int)
+    (raw : List (BitVec 8)) (visible : raw = (data.backing.getD []).take data.length)
+    (large : threshold < Int.ofNat raw.length) (fits : raw.length ≤ 2 ^ 64) :
+    ∃ offsets : List (BitVec 64),
+      newIndex data threshold = ⟨data, ⟨⟨none, 0⟩, ⟨some offsets, raw.length⟩⟩⟩ ∧
+      IsByteSuffixOrder raw (offsets.map BitVec.toNat) := by
+  refine ⟨text64 raw, ?_, text64_spec raw fits⟩
+  simpa [newIndex, ← visible] using large
 
 inductive QueryPattern
   | runs | literal (bytes : List (BitVec 8)) | aRun
@@ -74,8 +135,8 @@ def indexFindAllIndex (width : Nat) (index : IndexState) (pattern : QueryPattern
     | .aRun => prefixed width index pattern [97] limit (raw.length+1) limit
   if pairs.isEmpty then none else some pairs
 
-theorem text32_single (b : BitVec 8) : text32 [b] = [0] := rfl
-theorem text64_single (b : BitVec 8) : text64 [b] = [0] := rfl
+theorem text32_single (b : BitVec 8) : text32 [b] = [0] := by simp [text32, suffixOrder, List.range_succ]
+theorem text64_single (b : BitVec 8) : text64 [b] = [0] := by simp [text64, suffixOrder, List.range_succ]
 theorem newIndex_data (data : View (BitVec 8)) (threshold : Int) :
     (newIndex data threshold).data = data := rfl
 theorem indexFindAllIndex_zero (width : Nat) (x : IndexState) (p : QueryPattern) :

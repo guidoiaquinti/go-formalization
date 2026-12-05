@@ -2,7 +2,33 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `0dbc55767be9d4558da9d3c38b5fed890873935acd7675cf647ba0d71235a006`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=internal/dag` passed 15 differential comparisons and the shared reviewer control on Go 1.27.0, darwin/arm64. The constructor returns a nil node slice and two allocated empty maps. The native control distinguishes a zero-valued graph with nil maps.
+
+Evidence SHA-256: `430c5a24594178a3e3e50cc8853f5cf6099ca3020ed005b29fc2d8f092efbbc8`
+
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 15 comparisons and the shared control passed. This includes 23,402 exact-cover cases under the recorded topological insertion assumption. The unrestricted reduction gap remains tracked.
+
+Previous evidence digest `60ea278c34dd742efdfe3600c7194d85532769f2899f0d39ac58ebb443d8e9c8`.
+
+
+## Current independent review
+
+The field theorem fixes nil Nodes and non-nil empty maps. The native control rejects a plain zero-value graph because its maps are nil.
+
+Go 1.27.0 on darwin/arm64 agreed with the compiled Lean evidence on the constructor’s sole input. The native comparison (`go run ./difftest/internal/dag/newgraph`) and the independent control (`go run ./difftest/internal/dag/review`) both passed. [Model](../../../../lean/GoLean/Internal/Dag/NewGraph.lean) · [Comparison](../../../../difftest/internal/dag/newgraph/check.go) · [Reviewer control](../../../../difftest/internal/dag/review/main.go)
+
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control checked the nil node slice and both initialized maps.
+
+[Model](../../../../lean/GoLean/Internal/Dag/NewGraph.lean) · [Comparison](../../../../difftest/internal/dag/newgraph/check.go)
+
+Previous evidence digest `75ec9c6e0a52cc367e62becf8a53cac559581a3fc97899eeee66dda8e1dd40d4`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -313,3 +339,5 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/internal/dag/review
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `f7cb4cf49278ed849677b9dcb10f1e06675cfa88d5e77b4433f96dbfa7f7c3a0`.

@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `ee3eac9364cf100f74b75b3ebcf76b6e15261b6bd90d7d68e9377da95ff85159`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/ZoneLoader.lean) · [Comparison](../../../difftest/time/zone-loader/check.go)
+
+Evidence SHA-256: `2cbe36c32f692690a9ed45d7453534621a759ce550a470a6e66287533fc14662`
 
 The source attempts the ordered directories, embedded callback and shipped zone archive. A successful later parse wins over previous errors. If all fail, the first non-ENOENT error survives. Fixed fixtures distinguish skipping an earlier malformed source, retaining that error when all fail, and placing the embedded callback before the toolchain archive.
 

@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `c701cb83f4e0130693b3394d40323d8a7a15baa5fe1997f852cc66ded3cbf985`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/RuntimeTimers.lean) · [Comparison](../../../difftest/time/runtime-timers/check.go)
+
+Evidence SHA-256: `755a7cfb26c9aa295fdb19483d25e057bc730990ca9f75a90e496c7a05c07aac`
 
 The fixed serial timer fixtures reject keeping an earlier schedule, computing replacement relative to the original start after expiration, and returning true after a prior stop. The native fixture reuses the original callback argument and observes timer offsets inside a synctest bubble.
 

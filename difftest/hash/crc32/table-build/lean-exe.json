@@ -1,0 +1,4 @@
+{
+  "name": "godiff-crc32-table-build",
+  "root": "GoDiff.Hash.CRC32.TableBuild"
+}

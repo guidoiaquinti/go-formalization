@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `294533bc7341a3b5e87423842905b48c50a81af27c6bec41bdeaf424927fc46e`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/ZoneFields.lean) · [Comparison](../../../difftest/time/zone-fields/check.go)
+
+Evidence SHA-256: `b35e3fc3c11258b5fd7cd7df6391aaa2feb3a67066dd4cf0c0c978124ed04d98`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `216ecbe78da6ced350ff74db8aed41de7a0b0d1bcc2bc85ee699a8b059556cfe`.
 
@@ -56,7 +62,7 @@ Pinned Go 1.27.0 and compiled Lean agree on 1,452 fixed rows and 60,000 sampled 
 GOTOOLCHAIN=go1.27.0 go run ./difftest/time/zone-fields/review
 ```
 
-Evidence SHA-256: `Evidence SHA-256: `1c62cb4d79f3586a0a5321fa059ef845b5aeeb749a17cffa43116cfc5e57842b``
+Previous evidence digest: `1c62cb4d79f3586a0a5321fa059ef845b5aeeb749a17cffa43116cfc5e57842b`.
 
 ## Independent re-review on 2026-11-28
 

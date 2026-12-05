@@ -1,0 +1,60 @@
+package main
+
+import (
+	"fmt"
+	"log"
+	"os"
+	"path/filepath"
+	"strings"
+
+	"github.com/guidoiaquinti/go-formalization/difftest/internal/check"
+)
+
+func compare() error {
+	temp, err := os.MkdirTemp("", "golean-tracev2-specs-")
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(temp)
+	path := filepath.Join(temp, "rows")
+	if err := os.Setenv("GOLEAN_TRACEV2_SPECS_ROWS", path); err != nil {
+		return err
+	}
+	defer os.Unsetenv("GOLEAN_TRACEV2_SPECS_ROWS")
+	const fixture = "difftest/internal/trace/tracev2/specs/testdata/specs_test.go"
+	if err := check.TestInPackage("internal/trace/tracev2", "TestGoLeanTraceV2Specs", fixture); err != nil {
+		return err
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	const count = 137
+	rows := strings.Split(strings.TrimSpace(string(data)), "\n")
+	if len(rows) != count {
+		return fmt.Errorf("got %d Go rows, want %d", len(rows), count)
+	}
+	var input strings.Builder
+	var expected []string
+	for _, row := range rows {
+		args, result, ok := strings.Cut(row, "|")
+		if !ok {
+			return fmt.Errorf("invalid Go fixture row %q", row)
+		}
+		fmt.Fprintln(&input, args)
+		expected = append(expected, result)
+	}
+	for i, got := range check.LeanRows("godiff-tracev2-specs", count, strings.NewReader(input.String())) {
+		if got != expected[i] {
+			return fmt.Errorf("fixture %q: Lean returned %q", rows[i], got)
+		}
+	}
+	fmt.Println("Go and Lean agreed on 137 complete trace event definitions")
+	return nil
+}
+
+func main() {
+	if err := compare(); err != nil {
+		log.Fatal(err)
+	}
+}

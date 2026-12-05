@@ -2,7 +2,32 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `13e5ae53a98afbd01a753639ae96243b49ed5efd2aab01e440c040f6a42945da`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The control distinguishes channelwise truncation from truncation after summation, earliest from last minimum, and an immediate zero-score return from continuing the callback trace.
+
+Evidence SHA-256: `3c0bd4b8f2cd5362895c30d9ccb832f31e2d252a6f038785a9be1d86499632da`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `91fe500670657c2a9d35b1e56f75aea56eb62d7023b1dd5832acf8cdd19b482f`.
+
+
+## Current independent review
+
+The source visits the query and entries in order, compares scores strictly, and returns at zero. The model preserves the four separate truncated squares and 32-bit arithmetic. The general return theorem fixes earliest selection for normally returning inputs, with separate equations for the empty palette, query failures, and a zero-scoring first entry. The full callback trace is compared in Go, including a zero after a nonzero candidate. Go and Lean agreed on 11 boundaries and 60,000 seeded cases. All eight native controls passed. Preferring the last tie and truncating after summing each failed one fixture. Scanning beyond zero failed two.
+
+The comparison and control passed on Go 1.27.0 darwin/arm64. Sampled checks used seeds 17, 2718, and 65537. The replay ran `go run ./difftest/image/color/palette-index/check.go` and `go run ./coverage/packages/image/color/controls/PaletteIndex/main.go`. [Model](../../../../lean/GoLean/Image/Color/PaletteIndex.lean) · [Comparison](../../../../difftest/image/color/palette-index/check.go) · [Reviewer control](controls/PaletteIndex/main.go)
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. Confirmed strict tie handling, per-channel truncation, and stopping at zero. Each corresponding control mutation failed.
+
+[Model](../../../../lean/GoLean/Image/Color/PaletteIndex.lean) · [Comparison](../../../../difftest/image/color/palette-index/check.go)
+
+Previous evidence digest `692fa640d2be5a551e4c7c466f36f8e24480e91b73b3fd27a2da703a10328954`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -284,3 +309,5 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off CGO_ENABLED=0 go run coverage/packages/image/col
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `a686959b9021fb7edf3c48e8b71266e6d079a9ef51acd75e8bf244283fd19106`.

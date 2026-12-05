@@ -2,13 +2,29 @@
 
 **Verdict: FAITHFUL**
 
+## Independent proof revalidation
+
+The general theorem covers decoding the original visible view after the ten-byte read attempt, even on a read error. Returning zero on failure instead of decoding retained bytes failed the new proof. Native checks also compare the request trace and error identity.
+
+The exact Go 1.27.0 darwin/arm64 comparison and paired reviewer control passed. Pinned exact private Go via same-package overlay. Independent framing oracle checks return values, error identity and full scratch, offered lengths/capacities/aliases and I/O trace. 5,944 boundaries and 60,000 samples at seeds 17, 2718 and 65537.
+
+Legal buffer geometry with finite I/O. Reader returns bounded chunks and EOF or a fixed error at exhaustion. Writer records the offered alias and returns zero with nil or a fixed error. Also covers nil I/O interfaces and bounds panic classes. Arbitrary callback mutation or panic, concurrent access, and unbounded zero progress are outside scope.
+
+## Prior review history
+
 The pinned code calls ReadFull on the ten-byte view and then decodes the original visible slice. An immediate EOF with a visible scratch beginning in byte 1 returns −1 and EOF. Returning zero immediately after the read error changes the decoded value.
 
 The pinned private-entry overlay and Lean comparison passed 5,944 boundaries and 60,000 cases across seeds 17, 2718, and 65537 on darwin/arm64. The three independently specified fixtures passed on pinned Go and Lean and distinguished three altered outcomes. Scope follows the registry, including finite bounded reads, fixed writer replies, legal slice geometry, and no callback mutation.
 
 Run `GOTOOLCHAIN=go1.27.0 go run ./difftest/index/suffixarray/integer-io/review`.
 
-Evidence SHA-256: `3c106e74f7a8b191d7a824c1950b95c978e1514b068beb5f7aae0c5a14937bad`
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/IntegerIO.lean) · [Comparison](../../../../difftest/index/suffixarray/integer-io/check.go)
+
+Evidence SHA-256: `91319d91965ddfd546c2897f7e603c166422944ac8e06d95079b15f640feb45f`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `9e731ac3290d1797b4eef9f4523acf8d97fc28e59510ab195000803955b3ed41`.
 

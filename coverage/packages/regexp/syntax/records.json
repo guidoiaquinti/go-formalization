@@ -8,7 +8,8 @@
     "configurations": "Pinned native exact Go declarations through a same-package overlay. Independent ASCII membership, mask and panic oracle. Exhaustive opcode byte and curated rune/panic boundaries, 41,765 boundary rows and 60,000 sampled at seeds 17, 2718 and 65537.",
     "theorems": [
       "GoLean.Regexp.Syntax.isWordChar_underscore",
-      "GoLean.Regexp.Syntax.isWordChar_nonASCII"
+      "GoLean.Regexp.Syntax.isWordChar_nonASCII",
+      "GoLean.Regexp.Syntax.isWordChar_spec"
     ],
     "check": "difftest/regexp/syntax/empty-width/check.go",
     "control": "difftest/regexp/syntax/empty-width/review/main.go",
@@ -23,7 +24,8 @@
     "configurations": "Pinned native exact Go declarations through a same-package overlay. Independent ASCII membership, mask and panic oracle. Exhaustive opcode byte and curated rune/panic boundaries, 41,765 boundary rows and 60,000 sampled at seeds 17, 2718 and 65537.",
     "theorems": [
       "GoLean.Regexp.Syntax.emptyOpContext_negative",
-      "GoLean.Regexp.Syntax.emptyOpContext_newlineWord"
+      "GoLean.Regexp.Syntax.emptyOpContext_newlineWord",
+      "GoLean.Regexp.Syntax.emptyOpContext_spec"
     ],
     "check": "difftest/regexp/syntax/empty-width/check.go",
     "control": "difftest/regexp/syntax/empty-width/review/main.go",
@@ -68,7 +70,8 @@
     "configurations": "Direct pinned Go methods and compiled Lean against an independent enum-name and decimal fallback oracle. All 256 inputs per declaration.",
     "theorems": [
       "GoLean.Regexp.Syntax.instOpString_outside",
-      "GoLean.Regexp.Syntax.instOpString_last"
+      "GoLean.Regexp.Syntax.instOpString_last",
+      "GoLean.Regexp.Syntax.instOpString_spec"
     ],
     "check": "difftest/regexp/syntax/opcode-strings/check.go",
     "control": "difftest/regexp/syntax/opcode-strings/review/main.go",
@@ -818,7 +821,7 @@
     "go_version": "1.27.0",
     "model": "lean/GoLean/Regexp/Syntax/CompilerPrimitives.lean",
     "model_symbol": "GoLean.Regexp.Syntax.CompilerPrimitives.concat",
-    "claim": "Concatenates fragments by patching the first fragment\u2019s exits to the second entry and combining their nullability.",
+    "claim": "Concatenates fragments by patching the first fragment’s exits to the second entry and combining their nullability.",
     "limits": "Bounded instruction arrays with no rune payload and disjoint, acyclic pending-exit lists. Final instruction fields, fragment metadata, program start and capture count are compared.",
     "configurations": "Pinned Go darwin/arm64 same-package overlay, compiled Lean and a direct list-of-exits oracle agree on 133,728 cases, including 73,728 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
     "theorems": [
@@ -1283,7 +1286,7 @@
     "go_version": "1.27.0",
     "model": "lean/GoLean/Regexp/Syntax/ParserLeading.lean",
     "model_symbol": "GoLean.Regexp.Syntax.ParserLeading.literalRegexp",
-    "claim": "Constructs a literal regexp with selected flags and Go\u2019s rune decoding, using inline storage for at most two runes.",
+    "claim": "Constructs a literal regexp with selected flags and Go’s rune decoding, using inline storage for at most two runes.",
     "limits": "Bounded raw byte strings, including invalid UTF-8, and sampled Go flag words. The visible rune slice, inline identity and both inline cells are compared.",
     "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 65,040 cases, including 5,040 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
     "theorems": [
@@ -1349,7 +1352,7 @@
     "go_version": "1.27.0",
     "model": "lean/GoLean/Regexp/Syntax/ParserLimits.lean",
     "model_symbol": "GoLean.Regexp.Syntax.ParserLimits.calcSize",
-    "claim": "Computes the parser\u2019s conservative instruction estimate and records it, respecting cached values unless forced.",
+    "claim": "Computes the parser’s conservative instruction estimate and records it, respecting cached values unless forced.",
     "limits": "Bounded acyclic graphs with valid unary nodes, sampled repetitions and initialized memoization maps. No signed overflow is exercised.",
     "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 61,300 cases, including 1,300 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
     "theorems": [
@@ -1610,7 +1613,7 @@
     "go_version": "1.27.0",
     "model": "lean/GoLean/Regexp/Syntax/RegexpPrint.lean",
     "model_symbol": "GoLean.Regexp.Syntax.RegexpPrint.writeRegexp",
-    "claim": "Appends Go\u2019s Perl-style regexp spelling with the supplied flags and precedence annotations.",
+    "claim": "Appends Go’s Perl-style regexp spelling with the supplied flags and precedence annotations.",
     "limits": "Bounded synthetic regexp graphs including literal, class, capture, repeat, assertion, concat and alternate nodes. Exact byte output and builder prefix are compared.",
     "configurations": "Pinned Go darwin/arm64 overlay and compiled Lean agree on 125,984 cases, including 65,984 boundaries and 60,000 samples at seeds 17, 2718 and 65537.",
     "theorems": [

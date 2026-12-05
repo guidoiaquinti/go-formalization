@@ -11,7 +11,13 @@ The tested inputs are valid arrays of at most 40 bytes with both representation 
 ```sh
 GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/index/suffixarray/construct-query/review
 ```
-Evidence SHA-256: `33ace841a5588889f832ebb8d7a28d7f63eb37c8d70776da15cc5b09315bcc05`
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/ConstructQuery.lean) · [Comparison](../../../../difftest/index/suffixarray/construct-query/check.go)
+
+Evidence SHA-256: `fc57aa2713acee0609a41b1b14e2ce01ee9a663f4cf89a60cae6709c4e4b3469`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `3dcbabf7c6c1b4fecfbcc4332f574dd7f2cdc3f5379f5f52e599478ac53c3ef6`.
 

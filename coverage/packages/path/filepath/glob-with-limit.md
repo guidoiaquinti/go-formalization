@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `ecab25e9ee5629cd53f095121140f00a6da7dc9613ed3e81286b167243abec2b`
+## Current revalidation
+
+The model separates initial depth and syntax checks, literal lookup, and recursive directory expansion. The public depth-zero routing and fixed native directory observations retain their recorded scope. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `6c96df0f54c08194e7abf0979af50a42d97df81009d07a57ab75ad47bd0fe019`
+
+Previous evidence digest `ecab25e9ee5629cd53f095121140f00a6da7dc9613ed3e81286b167243abec2b`.
 
 ## Independent review, 2026-11-28
 

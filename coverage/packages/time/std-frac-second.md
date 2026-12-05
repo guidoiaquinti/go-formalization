@@ -8,7 +8,13 @@ Pinned Go and Lean matched 7,920 fixed rows and 60,000 sampled rows at seeds 17,
 
 Native format words use machine width. Fraction scale is compared by its raw binary64 bits. Generic fraction parser scope includes raw byte slices with capacity equal to length, with native sentinel identity and no bounds-panic payload comparison.
 
-Evidence SHA-256: `d7c9dea18f070a0e1e2586bbbe28a2fa27d909d50876c3a5aec94f15458f3d78`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/FractionComponents.lean) · [Comparison](../../../difftest/time/fraction-components/check.go)
+
+Evidence SHA-256: `1c0d1e9ec28833ab4827205ed86d76b7847749eda0687022669e5a495b6d0018`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `c297296e0827cdfb7d60257321003aae1e6544dec725c7ce219d9be43cefd47b`.
 

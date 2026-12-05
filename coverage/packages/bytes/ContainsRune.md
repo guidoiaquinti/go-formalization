@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `dfb488f45a8cd21ba40a4fb2278a7a54185cb4baa9d87f96b7ab513793073c4c`
+## Pinned replay
+
+The full `bytes` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Bytes/ContainsRune.lean) · [Comparison](../../../difftest/bytes/contains-rune/check.go)
+
+Evidence SHA-256: `33b4b1166d4e38d830028b3f57a718f2e19fbcdd6746b951096f1853ec80e770`
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `0aede1a1ffc393cc1e3ab68f77a87c7a382a0f97eb38ee4b4054e43d7d7f4e33`.
 

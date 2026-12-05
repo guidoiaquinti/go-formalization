@@ -1,0 +1,122 @@
+{
+  "CommonType.Common": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/Dwarf/TypeBasics.lean",
+    "check": "difftest/debug/dwarf/type-basics/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 567 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Includes nil pointer identity, int64 boundaries, byte names, incomplete arrays and element delegation controls.",
+    "model_symbol": "GoLean.Debug.Dwarf.commonTypeCommon",
+    "claim": "Returns the original common type pointer, including nil.",
+    "limits": "Concrete nonnil node fields for value-reading methods, with nil pointer identity exercised for pointer accessors. Array element results supplied by the fixture model. Panicking or recursive element implementations, runtime metadata parsing and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Debug.Dwarf.commonTypeCommon_identity"
+    ]
+  },
+  "CommonType.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/Dwarf/TypeBasics.lean",
+    "check": "difftest/debug/dwarf/type-basics/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 567 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Includes nil pointer identity, int64 boundaries, byte names, incomplete arrays and element delegation controls.",
+    "model_symbol": "GoLean.Debug.Dwarf.commonTypeSize",
+    "claim": "Returns the stored byte size of a common type.",
+    "limits": "Concrete nonnil node fields for value-reading methods, with nil pointer identity exercised for pointer accessors. Array element results supplied by the fixture model. Panicking or recursive element implementations, runtime metadata parsing and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Debug.Dwarf.commonTypeSize_field"
+    ]
+  },
+  "BasicType.Basic": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/Dwarf/TypeBasics.lean",
+    "check": "difftest/debug/dwarf/type-basics/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 567 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Includes nil pointer identity, int64 boundaries, byte names, incomplete arrays and element delegation controls.",
+    "model_symbol": "GoLean.Debug.Dwarf.basicTypeBasic",
+    "claim": "Returns the original basic type pointer, including nil.",
+    "limits": "Concrete nonnil node fields for value-reading methods, with nil pointer identity exercised for pointer accessors. Array element results supplied by the fixture model. Panicking or recursive element implementations, runtime metadata parsing and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Debug.Dwarf.basicTypeBasic_identity"
+    ]
+  },
+  "BasicType.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/Dwarf/TypeBasics.lean",
+    "check": "difftest/debug/dwarf/type-basics/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 567 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Includes nil pointer identity, int64 boundaries, byte names, incomplete arrays and element delegation controls.",
+    "model_symbol": "GoLean.Debug.Dwarf.basicTypeString",
+    "claim": "Returns the stored name, using a question mark for an empty name.",
+    "limits": "Concrete nonnil node fields for value-reading methods, with nil pointer identity exercised for pointer accessors. Array element results supplied by the fixture model. Panicking or recursive element implementations, runtime metadata parsing and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Debug.Dwarf.basicTypeString_empty"
+    ]
+  },
+  "ArrayType.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/Dwarf/TypeBasics.lean",
+    "check": "difftest/debug/dwarf/type-basics/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 567 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Includes nil pointer identity, int64 boundaries, byte names, incomplete arrays and element delegation controls.",
+    "model_symbol": "GoLean.Debug.Dwarf.arrayTypeString",
+    "claim": "Returns the signed decimal count in brackets followed by the element string.",
+    "limits": "Concrete nonnil node fields for value-reading methods, with nil pointer identity exercised for pointer accessors. Array element results supplied by the fixture model. Panicking or recursive element implementations, runtime metadata parsing and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Debug.Dwarf.arrayTypeString_zero"
+    ]
+  },
+  "ArrayType.Size": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/Dwarf/TypeBasics.lean",
+    "check": "difftest/debug/dwarf/type-basics/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 567 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0). Includes nil pointer identity, int64 boundaries, byte names, incomplete arrays and element delegation controls.",
+    "model_symbol": "GoLean.Debug.Dwarf.arrayTypeSize",
+    "claim": "Returns zero for incomplete arrays, otherwise the signed wrapped product of count and element size.",
+    "limits": "Concrete nonnil node fields for value-reading methods, with nil pointer identity exercised for pointer accessors. Array element results supplied by the fixture model. Panicking or recursive element implementations, runtime metadata parsing and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Debug.Dwarf.arrayTypeSize_incomplete"
+    ]
+  },
+  "Attr.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/Dwarf/EnumString.lean",
+    "check": "difftest/debug/dwarf/enum-string/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 258 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including every defined attribute and class, table holes, unknown values and integer limits.",
+    "model_symbol": "GoLean.Debug.Dwarf.attrString",
+    "claim": "Returns the defined attribute name or an unsigned decimal Attr fallback.",
+    "limits": "Unknown codes sampled beyond the explicit ranges. Class accepts a signed native word, with runtime comparison on the host word size.",
+    "theorems": [
+      "GoLean.Debug.Dwarf.attrString_max"
+    ]
+  },
+  "Attr.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/Dwarf/EnumString.lean",
+    "check": "difftest/debug/dwarf/enum-string/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 258 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including every defined attribute and class, table holes, unknown values and integer limits.",
+    "model_symbol": "GoLean.Debug.Dwarf.attrGoString",
+    "claim": "Returns a qualified attribute identifier or the qualified numeric fallback.",
+    "limits": "Unknown codes sampled beyond the explicit ranges. Class accepts a signed native word, with runtime comparison on the host word size.",
+    "theorems": [
+      "GoLean.Debug.Dwarf.attrGoString_sibling"
+    ]
+  },
+  "Class.String": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/Dwarf/EnumString.lean",
+    "check": "difftest/debug/dwarf/enum-string/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 258 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including every defined attribute and class, table holes, unknown values and integer limits.",
+    "model_symbol": "GoLean.Debug.Dwarf.classString",
+    "claim": "Returns the defined class name or a signed decimal Class fallback.",
+    "limits": "Unknown codes sampled beyond the explicit ranges. Class accepts a signed native word, with runtime comparison on the host word size.",
+    "theorems": [
+      "GoLean.Debug.Dwarf.classString_negative"
+    ]
+  },
+  "Class.GoString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Debug/Dwarf/EnumString.lean",
+    "check": "difftest/debug/dwarf/enum-string/check.go",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64. 258 explicit fixtures plus 20,000 each from PCG seeds (17,0), (103,0), (2027,0), including every defined attribute and class, table holes, unknown values and integer limits.",
+    "model_symbol": "GoLean.Debug.Dwarf.classGoString",
+    "claim": "Adds the dwarf qualifier to the class string.",
+    "limits": "Unknown codes sampled beyond the explicit ranges. Class accepts a signed native word, with runtime comparison on the host word size.",
+    "theorems": [
+      "GoLean.Debug.Dwarf.classGoString_prefix"
+    ]
+  }
+}

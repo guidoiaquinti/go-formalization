@@ -1,0 +1,1552 @@
+{
+  "reader.filterFieldList": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/FilterFieldList.lean",
+    "model_symbol": "GoLean.Go.Doc.filterFieldList",
+    "claim": "Records anonymous fields, keeps visible names or qualifying interface entries, remembers predeclared anonymous interface fields, and compacts exported named-field identifiers. Recursively filters retained types and compacts the outer field slice in order. Returns whether any field or name was removed. A panic preserves earlier backing and delegate effects without committing the outer slice header.",
+    "limits": "Source-shaped composition of filterIdentList and stateful projections for recordAnonymousField, remember, and recursive filterType. Native fixtures instantiate representative effects for these delegates. Distinct mutable field occurrences and independent name backing slices are assumed. Panic payload, allocation failure and concurrent mutations excluded.",
+    "configurations": "Same-package pinned Go 1.27.0 darwin/arm64 versus independent classification/compaction oracle and compiled Lean. Twelve fixed and 60,000 randomized cases at PCG seeds 17, 2718 and 65537, stream 0. Covers named/anonymous fields, field and name nils, interface exceptions, qualified and pointer embeddings, panic-time writes, original backing and name aliases.",
+    "theorems": [
+      "GoLean.Go.Doc.filterFieldList_nil",
+      "GoLean.Go.Doc.filterFieldList_scan",
+      "GoLean.Go.Doc.filterFieldList_predeclared"
+    ],
+    "check": "difftest/go/doc/filter-field-list/check.go",
+    "review_sources": [
+      "difftest/go/doc/filter-field-list/testdata/filter_field_list_test.go",
+      "difftest/go/doc/filter-field-list/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/filter-field-list/review/main.go",
+    "review": "coverage/packages/go/doc/reader.filterFieldList.md"
+  },
+  "reader.filterSpecList": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/FilterSpecList.lean",
+    "model_symbol": "GoLean.Go.Doc.filterSpecList",
+    "claim": "Propagates a previous unexported constant’s explicit type to an implicit no-RHS constant, copying at the current position and resetting the previous type after an exported declaration. Runs the filterSpec compaction phase only after preprocessing succeeds. Preserves survivor identities and backing capacity, and retains earlier copy or backing writes on panic.",
+    "limits": "Source-shaped composition of copyConstType, hasExportedName and projected filterSpec decisions. Assumes distinct mutable spec occurrences and delegates that do not modify future spec cells; backing suffix and AST type-copy effects are modeled separately from delegate mutations. Native fixtures exercise value, import, nil and typed-nil specs. Allocation failure and panic payload excluded.",
+    "configurations": "Same-package pinned Go 1.27.0 darwin/arm64 versus independent propagation/compaction oracle and compiled Lean. Twelve fixed and 60,000 randomized cases at PCG seeds 17, 2718 and 65537, stream 0. Covers copied identifiers/selectors with positions and dropped object links, previous-type reset, no-RHS handling, false matches, nil pointers, panics in both phases, and spare capacity.",
+    "theorems": [
+      "GoLean.Go.Doc.filterSpecList_compaction",
+      "GoLean.Go.Doc.filterSpecList_propagationPanic",
+      "GoLean.Go.Doc.filterSpecList_propagates"
+    ],
+    "check": "difftest/go/doc/filter-spec-list/check.go",
+    "review_sources": [
+      "difftest/go/doc/filter-spec-list/testdata/filter_spec_list_test.go",
+      "difftest/go/doc/filter-spec-list/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/filter-spec-list/review/main.go",
+    "review": "coverage/packages/go/doc/reader.filterSpecList.md"
+  },
+  "reader.filterType": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/FilterType.lean",
+    "model_symbol": "GoLean.Go.Doc.filterType",
+    "claim": "Traverses only the pinned type expression branches, resets parent on recursive descent, visits union and map operands left to right and function type parameters, parameters, then results. Delegates struct and interface fields with the incoming parent and sets Incomplete only after successful removal. Stops on panic with earlier effects retained.",
+    "limits": "Source-shaped finite type traversal with field-list behavior supplied as a stateful projection; the native fixture instantiates named field filtering, anonymous struct registration and predeclared interface bookkeeping. Nil expressions and unsupported expressions project to ignored nodes, and dereferenced typed nils to a panic. Allocation failure, panic payload, cyclic ASTs and external concurrent mutation are outside scope.",
+    "configurations": "Same-package pinned Go 1.27.0 darwin/arm64 versus recursive dispatch oracle and compiled Lean. Twelve fixed and 60,000 randomized cases at PCG seeds 17, 2718 and 65537, stream 0. Covers pointer and parenthesized forms, union and approximation operators, maps, arrays, channels, function-list ordering, typed nils, retained mutations, reader and parent routing.",
+    "theorems": [
+      "GoLean.Go.Doc.filterType_pair",
+      "GoLean.Go.Doc.filterType_function",
+      "GoLean.Go.Doc.filterType_fieldList",
+      "GoLean.Go.Doc.filterType_ignored",
+      "GoLean.Go.Doc.filterType_wrappers"
+    ],
+    "check": "difftest/go/doc/filter-type/check.go",
+    "review_sources": [
+      "difftest/go/doc/filter-type/testdata/filter_type_test.go",
+      "difftest/go/doc/filter-type/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/filter-type/review/main.go",
+    "review": "coverage/packages/go/doc/reader.filterType.md"
+  },
+  "Package.collectInterfaceMethods": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/CollectTypeMembers.lean",
+    "model_symbol": "GoLean.Go.Doc.collectInterfaceMethods",
+    "claim": "Collects only named interface method identifiers and sets each exact type-name, dot, member-name key to true. Ignores valid nonmatching declarations and empty name lists. A malformed matching field or name stops collection and keeps earlier writes. Typed nil AST type pointers fail before field classification.",
+    "limits": "Source-shaped composition of fields classification and collectValues insertion. Projects exact raw names and typed nil AST pointer cases. Nil and empty field lists are equivalent for traversal. Panic payload, allocation failure and unobserved pointer identities excluded.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 versus independent classification and map oracle and compiled Lean. Twelve fixed and 60,000 randomized cases at PCG seeds 17, 2718 and 65537, stream 0. Covers mixed specs, valid and typed nil structs/interfaces, nil and duplicate names or fields, prior bindings, nil package/map/type/declaration, and partial writes.",
+    "theorems": [
+      "GoLean.Go.Doc.collectInterfaceMethods_spec",
+      "GoLean.Go.Doc.collectInterfaceMethods_named"
+    ],
+    "check": "difftest/go/doc/collect-type-members/check.go",
+    "review_sources": [
+      "difftest/go/doc/collect-type-members/testdata/collect_type_members_test.go",
+      "difftest/go/doc/collect-type-members/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/collect-type-members/review/main.go",
+    "review": "coverage/packages/go/doc/Package.collectInterfaceMethods.md"
+  },
+  "Package.collectStructFields": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/CollectTypeMembers.lean",
+    "model_symbol": "GoLean.Go.Doc.collectStructFields",
+    "claim": "Collects only named struct field identifiers and sets each exact type-name, dot, member-name key to true. Ignores valid nonmatching declarations and empty name lists. A malformed matching field or name stops collection and keeps earlier writes. Typed nil AST type pointers fail before field classification.",
+    "limits": "Source-shaped composition of fields classification and collectValues insertion. Projects exact raw names and typed nil AST pointer cases. Nil and empty field lists are equivalent for traversal. Panic payload, allocation failure and unobserved pointer identities excluded.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 versus independent classification and map oracle and compiled Lean. Twelve fixed and 60,000 randomized cases at PCG seeds 17, 2718 and 65537, stream 0. Covers mixed specs, valid and typed nil structs/interfaces, nil and duplicate names or fields, prior bindings, nil package/map/type/declaration, and partial writes.",
+    "theorems": [
+      "GoLean.Go.Doc.collectStructFields_spec",
+      "GoLean.Go.Doc.collectStructFields_named"
+    ],
+    "check": "difftest/go/doc/collect-type-members/check.go",
+    "review_sources": [
+      "difftest/go/doc/collect-type-members/testdata/collect_type_members_test.go",
+      "difftest/go/doc/collect-type-members/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/collect-type-members/review/main.go",
+    "review": "coverage/packages/go/doc/Package.collectStructFields.md"
+  },
+  "Package.collectFuncs": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/CollectFuncs.lean",
+    "model_symbol": "GoLean.Go.Doc.collectFuncs",
+    "claim": "Sets a function’s unqualified name if Recv is empty. Otherwise strips a single leading star and truncates at the first opening bracket, then joins that receiver with a dot and the exact function name. Preserves unrelated bindings and writes completed before a nil function panic. A nil package or symbol map panics on nonempty input only.",
+    "limits": "Source-shaped byte-key normalization with the existing collectValues insertion model. Projects exact raw names and receivers, the first nil entry, and the original map’s observable bindings. Panic payload and allocation failure excluded.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 versus independent byte-key oracle and compiled Lean. Twelve fixed and 60,000 randomized cases at PCG seeds 17, 2718 and 65537, stream 0. Covers empty, pointer and generic receivers, repeated stars and brackets, arbitrary bytes, old true and false entries, duplicate keys, partial writes and original map identity.",
+    "theorems": [
+      "GoLean.Go.Doc.collectFuncs_spec",
+      "GoLean.Go.Doc.collectFuncs_pointerGeneric",
+      "GoLean.Go.Doc.collectFuncs_missingMap"
+    ],
+    "check": "difftest/go/doc/collect-funcs/check.go",
+    "review_sources": [
+      "difftest/go/doc/collect-funcs/testdata/collect_funcs_test.go",
+      "difftest/go/doc/collect-funcs/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/collect-funcs/review/main.go",
+    "review": "coverage/packages/go/doc/Package.collectFuncs.md"
+  },
+  "Package.collectTypes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/CollectTypes.lean",
+    "model_symbol": "GoLean.Go.Doc.collectTypes",
+    "claim": "Skips a type if its exact name is already true in syms. Otherwise marks it true, then collects constants, variables, functions, methods, interface methods and struct fields in source order. The first panic stops collection and keeps completed writes. An earlier type or its members can cause a later type to be skipped.",
+    "limits": "Source-shaped composition of collectValues and ordered symbol-write projections for function, method, interface and struct-field delegates. Projects AST identities and retains observable map bindings. Malformed delegate data is represented by its preceding writes and failure. Panic payload and allocation failure excluded.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 versus independent staged symbol oracle and compiled Lean. Twelve fixed and 60,000 randomized cases at PCG seeds 17, 2718 and 65537, stream 0. Covers six stages, false and true old keys, member keys suppressing later types, nil package/map/type/declaration, delegate panic, exact byte names, and original map identity.",
+    "theorems": [
+      "GoLean.Go.Doc.collectTypes_skip",
+      "GoLean.Go.Doc.collectTypes_dispatch",
+      "GoLean.Go.Doc.collectTypes_nil"
+    ],
+    "check": "difftest/go/doc/collect-types/check.go",
+    "review_sources": [
+      "difftest/go/doc/collect-types/testdata/collect_types_test.go",
+      "difftest/go/doc/collect-types/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/collect-types/review/main.go",
+    "review": "coverage/packages/go/doc/Package.collectTypes.md"
+  },
+  "Package.collectValues": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/CollectValues.lean",
+    "model_symbol": "GoLean.Go.Doc.collectValues",
+    "claim": "Sets every value-declaration name to true by exact byte key in the original symbol map, including duplicates, blank and empty names. Preserves unrelated entries and earlier writes if a nil value interrupts traversal. A nil package or symbol map causes no panic when every value is present with no names.",
+    "limits": "The symbol map is projected as a key lookup function and the values as name slices or nil pointers. Map allocation and panic payload are outside scope. Native checks preserve the original map identity and input value pointers.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 versus independent map-membership oracle and compiled Lean. Twelve fixed and 60,000 randomized cases at PCG seeds 17, 2718 and 65537, stream 0. Covers nil package/map/value, empty lists and names, arbitrary bytes, duplicates, false and true old bindings, and partial updates.",
+    "theorems": [
+      "GoLean.Go.Doc.collectValues_spec",
+      "GoLean.Go.Doc.collectValues_missingMap"
+    ],
+    "check": "difftest/go/doc/collect-values/check.go",
+    "review_sources": [
+      "difftest/go/doc/collect-values/testdata/collect_values_test.go",
+      "difftest/go/doc/collect-values/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/collect-values/review/main.go",
+    "review": "coverage/packages/go/doc/Package.collectValues.md"
+  },
+  "reader.filterParamList": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/FilterParamList.lean",
+    "model_symbol": "GoLean.Go.Doc.filterParamList",
+    "claim": "Delegates each present field’s type in encounter order to filterType with a nil parent and the original receiver, threading all mutations through shared type identities. A nil field list is a no-op. A nil field or delegate failure stops traversal and retains effects already performed. Leaves the outer field list and parameter names unchanged.",
+    "limits": "The parameter traversal is source-shaped. filterType is projected as a state transition; the native fixture instantiates named struct filtering, no-op types, pointer wrappers, nested function parameters and results, predeclared interface bookkeeping, and panicking expression forms. Models type and field identity without physical addresses. Allocation failure, panic payload and mutation of the outer field slice from inside a delegate are outside scope.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 versus independent traversal/state oracle and compiled Lean. Twelve fixed and 60,000 randomized cases at PCG seeds 17, 2718 and 65537, stream 0. Covers nil receiver and field lists, nil fields and types, duplicate types, nested delegates, preserving type effects on panic, prior fixmap state, and outer capacity.",
+    "theorems": [
+      "GoLean.Go.Doc.filterParamList_nil",
+      "GoLean.Go.Doc.filterParamList_nilField",
+      "GoLean.Go.Doc.filterParamList_dispatch",
+      "GoLean.Go.Doc.filterParamList_append"
+    ],
+    "check": "difftest/go/doc/filter-param-list/check.go",
+    "review_sources": [
+      "difftest/go/doc/filter-param-list/testdata/filter_param_list_test.go",
+      "difftest/go/doc/filter-param-list/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/filter-param-list/review/main.go",
+    "review": "coverage/packages/go/doc/reader.filterParamList.md"
+  },
+  "stripOutputComment": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/StripOutputComment.lean",
+    "model_symbol": "GoLean.Go.Doc.stripOutputComment",
+    "claim": "Removes only the last reachable body comment when its text starts with a recognized output marker. Returns a new block with the original Lbrace and shared statement slice, sets Rbrace to the removed group’s position, and copies surviving comment group identities into a fresh exact-length slice. On a miss returns both original operands. Propagates selected Text failure before mutating any input.",
+    "limits": "Source-shaped composition of lastComment and the recognized bit of exampleOutput. AST Pos, End and CommentGroup.Text are delegated projections over well-formed endpoints. Comment group identities and statement slice identity are projected explicitly. Malformed endpoint dereferences, panic payload and allocation failure are excluded.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 versus independent selection, prefix and identity oracle and compiled Lean. Twelve fixed and 60,000 randomized cases at PCG seeds 17, 2718 and 65537, stream 0. Covers nil and empty inputs, unmatched anchors, ordered and unordered directives, alternate body end, earlier and out-of-body groups, duplicate pointers, spare capacity, and selected Text failure.",
+    "theorems": [
+      "GoLean.Go.Doc.stripOutputComment_noBody",
+      "GoLean.Go.Doc.stripOutputComment_noMatch",
+      "GoLean.Go.Doc.stripOutputComment_panic",
+      "GoLean.Go.Doc.stripOutputComment_remove"
+    ],
+    "check": "difftest/go/doc/strip-output-comment/check.go",
+    "review_sources": [
+      "difftest/go/doc/strip-output-comment/testdata/strip_output_comment_test.go",
+      "difftest/go/doc/example-output/testdata/example_output_test.go",
+      "difftest/go/doc/strip-output-comment/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/strip-output-comment/review/main.go",
+    "review": "coverage/packages/go/doc/stripOutputComment.md"
+  },
+  "exampleOutput": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/ExampleOutput.lean",
+    "model_symbol": "GoLean.Go.Doc.exampleOutput",
+    "claim": "Parses the last reachable body comment for an anchored case-insensitive Output: or Unordered output: marker after POSIX ASCII whitespace. Returns the original suffix after stripping ASCII spaces and at most one LF, with exact recognized and unordered flags. Missing or unmatched last comments produce the zero result, and a failure evaluating the selected comment text propagates.",
+    "limits": "Reuses the pinned lastComment model for well-formed comment group endpoints, and receives a delegated CommentGroup.Text result. Malformed endpoint dereferences and panic payload are excluded. The regex literals use ASCII-only fold classes for their particular letters, checked by replay against pinned Go Unicode tables.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 versus independent endpoint and directive oracle and compiled Lean. Twelve fixed and 60,000 randomized cases at PCG seeds 17, 2718 and 65537, stream 0. Covers case variants, nil block, last-comment eligibility, multiple markers, POSIX and Unicode whitespace, arbitrary suffix bytes, and selected or unselected comment text failure.",
+    "theorems": [
+      "GoLean.Go.Doc.exampleOutput_selected",
+      "GoLean.Go.Doc.exampleOutput_unselected"
+    ],
+    "check": "difftest/go/doc/example-output/check.go",
+    "review_sources": [
+      "difftest/go/doc/example-output/testdata/example_output_test.go",
+      "difftest/go/doc/example-output/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/example-output/review/main.go",
+    "review": "coverage/packages/go/doc/exampleOutput.md"
+  },
+  "findImportGroupStarts": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/ImportGroupStarts.lean",
+    "model_symbol": "GoLean.Go.Doc.findImportGroupStarts",
+    "claim": "Returns the start positions of the helper’s selected imports in the same order, in a nonnil slice even when no starts qualify.",
+    "limits": "Reuses the pinned slices.SortFunc model, including its order for equal positions. Import AST accessors project their exact positions, ends and panic outcomes. The helper sorts a copy, so partial sorting and scanning before a panic are unobservable. Panic payload, allocation failure and gigantic slices outside native representability are excluded.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 versus independent adjacent-gap oracle using pinned sorting and compiled Lean. Twelve fixed and 60,000 randomized cases at PCG seeds 17, 2718 and 65537, stream 0. Covers ties and unsorted input, nil or empty input, equal-to-two and greater gaps, comment overrides, signed boundaries, malformed endpoints, and input identity preservation.",
+    "theorems": [
+      "GoLean.Go.Doc.findImportGroupStarts_positions"
+    ],
+    "check": "difftest/go/doc/import-group-starts/check.go",
+    "review_sources": [
+      "difftest/go/doc/import-group-starts/testdata/import_group_starts_test.go",
+      "difftest/go/doc/import-group-starts/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/import-group-starts/review/main.go",
+    "review": "coverage/packages/go/doc/findImportGroupStarts.md"
+  },
+  "findImportGroupStarts1": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/ImportGroupStarts.lean",
+    "model_symbol": "GoLean.Go.Doc.findImportGroupStarts1",
+    "claim": "Sorts a copy by import position, then selects the original import identities whose gap from the previous effective end exceeds two in native signed arithmetic. A trailing comment end overrides the import end for the next comparison. Starts with previous end -2 and returns nil when no group starts qualify.",
+    "limits": "Reuses the pinned slices.SortFunc model, including its order for equal positions. Import AST accessors project their exact positions, ends and panic outcomes. The helper sorts a copy, so partial sorting and scanning before a panic are unobservable. Panic payload, allocation failure and gigantic slices outside native representability are excluded.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 versus independent adjacent-gap oracle using pinned sorting and compiled Lean. Twelve fixed and 60,000 randomized cases at PCG seeds 17, 2718 and 65537, stream 0. Covers ties and unsorted input, nil or empty input, equal-to-two and greater gaps, comment overrides, signed boundaries, malformed endpoints, and input identity preservation.",
+    "theorems": [
+      "GoLean.Go.Doc.findImportGroupStarts1_adjacent"
+    ],
+    "check": "difftest/go/doc/import-group-starts/check.go",
+    "review_sources": [
+      "difftest/go/doc/import-group-starts/testdata/import_group_starts_test.go",
+      "difftest/go/doc/import-group-starts/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/import-group-starts/review/main.go",
+    "review": "coverage/packages/go/doc/findImportGroupStarts1.md"
+  },
+  "updateBasicLitPos": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/UpdateBasicLitPos.lean",
+    "model_symbol": "GoLean.Go.Doc.updateBasicLitPos",
+    "claim": "Moves ValuePos to the requested position and displaces a nonzero ValueEnd by the same native-width offset. Leaves an implicit end as NoPos, and preserves Value and Kind. Observed End uses the raw literal byte length when the final stored ValueEnd is zero, including when a displaced explicit end lands on that sentinel. A nil literal panics.",
+    "limits": "Source-shaped native-width position arithmetic, including representable token.Pos values outside parser-produced ranges. Byte length is literal string length, not rune count. The native comparison samples darwin/arm64; Lean is parameterized by width. Panic payload is outside scope.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 and compiled Lean against an independent unsigned modular oracle. Twelve fixed and 60,000 randomized cases at PCG seeds 17, 2718 and 65537, stream 0. Covers parsed CRLF literals, implicit and negative explicit ends, zero collision, signed wraparound, nil literals, and arbitrary byte strings.",
+    "theorems": [
+      "GoLean.Go.Doc.updateBasicLitPos_implicit",
+      "GoLean.Go.Doc.updateBasicLitPos_explicit",
+      "GoLean.Go.Doc.updateBasicLitPos_effectiveEnd",
+      "GoLean.Go.Doc.updateBasicLitPos_nil"
+    ],
+    "check": "difftest/go/doc/update-basic-lit-pos/check.go",
+    "review_sources": [
+      "difftest/go/doc/update-basic-lit-pos/testdata/update_basic_lit_pos_test.go",
+      "difftest/go/doc/update-basic-lit-pos/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/update-basic-lit-pos/review/main.go",
+    "review": "coverage/packages/go/doc/updateBasicLitPos.md"
+  },
+  "isTest": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/IsTest.lean",
+    "model_symbol": "GoLean.Go.Doc.isTest",
+    "claim": "Accepts a raw name exactly when it begins with the requested byte prefix and the suffix is empty or its first decoded rune is not a Unicode lowercase letter.",
+    "limits": "Models raw bytes, including incomplete UTF-8 before or after the prefix boundary. The theorem characterizes the predicate relative to pinned byte-prefix, UTF-8 and Unicode classification models. Differential checks cover their composition.",
+    "configurations": "Pinned private Go declaration via in-package overlay and compiled Lean. All 65,793 suffixes of length at most two with prefix Test, 10 additional boundaries and 60,000 cases across PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.isTest_spec"
+    ],
+    "check": "difftest/go/doc/is-test/check.go",
+    "control": "difftest/go/doc/is-test/review/main.go",
+    "review_sources": [
+      "difftest/go/doc/is-test/testdata/is_test_test.go",
+      "difftest/go/doc/is-test/testdata/is_test_review_test.go"
+    ],
+    "review": "coverage/packages/go/doc/isTest.md"
+  },
+  "removeStar": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/NameParts.lean",
+    "model_symbol": "GoLean.Go.Doc.removeStar",
+    "claim": "Removes exactly one leading ASCII star byte when present and returns all remaining bytes in their original order.",
+    "limits": "Models raw string bytes, including malformed UTF-8. Allocation and string storage identity are outside scope.",
+    "configurations": "Pinned Go private declaration via in-package overlay and compiled Lean. All 65,793 strings of length at most two, 12 additional boundaries and 60,000 cases across PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.removeStar_spec"
+    ],
+    "check": "difftest/go/doc/name-parts/check.go",
+    "control": "difftest/go/doc/name-parts/review/main.go",
+    "review_sources": [
+      "difftest/go/doc/name-parts/testdata/name_parts_test.go",
+      "difftest/go/doc/name-parts/testdata/name_parts_review_test.go"
+    ],
+    "review": "coverage/packages/go/doc/removeStar.md"
+  },
+  "nameWithoutInst": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/NameParts.lean",
+    "model_symbol": "GoLean.Go.Doc.nameWithoutInst",
+    "claim": "Returns the input unchanged if either bracket is absent. Otherwise joins the bytes before the first opening bracket and after the last closing bracket, including inputs with overlapping slices.",
+    "limits": "Models raw string bytes. The two slices are independent and require no ordering between their delimiters. Allocation and string storage identity are outside scope.",
+    "configurations": "Pinned Go private declaration via in-package overlay and compiled Lean. All 65,793 strings of length at most two, 12 additional boundaries and 60,000 cases across PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.nameWithoutInst_missing",
+      "GoLean.Go.Doc.nameWithoutInst_edges"
+    ],
+    "check": "difftest/go/doc/name-parts/check.go",
+    "control": "difftest/go/doc/name-parts/review/main.go",
+    "review_sources": [
+      "difftest/go/doc/name-parts/testdata/name_parts_test.go",
+      "difftest/go/doc/name-parts/testdata/name_parts_review_test.go"
+    ],
+    "review": "coverage/packages/go/doc/nameWithoutInst.md"
+  },
+  "baseTypeName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/BaseTypeName.lean",
+    "model_symbol": "GoLean.Go.Doc.baseTypeName",
+    "claim": "Strips index, index list, parenthesis and pointer wrappers. Returns an identifier name as local, a selector name as imported only for an immediate identifier receiver, and an empty local name for other expressions.",
+    "limits": "Models finite ASTs with valid UTF-8 identifier names and non-nil inspected nodes and selector field identifiers. A nil interface and unrecognized node kinds share the fallback branch. Source positions, index operands, and uninspected fields are abstracted away. Typed nils in inspected fields and cyclic ASTs are outside the claim.",
+    "configurations": "Pinned Go go/doc.baseTypeName via in-package test overlay and compiled Lean on darwin/arm64. 14 fixed cases and 60,000 cases with up to 16 outer wrappers using PCG seeds (17,0), (103,0), (2027,0). Fallback representatives include nil interface, array and function type nodes.",
+    "theorems": [
+      "GoLean.Go.Doc.baseTypeName_wrapped",
+      "GoLean.Go.Doc.baseTypeName_ident",
+      "GoLean.Go.Doc.baseTypeName_selector",
+      "GoLean.Go.Doc.baseTypeName_other"
+    ],
+    "check": "difftest/go/doc/base-type-name/check.go",
+    "review_sources": [
+      "difftest/go/doc/base-type-name/testdata/base_type_name_test.go"
+    ],
+    "control": "coverage/packages/go/doc/controls/BaseTypeName/main.go",
+    "review": "coverage/packages/go/doc/baseTypeName.md"
+  },
+  "clean": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/ReaderHelpers.lean",
+    "model_symbol": "GoLean.Go.Doc.clean",
+    "claim": "Collapses each sequence of ASCII space, carriage return and horizontal tab to one space, removes leading and trailing spaces, and preserves every other byte in order.",
+    "limits": "Models the scan and trailing trim over finite byte inputs, including invalid UTF-8. Allocation is outside scope. Lean proves equivalence to a delayed-separator specification.",
+    "configurations": "Exact pinned declaration through a same-package overlay on darwin/arm64. 61,555 cases, with 1,555 exhaustive strings of length zero through four over space, CR, TAB, LF, ASCII x and byte 255 and 20,000 samples per PCG seed pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.clean_spec"
+    ],
+    "check": "difftest/go/doc/reader-helpers/check.go",
+    "review_sources": [
+      "difftest/go/doc/reader-helpers/testdata/reader_helpers_test.go"
+    ],
+    "review": "coverage/packages/go/doc/clean.md",
+    "control": "coverage/packages/go/doc/controls/ReaderHelpers/main.go"
+  },
+  "reader.isPredeclared": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/ReaderHelpers.lean",
+    "model_symbol": "GoLean.Go.Doc.readerIsPredeclared",
+    "claim": "Returns true exactly for a predeclared type name whose entry in the reader type map is absent or nil.",
+    "limits": "Models a nonnil reader and projects the type map to whether the exact byte key has a nonnil entry. The pinned predeclared type table is modeled explicitly. The independent Go expectation selects type names from go/types.Universe.",
+    "configurations": "Exact pinned declaration through a same-package overlay on darwin/arm64. 60,196 cases, with 196 fixed name and map-state combinations, including nil map, explicit nil entry, nonnil matching entry and nonnil unrelated entry and 20,000 samples per PCG seed pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.readerIsPredeclared_spec"
+    ],
+    "check": "difftest/go/doc/reader-helpers/check.go",
+    "review_sources": [
+      "difftest/go/doc/reader-helpers/testdata/reader_helpers_test.go"
+    ],
+    "review": "coverage/packages/go/doc/reader.isPredeclared.md",
+    "control": "coverage/packages/go/doc/controls/ReaderHelpers/main.go"
+  },
+  "reader.isVisible": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/ReaderHelpers.lean",
+    "model_symbol": "GoLean.Go.Doc.readerIsVisible",
+    "claim": "Returns true exactly when the mode contains AllDecls or the first UTF-8 rune belongs to the uppercase-letter category.",
+    "limits": "Models a nonnil reader and the AllDecls low-bit mask by mode parity. Reuses the existing first-rune export predicate with its pinned uppercase data. The theorem relates mode parity to that predicate, and the sampled comparison checks decoding and the category against unicode.Lu. Includes invalid UTF-8 and empty names.",
+    "configurations": "Exact pinned declaration through a same-package overlay on darwin/arm64. 60,135 cases, with 135 fixed name and mode combinations with signed extremes, unrelated flags, malformed UTF-8, uppercase, titlecase and lowercase and 20,000 samples per PCG seed pair (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.readerIsVisible_spec"
+    ],
+    "check": "difftest/go/doc/reader-helpers/check.go",
+    "review_sources": [
+      "difftest/go/doc/reader-helpers/testdata/reader_helpers_test.go"
+    ],
+    "review": "coverage/packages/go/doc/reader.isVisible.md",
+    "control": "coverage/packages/go/doc/controls/ReaderHelpers/main.go"
+  },
+  "assumedPackageName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/AssumedPackageName.lean",
+    "model_symbol": "GoLean.Go.Doc.assumedPackageName",
+    "claim": "Selects the path basename or, for a basename whose v-prefixed suffix parses as a native int and whose parent is not dot, the parent basename. Strips one leading go- prefix and returns the raw bytes before the first rune outside ASCII letters, ASCII digits, underscore and non-ASCII Unicode letters or decimal digits.",
+    "limits": "Models raw import-path bytes without requiring an importable package or valid UTF-8. Reuses the pinned path, atoi, Unicode category and UTF-8 search models. The theorem characterizes composition of these helpers and the exact byte cut. Their combined correspondence to Go is tested.",
+    "configurations": "Pinned go/doc.assumedPackageName via same-package overlay on darwin/arm64. 292 boundary profiles cover all possible bytes after an identifier prefix, slash cleaning, signed native integer boundaries, invalid UTF-8 and Unicode category examples. 60,000 samples use PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.assumedPackageName_spec"
+    ],
+    "check": "difftest/go/doc/assumed-package-name/check.go",
+    "control": "difftest/go/doc/assumed-package-name/review/main.go",
+    "review_sources": [
+      "difftest/go/doc/assumed-package-name/testdata/assumed_package_name_test.go",
+      "difftest/go/doc/assumed-package-name/review/testdata/assumed_package_name_test.go"
+    ],
+    "review": "coverage/packages/go/doc/assumedPackageName.md"
+  },
+  "IsPredeclared": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/IsPredeclared.lean",
+    "model_symbol": "GoLean.Go.Doc.isPredeclared",
+    "claim": "Returns true exactly when the raw input bytes equal a predeclared type, built-in function, or constant name, including nil.",
+    "limits": "Models the pinned maps by their true-valued keys and shares the type keys with reader.isPredeclared. The theorem characterizes membership for every byte list. The Go comparison uses the independently maintained go/types.Universe to test the name set.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64. 58,221 boundaries cover all names in the universe, all single-byte strings, every one-byte substitution and deletion of a universe name, and selected nonmembers. 60,000 raw or near-name samples use PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.isPredeclared_spec"
+    ],
+    "check": "difftest/go/doc/is-predeclared/check.go",
+    "control": "difftest/go/doc/is-predeclared/review/main.go",
+    "review": "coverage/packages/go/doc/IsPredeclared.md"
+  },
+  "Package.Printer": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/PackagePrinter.lean",
+    "model_symbol": "GoLean.Go.Doc.packagePrinter",
+    "claim": "Returns a fresh nonnil comment.Printer with zero values for every configuration field, including on a nil receiver. Updating a returned printer does not change the configuration of other returned printers.",
+    "limits": "Projects receiver identity to an optional tag and allocation identity to successive fresh tokens. The Go comparison observes three simultaneously live pointers and zero configuration before and after changing one printer. Rendering defaults, concrete addresses, allocator failures and concurrent mutations are outside scope.",
+    "configurations": "Direct go/doc calls on Go 1.27.0 darwin/arm64. Exhausts 16 ordered pairs across nil, zero, directly populated and parser-derived receiver categories. Each checks three printer allocations and overwrites all seven fields of the first printer.",
+    "theorems": [
+      "GoLean.Go.Doc.packagePrinter_zero",
+      "GoLean.Go.Doc.packagePrinter_fresh"
+    ],
+    "check": "difftest/go/doc/package-printer/check.go",
+    "control": "coverage/packages/go/doc/controls/Printer/main.go",
+    "review": "coverage/packages/go/doc/Package.Printer.md"
+  },
+  "Package.Parser": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/PackageParser.lean",
+    "model_symbol": "GoLean.Go.Doc.packageParser",
+    "claim": "Returns a fresh nonnil parser with nil Words and the two lookup method values bound to the exact package receiver. The callbacks observe that receiver when invoked. A nil receiver still yields a parser, and invoking either bound callback panics.",
+    "limits": "Projects receiver pointers and allocation identities to abstract tags. Models method-value binding and deferred invocation. Nonnil lookup results are delegated to a receiver-and-method projection and tested on distinguishing fixtures. Full import resolution, symbol-table construction, document parsing, allocation failure, and concurrent mutation are outside scope.",
+    "configurations": "Direct go/doc calls on Go 1.27.0 darwin/arm64. Exhausts 16 ordered pairs across nil, zero, and two distinct parsed packages with disjoint aliases and symbols. Checks three live parsers per pair, mutations to both the receiver name after binding and the first returned parser configuration, and each nil callback panic.",
+    "theorems": [
+      "GoLean.Go.Doc.packageParser_config",
+      "GoLean.Go.Doc.packageParser_fresh",
+      "GoLean.Go.Doc.packageParser_delegates"
+    ],
+    "check": "difftest/go/doc/package-parser/check.go",
+    "control": "coverage/packages/go/doc/controls/Parser/main.go",
+    "review": "coverage/packages/go/doc/Package.Parser.md"
+  },
+  "Package.lookupPackage": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/PackageLookup.lean",
+    "model_symbol": "GoLean.Go.Doc.lookupPackage",
+    "claim": "Returns a unique imported path with true, treats an ambiguous empty import entry as false before checking the package name, and otherwise returns empty with true exactly for the package’s own name. A nil receiver panics.",
+    "limits": "Projects Go string keys and paths to raw bytes and maps to association lists with unique keys. Checks lookup outcomes and nil-receiver panic presence. Map construction, lookup timing, panic payload and concurrent operations are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,013 profiles per declaration: 13 boundaries for nil receivers, nil and empty maps, import precedence, dotted key collisions, and raw bytes, plus 17,000 per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.lookupPackage_nil",
+      "GoLean.Go.Doc.lookupPackage_import",
+      "GoLean.Go.Doc.lookupPackage_ambiguous",
+      "GoLean.Go.Doc.lookupPackage_selfOrMiss"
+    ],
+    "check": "difftest/go/doc/package-lookup/check.go",
+    "review_sources": [
+      "difftest/go/doc/package-lookup/testdata/lookup_test.go",
+      "difftest/go/doc/package-lookups-review/testdata/lookups_test.go"
+    ],
+    "control": "difftest/go/doc/package-lookups-review/main.go",
+    "review": "coverage/packages/go/doc/Package.lookupPackage.md"
+  },
+  "Package.lookupSym": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/PackageLookup.lean",
+    "model_symbol": "GoLean.Go.Doc.lookupSym",
+    "claim": "Looks up the raw name when the receiver name is empty, or the exact receiver-dot-name key otherwise. Missing and stored-false entries both return false. A nil package receiver panics.",
+    "limits": "Projects Go string keys and paths to raw bytes and maps to association lists with unique keys. Checks lookup outcomes and nil-receiver panic presence. Map construction, lookup timing, panic payload and concurrent operations are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,013 profiles per declaration: 13 boundaries for nil receivers, nil and empty maps, import precedence, dotted key collisions, and raw bytes, plus 17,000 per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.lookupSym_nil",
+      "GoLean.Go.Doc.lookupSym_top",
+      "GoLean.Go.Doc.lookupSym_method",
+      "GoLean.Go.Doc.lookupSym_dottedCollision"
+    ],
+    "check": "difftest/go/doc/package-lookup/check.go",
+    "review_sources": [
+      "difftest/go/doc/package-lookup/testdata/lookup_test.go",
+      "difftest/go/doc/package-lookups-review/testdata/lookups_test.go"
+    ],
+    "control": "difftest/go/doc/package-lookups-review/main.go",
+    "review": "coverage/packages/go/doc/Package.lookupSym.md"
+  },
+  "Package.HTML": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/PackageRender.lean",
+    "model_symbol": "GoLean.Go.Doc.packageHTML",
+    "claim": "Parses the supplied comment with a fresh parser bound to the receiver and returns the default printer’s HTML bytes. Propagates a delegated failure, including when a nil receiver’s lookup callback is invoked.",
+    "limits": "Proves wrapper composition, configuration and delegation order using abstract parse and render outcomes. The native oracle configures fixture callbacks independently and calls the comment parser and selected printer directly, with literal output checks for representative ordinary comments. Full rendering, link resolution, panic payload, allocation identity, nil output slice identity and concurrency are outside scope.",
+    "configurations": "Direct go/doc calls on Go 1.27.0 darwin/arm64. 51,013 profiles per declaration: 13 boundaries for empty input, literal formatting, nil lookups, receiver-specific links, lists, long Unicode and malformed bytes, plus 17,000 profiles per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.packageHTML_composition"
+    ],
+    "check": "difftest/go/doc/package-render/check.go",
+    "control": "coverage/packages/go/doc/controls/PackageRendering/main.go",
+    "review": "coverage/packages/go/doc/Package.HTML.md"
+  },
+  "Package.Markdown": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/PackageRender.lean",
+    "model_symbol": "GoLean.Go.Doc.packageMarkdown",
+    "claim": "Parses the supplied comment with a fresh parser bound to the receiver and returns the default printer’s Markdown bytes. Propagates a delegated failure, including when a nil receiver’s lookup callback is invoked.",
+    "limits": "Proves wrapper composition, configuration and delegation order using abstract parse and render outcomes. The native oracle configures fixture callbacks independently and calls the comment parser and selected printer directly, with literal output checks for representative ordinary comments. Full rendering, link resolution, panic payload, allocation identity, nil output slice identity and concurrency are outside scope.",
+    "configurations": "Direct go/doc calls on Go 1.27.0 darwin/arm64. 51,013 profiles per declaration: 13 boundaries for empty input, literal formatting, nil lookups, receiver-specific links, lists, long Unicode and malformed bytes, plus 17,000 profiles per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.packageMarkdown_composition"
+    ],
+    "check": "difftest/go/doc/package-render/check.go",
+    "control": "coverage/packages/go/doc/controls/PackageRendering/main.go",
+    "review": "coverage/packages/go/doc/Package.Markdown.md"
+  },
+  "Package.Text": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/PackageRender.lean",
+    "model_symbol": "GoLean.Go.Doc.packageText",
+    "claim": "Parses the supplied comment with a fresh parser bound to the receiver and returns the default printer’s Text bytes. Propagates a delegated failure, including when a nil receiver’s lookup callback is invoked.",
+    "limits": "Proves wrapper composition, configuration and delegation order using abstract parse and render outcomes. The native oracle configures fixture callbacks independently and calls the comment parser and selected printer directly, with literal output checks for representative ordinary comments. Full rendering, link resolution, panic payload, allocation identity, nil output slice identity and concurrency are outside scope.",
+    "configurations": "Direct go/doc calls on Go 1.27.0 darwin/arm64. 51,013 profiles per declaration: 13 boundaries for empty input, literal formatting, nil lookups, receiver-specific links, lists, long Unicode and malformed bytes, plus 17,000 profiles per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.packageText_composition"
+    ],
+    "check": "difftest/go/doc/package-render/check.go",
+    "control": "coverage/packages/go/doc/controls/PackageRendering/main.go",
+    "review": "coverage/packages/go/doc/Package.Text.md"
+  },
+  "Package.Synopsis": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Synopsis.lean",
+    "model_symbol": "GoLean.Go.Doc.packageSynopsis",
+    "claim": "Selects the first sentence, suppresses configured illegal prefixes after lowercasing, and returns trimmed unwrapped text from the first parsed block only if it is a paragraph. Other first blocks or no blocks yield empty output. A parser panic propagates when the prefix does not suppress parsing.",
+    "limits": "Models the source-shaped UTF-8 sentence scan, prefix filtering, and final whitespace trim. The kernel proves branch behavior and composition relative to scanner output. Sentence cutoff and byte-level trimming are checked by differential tests. Comment parsing and text rendering are delegated and exercised with independently configured callback fixtures plus literal outputs. Concurrent updates to IllegalPrefixes, panic payload, and storage identity are outside scope.",
+    "configurations": "Direct go/doc calls on Go 1.27.0 darwin/arm64. 51,017 profiles per declaration: 17 literal and boundary cases, plus 17,000 per PCG seed (17,0), (103,0), and (2027,0). Covers zero, nil and parsed receivers, mutable prefix lists, malformed UTF-8, uppercase abbreviation and full-width punctuation, paragraph/block filtering, and nil lookup callbacks.",
+    "theorems": [
+      "GoLean.Go.Doc.packageSynopsis_illegal",
+      "GoLean.Go.Doc.packageSynopsis_paragraph",
+      "GoLean.Go.Doc.packageSynopsis_emptyOrOther",
+      "GoLean.Go.Doc.packageSynopsis_parserPanic"
+    ],
+    "check": "difftest/go/doc/synopsis/check.go",
+    "control": "coverage/packages/go/doc/controls/Synopsis/main.go",
+    "review": "coverage/packages/go/doc/Package.Synopsis.md"
+  },
+  "Synopsis": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Synopsis.lean",
+    "model_symbol": "GoLean.Go.Doc.synopsis",
+    "claim": "Runs the package synopsis method with a zero-valued package and the current illegal-prefix list, preserving its result.",
+    "limits": "Models the source-shaped UTF-8 sentence scan, prefix filtering, and final whitespace trim. The kernel proves branch behavior and composition relative to scanner output. Sentence cutoff and byte-level trimming are checked by differential tests. Comment parsing and text rendering are delegated and exercised with independently configured callback fixtures plus literal outputs. Concurrent updates to IllegalPrefixes, panic payload, and storage identity are outside scope.",
+    "configurations": "Direct go/doc calls on Go 1.27.0 darwin/arm64. 51,017 profiles per declaration: 17 literal and boundary cases, plus 17,000 per PCG seed (17,0), (103,0), and (2027,0). Covers zero, nil and parsed receivers, mutable prefix lists, malformed UTF-8, uppercase abbreviation and full-width punctuation, paragraph/block filtering, and nil lookup callbacks.",
+    "theorems": [
+      "GoLean.Go.Doc.synopsis_zeroPackage"
+    ],
+    "check": "difftest/go/doc/synopsis/check.go",
+    "control": "coverage/packages/go/doc/controls/Synopsis/main.go",
+    "review": "coverage/packages/go/doc/Synopsis.md"
+  },
+  "firstSentence": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Synopsis.lean",
+    "model_symbol": "GoLean.Go.Doc.firstSentence",
+    "claim": "Returns exactly the original bytes up to the first eligible sentence cutoff, or the whole input when none occurs. ASCII period cuts before a following space, tab, carriage return or newline unless preceded by exactly one uppercase rune. Ideographic or full-width full stop cuts at the next rune boundary.",
+    "limits": "Models scanning with pinned UTF-8 width and Unicode uppercase predicates. Lean proves the scanner selects the first candidate offset in scan order and preserves an exact input prefix. The independent Go oracle uses a rune-position list. Storage identity and resource exhaustion are outside scope.",
+    "configurations": "Direct in-package Go 1.27.0 darwin/arm64. 51,015 profiles: 15 literal boundaries including full-width punctuation, uppercase abbreviation, malformed bytes and preserved whitespace, plus 17,000 per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.firstSentence_exactCut",
+      "GoLean.Go.Doc.firstSentence_prefix"
+    ],
+    "check": "difftest/go/doc/first-sentence/check.go",
+    "review_sources": [
+      "difftest/go/doc/first-sentence/testdata/first_sentence_test.go",
+      "difftest/go/doc/first-sentence-review/testdata/sentence_test.go"
+    ],
+    "control": "difftest/go/doc/first-sentence-review/main.go",
+    "review": "coverage/packages/go/doc/firstSentence.md"
+  },
+  "fields": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/ASTHelpers.lean",
+    "check": "difftest/go/doc/ast-helpers/check.go",
+    "review_sources": [
+      "difftest/go/doc/ast-helpers/testdata/ast_helpers_test.go",
+      "difftest/go/doc/ast-shapes-review/testdata/review_test.go"
+    ],
+    "configurations": "Same-package Go overlay and compiled Lean. 135 fixed branch combinations and 51,000 sampled profiles from PCG seeds (17,0), (103,0), and (2027,0), totaling 51,135 each.",
+    "model_symbol": "GoLean.Go.Doc.fields",
+    "claim": "Returns a struct's field slice or an interface's method slice unchanged, flags only structs, and returns nil for other expression kinds. A typed nil struct or interface expression panics.",
+    "limits": "Lean projects slice nilness, capacity and ordered field identities. The native check also compares backing addresses when the returned slice has storage. Other AST expression contents and panic payload are outside scope.",
+    "theorems": [
+      "GoLean.Go.Doc.fields_struct",
+      "GoLean.Go.Doc.fields_interface",
+      "GoLean.Go.Doc.fields_other",
+      "GoLean.Go.Doc.fields_typedNil"
+    ],
+    "control": "difftest/go/doc/ast-shapes-review/main.go",
+    "review": "coverage/packages/go/doc/fields.md"
+  },
+  "copyConstType": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/ASTHelpers.lean",
+    "check": "difftest/go/doc/ast-helpers/check.go",
+    "review_sources": [
+      "difftest/go/doc/ast-helpers/testdata/ast_helpers_test.go",
+      "difftest/go/doc/ast-shapes-review/testdata/review_test.go"
+    ],
+    "configurations": "Same-package Go overlay and compiled Lean. 135 fixed branch combinations and 51,000 sampled profiles from PCG seeds (17,0), (103,0), and (2027,0), totaling 51,135 each.",
+    "model_symbol": "GoLean.Go.Doc.copyConstType",
+    "claim": "Rebuilds plain identifiers and selectors with identifier qualifiers, preserves names, sets the new identifier or qualifier position, and resets selector-member position and object links. Other expression shapes return nil, and nil pointers reached by the source cause panic.",
+    "limits": "Lean models output name bytes, positions, unsupported shapes and panic occurrence. The native check additionally checks fresh node identity across calls, cleared object pointers, and unchanged input identifiers. It samples constructed ASTs with identifier names and native token.Pos values.",
+    "theorems": [
+      "GoLean.Go.Doc.copyConstType_ident",
+      "GoLean.Go.Doc.copyConstType_selector",
+      "GoLean.Go.Doc.copyConstType_unsupported",
+      "GoLean.Go.Doc.copyConstType_typedNil"
+    ],
+    "control": "difftest/go/doc/ast-shapes-review/main.go",
+    "review": "coverage/packages/go/doc/copyConstType.md"
+  },
+  "specNames": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/SpecNames.lean",
+    "model_symbol": "GoLean.Go.Doc.specNames",
+    "claim": "Returns identifier names in spec order and identifier order, preserving duplicates and raw string contents. A failed value-spec assertion, a typed-nil value spec or a nil identifier panics.",
+    "limits": "Projects AST nodes to ordered name lists and invalid variants. The kernel theorem preserves all supplied name values for any name type and proves the panic outcome. It projects exact panic payloads, allocation and capacity away. The Go comparison checks that even an empty successful result is a nonnil slice.",
+    "configurations": "Native Go 1.27.0 darwin/arm64 same-package overlay and compiled Lean agreed on 10 boundaries and 51,000 sampled profiles from PCG seed pairs (17,0), (103,0), and (2027,0). Names include empty strings, Unicode, NUL and a malformed UTF-8 byte.",
+    "theorems": [
+      "GoLean.Go.Doc.specNames_spec"
+    ],
+    "check": "difftest/go/doc/spec-names/check.go",
+    "review_sources": [
+      "difftest/go/doc/spec-names/testdata/spec_names_test.go",
+      "difftest/go/doc/spec-names/review/spec_names_test.go.txt"
+    ],
+    "control": "difftest/go/doc/spec-names/review/main.go",
+    "review": "coverage/packages/go/doc/specNames.md"
+  },
+  "hasExportedName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/HasExportedName.lean",
+    "model_symbol": "GoLean.Go.Doc.hasExportedName",
+    "claim": "Scans identifiers in order and returns true at the first exported name, panics at the first nil entry reached, and returns false when neither occurs.",
+    "limits": "Models identifier names as raw bytes and nonnil identifiers by their names. Uses the existing Go UTF-8 first-rune and Unicode uppercase models, independent of identifier validity and object links. Nil and nonnil empty lists both return false. Models panic occurrence without its payload.",
+    "configurations": "Same-package pinned Go overlay and compiled Lean, with a separate Unicode Lu and first-rune reference. 256 singleton byte cases, 16 additional sequence and Unicode boundaries, and 51,000 sampled profiles from PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.hasExportedName_first",
+      "GoLean.Go.Doc.hasExportedName_valid"
+    ],
+    "check": "difftest/go/doc/has-exported-name/check.go",
+    "review_sources": [
+      "difftest/go/doc/has-exported-name/testdata/has_exported_name_test.go",
+      "difftest/go/doc/ast-scan-review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/ast-scan-review/main.go",
+    "review": "coverage/packages/go/doc/hasExportedName.md"
+  },
+  "lastComment": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/LastComment.lean",
+    "model_symbol": "GoLean.Go.Doc.lastComment",
+    "claim": "A nil block or no eligible group returns (0, nil). Otherwise, returns the slice index and original pointer of the final group whose start is at or after the block start, before the first such group whose end exceeds the block end. Both containment boundaries are inclusive.",
+    "limits": "Models the native AST Pos and End results as integer spans and identifies the original pointer by its index. The model accepts comment groups in slice order, including unsorted order. Nil group pointers, groups containing no comments, and malformed ASTs whose position methods panic are excluded.",
+    "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean compared with the same prefix-bounded reverse search. Eleven fixed cases and 60,000 generated cases with PCG seeds 17, 2718 and 65537, stream 0, including sorted and unsorted groups, nil blocks and inclusive boundaries.",
+    "theorems": [
+      "GoLean.Go.Doc.lastComment_spec"
+    ],
+    "check": "difftest/go/doc/last-comment/check.go",
+    "review_sources": [
+      "difftest/go/doc/last-comment/testdata/last_comment_test.go",
+      "difftest/go/doc/ast-scan-review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/ast-scan-review/main.go",
+    "review": "coverage/packages/go/doc/lastComment.md"
+  },
+  "isExampleSuffix": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/ExampleSuffix.lean",
+    "model_symbol": "GoLean.Go.Doc.isExampleSuffix",
+    "claim": "Accepts a nonempty string exactly when its first decoded rune belongs to Unicode’s lowercase category.",
+    "limits": "Uses the existing pinned UTF-8 and Unicode models. The theorem proves how the decoded width and lowercase result determine acceptance. The native oracle compares the Unicode lowercase table, including malformed first bytes.",
+    "configurations": "Native Go 1.27.0 darwin/arm64 same-package overlay and compiled Lean agreed on 1,862 boundary profiles and 51,000 sampled profiles from PCG seed pairs (17,0), (103,0), and (2027,0). Includes every single-byte string and both native signed index extrema.",
+    "theorems": [
+      "GoLean.Go.Doc.isExampleSuffix_spec"
+    ],
+    "check": "difftest/go/doc/example-suffix/check.go",
+    "review_sources": [
+      "difftest/go/doc/example-suffix/testdata/example_suffix_test.go",
+      "difftest/go/doc/example-suffix/review/example_suffix_test.go.txt"
+    ],
+    "control": "difftest/go/doc/example-suffix/review/main.go",
+    "review": "coverage/packages/go/doc/isExampleSuffix.md"
+  },
+  "splitExampleName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/ExampleSuffix.lean",
+    "model_symbol": "GoLean.Go.Doc.splitExampleName",
+    "claim": "Treats the byte-length index as an unsuffixed name, rejects the final-byte index with empty outputs, and otherwise returns the exact byte slices and validates the suffix. An invalid slice index panics.",
+    "limits": "Indexes are signed native integers and strings are raw bytes. The function does not inspect the skipped byte. The empty string at index -1 takes the final-byte branch before slice bounds. Exact panic payload and backing identity are outside scope.",
+    "configurations": "Native Go 1.27.0 darwin/arm64 same-package overlay and compiled Lean agreed on 1,862 boundary profiles and 51,000 sampled profiles from PCG seed pairs (17,0), (103,0), and (2027,0). Includes every single-byte string and both native signed index extrema.",
+    "theorems": [
+      "GoLean.Go.Doc.splitExampleName_end",
+      "GoLean.Go.Doc.splitExampleName_final",
+      "GoLean.Go.Doc.splitExampleName_window",
+      "GoLean.Go.Doc.splitExampleName_bounds"
+    ],
+    "check": "difftest/go/doc/example-suffix/check.go",
+    "review_sources": [
+      "difftest/go/doc/example-suffix/testdata/example_suffix_test.go",
+      "difftest/go/doc/example-suffix/review/example_suffix_test.go.txt"
+    ],
+    "control": "difftest/go/doc/example-suffix/review/main.go",
+    "review": "coverage/packages/go/doc/splitExampleName.md"
+  },
+  "filterIdentList": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/IdentList.lean",
+    "check": "difftest/go/doc/ident-list/check.go",
+    "review_sources": [
+      "difftest/go/doc/ident-list/testdata/ident_list_test.go",
+      "difftest/go/doc/sorted-ident-review/testdata/review_test.go"
+    ],
+    "configurations": "Same-package pinned Go overlay and compiled Lean. All 364 ternary sequences through length five, nil slice, 16 Unicode/storage boundaries and 51,000 sampled profiles from PCG seeds (17,0), (103,0), and (2027,0), totaling 51,381 per declaration.",
+    "model_symbol": "GoLean.Go.Doc.filterIdentList",
+    "claim": "Compacts exported identifiers in order into the original backing prefix and returns that alias slice with unchanged capacity and nilness. The first nil entry causes a panic after preceding writes.",
+    "limits": "Models raw identifier names, pointer identity tokens, and full backing contents. The native comparison observes returned aliasing and capacity. Panic payload, concurrent mutation, and malformed slice headers are outside scope.",
+    "theorems": [
+      "GoLean.Go.Doc.filterIdentList_spec"
+    ],
+    "control": "difftest/go/doc/sorted-ident-review/main.go",
+    "review": "coverage/packages/go/doc/filterIdentList.md"
+  },
+  "updateIdentList": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/IdentList.lean",
+    "check": "difftest/go/doc/ident-list/check.go",
+    "review_sources": [
+      "difftest/go/doc/ident-list/testdata/ident_list_test.go",
+      "difftest/go/doc/sorted-ident-review/testdata/review_test.go"
+    ],
+    "configurations": "Same-package pinned Go overlay and compiled Lean. All 364 ternary sequences through length five, nil slice, 16 Unicode/storage boundaries and 51,000 sampled profiles from PCG seeds (17,0), (103,0), and (2027,0), totaling 51,381 per declaration.",
+    "model_symbol": "GoLean.Go.Doc.updateIdentList",
+    "claim": "Replaces each private identifier with the shared underscore pointer, preserves exported identities, and reports whether an exported name was seen. The first nil entry causes a panic after preceding writes.",
+    "limits": "Models raw identifier names, the shared underscore identity, and full backing contents. The native comparison distinguishes the package singleton from newly allocated identifiers with the same spelling. Panic payload and concurrency are outside scope.",
+    "theorems": [
+      "GoLean.Go.Doc.updateIdentList_spec"
+    ],
+    "control": "difftest/go/doc/sorted-ident-review/main.go",
+    "review": "coverage/packages/go/doc/updateIdentList.md"
+  },
+  "sortedKeys": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/SortedKeys.lean",
+    "model_symbol": "GoLean.Go.Doc.sortedKeys",
+    "claim": "Returns a nonnil slice holding each map key exactly once in ascending byte-lexicographic order, independent of map traversal order and values. Nil and empty maps both yield a nonnil empty slice.",
+    "limits": "Projects a map to nil or a complete duplicate-free enumeration of raw string keys. The model uses a lexicographic sort abstraction and excludes the internals of Go's delegated slices.Sort and slice allocation details beyond nilness.",
+    "configurations": "Pinned same-package Go on darwin/arm64 and compiled Lean compared with an independent bytewise insertion oracle. Eight fixed cases and 60,000 generated cases with PCG seeds 17, 2718 and 65537, stream 0, including prefixes, arbitrary bytes, overwrites, varying values, and nil and empty maps.",
+    "theorems": [
+      "GoLean.Go.Doc.sortedKeys_spec",
+      "GoLean.Go.Doc.sortedKeys_strict",
+      "GoLean.Go.Doc.sortedKeys_orderIndependent"
+    ],
+    "check": "difftest/go/doc/sorted-keys/check.go",
+    "review_sources": [
+      "difftest/go/doc/sorted-keys/testdata/sorted_keys_test.go",
+      "difftest/go/doc/sorted-ident-review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/sorted-ident-review/main.go",
+    "review": "coverage/packages/go/doc/sortedKeys.md"
+  },
+  "lookupTypeParam": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/TypeParam.lean",
+    "model_symbol": "GoLean.Go.Doc.lookupTypeParam",
+    "claim": "Returns the original identifier at the first exact byte-name match in field and name order, returns nil if there is no match, and panics if a nil field or identifier is reached first.",
+    "limits": "Projects field traversal to ordered raw names with identity tokens and nil entries. Panic payload, other AST metadata and concurrent mutation are outside scope.",
+    "configurations": "Same-package pinned Go overlay and compiled Lean. Eight fixed cases and 51,000 sampled profiles from PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.lookupTypeParam_first",
+      "GoLean.Go.Doc.lookupTypeParam_nil"
+    ],
+    "check": "difftest/go/doc/type-param/check.go",
+    "review_sources": [
+      "difftest/go/doc/type-param/testdata/type_param_test.go",
+      "difftest/go/doc/type-param/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/type-param/review/main.go",
+    "review": "coverage/packages/go/doc/lookupTypeParam.md"
+  },
+  "sortingName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/SortingName.lean",
+    "model_symbol": "GoLean.Go.Doc.sortingName",
+    "claim": "Returns the raw name of the first identifier of a sole value spec and the empty string for other declarations. A nil declaration, typed-nil sole value spec, missing first identifier, or nil first identifier panics when reached.",
+    "limits": "Projects declarations to spec cardinality, inspected spec kind, and identifier names. Models nil interfaces, typed-nil values, empty names and malformed UTF-8 bytes. Ignored AST fields and panic payload are outside scope.",
+    "configurations": "Same-package pinned Go overlay and compiled Lean. All 256 one-byte names, 40 fixed declaration-shape combinations and 51,000 sampled profiles from PCG seeds (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.sortingName_first",
+      "GoLean.Go.Doc.sortingName_noValue",
+      "GoLean.Go.Doc.sortingName_other",
+      "GoLean.Go.Doc.sortingName_panics"
+    ],
+    "check": "difftest/go/doc/sorting-name/check.go",
+    "review_sources": [
+      "difftest/go/doc/sorting-name/testdata/sorting_name_test.go",
+      "difftest/go/doc/sorting-name/review/sorting_name_test.go.txt"
+    ],
+    "control": "difftest/go/doc/sorting-name/review/main.go",
+    "review": "coverage/packages/go/doc/sortingName.md"
+  },
+  "hasIota": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/HasIota.lean",
+    "model_symbol": "GoLean.Go.Doc.hasIota",
+    "claim": "Returns true exactly when the finite preorder traversal of a spec visits an identifier whose raw name is iota and whose Obj pointer is nil.",
+    "limits": "Models the valid finite go/ast traversal as an ordered stream of projected identifiers and non-identifier nodes. Does not verify go/ast traversal or object resolution, malformed nodes that panic, cyclic ASTs, or concurrent mutation. Obj nil is the observed criterion, including synthetic names and selector components.",
+    "configurations": "Direct same-package pinned Go overlay and compiled Lean, 12 fixed spec/identifier boundaries and 51,000 nested value-spec profiles at PCG seed pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.hasIota_iff"
+    ],
+    "check": "difftest/go/doc/has-iota/check.go",
+    "review_sources": [
+      "difftest/go/doc/has-iota/testdata/has_iota_test.go",
+      "difftest/go/doc/has-iota/review/has_iota_test.go.txt"
+    ],
+    "control": "difftest/go/doc/has-iota/review/main.go",
+    "review": "coverage/packages/go/doc/hasIota.md"
+  },
+  "recvParam": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/RecvParam.lean",
+    "model_symbol": "GoLean.Go.Doc.recvParam",
+    "claim": "Returns the exact raw name bytes of a nonnil *ast.Ident, panics for a typed-nil *ast.Ident, and returns BADPARAM for every other expression including a nil interface and other typed-nil pointers.",
+    "limits": "Models dynamic type discrimination, pointer presence and raw name bytes. Other expression fields and identifier metadata are ignored by the source. Panic payload and concurrency are outside scope.",
+    "configurations": "Direct same-package pinned Go overlay and compiled Lean. All 256 one-byte names, 11 fixed profiles, and 51,000 names sampled at PCG seed pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.recvParam_ident",
+      "GoLean.Go.Doc.recvParam_nilIdent",
+      "GoLean.Go.Doc.recvParam_other"
+    ],
+    "check": "difftest/go/doc/recv-param/check.go",
+    "review_sources": [
+      "difftest/go/doc/recv-param/testdata/recv_param_test.go",
+      "difftest/go/doc/recv-param/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/recv-param/review/main.go",
+    "review": "coverage/packages/go/doc/recvParam.md"
+  },
+  "recvString": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/RecvString.lean",
+    "model_symbol": "GoLean.Go.Doc.recvString",
+    "claim": "Renders raw identifier names, pointer stars and nested generic argument groups in order, preserving comma-space separators and bracket placement. Uses BADRECV for unsupported receivers or empty index lists and BADPARAM for unsupported parameters. Dereferencing a supported typed nil node panics; an empty index list does not inspect its base.",
+    "limits": "Models finite acyclic receiver spines and projects AST kinds, child fields and raw identifier bytes. Delegates parameter formatting to recvParam. The theorem characterizes a normalized successful byte layout and panic propagation. AST positions, pointer identity, allocation, stack exhaustion, and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 and compiled Lean compared with the same independent receiver-spine normalizer. Seventeen fixed cases and 60,000 PCG profiles using seeds 17, 2718 and 65537, stream 0. Covers pointer and generic nesting, nil interfaces and typed nils, invalid UTF-8 bytes, fallback values and empty index lists.",
+    "theorems": [
+      "GoLean.Go.Doc.recvString_spec"
+    ],
+    "check": "difftest/go/doc/recv-string/check.go",
+    "review_sources": [
+      "difftest/go/doc/recv-string/testdata/recv_string_test.go",
+      "difftest/go/doc/recv-string/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/recv-string/review/main.go",
+    "review": "coverage/packages/go/doc/recvString.md"
+  },
+  "filterFuncs": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/FilterFuncs.lean",
+    "model_symbol": "GoLean.Go.Doc.filterFuncs",
+    "claim": "Stably compacts accepted function pointers into the original backing prefix and leaves the suffix untouched. Calls the filter in input order with exact name bytes and stops at a reached nil entry, nil filter or callback panic. Writes before panic remain visible.",
+    "limits": "Models callbacks by their successive accept, reject or panic effects and exact input-name trace. Callbacks do not change the slice or Func data. Go checks backing state also during each callback and verifies return view identity, capacity and nilness. The Lean proof describes final backing, length, nilness and call trace. Panic payload, callback internals, concrete addresses, and concurrency are outside scope.",
+    "configurations": "Direct same-package pinned Go overlay and compiled Lean. Eight fixed cases and 51,000 sampled profiles from PCG seed pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.filterFuncs_spec"
+    ],
+    "check": "difftest/go/doc/filter-funcs/check.go",
+    "review_sources": [
+      "difftest/go/doc/filter-funcs/testdata/filter_funcs_test.go",
+      "difftest/go/doc/filter-funcs/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/filter-funcs/review/main.go",
+    "review": "coverage/packages/go/doc/filterFuncs.md"
+  },
+  "filterValues": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/FilterValues.lean",
+    "model_symbol": "GoLean.Go.Doc.filterValues",
+    "claim": "Stably compacts values whose declarations match, preserving nilness, capacity and backing storage. Visits declaration names in order until the first acceptance or panic and keeps the backing writes completed before a panic.",
+    "limits": "Projects AST declarations to matchDecl's ordered stream of visited names or invalid dereferences. The native driver supplies actual value and type specs, including named fields and methods, and checks extraction, short-circuiting, and aliasing. Lean proves scan and backing contents against the projected stream. Callbacks may return per-visit answers or panic and may observe the backing, but may not mutate the slice or AST. Panic payloads are outside scope.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 and compiled Lean compared against an independent visit and stable compaction expectation. Twelve fixed cases and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0. Covers repeated pointers, nil entries, short-circuiting, binary names and spare backing.",
+    "theorems": [
+      "GoLean.Go.Doc.filterValues_spec",
+      "GoLean.Go.Doc.filterValues_matchOrder"
+    ],
+    "check": "difftest/go/doc/filter-values/check.go",
+    "review_sources": [
+      "difftest/go/doc/filter-values/testdata/filter_values_test.go",
+      "difftest/go/doc/filter-values/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/filter-values/review/main.go",
+    "review": "coverage/packages/go/doc/filterValues.md"
+  },
+  "matchFields": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/MatchFields.lean",
+    "model_symbol": "GoLean.Go.Doc.matchFields",
+    "claim": "Calls the filter with exact identifier name bytes in field order then name order, skipping unnamed fields. Returns true at the first acceptance or false on exhaustion. A reached nil field, nil identifier, nil callback call, or callback panic aborts without later calls.",
+    "limits": "Models callbacks by their successive accept, reject or panic effects and the exact callback name trace. The callback may use call history but does not mutate field lists, identifiers, or their names. Other AST metadata, callback internals, panic payload and concurrency are outside scope.",
+    "configurations": "Direct same-package pinned Go overlay and compiled Lean. Twelve fixed cases and 51,000 sampled nested field-list profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.matchFields_spec"
+    ],
+    "check": "difftest/go/doc/match-fields/check.go",
+    "review_sources": [
+      "difftest/go/doc/match-fields/testdata/match_fields_test.go",
+      "difftest/go/doc/match-fields/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/match-fields/review/main.go",
+    "review": "coverage/packages/go/doc/matchFields.md"
+  },
+  "matchDecl": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/MatchDecl.lean",
+    "model_symbol": "GoLean.Go.Doc.matchDecl",
+    "claim": "Visits value names in declaration order, or visits a type's name before its struct fields or interface methods. Ignores other specs and type parameters. Stops at the first successful filter result or a panic, preserving the exact callback trace.",
+    "limits": "Projects relevant AST kinds, names and pointer presence and delegates ordered name traversal to matchFields. Callback results and panic occurrence are recorded at each visit. Callback effects that mutate the AST and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 and compiled Lean compared against an independent visit expectation. Fifteen fixed cases and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0. Covers multi-spec declarations, nil receiver, callbacks and nodes, raw byte names, named and unnamed fields, ignored type parameters and early exit before panic.",
+    "theorems": [
+      "GoLean.Go.Doc.matchDecl_spec",
+      "GoLean.Go.Doc.matchDecl_nil"
+    ],
+    "check": "difftest/go/doc/match-decl/check.go",
+    "review_sources": [
+      "difftest/go/doc/match-decl/testdata/match_decl_test.go",
+      "difftest/go/doc/match-decl/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/match-decl/review/main.go",
+    "review": "coverage/packages/go/doc/matchDecl.md"
+  },
+  "filterTypes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/FilterTypes.lean",
+    "model_symbol": "GoLean.Go.Doc.filterTypes",
+    "claim": "Stably compacts types that match directly or have a remaining const, var, func or method after filtering. Direct matches leave members untouched. Otherwise filters members in that order. On panic, earlier writes and successful header assignments survive, including backing writes from a nested filter whose header assignment never runs.",
+    "limits": "Models callbacks by projected responses and name trace, without input mutation. Type records and nested member backing stores are disjoint, excluding repeated Type pointers and aliased member slices. The wrapper reuses the declaration and nested filter models. Native profiles use single-name ValueSpec declarations and singleton raw-byte names. Concrete addresses, integer overflow under impossible backing sizes, panic payload and concurrency are outside scope.",
+    "configurations": "Direct same-package pinned Go overlay and compiled Lean. Ten fixed cases and 51,000 sampled nested slice profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.filterTypes_spec",
+      "GoLean.Go.Doc.filterTypes_directMatch",
+      "GoLean.Go.Doc.filterTypes_varPanic"
+    ],
+    "check": "difftest/go/doc/filter-types/check.go",
+    "review_sources": [
+      "difftest/go/doc/filter-types/testdata/filter_types_test.go",
+      "difftest/go/doc/filter-types/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/filter-types/review/main.go",
+    "review": "coverage/packages/go/doc/filterTypes.md"
+  },
+  "Package.Filter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/PackageFilter.lean",
+    "model_symbol": "GoLean.Go.Doc.packageFilter",
+    "claim": "Filters Consts, Vars, Types and Funcs in that order, then clears Doc. On panic, preserves completed slice assignments and backing writes, leaves the failing slice header and later fields unchanged, and returns no result. A nil package receiver panics before calling the filter.",
+    "limits": "Composes the pinned filterValues, filterTypes and filterFuncs models. Slice and nested type state are projected by length, nilness and backing identities, with independent storage between package fields and type members. The native driver verifies capacity, alias-visible backing, callback trace, and selected unrelated package metadata. Callbacks do not mutate the AST or package, and panic payload is outside scope.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 and compiled Lean compared against an independent staged-compaction oracle. Twelve fixed cases and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0. Covers panics in each stage, direct and indirect type matches, nested member updates, spare capacity, and nil receiver or callback.",
+    "theorems": [
+      "GoLean.Go.Doc.packageFilter_spec",
+      "GoLean.Go.Doc.packageFilter_nil"
+    ],
+    "check": "difftest/go/doc/package-filter/check.go",
+    "review_sources": [
+      "difftest/go/doc/package-filter/testdata/package_filter_test.go",
+      "difftest/go/doc/package-filter/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/package-filter/review/main.go",
+    "review": "coverage/packages/go/doc/Package.Filter.md"
+  },
+  "noteBodies": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/NoteBodies.lean",
+    "model_symbol": "GoLean.Go.Doc.noteBodies",
+    "claim": "Returns nil for an empty input slice, returns the exact raw bodies in order for a nonempty slice of live notes, and panics if a nil note is reached.",
+    "limits": "Models note pointers by their presence and Body bytes. Other fields, return capacity and storage identity, allocator failures, concurrency and panic payload are outside scope. Native checks also verify that input pointers and bodies are unchanged.",
+    "configurations": "Direct same-package pinned Go overlay and compiled Lean. All 256 one-byte bodies, nine fixed cases, and 51,000 sampled profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.noteBodies_spec"
+    ],
+    "check": "difftest/go/doc/note-bodies/check.go",
+    "review_sources": [
+      "difftest/go/doc/note-bodies/testdata/note_bodies_test.go",
+      "difftest/go/doc/note-bodies/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/note-bodies/review/main.go",
+    "review": "coverage/packages/go/doc/noteBodies.md"
+  },
+  "sortedValues": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/SortedValues.lean",
+    "model_symbol": "GoLean.Go.Doc.sortedValues",
+    "claim": "Selects values with the requested declaration token, then sorts by the raw sortingName and signed declaration order. Returns a nonnil independent slice with input-sized capacity and nil spare entries. A nil value or declaration panics during selection. A malformed sort key panics only when a comparison reads it.",
+    "limits": "Reuses the pinned sortingName and slices.SortFunc models, preserving the delegated tie order in the comparison. Lean proves the exact input selection and sort dispatch, and that zero or one matching values need no key evaluation in the named cases. Native tests independently check selected identities, key ordering, fresh backing and spare entries. Pointer allocation and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 and compiled Lean compared for exact retained pointer identities and order. Fifteen fixed cases and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0. Covers ties, repeated pointers, signed order extrema, invalid UTF-8 bytes, nil values, malformed keys, and mixed tokens.",
+    "theorems": [
+      "GoLean.Go.Doc.sortedValues_spec",
+      "GoLean.Go.Doc.sortedValues_empty",
+      "GoLean.Go.Doc.sortedValues_single"
+    ],
+    "check": "difftest/go/doc/sorted-values/check.go",
+    "review_sources": [
+      "difftest/go/doc/sorted-values/testdata/sorted_values_test.go",
+      "difftest/go/doc/sorted-values/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/sorted-values/review/main.go",
+    "review": "coverage/packages/go/doc/sortedValues.md"
+  },
+  "sortedFuncs": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/SortedFuncs.lean",
+    "model_symbol": "GoLean.Go.Doc.sortedFuncs",
+    "claim": "Returns a nonnil slice with capacity equal to the map size, containing the original non-conflict method pointers selected by allMethods, Level zero, or a non-exported origin after removing one star, sorted lexicographically by raw Name bytes. A nil map value panics.",
+    "limits": "Models map enumeration as a list and sorting as a sorted permutation. Equal-name tie order and allocation identity are outside scope. Native sampled maps use distinct names and verify nonnil output, capacity and unchanged input map. Panic payload, allocator failures and concurrency are outside scope.",
+    "configurations": "Direct same-package pinned Go overlay and compiled Lean. Ten fixed cases and 51,000 sampled method maps from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.sortedFuncs_spec",
+      "GoLean.Go.Doc.sortedFuncs_nilEntry"
+    ],
+    "check": "difftest/go/doc/sorted-funcs/check.go",
+    "review_sources": [
+      "difftest/go/doc/sorted-funcs/testdata/sorted_funcs_test.go",
+      "difftest/go/doc/sorted-funcs/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/sorted-funcs/review/main.go",
+    "review": "coverage/packages/go/doc/sortedFuncs.md"
+  },
+  "sortedTypes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/SortedTypes.lean",
+    "model_symbol": "GoLean.Go.Doc.sortedTypes",
+    "claim": "Builds one Type record per named type, copies Doc, Name and Decl, obtains constants and variables separately, always includes eligible factories, and applies allMethods to methods alone. Returns a nonnil slice sorted by raw type name, with capacity equal to the map size. Nil input entries and failing member sorts panic.",
+    "limits": "Reuses the pinned sortedValues and sortedFuncs models. Map input is projected to an enumeration. Equal-name ordering is projected out for the outer types, factories and methods, while the value sort retains exact delegated tie order. Theorems prove an ordered permutation of successfully built types and exact singleton dispatch. Native fixtures verify fresh outer records and original member and declaration identities. Allocation details and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 and compiled Lean compared for result metadata, exact value order, member identities and projected equal-name groups. Twelve fixed cases and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0. Covers conflicting and promoted methods, duplicate names, malformed values, raw bytes and nil input or members.",
+    "theorems": [
+      "GoLean.Go.Doc.sortedTypes_spec",
+      "GoLean.Go.Doc.sortedTypes_single",
+      "GoLean.Go.Doc.sortedTypes_empty"
+    ],
+    "check": "difftest/go/doc/sorted-types/check.go",
+    "review_sources": [
+      "difftest/go/doc/sorted-types/testdata/sorted_types_test.go",
+      "difftest/go/doc/sorted-types/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/sorted-types/review/main.go",
+    "review": "coverage/packages/go/doc/sortedTypes.md"
+  },
+  "reader.readNote": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/ReadNote.lean",
+    "model_symbol": "GoLean.Go.Doc.readNote",
+    "claim": "Recognizes an anchored uppercase note marker with a nonempty UID and optional colon, cleans the suffix, and appends the note to the matching bucket using the first comment position and last comment end. Missing marker or empty cleaned body leaves the map untouched. Nil receiver or nil notes map panics when an append is needed.",
+    "limits": "Models ast.CommentGroup.Text as projected raw bytes or panic and projects comment endpoints from Go. A dedicated byte scanner models the anchored marker grammar and the body uses the existing clean model. Output is the changed bucket including prior notes, or no change. Native checks original buckets, exact marker and UID bytes, body, and endpoints. Panic payload, allocation and concurrency are outside scope. Scanner correspondence to the pinned regular expression is checked by differential evidence. The kernel theorems characterize append, suppression and panic over scanner results.",
+    "configurations": "Direct same-package pinned Go overlay and compiled Lean. Eighteen fixed cases and 51,000 sampled line/block comment profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.readNote_skip",
+      "GoLean.Go.Doc.readNote_append",
+      "GoLean.Go.Doc.readNote_nilStorage",
+      "GoLean.Go.Doc.readNote_commentFailure"
+    ],
+    "check": "difftest/go/doc/read-note/check.go",
+    "review_sources": [
+      "difftest/go/doc/read-note/testdata/read_note_test.go",
+      "difftest/go/doc/read-note/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/read-note/review/main.go",
+    "review": "coverage/packages/go/doc/reader.readNote.md"
+  },
+  "reader.readNotes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/ReadNotes.lean",
+    "model_symbol": "GoLean.Go.Doc.readNotes",
+    "claim": "Starts notes at anchored raw comment markers, passes each complete segment to readNote at the next marker or group end, and appends notes in encounter order. A nil group or comment panics without flushing an open note and preserves all earlier updates.",
+    "limits": "Reuses the pinned readNote model and projects CommentGroup.Text and source endpoints, provided independently by pinned Go for every valid contiguous group sublist. Theorems prove group composition, marker and continuation cases, and discarding an open note on nil comments. Native comparison checks result buckets, positions and earlier note identity. Allocation details, malformed comment lexemes that panic inside CommentGroup.Text, and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 and compiled Lean compared against an independent raw marker scan with pinned readNote on each segment. Fourteen fixed cases and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0. Covers multi-note groups, group separation, invalid markers, nil groups, comments, reader and notes map, and earlier bucket append.",
+    "theorems": [
+      "GoLean.Go.Doc.readNotes_appendGroups",
+      "GoLean.Go.Doc.readNotes_singleSegment",
+      "GoLean.Go.Doc.readNotes_adjacentMarkers",
+      "GoLean.Go.Doc.readNotes_unflushedOnNil",
+      "GoLean.Go.Doc.readNotes_nilGroup"
+    ],
+    "check": "difftest/go/doc/read-notes/check.go",
+    "review_sources": [
+      "difftest/go/doc/read-notes/testdata/read_notes_test.go",
+      "difftest/go/doc/read-notes/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/read-notes/review/main.go",
+    "review": "coverage/packages/go/doc/reader.readNotes.md"
+  },
+  "reader.readDoc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/ReadDoc.lean",
+    "model_symbol": "GoLean.Go.Doc.readDoc",
+    "claim": "Replaces an empty reader document with the exact comment-group text. Otherwise appends exactly one newline and the text, even when the text is empty. A nil reader or a comment text panic aborts without updating the document.",
+    "limits": "Models ast.CommentGroup.Text by its projected raw bytes or panic. The native comparison generates real line and block comment groups and checks the existing document on panic and representative unrelated reader fields. Comment formatting internals, allocation, concurrency and panic payload are outside scope.",
+    "configurations": "Direct same-package pinned Go overlay and compiled Lean. Fourteen fixed cases and 51,000 sampled reader/comment profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.readDoc_spec",
+      "GoLean.Go.Doc.readDoc_nilReceiver",
+      "GoLean.Go.Doc.readDoc_commentFailure"
+    ],
+    "check": "difftest/go/doc/read-doc/check.go",
+    "review_sources": [
+      "difftest/go/doc/read-doc/testdata/read_doc_test.go",
+      "difftest/go/doc/read-doc/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/read-doc/review/main.go",
+    "review": "coverage/packages/go/doc/reader.readDoc.md"
+  },
+  "reader.remember": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/Remember.lean",
+    "model_symbol": "GoLean.Go.Doc.remember",
+    "claim": "Records the interface type identity under the exact byte string key, initializing a nil fixmap and preserving other map entries. Appends nil identities and duplicates, reuses available slice capacity with writes visible through aliases, and otherwise grows into a fresh backing allocation with the old visible prefix followed by the new identity. A nil reader panics.",
+    "limits": "The model represents well-formed slice views in an abstract heap, with a fresh unused backing identity and sufficient growth capacity supplied by the delegated append runtime. Physical addresses, allocator failures and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 versus compiled Lean. Eight fixed cases and 60,000 randomized cases from PCG seeds 17, 2718 and 65537, stream 0. Covers nil receiver, nil map, missing key, stored nil slice, growth and spare capacity with offset, nil and duplicate identities, and arbitrary byte keys.",
+    "theorems": [
+      "GoLean.Go.Doc.remember_nil",
+      "GoLean.Go.Doc.remember_nilMap",
+      "GoLean.Go.Doc.remember_otherKeys",
+      "GoLean.Go.Doc.remember_reusesBacking",
+      "GoLean.Go.Doc.remember_growsBacking"
+    ],
+    "check": "difftest/go/doc/remember/check.go",
+    "review_sources": [
+      "difftest/go/doc/remember/testdata/remember_test.go",
+      "difftest/go/doc/remember/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/remember/review/main.go",
+    "review": "coverage/packages/go/doc/reader.remember.md"
+  },
+  "reader.lookupType": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/LookupType.lean",
+    "model_symbol": "GoLean.Go.Doc.lookupType",
+    "claim": "Returns nil for an empty name or underscore without consulting the reader. Returns the existing exact pointer including a present nil value. On a missing key inserts and returns a fresh placeholder with exact name bytes, zero metadata and initialized embedded, funcs and methods maps. A nil reader or nil type map panics for other names.",
+    "limits": "Models map lookup as a partial function and pointer identity as tags. Insertions are represented as updates for the one requested key. Native checks map mutation, pointer reuse on repeat lookup, non-aliasing with existing pointers, empty maps, and independent funcs/methods storage. Allocation failures, allocator identity, panic payload and concurrency are outside scope.",
+    "configurations": "Direct same-package pinned Go overlay and compiled Lean. All 256 one-byte names, twelve fixed cases and 51,000 sampled map/name profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.lookupType_ignored",
+      "GoLean.Go.Doc.lookupType_spec"
+    ],
+    "check": "difftest/go/doc/lookup-type/check.go",
+    "review_sources": [
+      "difftest/go/doc/lookup-type/testdata/lookup_type_test.go",
+      "difftest/go/doc/lookup-type/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/lookup-type/review/main.go",
+    "review": "coverage/packages/go/doc/reader.lookupType.md"
+  },
+  "reader.recordAnonymousField": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/AnonymousField.lean",
+    "model_symbol": "GoLean.Go.Doc.recordAnonymousField",
+    "claim": "Returns the base field name. Skips imported fields and nil parents. For local names it preserves nil lookups, marks the resolved type identity as embedded, and sets the parent edge to whether the outer expression itself is a StarExpr. A nil parent edge map panics after the mark and any new type insertion. A failed type lookup panics before either update.",
+    "limits": "Projects finite AST shapes without typed-nil pointers and reuses the baseTypeName and lookupType models. Byte strings use a reversible character-per-byte representation. The model describes writes to the named type and reader or parent maps as identity-keyed updates, with a supplied fresh identity. Unrelated map entries are outside the updates. Allocation failure, panic payload and stack exhaustion are outside scope.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 versus independent AST-construction expectations and compiled Lean. Ten fixed and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0. Covers pointer nesting, generic wrappers, imports, nil receiver, parent or maps, missing, stored nil and existing type entries, and self-embedding alias.",
+    "theorems": [
+      "GoLean.Go.Doc.recordAnonymousField_skip",
+      "GoLean.Go.Doc.recordAnonymousField_local"
+    ],
+    "check": "difftest/go/doc/anonymous-field/check.go",
+    "review_sources": [
+      "difftest/go/doc/anonymous-field/testdata/anonymous_field_test.go",
+      "difftest/go/doc/anonymous-field/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/anonymous-field/review/main.go",
+    "review": "coverage/packages/go/doc/reader.recordAnonymousField.md"
+  },
+  "reader.readType": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/ReadType.lean",
+    "model_symbol": "GoLean.Go.Doc.readType",
+    "claim": "Resolves the named type, updates its declaration and documentation with spec-over-declaration priority, consumes AST docs unless PreserveAST, then sets the struct flag and records anonymous fields in order. Retains earlier completed updates when a later operation panics.",
+    "limits": "Models comment text as projected bytes or panic and delegates type lookup and anonymous registration to existing models. Assumes finite base type expressions without typed-nil pointers inside anonymous field types, and raw ASCII embedded names. Represents parent records with initial doc and struct flag and no prior edges; the native comparison observes parent association, clearing, doc, struct status, and new embedding markers/edges. Concrete pointers, allocation, panic payload and concurrency are outside scope. The registered theorems characterize skipped lookup, documentation priority and writes committed before a documentation panic. Struct classification and anonymous-field integration are checked by the native differential.",
+    "configurations": "Direct same-package pinned Go overlay and compiled Lean. Sixteen fixed cases and 51,000 sampled reader/type profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.readType_skip",
+      "GoLean.Go.Doc.readType_specDoc",
+      "GoLean.Go.Doc.readType_docFailure"
+    ],
+    "check": "difftest/go/doc/read-type/check.go",
+    "review_sources": [
+      "difftest/go/doc/read-type/testdata/read_type_test.go",
+      "difftest/go/doc/read-type/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/read-type/review/main.go",
+    "review": "coverage/packages/go/doc/reader.readType.md"
+  },
+  "reader.readValue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/ReadValue.lean",
+    "model_symbol": "GoLean.Go.Doc.readValue",
+    "claim": "Associates a declaration with the sole sufficiently frequent visible local type, inheriting the last type for implicit constant specs. Conflicting types, hidden types and nil type entries route to the package. A successful append retains the declaration identity, doc, names in order and the prior global order, conditionally clears the AST doc, and increments that order. A failure during value construction retains any type inserted by lookup without appending or consuming the doc.",
+    "limits": "Source-shaped, using existing baseTypeName, reader visibility, lookupType and specNames models. Bounded to total spec length at most 2^51, where the Go float64 threshold has the exact rational floor. Models native order as a bit vector and spec slices as finite lists, with a projected CommentGroup.Text outcome and fresh type identity. AST expressions project to finite trees without typed-nil expression pointers. Panic payload, allocation and stack failures are outside scope.",
+    "configurations": "Same-package pinned Go 1.27.0 darwin/arm64 versus independent classification oracle and compiled Lean. Twelve fixed and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0. Covers conflicting and imported types, threshold rounding, nil specs/receivers/maps, const inheritance, PreserveAST, AllDecls, Unicode visibility, insertion before failure and native order overflow.",
+    "theorems": [
+      "GoLean.Go.Doc.readValue_noValue",
+      "GoLean.Go.Doc.readValue_association",
+      "GoLean.Go.Doc.readValue_append",
+      "GoLean.Go.Doc.readValue_failedNames"
+    ],
+    "check": "difftest/go/doc/read-value/check.go",
+    "review_sources": [
+      "difftest/go/doc/read-value/testdata/read_value_test.go",
+      "difftest/go/doc/read-value/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/read-value/review/main.go",
+    "review": "coverage/packages/go/doc/reader.readValue.md"
+  },
+  "reader.readFunc": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/ReadFunc.lean",
+    "model_symbol": "GoLean.Go.Doc.readFunc",
+    "claim": "Clears the function body unless PreserveAST. Routes methods to local receiver types and ordinary functions to the package or the sole eligible factory result, with a second eligible result causing package registration. Reports type placeholders created before return or panic.",
+    "limits": "Models finite projected receivers and result expressions, receiving the latter after the source removes one outer array or slice. Result-count failures, visibility, predeclared classification and methodSet.set effects are projected. Reuses baseTypeName, lookupType and lookupTypeParam. Native checks body and doc mutations, destination and retained placeholders. Detailed receiver display formatting, full methodSet.set internals, concurrent mutations and panic payload are outside scope. Wrapper branch proofs cover empty receiver, no results and a newly inserted local method owner; factory routing is source-shaped and compared.",
+    "configurations": "Direct same-package pinned Go overlay and compiled Lean. Seventeen fixed cases and 51,000 sampled reader/function profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.readFunc_emptyReceiver",
+      "GoLean.Go.Doc.readFunc_noResults",
+      "GoLean.Go.Doc.readFunc_addedMethod"
+    ],
+    "check": "difftest/go/doc/read-func/check.go",
+    "review_sources": [
+      "difftest/go/doc/read-func/testdata/read_func_test.go",
+      "difftest/go/doc/read-func/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/read-func/review/main.go",
+    "review": "coverage/packages/go/doc/reader.readFunc.md"
+  },
+  "methodSet.set": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/MethodSetSet.lean",
+    "model_symbol": "GoLean.Go.Doc.methodSetSet",
+    "claim": "Retains a documented entry before inspecting the replacement receiver or doc. Otherwise installs a fresh function under the exact byte name with the incoming declaration identity, projected documentation text, equal Recv and Orig, and zero promotion level. Only a successful installation can consume the AST doc, and PreserveAST prevents consumption. Nil-map assignments and failed dereferences leave the method map and AST unchanged.",
+    "limits": "Models a finite projected receiver list and reuses recvString for receiver formatting. CommentGroup.Text and its failure are projected. Body and unrelated AST fields are untouched by the source. Allocation failure, stack exhaustion, and panic payload are outside scope.",
+    "configurations": "Same-package pinned Go 1.27.0 darwin/arm64 versus independent branch expectations and compiled Lean. Twelve fixed and 60,000 randomized cases at PCG seeds 17, 2718 and 65537, stream 0. Covers nil map or declaration, nil name, stored nil, documented and undocumented collisions, explicit and malformed receivers, nil and malformed doc, arbitrary byte names, and preservation.",
+    "theorems": [
+      "GoLean.Go.Doc.methodSetSet_documented",
+      "GoLean.Go.Doc.methodSetSet_install",
+      "GoLean.Go.Doc.methodSetSet_failure",
+      "GoLean.Go.Doc.methodSetSet_nil"
+    ],
+    "check": "difftest/go/doc/method-set-set/check.go",
+    "review_sources": [
+      "difftest/go/doc/method-set-set/testdata/method_set_set_test.go",
+      "difftest/go/doc/method-set-set/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/method-set-set/review/main.go",
+    "review": "coverage/packages/go/doc/methodSet.set.md"
+  },
+  "methodSet.add": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/MethodSetAdd.lean",
+    "model_symbol": "GoLean.Go.Doc.methodSetAdd",
+    "claim": "Installs the exact incoming pointer if the old pointer is absent or nil or the new level is smaller; retains the old pointer at a smaller level; and installs a fresh conflict with only name and level set when levels match. A nil argument or nil map panics.",
+    "limits": "Models map lookup and the update at the exact raw name key. Projects pointer, declaration and example identities; allocation failures, concrete addresses, panic payload and concurrency are outside scope. Native checks verify both inputs and unrelated keys are unchanged, and conflict freshness even for the same incoming and existing pointer.",
+    "configurations": "Direct same-package pinned Go overlay and compiled Lean. All 256 one-byte names, twelve fixed cases and 51,000 sampled method-map profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.methodSetAdd_spec",
+      "GoLean.Go.Doc.methodSetAdd_panic"
+    ],
+    "check": "difftest/go/doc/method-add/check.go",
+    "review_sources": [
+      "difftest/go/doc/method-add/testdata/method_add_test.go",
+      "difftest/go/doc/method-add/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/method-add/review/main.go",
+    "review": "coverage/packages/go/doc/methodSet.add.md"
+  },
+  "reader.collectEmbeddedMethods": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/CollectEmbeddedMethods.lean",
+    "model_symbol": "GoLean.Go.Doc.collectEmbeddedMethods",
+    "claim": "Promotes only level-zero methods from each edge, using sticky pointer embedding and the current depth, then recurses only past unvisited types. Visits are scoped to the current path, so a diamond can produce an equal-level conflict while cycles terminate. The destination resolves methods through methodSet.add and successful traversal removes the active visit markers.",
+    "limits": "Finite graphs with ordered map iteration and native depth increments that fit int. The native oracle compares final order-independent outcomes for well-formed declared receivers and positive levels, including the usual destination alias to the root method map, whose eligible level-zero entries are stable. Receiver copying projects receiver text, origin, level and fresh identity. Side effects of malformed data with map-order-dependent panic prefixes, allocation failure and panic payload are outside the verified domain. Lean proves termination and the leaf and nil-visited cases, promotion before the visited check, the sticky pointer and increased depth passed to an unvisited child, and exact receiver and destination fields for a direct promotion into an empty slot. The final minimum-level and conflict result over arbitrary multi-edge graphs remains covered by the native comparison.",
+    "configurations": "Same-package pinned Go 1.27.0 darwin/arm64 versus independent simple-path oracle and compiled Lean. Fifteen fixed and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0. Covers cycles, diamonds, pointer chains, multiple depths, direct method promotion on a visited edge, suppression of its descendants, initial visited entries including false, distinct or root-aliased destination, and nil map/receiver operands.",
+    "theorems": [
+      "GoLean.Go.Doc.collectEmbeddedMethods_leaf",
+      "GoLean.Go.Doc.collectEmbeddedMethods_noVisited",
+      "GoLean.Go.Doc.collectEmbeddedMethods_visitedEdge",
+      "GoLean.Go.Doc.collectEmbeddedMethods_unvisitedEdge",
+      "GoLean.Go.Doc.collectEmbeddedMethods_directPromotion"
+    ],
+    "check": "difftest/go/doc/collect-embedded-methods/check.go",
+    "review_sources": [
+      "difftest/go/doc/collect-embedded-methods/testdata/collect_embedded_methods_test.go",
+      "difftest/go/doc/collect-embedded-methods/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/collect-embedded-methods/review/main.go"
+  },
+  "customizeRecv": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/CustomizeRecv.lean",
+    "model_symbol": "GoLean.Go.Doc.customizeRecv",
+    "claim": "Returns the original function when the receiver guard fails. Otherwise shallow-copies the function, declaration, receiver list and field, replacing the type with the requested raw name and a star only when the original type is a top-level star and embedding is by value. Preserves Orig and other untouched metadata, sets Level and Recv, and preserves or increments identifier position as appropriate. Reached malformed receiver field or type positions panic.",
+    "limits": "Models receiver guards and the projected result of the original Type.Pos call. Reuses recvString and uses native signed 64-bit token.Pos semantics. The native comparison checks layer freshness, field metadata and sharing, exact positions and bytes, and source preservation. Concrete addresses, allocation failure, concurrency and panic payload are outside scope.",
+    "configurations": "Direct same-package pinned Go overlay and compiled Lean. All 256 one-byte names, sixteen fixed cases and 51,000 sampled profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.customizeRecv_spec",
+      "GoLean.Go.Doc.customizeRecv_guards"
+    ],
+    "check": "difftest/go/doc/customize-recv/check.go",
+    "review_sources": [
+      "difftest/go/doc/customize-recv/testdata/customize_recv_test.go",
+      "difftest/go/doc/customize-recv/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/customize-recv/review/main.go",
+    "review": "coverage/packages/go/doc/customizeRecv.md"
+  },
+  "removeAnonymousField": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/RemoveAnonymousField.lean",
+    "model_symbol": "GoLean.Go.Doc.removeAnonymousField",
+    "claim": "Removes only anonymous fields whose base name matches exactly, including qualified fields, and compacts other field identities in order into the same backing array. Preserves capacity and nilness. Sets Incomplete when a field is removed and retains its previous value otherwise. On panic, keeps preceding backing writes while leaving the original header and Incomplete unchanged.",
+    "limits": "Source-shaped projection reusing baseTypeName on finite ASTs. Field identity, nonempty Names, the target expression and baseTypeName dereference failures are the inspected projection. Byte strings use a character-per-byte representation. Typed-nil matched AST nodes share one explicit failure case. Physical addresses and panic payload are outside scope.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 versus independent stable filtering and backing alias oracle and compiled Lean. Twelve fixed and 60,000 randomized profiles at PCG seeds 17, 2718 and 65537, stream 0. Covers named and unnamed fields, exact raw names, qualified and wrapped types, nil receiver, field list or fields, prior Incomplete, spare capacity, repeated field identities, and retained writes on panic.",
+    "theorems": [
+      "GoLean.Go.Doc.removeAnonymousField_spec",
+      "GoLean.Go.Doc.removeAnonymousField_nil"
+    ],
+    "check": "difftest/go/doc/remove-anonymous-field/check.go",
+    "review_sources": [
+      "difftest/go/doc/remove-anonymous-field/testdata/remove_anonymous_field_test.go",
+      "difftest/go/doc/remove-anonymous-field/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/remove-anonymous-field/review/main.go",
+    "review": "coverage/packages/go/doc/removeAnonymousField.md"
+  },
+  "filterExprList": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/FilterExprList.lean",
+    "model_symbol": "GoLean.Go.Doc.filterExprList",
+    "claim": "Stably compacts the original expression interfaces in place. Calls the filter only for identifier keys, skips rejected keyed expressions before visiting their values, and delegates direct and accepted nested composite literals in source order. The suffix stays untouched and completed writes survive panic.",
+    "limits": "Models callbacks by their decisions and raw name trace and projects recursive composite calls as delegate outcomes. Neither affects future outer-slice reads. Native checks real one-level composite values, including shrink/incomplete flags, panic, nil pointers, exact callback order, and return view aliasing/capacity. Model preserves the export flag through delegation. Recursive composite semantics, shared AST subtrees, panic values, allocation and concurrency are outside scope.",
+    "configurations": "Direct same-package pinned Go overlay and compiled Lean. Twelve fixed cases and 51,000 sampled AST slice profiles from PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Go.Doc.filterExprList_spec",
+      "GoLean.Go.Doc.filterExprList_rejected"
+    ],
+    "check": "difftest/go/doc/filter-expr-list/check.go",
+    "review_sources": [
+      "difftest/go/doc/filter-expr-list/testdata/filter_expr_list_test.go",
+      "difftest/go/doc/filter-expr-list/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/filter-expr-list/review/main.go",
+    "review": "coverage/packages/go/doc/filterExprList.md"
+  },
+  "filterCompositeLit": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/FilterCompositeLit.lean",
+    "model_symbol": "GoLean.Go.Doc.filterCompositeLit",
+    "claim": "Delegates element filtering, installs the resulting slice header only on success, and sets Incomplete iff it was already set or the successful filter shortened the slice. On panic, retains the original header and flag while preserving completed backing writes and callback order. Nil literals panic before invoking the filter.",
+    "limits": "Source-shaped composition of filterExprList. Native fixture checks nested composites with distinct backing arrays. Callbacks return or panic without externally mutating the element cells. The model projects expression identities, slice backing and nested effects through the delegate. Panic payload, allocation failure and malformed cyclic ASTs are outside scope.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 versus independent stable filtering, backing, and callback oracle and compiled Lean. Fifteen fixed and 60,000 randomized cases at PCG seeds 17, 2718 and 65537, stream 0. Covers nil literal/filter/backing, typed nil expressions, nested filtering, both export modes, spare capacity, previously incomplete literals, shrink and panic-time partial writes.",
+    "theorems": [
+      "GoLean.Go.Doc.filterCompositeLit_success",
+      "GoLean.Go.Doc.filterCompositeLit_failure",
+      "GoLean.Go.Doc.filterCompositeLit_rejected",
+      "GoLean.Go.Doc.filterCompositeLit_nil"
+    ],
+    "check": "difftest/go/doc/filter-composite-lit/check.go",
+    "review_sources": [
+      "difftest/go/doc/filter-composite-lit/testdata/filter_composite_lit_test.go",
+      "difftest/go/doc/filter-composite-lit/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/filter-composite-lit/review/main.go",
+    "review": "coverage/packages/go/doc/filterCompositeLit.md"
+  },
+  "reader.filterSpec": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/FilterSpec.lean",
+    "model_symbol": "GoLean.Go.Doc.filterSpec",
+    "claim": "Retains import specs. Filters value expressions before deciding whether to compact names or replace hidden names with underscores, and filters the type only when at least one exported name survives. For an exported type declaration, looks up or creates an owner and filters its type without visiting type parameters. Records unexported predeclared type names as shadowed. Earlier backing or lookup changes survive a later panic.",
+    "limits": "Source-shaped composition of filterExprList, filterIdentList, updateIdentList, lookupType and IsPredeclared. Recursive type filtering and nested expression delegates are projected; native fixtures instantiate type filtering, ownership and ordinary RHS expressions. Shadow map registration is projected as a key update. Panic payload, allocation failure and concurrent mutations excluded.",
+    "configurations": "Same-package pinned Go 1.27.0 darwin/arm64 versus staged independent mutation oracle and compiled Lean. Twelve fixed and 60,000 randomized cases at PCG seeds 17, 2718 and 65537, stream 0. Covers typed nil and ignored specs, RHS shrink and panic, both name modes, prior backing, nil identifiers, stored nil and existing type owners, type-filter panic and predeclared keys.",
+    "theorems": [
+      "GoLean.Go.Doc.filterSpec_rhsPanic",
+      "GoLean.Go.Doc.filterSpec_namesMode",
+      "GoLean.Go.Doc.filterSpec_typeFresh",
+      "GoLean.Go.Doc.filterSpec_shadowed"
+    ],
+    "check": "difftest/go/doc/filter-spec/check.go",
+    "review_sources": [
+      "difftest/go/doc/filter-spec/testdata/filter_spec_test.go",
+      "difftest/go/doc/filter-spec/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/filter-spec/review/main.go",
+    "review": "coverage/packages/go/doc/reader.filterSpec.md"
+  },
+  "reader.fileExports": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/FileExports.lean",
+    "model_symbol": "GoLean.Go.Doc.fileExports",
+    "claim": "Stably compacts retained declaration identities into the existing file declaration backing and shortens the visible slice, preserving its old length and prior slot writes when filtering panics.",
+    "limits": "Projects reader.filterDecl to its keep, drop, or panic outcome for each original declaration. Models valid declaration slice headers of a nonnil AST file. Nested declaration and reader mutations, reference aliasing within declarations, panic payloads, and other file metadata are outside the Lean projection.",
+    "configurations": "Go 1.27.0 same-package overlay on darwin/arm64 compares actual reader.fileExports with compiled Lean. Twelve fixed and 60,000 generated profiles use PCG seeds 17, 2718, and 65537 with stream 0.",
+    "theorems": [
+      "GoLean.Go.Doc.fileExports_spec",
+      "GoLean.Go.Doc.fileExports_nil"
+    ],
+    "check": "difftest/go/doc/file-exports/check.go",
+    "control": "difftest/go/doc/file-exports/review/main.go",
+    "review_sources": [
+      "difftest/go/doc/file-exports/testdata/file_exports_test.go",
+      "difftest/go/doc/file-exports/review/testdata/file_exports_review_test.go"
+    ],
+    "review": "coverage/packages/go/doc/reader.fileExports.md"
+  },
+  "reader.filterDecl": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/FilterDecl.lean",
+    "model_symbol": "GoLean.Go.Doc.filterDecl",
+    "claim": "Dispatches on declaration type. GenDecl installs its filtered Specs header only after the list call returns and keeps the declaration exactly when that slice is nonempty. Function visibility is first-rune uppercase. Nil handled pointers or a missing function name panic, and other declaration types are dropped.",
+    "limits": "Projects GenDecl list filtering through reader.filterSpecList and projects nested filterSpec effects to decisions. Models valid slice headers, prior slot writes after a delegate panic, and raw function name bytes. Nested AST and reader mutation beyond the list projection, receiver identity, and panic payloads are outside scope. Native GenDecl samples use simple value and import specs or typed nil entries.",
+    "configurations": "Go 1.27.0 darwin/arm64 direct same-package overlay compares actual reader.filterDecl and independent expected outcomes with compiled Lean. Twelve fixed and 60,000 generated profiles use PCG seeds 17, 2718, and 65537 with stream 0.",
+    "theorems": [
+      "GoLean.Go.Doc.filterDecl_gen",
+      "GoLean.Go.Doc.filterDecl_func",
+      "GoLean.Go.Doc.filterDecl_nilAndOther"
+    ],
+    "check": "difftest/go/doc/filter-decl/check.go",
+    "control": "difftest/go/doc/filter-decl/review/main.go",
+    "review": "coverage/packages/go/doc/reader.filterDecl.md",
+    "review_sources": [
+      "difftest/go/doc/filter-decl/testdata/filter_decl_test.go",
+      "difftest/go/doc/filter-decl/review/testdata/review_test.go"
+    ]
+  },
+  "reader.cleanupTypes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/CleanupTypes.lean",
+    "model_symbol": "GoLean.Go.Doc.cleanupTypes",
+    "claim": "Deletes undeclared or invisible types. Rescues values and factory functions of undeclared predeclared types or undeclared visible embedded or dot-import-associated types. Factories overwrite package bindings and rescued non-predeclared methods fill only absent bindings, preserving present nil bindings.",
+    "limits": "Projects initialized reader maps with nonnil named types and matching map keys to one type enumeration, the Go name classification results, and member identity tags including nil bindings. Go map order is unspecified and recovered from independently validated promoted value markers. Invalid internal state, panic, allocation and backing identity are outside scope.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 same-package overlay directly calls reader.cleanupTypes and compares with a Go oracle and compiled Lean. Twelve fixed and 60,000 generated profiles use PCG seeds 17, 2718, and 65537 with stream 0.",
+    "theorems": [
+      "GoLean.Go.Doc.cleanupTypes_values",
+      "GoLean.Go.Doc.cleanupTypes_survivors",
+      "GoLean.Go.Doc.cleanupTypes_function",
+      "GoLean.Go.Doc.cleanupTypes_bindings"
+    ],
+    "check": "difftest/go/doc/cleanup-types/check.go",
+    "control": "difftest/go/doc/cleanup-types/review/main.go",
+    "review": "coverage/packages/go/doc/reader.cleanupTypes.md",
+    "review_sources": [
+      "difftest/go/doc/cleanup-types/testdata/cleanup_types_test.go",
+      "difftest/go/doc/cleanup-types/review/testdata/review_test.go"
+    ]
+  },
+  "reader.computeMethodSets": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/ComputeMethodSets.lean",
+    "model_symbol": "GoLean.Go.Doc.computeMethodSets",
+    "claim": "Promotes embedded methods only for structs, starting each walk at receiver depth one with a fresh empty visited set and no inherited pointer. After all promotions, removes matching anonymous interface fields for every shadowed key and fixmap occurrence. Stops on a delegate panic and keeps the effects already produced.",
+    "limits": "Projects Go map iteration to explicit visit orders and delegates to collectEmbeddedMethods and removeAnonymousField. The graph projects stable top-level method candidates on well-formed graphs with valid receiver rewrites. Null named types, arbitrary aliasing between method maps and Go panic payloads are outside scope. Native sampled chains have up to three nodes and one method name and observe visible interface pointer order and Incomplete, not backing cells beyond the slice.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 direct same-package comparison with compiled Lean and a Go oracle. Twelve boundaries include an interface fixup panic after struct promotion. Sixty thousand generated profiles use PCG seeds 17, 2718, and 65537 with stream 0.",
+    "theorems": [
+      "GoLean.Go.Doc.computeMethodSets_schedule",
+      "GoLean.Go.Doc.computeMethodSets_struct",
+      "GoLean.Go.Doc.computeMethodSets_field",
+      "GoLean.Go.Doc.computeMethodSets_promotionPanic"
+    ],
+    "check": "difftest/go/doc/compute-method-sets/check.go",
+    "control": "difftest/go/doc/compute-method-sets/review/main.go",
+    "review": "coverage/packages/go/doc/reader.computeMethodSets.md",
+    "review_sources": [
+      "difftest/go/doc/compute-method-sets/testdata/compute_method_sets_test.go",
+      "difftest/go/doc/compute-method-sets/review/testdata/review_test.go"
+    ]
+  },
+  "reader.readFile": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/ReadFile.lean",
+    "model_symbol": "GoLean.Go.Doc.readFile",
+    "claim": "Consumes package documentation and comment groups according to PreserveAST, records decoded imports with dot handling and stable ambiguity, dispatches constant and variable groups in order and reuses or synthesizes one declaration per type, and scans notes last.",
+    "limits": "Models initialized readers with nonnil files and normally returning delegates. Import literals supply the Unquote outcome, with native fixtures checking real quoted equivalents and rejection. Reuses assumedPackageName and readDoc. readValue, readType and readNotes are projected to ordered calls. Native fixtures observe value order, type declaration and spec pointer sharing, synthesized positions and documentation, note presence, and import maps. Nested delegate semantics, arbitrary AST aliasing, panics, and exact allocation are outside scope.",
+    "configurations": "Direct pinned Go 1.27.0 same-package overlay on darwin/arm64. 21 fixed and 60,000 randomized profiles using PCG seeds 17, 2718, and 65537, stream 0.",
+    "theorems": [
+      "GoLean.Go.Doc.readFile_callOrder",
+      "GoLean.Go.Doc.readFile_preserve",
+      "GoLean.Go.Doc.readFile_namedImport",
+      "GoLean.Go.Doc.readFile_dotImport",
+      "GoLean.Go.Doc.readFile_defaultImport",
+      "GoLean.Go.Doc.readFile_invalidImport",
+      "GoLean.Go.Doc.readFile_documentation"
+    ],
+    "check": "difftest/go/doc/read-file/check.go",
+    "review_sources": [
+      "difftest/go/doc/read-file/testdata/read_file_test.go",
+      "difftest/go/doc/read-file/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/read-file/review/main.go",
+    "review": "coverage/packages/go/doc/reader.readFile.md"
+  },
+  "reader.readPackage": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Go/Doc/ReadPackage.lean",
+    "model_symbol": "GoLean.Go.Doc.readPackage",
+    "claim": "Initializes package loading indexes, reads files in raw filename order and runs export filtering before each file unless AllDecls is set. Removes bindings with empty import paths, and visits surviving function declarations in a separate pass.",
+    "limits": "Models initialized nonnil package files with distinct names and normally returning delegates. fileExports supplies the retained file projection, readFile uses its modeled documentation and import state, and readFunc contributes function identities ordered within each file. Go map order across files in the function pass is unspecified. Native fixtures check reset and preserved reader fields, functions, types, AST presence, notes, and value order. Delegate internals, cross-file function ordering, panics, and arbitrary AST aliasing are outside scope. Lean proves the import index reset and models the other delegate effects through projection. Native fixtures verify reset of the type, function and note maps.",
+    "configurations": "Direct pinned Go 1.27.0 same-package overlay on darwin/arm64. 14 fixed and 60,000 randomized profiles using PCG seeds 17, 2718, and 65537, stream 0.",
+    "theorems": [
+      "GoLean.Go.Doc.readPackage_filenames",
+      "GoLean.Go.Doc.readPackage_passes",
+      "GoLean.Go.Doc.readPackage_functions",
+      "GoLean.Go.Doc.readPackage_load",
+      "GoLean.Go.Doc.readPackage_resetEmpty"
+    ],
+    "check": "difftest/go/doc/read-package/check.go",
+    "review_sources": [
+      "difftest/go/doc/read-package/testdata/read_package_test.go",
+      "difftest/go/doc/read-package/review/testdata/review_test.go"
+    ],
+    "control": "difftest/go/doc/read-package/review/main.go",
+    "review": "coverage/packages/go/doc/reader.readPackage.md"
+  }
+}

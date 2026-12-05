@@ -1,0 +1,39 @@
+{
+  "IsTrue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/TruthValue.lean",
+    "model_symbol": "GoLean.Text.Template.dynamicTruth",
+    "claim": "Reports the truth and meaningfulness of the dynamic value in the input interface, with a nil interface returning (false, true).",
+    "limits": "Reflective length, nilness, and scalar zero tests are input observations in Lean. The check constructs native values for every current reflection kind, including explicit interface values for the private entry point. NaNs, signed zeros, and raw IEEE patterns are checked natively. Invalid reflective values are included, and fabricated reflect.Value representations are outside scope. Three explicit interface fields exercise the wrapper seeing nil, a false payload, or a typed nil pointer.",
+    "configurations": "Native Go 1.27.0 on darwin/arm64. The same-package fixture calls both entry points on all 114,264 profiles, including 264 fixed profiles and 114,000 generated profiles with PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.dynamicTruth_nil",
+      "GoLean.Text.Template.dynamicTruth_some"
+    ],
+    "check": "difftest/text/template/truth-value/check.go",
+    "review_sources": [
+      "difftest/text/template/truth-value/testdata/truth_test.go",
+      "coverage/packages/text/template/controls/TruthValue/truth_control_test.go.txt"
+    ],
+    "control": "coverage/packages/text/template/controls/TruthValue/main.go",
+    "review": "coverage/packages/text/template/IsTrue-public.md"
+  },
+  "isTrue": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Text/Template/TruthValue.lean",
+    "model_symbol": "GoLean.Text.Template.reflectedTruth",
+    "claim": "Reports false for invalid values, empty collections and strings, false booleans, zero numbers, and nil references. Reports true for structs and for values that pass their kind-specific test, with a meaningful result for every constructible reflection kind.",
+    "limits": "Reflective length, nilness, and scalar zero tests are input observations in Lean. The check constructs native values for every current reflection kind, including explicit interface values for the private entry point. NaNs, signed zeros, and raw IEEE patterns are checked natively. Invalid reflective values are included, and fabricated reflect.Value representations are outside scope.",
+    "configurations": "Native Go 1.27.0 on darwin/arm64. The same-package fixture calls both entry points on all 114,264 profiles, including 264 fixed profiles and 114,000 generated profiles with PCG seed pairs (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Text.Template.reflectedTruth_spec"
+    ],
+    "check": "difftest/text/template/truth-value/check.go",
+    "review_sources": [
+      "difftest/text/template/truth-value/testdata/truth_test.go",
+      "coverage/packages/text/template/controls/TruthValue/truth_control_test.go.txt"
+    ],
+    "control": "coverage/packages/text/template/controls/TruthValue/main.go",
+    "review": "coverage/packages/text/template/isTrue-private.md"
+  }
+}

@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `3c3fa993be783042e0e87b89eea02b6c7f15cb8be74c1d5ef8a95fa14a03f78e`
+## Current revalidation
+
+The pinned lexical rules are separated by platform, with the Windows device query supplied as an input. Native and alternate-profile observations retain their recorded scope. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `903b5239733aa64ea2cca0acfd3bedd216dd50321ec50836b2cbb260495186a8`
+
+Previous evidence digest `3c3fa993be783042e0e87b89eea02b6c7f15cb8be74c1d5ef8a95fa14a03f78e`.
 
 ## Independent revalidation, 2026-11-28
 

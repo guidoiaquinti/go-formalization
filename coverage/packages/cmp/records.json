@@ -1,0 +1,65 @@
+{
+  "Compare": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmp/Compare.lean",
+    "model_symbol": "GoLean.Cmp.compareOrdered",
+    "claim": "Returns the sign of the order for integers, unsigned bytes in strings, and IEEE floats. All NaNs compare equal and precede every non-NaN; positive and negative zero compare equal.",
+    "limits": "The kernel proves control-flow equivalence to strict precedence under asymmetric underlying less-than. Native comparisons, IEEE conversion and byte operand encoding are checked by differential tests. Integer operands model the mathematical values after Go's type conversions.",
+    "configurations": "Direct cmp.Compare on Go 1.27.0 darwin/arm64. 138,352 boundary calls include all int8 and uint8 pairs, byte-string prefixes, and raw IEEE NaN, infinity, subnormal and signed-zero patterns. 280,000 additional calls per seed 17, 2718 and 65537 cover every ordered underlying type, including a named string type.",
+    "theorems": [
+      "GoLean.Cmp.compareOrdered_spec"
+    ],
+    "check": "difftest/cmp/compare/check.go",
+    "control": "difftest/cmp/compare/review/main.go",
+    "review": "coverage/packages/cmp/Compare.md"
+  },
+  "Less": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmp/Less.lean",
+    "model_symbol": "GoLean.Cmp.lessOrdered",
+    "claim": "Applies strict ordering to integers and byte strings. NaN precedes non-NaN, neither NaN precedes another NaN, and neither signed zero precedes the other.",
+    "limits": "The proof abstracts the supplied less-than and NaN operations and assumes that a NaN right operand is unordered. Numeric comparisons, raw IEEE decoding and byte-string comparison are tested.",
+    "configurations": "Direct cmp.Less on Go 1.27.0 darwin/arm64. 320,664 comparisons: every pair of signed 8-bit values carried in int64, 128 ordered IEEE edge pairs, and 17,000 groups of signed and unsigned 64-bit, float32, float64 and named byte-string pairs per PCG seed (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Cmp.lessOrdered_spec"
+    ],
+    "check": "difftest/cmp/less/check.go",
+    "control": "difftest/cmp/less/review/main.go",
+    "review": "coverage/packages/cmp/Less.md"
+  },
+  "Or": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmp/Or.lean",
+    "model_symbol": "GoLean.Cmp.orFirst",
+    "claim": "Returns the first argument unequal to its type\u2019s zero value, or the zero value if no such argument exists.",
+    "limits": "The Lean model abstracts equality with zero; the harness projects zero/nonzero values and preserves selected argument identities. Samples int and string patterns and targeted float and interface cases. Underlying equality mechanics are outside the kernel proof.",
+    "configurations": "Direct cmp.Or on Go 1.27.0 darwin/arm64. 51,261 profiles: nil and empty inputs, every zero/nonzero mask of length eight, 17,000 sampled lists per PCG seed (17,0), (103,0), (2027,0), and float NaN, typed-nil pointer and typed-nil slice probes.",
+    "theorems": [
+      "GoLean.Cmp.orFirst_spec"
+    ],
+    "check": "difftest/cmp/or/check.go",
+    "control": "difftest/cmp/or/review/main.go",
+    "review": "coverage/packages/cmp/Or.md"
+  },
+  "isNaN": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Cmp/IsNaN.lean",
+    "model_symbol": "GoLean.Cmp.unequalToSelf",
+    "claim": "Returns false for reflexively equal operands and true for IEEE operands unequal to themselves.",
+    "limits": "The Lean proof reduces the result to supplied self-equality. Native IEEE self-inequality and its bitwise classification are checked on float32 and float64 encodings; reflexive nonfloat operands use a natural-number representative in Lean.",
+    "configurations": "Direct cmp.isNaN through a test-only package export on Go 1.27.0 darwin/arm64. 102,782 cases: 768 signed byte, unsigned byte and one-byte string calls, 14 IEEE boundary words, and both widths for 17,000 words per PCG seed (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Cmp.unequalToSelf_reflexive",
+      "GoLean.Cmp.unequalToSelf_unordered"
+    ],
+    "check": "difftest/cmp/is-nan/check.go",
+    "review_sources": [
+      "difftest/cmp/is-nan/testdata/export_test.go",
+      "difftest/cmp/is-nan/testdata/is_nan_test.go",
+      "difftest/cmp/is-nan/review/testdata/classification_test.go",
+      "difftest/cmp/is-nan/review/testdata/export_test.go"
+    ],
+    "control": "difftest/cmp/is-nan/review/main.go",
+    "review": "coverage/packages/cmp/isNaN.md"
+  }
+}

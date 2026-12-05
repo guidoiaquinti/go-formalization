@@ -2,7 +2,29 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `ec964dee3086833e8c5f4bd0b03a278376fe48efba1c2959dbf26436c83c464e`
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 19 comparisons and 17 controls passed. RuneStart exhausted all byte inputs. The word check compares both Lean widths and executes the eight-byte Go path on this host.
+
+Evidence SHA-256: `6ffbc5c132d49f80ca9254c3c06cf2910a482066a9ad29242722cecaf3788d8a`
+
+
+## Current independent replay
+
+Go 1.27.0 on darwin/arm64 agreed on 66,296 boundary inputs and 60,000 samples, using 20,000 samples each from seeds 17, 2718, and 65537. Go checks the raw string bytes with the same lead-width and continuation rules as the slice implementation. The model lifts the false-result biconditional to raw bytes. All 17 controls passed. Length-only checking and accepting any range-decoded rune each failed six fixtures. Generic continuation ranges failed four fixtures, and ignoring the third byte failed two.
+
+```sh
+GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/unicode/utf8/full-rune-in-string
+GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./coverage/packages/unicode/utf8/controls/FullRuneInString
+```
+
+[Comparison](../../../../difftest/unicode/utf8/full-rune-in-string/check.go) · [Reviewer control](controls/FullRuneInString/main.go)
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control rejected its altered behavior. The registered model and evidence continue to support the scoped claim.
+
+[Model](../../../../lean/GoLean/Unicode/Utf8/FullRuneInString.lean) · [Comparison](../../../../difftest/unicode/utf8/full-rune-in-string/check.go)
 
 ## Independent revalidation, 2026-11-28
 
@@ -264,3 +286,5 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off CGO_ENABLED=0 go run coverage/packages/unicode/u
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `d39a8d07e5c926a14832039b43dcd366adcf7e3abdb9774e0be3c8fc2af5d8c1`.

@@ -1,0 +1,411 @@
+{
+  "generateFIPS": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/GenerateFIPS.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.generateFIPS",
+    "claim": "Rejects non-approved readers in FIPS-only mode; otherwise returns the generation error unchanged or converts the generated key.",
+    "limits": "Lean represents reader approval and delegated generation and conversion by their results. Go calls all four helper instantiations and checks exact reader error identity, scalar range, retained curve, and affine point. FIPS-only reader rejection is exercised in Lean only. Backend arithmetic and custom curve conversion are outside the claim.",
+    "configurations": "Native Go 1.27.0 same-package overlay. 50,400 keys generated with cryptotest seeds 17, 103, and 2027, 4,200 per curve and seed, plus eight direct reader errors. One extra Lean-only guard profile.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.generateFIPS_readerGuard",
+      "GoLean.Crypto.Ecdsa.generateFIPS_error",
+      "GoLean.Crypto.Ecdsa.generateFIPS_converts"
+    ],
+    "check": "difftest/crypto/ecdsa/generate-fips/check.go"
+  },
+  "GenerateKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/GenerateKey.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.generateKey",
+    "claim": "On native Go, selects the NIST generation backend by curve parameter singleton identity, otherwise legacy generation, and returns that backend's outcome.",
+    "limits": "Lean represents backends and random reader normalization abstractly. Go also checks the returned curve identity, scalar range, and public point, using elliptic.ScalarBaseMult as the point oracle. Boring, FIPS-only, backend errors, and curve arithmetic are outside the comparison.",
+    "configurations": "Native non-Boring Go 1.27.0 external-package overlay. 50,400 cases, 4,200 per curve and seed 17, 103 or 2027. Go cryptotest seeds the random source; PCG (seed, curveBits) selects between singleton and copied parameter identities.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.generateKey_native",
+      "GoLean.Crypto.Ecdsa.generateKey_legacy"
+    ],
+    "check": "difftest/crypto/ecdsa/generate-key/check.go"
+  },
+  "Sign": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/ParseSignature.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.sign",
+    "claim": "On a signing error returns nil components and propagates the error. On success consumes a complete DER sequence of exactly two signed integers and returns those values in order.",
+    "limits": "Lean takes the SignASN1 outcome as input. Go checks exact representative signing errors and verifies the returned signature after independently DER-encoding its components. The malformed backend result and signed negative INTEGER examples are Lean-only since the public SignASN1 backend emits positive components. Non-default backends and cryptographic arithmetic are outside the claim.",
+    "configurations": "Native Go 1.27.0. 50,401 direct cases: one empty-hash boundary plus 4,200 profiles per curve and PCG seed pair (17, curveBits), (103, curveBits), and (2027, curveBits). Successful signatures use Go's secure random source. Two additional Lean cases check signed and malformed backend DER.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.sign_propagates",
+      "GoLean.Crypto.Ecdsa.sign_readsSigned",
+      "GoLean.Crypto.Ecdsa.sign_rejectsTrailing"
+    ],
+    "check": "difftest/crypto/ecdsa/sign/check.go"
+  },
+  "PrivateKey.Sign": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/PrivateKeySign.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.privateKeySign",
+    "claim": "Rejects a zero hash identifier or mismatched digest length before signing, otherwise selects deterministic signing for a nil reader and randomized signing for a nonnil reader.",
+    "limits": "Lean represents signer options by their first HashFunc result and known size and models delegate outcomes abstractly. Go observes HashFunc calls, checks deterministic repeatability and successful signature verification, and checks exact early errors. Invalid hash identifiers other than zero, mutable options, custom curves, Boring and FIPS-only execution, and cryptographic arithmetic are outside the claim.",
+    "configurations": "Native non-Boring Go 1.27.0. Four boundaries plus 4,200 profiles per curve and PCG seed pair (17, curveBits), (103, curveBits), and (2027, curveBits). 50,404 cases total. Randomized signatures use the default secure reader.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.privateKeySign_missingHash",
+      "GoLean.Crypto.Ecdsa.privateKeySign_wrongLength",
+      "GoLean.Crypto.Ecdsa.privateKeySign_selects"
+    ],
+    "check": "difftest/crypto/ecdsa/private-key-sign/check.go"
+  },
+  "SignASN1": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/SignASN1.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.signASN1",
+    "claim": "Rejects an empty hash before accessing the key. On the native backend, selects NIST signing by parameter singleton identity, otherwise legacy signing, and returns that backend's outcome.",
+    "limits": "Lean abstracts signing outcomes including key conversion, random reader normalization, signature arithmetic, and DER generation. Go verifies DER structure and signatures, tests key-conversion errors, and observes curve-wrapper calls. Tests use Go's secure random source. Boring and FIPS-only execution, caller-supplied randomness, and nil keys with nonempty hashes are outside the comparison.",
+    "configurations": "Native non-Boring Go 1.27.0. Nine boundaries and 4,200 profiles per curve and PCG seed pair (17, curveBits), (103, curveBits), and (2027, curveBits). 50,409 cases total.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.signASN1_empty",
+      "GoLean.Crypto.Ecdsa.signASN1_native",
+      "GoLean.Crypto.Ecdsa.signASN1_legacy"
+    ],
+    "check": "difftest/crypto/ecdsa/sign-asn1/check.go"
+  },
+  "VerifyASN1": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/VerifyASN1.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.verifyASN1",
+    "claim": "Rejects an empty digest before accessing the public key. In the native non-Boring build, selects the NIST verifier from parameter singleton identity or falls back to the legacy verifier.",
+    "limits": "Lean represents backends by Boolean callbacks. Go checks valid/malformed signatures, changed digests, invalid public coordinates, and observes ScalarBaseMult on copied versus singleton parameter pointers. Boring and FIPS-only execution, backend arithmetic, and nil keys with a nonempty digest are outside the comparison.",
+    "configurations": "Native non-Boring Go 1.27.0. 17 boundaries and 4,200 profiles per curve and PCG seed pair (17, curveBits), (103, curveBits), and (2027, curveBits). 50,417 cases total. Seeded profiles reuse one signature per seed/curve pair, generated by the default secure random source.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.verifyASN1_empty",
+      "GoLean.Crypto.Ecdsa.verifyASN1_native"
+    ],
+    "check": "difftest/crypto/ecdsa/verify-asn1/check.go"
+  },
+  "Verify": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/Verify.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.verify",
+    "claim": "Rejects either nonpositive signature component without accessing the public key. Otherwise DER-encodes the components and returns the ASN.1 verifier result.",
+    "limits": "Lean models the signed guards and DER encoding, with the ASN.1 verifier represented by a callback. Go tests four NIST curves and nil public keys for the rejected sign cases. Custom curves, backend arithmetic, ASN.1 builder resource failures, and nil signature components are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct exported Verify and independent encoding/asn1 serialization. 50,404 cases include four zero/negative boundaries and 4,200 profiles per curve and PCG seed pair (17, curveBits), (103, curveBits), and (2027, curveBits). The seeded profiles reuse one valid signature per pair, generated by the default secure random source, and test hash tampering, signed guards, and order overflow.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.verify_nonpositive",
+      "GoLean.Crypto.Ecdsa.verify_delegates"
+    ],
+    "check": "difftest/crypto/ecdsa/verify/check.go"
+  },
+  "pointFromAffine": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/PublicKeyBytes.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.pointFromAffine",
+    "claim": "Rejects negative coordinates before checking overflow. Otherwise encodes each nonnegative, representable coordinate at fixed width after prefix 0x04, regardless of curve membership.",
+    "limits": "Uses native NIST curve widths. Nil inputs, custom curve parameter implementations, and allocation behavior are outside the claim. Curve membership belongs to a later check and is intentionally not required by the helper.",
+    "configurations": "Native Go 1.27.0 same-package overlay. 32 boundaries and 4,200 signed coordinate pairs per NIST curve and PCG seed pair (17, curveBits), (103, curveBits), and (2027, curveBits). 50,432 cases total.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.pointFromAffine_negative",
+      "GoLean.Crypto.Ecdsa.pointFromAffine_fields"
+    ],
+    "check": "difftest/crypto/ecdsa/point-from-affine/check.go"
+  },
+  "pointToAffine": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/PointToAffine.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.pointToAffine",
+    "claim": "Rejects the singleton infinity encoding, panics on other encodings shorter than the coordinate split, and otherwise decodes X from a fixed-width field and Y from the entire suffix, regardless of prefix.",
+    "limits": "Uses native NIST curve widths. Lean models bounds panic as an error tag. No curve membership validation is performed by this helper. Nil curves and custom curve parameter implementations are outside the claim.",
+    "configurations": "Native Go 1.27.0 same-package overlay. 32 boundaries and 4,200 random byte slices per NIST curve and PCG seed pair (17, curveBits), (103, curveBits), and (2027, curveBits). 50,432 cases total.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.pointToAffine_infinity",
+      "GoLean.Crypto.Ecdsa.pointToAffine_fields"
+    ],
+    "check": "difftest/crypto/ecdsa/point-to-affine/check.go"
+  },
+  "parseRawPrivateKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/ParseRawPrivateKey.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.parseRawPrivateKey",
+    "claim": "With matching curve and point constructor arguments, accepts fixed-width scalar values in [1, order) and returns the decoded scalar and its corresponding affine point.",
+    "limits": "Uses the public dispatch model on supported curves with matching native FIPS constructors. Lean abstracts generator multiplication via a supplied affine point and collapses backend-dependent errors to rejection. Go checks the curve identity, scalar, coordinates, and input preservation. Seeded point checks may share underlying arithmetic with the tested helper. Mismatched and replacement point constructors are outside the claim.",
+    "configurations": "Native Go 1.27.0 same-package overlay directly calling all four generic instantiations. 36 boundaries and 4,200 positive scalar samples per curve and PCG seed pair (17, curveBits), (103, curveBits), and (2027, curveBits). 50,436 helper cases; the shared Lean comparison checks two additional public unsupported-curve cases.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.parseRawPrivateKey_length",
+      "GoLean.Crypto.Ecdsa.parseRawPrivateKey_valid"
+    ],
+    "check": "difftest/crypto/ecdsa/parse-raw-private-key/check.go"
+  },
+  "ParseRawPrivateKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/ParseRawPrivateKey.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.parseRawPrivateKey",
+    "claim": "Accepts exactly fixed-width big-endian scalar encodings in [1, order) on the four supported NIST curves; retains the decoded scalar and corresponding affine point.",
+    "limits": "Lean abstracts generator multiplication via a supplied affine point and collapses backend-dependent errors to rejection. Go checks the curve identity, scalar, coordinates, and input preservation. The generator and its inverse provide deterministic point checks; seeded points use elliptic.ScalarBaseMult and can share underlying arithmetic with the tested function.",
+    "configurations": "Native Go 1.27.0 direct exported function. 38 boundary cases and 4,200 positive scalar samples per curve and PCG seed pair (17, curveBits), (103, curveBits), and (2027, curveBits). 50,438 cases total.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.parseRawPrivateKey_unsupported",
+      "GoLean.Crypto.Ecdsa.parseRawPrivateKey_length",
+      "GoLean.Crypto.Ecdsa.parseRawPrivateKey_valid"
+    ],
+    "check": "difftest/crypto/ecdsa/parse-raw-private-key/check.go"
+  },
+  "parseUncompressedPublicKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/ParseUncompressedPublicKey.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.parseUncompressedPublicKeyHelper",
+    "claim": "On matching curve arguments, propagates FIPS validation failures or splits the retained byte encoding into affine coordinates. For compressed encodings accepted by FIPS, the helper decodes X and sets Y to zero; its public caller rejects compressed encodings before this helper.",
+    "limits": "Models FIPS point validation by an outcome and only compares selected validation failures. The tests use matching elliptic and FIPS curves. Mismatched curves, allocation, and concurrency are outside the claim.",
+    "configurations": "Native Go 1.27.0 same-package overlay directly calling all four generic instantiations. 40 boundary cases include both compressed prefix tags on each curve; 50,400 seeded generator multiples use PCG (17, curveBits), (103, curveBits), and (2027, curveBits), 4,200 per pair. Shared Lean comparison also checks 50,436 public entry cases.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.parseUncompressedPublicKeyHelper_uncompressed",
+      "GoLean.Crypto.Ecdsa.parseUncompressedPublicKeyHelper_compressed"
+    ],
+    "check": "difftest/crypto/ecdsa/parse-uncompressed-public-key/check.go"
+  },
+  "ParseUncompressedPublicKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/ParseUncompressedPublicKey.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.parseUncompressedPublicKey",
+    "claim": "Rejects bad prefixes before curve dispatch, then rejects unsupported curves, wrong encoded lengths and invalid points. On a valid uncompressed point, returns the selected curve and decodes each fixed-width big-endian coordinate.",
+    "limits": "Lean represents point membership by a Boolean. Go checks the retained curve singleton, output coordinates, and error messages. Allocation identity, concurrent mutation, and alternative crypto backends remain outside the comparison.",
+    "configurations": "Native Go 1.27.0 direct exported function. 36 deterministic boundaries and error-precedence inputs, plus 4,200 scalar multiples per curve and PCG seed pair (17, curveBits), (103, curveBits), and (2027, curveBits). 50,436 cases total.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.parseUncompressedPublicKey_prefix",
+      "GoLean.Crypto.Ecdsa.parseUncompressedPublicKey_fields"
+    ],
+    "check": "difftest/crypto/ecdsa/parse-uncompressed-public-key/check.go"
+  },
+  "privateKeyBytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/PrivateKeyBytes.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.privateKeyBytes",
+    "claim": "For matching supported elliptic and FIPS curves, returns the fixed-width big-endian scalar on valid input and propagates coordinate, point, and scalar errors in source order.",
+    "limits": "Uses matching curve arguments and models affine encoding and curve-membership checks by their outcomes. Cache behavior, nil fields, mismatched curve parameters, allocation identity, and concurrency are outside the claim.",
+    "configurations": "Native Go 1.27.0 same-package overlay directly calling all four generic instantiations. 48 boundary and error-precedence inputs plus 4,200 positive scalar samples per curve and PCG seed pair (17, curveBits), (103, curveBits), and (2027, curveBits), for 50,448 helper cases. Shared Lean comparison also checks two public unsupported-curve cases.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.privateKeyBytes_valid",
+      "GoLean.Crypto.Ecdsa.privateKeyBytes_width",
+      "GoLean.Crypto.Ecdsa.privateKeyBytes_rejectsOrder"
+    ],
+    "check": "difftest/crypto/ecdsa/private-key-bytes/check.go"
+  },
+  "PrivateKey.ECDH": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/PrivateKeyECDH.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.privateKeyECDH",
+    "claim": "Rejects unsupported ECDH curves before inspecting key fields. On P-256, P-384 and P-521, propagates private-key encoding errors or returns an ECDH key on the selected curve with the same fixed-width scalar bytes.",
+    "limits": "Composes curve dispatch and the scalar encoding model. Assumes the ECDH constructor accepts the already validated scalar bytes, checked in Go on sampled valid scalars. Nil receivers and nil key fields on supported curves, copy identity, caching, and concurrency are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct exported method. 50 boundary and error-precedence cases plus 4,200 positive scalar samples per curve and PCG seed pair (17, curveBits), (103, curveBits), and (2027, curveBits). 50,450 cases total, including unsupported P-224.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.privateKeyECDH_p224",
+      "GoLean.Crypto.Ecdsa.privateKeyECDH_p256",
+      "GoLean.Crypto.Ecdsa.privateKeyECDH_p384",
+      "GoLean.Crypto.Ecdsa.privateKeyECDH_p521"
+    ],
+    "check": "difftest/crypto/ecdsa/private-key-bytes/check.go"
+  },
+  "PublicKey.ECDH": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/PublicKeyECDH.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.publicKeyECDH",
+    "claim": "Rejects unsupported ECDH curves before inspecting coordinates. On P-256, P-384 and P-521, propagates public-key encoding errors or returns an ECDH key on the selected curve with the same uncompressed bytes.",
+    "limits": "Composes the curve dispatch and affine encoding models. Assumes the ECDH constructor accepts the already validated uncompressed point, checked in Go on the sampled valid points. Nil receivers, nil coordinates on supported curves, copy identity, and concurrency are outside the claim.",
+    "configurations": "Native Go 1.27.0 direct exported method. 26 boundary and error-precedence cases plus 4,200 scalar multiples per curve and PCG seed pair (17, curveBits), (103, curveBits), and (2027, curveBits). 50,426 cases total, including unsupported P-224.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.publicKeyECDH_p224",
+      "GoLean.Crypto.Ecdsa.publicKeyECDH_p256",
+      "GoLean.Crypto.Ecdsa.publicKeyECDH_p384",
+      "GoLean.Crypto.Ecdsa.publicKeyECDH_p521"
+    ],
+    "check": "difftest/crypto/ecdsa/public-key-bytes/check.go"
+  },
+  "PublicKey.Bytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/PublicKeyBytes.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.publicKeyBytes",
+    "claim": "Encodes valid NIST affine points as 0x04 followed by fixed-width big-endian X then Y. Rejects unsupported curves, negative and oversized coordinates, and invalid points in that order.",
+    "limits": "Models the FIPS membership check by its Boolean outcome. Nil receivers and nil coordinates on supported curves, allocation behavior, and concurrency are outside the claim.",
+    "configurations": "Direct exported method in native Go 1.27.0. 26 boundary and error-precedence cases plus 4,200 scalar multiples per curve and PCG seed pair (17, curveBits), (103, curveBits), and (2027, curveBits). 50,426 cases total.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.publicKeyBytes_unsupported",
+      "GoLean.Crypto.Ecdsa.publicKeyBytes_valid",
+      "GoLean.Crypto.Ecdsa.publicKeyBytes_length"
+    ],
+    "check": "difftest/crypto/ecdsa/public-key-bytes/check.go"
+  },
+  "PrivateKey.Bytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/PrivateKeyBytes.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.privateKeyBytes",
+    "claim": "On a supported NIST curve with a valid affine point and scalar 0 < D < order, returns the fixed-width big-endian scalar. Rejects unsupported curves, invalid coordinates or points, and out-of-range scalars in source branch order.",
+    "limits": "Models affine encoding and curve-membership checks by their outcomes and models accepted FIPS scalar serialization as big-endian bytes. The Go comparison uses the generator as the valid point and fixed coordinate failures. Nil receivers and nil key fields on supported curves, cache behavior, allocation identity, and concurrency are outside the claim.",
+    "configurations": "Direct exported method on native Go 1.27.0. 50 boundary and error-precedence cases, plus 4,200 positive in-range scalars per curve and PCG seed pair (17, curveBits), (103, curveBits), and (2027, curveBits). 50,450 cases total.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.privateKeyBytes_unsupported",
+      "GoLean.Crypto.Ecdsa.privateKeyBytes_valid",
+      "GoLean.Crypto.Ecdsa.privateKeyBytes_width",
+      "GoLean.Crypto.Ecdsa.privateKeyBytes_rejectsOrder"
+    ],
+    "check": "difftest/crypto/ecdsa/private-key-bytes/check.go"
+  },
+  "PrivateKey.Equal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/PrivateKeyEqual.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.privateKeyEqual",
+    "claim": "Rejects a different dynamic type or unequal public keys before inspecting private scalars, and compares private scalar magnitudes when public keys match.",
+    "limits": "Models nonnil key pointers and public coordinates, comparable curves, and nil private scalars. Typed-nil key pointers, invalid public coordinate pointers, noncomparable curves, and timing are outside the comparison.",
+    "configurations": "Public Go 1.27.0 on Darwin/arm64. 18 fixed cases and 17,000 samples per seed (17, 2718, 65537) across six public-key and scalar profiles.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.privateKeyEqual_shortCircuit",
+      "GoLean.Crypto.Ecdsa.privateKeyEqual_matching"
+    ],
+    "check": "difftest/crypto/ecdsa/private-key-equal/check.go"
+  },
+  "PrivateKey.Public": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/PrivateKeyPublic.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.privateKeyPublic",
+    "claim": "Returns an interface containing a pointer to the receiver\u2019s embedded ECDSA public key, and panics on a nil receiver.",
+    "limits": "Models object identity symbolically. Go checks pointer identity, repeatability, writes through the pointer and field reassignment. Allocation and timing are outside the comparison.",
+    "configurations": "Public Go 1.27.0 on Darwin/arm64. Four deterministic profiles: nil, zero-valued, populated and value-copied receivers.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.privateKeyPublic_embedded",
+      "GoLean.Crypto.Ecdsa.privateKeyPublic_nil"
+    ],
+    "check": "difftest/crypto/ecdsa/private-key-public/check.go"
+  },
+  "PublicKey.Equal": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/PublicKeyEqual.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.publicKeyEqual",
+    "claim": "With nonnil keys and coordinates and comparable curves, equals exactly when both coordinate magnitudes and the curve interface identity match. Rejects a different dynamic type.",
+    "limits": "Models magnitudes and curve identity, not point validation or timing. Nil key pointers, nil coordinates, and noncomparable dynamic curve values are outside the comparison.",
+    "configurations": "Public Go 1.27.0 on Darwin/arm64. 75 fixed cases including nil interfaces and distinct wrappers around the same curve, and 17,000 cases per seed (17, 2718, 65537).",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.publicKeyEqual_iff"
+    ],
+    "check": "difftest/crypto/ecdsa/public-key-equal/check.go"
+  },
+  "addASN1IntBytes": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/AddASN1IntBytes.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.addASN1IntBytes",
+    "claim": "Rejects zero magnitudes and appends the canonical positive DER INTEGER for nonzero unsigned big-endian inputs.",
+    "limits": "Models a healthy growable builder and the appended TLV. Go checks the existing prefix and input remain unchanged. Fixed-capacity builders, preexisting errors and extreme DER lengths are outside the comparison.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 29 fixed profiles and 17,000 per seed (17, 2718, 65537), including leading zeroes, sign padding and DER length transitions.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.addASN1IntBytes_leadingZero",
+      "GoLean.Crypto.Ecdsa.addASN1IntBytes_zero"
+    ],
+    "check": "difftest/crypto/ecdsa/add-asn1-int-bytes/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdsa/add-asn1-int-bytes/testdata/integer_test.go"
+    ]
+  },
+  "bigIntEqual": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/PublicKeyEqual.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.bigIntEqual",
+    "claim": "Compares absolute values, leaves nonnil operands unchanged, and panics if either operand is nil.",
+    "limits": "Lean models the unsigned byte encoding by its magnitude and nil dereferences by a panic outcome. Timing is outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Exhaustive signed pairs from -64 through 64, three nil profiles, and 17,000 samples per seed (17, 2718, 65537) with magnitudes up to 512 bits.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.bigIntEqual_iff",
+      "GoLean.Crypto.Ecdsa.bigIntEqual_nilLeft"
+    ],
+    "check": "difftest/crypto/ecdsa/big-int-equal/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdsa/big-int-equal/testdata/equal_test.go"
+    ]
+  },
+  "boringPrivateKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/BoringPublicKey.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.boringPrivateKey",
+    "claim": "The stub always panics with the exact string boringcrypto: not available, independently of the supplied private key.",
+    "limits": "Covers the pinned non-BoringCrypto source profile. BoringCrypto-enabled builds select a different implementation.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Nil, zero-valued and populated P-256 private keys.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.boringPrivateKey_panics"
+    ],
+    "check": "difftest/crypto/ecdsa/boring-public-key/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdsa/boring-public-key/testdata/boring_test.go"
+    ]
+  },
+  "boringPublicKey": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/BoringPublicKey.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.boringPublicKey",
+    "claim": "The stub always panics with the exact string boringcrypto: not available, independently of the supplied public key.",
+    "limits": "Covers the pinned non-BoringCrypto source profile. BoringCrypto-enabled builds select a different implementation.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Nil, zero-valued and populated P-256 public keys.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.boringPublicKey_panics"
+    ],
+    "check": "difftest/crypto/ecdsa/boring-public-key/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdsa/boring-public-key/testdata/boring_test.go"
+    ]
+  },
+  "curveToECDH": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/CurveToECDH.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.curveToECDH",
+    "claim": "Maps only the standard P-256, P-384 and P-521 elliptic curve singletons to the corresponding ECDH singletons; other curve values return nil.",
+    "limits": "Models interface matching as the four dispatch categories. Go verifies exact singleton identity; curve arithmetic and timing are outside the claim.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. Nine deterministic profiles spanning every dispatch branch, including wrappers, equivalent parameters, nils and a noncomparable curve.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.curveToECDH_routes"
+    ],
+    "check": "difftest/crypto/ecdsa/curve-to-ecdh/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdsa/curve-to-ecdh/testdata/curve_test.go"
+    ]
+  },
+  "encodeSignature": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/AddASN1IntBytes.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.encodeSignature",
+    "claim": "Encodes r then s as canonical positive DER INTEGERs inside a SEQUENCE, or rejects a zero component.",
+    "limits": "Models DER output and errors for ordinary growable builders. Go also checks input preservation. Extreme DER lengths are outside the comparison.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 25 fixed cases and 17,000 per seed (17, 2718, 65537). Uses encoding/asn1 as the reference.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.encodeSignature_zeroFirst",
+      "GoLean.Crypto.Ecdsa.encodeSignature_leadingZero"
+    ],
+    "check": "difftest/crypto/ecdsa/encode-signature/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdsa/encode-signature/testdata/signature_test.go"
+    ]
+  },
+  "hashToInt": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/HashToInt.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.hashToInt",
+    "claim": "Interprets the leftmost min(order bit length, digest bit length) bits of the digest as an unsigned integer.",
+    "limits": "Models a curve with readable order parameters by its order bit length. Curve callbacks and nil curve parameters are outside the comparison.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 80 fixed cases and 17,000 samples per seed (17, 2718, 65537); sampled order widths 0\u2013649 and digest lengths 0\u201399.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.hashToInt_short"
+    ],
+    "check": "difftest/crypto/ecdsa/hash-to-int/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdsa/hash-to-int/testdata/hash_test.go"
+    ]
+  },
+  "parseSignature": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Crypto/Ecdsa/ParseSignature.lean",
+    "model_symbol": "GoLean.Crypto.Ecdsa.parseSignature",
+    "claim": "Accepts exactly one DER sequence with two minimally encoded nonnegative INTEGERs, returning unsigned magnitudes and preserving zero as one byte. Rejects malformed or trailing input.",
+    "limits": "The model represents returned slice contents; backing-array aliasing and extremely large inputs are outside the comparison.",
+    "configurations": "Direct Go 1.27.0 on Darwin/arm64 via overlay. 12 fixed cases and 17,000 per seed (17, 2718, 65537), using encoding/asn1 and canonical re-encoding as the reference.",
+    "theorems": [
+      "GoLean.Crypto.Ecdsa.parseSignature_zero",
+      "GoLean.Crypto.Ecdsa.parseSignature_trailing"
+    ],
+    "check": "difftest/crypto/ecdsa/parse-signature/check.go",
+    "review_sources": [
+      "difftest/crypto/ecdsa/parse-signature/testdata/signature_test.go"
+    ]
+  }
+}

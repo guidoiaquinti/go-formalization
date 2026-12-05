@@ -1,0 +1,158 @@
+{
+  "NewWriter": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Zlib/WriterState.lean",
+    "model_symbol": "GoLean.Compress.Zlib.newWriter",
+    "claim": "Creates a lazy writer with the default compression level and nil dictionary.",
+    "limits": "Models constructor state and reset effects. The native check exercises identities and an end-to-end reset stream. The internals of flate compression are outside the claim.",
+    "configurations": "Pinned Go package overlay. 72 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Zlib.newWriter_default"
+    ],
+    "check": "difftest/compress/zlib/writer-state/check.go"
+  },
+  "NewWriterLevel": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Zlib/WriterState.lean",
+    "model_symbol": "GoLean.Compress.Zlib.newWriterLevel",
+    "claim": "Accepts valid levels and creates a lazy writer with nil dictionary.",
+    "limits": "Models constructor state and reset effects. The native check exercises identities and an end-to-end reset stream. The internals of flate compression are outside the claim.",
+    "configurations": "Pinned Go package overlay. 72 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Zlib.newWriterLevel_valid"
+    ],
+    "check": "difftest/compress/zlib/writer-state/check.go"
+  },
+  "NewWriterLevelDict": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Zlib/WriterState.lean",
+    "model_symbol": "GoLean.Compress.Zlib.newWriterLevelDict",
+    "claim": "Validates the level and retains the exact supplied sink and dictionary without writing.",
+    "limits": "Models constructor state and reset effects. The native check exercises identities and an end-to-end reset stream. The internals of flate compression are outside the claim.",
+    "configurations": "Pinned Go package overlay. 72 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Zlib.newWriterLevelDict_invalid"
+    ],
+    "check": "difftest/compress/zlib/writer-state/check.go"
+  },
+  "Writer.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Zlib/WriterState.lean",
+    "model_symbol": "GoLean.Compress.Zlib.reset",
+    "claim": "Rebinds the sink, preserves level and dictionary, resets initialized compressor and digest and clears header, scratch and error state.",
+    "limits": "Models constructor state and reset effects. The native check exercises identities and an end-to-end reset stream. The internals of flate compression are outside the claim.",
+    "configurations": "Pinned Go package overlay. 72 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Zlib.reset_fields"
+    ],
+    "check": "difftest/compress/zlib/writer-state/check.go"
+  },
+  "Writer.writeHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Zlib/Header.lean",
+    "model_symbol": "GoLean.Compress.Zlib.writeHeader",
+    "claim": "Writes the level and dictionary flags, mod-31 check bits and optional Adler-32 dictionary checksum, then initializes the compressor and digest after successful header writes.",
+    "limits": "Models supported compression levels and synchronous writer errors. Compressor internals and callback panics are outside the claim. Native tests check fresh and reused writer state.",
+    "configurations": "Pinned Go package overlay. 144 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Zlib.writeHeader_first_failure"
+    ],
+    "check": "difftest/compress/zlib/header/check.go"
+  },
+  "NewReader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Zlib/ReaderState.lean",
+    "model_symbol": "GoLean.Compress.Zlib.newReader",
+    "claim": "Initializes a zlib reader without a preset dictionary, or returns the header error with no reader.",
+    "limits": "Models finite header reads on an io.ByteReader, an EOF or scripted terminal error, and inflater presence. The Go check checks exact error identity, byte consumption and inflater reuse. Underlying inflater behavior and buffering of readers without ReadByte are outside the claim.",
+    "configurations": "Pinned Go package overlay. All 65,536 two-byte header values and 264 additional dictionary, truncation and source error profiles. No seeds.",
+    "theorems": [
+      "GoLean.Compress.Zlib.newReader_empty"
+    ],
+    "check": "difftest/compress/zlib/reader-state/check.go"
+  },
+  "NewReaderDict": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Zlib/ReaderState.lean",
+    "model_symbol": "GoLean.Compress.Zlib.newReaderDict",
+    "claim": "Initializes a zlib reader with optional dictionary validation, or returns an error with no reader.",
+    "limits": "Models finite header reads on an io.ByteReader, an EOF or scripted terminal error, and inflater presence. The Go check checks exact error identity, byte consumption and inflater reuse. Underlying inflater behavior and buffering of readers without ReadByte are outside the claim.",
+    "configurations": "Pinned Go package overlay. All 65,536 two-byte header values and 264 additional dictionary, truncation and source error profiles. No seeds.",
+    "theorems": [
+      "GoLean.Compress.Zlib.newReaderDict_short"
+    ],
+    "check": "difftest/compress/zlib/reader-state/check.go"
+  },
+  "reader.Reset": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Zlib/ReaderState.lean",
+    "model_symbol": "GoLean.Compress.Zlib.readerReset",
+    "claim": "Clears reader state, checks the header and optional dictionary checksum, and retains an existing inflater.",
+    "limits": "Models finite header reads on an io.ByteReader, an EOF or scripted terminal error, and inflater presence. The Go check checks exact error identity, byte consumption and inflater reuse. Underlying inflater behavior and buffering of readers without ReadByte are outside the claim.",
+    "configurations": "Pinned Go package overlay. All 65,536 two-byte header values and 264 additional dictionary, truncation and source error profiles. No seeds.",
+    "theorems": [
+      "GoLean.Compress.Zlib.readerReset_empty"
+    ],
+    "check": "difftest/compress/zlib/reader-state/check.go"
+  },
+  "Writer.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Zlib/WriterFlow.lean",
+    "model_symbol": "GoLean.Compress.Zlib.writerWrite",
+    "claim": "Emits the header lazily, then delegates input to the compressor and updates Adler-32 only on success.",
+    "limits": "Models nil-dictionary operation state at NoCompression. DEFLATE operations are represented by callback results and checked against a separate native flate writer. Dictionary headers, fresh compressor initialization, and other levels are covered by Writer.writeHeader evidence.",
+    "configurations": "Pinned Go package overlay. 60 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Zlib.writerWrite_sticky"
+    ],
+    "check": "difftest/compress/zlib/writer-flow/check.go"
+  },
+  "Writer.Flush": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Zlib/WriterFlow.lean",
+    "model_symbol": "GoLean.Compress.Zlib.writerFlush",
+    "claim": "Emits the header lazily, delegates flush and preserves sticky errors.",
+    "limits": "Models nil-dictionary operation state at NoCompression. DEFLATE operations are represented by callback results and checked against a separate native flate writer. Dictionary headers, fresh compressor initialization, and other levels are covered by Writer.writeHeader evidence.",
+    "configurations": "Pinned Go package overlay. 60 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Zlib.writerFlush_sticky"
+    ],
+    "check": "difftest/compress/zlib/writer-flow/check.go"
+  },
+  "Writer.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Zlib/WriterFlow.lean",
+    "model_symbol": "GoLean.Compress.Zlib.writerClose",
+    "claim": "Closes the compressor and appends the big-endian Adler-32 trailer only after successful header and compressor operations.",
+    "limits": "Models nil-dictionary operation state at NoCompression. DEFLATE operations are represented by callback results and checked against a separate native flate writer. Dictionary headers, fresh compressor initialization, and other levels are covered by Writer.writeHeader evidence.",
+    "configurations": "Pinned Go package overlay. 60 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Zlib.writerClose_backend_failure"
+    ],
+    "check": "difftest/compress/zlib/writer-flow/check.go"
+  },
+  "reader.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Zlib/ReaderFlow.lean",
+    "model_symbol": "GoLean.Compress.Zlib.readerRead",
+    "claim": "Updates the checksum on decoded bytes, reads the trailer after inflater EOF and returns the sticky checksum or source error.",
+    "limits": "Models scripted inflater and trailer results. The native test checks exact error identity, destination bytes, source consumption and inflater call counts. DEFLATE internals and callback panics are outside the claim.",
+    "configurations": "Pinned Go package overlay. 108 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Zlib.readerRead_sticky"
+    ],
+    "check": "difftest/compress/zlib/reader-flow/check.go"
+  },
+  "reader.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Compress/Zlib/ReaderFlow.lean",
+    "model_symbol": "GoLean.Compress.Zlib.readerClose",
+    "claim": "Closes the inflater after a healthy read or EOF and preserves any other stored error without closing it.",
+    "limits": "Models scripted inflater and trailer results. The native test checks exact error identity, destination bytes, source consumption and inflater call counts. DEFLATE internals and callback panics are outside the claim.",
+    "configurations": "Pinned Go package overlay. 108 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Compress.Zlib.readerClose_sticky"
+    ],
+    "check": "difftest/compress/zlib/reader-flow/check.go"
+  }
+}

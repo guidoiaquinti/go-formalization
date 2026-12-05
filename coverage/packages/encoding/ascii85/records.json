@@ -1,0 +1,113 @@
+{
+  "Encode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Ascii85/Encode.lean",
+    "model_symbol": "GoLean.Encoding.Ascii85.encode",
+    "claim": "Encodes full and partial blocks, using z for a full zero block and returning the number of bytes written.",
+    "limits": "Models disjoint buffers with adequate output capacity and includes intermediate writes beyond the reported count. Short-buffer panics and aliasing are outside the claim.",
+    "configurations": "Pinned Go public operations. 269 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Ascii85.encode_empty",
+      "GoLean.Encoding.Ascii85.encode_zero_block"
+    ],
+    "check": "difftest/encoding/ascii85/encode/check.go"
+  },
+  "MaxEncodedLen": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Ascii85/Encode.lean",
+    "model_symbol": "GoLean.Encoding.Ascii85.maxEncodedLen",
+    "claim": "Computes ceil(n/4)*5 for ordinary slice lengths and follows signed native int wraparound at the extremes.",
+    "limits": "The model supports both Go int widths. Differential testing uses native width and includes negative and overflow-boundary inputs.",
+    "configurations": "Pinned Go public operations. 269 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Ascii85.maxEncodedLen_partial"
+    ],
+    "check": "difftest/encoding/ascii85/encode/check.go"
+  },
+  "CorruptInputError.Error": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Ascii85/Encode.lean",
+    "model_symbol": "GoLean.Encoding.Ascii85.corruptInputError",
+    "claim": "Formats the signed 64-bit offset in decimal with the pinned prefix.",
+    "limits": "Tests signed fixed and seeded offsets, including both int64 extremes.",
+    "configurations": "Pinned Go public operations. 269 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Ascii85.corruptInputError_negative"
+    ],
+    "check": "difftest/encoding/ascii85/encode/check.go"
+  },
+  "Decode": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Ascii85/Decode.lean",
+    "model_symbol": "GoLean.Encoding.Ascii85.decode",
+    "claim": "Decodes complete and flushed partial blocks, returning the reported write and consume counts and corruption offset while preserving prior destination writes.",
+    "limits": "Models disjoint byte slices, arbitrary destination lengths and 32-bit accumulator wraparound. Destination overlap is outside the claim.",
+    "configurations": "Pinned Go public calls. 192 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Ascii85.decode_empty",
+      "GoLean.Encoding.Ascii85.decode_invalid_after_z"
+    ],
+    "check": "difftest/encoding/ascii85/decode/check.go"
+  },
+  "NewEncoder": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Ascii85/StreamEncoder.lean",
+    "model_symbol": "GoLean.Encoding.Ascii85.newEncoder",
+    "claim": "Starts with empty buffering and no error while retaining the writer.",
+    "limits": "Models scripted synchronous writers. The model projects writer errors to a Boolean. Native Go checks the exact sentinel and stored writer identity. Callback panics and reentrant writes are outside the claim.",
+    "configurations": "Pinned Go package overlay. Two writes and two closes per profile. 72 fixed chunk-boundary and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Ascii85.newEncoder_initial"
+    ],
+    "check": "difftest/encoding/ascii85/stream-encoder/check.go"
+  },
+  "encoder.Write": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Ascii85/StreamEncoder.lean",
+    "model_symbol": "GoLean.Encoding.Ascii85.encoderWrite",
+    "claim": "Buffers incomplete four-byte blocks, emits complete blocks in order and reports accepted input and sticky writer errors.",
+    "limits": "Models scripted synchronous writers. The model projects writer errors to a Boolean. Native Go checks the exact sentinel and stored writer identity. Callback panics and reentrant writes are outside the claim.",
+    "configurations": "Pinned Go package overlay. Two writes and two closes per profile. 72 fixed chunk-boundary and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Ascii85.encoderWrite_sticky"
+    ],
+    "check": "difftest/encoding/ascii85/stream-encoder/check.go"
+  },
+  "encoder.Close": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Ascii85/StreamEncoder.lean",
+    "model_symbol": "GoLean.Encoding.Ascii85.encoderClose",
+    "claim": "Flushes pending bytes once, clears the buffer before calling the writer and returns the sticky error.",
+    "limits": "Models scripted synchronous writers. The model projects writer errors to a Boolean. Native Go checks the exact sentinel and stored writer identity. Callback panics and reentrant writes are outside the claim.",
+    "configurations": "Pinned Go package overlay. Two writes and two closes per profile. 72 fixed chunk-boundary and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Ascii85.encoderClose_empty"
+    ],
+    "check": "difftest/encoding/ascii85/stream-encoder/check.go"
+  },
+  "NewDecoder": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Ascii85/StreamDecoder.lean",
+    "model_symbol": "GoLean.Encoding.Ascii85.newDecoder",
+    "claim": "Starts with empty encoded and decoded buffers and no errors while retaining the source reader.",
+    "limits": "Models bounded synchronous reader scripts with valid read counts. Underlying reader identity and error identity are checked in Go. Callback panics and unbounded zero-progress readers are outside the claim.",
+    "configurations": "Pinned Go package overlay. Four destination reads per profile. 60 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Ascii85.newDecoder_initial"
+    ],
+    "check": "difftest/encoding/ascii85/stream-decoder/check.go"
+  },
+  "decoder.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Encoding/Ascii85/StreamDecoder.lean",
+    "model_symbol": "GoLean.Encoding.Ascii85.decoderRead",
+    "claim": "Drains decoded output, compacts ignored bytes and reports the pinned decode and source error behavior.",
+    "limits": "Models bounded synchronous reader scripts with valid read counts. Underlying reader identity and error identity are checked in Go. Callback panics and unbounded zero-progress readers are outside the claim.",
+    "configurations": "Pinned Go package overlay. Four destination reads per profile. 60 fixed and 51,000 sampled profiles from PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Encoding.Ascii85.decoderRead_empty",
+      "GoLean.Encoding.Ascii85.decoderRead_sticky"
+    ],
+    "check": "difftest/encoding/ascii85/stream-decoder/check.go"
+  }
+}

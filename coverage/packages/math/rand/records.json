@@ -1,0 +1,478 @@
+{
+  "Rand.Int": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/Words.lean",
+    "model_symbol": "GoLean.Math.Rand.randInt",
+    "claim": "Uses one Source.Int63 reply, retaining all 63 bits on a 64-bit int and the low 31 bits on a 32-bit int. Observes call identity, order, and panic boundaries.",
+    "limits": "Projects finite scripted source replies and callback panics, observing which methods ran. Nil receiver and nil Source both produce a panic before any source call. Abstracts panic payloads, callback internals, source state beyond the scripted observations, concurrency, and distribution quality. Source.Int63 replies obey its nonnegative 63-bit contract.",
+    "configurations": "Public Go 1.27.0 methods on darwin/arm64 with signed native 64-bit int. 102,013 profiles per method, including 13 boundary profiles and 17,000 triples of scripted words each for PCG seed pairs (17,0), (103,0), and (2027,0), each replayed with and without Source64. The Rand.Int kernel proof also covers 32-bit int.",
+    "theorems": [
+      "GoLean.Math.Rand.randInt_32",
+      "GoLean.Math.Rand.randInt_64"
+    ],
+    "check": "difftest/math/rand/words/check.go",
+    "review": "coverage/packages/math/rand/Rand.Int.md",
+    "control": "coverage/packages/math/rand/controls/Words/main.go"
+  },
+  "Rand.Int31": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/Words.lean",
+    "model_symbol": "GoLean.Math.Rand.randInt31",
+    "claim": "Uses one Source.Int63 reply and returns its high 31 bits. Observes call identity, order, and panic boundaries.",
+    "limits": "Projects finite scripted source replies and callback panics, observing which methods ran. Nil receiver and nil Source both produce a panic before any source call. Abstracts panic payloads, callback internals, source state beyond the scripted observations, concurrency, and distribution quality. Source.Int63 replies obey its nonnegative 63-bit contract.",
+    "configurations": "Public Go 1.27.0 methods on darwin/arm64 with signed native 64-bit int. 102,013 profiles per method, including 13 boundary profiles and 17,000 triples of scripted words each for PCG seed pairs (17,0), (103,0), and (2027,0), each replayed with and without Source64. The Rand.Int kernel proof also covers 32-bit int.",
+    "theorems": [
+      "GoLean.Math.Rand.randInt31_high"
+    ],
+    "check": "difftest/math/rand/words/check.go",
+    "review": "coverage/packages/math/rand/Rand.Int31.md",
+    "control": "coverage/packages/math/rand/controls/Words/main.go"
+  },
+  "Rand.Int63": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/Words.lean",
+    "model_symbol": "GoLean.Math.Rand.randInt63",
+    "claim": "Returns the exact lawful nonnegative 63-bit reply from one Source.Int63 call. Observes call identity, order, and panic boundaries.",
+    "limits": "Projects finite scripted source replies and callback panics, observing which methods ran. Nil receiver and nil Source both produce a panic before any source call. Abstracts panic payloads, callback internals, source state beyond the scripted observations, concurrency, and distribution quality. Source.Int63 replies obey its nonnegative 63-bit contract.",
+    "configurations": "Public Go 1.27.0 methods on darwin/arm64 with signed native 64-bit int. 102,013 profiles per method, including 13 boundary profiles and 17,000 triples of scripted words each for PCG seed pairs (17,0), (103,0), and (2027,0), each replayed with and without Source64. The Rand.Int kernel proof also covers 32-bit int.",
+    "theorems": [
+      "GoLean.Math.Rand.randInt63_word"
+    ],
+    "check": "difftest/math/rand/words/check.go",
+    "review": "coverage/packages/math/rand/Rand.Int63.md",
+    "control": "coverage/packages/math/rand/controls/Words/main.go"
+  },
+  "Rand.Uint32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/Words.lean",
+    "model_symbol": "GoLean.Math.Rand.randUint32",
+    "claim": "Uses one Source.Int63 reply and returns its high 32 bits. Observes call identity, order, and panic boundaries.",
+    "limits": "Projects finite scripted source replies and callback panics, observing which methods ran. Nil receiver and nil Source both produce a panic before any source call. Abstracts panic payloads, callback internals, source state beyond the scripted observations, concurrency, and distribution quality. Source.Int63 replies obey its nonnegative 63-bit contract.",
+    "configurations": "Public Go 1.27.0 methods on darwin/arm64 with signed native 64-bit int. 102,013 profiles per method, including 13 boundary profiles and 17,000 triples of scripted words each for PCG seed pairs (17,0), (103,0), and (2027,0), each replayed with and without Source64. The Rand.Int kernel proof also covers 32-bit int.",
+    "theorems": [
+      "GoLean.Math.Rand.randUint32_high"
+    ],
+    "check": "difftest/math/rand/words/check.go",
+    "review": "coverage/packages/math/rand/Rand.Uint32.md",
+    "control": "coverage/packages/math/rand/controls/Words/main.go"
+  },
+  "Rand.Uint64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/Words.lean",
+    "model_symbol": "GoLean.Math.Rand.randUint64",
+    "claim": "Returns one Source64.Uint64 reply when that capability is available. Otherwise, makes two ordered Source.Int63 calls and concatenates the low 32 bits of the second reply with the high 32 bits of the first reply. A failed first call prevents the second call. Observes call identity, order, and panic boundaries.",
+    "limits": "Projects finite scripted source replies and callback panics, observing which methods ran. Nil receiver and nil Source both produce a panic before any source call. Abstracts panic payloads, callback internals, source state beyond the scripted observations, concurrency, and distribution quality. Source.Int63 replies obey its nonnegative 63-bit contract.",
+    "configurations": "Public Go 1.27.0 methods on darwin/arm64 with signed native 64-bit int. 102,013 profiles per method, including 13 boundary profiles and 17,000 triples of scripted words each for PCG seed pairs (17,0), (103,0), and (2027,0), each replayed with and without Source64. The Rand.Int kernel proof also covers 32-bit int.",
+    "theorems": [
+      "GoLean.Math.Rand.randUint64_fallback",
+      "GoLean.Math.Rand.randUint64_wide",
+      "GoLean.Math.Rand.randUint64_firstPanics",
+      "GoLean.Math.Rand.randUint64_secondPanics"
+    ],
+    "check": "difftest/math/rand/words/check.go",
+    "review": "coverage/packages/math/rand/Rand.Uint64.md",
+    "control": "coverage/packages/math/rand/controls/Words/main.go"
+  },
+  "Rand.Int31n": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/Bounded.lean",
+    "model_symbol": "GoLean.Math.Rand.randInt31n",
+    "claim": "Panics for nonpositive bounds before drawing. For positive bounds, selects the masked 31-bit word for a power of two, or rejects words above the cutoff and returns the first accepted word modulo the bound. Observes the number of source calls, including a panic on exhausted scripted input.",
+    "limits": "Models a finite source script of lawful words, with exhaustion as source panic. For Int31n, the native fixture supplies words through the high bits of an Int63 reply. Generator state evolution, statistical properties, concurrency and panic payload are outside scope.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64. 51,009 profiles per method, nine boundary scripts including nonpositive bounds, powers of two, cutoff ties, and source exhaustion, plus 17,000 bounded scripts per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Math.Rand.randInt31n_range",
+      "GoLean.Math.Rand.randInt31n_invalid",
+      "GoLean.Math.Rand.randInt31n_rejectBoundary"
+    ],
+    "check": "difftest/math/rand/bounded/check.go",
+    "control": "coverage/packages/math/rand/controls/Bounded/main.go",
+    "review": "coverage/packages/math/rand/Rand.Int31n.md"
+  },
+  "Rand.Int63n": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/Bounded.lean",
+    "model_symbol": "GoLean.Math.Rand.randInt63n",
+    "claim": "Panics for nonpositive bounds before drawing. For positive bounds, selects the masked 63-bit word for a power of two, or rejects words above the cutoff and returns the first accepted word modulo the bound. Observes the number of source calls, including a panic on exhausted scripted input.",
+    "limits": "Models a finite source script of lawful words, with exhaustion as source panic. For Int31n, the native fixture supplies words through the high bits of an Int63 reply. Generator state evolution, statistical properties, concurrency and panic payload are outside scope.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64. 51,009 profiles per method, nine boundary scripts including nonpositive bounds, powers of two, cutoff ties, and source exhaustion, plus 17,000 bounded scripts per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Math.Rand.randInt63n_range",
+      "GoLean.Math.Rand.randInt63n_invalid",
+      "GoLean.Math.Rand.randInt63n_rejectBoundary"
+    ],
+    "check": "difftest/math/rand/bounded/check.go",
+    "control": "coverage/packages/math/rand/controls/Bounded/main.go",
+    "review": "coverage/packages/math/rand/Rand.Int63n.md"
+  },
+  "Rand.Intn": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/IntRange.lean",
+    "model_symbol": "GoLean.Math.Rand.randIntn",
+    "claim": "Rejects a nonpositive bound without drawing. Otherwise delegates to the Int31n rule through MaxInt32 and the Int63n rule above it, preserving the result, exact source pull count and source exhaustion.",
+    "limits": "Models finite lawful Int63 source scripts. Large bounds are tested on native 64-bit int only. Statistical properties, generator state evolution, concurrent use and panic payload are outside scope.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64 via an in-package export for the private method. 51,008 profiles per declaration: eight method-specific boundaries and 17,000 bounded scripts per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Math.Rand.randIntn_invalid",
+      "GoLean.Math.Rand.randIntn_narrow",
+      "GoLean.Math.Rand.randIntn_wide"
+    ],
+    "check": "difftest/math/rand/int-range/check.go",
+    "review_sources": [
+      "difftest/math/rand/int-range/testdata/export_test.go",
+      "difftest/math/rand/int-range/testdata/int_range_test.go",
+      "difftest/math/rand/int-range/review/testdata/export_test.go",
+      "difftest/math/rand/int-range/review/testdata/int_range_test.go"
+    ],
+    "review": "coverage/packages/math/rand/Rand.Intn.md",
+    "control": "difftest/math/rand/int-range/review/main.go"
+  },
+  "Rand.int31n": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/IntRange.lean",
+    "model_symbol": "GoLean.Math.Rand.randInt31nScaled",
+    "claim": "For positive int32 bounds, multiplies a Uint32 draw by the bound, redraws when the low word falls below the threshold, and returns the high word. Records source calls and exhaustion.",
+    "limits": "Models positive int32 bounds and finite lawful Int63 source scripts. Uint32 projection is modeled by taking the upper 32 bits. Generator evolution, arbitrary behavior outside the bound precondition, concurrent use and panic payload are outside scope.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64 via an in-package export for the private method. 51,008 profiles per declaration: eight method-specific boundaries and 17,000 bounded scripts per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Math.Rand.randInt31nScaled_exhaustion",
+      "GoLean.Math.Rand.randInt31nScaled_rejectZero",
+      "GoLean.Math.Rand.randInt31nScaled_range"
+    ],
+    "check": "difftest/math/rand/int-range/check.go",
+    "review_sources": [
+      "difftest/math/rand/int-range/testdata/export_test.go",
+      "difftest/math/rand/int-range/testdata/int_range_test.go",
+      "difftest/math/rand/int-range/review/testdata/export_test.go",
+      "difftest/math/rand/int-range/review/testdata/int_range_test.go"
+    ],
+    "review": "coverage/packages/math/rand/Rand.int31n-private.md",
+    "control": "difftest/math/rand/int-range/review/main.go"
+  },
+  "Rand.Float64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/Floats.lean",
+    "model_symbol": "GoLean.Math.Rand.randFloat64",
+    "claim": "Converts the next lawful Int63 word to binary64 with nearest-even rounding and scales exactly by 2⁻⁶³. A result of one retries. Observes the exact bits and number of attempted source calls, with script exhaustion raising.",
+    "limits": "Models a nonnil Rand with a finite lawful 63-bit source script and deterministic exhaustion. The Lean model computes nearest-even rounding and output bits using integer arithmetic. The kernel checks the stated boundary and retry properties. General conversion correspondence is differential. Source generator evolution, nil receivers or nil Source interfaces, concurrency and arbitrary panic payloads are outside scope.",
+    "configurations": "Direct Rand.Float64 and Rand.Float32 on Go 1.27.0 darwin/arm64. 51,022 profiles per declaration: 22 explicit boundaries including both rounding thresholds, signed-word precision ties, mixed retries and exhaustion, plus 17,000 scripts per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Math.Rand.randFloat64_lastBelowOne",
+      "GoLean.Math.Rand.randFloat64_retryTie"
+    ],
+    "check": "difftest/math/rand/floats/check.go",
+    "review": "coverage/packages/math/rand/Rand.Float64.md",
+    "control": "coverage/packages/math/rand/controls/Floats/main.go"
+  },
+  "Rand.Float32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/Floats.lean",
+    "model_symbol": "GoLean.Math.Rand.randFloat32",
+    "claim": "First applies the binary64 conversion and retry. Narrows the accepted binary64 result with nearest-even rounding and retries again when narrowing yields one. Reports exact binary32 bits and attempted source calls, including script exhaustion.",
+    "limits": "Models a nonnil Rand with a finite lawful 63-bit source script and deterministic exhaustion. The Lean model computes nearest-even rounding and output bits using integer arithmetic. The kernel checks the stated boundary and retry properties. General conversion correspondence is differential. Source generator evolution, nil receivers or nil Source interfaces, concurrency and arbitrary panic payloads are outside scope.",
+    "configurations": "Direct Rand.Float64 and Rand.Float32 on Go 1.27.0 darwin/arm64. 51,022 profiles per declaration: 22 explicit boundaries including both rounding thresholds, signed-word precision ties, mixed retries and exhaustion, plus 17,000 scripts per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Math.Rand.randFloat32_lastBelowOne",
+      "GoLean.Math.Rand.randFloat32_retryDoubleTie",
+      "GoLean.Math.Rand.randFloat32_retryBothStages"
+    ],
+    "check": "difftest/math/rand/floats/check.go",
+    "review": "coverage/packages/math/rand/Rand.Float32.md",
+    "control": "coverage/packages/math/rand/controls/Floats/main.go"
+  },
+  "Rand.Perm": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/Permutation.lean",
+    "model_symbol": "GoLean.Math.Rand.randPerm",
+    "claim": "Returns the inside-out permutation and consumes the exact bounded source draws, including the first draw at size one. Negative sizes panic before drawing, and source exhaustion panics on the attempted draw.",
+    "limits": "Models finite lawful Int63 source scripts and allocatable sizes. Native checks observe nonnil results, exact element order, draw count, and panic kind. Allocation failure, source internals, and arbitrary panic values are outside scope.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64. 51,012 profiles including twelve signed-size, first-draw, repeated-rejection and exhaustion boundaries and 17,000 sizes and scripts per PCG seed (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Math.Rand.randPerm_singletonDraws",
+      "GoLean.Math.Rand.randPerm_exhaustedSingleton",
+      "GoLean.Math.Rand.randPerm_insideOut",
+      "GoLean.Math.Rand.randPerm_empty"
+    ],
+    "check": "difftest/math/rand/permutation/check.go",
+    "review_sources": [
+      "difftest/math/rand/permutation/testdata/export_test.go",
+      "difftest/math/rand/permutation/testdata/permutation_test.go",
+      "difftest/math/rand/permutation/review/testdata/export_test.go",
+      "difftest/math/rand/permutation/review/testdata/permutation_test.go"
+    ],
+    "review": "coverage/packages/math/rand/Rand.Perm.md",
+    "control": "difftest/math/rand/permutation/review/main.go"
+  },
+  "Rand.Shuffle": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/Permutation.lean",
+    "model_symbol": "GoLean.Math.Rand.randShuffle",
+    "claim": "Visits indices in descending order and invokes each swap with the corresponding bounded draw. Uses scaled 32-bit reduction below the wide boundary and 63-bit reduction at and above it. Observes the exact call trace and source pulls through exhaustion or a callback panic.",
+    "limits": "Models finite lawful Int63 scripts and callbacks that return or panic at a designated call. Large sizes are tested only through an early callback panic; no large array allocation is needed. Nil callback, reentrant behavior and arbitrary panic values are outside scope.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64. 51,012 profiles including twelve boundaries with negative, zero and singleton sizes, exhaustion, callback panic, and early termination immediately below and at the wide branch. 17,000 smaller size/callback/script profiles per PCG seed (17,1), (103,1), and (2027,1).",
+    "theorems": [
+      "GoLean.Math.Rand.randShuffle_singleton",
+      "GoLean.Math.Rand.randShuffle_panickingSwap",
+      "GoLean.Math.Rand.randShuffle_wideFirst"
+    ],
+    "check": "difftest/math/rand/permutation/check.go",
+    "review_sources": [
+      "difftest/math/rand/permutation/testdata/export_test.go",
+      "difftest/math/rand/permutation/testdata/permutation_test.go",
+      "difftest/math/rand/permutation/review/testdata/export_test.go",
+      "difftest/math/rand/permutation/review/testdata/permutation_test.go"
+    ],
+    "review": "coverage/packages/math/rand/Rand.Shuffle.md",
+    "control": "difftest/math/rand/permutation/review/main.go"
+  },
+  "New": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/Permutation.lean",
+    "model_symbol": "GoLean.Math.Rand.randNew",
+    "claim": "Returns a distinct Rand preserving the exact Source interface, caches the same interface as Source64 exactly when the assertion succeeds, initializes both read-cache fields to zero, and makes no source method calls.",
+    "limits": "Projects source-interface identity to tokens, records zero read state and the cached Source64 identity, and checks distinct allocation natively. Future reads, allocation failure and concurrent calls are outside scope.",
+    "configurations": "Direct Go 1.27.0 darwin/arm64, with a test-only field observation shim. Exhausts five fixture classes with two allocations each: nil, nonnil narrow and wide, and typed-nil narrow and wide.",
+    "theorems": [
+      "GoLean.Math.Rand.randNew_sourceFields"
+    ],
+    "check": "difftest/math/rand/permutation/check.go",
+    "review_sources": [
+      "difftest/math/rand/permutation/testdata/export_test.go",
+      "difftest/math/rand/permutation/testdata/permutation_test.go",
+      "difftest/math/rand/permutation/review/testdata/export_test.go",
+      "difftest/math/rand/permutation/review/testdata/permutation_test.go"
+    ],
+    "review": "coverage/packages/math/rand/New.md",
+    "control": "difftest/math/rand/permutation/review/main.go"
+  },
+  "Rand.Read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/Read.lean",
+    "model_symbol": "GoLean.Math.Rand.randRead",
+    "claim": "Fills the destination and returns its length with nil error. Emits the low seven bytes of each Int63 reply in little-endian order, retaining the unused bytes between calls and requesting another word only when needed.",
+    "limits": "Models a nonnil Rand using a deterministic Source that returns nonnegative Int63 words. Source panics, nil receivers or sources, concurrency and the concrete random generator internals are outside this claim. Retains the pending word, byte count and source-call index.",
+    "configurations": "Go 1.27.0 darwin/arm64 directly calling Rand.Read on a scripted Source64 to distinguish Int63 from Uint64. 162 boundary profiles and 17,000 per PCG seed pair (17,0), (103,0), (2027,0). Each profile observes two requested lengths followed by a 15-byte read, with call counts, return values and destination guards.",
+    "theorems": [
+      "GoLean.Math.Rand.randRead_length",
+      "GoLean.Math.Rand.randRead_empty",
+      "GoLean.Math.Rand.randRead_pendingByte",
+      "GoLean.Math.Rand.randRead_refillByte",
+      "GoLean.Math.Rand.randRead_split",
+      "GoLean.Math.Rand.randRead_word"
+    ],
+    "check": "difftest/math/rand/read/check.go",
+    "control": "difftest/math/rand/read/review/main.go",
+    "review": "coverage/packages/math/rand/Rand.Read.md"
+  },
+  "Uint32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/GlobalUint32.lean",
+    "model_symbol": "GoLean.Math.Rand.globalUint32",
+    "claim": "On an initialized global generator, package Uint32 returns the high 32 bits of one Int63 reply, even for a Source64, and propagates a callback panic without any additional draw. An installed Rand with a nil Source panics without a draw.",
+    "limits": "Models serial calls with an already installed global Rand and nonnegative Int63 replies. Reuses the Rand.Uint32 word model. Panic status and source calls are modeled; the Go check additionally compares callback panic identity and nil-source panic category. Default generator initialization, concurrent replacement, and the internals of source generation are outside scope.",
+    "configurations": "Pinned Go package function called by an external overlay test with an initialized global Rand and a scripted Source, Source64, or nil Source. 510 boundary profiles and 17,000 per PCG seed pair (17,0), (103,0), and (2027,0).",
+    "theorems": [
+      "GoLean.Math.Rand.globalUint32_high",
+      "GoLean.Math.Rand.globalUint32_callbackPanic",
+      "GoLean.Math.Rand.globalUint32_nilSource"
+    ],
+    "check": "difftest/math/rand/global-uint32/check.go",
+    "control": "difftest/math/rand/global-uint32/review/main.go",
+    "review_sources": [
+      "difftest/math/rand/global-uint32/testdata/bridge_test.go",
+      "difftest/math/rand/global-uint32/testdata/source_test.go",
+      "difftest/math/rand/global-uint32/testdata/global_uint32_test.go",
+      "difftest/math/rand/global-uint32/testdata/review_test.go"
+    ],
+    "review": "coverage/packages/math/rand/Uint32.md"
+  },
+  "Rand.Seed": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/Seed.lean",
+    "model_symbol": "GoLean.Math.Rand.randSeed",
+    "claim": "Invokes the ordinary source Seed once with the exact seed, or selects the locked seeding path. Resets the Read cursor only after success and retains the stored Read value. A nil receiver or absent source panics without a seed call.",
+    "limits": "Projects ordinary or locked source seeding to invocation and completion. Native locked cases compare initialized RNG state and preserve existing source identity. Go verifies cursor order during ordinary callbacks. Typed-nil source implementations, panic payload, callback internals and concurrency are outside scope.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 overlay and compiled Lean. 60,045 profiles: 45 boundaries and 20,000 each from PCG seeds (17,0), (2718,0), and (65537,0).",
+    "theorems": [
+      "GoLean.Math.Rand.randSeed_nil",
+      "GoLean.Math.Rand.randSeed_absent",
+      "GoLean.Math.Rand.randSeed_source",
+      "GoLean.Math.Rand.randSeed_sourcePanic",
+      "GoLean.Math.Rand.randSeed_locked"
+    ],
+    "check": "difftest/math/rand/seed/check.go",
+    "review_sources": [
+      "difftest/math/rand/seed/testdata/seed_test.go",
+      "difftest/math/rand/seed/testdata/bridge_test.go",
+      "difftest/math/rand/seed/review/testdata/bridge_test.go",
+      "difftest/math/rand/seed/review/testdata/review_test.go"
+    ],
+    "control": "difftest/math/rand/seed/review/main.go",
+    "review": "coverage/packages/math/rand/Rand.Seed.md"
+  },
+  "NewSource": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/NewSource.lean",
+    "model_symbol": "GoLean.Math.Rand.newSource",
+    "claim": "Returns a Source64 with tap zero, feed 334 and all 607 state words initialized from the normalized seed. Each slot combines three successive post-warmup recurrence values with the corresponding pinned cooked word.",
+    "limits": "Models the initialized value, not allocation identity. Native fixed fixtures additionally check distinct source identity, actual dynamic type, and all initialized words. The sampled domain checks the first, last and one additional indexed slot. Concurrent use and statistical qualities are outside scope.",
+    "configurations": "Same-package Go 1.27.0 darwin/arm64 overlay and compiled Lean. 13 complete-state boundary profiles and 60,000 selected-slot profiles from PCG seeds (17,0), (2718,0), and (65537,0).",
+    "theorems": [
+      "GoLean.Math.Rand.newSource_shape",
+      "GoLean.Math.Rand.newSource_word"
+    ],
+    "check": "difftest/math/rand/new-source/check.go",
+    "review_sources": [
+      "lean/GoLean/Math/Rand/SeedTable.lean",
+      "difftest/math/rand/new-source/testdata/new_source_test.go",
+      "difftest/math/rand/new-source/testdata/bridge_test.go",
+      "difftest/math/rand/new-source/review/testdata/bridge_test.go",
+      "difftest/math/rand/new-source/review/testdata/review_test.go"
+    ],
+    "control": "difftest/math/rand/new-source/review/main.go",
+    "review": "coverage/packages/math/rand/NewSource.md"
+  },
+  "absInt32": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/AbsInt32.lean",
+    "model_symbol": "GoLean.Math.Rand.absInt32",
+    "claim": "Returns the exact unsigned magnitude of a signed 32-bit input, including 2147483648 for the minimum signed word.",
+    "limits": "Covers the v1 math/rand declaration and reuses the identical bitvector operation from the v2 model. The Lean theorem applies to all 32-bit patterns.",
+    "configurations": "Direct pinned Go 1.27.0 v1 same-package bridge and compiled Lean on darwin/arm64. 60,009 profiles: nine fixed boundaries plus 20,000 each from PCG seed pairs (17,0), (2718,0), and (65537,0).",
+    "theorems": [
+      "GoLean.Math.Rand.absInt32_magnitude",
+      "GoLean.Math.Rand.absInt32_min"
+    ],
+    "check": "difftest/math/rand/abs-int32/check.go",
+    "review_sources": [
+      "difftest/math/rand/abs-int32/testdata/abs_test.go",
+      "difftest/math/rand/abs-int32/testdata/bridge_test.go",
+      "difftest/math/rand/abs-int32/review/testdata/review_test.go"
+    ],
+    "control": "difftest/math/rand/abs-int32/review/main.go",
+    "review": "coverage/packages/math/rand/absInt32.md"
+  },
+  "seedrand": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/SeedRecurrence.lean",
+    "check": "difftest/math/rand/seed-recurrence/check.go",
+    "review_sources": [
+      "difftest/math/rand/seed-recurrence/testdata/bridge_test.go",
+      "difftest/math/rand/seed-recurrence/testdata/seed_recurrence_test.go",
+      "difftest/math/rand/seed-recurrence/review/testdata/bridge_test.go",
+      "difftest/math/rand/seed-recurrence/review/testdata/review_test.go"
+    ],
+    "model_symbol": "GoLean.Math.Rand.seedrand",
+    "claim": "Returns the least nonnegative remainder of the signed int32 input times 48271 modulo 2147483647, using the bounded source quotient and remainder arithmetic.",
+    "limits": "The theorem applies to all signed 32-bit inputs, including the minimum, zero, and inputs that reduce to zero.",
+    "configurations": "Direct pinned Go 1.27.0 same-package bridge and compiled Lean on darwin/arm64. 60,014 profiles: 14 boundaries and 20,000 each from PCG seeds (17,0), (2718,0), and (65537,0). Go also checks the independent widened modular oracle.",
+    "theorems": [
+      "GoLean.Math.Rand.seedrand_modulo"
+    ],
+    "control": "difftest/math/rand/seed-recurrence/review/main.go",
+    "review": "coverage/packages/math/rand/seedrand.md"
+  },
+  "rngSource.Seed": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/SeedRecurrence.lean",
+    "check": "difftest/math/rand/seed-recurrence/check.go",
+    "review_sources": [
+      "difftest/math/rand/seed-recurrence/testdata/bridge_test.go",
+      "difftest/math/rand/seed-recurrence/testdata/seed_recurrence_test.go",
+      "difftest/math/rand/seed-recurrence/review/testdata/bridge_test.go",
+      "difftest/math/rand/seed-recurrence/review/testdata/review_test.go"
+    ],
+    "model_symbol": "GoLean.Math.Rand.rngSourceSeed",
+    "claim": "A nonnil receiver resets tap and feed, replacing all 607 words from the seed regardless of old state. A nil receiver panics.",
+    "limits": "Projects receiver presence and initialized values. Shares the NewSource seed recurrence and pinned cooked words. Native fixtures call Seed on an existing source with nontrivial old contents. Concurrency and panic payload are outside scope.",
+    "configurations": "Direct pinned Go 1.27.0 same-package bridge and compiled Lean on darwin/arm64. Thirteen full-state boundary profiles, one nil receiver, and 60,000 sampled profiles comparing first, last and one additional slot using PCG seeds (17,0), (2718,0), and (65537,0).",
+    "theorems": [
+      "GoLean.Math.Rand.rngSourceSeed_nil",
+      "GoLean.Math.Rand.rngSourceSeed_shape",
+      "GoLean.Math.Rand.rngSourceSeed_word"
+    ],
+    "control": "difftest/math/rand/seed-recurrence/review/main.go",
+    "review": "coverage/packages/math/rand/rngSource.Seed.md"
+  },
+  "newSource": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/NewSourcePrivate.lean",
+    "model_symbol": "GoLean.Math.Rand.newSourcePrivate",
+    "claim": "Initializes a zero rngSource using the exact seed and returns its initialized state: tap 0, feed 334 and all 607 words from the pinned recurrence.",
+    "limits": "Reuses rngSource.Seed and models the returned pointee. Allocation identity and non-aliasing are checked natively on complete-state boundaries. The native oracle compares all 607 words and the compiled Lean comparison checks every boundary word or the first, last and one additional indexed slot for each sample.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 directly invokes private math/rand.newSource through a test overlay. Thirteen fixed seeds and 60,000 PCG profiles at seeds 17, 2718 and 65537, stream 0.",
+    "theorems": [
+      "GoLean.Math.Rand.newSourcePrivate_seed",
+      "GoLean.Math.Rand.newSourcePrivate_shape",
+      "GoLean.Math.Rand.newSourcePrivate_word"
+    ],
+    "check": "difftest/math/rand/new-source-private/check.go",
+    "control": "difftest/math/rand/source-review/main.go",
+    "review_sources": [
+      "difftest/math/rand/source-review/testdata/bridge_test.go",
+      "difftest/math/rand/source-review/testdata/source_review_test.go"
+    ],
+    "review": "coverage/packages/math/rand/newSource-private.md"
+  },
+  "rngSource.Uint64": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/SourceUint64.lean",
+    "model_symbol": "GoLean.Math.Rand.rngSourceUint64",
+    "claim": "Decrements tap and feed modulo 607, returns the sum of the two addressed words modulo 2^64, and only replaces the new feed word. A nil receiver panics.",
+    "limits": "Models valid cursors and a 607-word vector with arbitrary contents. The native oracle checks all 607 cells and the Lean differential observes both read cells, an additional marker cell and output and cursor state. Invalid hand-mutated internal states, concurrency, panic payloads and statistical properties are outside scope.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 directly calls rngSource.Uint64 in a test overlay. Twelve fixed and 60,000 sampled profiles from PCG seeds 17, 2718 and 65537, stream 0. Covers wraparound, shared tap/feed offsets and 64-bit overflow.",
+    "theorems": [
+      "GoLean.Math.Rand.rngSourceUint64_step",
+      "GoLean.Math.Rand.rngSourceUint64_nil"
+    ],
+    "check": "difftest/math/rand/rng-uint64/check.go",
+    "control": "difftest/math/rand/source-review/main.go",
+    "review_sources": [
+      "difftest/math/rand/source-review/testdata/bridge_test.go",
+      "difftest/math/rand/source-review/testdata/source_review_test.go"
+    ],
+    "review": "coverage/packages/math/rand/rngSource.Uint64.md"
+  },
+  "rngSource.Int63": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/SourceInt63.lean",
+    "model_symbol": "GoLean.Math.Rand.rngSourceInt63",
+    "claim": "Performs exactly one complete rngSource.Uint64 state transition and returns its low 63 bits as a nonnegative int64, leaving the full unmasked word in the generator. A nil receiver panics.",
+    "limits": "Reuses the source-shaped Uint64 model for valid cursors and a 607-word vector with arbitrary contents. Native compares all 607 cells with a separate modular oracle. Lean differential observes both read cells, an additional marker cell and output and cursor state. Invalid hand-mutated internal states, concurrency, panic payloads and statistical properties are outside scope.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 directly calls rngSource.Int63 in a test overlay. Twelve fixed and 60,000 sampled profiles from PCG seeds 17, 2718 and 65537, stream 0. Covers wraparound, shared offsets, words with the top bit set and 64-bit overflow.",
+    "theorems": [
+      "GoLean.Math.Rand.rngSourceInt63_lowBits",
+      "GoLean.Math.Rand.rngSourceInt63_range",
+      "GoLean.Math.Rand.rngSourceInt63_nil"
+    ],
+    "check": "difftest/math/rand/rng-int63/check.go",
+    "control": "difftest/math/rand/rng-int63/review/main.go",
+    "review_sources": [
+      "difftest/math/rand/rng-int63/review/testdata/bridge_test.go",
+      "difftest/math/rand/rng-int63/review/testdata/int63_review_test.go"
+    ],
+    "review": "coverage/packages/math/rand/rngSource.Int63.md"
+  },
+  "read": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Math/Rand/PrivateRead.lean",
+    "model_symbol": "GoLean.Math.Rand.privateRead",
+    "claim": "Fills destination bytes from the pending signed word and seven-byte refills. Returns the full count and nil error and saves position and remaining word on success. A panic preserves prior destination writes and source effects while leaving the saved cursor unchanged. Nil saved-value or position pointers fail before writing.",
+    "limits": "Models valid saved byte counts 0–7 and signed 64-bit words. Supports a scripted source with optional panic, the actual seeded rngSource recurrence, a nil Source interface, and a typed nil rngSource. Arbitrary callback mutations, invalid saved counts, pointer aliasing, concurrency and concrete panic values are outside scope. Native compares complete seeded generator state; Lean replay observes generator cursors and current feed word.",
+    "configurations": "Pinned Go 1.27.0 darwin/arm64 directly invokes private read in a test overlay. Twelve fixed and 60,000 generated profiles use PCG seeds 17, 2718, and 65537 with stream 0.",
+    "theorems": [
+      "GoLean.Math.Rand.privateRead_overlay",
+      "GoLean.Math.Rand.privateRead_nil",
+      "GoLean.Math.Rand.privateRead_pending",
+      "GoLean.Math.Rand.privateRead_scriptRefill",
+      "GoLean.Math.Rand.privateRead_rngRefill"
+    ],
+    "check": "difftest/math/rand/private-read/check.go",
+    "control": "difftest/math/rand/private-read/review/main.go",
+    "review_sources": [
+      "difftest/math/rand/private-read/review/testdata/bridge_test.go",
+      "difftest/math/rand/private-read/review/testdata/read_review_test.go"
+    ],
+    "review": "coverage/packages/math/rand/read-private.md"
+  }
+}

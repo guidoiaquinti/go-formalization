@@ -2,7 +2,22 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `e8742d21860e33004a67db1004953aae9844c1b6e655ce26678e3dde2e8e0624`
+## Current revalidation
+
+The registered comparison and control passed on Go 1.27.0 darwin/arm64. The replay passed 60,313 cases, covering all allowed spellings, exact error fields, and malformed bytes. The control distinguishes arbitrary mixed-case acceptance.
+
+Evidence SHA-256: `914c6502d58e88fa16be62a13a901020b24db9017360437dbe63f4abdd6645e8`
+
+Independent revalidation passed 60,313 profiles and the registered reviewer control on Go 1.27.0 darwin/arm64. The sampled profiles used seeds 17, 2718 and 65537.
+
+
+## Pinned replay
+
+The registered comparison and independent control passed on the current tree with Go 1.27.0 darwin/arm64. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Strconv/ParseBool.lean) · [Comparison](../../../difftest/strconv/parsebool/check.go)
+
+Previous evidence digest `6066d99b1c6296a3e3a07dec88f51ba2594d01491d0c2be4261cd1602ce2679d`.
 
 ## Independent review, 2026-11-28
 

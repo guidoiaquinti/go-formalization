@@ -7,7 +7,13 @@ Reviewed author commit `7232683` against pinned Go 1.27.0. A two-nanosecond slee
 Pinned Go and compiled Lean agree on 12 fixed and 60,000 sampled rows at seeds 17, 2718 and 65537. Six independent literal fixtures reject seven incorrect observations. The scope uses deterministic synctest time and a single sleeper with nonoverflowing deadlines. Live clocks and competing timers are outside scope.
 
 Run the [reviewer control](../../../difftest/time/fake-clock/review/main.go) with `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/time/fake-clock/review`.
-Evidence SHA-256: `64c5dc30558e2b065e87e8bf0820cf1018292757d26acd03efc0718d41525878`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/FakeClock.lean) · [Comparison](../../../difftest/time/fake-clock/check.go)
+
+Evidence SHA-256: `a896808580aae01fa7648ecfda09722831e07dfda3032ecfcab5c2698a0a796f`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `6551e634aa2c3afc8ad26f9d81b32c9b1a670e8c5852d09de0741e05d35c2531`.
 

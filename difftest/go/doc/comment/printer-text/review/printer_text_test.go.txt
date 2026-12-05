@@ -1,0 +1,61 @@
+package comment
+
+import (
+	"strings"
+	"testing"
+)
+
+func TestGoLeanPrinterTextReview(t *testing.T) {
+	para := func(text string) *Paragraph { return &Paragraph{Text: []Text{Plain(text)}} }
+	long := strings.Repeat("a", 76)
+	cases := []struct {
+		name    string
+		printer Printer
+		doc     Doc
+		want    string
+	}{
+		{"default rune width", Printer{TextPrefix: "éé"},
+			Doc{Content: []Block{para(long + " b")}}, "éé" + long + " b\n"},
+		{"default code prefix", Printer{TextPrefix: ">"},
+			Doc{Content: []Block{&Code{Text: "first\n\nnext"}}}, ">\tfirst\n\n>\tnext\n"},
+		{"explicit code prefix", Printer{TextPrefix: ">", TextCodePrefix: "C:"},
+			Doc{Content: []Block{&Code{Text: "code"}}}, "C:code\n"},
+		{"used definitions", Printer{TextPrefix: ">"},
+			Doc{Content: []Block{para("see")}, Links: []*LinkDef{
+				{Text: "z", URL: "https://example.test/z", Used: true},
+				{Text: "unused", URL: "https://example.test/unused"},
+				{Text: "a", URL: "https://example.test/a", Used: true},
+			}}, ">see\n\n[z]: https://example.test/z\n[a]: https://example.test/a\n"},
+		{"links only", Printer{TextPrefix: ">"},
+			Doc{Links: []*LinkDef{{Text: "z", URL: "https://example.test/z", Used: true}}},
+			"\n[z]: https://example.test/z\n"},
+		{"tight appended list", Printer{TextPrefix: ">"},
+			Doc{Content: []Block{para("intro"), &List{Items: []*ListItem{{Content: []Block{para("item")}}}}}},
+			">intro\n>  - item\n"},
+		{"forced list separation", Printer{TextPrefix: ">"},
+			Doc{Content: []Block{para("intro"), &List{ForceBlankBefore: true, Items: []*ListItem{{Content: []Block{para("item")}}}}}},
+			">intro\n>\n>  - item\n"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			if got := string(c.printer.Text(&c.doc)); got != c.want {
+				t.Fatalf("got %q, want %q", got, c.want)
+			}
+		})
+	}
+	t.Run("unused links return nil", func(t *testing.T) {
+		p := &Printer{}
+		if got := p.Text(&Doc{Links: []*LinkDef{{Text: "unused"}}}); got != nil {
+			t.Fatalf("got %v, want a nil slice", got)
+		}
+	})
+	t.Run("nil definition after used", func(t *testing.T) {
+		p := &Printer{}
+		defer func() {
+			if recover() == nil {
+				t.Fatal("expected a panic in the appendix scan")
+			}
+		}()
+		p.Text(&Doc{Links: []*LinkDef{{Text: "first", Used: true}, nil}})
+	})
+}

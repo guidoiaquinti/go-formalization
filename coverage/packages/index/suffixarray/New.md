@@ -2,6 +2,18 @@
 
 **Verdict: FAITHFUL**
 
+## Independent proof revalidation
+
+The proof checks the retained input view, the active and inactive representation at either side of the threshold, and the sorted permutation. Replacing the inclusive threshold with a strict one failed both branch theorems.
+
+Pinned Go 1.27.0 darwin/arm64 and compiled Lean agreed. 3,827 fixed and 60,000 seeded rows at 17, 2718 and 65537. The fixed domain enumerates binary byte texts through length seven. Pinned same-package Go and compiled Lean.
+
+Ordinary valid inputs of at most 40 bytes. Both native representation branches exercised through the package test threshold seam. Native compares data nilness, capacity and nonempty backing identity. The kernel proves a sorted permutation under a word-fit hypothesis. The comparison checks correspondence with Go’s induced sorting in both native storage representations.
+
+## Prior review history
+
+Previous verdict was FAITHFUL.
+
 The pinned native check confirms retained input bytes, nilness, capacity and backing identity. Threshold equality chooses int32, and the next larger length chooses int64. Always reporting the int32 representation changes three fixtures.
 
 Pinned Go 1.27.0 on darwin/arm64 and compiled Lean agreed on 3,827 fixed and 60,000 generated cases using seeds 17, 2718 and 65537. The scoped Lean kernel audit passed for all four registered theorem pairs. The reviewer control passed seven independently derived literal fixtures against pinned native and compiled Lean. The temporary fault build failed as described above and the restored driver passed again.
@@ -11,7 +23,13 @@ The tested inputs are valid arrays of at most 40 bytes with both representation 
 ```sh
 GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/index/suffixarray/construct-query/review
 ```
-Evidence SHA-256: `13b693fda6a01b5c0da24cff79cf3bee093d56b526949210f3ae3e4594d99ee3`
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/ConstructQuery.lean) · [Comparison](../../../../difftest/index/suffixarray/construct-query/check.go)
+
+Evidence SHA-256: `01b8782326134ccf9029c2abaad1c5a7c371401c304c8884c569e416a220364e`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `0b9f632a4cc75aab3cf7568340b60701bda970a07cfad34440f43b5b4c92f713`.
 

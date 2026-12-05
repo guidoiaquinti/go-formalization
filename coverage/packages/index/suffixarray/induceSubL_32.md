@@ -7,7 +7,13 @@ Reviewed author commit `fbac8a9` against pinned Go 1.27.0. The source clears pos
 Pinned Go and compiled Lean matched 2,697 fixed and 60,000 generated cases, using seeds 17, 2718 and 65537 on darwin/arm64. Nine independent literal fixtures reject eight incorrect state observations. They cover alternating and repeated symbols, marker clearing, multiple bucket switches, compaction order and all three frequency cache modes. The scope covers valid texts of length 5 to 44 with at least two LMS starts and prepared work arrays. Malformed states and final suffix induction remain outside scope.
 
 Run the [reviewer control](../../../../difftest/index/suffixarray/induce-sub/review/main.go) with `GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/index/suffixarray/induce-sub/review`.
-Evidence SHA-256: `4f283b7b0d2f6b4c7cd7c6a7eb484638be7fdcb394c709497cc7c17144e27645`
+## Pinned replay
+
+The full `index/suffixarray` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Index/Suffixarray/InduceSub.lean) · [Comparison](../../../../difftest/index/suffixarray/induce-sub/check.go)
+
+Evidence SHA-256: `6bfad8c1b40420778fd8f04baec2eac90a73701cb8edaf20b96439d7403de60a`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `80ab26e802355c99a0f154174a97dcb0c39073531d0ac00b939d0f71aafc4001`.
 

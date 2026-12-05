@@ -2,7 +2,21 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `33a878a744e0b6d7e186dad62949951176afe3e85aeb0ad40f31d7a4e08d2722`
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison passed 65,543 boundary cases and 60,000 samples using seeds 17, 2718, and 65537. The registered independent control passed and rejected the altered outcome described below. Checked the pinned branch behavior against the registered Lean theorem.
+
+[Model](../../../../lean/GoLean/Unicode/Utf16/RuneLen.lean) · [Comparison](../../../../difftest/unicode/utf16/runelen/check.go)
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Evidence SHA-256: `c75ef994ed9e3b4f27fc594db65ec01beff4209961e843e050b194dea89f4a44`
+
+## Current revalidation
+
+The source cases and the plane-based specification agree on widths and invalidity. The replay includes every BMP code point. Go 1.27.0 darwin/arm64 matched Lean and the oracle on 65,543 boundary cases and 60,000 scenarios using seeds 17, 2718, and 65537. The reviewer control passed.
+
+Previous fingerprint `f45084b9da89eb8beb5d45e15063bc10e35e8a2afd9c6a924adf1de6a664630e`.
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `4f3c1c43d296d4d96cf202f78c684210a516cf17b4afb39166842904159cdf00`.
 
@@ -307,3 +321,13 @@ Reviewed the pinned Go source, Lean model and theorem, differential oracle, and 
 Previous evidence fingerprint `ed794d8d503f7ca1acf7ab20f7cabf546974f413f77d900d2e22fd07a275b943`.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent re-review on 2026-12-03
+
+The model and signed quotient theorem cover invalid inputs, BMP scalars and supplementary scalars. The exact replay passed 65,543 boundary inputs including the full BMP and 60,000 sampled runes. The shared control still rejects treating U+D800 as a one-word encoding.
+
+The isolated replay used the integrated Lean 4.35.0 executable and pinned Go 1.27.0 on darwin/arm64. The sampled cases used seeds 17, 2718 and 65537.
+
+## Exact independent replay
+
+The pinned Go and compiled Lean comparison passed 65,543 boundary cases and 20,000 each from seeds 17, 2718 and 65537 on darwin/arm64. The registered reviewer control passed. A temporary Lean mutation that modeled returning one word for invalid values failed the proof. [Comparison](../../../../difftest/unicode/utf16/runelen/check.go) · [Reviewer control](../../../../coverage/packages/unicode/utf16/controls/main.go)

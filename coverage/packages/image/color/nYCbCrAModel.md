@@ -2,7 +2,35 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `9829bc22186bf2e8f62f56de286e672b3a244c8b95dac8ef298424a9b137313f`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The returned fields and call count distinguish both typed fast paths and the uint32 unpremultiplication path. Widening the multiplication and dropping the zero-alpha RGB words both failed the control.
+
+Evidence SHA-256: `498e612358c6e03fc5c77437baa41a945b3028ca3f7ebdf40b041ce84005dc5b`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `c7006476a2c8e790c3975dde3efc0a8cdd686280093f506bfcca620e9e2f3a8d`.
+
+
+## Current independent review
+
+The pinned type branches return an existing NYCbCrA value or copy a YCbCr value with full alpha. The numeric theorem fixes uint32 wrap before division, bypasses division for zero alpha, and extracts the second byte from each word used in the conversion. The panic equations distinguish a failed callback from a nil Color. The control rejected both widened arithmetic and discarding zero-alpha RGB.
+
+Go 1.27.0 darwin/arm64 and compiled Lean agreed on 5,122 boundary cases and 20,000 each from seeds 17, 2718, and 65537. The registered control passed in the same scoped run via `make diff TARGET=image/color PACKAGE=image/color SYMBOL=nYCbCrAModel`. [Model](../../../../lean/GoLean/Image/Color/NYCbCrAModel.lean) · [Comparison](../../../../difftest/image/color/nycbcra-model/check.go) · [Reviewer control](controls/NYCbCrAModel/main.go)
+
+Previous evidence digest `e04cd8da4e34ddfe86e0bcb35a28c4f36026be5133a2b12a7a1c61223f0d0dd1`.
+
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. Checked same-type preservation, full alpha for YCbCr, and byte narrowing after unpremultiplication.
+
+[Model](../../../../lean/GoLean/Image/Color/NYCbCrAModel.lean) · [Comparison](../../../../difftest/image/color/nycbcra-model/check.go)
+
+Previous evidence digest `3310d3353d79dc2a48de92ec1fd76904f7c10699c26e6f79cb6c39f803d54b5b`.
 
 ## Independent revalidation, 2026-11-28
 

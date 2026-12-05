@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `ead0aa27f3a22e4c2332498ff9e927270b1623996f99eef00b65dd7038073b6f`
+## Pinned replay
+
+The full `math` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Math/IsOddInt.lean) · [Comparison](../../../difftest/math/is-odd-int/check.go)
+
+Evidence SHA-256: `b8b139c727b3e36b49a4e5db2f6b28a0a44f71530d01161c397acd5e219ab86f`
 
 I checked the new Unix time helpers, type parameter views, runtime extrema, ZIP raw headers and compiler control changes against this declaration’s evidence. Its scoped model, Go comparison and registered control are unchanged. The recorded results still apply. Previous digest `e905d09102410ed2ca1622e9ccbf1587c4a5cdb226b2c9429258fe9d44398e79`.
 

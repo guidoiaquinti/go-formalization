@@ -2,7 +2,27 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `a03e723bf94841692daa3a246281cc911666798fa2b5d72b6d2f36fb9d7df500`
+An independent reviewer confirmed the registered theorems characterize the normal-return callback trace and checked the pinned source. All seven comparisons (462,634 profiles) and seven controls (37 fixed cases) passed on Go 1.27.0, darwin/arm64.
+
+Review refresh: the pinned evidence was replayed after integrating the path, Unicode membership, tangent branch, and control-node changes. The verdict applies within the recorded scope.
+
+Evidence SHA-256: `71f80c9eb897c7e46fc92d75e00cdc8ecc4e8763810c029e619e8a0a8784e2f4`
+
+Independent revalidation passed 68,984 profiles and the registered reviewer control on Go 1.27.0 darwin/arm64. The sampled profiles used seeds 17, 2718 and 65537. The reviewer checked the normal-return callback trace against the pinned source.
+
+## Current revalidation
+
+The trace handles the last index directly, excludes it during repair, and uses the remaining replies for the upward fallback. The controls distinguish all three choices. Go 1.27.0 darwin/arm64 matched Lean and the oracle on 8,984 boundaries and 60,000 scenarios using seeds 17, 2718, and 65537. All 6 control fixtures passed. The claim covers normal-return scripted callbacks.
+
+Previous fingerprint `9bfc28ae9699e99688ea794f498f6b9372f5b43e1c7bf167c39e58b0d84a444c`.
+
+## Independent replay
+
+The pinned Remove skips all repair at the last index. At other indices it swaps first, sifts down below the former last index, and falls back to up only on no descent, preserving any consumed Less replies. The registered theorems and independent reduced-length oracle agree with this trace and the returned opaque tag. All 8,984 boundary cases and 60,000 seeded cases passed. Six tagged Go and Lean controls passed, rejecting a forced last swap, full-length sift and omitted upward fallback on two, one and three cases, respectively.
+
+The replay used Go 1.27.0 darwin/arm64, with 20,000 scenarios per seed 17, 2718 and 65537. Run `make diff TARGET=container/heap PACKAGE=container/heap SYMBOL=Remove`. Scope is the registered normal-return callback behavior.
+
+The independent reviewer checked the integrated Down and Init proof additions against this declaration. The executable model, differential driver, and review control match the previously reviewed evidence.
 
 I compared the integrated ToInt and URL reference-resolution changes with the scoped evidence. The previously reviewed model, Go comparison and reviewer control are unchanged. The test counts and mutation outcomes recorded in this note still apply.
 
@@ -174,3 +194,22 @@ Run the installed control from the repository root with
 after building the model executable.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+## Independent re-review
+
+I checked the scoped model and theorem statements against pinned Go 1.27.0,
+then inspected the current differential and mutation control. The model
+and its proofs characterize the claimed callback trace for this declaration.
+Delegated helpers retain their own proof obligations. The current target
+replay passed all seven heap comparisons and their registered controls.
+This verdict covers the trace and value behavior recorded above.
+
+## Exact independent replay and proof gap
+
+The current pinned Go and compiled Lean replay passed all 8,984 boundary cases and 20,000 each from seeds 17, 2718 and 65537 on darwin/arm64. Six tagged reviewer fixtures passed. Forcing a last-index swap, using the full length, and skipping the upward fallback failed two, one and three reviewer cases respectively. [Comparison](../../../../difftest/container/heap/remove/check.go) · [Reviewer control](../../../../difftest/container/heap/remove/review/main.go)
+
+Changing only the private `comparisonCount` case in the Fix model for `Less` from true to false preserves all Fix and Remove proofs but causes the upward phase to reuse consumed comparison outcomes. On exact input `1 5 2 3` (index 1, length 5, decisions 2 and return tag 3), pinned Go emits `3 len S:1:4 L:3:1 L:1:0 S:0:1 pop`. The mutated model omits `S:0:1`. The wrapper proof delegates the repair trace to Fix; the claimed trace depends on an independently constrained callback count there.
+
+## Independent re-review of the repair trace
+
+The new `remove_repair_still` theorem specifies the initial swap and reduced-heap trace, then the upward sift using precisely the replies remaining after the down-sift. I reinstated the original count-reset mutation and weakened Fix to its former implementation-derived theorem. That dependency compiled, and the new Remove theorem still rejected the changed behavior. The exact compiled replay passed 8,984 boundary cases and 20,000 each from seeds 17, 2718 and 65537 on Go 1.27.0 darwin/arm64. The six registered reviewer fixtures and their mutation controls passed. [Model](../../../../lean/GoLean/Container/Heap/Remove.lean) · [Reviewer control](../../../../difftest/container/heap/remove/review/main.go)

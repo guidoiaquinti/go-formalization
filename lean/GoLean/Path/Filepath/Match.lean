@@ -24,6 +24,30 @@ private def seekAfterStar (windows final : Bool) (separator : Nat) (chunk : List
       | .mismatch => seekAfterStar windows final separator chunk tail
       | result => result
 
+/-- Candidate suffixes are ordered by bytes skipped, stopping before
+the first separator. The original, unskipped name is tried separately. -/
+private def starCandidates (separator : Nat) : List Nat → List (List Nat)
+  | [] => []
+  | byte :: tail => if byte = separator then [] else tail :: starCandidates separator tail
+
+private def usefulAttempt (windows final : Bool) (chunk candidate : List Nat) : Option Attempt :=
+  match attempt windows final chunk candidate with
+  | .mismatch => none
+  | result => some result
+
+private theorem seekAfterStar_candidates (windows final : Bool) (separator : Nat)
+    (chunk name : List Nat) :
+    seekAfterStar windows final separator chunk name =
+      ((starCandidates separator name).findSome? (usefulAttempt windows final chunk)).getD
+        .mismatch := by
+  induction name with
+  | nil => rfl
+  | cons byte tail ih =>
+    by_cases separatorByte : byte = separator
+    · simp [seekAfterStar, starCandidates, separatorByte]
+    · cases outcome : attempt windows final chunk tail <;>
+        simp [seekAfterStar, starCandidates, separatorByte, usefulAttempt, outcome, ih]
+
 private def matchLoop (windows : Bool) (separator : Nat) :
     Nat → List (BitVec 8) → List Nat → Bool × Bool
   | 0, _, _ => (false, false)
@@ -44,8 +68,45 @@ private def matchLoop (windows : Bool) (separator : Nat) :
       | .badPattern => (false, true)
       | .mismatch => (false, false)
 
+private theorem matchLoop_candidates (windows : Bool) (separator fuel : Nat)
+    (first : BitVec 8) (tail : List (BitVec 8)) (name : List Nat) :
+    matchLoop windows separator (fuel + 1) (first :: tail) name =
+      let (star, rawChunk, remaining) := scanChunk windows (first :: tail)
+      if star && rawChunk.isEmpty then (!(name.contains separator), false)
+      else
+        let chunk := rawChunk.map BitVec.toNat
+        let final := remaining.isEmpty
+        let candidates := name :: (if star then starCandidates separator name else [])
+        match (candidates.findSome? (usefulAttempt windows final chunk)).getD .mismatch with
+        | .accepted suffix => matchLoop windows separator fuel remaining suffix
+        | .badPattern => (false, true)
+        | .mismatch => (false, false) := by
+  simp only [matchLoop]
+  cases scanChunk windows (first :: tail) with
+  | mk star result =>
+    rcases result with ⟨chunk, remaining⟩
+    cases star <;>
+      cases tested : attempt windows remaining.isEmpty (chunk.map BitVec.toNat) name <;>
+      simp [usefulAttempt, tested, seekAfterStar_candidates]
+
 def matchPath (windows : Bool) (pattern name : List (BitVec 8)) : Bool × Bool :=
   matchLoop windows (if windows then 92 else 47) (pattern.length + 1) pattern (name.map BitVec.toNat)
+
+theorem matchPath_candidates (windows : Bool) (first : BitVec 8)
+    (tail name : List (BitVec 8)) :
+    matchPath windows (first :: tail) name =
+      let separator := if windows then 92 else 47
+      let bytes := name.map BitVec.toNat
+      let (star, rawChunk, remaining) := scanChunk windows (first :: tail)
+      if star && rawChunk.isEmpty then (!(bytes.contains separator), false)
+      else
+        let candidates := bytes :: (if star then starCandidates separator bytes else [])
+        match (candidates.findSome?
+          (usefulAttempt windows remaining.isEmpty (rawChunk.map BitVec.toNat))).getD .mismatch with
+        | .accepted suffix => matchLoop windows separator (first :: tail).length remaining suffix
+        | .badPattern => (false, true)
+        | .mismatch => (false, false) :=
+  matchLoop_candidates windows _ _ first tail _
 
 theorem matchPath_empty (windows : Bool) (name : List (BitVec 8)) :
     matchPath windows [] name = (name.isEmpty, false) := by

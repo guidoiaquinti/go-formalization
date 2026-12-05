@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `ddbb2b3c2ca88876682ce3e45dd02ffe87728124cc8d66d4aed9425a8bc94d33`
+## Pinned replay
+
+The full `internal/bytealg` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../lean/GoLean/Internal/Bytealg/ByteIndex.lean) · [Comparison](../../../../difftest/internal/bytealg/byte-index/check.go)
+
+Evidence SHA-256: `2b27d67f62d84a239d7677f58d530ab33427c80a1010687eb07d4ac8f7351887`
 
 ## Independent review, 2026-11-28
 
@@ -77,3 +83,5 @@ The author comparison covered 3,587 boundaries and 60,000 samples using seeds 17
 The claim covers the returned offset and absence. Instruction layout and native execution on other architectures remain outside the review.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Independent revalidation confirmed the pinned source correspondence and replayed the registered comparison and reviewer control with Go 1.27.0 and Lean 4.35.0 on darwin/arm64 using `make diff TARGET=internal/bytealg`. The verdict applies to the recorded scope.

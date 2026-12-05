@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `c32a95a8311fbe461dd29412e8ed2d050c0d6649caa156709f6a8acbc2cbc27a`
+## Current revalidation
+
+The lexical model preserves rooted and relative parent behavior and separates the Windows volume before cleanup. The local Windows guard checks are modeled profiles. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `05ce26bf2508c3a040bae43191ebada2fc3cc6c78845c718ddbd84fba8f23502`
+
+Previous evidence digest `c32a95a8311fbe461dd29412e8ed2d050c0d6649caa156709f6a8acbc2cbc27a`.
 
 ## Independent revalidation, 2026-11-28
 

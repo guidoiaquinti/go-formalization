@@ -2,7 +2,35 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `12c15aca2aa2c960a9e69fb7794fc78489bdfc8a7aa9add6c97ad9747225801d`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=internal/dag` passed 15 differential comparisons and the shared reviewer control on Go 1.27.0, darwin/arm64. The theorems characterize syntax propagation, the empty graph and the single-definition graph. The native oracle separately checks general reachability and definition order. The control detects returning a graph without its transitive closure.
+
+Evidence SHA-256: `ceb6c3405bfc39cd91d5dbea41178a91e5a1b9f4e1b417e605ad6d51db29e35e`
+
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 15 comparisons and the shared control passed. This includes 23,402 exact-cover cases under the recorded topological insertion assumption. The unrestricted reduction gap remains tracked.
+
+Previous evidence digest `c9e3be452efd77112fd9c071f65eddadc49fcbaa519756210f0dc3a8e549dd4d`.
+
+
+## Current independent review
+
+The kernel covers syntax-error propagation and the exact empty and single-definition graphs. The broader comparison checks insertion order, closure and ordered diagnostics on graphs up to eight named nodes. The native control distinguishes transitive closure from returning only explicit edges.
+
+Go 1.27.0 darwin/arm64 and compiled Lean agreed on 12 boundary cases and 20,000 each from seeds 17, 2718, and 65537. The registered reviewer control passed. Both ran via `make diff TARGET=internal/dag PACKAGE=internal/dag SYMBOL=Parse`. [Reviewer control](../../../../difftest/internal/dag/review/main.go)
+
+Previous evidence digest `990f26129d744d7b7e498100e86387fd07c3463d1e5de3a8e1141879305d099b`.
+
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control checked transitive closure, empty and singleton graphs, and preservation of the syntax error type.
+
+[Model](../../../../lean/GoLean/Internal/Dag/Parse.lean) · [Comparison](../../../../difftest/internal/dag/parse/check.go)
+
+Previous evidence digest `30c5acfe8a8435340af9f978903cbf40b33cb5dedbc589c885c65965e7c7321c`.
 
 ## Independent revalidation, 2026-11-28
 

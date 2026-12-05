@@ -1,0 +1,31 @@
+package iter_test
+
+import (
+	"iter"
+	"os"
+	"testing"
+)
+
+func TestGoLeanNewcoroControl(t *testing.T) {
+	create := iter.GoLeanNewcoro
+	if os.Getenv("GOLEAN_ITER_EAGER_CORO") == "1" {
+		create = func(callback func(*iter.GoLeanCoro)) *iter.GoLeanCoro {
+			c := iter.GoLeanNewcoro(callback)
+			iter.GoLeanCoroswitch(c)
+			return c
+		}
+	}
+	calls := 0
+	var got *iter.GoLeanCoro
+	c := create(func(handle *iter.GoLeanCoro) {
+		calls++
+		got = handle
+	})
+	if calls != 0 {
+		t.Fatalf("callback ran before first switch: calls=%d", calls)
+	}
+	iter.GoLeanCoroswitch(c)
+	if calls != 1 || got != c {
+		t.Fatalf("first switch: calls=%d, same handle=%t", calls, got == c)
+	}
+}

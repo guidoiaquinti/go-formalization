@@ -7,7 +7,13 @@ Reviewed author commit `56f4df4` against pinned Go 1.27.0 `src/math/rand/v2/chac
 Eighteen pinned Go and Lean fixtures passed. The control checks both Uint64 and Read against the SHA-256 transcript published in Go's pinned `math/rand/v2/chacha8_test.go`, then exercises mixed calls and refill boundaries. Starting with a pending byte changed all 18 fixtures. Replay using `GOTOOLCHAIN=go1.27.0 go run ./difftest/math/rand/v2/chacha-stream/review` from the repository root.
 
 Author evidence passed 1,800 boundaries and 60,000 samples at seeds 17, 2718, and 65537. All 32-byte seeds. Generated state and bytes are checked through initialized streams. Concurrency and resource allocation failure are outside scope.
-Evidence SHA-256: `beed66d59a4b907393259e410c2730d74c56984265d000f3bb1d4f9d6ac4ffdc`
+## Pinned replay
+
+The full `math/rand/v2` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../../../lean/GoLean/Math/RandV2/ChaChaStream.lean) · [Comparison](../../../../../difftest/math/rand/v2/chacha-stream/check.go)
+
+Evidence SHA-256: `8f7c6c7c3d17926dce2c89ad88d6c2da33c47d9ec97b36eacb233654490e0f70`
 
 ## Independent review, 2026-11-28
 

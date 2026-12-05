@@ -1,0 +1,32 @@
+package comment
+
+import "testing"
+
+func TestGoLeanAutoURLReview(t *testing.T) {
+	cases := []struct {
+		name, input, want string
+		ok                bool
+	}{
+		{"trailing punctuation", "https://example.test/guide. Next topic", "https://example.test/guide", true},
+		{"balanced title", "https://example.test/guide(Part[2]). Details", "https://example.test/guide(Part[2])", true},
+		{"unmatched bracket", "https://example.test/guide(appendix. Details", "https://example.test/guide", true},
+		{"crossed brackets", "https://example.test/guide([part)]. Details", "https://example.test/guide", true},
+		{"interior punctuation", "https://example.test/part;one,part-two:overview?!suffix.",
+			"https://example.test/part;one,part-two:overview?!suffix", true},
+		{"host sentence boundary", "http://example.test, then continue", "http://example.test", true},
+		{"utf8 prose", "https://example.test/guide。次の文", "https://example.test/guide", true},
+		{"path and fragment", "https://example.test/guide?chapter=one#intro, below",
+			"https://example.test/guide?chapter=one#intro", true},
+		{"missing host", "https:///guide", "", false},
+		{"minimal supported scheme", "ftp://x.", "ftp://x", true},
+		{"ordinary prose", "See the guide", "", false},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			got, ok := autoURL(c.input)
+			if got != c.want || ok != c.ok {
+				t.Fatalf("got %q ok=%t, want %q ok=%t", got, ok, c.want, c.ok)
+			}
+		})
+	}
+}

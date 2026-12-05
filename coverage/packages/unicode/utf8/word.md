@@ -2,7 +2,29 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `e45d1ec42a0e54e5de3500985dc506ad2bbea7d97aab120c34f1a984e48702b3`
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 19 comparisons and 17 controls passed. RuneStart exhausted all byte inputs. The word check compares both Lean widths and executes the eight-byte Go path on this host.
+
+Evidence SHA-256: `3c95d8ca4c27a32124a7dcb92cd63337f5fac3ce0808ccb5112a4d1752676d96`
+
+
+## Current independent replay
+
+Go 1.27.0 on darwin/arm64 agreed on 2,113 boundary inputs and 60,000 samples per Lean width, using 20,000 samples each from seeds 17, 2718, and 65537. The Go code assembles disjoint byte lanes, which permits the model’s arithmetic packing. The theorems cover a short input, suffix independence, and the low byte. The comparison tests every possible byte in each lane at both Lean widths against the little-endian oracle. The overlay executes both native eight-byte Go instantiations and classifies a short input as a bounds panic. All six controls passed. Big-endian assembly failed four and zero padding failed two. Native four-byte Go execution remains unverified in this run.
+
+```sh
+GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/unicode/utf8/word
+GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/unicode/utf8/word/review
+```
+
+[Comparison](../../../../difftest/unicode/utf8/word/check.go) · [Reviewer control](../../../../difftest/unicode/utf8/word/review/main.go)
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control rejected its altered behavior. The registered model and evidence continue to support the scoped claim.
+
+[Model](../../../../lean/GoLean/Unicode/Utf8/Word.lean) · [Comparison](../../../../difftest/unicode/utf8/word/check.go)
 
 ## Independent revalidation, 2026-11-28
 
@@ -243,3 +265,5 @@ The comparison calls the private Go helper for strings and byte slices through a
 The independent control passed six literal fixtures for both native Go instantiations. Reversing the byte order failed four, and padding short inputs instead of panicking failed two. Run `go run difftest/unicode/utf8/word/review/main.go`.
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `00c19e6fe8c1023e5901a928427f69bf5ed719442cf515a81cd0f63d01b1f77a`.

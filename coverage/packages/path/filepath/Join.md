@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `5c6d3d4362f87eb57252f479992fd7312a489b441a701e7f6dc900ee79b23541`
+## Current revalidation
+
+The model joins nonempty components and cleans the result. The Windows profile distinguishes drive-relative paths from rooted paths and preserves separator handling. The pinned Go 1.27.0 darwin/arm64 target comparison and reviewer controls passed within the registered scope.
+
+Evidence SHA-256: `a9f49dd980f3f9040d53750ef58b03958e79640c146fa9462d99cf8e0f02b38d`
+
+Previous evidence digest `5c6d3d4362f87eb57252f479992fd7312a489b441a701e7f6dc900ee79b23541`.
 
 ## Independent revalidation, 2026-11-28
 

@@ -2,7 +2,35 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `6353193df7b5392cf4a37ef07526f3f88f555c66c2519470564cb47789029da6`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=internal/dag` passed 15 differential comparisons and the shared reviewer control on Go 1.27.0, darwin/arm64. The kernel specifies representative success and failure branches, and the native parser oracle checks rule prefixes and typed error messages. A temporary copy of pinned Go that cleared the output during recovery failed the partial-output fixture.
+
+Evidence SHA-256: `6194d6efcd198e5e3df2b9ea296aff59ca966e08cb0bbb4b9b94c675ccb024fd`
+
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 15 comparisons and the shared control passed. This includes 23,402 exact-cover cases under the recorded topological insertion assumption. The unrestricted reduction gap remains tracked.
+
+Previous evidence digest `cd85859e47b45a35777c3db3915c7a1a92dc84d9655d264f89d1cc7a9903b8aa`.
+
+
+## Current independent review
+
+The registered theorems characterize a single completed rule and retention of that rule when the operator after the second list is missing. The native comparison checks full rule chains and syntax failures. The typed-error control uses `a < b c` and distinguishes returning an empty prefix.
+
+Go 1.27.0 darwin/arm64 and compiled Lean agreed on 538 boundary cases and 20,000 each from seeds 17, 2718, and 65537. The registered reviewer control passed. Both ran via `make diff TARGET=internal/dag PACKAGE=internal/dag SYMBOL=parseRules`. [Reviewer control](../../../../difftest/internal/dag/review/main.go)
+
+Previous evidence digest `3e2f51079c2df58561e9241856ba1fcabf2aa076a91aefd9853b4591936325a1`.
+
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control checked that a missing operator preserves the completed rule prefix.
+
+[Model](../../../../lean/GoLean/Internal/Dag/ParseRules.lean) · [Comparison](../../../../difftest/internal/dag/parse-rules/check.go)
+
+Previous evidence digest `e70921cc1a9911d6606075e68ba033fcbf7be706aef02f4ef8bd11016eeeebee`.
 
 ## Independent revalidation, 2026-11-28
 

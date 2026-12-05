@@ -8,7 +8,13 @@ Pinned Go and Lean matched 23,040 fixed rows and 60,000 sampled rows at seeds 17
 
 Backings use valid append slice geometry; native checks original bytes through capacity. Allocator-selected capacity and pointer identity for zero-capacity slices remain outside scope. Nanosecond values range through 999,999,999.
 
-Evidence SHA-256: `c98df0738590938caf71b702fee861f20183a2bbcd351b76f2eb1a428434a122`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/FormatAppend.lean) · [Comparison](../../../difftest/time/format-append/check.go)
+
+Evidence SHA-256: `41e685e3144f71fd57503e1f7f48cd02610326f15d20eb686a0732618213db17`
 
 The review scope matched the preceding evidence, and the full comparison and control suite passed with Go 1.27.0 on darwin/arm64. Previous digest `30dc3d6a836ae36df4ca11ff1101cbeb3c2b8615bb64c3baa14ff02d41ae023c`.
 

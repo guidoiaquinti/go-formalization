@@ -2,7 +2,33 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `a2967e5eb50c1f78498f86b62e4195f4509d4d0f74b2511c1ac1329428ec60ca`
+## Pinned-source revalidation
+
+Reviewed the pinned source, theorem statements and native observations. `make diff TARGET=internal/dag` passed 15 differential comparisons and the shared reviewer control on Go 1.27.0, darwin/arm64. The model visits all destination keys in rank order, including false-valued keys, then records reverse finishing order. The theorem proves uniqueness under increasing heights. The iterative native oracle checks the deterministic order.
+
+Evidence SHA-256: `d2833d8130673e36e34dc9378bdb51b015b91cb3e749268d28b139967c4a96dc`
+
+## Current revalidation
+
+The pinned Go 1.27.0 darwin/arm64 review confirmed the existing claim and proof scope. All 15 comparisons and the shared control passed. This includes 23,402 exact-cover cases under the recorded topological insertion assumption. The unrestricted reduction gap remains tracked.
+
+Previous evidence digest `176dd117f350f78d09cf9a694b41c4bdf2be68b0b7bfb71674bc4f29a251a7fa`.
+
+
+## Current independent review
+
+The source marks at completion and reverses the finishing list. The model prepends each finished node, with increasing heights ensuring duplicate freedom in the theorem. The driver checks the exact ranked reverse finishing order with a separate iterative enter/exit stack and also checks node coverage and edge order. The control graphs include an explicit false key and distinguish the expected a, c, b order.
+
+Go 1.27.0 on darwin/arm64 agreed with the compiled Lean evidence on 116 exhaustive small graphs and 60,000 sampled graphs. The sampled cases used seeds 17, 2718, and 65537. The native comparison (`go run ./difftest/internal/dag/graph-topo`) and the independent control (`go run ./difftest/internal/dag/review`) both passed. [Model](../../../../lean/GoLean/Internal/Dag/Topo.lean) · [Comparison](../../../../difftest/internal/dag/graph-topo/check.go) · [Reviewer control](../../../../difftest/internal/dag/review/main.go)
+
+
+## Pinned replay
+
+The exact Go 1.27.0 darwin/arm64 comparison and registered independent control passed for this declaration. The control checked exact reverse finishing order for ranked destinations, including a false-valued key.
+
+[Model](../../../../lean/GoLean/Internal/Dag/Topo.lean) · [Comparison](../../../../difftest/internal/dag/graph-topo/check.go)
+
+Previous evidence digest `e8bcf19991d9a44805b099e83f9b284e2a1e9b0ee9190213139bfcbdaf1be373`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -318,3 +344,5 @@ GOTOOLCHAIN=go1.27.0 GOWORK=off go run ./difftest/internal/dag/review
 ```
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `5d8030f6c0cf934b0cb49a6134438547e4e5486c6a021a62dad183a8c2f1528c`.

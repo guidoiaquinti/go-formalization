@@ -1,0 +1,70 @@
+{
+  "Version.Valid": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Version.lean",
+    "model_symbol": "GoLean.Internal.Trace.Version.valid",
+    "claim": "Returns true exactly for the seven trace format versions registered in Go 1.27.0.",
+    "limits": "Pinned immutable registry and unsigned 32-bit version values.",
+    "configurations": "Direct pinned Go through a test overlay and compiled Lean on 134 fixed and 60,000 sampled profiles from PCG seed pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Version.valid_spec"
+    ],
+    "check": "difftest/internal/trace/version/header/check.go",
+    "review_sources": [
+      "difftest/internal/trace/version/header/testdata/header_test.go"
+    ]
+  },
+  "WriteHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Version.lean",
+    "model_symbol": "GoLean.Internal.Trace.Version.writeHeader",
+    "claim": "Sends the decimal version header with its three terminating zero bytes to the writer and forwards the writer count and error.",
+    "limits": "The model abstracts the writer as a function returning count and error presence. Go observes the exact bytes, call count and error identity. Writer panic and allocation are outside scope.",
+    "configurations": "Direct pinned Go through a test overlay and compiled Lean on 134 fixed and 60,000 sampled profiles from PCG seed pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Version.writeHeader_spec"
+    ],
+    "check": "difftest/internal/trace/version/header/check.go",
+    "review_sources": [
+      "difftest/internal/trace/version/header/testdata/header_test.go"
+    ]
+  },
+  "Version.EventName": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/EventName.lean",
+    "model_symbol": "GoLean.Internal.Trace.Version.eventName",
+    "claim": "Reports the pinned wire event name when present for the version, with the invalid-version, legacy and unavailable-event fallbacks.",
+    "limits": "Models event names from the initial registry. Mutations of the shared event specification table and other metadata are outside the claim.",
+    "configurations": "Pinned Go through package overlay. All 256 event IDs for versions 0 through 63 and 60,000 seeded version/event pairs with PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Version.eventName_invalid",
+      "GoLean.Internal.Trace.Version.eventName_legacy"
+    ],
+    "check": "difftest/internal/trace/version/event-name/check.go"
+  },
+  "Version.Specs": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/Specs.lean",
+    "model_symbol": "GoLean.Internal.Trace.Version.specs",
+    "claim": "Selects the exact prefix of the tracev2 event specification table for a recognized v2 version, or a nil slice otherwise.",
+    "limits": "The model parameterizes the tracev2 table and projects slice selection as an optional list. The Go comparison additionally checks backing storage and capacity against the native table. Registry mutations are outside the claim.",
+    "configurations": "Pinned Go package overlay. Versions 0 through 63 and MaxUint32 plus 60,000 versions with PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Version.specs_cutoffs",
+      "GoLean.Internal.Trace.Version.specs_absent"
+    ],
+    "check": "difftest/internal/trace/version/specs/check.go"
+  },
+  "ReadHeader": {
+    "go_version": "1.27.0",
+    "model": "lean/GoLean/Internal/Trace/ReadHeader.lean",
+    "model_symbol": "GoLean.Internal.Trace.Version.readHeader",
+    "claim": "On ASCII byte-reader inputs, returns the scanned uint32 version and distinguishes malformed headers, unsupported versions and success.",
+    "limits": "Models the version and error class, not bytes consumed, custom reader failures or Unicode whitespace. The Go comparison checks exact error messages. Lean proves every successful result is a supported version.",
+    "configurations": "Pinned Go strings.Reader through package overlay. 139 fixed profiles and 60,000 randomized profiles using PCG pairs (17,0), (103,0), (2027,0).",
+    "theorems": [
+      "GoLean.Internal.Trace.Version.readHeader_success_supported"
+    ],
+    "check": "difftest/internal/trace/version/read-header/check.go"
+  }
+}

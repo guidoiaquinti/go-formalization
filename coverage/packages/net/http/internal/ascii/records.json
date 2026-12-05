@@ -1,0 +1,77 @@
+{
+  "EqualFold": {
+    "check": "difftest/net/http/internal/ascii/classify/check.go",
+    "claim": "Compares strings bytewise after folding uppercase ASCII, preserving all other byte values.",
+    "configurations": "Pinned Go package via an in-package overlay; no random seeds.",
+    "go_version": "1.27.0",
+    "limits": "Exhausts pairs of single bytes and checks each string of length at most two against its folded form, reversal and a differing length.",
+    "model": "lean/GoLean/Net/Http/ASCII.lean",
+    "model_symbol": "GoLean.Net.Http.ASCII.equalFold",
+    "review_sources": [
+      "difftest/net/http/internal/ascii/classify/testdata/classify_test.go"
+    ],
+    "theorems": [
+      "GoLean.Net.Http.ASCII.equalFold_refl"
+    ]
+  },
+  "Is": {
+    "check": "difftest/net/http/internal/ascii/classify/check.go",
+    "claim": "Reports whether every byte is ASCII.",
+    "configurations": "Pinned Go package via an in-package overlay; no random seeds.",
+    "go_version": "1.27.0",
+    "limits": "Models byte values 0\u2013255. Exhaustive for single-byte inputs and strings of length at most two; the classification theorems apply to arbitrary finite lists.",
+    "model": "lean/GoLean/Net/Http/ASCII.lean",
+    "model_symbol": "GoLean.Net.Http.ASCII.isASCII",
+    "review_sources": [
+      "difftest/net/http/internal/ascii/classify/testdata/classify_test.go"
+    ],
+    "theorems": [
+      "GoLean.Net.Http.ASCII.isASCII_spec"
+    ]
+  },
+  "IsPrint": {
+    "check": "difftest/net/http/internal/ascii/classify/check.go",
+    "claim": "Reports whether every byte is printable ASCII, including space.",
+    "configurations": "Pinned Go package via an in-package overlay; no random seeds.",
+    "go_version": "1.27.0",
+    "limits": "Models byte values 0\u2013255. Exhaustive for single-byte inputs and strings of length at most two; the classification theorems apply to arbitrary finite lists.",
+    "model": "lean/GoLean/Net/Http/ASCII.lean",
+    "model_symbol": "GoLean.Net.Http.ASCII.isPrint",
+    "review_sources": [
+      "difftest/net/http/internal/ascii/classify/testdata/classify_test.go"
+    ],
+    "theorems": [
+      "GoLean.Net.Http.ASCII.isPrint_spec"
+    ]
+  },
+  "ToLower": {
+    "check": "difftest/net/http/internal/ascii/classify/check.go",
+    "claim": "Rejects strings containing nonprintable bytes and lowercases uppercase ASCII in printable strings.",
+    "configurations": "Pinned Go package via an in-package overlay; no random seeds.",
+    "go_version": "1.27.0",
+    "limits": "Exhausts strings of length at most two. The theorem covers rejection for arbitrary finite lists.",
+    "model": "lean/GoLean/Net/Http/ASCII.lean",
+    "model_symbol": "GoLean.Net.Http.ASCII.toLower",
+    "review_sources": [
+      "difftest/net/http/internal/ascii/classify/testdata/classify_test.go"
+    ],
+    "theorems": [
+      "GoLean.Net.Http.ASCII.toLower_rejects"
+    ]
+  },
+  "lower": {
+    "check": "difftest/net/http/internal/ascii/classify/check.go",
+    "claim": "Maps uppercase ASCII letters to lowercase and preserves all other bytes.",
+    "configurations": "Pinned Go package via an in-package overlay; no random seeds.",
+    "go_version": "1.27.0",
+    "limits": "Models byte values 0\u2013255. Exhaustive for single-byte inputs and strings of length at most two; the classification theorems apply to arbitrary finite lists.",
+    "model": "lean/GoLean/Net/Http/ASCII.lean",
+    "model_symbol": "GoLean.Net.Http.ASCII.lower",
+    "review_sources": [
+      "difftest/net/http/internal/ascii/classify/testdata/classify_test.go"
+    ],
+    "theorems": [
+      "GoLean.Net.Http.ASCII.lower_spec"
+    ]
+  }
+}

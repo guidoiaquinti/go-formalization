@@ -2,7 +2,39 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `f6dcfb99a23d3999f2f1f74f3a1d96121ce500cb68b712cb541aac2e775de3f3`
+## Pinned-source revalidation
+
+Reviewed the pinned source, registered theorem statements and native observations. `make diff TARGET=image/color` passed all 29 comparisons and 17 reviewer controls on Go 1.27.0, darwin/arm64. The controls distinguish the selected high byte or low halfword from alternate field extraction, and check one callback invocation.
+
+Evidence SHA-256: `0d84e98c762dffea421d96f44bfad3080fde918ac7cfc5b62da6768a81d25a34`
+
+## Current revalidation
+
+Go 1.27.0 darwin/arm64. All 29 pinned comparisons and 17 controls replayed successfully. Review confirmed the prior numeric, representation, and callback scopes.
+
+Previous evidence digest `c56a0b18c6f182340c386aab5d24634e634088af07647b8f38a4ddd319415a12`.
+
+
+## Current independent review
+
+The exact RGBA fast path preserves every channel. Other callbacks return bits 8 through 15 per word, proved by the shift-mask equivalence. Taking the low byte fails three of four arithmetic controls, including R=0x12345678, which must yield 0x56. The registered theorems also cover the callback count and both panic paths. The differential uses a same-package overlay for the private entry point and checks panic identity for the callback. Runtime panic diagnostics are outside scope.
+
+The comparison passed 307 boundary cases and 20,000 each from seeds 17, 2718, and 65537 on Go 1.27.0 darwin/arm64. The registered reviewer control passed.
+
+```sh
+GOTOOLCHAIN=go1.27.0 GOWORK=off go run difftest/image/color/rgba-model/check.go
+GOTOOLCHAIN=go1.27.0 GOWORK=off go run coverage/packages/image/color/controls/RGBAModels/main.go
+```
+
+[Model](../../../../lean/GoLean/Image/Color/RGBAModel.lean) · [Comparison](../../../../difftest/image/color/rgba-model/check.go) · [Reviewer control](controls/RGBAModels/main.go)
+
+## Pinned replay
+
+The exact selector and registered reviewer control passed on Go 1.27.0 darwin/arm64. Checked second-byte extraction in channel order.
+
+[Model](../../../../lean/GoLean/Image/Color/RGBAModel.lean) · [Comparison](../../../../difftest/image/color/rgba-model/check.go)
+
+Previous evidence digest `4f42f1a2a486534f54a3fb63ac705a7a3e1cd7592129f9f21eb874311631abbe`.
 
 ## Independent revalidation, 2026-11-28
 
@@ -269,3 +301,5 @@ The direct same-package comparison passed 307 boundary rows, covering all 256 va
 The shared control calls the public Model variable that wraps each private function. Go passed seven fixed fixtures per model, including a callback panic with pointer identity and the nil-interface runtime panic. Taking the lowest byte directly failed three of four callback-return fixtures. For input red 0x12345678, the correct red byte is 0x56. Run `go run coverage/packages/image/color/controls/RGBAModels/main.go`. [Reviewer control](controls/RGBAModels/main.go)
 
 Batch approval on 2026-11-28 carried this verdict forward after the shared differential-runner cleanup and a passing full verification run.
+
+Previous evidence digest `3ba555642128ae149baef96462545b042a39834b9d3bdfe74c955929aa2d59de`.

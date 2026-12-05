@@ -2,7 +2,13 @@
 
 **Verdict: FAITHFUL**
 
-Evidence SHA-256: `00fc47a3ff06428a092c1a761bdb2c77f3a7fa0305cd3d14b2e90952a12b805e`
+## Pinned replay
+
+The full `time` verification on Go 1.27.0 darwin/arm64 passed this declaration's registered comparison and independent control. The verdict applies to the inputs and observations in the registry.
+
+[Model](../../../lean/GoLean/Time/TimerMethods.lean) · [Comparison](../../../difftest/time/timer-methods/check.go)
+
+Evidence SHA-256: `a18f94d1a1661e846ec3ddfd2c97d81dd11ae003580dcfcdd9b0e78a38f241f2`
 
 A zero ticker is left without a channel. For an overdue ticker with an open channel, the probe rejects closing the channel or exposing the due value after the stop.
 
